@@ -1,0 +1,19 @@
+@CertifBuddy.Api_HostAddress = http://localhost:5198
+
+GET {{CertifBuddy.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+GET {{CertifBuddy.Api_HostAddress}}/api/certifications?search=AZ-104
+Accept: application/json
+
+###
+
+GET {{CertifBuddy.Api_HostAddress}}/api/certifications?provider=Microsoft&language=en&status=active
+Accept: application/json
+
+###
+
+GET {{CertifBuddy.Api_HostAddress}}/api/certifications?language=de
+Accept: application/json

@@ -19,7 +19,7 @@ Version 0.2. Source : conversation avec le porteur, cadrage initial du 15/10/202
 | D09 | Pas de réponse inventée présentée comme certaine | `[Validated]` |
 | D10 | Réponses et progression privées, aucun tableau/API manager ou RH | `[Validated]` |
 | D11 | POC solo jusqu'à 100 utilisateurs, enveloppe budgétaire à préciser | `[Validated]` |
-| D12 | Livraison documentaire complète, pas de développement lancé dans cette phase | `[Validated]` |
+| D12 | Livraison documentaire complète, pas de développement lancé dans cette phase | `[Validated — phase de cadrage documentaire terminée avant le jalon 0.1.0]` |
 | D13 | Likes sur fichiers/outils et tri par popularité | `[Validated]` |
 | D14 | Portail et assistant FR/EN ; langue originale des contenus, sans traduction automatique | `[Validated — clarification]` |
 | D15 | Interdictions de fichiers/contenus affichées, pas de scan antivirus pour le POC | `[Validated]` |

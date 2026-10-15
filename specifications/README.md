@@ -50,4 +50,11 @@ Le POC n'est pas une mise en production homologuée. L'absence d'antivirus est u
 
 ## État de la livraison
 
-Ce dossier ne contient ni application, ni infrastructure provisionnée, ni résultats de tests logiciels. Les détails encore proposés et les véritables dépendances techniques sont isolés dans le registre. Aucun blocage administratif préalable au développement n'est imposé.
+La version 0.1.0 contient un catalogue de démonstration exécutable localement
+(portail React et API ASP.NET Core). Les tests du catalogue API, la compilation
+du portail et son lint ont été exécutés avec succès pour ce jalon.
+
+Entra ID, le partage réel, la persistance, les services Azure et l'assistant
+Windows ne sont pas encore implémentés ou provisionnés. Les détails proposés
+et les dépendances à vérifier restent isolés dans le registre. Aucun blocage
+administratif préalable au développement n'est imposé.

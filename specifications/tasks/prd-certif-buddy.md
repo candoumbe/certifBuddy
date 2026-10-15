@@ -102,4 +102,6 @@ La [recette](../05-recette-et-livraison.md) détaille les preuves attendues. Les
 
 Plus de contradiction majeure de périmètre après les clarifications. Restent à décider par le porteur pendant les étapes concernées : corpus d'exemples, modèle/région/budget Azure, paramètres de révision et durées de conservation. Les hypothèses de détail sont explicites dans le [registre](../06-decisions-et-questions.md).
 
-La livraison présente reste documentaire : aucun développement ni déploiement n'est lancé.
+La version 0.1.0 fournit le premier jalon local du catalogue de démonstration.
+Elle ne constitue pas encore le socle de partage décrit dans la recette et
+n'inclut ni authentification Entra ID ni déploiement Azure.
