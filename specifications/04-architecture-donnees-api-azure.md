@@ -33,6 +33,24 @@ Le portail et l'assistant utilisent une API .NET dans Azure qui applique audienc
 
 .NET/Azure obligatoires, React souhaité `[Validated]`. Les recommandations ne sont pas des packages déjà installés ou une architecture déjà testée.
 
+### Organisation du POC local
+
+Le POC exécutable suit une architecture en couches DDD, sans prétendre
+implémenter les fonctionnalités Azure cibles :
+
+- `CertifBuddy.Domain` contient le modèle de certification.
+- `CertifBuddy.Application` porte la recherche du catalogue et son abstraction
+  de dépôt.
+- `CertifBuddy.Infrastructure` fournit le dépôt de démonstration en mémoire.
+- `CertifBuddy.Api` compose ces dépendances et expose les routes HTTP.
+- Le portail regroupe page, client API, types, traductions et styles de
+  catalogue sous `src/CertifBuddy.Portal/src/features/catalog`.
+
+L’AppHost Aspire démarre l’API et le serveur Vite en local. L’URL de l’API est
+fournie au proxy Vite par une référence d’endpoint Aspire ; les ports du portail
+sont attribués à l’exécution. Cette topologie n’ajoute ni base de données, ni
+abonnement Azure, ni ressource cloud.
+
 ### Topologie Azure minimale
 
 1. App Service : API + fichiers statiques React + traitement de fond. Configurer le maintien d'activité nécessaire au traitement ; **ne pas supposer qu'un timer en mémoire survit à un recyclage**.

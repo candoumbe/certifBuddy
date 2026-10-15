@@ -1,4 +1,4 @@
-namespace CertifBuddy.Api.Catalog;
+namespace CertifBuddy.Domain.Certifications;
 
 public sealed record Certification(
     string Id,

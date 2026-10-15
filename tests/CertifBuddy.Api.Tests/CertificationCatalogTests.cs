@@ -1,10 +1,11 @@
-using CertifBuddy.Api.Catalog;
+using CertifBuddy.Application.Catalog;
+using CertifBuddy.Infrastructure.Catalog;
 
 namespace CertifBuddy.Api.Tests;
 
 public sealed class CertificationCatalogTests
 {
-    private readonly CertificationCatalog _catalog = new();
+    private readonly CertificationCatalog _catalog = new(new InMemoryCertificationRepository());
 
     [Fact]
     public void SearchWithoutFiltersReturnsTheEntireCatalogInStableOrder()

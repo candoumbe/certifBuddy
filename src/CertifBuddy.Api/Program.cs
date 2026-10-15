@@ -1,6 +1,8 @@
-using CertifBuddy.Api.Catalog;
+using CertifBuddy.Application.Catalog;
+using CertifBuddy.Infrastructure.Catalog;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<ICertificationRepository, InMemoryCertificationRepository>();
 builder.Services.AddSingleton<CertificationCatalog>();
 
 var app = builder.Build();

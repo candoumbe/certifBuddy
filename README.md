@@ -14,19 +14,37 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 - .NET SDK 10
 - Node.js 22.12 ou version ultérieure
 - npm
+- Aspire CLI
 
-## Démarrage local
+## Démarrage avec Aspire
 
-Dans un premier terminal, à la racine du dépôt :
+Depuis la racine du dépôt :
+
+```powershell
+aspire start
+aspire wait api
+aspire wait portal
+```
+
+Aspire démarre l’API et le portail Vite, puis affiche l’adresse du dashboard.
+Les URL des ressources sont visibles dans le dashboard ou avec
+`aspire describe`. Le portail reçoit automatiquement l’URL de l’API pour son
+proxy `/api`.
+
+Arrêter l’application avec :
+
+```powershell
+aspire stop
+```
+
+## Démarrage manuel
+
+L’API et Vite peuvent toujours être lancés séparément. Dans deux terminaux,
+depuis la racine du dépôt :
 
 ```powershell
 dotnet run --project src\CertifBuddy.Api\CertifBuddy.Api.csproj --launch-profile http
 ```
-
-L’API est disponible sur `http://localhost:5198`. Vérifier son état avec
-`http://localhost:5198/api/health`.
-
-Dans un second terminal :
 
 ```powershell
 Set-Location src\CertifBuddy.Portal
@@ -34,8 +52,9 @@ npm install
 npm run dev
 ```
 
-Ouvrir l’adresse locale affichée par Vite. Le serveur de développement relaie
-les appels `/api` vers l’API sur le port 5198.
+En mode manuel, l’API écoute sur `http://localhost:5198` et le proxy Vite
+utilise cette adresse par défaut. L’API expose son état sur
+`http://localhost:5198/api/health`.
 
 ## Vérification
 
@@ -61,6 +80,18 @@ npm run lint
 Les filtres API acceptent `search`, `provider`, `language` (`fr` ou `en`) et
 `status` (`active` ou `outdated`). Les valeurs de langue ou de statut inconnues
 sont rejetées avec une erreur HTTP 400.
+
+## Organisation du code
+
+- Backend en couches DDD : `CertifBuddy.Domain` porte le modèle,
+  `CertifBuddy.Application` les cas d’usage et abstractions,
+  `CertifBuddy.Infrastructure` le catalogue en mémoire et
+  `CertifBuddy.Api` les routes HTTP et la composition.
+- Frontend feature-first : la fonctionnalité catalogue, son API, ses types,
+  traductions, styles et page sont regroupés sous
+  `src\CertifBuddy.Portal\src\features\catalog`.
+- `apphost.cs` orchestre l’API et Vite pour le développement local. Aucune
+  base de données ni ressource cloud n’est nécessaire à ce stade.
 
 ## Suite envisagée
 

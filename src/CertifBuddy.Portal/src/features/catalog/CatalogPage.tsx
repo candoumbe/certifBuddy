@@ -1,119 +1,10 @@
 import { useEffect, useState } from 'react'
-import './App.css'
-
-type Locale = 'fr' | 'en'
-type ContentLanguage = '' | 'fr' | 'en'
-type CertificationStatus = 'active' | 'outdated'
-
-interface Certification {
-  id: string
-  provider: string
-  code: string
-  title: string
-  versionLabel: string
-  language: 'fr' | 'en'
-  status: CertificationStatus
-}
-
-const translations = {
-  fr: {
-    brand: 'CERTIF BUDDY',
-    navCatalog: 'Catalogue',
-    navLibrary: 'Mes cartes',
-    navProgress: 'Progression',
-    heroEyebrow: 'Votre prochaine étape commence ici',
-    heroTitle: 'Préparez vos certifications',
-    heroDescription:
-      'Retrouvez les certifications qui vous intéressent et, bientôt, les ressources partagées par votre communauté.',
-    demoNotice:
-      'Aperçu local — données de démonstration. Le partage, la connexion et les ressources réelles ne sont pas encore activés.',
-    searchLabel: 'Rechercher',
-    searchPlaceholder: 'Nom, organisme ou code…',
-    providerLabel: 'Organisme',
-    allProviders: 'Tous les organismes',
-    contentLanguageLabel: 'Langue du contenu',
-    allLanguages: 'Toutes les langues',
-    french: 'Français',
-    english: 'Anglais',
-    statusLabel: 'Statut',
-    allStatuses: 'Tous les statuts',
-    active: 'Actuelle',
-    outdated: 'À vérifier',
-    resultsSingular: 'certification',
-    resultsPlural: 'certifications',
-    loading: 'Chargement du catalogue…',
-    loadError: 'Le catalogue est indisponible. Vérifiez que l’API est démarrée, puis réessayez.',
-    retry: 'Réessayer',
-    emptyTitle: 'Aucun résultat',
-    emptyDescription: 'Modifiez votre recherche ou vos filtres pour voir d’autres certifications.',
-    itemLanguage: 'Contenu',
-    version: 'Version',
-    cardAction: 'Bientôt disponible',
-    nextTitle: 'Un espace de préparation, pas à pas',
-    nextDescription:
-      'La première étape pose les bases du catalogue. Le partage de ressources, la création de cartes et les révisions arriveront dans les prochaines versions.',
-    footer: 'Conçu pour apprendre à votre rythme.',
-    languageButton: 'Passer en anglais',
-  },
-  en: {
-    brand: 'CERTIF BUDDY',
-    navCatalog: 'Catalog',
-    navLibrary: 'My flashcards',
-    navProgress: 'Progress',
-    heroEyebrow: 'Your next step starts here',
-    heroTitle: 'Prepare for your certifications',
-    heroDescription:
-      'Find certifications that matter to you and, soon, learning resources shared by your community.',
-    demoNotice:
-      'Local preview — demonstration data. Sign-in, sharing and real resources are not enabled yet.',
-    searchLabel: 'Search',
-    searchPlaceholder: 'Name, provider or code…',
-    providerLabel: 'Provider',
-    allProviders: 'All providers',
-    contentLanguageLabel: 'Content language',
-    allLanguages: 'All languages',
-    french: 'French',
-    english: 'English',
-    statusLabel: 'Status',
-    allStatuses: 'All statuses',
-    active: 'Current',
-    outdated: 'Review needed',
-    resultsSingular: 'certification',
-    resultsPlural: 'certifications',
-    loading: 'Loading catalog…',
-    loadError: 'The catalog is unavailable. Check that the API is running, then try again.',
-    retry: 'Try again',
-    emptyTitle: 'No results',
-    emptyDescription: 'Change your search or filters to see other certifications.',
-    itemLanguage: 'Content',
-    version: 'Version',
-    cardAction: 'Coming soon',
-    nextTitle: 'A learning space, one step at a time',
-    nextDescription:
-      'This first step lays the foundation for the catalog. Resource sharing, flashcard creation and reviews will follow in future versions.',
-    footer: 'Built for learning at your own pace.',
-    languageButton: 'Passer en français',
-  },
-} satisfies Record<Locale, Record<string, string>>
+import { fetchCertifications } from './api'
+import { translations } from './translations'
+import type { Certification, CertificationStatus, ContentLanguage, Locale } from './types'
+import './CatalogPage.css'
 
 const providers = ['AWS', 'Microsoft', 'PeopleCert']
-
-function isCertification(value: unknown): value is Certification {
-  if (typeof value !== 'object' || value === null) {
-    return false
-  }
-
-  const item = value as Record<string, unknown>
-  return (
-    typeof item.id === 'string' &&
-    typeof item.provider === 'string' &&
-    typeof item.code === 'string' &&
-    typeof item.title === 'string' &&
-    typeof item.versionLabel === 'string' &&
-    (item.language === 'fr' || item.language === 'en') &&
-    (item.status === 'active' || item.status === 'outdated')
-  )
-}
 
 function getInitialLocale(): Locale {
   return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
@@ -124,7 +15,7 @@ function App() {
   const [search, setSearch] = useState('')
   const [provider, setProvider] = useState('')
   const [contentLanguage, setContentLanguage] = useState<ContentLanguage>('')
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState<'' | CertificationStatus>('')
   const [certifications, setCertifications] = useState<Certification[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
@@ -137,32 +28,17 @@ function App() {
 
   useEffect(() => {
     const controller = new AbortController()
-    const parameters = new URLSearchParams()
-
-    if (search.trim()) parameters.set('search', search.trim())
-    if (provider) parameters.set('provider', provider)
-    if (contentLanguage) parameters.set('language', contentLanguage)
-    if (status) parameters.set('status', status)
 
     async function loadCatalog() {
       setIsLoading(true)
       setHasError(false)
 
       try {
-        const response = await fetch(`/api/certifications?${parameters.toString()}`, {
-          signal: controller.signal,
-        })
-
-        if (!response.ok) {
-          throw new Error(`Catalog request failed with status ${response.status}`)
-        }
-
-        const payload: unknown = await response.json()
-        if (!Array.isArray(payload) || !payload.every(isCertification)) {
-          throw new Error('Catalog response does not match the expected format')
-        }
-
-        setCertifications(payload)
+        const results = await fetchCertifications(
+          { search, provider, language: contentLanguage, status },
+          controller.signal,
+        )
+        setCertifications(results)
       } catch (error) {
         if (controller.signal.aborted) return
 
@@ -300,7 +176,10 @@ function App() {
 
             <label className="filter-field">
               <span>{copy.statusLabel}</span>
-              <select value={status} onChange={(event) => setStatus(event.target.value)}>
+              <select
+                value={status}
+                onChange={(event) => setStatus(event.target.value as '' | CertificationStatus)}
+              >
                 <option value="">{copy.allStatuses}</option>
                 <option value="active">{copy.active}</option>
                 <option value="outdated">{copy.outdated}</option>

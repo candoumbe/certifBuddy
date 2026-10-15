@@ -1,24 +1,16 @@
-namespace CertifBuddy.Api.Catalog;
+using CertifBuddy.Domain.Certifications;
 
-public sealed class CertificationCatalog
+namespace CertifBuddy.Application.Catalog;
+
+public sealed class CertificationCatalog(ICertificationRepository repository)
 {
-    private static readonly Certification[] Certifications =
-    [
-        new("cert-az900", "Microsoft", "AZ-900", "Azure Fundamentals", "2025", "en", "active"),
-        new("cert-az104", "Microsoft", "AZ-104", "Azure Administrator Associate", "2025", "en", "active"),
-        new("cert-az204", "Microsoft", "AZ-204", "Azure Developer Associate", "2025", "en", "active"),
-        new("cert-az305", "Microsoft", "AZ-305", "Azure Solutions Architect Expert", "2025", "en", "active"),
-        new("cert-saa-c03", "AWS", "SAA-C03", "Solutions Architect - Associate", "2025", "en", "active"),
-        new("cert-itil4", "PeopleCert", "ITIL-4-FND", "ITIL 4 Foundation", "2024", "fr", "outdated")
-    ];
-
     public IReadOnlyList<Certification> Search(
         string? search,
         string? provider,
         string? language,
         string? status)
     {
-        IEnumerable<Certification> results = Certifications;
+        IEnumerable<Certification> results = repository.GetAll();
 
         if (!string.IsNullOrWhiteSpace(search))
         {
