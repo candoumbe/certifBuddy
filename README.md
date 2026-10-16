@@ -7,7 +7,7 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 > mémoire. L’API propose un profil et une bibliothèque personnelle de paquets de
 > cartes, persistés en SQLite pour le développement. L’authentification Entra
 > ID, le partage, les fichiers, les likes, la persistance Azure, les conversions
-> depuis des documents et l’assistant Windows ne sont pas encore implémentés.
+> PDF/DOCX avec IA et l’assistant Windows ne sont pas encore implémentés.
 > Cette version ne doit pas être utilisée pour partager de vraies ressources.
 
 ## Prérequis
@@ -80,6 +80,11 @@ npm run lint
 - Profil local et bibliothèque personnelle : import JSON v1, liste/lecture,
   confirmation explicite des cartes, export JSON v1 des paquets confirmés et
   suppression du paquet.
+- Import structuré CSV UTF-8 et XLSX : aperçu des colonnes et des premières
+  lignes, sélection du séparateur/feuille/ligne d’en-tête, mapping Basic/QCM,
+  diagnostics par ligne et création atomique d’un brouillon sans approbation
+  automatique. Les formules XLSX doivent être remplacées par leurs valeurs ;
+  elles ne sont jamais exécutées.
 
 Les filtres API acceptent `search`, `provider`, `language` (`fr` ou `en`) et
 `status` (`active` ou `outdated`). Les valeurs de langue ou de statut inconnues
@@ -92,7 +97,9 @@ HTTP 401 tant que l’authentification n’est pas intégrée. La base SQLite es
 créée dans le répertoire de l’API sous `certifbuddy-userdata.db` (ou configurée
 via `ConnectionStrings:UserData`) et n’est pas destinée à la production.
 
-La bibliothèque personnelle expose `POST /api/me/decks/import`,
+La bibliothèque personnelle expose `POST /api/me/decks/import` (JSON v1),
+`POST /api/me/decks/import/tabular/preview` et
+`POST /api/me/decks/import/tabular` (CSV/XLSX multipart),
 `GET /api/me/decks`, `GET /api/me/decks/{id}`,
 `POST /api/me/decks/{id}/confirm`, `GET /api/me/decks/{id}/export` et
 `DELETE /api/me/decks/{id}`. L’import JSON est limité à 20 Mio et suit le
@@ -106,6 +113,19 @@ explicitement ; au moins une carte complète et approuvée doit rester incluse.
 L’export ne contient que les cartes incluses d’un paquet confirmé, sans identité,
 IDs de cartes, ni progression. Il renvoie directement le JSON ; les exports
 persistants et asynchrones ne sont pas encore implémentés.
+
+Pour les imports tabulaires, envoyer le fichier dans le champ multipart `file`.
+L’aperçu et l’import acceptent aussi `delimiter` (CSV : `,`, `;`, tabulation ou
+`|`), `headerRowNumber` (à partir de 1) et `sheetName` (XLSX). L’import requiert
+`title` et un champ `mapping` contenant un objet JSON avec des index de colonnes
+à base zéro (`frontColumnIndex`, `backColumnIndex`, `typeColumnIndex`,
+`choicesColumnIndex`, `correctChoiceIdsColumnIndex`, `explanationColumnIndex`,
+`languageColumnIndex`, `tagsColumnIndex`) et `defaultLanguage` (`fr` ou `en`).
+Les cellules `choices`, `correctChoiceIds` et `tags` doivent contenir des
+tableaux JSON. Les fichiers sont limités à 20 Mio, 2 000 lignes candidates et
+1 024 colonnes ; les XLSX sont également limités à 100 Mio décompressés et
+5 000 entrées d’archive. Une erreur sur une ligne rejette l’import entier ;
+aucun paquet partiel n’est persisté.
 
 ## Organisation du code
 

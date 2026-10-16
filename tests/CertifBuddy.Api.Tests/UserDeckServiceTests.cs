@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using CertifBuddy.Application.UserCollections;
 using CertifBuddy.Domain.UserCollections;
@@ -107,6 +108,33 @@ public sealed class UserDeckServiceTests
             ValidDocument.Replace("\"schemaVersion\": 1", "\"schemaVersion\": 99", StringComparison.Ordinal));
 
         Assert.False(result.IsValid);
+        Assert.Empty(await service.ListAsync("user-a", default));
+    }
+
+    [Fact]
+    public async Task UserDeckServiceDoesNotPersistPartialTabularImport()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var options = CreateOptions(connection);
+
+        await using var context = new UserDataContext(options);
+        await context.Database.MigrateAsync();
+        var service = CreateService(context);
+        await using var stream = new MemoryStream(Encoding.UTF8.GetBytes(
+            "Question,Answer\nValid question,Valid answer\nMissing answer,\n"));
+
+        var result = await service.ImportTabularAsync(
+            stream,
+            "cards.csv",
+            "user-a",
+            "Imported cards",
+            new TabularImportOptions(','),
+            new TabularDeckColumnMapping(0, 1, null, null, null, null, null, null, "en"),
+            default);
+
+        Assert.False(result.IsValid);
+        Assert.Null(result.Deck);
         Assert.Empty(await service.ListAsync("user-a", default));
     }
 
@@ -256,6 +284,9 @@ public sealed class UserDeckServiceTests
     private static UserDeckService CreateService(UserDataContext context) =>
         new(
             new DeckJsonV1Parser(new FixedTimeProvider(Now)),
+            new TabularDeckImportService(
+                new TabularSourceReader(),
+                new DeckJsonV1Parser(new FixedTimeProvider(Now))),
             new SqlPersonalDeckRepository(context),
             new FixedTimeProvider(Now));
 

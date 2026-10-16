@@ -62,6 +62,55 @@ Content-Type: application/json
 
 ###
 
+POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/import/tabular/preview
+X-Demo-User-ID: demo-user-a
+Content-Type: multipart/form-data; boundary=CertifBuddyBoundary
+
+--CertifBuddyBoundary
+Content-Disposition: form-data; name="delimiter"
+
+,
+--CertifBuddyBoundary
+Content-Disposition: form-data; name="headerRowNumber"
+
+1
+--CertifBuddyBoundary
+Content-Disposition: form-data; name="file"; filename="cards.csv"
+Content-Type: text/csv
+
+Question,Answer,Language
+What is an availability zone?,A physically separate location.,en
+--CertifBuddyBoundary--
+
+###
+
+POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/import/tabular
+X-Demo-User-ID: demo-user-a
+Content-Type: multipart/form-data; boundary=CertifBuddyBoundary
+
+--CertifBuddyBoundary
+Content-Disposition: form-data; name="title"
+
+Cloud fundamentals
+--CertifBuddyBoundary
+Content-Disposition: form-data; name="delimiter"
+
+,
+--CertifBuddyBoundary
+Content-Disposition: form-data; name="mapping"
+Content-Type: application/json
+
+{"frontColumnIndex":0,"backColumnIndex":1,"typeColumnIndex":null,"choicesColumnIndex":null,"correctChoiceIdsColumnIndex":null,"explanationColumnIndex":null,"languageColumnIndex":2,"tagsColumnIndex":null,"defaultLanguage":"en"}
+--CertifBuddyBoundary
+Content-Disposition: form-data; name="file"; filename="cards.csv"
+Content-Type: text/csv
+
+Question,Answer,Language
+What is an availability zone?,A physically separate location.,en
+--CertifBuddyBoundary--
+
+###
+
 GET {{CertifBuddy.Api_HostAddress}}/api/me/decks
 X-Demo-User-ID: demo-user-a
 Accept: application/json

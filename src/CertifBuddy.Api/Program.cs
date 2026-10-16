@@ -22,6 +22,8 @@ builder.Services.AddScoped<IUserProfileRepository, SqlUserProfileRepository>();
 builder.Services.AddScoped<UserProfileService>();
 builder.Services.AddScoped<IPersonalDeckRepository, SqlPersonalDeckRepository>();
 builder.Services.AddScoped<DeckJsonV1Parser>();
+builder.Services.AddScoped<TabularSourceReader>();
+builder.Services.AddScoped<TabularDeckImportService>();
 builder.Services.AddScoped<UserDeckService>();
 
 if (builder.Environment.IsDevelopment())

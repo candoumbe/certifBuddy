@@ -5,9 +5,42 @@ namespace CertifBuddy.Application.UserCollections;
 
 public sealed class UserDeckService(
     DeckJsonV1Parser parser,
+    TabularDeckImportService tabularImportService,
     IPersonalDeckRepository repository,
     TimeProvider timeProvider)
 {
+    public Task<TabularDeckPreview> PreviewTabularAsync(
+        Stream stream,
+        string fileName,
+        TabularImportOptions options,
+        CancellationToken cancellationToken) =>
+        Task.FromResult(tabularImportService.Preview(stream, fileName, options, cancellationToken));
+
+    public async Task<TabularDeckImportResult> ImportTabularAsync(
+        Stream stream,
+        string fileName,
+        string ownerId,
+        string title,
+        TabularImportOptions options,
+        TabularDeckColumnMapping mapping,
+        CancellationToken cancellationToken)
+    {
+        var result = tabularImportService.Import(
+            stream,
+            fileName,
+            ownerId,
+            title,
+            options,
+            mapping,
+            cancellationToken);
+        if (result.Deck is not null)
+        {
+            await repository.AddAsync(result.Deck, cancellationToken);
+        }
+
+        return result;
+    }
+
     public async Task<DeckImportResult> ImportAsync(
         JsonElement root,
         string ownerId,
