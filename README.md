@@ -4,10 +4,11 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 (français/anglais), servi par une API ASP.NET Core et un portail React.
 
 > **Périmètre actuel :** les certifications sont des données d’exemple en
-> mémoire. L’authentification Entra ID, les comptes, le partage, les fichiers,
-> les likes, la persistance Azure, la conversion en cartes et l’assistant
-> Windows ne sont pas encore implémentés. Cette version ne doit pas être
-> utilisée pour partager de vraies ressources.
+> mémoire. L’API propose un profil et une bibliothèque personnelle de paquets de
+> cartes, persistés en SQLite pour le développement. L’authentification Entra
+> ID, le partage, les fichiers, les likes, la persistance Azure, les conversions
+> depuis des documents et l’assistant Windows ne sont pas encore implémentés.
+> Cette version ne doit pas être utilisée pour partager de vraies ressources.
 
 ## Prérequis
 
@@ -76,10 +77,35 @@ npm run lint
   navigateur.
 - États de chargement, d’erreur avec nouvelle tentative et de recherche vide.
 - API `GET /api/certifications` et `GET /api/health`.
+- Profil local et bibliothèque personnelle : import JSON v1, liste/lecture,
+  confirmation explicite des cartes, export JSON v1 des paquets confirmés et
+  suppression du paquet.
 
 Les filtres API acceptent `search`, `provider`, `language` (`fr` ou `en`) et
 `status` (`active` ou `outdated`). Les valeurs de langue ou de statut inconnues
 sont rejetées avec une erreur HTTP 400.
+
+En environnement `Development`, `GET` et `PUT /api/me/profile` utilisent
+l’en-tête temporaire `X-Demo-User-ID` pour isoler les profils de test. Cet
+en-tête est ignoré hors développement ; les routes personnelles répondent alors
+HTTP 401 tant que l’authentification n’est pas intégrée. La base SQLite est
+créée dans le répertoire de l’API sous `certifbuddy-userdata.db` (ou configurée
+via `ConnectionStrings:UserData`) et n’est pas destinée à la production.
+
+La bibliothèque personnelle expose `POST /api/me/decks/import`,
+`GET /api/me/decks`, `GET /api/me/decks/{id}`,
+`POST /api/me/decks/{id}/confirm`, `GET /api/me/decks/{id}/export` et
+`DELETE /api/me/decks/{id}`. L’import JSON est limité à 20 Mio et suit le
+contrat strict `certif-buddy` v1 décrit dans
+[`specifications/02-conversion-flashcards.md`](./specifications/02-conversion-flashcards.md) :
+propriétés inconnues ou répétées refusées, 1 à 2 000 cartes, Basic/QCM,
+langue, tags et provenance validés. Les identifiants de cartes sont générés par
+le serveur ; une importation crée toujours un brouillon dont les cartes ne sont
+pas approuvées. La confirmation reçoit les IDs des cartes approuvées et exclues
+explicitement ; au moins une carte complète et approuvée doit rester incluse.
+L’export ne contient que les cartes incluses d’un paquet confirmé, sans identité,
+IDs de cartes, ni progression. Il renvoie directement le JSON ; les exports
+persistants et asynchrones ne sont pas encore implémentés.
 
 ## Organisation du code
 
@@ -101,3 +127,16 @@ Azure et le choix d’un budget seront nécessaires avant tout déploiement ou
 utilisation de services payants.
 
 Le cadrage produit et les critères détaillés sont dans [specifications](./specifications/README.md).
+
+## Infrastructure et livraison Azure
+
+Le socle Bicep et le pipeline GitHub Actions sont décrits dans
+[infra/README.md](./infra/README.md). Les PR vérifient les tests .NET, le lint
+et le build du portail, ainsi que la compilation Bicep. Après fusion sur
+`main`, le pipeline déploie automatiquement vers Azure App Service après un
+`what-if`. Configure les SKU, la région et l'identité OIDC de l'environnement
+GitHub `production` après avoir fixé le budget.
+
+Le workflow n'a pas été lancé contre Azure. Le POC utilise toujours des
+données en mémoire ; SQL et Blob Storage sont des fondations non encore
+consommées par l'application.
