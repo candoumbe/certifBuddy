@@ -1,0 +1,204 @@
+name: CI and Azure deployment
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: certif-buddy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Build and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: src/CertifBuddy.Portal/package-lock.json
+
+      - name: Test .NET API
+        run: dotnet test tests/CertifBuddy.Api.Tests/CertifBuddy.Api.Tests.csproj --configuration Release
+
+      - name: Build deployable API
+        run: dotnet build src/CertifBuddy.Api/CertifBuddy.Api.csproj --configuration Release
+
+      - name: Install portal dependencies
+        run: npm ci --prefix src/CertifBuddy.Portal
+
+      - name: Lint portal
+        run: npm run lint --prefix src/CertifBuddy.Portal
+
+      - name: Build portal
+        run: npm run build --prefix src/CertifBuddy.Portal
+
+      - name: Compile Bicep templates
+        run: |
+          az version
+          az bicep install
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  deploy:
+    name: Deploy to Azure
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: certif-buddy-production
+      cancel-in-progress: false
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      APP_SERVICE_PLAN_SKU_NAME: ${{ vars.APP_SERVICE_PLAN_SKU_NAME }}
+      APP_SERVICE_PLAN_SKU_TIER: ${{ vars.APP_SERVICE_PLAN_SKU_TIER }}
+      SQL_SKU_NAME: ${{ vars.SQL_SKU_NAME }}
+      SQL_SKU_TIER: ${{ vars.SQL_SKU_TIER }}
+      SQL_CAPACITY: ${{ vars.SQL_CAPACITY }}
+      SQL_ADMIN_LOGIN: ${{ vars.SQL_ADMIN_LOGIN }}
+      SQL_ADMIN_OBJECT_ID: ${{ vars.SQL_ADMIN_OBJECT_ID }}
+      STORAGE_SKU_NAME: ${{ vars.STORAGE_SKU_NAME }}
+      RESOURCE_OWNER: ${{ vars.RESOURCE_OWNER }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: src/CertifBuddy.Portal/package-lock.json
+
+      - name: Build deployable API and portal
+        shell: bash
+        run: |
+          set -euo pipefail
+          publish_dir="$RUNNER_TEMP/certif-buddy-publish"
+          dotnet publish src/CertifBuddy.Api/CertifBuddy.Api.csproj \
+            --configuration Release \
+            --output "$publish_dir"
+          npm ci --prefix src/CertifBuddy.Portal
+          npm run build --prefix src/CertifBuddy.Portal
+          mkdir -p "$publish_dir/wwwroot"
+          cp -a src/CertifBuddy.Portal/dist/. "$publish_dir/wwwroot/"
+          (cd "$publish_dir" && zip -qr "$RUNNER_TEMP/certif-buddy.zip" .)
+
+      - name: Check deployment configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_vars=(
+            AZURE_CLIENT_ID
+            AZURE_TENANT_ID
+            AZURE_SUBSCRIPTION_ID
+            AZURE_RESOURCE_GROUP
+            AZURE_LOCATION
+            APP_SERVICE_PLAN_SKU_NAME
+            APP_SERVICE_PLAN_SKU_TIER
+            SQL_SKU_NAME
+            SQL_SKU_TIER
+            SQL_CAPACITY
+            SQL_ADMIN_LOGIN
+            SQL_ADMIN_OBJECT_ID
+            STORAGE_SKU_NAME
+            RESOURCE_OWNER
+          )
+          for variable_name in "${required_vars[@]}"; do
+            if [[ -z "${!variable_name:-}" ]]; then
+              echo "::error::Configure the production environment variable $variable_name before deploying."
+              exit 1
+            fi
+          done
+
+      - name: Sign in to Azure with federated credentials
+        uses: azure/login@v2
+        with:
+          client-id: ${{ env.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.AZURE_TENANT_ID }}
+          subscription-id: ${{ env.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Preview infrastructure changes
+        run: |
+          az deployment group what-if \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "certif-buddy-${GITHUB_RUN_ID}" \
+            --template-file infra/main.bicep \
+            --parameters \
+              location="$AZURE_LOCATION" \
+              environmentName=production \
+              appServicePlanSkuName="$APP_SERVICE_PLAN_SKU_NAME" \
+              appServicePlanSkuTier="$APP_SERVICE_PLAN_SKU_TIER" \
+              sqlSkuName="$SQL_SKU_NAME" \
+              sqlSkuTier="$SQL_SKU_TIER" \
+              sqlCapacity="$SQL_CAPACITY" \
+              sqlAdminLogin="$SQL_ADMIN_LOGIN" \
+              sqlAdminObjectId="$SQL_ADMIN_OBJECT_ID" \
+              sqlAdminTenantId="$AZURE_TENANT_ID" \
+              storageSkuName="$STORAGE_SKU_NAME" \
+              ownerTag="$RESOURCE_OWNER"
+
+      - name: Apply infrastructure
+        id: infrastructure
+        run: |
+          app_service_name=$(az deployment group create \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "certif-buddy-${GITHUB_RUN_ID}" \
+            --template-file infra/main.bicep \
+            --parameters \
+              location="$AZURE_LOCATION" \
+              environmentName=production \
+              appServicePlanSkuName="$APP_SERVICE_PLAN_SKU_NAME" \
+              appServicePlanSkuTier="$APP_SERVICE_PLAN_SKU_TIER" \
+              sqlSkuName="$SQL_SKU_NAME" \
+              sqlSkuTier="$SQL_SKU_TIER" \
+              sqlCapacity="$SQL_CAPACITY" \
+              sqlAdminLogin="$SQL_ADMIN_LOGIN" \
+              sqlAdminObjectId="$SQL_ADMIN_OBJECT_ID" \
+              sqlAdminTenantId="$AZURE_TENANT_ID" \
+              storageSkuName="$STORAGE_SKU_NAME" \
+              ownerTag="$RESOURCE_OWNER" \
+            --query 'properties.outputs.appServiceName.value' \
+            --output tsv)
+          echo "app_service_name=$app_service_name" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy application package
+        env:
+          APP_SERVICE_NAME: ${{ steps.infrastructure.outputs.app_service_name }}
+        run: |
+          az webapp deploy \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$APP_SERVICE_NAME" \
+            --src-path "$RUNNER_TEMP/certif-buddy.zip" \
+            --type zip
