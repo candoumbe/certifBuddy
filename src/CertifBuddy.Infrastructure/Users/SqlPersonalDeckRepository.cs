@@ -22,10 +22,10 @@ public sealed class SqlPersonalDeckRepository(UserDataContext context) : IPerson
         var records = await context.PersonalDecks
             .AsNoTracking()
             .Where(deck => deck.OwnerId == ownerId)
-            .OrderByDescending(deck => deck.UpdatedAtUtc)
             .ToListAsync(cancellationToken);
 
         return records
+            .OrderByDescending(deck => deck.UpdatedAtUtc)
             .Select(deck => new PersonalDeckSummary(
                 deck.Id,
                 deck.Title,
