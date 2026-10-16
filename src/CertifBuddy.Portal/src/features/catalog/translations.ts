@@ -6,12 +6,6 @@ export const translations = {
     navCatalog: 'Catalogue',
     navLibrary: 'Mes cartes',
     navProgress: 'Progression',
-    heroEyebrow: 'Votre prochaine étape commence ici',
-    heroTitle: 'Préparez vos certifications',
-    heroDescription:
-      'Retrouvez les certifications qui vous intéressent et, bientôt, les ressources partagées par votre communauté.',
-    demoNotice:
-      'Aperçu local — données de démonstration. Le partage, la connexion et les ressources réelles ne sont pas encore activés.',
     searchLabel: 'Rechercher',
     searchPlaceholder: 'Nom, organisme ou code…',
     providerLabel: 'Organisme',
@@ -45,12 +39,6 @@ export const translations = {
     navCatalog: 'Catalog',
     navLibrary: 'My flashcards',
     navProgress: 'Progress',
-    heroEyebrow: 'Your next step starts here',
-    heroTitle: 'Prepare for your certifications',
-    heroDescription:
-      'Find certifications that matter to you and, soon, learning resources shared by your community.',
-    demoNotice:
-      'Local preview — demonstration data. Sign-in, sharing and real resources are not enabled yet.',
     searchLabel: 'Search',
     searchPlaceholder: 'Name, provider or code…',
     providerLabel: 'Provider',

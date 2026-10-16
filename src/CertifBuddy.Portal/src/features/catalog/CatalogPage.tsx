@@ -92,34 +92,6 @@ function App() {
       </header>
 
       <main>
-        <section className="hero" aria-labelledby="page-title">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="eyebrow-dot" aria-hidden="true" />
-              {copy.heroEyebrow}
-            </p>
-            <h1 id="page-title">{copy.heroTitle}</h1>
-            <p className="hero-description">{copy.heroDescription}</p>
-          </div>
-          <div className="hero-decoration" aria-hidden="true">
-            <span className="decoration-orbit orbit-one" />
-            <span className="decoration-orbit orbit-two" />
-            <span className="decoration-star">✳</span>
-            <span className="decoration-card">
-              <span>AZ</span>
-              <span className="decoration-card-line" />
-              <span className="decoration-card-line short" />
-            </span>
-          </div>
-        </section>
-
-        <div className="demo-notice" role="status">
-          <span className="notice-icon" aria-hidden="true">
-            i
-          </span>
-          <p>{copy.demoNotice}</p>
-        </div>
-
         <section className="catalog-section" id="catalog" aria-labelledby="catalog-title">
           <div className="section-heading">
             <div>
