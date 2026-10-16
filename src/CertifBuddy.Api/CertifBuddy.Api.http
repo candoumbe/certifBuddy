@@ -34,3 +34,40 @@ Content-Type: application/json
   "displayName": "Utilisateur de démonstration",
   "uiLanguage": "fr"
 }
+
+###
+
+POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/import
+X-Demo-User-ID: demo-user-a
+Content-Type: application/json
+
+{
+  "format": "certif-buddy",
+  "schemaVersion": 1,
+  "title": "Cloud fundamentals",
+  "cards": [
+    {
+      "type": "basic",
+      "front": "What is an availability zone?",
+      "back": "A physically separate location.",
+      "choices": [],
+      "correctChoiceIds": [],
+      "explanation": null,
+      "language": "en",
+      "tags": ["cloud"],
+      "provenance": null
+    }
+  ]
+}
+
+###
+
+GET {{CertifBuddy.Api_HostAddress}}/api/me/decks
+X-Demo-User-ID: demo-user-a
+Accept: application/json
+
+###
+
+GET {{CertifBuddy.Api_HostAddress}}/api/me/decks/00000000-0000-0000-0000-000000000000
+X-Demo-User-ID: demo-user-a
+Accept: application/json
