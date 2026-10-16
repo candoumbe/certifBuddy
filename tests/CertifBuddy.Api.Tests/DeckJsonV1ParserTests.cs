@@ -62,25 +62,46 @@ public sealed class DeckJsonV1ParserTests
         Assert.Equal(2_000, maximumResult.Deck!.Cards.Count);
     }
 
+    [Fact]
+    public void DeckJsonV1ParserEnforcesTheDocumentedTitleBoundary()
+    {
+        var titleAtLimit = CreateDocument([BasicCard])
+            .Replace("\"Test deck\"", JsonSerializer.Serialize(new string('t', 200)), StringComparison.Ordinal);
+        var titleOverLimit = CreateDocument([BasicCard])
+            .Replace("\"Test deck\"", JsonSerializer.Serialize(new string('t', 201)), StringComparison.Ordinal);
+
+        Assert.True(Parse(titleAtLimit, "user-a").IsValid);
+        var invalidResult = Parse(titleOverLimit, "user-a");
+        Assert.False(invalidResult.IsValid);
+        Assert.Contains(invalidResult.Errors, error => error.Code == "value_too_long");
+    }
+
     public static TheoryData<InvalidDeck> InvalidDocuments =>
     [
         new("unsupported format", ValidDocument.Replace("\"certif-buddy\"", "\"other\"", StringComparison.Ordinal), "unsupported_format"),
         new("unsupported schema version", ValidDocument.Replace("\"schemaVersion\": 1", "\"schemaVersion\": 2", StringComparison.Ordinal), "unsupported_schema_version"),
+        new("non-object root", "[]", "invalid_type"),
         new("unknown root property", ValidDocument.Replace("\"title\":", "\"unexpected\": true, \"title\":", StringComparison.Ordinal), "unknown_property"),
         new("duplicate root property", ValidDocument.Replace("\"title\": \"Cloud fundamentals\",", "\"title\": \"Cloud fundamentals\", \"title\": \"Duplicate\",", StringComparison.Ordinal), "duplicate_property"),
         new("unknown card property", ValidDocument.Replace("\"type\": \"basic\"", "\"unknown\": true, \"type\": \"basic\"", StringComparison.Ordinal), "unknown_property"),
         new("unsupported card type", ValidDocument.Replace("\"type\": \"basic\"", "\"type\": \"essay\"", StringComparison.Ordinal), "unsupported_card_type"),
+        new("missing title", ValidDocument.Replace("\"title\": \"Cloud fundamentals\",", string.Empty, StringComparison.Ordinal), "required_property"),
         new("empty front", ValidDocument.Replace("\"front\": \"What is an availability zone?\"", "\"front\": \" \"", StringComparison.Ordinal), "required_value"),
         new("basic card without answer", ValidDocument.Replace("\"back\": \"A physically separate location.\"", "\"back\": null", StringComparison.Ordinal), "required_value"),
         new("basic card with choices", ValidDocument.Replace("\"choices\": []", "\"choices\": [{\"id\":\"a\",\"text\":\"Answer\"}]", StringComparison.Ordinal), "invalid_basic_card"),
         new("MCQ with fewer than two choices", CreateDocument([McqCardWithOneChoice]), "too_few_choices"),
+        new("MCQ back must be null", ValidDocument.Replace("\"back\": null", "\"back\": \"Answer\"", StringComparison.Ordinal), "invalid_mcq_back"),
         new("MCQ with unknown correct choice", ValidDocument.Replace("\"correctChoiceIds\": [\"b\"]", "\"correctChoiceIds\": [\"missing\"]", StringComparison.Ordinal), "invalid_correct_choice"),
+        new("duplicate correct choice IDs", ValidDocument.Replace("\"correctChoiceIds\": [\"b\"]", "\"correctChoiceIds\": [\"b\", \"b\"]", StringComparison.Ordinal), "duplicate_correct_choice"),
+        new("empty choice ID", ValidDocument.Replace("\"id\": \"a\", \"text\": \"A region\"", "\"id\": \" \", \"text\": \"A region\"", StringComparison.Ordinal), "required_value"),
         new("duplicate choice IDs", ValidDocument.Replace("{\"id\": \"b\", \"text\": \"A physically separate location\"}", "{\"id\": \"a\", \"text\": \"A physically separate location\"}", StringComparison.Ordinal), "duplicate_choice_id"),
         new("unsupported card language", ValidDocument.Replace("\"language\": \"en\"", "\"language\": \"de\"", StringComparison.Ordinal), "invalid_language"),
         new("invalid tag item", ValidDocument.Replace("\"tags\": [\"cloud\", \"fundamentals\"]", "\"tags\": [null]", StringComparison.Ordinal), "invalid_type"),
         new("invalid provenance origin", ValidDocument.Replace("\"answerOrigin\": \"source\"", "\"answerOrigin\": \"guessed\"", StringComparison.Ordinal), "invalid_answer_origin"),
+        new("unknown provenance property", ValidDocument.Replace("\"answerOrigin\": \"source\"", "\"answerOrigin\": \"source\", \"userId\": \"other-user\"", StringComparison.Ordinal), "unknown_property"),
+        new("missing provenance origin", CreateDocument([McqCardWithMissingAnswerOrigin]), "required_property"),
         new("missing required tags", ValidDocument.Replace("\"tags\": [\"cloud\", \"fundamentals\"],", string.Empty, StringComparison.Ordinal), "required_property"),
-        new("missing required provenance", ValidDocument.Replace("\"provenance\": null", "\"unused\": null", StringComparison.Ordinal), "unknown_property"),
+        new("missing required provenance", ValidDocument.Replace("\"provenance\": null", "\"unused\": null", StringComparison.Ordinal), "required_property"),
         new("empty card collection", CreateDocument([]), "invalid_card_count"),
         new("too many cards", CreateDocument(Enumerable.Repeat(BasicCard, 2_001)), "invalid_card_count")
     ];
@@ -169,6 +190,25 @@ public sealed class DeckJsonV1ParserTests
           "language": "en",
           "tags": [],
           "provenance": null
+        }
+        """;
+
+    private const string McqCardWithMissingAnswerOrigin =
+        """
+        {
+          "type": "mcq",
+          "front": "Question",
+          "back": null,
+          "choices": [{"id": "a", "text": "Answer"}, {"id": "b", "text": "Other"}],
+          "correctChoiceIds": ["a"],
+          "explanation": null,
+          "language": "en",
+          "tags": [],
+          "provenance": {
+            "sourceName": null,
+            "locator": null,
+            "excerpt": null
+          }
         }
         """;
 

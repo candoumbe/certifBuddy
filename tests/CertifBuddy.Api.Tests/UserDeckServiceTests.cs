@@ -55,6 +55,43 @@ public sealed class UserDeckServiceTests
     }
 
     [Fact]
+    public async Task SqlPersonalDeckRepositoryRoundTripsAndDeletesOwnerScopedDecks()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var options = CreateOptions(connection);
+        var deck = CreateDraft("repository-user");
+
+        await using (var context = new UserDataContext(options))
+        {
+            await context.Database.MigrateAsync();
+            var repository = new SqlPersonalDeckRepository(context);
+            await repository.AddAsync(deck, default);
+
+            Assert.Single(await repository.ListByOwnerAsync("repository-user", default));
+            Assert.Empty(await repository.ListByOwnerAsync("other-user", default));
+            Assert.Null(await repository.GetByIdAsync("other-user", deck.Id, default));
+            Assert.NotNull(await repository.GetByIdAsync("repository-user", deck.Id, default));
+        }
+
+        var confirmation = deck.Confirm(deck.Cards.Select(card => card.Id).ToArray(), [], Now);
+        Assert.True(confirmation.Succeeded);
+
+        await using (var context = new UserDataContext(options))
+        {
+            var repository = new SqlPersonalDeckRepository(context);
+            await repository.SaveAsync(deck, default);
+            var persisted = await repository.GetByIdAsync("repository-user", deck.Id, default);
+            Assert.NotNull(persisted);
+            Assert.Equal(PersonalDeckStatus.Confirmed, persisted.Status);
+            Assert.True(persisted.Cards.All(card => card.IsApproved));
+            Assert.False(await repository.DeleteAsync("other-user", deck.Id, default));
+            Assert.True(await repository.DeleteAsync("repository-user", deck.Id, default));
+            Assert.Null(await repository.GetByIdAsync("repository-user", deck.Id, default));
+        }
+    }
+
+    [Fact]
     public async Task UserDeckServiceDoesNotPersistInvalidImport()
     {
         await using var connection = new SqliteConnection("Data Source=:memory:");
@@ -155,6 +192,11 @@ public sealed class UserDeckServiceTests
         Assert.False(missingApproval.Succeeded);
         Assert.Equal("cards_require_approval", missingApproval.ErrorCode);
         Assert.Equal(PersonalDeckStatus.Draft, deck.Status);
+        Assert.All(deck.Cards, card =>
+        {
+            Assert.True(card.IsIncluded);
+            Assert.False(card.IsApproved);
+        });
 
         var unknownCard = deck.Confirm([Guid.NewGuid()], [secondCardId], Now);
         Assert.False(unknownCard.Succeeded);
@@ -168,10 +210,16 @@ public sealed class UserDeckServiceTests
         Assert.False(noIncludedCards.Succeeded);
         Assert.Equal("no_included_cards", noIncludedCards.ErrorCode);
 
-        var confirmed = deck.Confirm([firstCardId], [secondCardId], Now);
-        Assert.True(confirmed.Succeeded);
+        var overlap = deck.Confirm([firstCardId], [firstCardId], Now);
+        Assert.False(overlap.Succeeded);
+        Assert.Equal("invalid_card_selection", overlap.ErrorCode);
 
-        var repeated = deck.Confirm([firstCardId], [secondCardId], Now.AddMinutes(1));
+        var confirmedAt = Now.AddMinutes(2);
+        var confirmed = deck.Confirm([firstCardId, secondCardId], [], confirmedAt);
+        Assert.True(confirmed.Succeeded);
+        Assert.Equal(confirmedAt, deck.UpdatedAtUtc);
+
+        var repeated = deck.Confirm([firstCardId, secondCardId], [], Now.AddMinutes(3));
         Assert.False(repeated.Succeeded);
         Assert.Equal("deck_not_draft", repeated.ErrorCode);
     }
