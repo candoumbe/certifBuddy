@@ -156,7 +156,7 @@ Conversion libre contre fidélité : relecture et bilan d'omissions priment sur 
 
 `[Assumed: verify — porteur, H, à matérialiser en schéma JSON avant import/export]`
 
-Document UTF-8, objet racine : `format: "certif-buddy"`, `schemaVersion: 1`, `title` non vide et `cards` (1–2 000 entrées). Pas d'archive ni binaire intégré.
+Document UTF-8, objet racine : `format: "certif-buddy"`, `schemaVersion: 1`, `title` non vide (1–200 caractères) et `cards` (1–2 000 entrées). Pas d'archive ni binaire intégré.
 
 | Champ de carte | Règle |
 |---|---|

@@ -99,7 +99,7 @@ La bibliothèque personnelle expose `POST /api/me/decks/import`,
 contrat strict `certif-buddy` v1 décrit dans
 [`specifications/02-conversion-flashcards.md`](./specifications/02-conversion-flashcards.md) :
 propriétés inconnues ou répétées refusées, 1 à 2 000 cartes, Basic/QCM,
-langue, tags et provenance validés. Les identifiants de cartes sont générés par
+titre de 1 à 200 caractères, langue, tags et provenance validés. Les identifiants de cartes sont générés par
 le serveur ; une importation crée toujours un brouillon dont les cartes ne sont
 pas approuvées. La confirmation reçoit les IDs des cartes approuvées et exclues
 explicitement ; au moins une carte complète et approuvée doit rester incluse.
@@ -111,8 +111,8 @@ persistants et asynchrones ne sont pas encore implémentés.
 
 - Backend en couches DDD : `CertifBuddy.Domain` porte le modèle,
   `CertifBuddy.Application` les cas d’usage et abstractions,
-  `CertifBuddy.Infrastructure` le catalogue en mémoire et
-  `CertifBuddy.Api` les routes HTTP et la composition.
+  `CertifBuddy.Infrastructure` le catalogue en mémoire et les dépôts SQLite
+  personnels, et `CertifBuddy.Api` les routes HTTP et la composition.
 - Frontend feature-first : la fonctionnalité catalogue, son API, ses types,
   traductions, styles et page sont regroupés sous
   `src\CertifBuddy.Portal\src\features\catalog`.
