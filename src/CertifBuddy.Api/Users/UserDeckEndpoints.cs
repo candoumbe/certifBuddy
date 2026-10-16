@@ -122,6 +122,11 @@ public static class UserDeckEndpoints
             return Results.Unauthorized();
         }
 
+        if (request.ApprovedCardIds is null || request.ExcludedCardIds is null)
+        {
+            return Results.BadRequest(new { code = "invalid_card_selection" });
+        }
+
         var result = await deckService.ConfirmAsync(
             currentUser.UserId,
             deckId,
@@ -199,8 +204,8 @@ public static class UserDeckEndpoints
 
     [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
     public sealed record ConfirmDeckRequest(
-        IReadOnlyList<Guid> ApprovedCardIds,
-        IReadOnlyList<Guid> ExcludedCardIds);
+        IReadOnlyList<Guid>? ApprovedCardIds,
+        IReadOnlyList<Guid>? ExcludedCardIds);
 
     private sealed record DeckSummaryResponse(
         Guid Id,
