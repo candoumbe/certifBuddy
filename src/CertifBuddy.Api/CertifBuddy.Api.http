@@ -71,3 +71,21 @@ Accept: application/json
 GET {{CertifBuddy.Api_HostAddress}}/api/me/decks/00000000-0000-0000-0000-000000000000
 X-Demo-User-ID: demo-user-a
 Accept: application/json
+
+###
+
+# Remplacer l'ID du paquet et des cartes par ceux renvoyés par l'import.
+POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/00000000-0000-0000-0000-000000000000/confirm
+X-Demo-User-ID: demo-user-a
+Content-Type: application/json
+
+{
+  "approvedCardIds": ["00000000-0000-0000-0000-000000000000"],
+  "excludedCardIds": []
+}
+
+###
+
+GET {{CertifBuddy.Api_HostAddress}}/api/me/decks/00000000-0000-0000-0000-000000000000/export
+X-Demo-User-ID: demo-user-a
+Accept: application/json
