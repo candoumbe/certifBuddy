@@ -1,0 +1,231 @@
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using CertifBuddy.Application.UserCollections;
+using CertifBuddy.Application.Users;
+using CertifBuddy.Domain.UserCollections;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CertifBuddy.Api.Users;
+
+public static class UserDeckEndpoints
+{
+    private const long MaximumImportBytes = 20 * 1024 * 1024;
+
+    public static IEndpointRouteBuilder MapUserDeckEndpoints(this IEndpointRouteBuilder endpoints)
+    {
+        var group = endpoints.MapGroup("/api/me");
+        group.MapPost("/decks/import", ImportAsync)
+            .WithMetadata(new RequestSizeLimitAttribute(MaximumImportBytes));
+        group.MapGet("/decks", ListAsync);
+        group.MapGet("/decks/{deckId:guid}", GetAsync);
+        group.MapPost("/decks/{deckId:guid}/confirm", ConfirmAsync);
+        group.MapGet("/decks/{deckId:guid}/export", ExportAsync);
+        group.MapDelete("/decks/{deckId:guid}", DeleteAsync);
+        return endpoints;
+    }
+
+    private static async Task<IResult> ImportAsync(
+        HttpRequest request,
+        ICurrentUser currentUser,
+        UserDeckService deckService,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(currentUser.UserId))
+        {
+            return Results.Unauthorized();
+        }
+
+        if (!HasJsonContentType(request))
+        {
+            return Results.StatusCode(StatusCodes.Status415UnsupportedMediaType);
+        }
+
+        JsonDocument document;
+        try
+        {
+            document = await JsonDocument.ParseAsync(
+                request.Body,
+                new JsonDocumentOptions { MaxDepth = 64 },
+                cancellationToken);
+        }
+        catch (JsonException)
+        {
+            return Results.BadRequest(new
+            {
+                code = "invalid_json",
+                message = "The request body must contain valid JSON."
+            });
+        }
+
+        using (document)
+        {
+            var result = await deckService.ImportAsync(
+                document.RootElement,
+                currentUser.UserId,
+                cancellationToken);
+            if (!result.IsValid)
+            {
+                return Results.BadRequest(new
+                {
+                    code = "invalid_deck",
+                    errors = result.Errors
+                });
+            }
+
+            var deck = result.Deck!;
+            return Results.Created($"/api/me/decks/{deck.Id}", DeckResponse.From(deck));
+        }
+    }
+
+    private static async Task<IResult> ListAsync(
+        ICurrentUser currentUser,
+        UserDeckService deckService,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(currentUser.UserId))
+        {
+            return Results.Unauthorized();
+        }
+
+        var decks = await deckService.ListAsync(currentUser.UserId, cancellationToken);
+        return Results.Ok(decks.Select(DeckSummaryResponse.From));
+    }
+
+    private static async Task<IResult> GetAsync(
+        Guid deckId,
+        ICurrentUser currentUser,
+        UserDeckService deckService,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(currentUser.UserId))
+        {
+            return Results.Unauthorized();
+        }
+
+        var deck = await deckService.GetAsync(currentUser.UserId, deckId, cancellationToken);
+        return deck is null
+            ? Results.NotFound()
+            : Results.Ok(DeckResponse.From(deck));
+    }
+
+    private static async Task<IResult> ConfirmAsync(
+        Guid deckId,
+        [FromBody] ConfirmDeckRequest request,
+        ICurrentUser currentUser,
+        UserDeckService deckService,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(currentUser.UserId))
+        {
+            return Results.Unauthorized();
+        }
+
+        var result = await deckService.ConfirmAsync(
+            currentUser.UserId,
+            deckId,
+            request.ApprovedCardIds,
+            request.ExcludedCardIds,
+            cancellationToken);
+        if (result is null)
+        {
+            return Results.NotFound();
+        }
+
+        if (!result.Succeeded)
+        {
+            var statusCode = result.ErrorCode == "deck_not_draft"
+                ? StatusCodes.Status409Conflict
+                : StatusCodes.Status400BadRequest;
+            return Results.Json(
+                new { code = result.ErrorCode },
+                statusCode: statusCode);
+        }
+
+        var deck = await deckService.GetAsync(currentUser.UserId, deckId, cancellationToken);
+        return deck is null
+            ? Results.NotFound()
+            : Results.Ok(DeckResponse.From(deck));
+    }
+
+    private static async Task<IResult> ExportAsync(
+        Guid deckId,
+        ICurrentUser currentUser,
+        UserDeckService deckService,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(currentUser.UserId))
+        {
+            return Results.Unauthorized();
+        }
+
+        var deck = await deckService.GetAsync(currentUser.UserId, deckId, cancellationToken);
+        if (deck is null)
+        {
+            return Results.NotFound();
+        }
+
+        if (deck.Status != PersonalDeckStatus.Confirmed)
+        {
+            return Results.Conflict(new { code = "deck_not_confirmed" });
+        }
+
+        var json = DeckJsonV1Exporter.Export(deck);
+        return Results.Content(json, "application/json", Encoding.UTF8);
+    }
+
+    private static async Task<IResult> DeleteAsync(
+        Guid deckId,
+        ICurrentUser currentUser,
+        UserDeckService deckService,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(currentUser.UserId))
+        {
+            return Results.Unauthorized();
+        }
+
+        var deleted = await deckService.DeleteAsync(currentUser.UserId, deckId, cancellationToken);
+        return deleted ? Results.NoContent() : Results.NotFound();
+    }
+
+    private static bool HasJsonContentType(HttpRequest request)
+    {
+        return MediaTypeHeaderValue.TryParse(request.ContentType, out var contentType)
+            && (string.Equals(contentType.MediaType, "application/json", StringComparison.OrdinalIgnoreCase)
+                || contentType.MediaType?.EndsWith("+json", StringComparison.OrdinalIgnoreCase) == true);
+    }
+
+    [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+    public sealed record ConfirmDeckRequest(
+        IReadOnlyList<Guid> ApprovedCardIds,
+        IReadOnlyList<Guid> ExcludedCardIds);
+
+    private sealed record DeckSummaryResponse(
+        Guid Id,
+        string Title,
+        string Status,
+        int CardCount,
+        DateTimeOffset CreatedAtUtc,
+        DateTimeOffset UpdatedAtUtc)
+    {
+        public static DeckSummaryResponse From(PersonalDeckSummary deck) =>
+            new(deck.Id, deck.Title, FormatStatus(deck.Status), deck.CardCount, deck.CreatedAtUtc, deck.UpdatedAtUtc);
+    }
+
+    private sealed record DeckResponse(
+        Guid Id,
+        string Title,
+        string Status,
+        IReadOnlyList<DeckCard> Cards,
+        DateTimeOffset CreatedAtUtc,
+        DateTimeOffset UpdatedAtUtc)
+    {
+        public static DeckResponse From(PersonalDeck deck) =>
+            new(deck.Id, deck.Title, FormatStatus(deck.Status), deck.Cards, deck.CreatedAtUtc, deck.UpdatedAtUtc);
+    }
+
+    private static string FormatStatus(PersonalDeckStatus status) =>
+        status.ToString().ToLowerInvariant();
+}

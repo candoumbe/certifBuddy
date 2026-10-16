@@ -17,3 +17,20 @@ Accept: application/json
 
 GET {{CertifBuddy.Api_HostAddress}}/api/certifications?language=de
 Accept: application/json
+
+###
+
+GET {{CertifBuddy.Api_HostAddress}}/api/me/profile
+X-Demo-User-ID: demo-user-a
+Accept: application/json
+
+###
+
+PUT {{CertifBuddy.Api_HostAddress}}/api/me/profile
+X-Demo-User-ID: demo-user-a
+Content-Type: application/json
+
+{
+  "displayName": "Utilisateur de démonstration",
+  "uiLanguage": "fr"
+}
