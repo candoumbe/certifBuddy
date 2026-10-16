@@ -42,13 +42,13 @@ public static class EntraAuthentication
             options.SaveToken = false;
             if (settings.IsConfigured)
             {
-                options.Authority = settings.Authority;
+                options.Authority = settings.Issuer;
                 options.Audience = settings.ApiClientId;
             }
             options.TokenValidationParameters = new TokenValidationParameters
             {
                 ValidateIssuer = true,
-                ValidIssuer = settings.Authority,
+                ValidIssuer = settings.Issuer,
                 ValidateAudience = true,
                 ValidAudience = settings.ApiClientId,
                 ValidateLifetime = true,

@@ -15,7 +15,7 @@ export function isAuthenticationConfig(value: unknown): value is AuthenticationC
   const guid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
   return typeof config.tenantId === 'string' && guid.test(config.tenantId)
     && typeof config.clientId === 'string' && guid.test(config.clientId)
-    && config.authority === `https://login.microsoftonline.com/${config.tenantId}/v2.0`
+    && config.authority === `https://login.microsoftonline.com/${config.tenantId}`
     && typeof config.apiScope === 'string'
     && /^api:\/\/[0-9a-f-]{36}\/[^\s/]+$/i.test(config.apiScope)
 }

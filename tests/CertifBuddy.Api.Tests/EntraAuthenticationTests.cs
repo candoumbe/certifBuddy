@@ -281,6 +281,8 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
         var config = await response.Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal(["tenantId", "clientId", "authority", "apiScope"],
             config.EnumerateObject().Select(property => property.Name));
+        Assert.Equal($"https://login.microsoftonline.com/{AuthenticationApiFactory.TenantId}",
+            config.GetProperty("authority").GetString());
         Assert.Equal($"api://{AuthenticationApiFactory.ApiClientId}/access_as_user",
             config.GetProperty("apiScope").GetString());
         using var health = await client.GetAsync("/api/health");

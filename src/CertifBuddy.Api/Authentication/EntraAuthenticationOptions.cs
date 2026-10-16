@@ -14,7 +14,8 @@ public sealed class EntraAuthenticationOptions
         && !RequiredScope.Any(char.IsWhiteSpace)
         && !RequiredScope.Contains('/');
 
-    public string Authority => $"https://login.microsoftonline.com/{TenantId}/v2.0";
+    public string Authority => $"https://login.microsoftonline.com/{TenantId}";
+    public string Issuer => $"{Authority}/v2.0";
     public string ApiScope => $"api://{ApiClientId}/{RequiredScope}";
 
     private static bool IsIdentifier(string value) =>

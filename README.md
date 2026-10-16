@@ -20,9 +20,11 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 
 ## Démarrage avec Aspire
 
-Configurer d’abord Entra ID comme indiqué ci-dessous. Sans configuration en
-Development, seuls la santé et le diagnostic de configuration sont disponibles :
-aucune identité de démonstration ne permet de contourner la connexion.
+Configurer d’abord Entra ID comme indiqué ci-dessous. Les variables définies
+dans le même terminal que `aspire start` sont transmises à l’API. Sans
+configuration en Development, seuls la santé et le diagnostic de configuration
+sont disponibles : aucune identité de démonstration ne permet de contourner la
+connexion.
 
 Depuis la racine du dépôt :
 
@@ -121,12 +123,17 @@ $env:Entra__ApiClientId = '<client-id-api-guid>'
 $env:Entra__PortalClientId = '<client-id-spa-guid>'
 ```
 
+Lancer ensuite `aspire start` depuis ce terminal ; `apphost.cs` transmet ces
+valeurs à l’API Aspire. Après une modification, arrêter puis redémarrer Aspire.
 Le scope court est `access_as_user` par défaut (`Entra__RequiredScope` pour
 le changer, avec adaptation de l’inscription API). Le portail obtient ces
 identifiants publics via `GET /api/auth/config` ; aucun jeton ni secret n’est
 renvoyé par cette route. MSAL conserve sa session dans le stockage de session
 du navigateur, acquiert un access token de l’API et l’envoie uniquement à
 `/api/`. Connexion, refus, erreur et déconnexion sont affichés en FR/EN.
+L’autorité fournie à MSAL est `https://login.microsoftonline.com/<tenant-guid>`
+(sans `/v2.0`) ; l’API, elle, valide l’émetteur v2
+`https://login.microsoftonline.com/<tenant-guid>/v2.0`.
 
 Toutes les routes métier, catalogue compris, exigent un access token signé,
 non expiré, du bon issuer/tenant et de la bonne audience, avec le scope délégué
