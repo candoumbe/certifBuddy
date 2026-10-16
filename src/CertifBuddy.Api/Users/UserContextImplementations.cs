@@ -2,26 +2,18 @@ using CertifBuddy.Application.Users;
 
 namespace CertifBuddy.Api.Users;
 
-public sealed class DevelopmentCurrentUser(IHttpContextAccessor httpContextAccessor) : ICurrentUser
+public sealed class AuthenticatedCurrentUser(IHttpContextAccessor httpContextAccessor) : ICurrentUser
 {
     public string? UserId
     {
         get
         {
-            var value = httpContextAccessor.HttpContext?.Request.Headers["X-Demo-User-ID"].ToString().Trim();
-            return IsValidUserId(value) ? value : null;
+            var user = httpContextAccessor.HttpContext?.User;
+            return user?.Identity?.IsAuthenticated == true
+                && Guid.TryParseExact(user.FindFirst("tid")?.Value, "D", out var tenantId)
+                && Guid.TryParseExact(user.FindFirst("oid")?.Value, "D", out var objectId)
+                    ? $"{tenantId:D}:{objectId:D}"
+                    : null;
         }
     }
-
-    private static bool IsValidUserId(string? value) =>
-        !string.IsNullOrEmpty(value)
-        && value.Length <= 128
-        && value.All(character =>
-            char.IsAsciiLetterOrDigit(character)
-            || character is '.' or '_' or '@' or ':' or '-');
-}
-
-public sealed class UnauthenticatedCurrentUser : ICurrentUser
-{
-    public string? UserId => null;
 }

@@ -8,7 +8,7 @@ public static class UserProfileEndpoints
 {
     public static IEndpointRouteBuilder MapUserProfileEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/me");
+        var group = endpoints.MapGroup("/api/me").RequireAuthorization();
         group.MapGet("/profile", GetProfileAsync);
         group.MapPut("/profile", UpdateProfileAsync);
         return endpoints;

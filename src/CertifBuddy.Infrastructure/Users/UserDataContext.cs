@@ -6,11 +6,16 @@ namespace CertifBuddy.Infrastructure.Users;
 public sealed class UserDataContext(DbContextOptions<UserDataContext> options) : DbContext(options)
 {
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
+    public DbSet<UserAccount> UserAccounts => Set<UserAccount>();
 
     public DbSet<PersonalDeckStorage> PersonalDecks => Set<PersonalDeckStorage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        var account = modelBuilder.Entity<UserAccount>();
+        account.HasKey(item => item.UserId);
+        account.Property(item => item.UserId).HasMaxLength(128);
+
         var profile = modelBuilder.Entity<UserProfile>();
         profile.HasKey(userProfile => userProfile.UserId);
         profile.Property(userProfile => userProfile.UserId).HasMaxLength(128);

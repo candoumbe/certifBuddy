@@ -3,15 +3,15 @@ import { fetchCertifications } from './api'
 import { translations } from './translations'
 import type { Certification, CertificationStatus, ContentLanguage, Locale } from './types'
 import './CatalogPage.css'
+import type { AuthenticatedFetch } from '../auth/apiClient'
 
 const providers = ['AWS', 'Microsoft', 'PeopleCert']
 
-function getInitialLocale(): Locale {
-  return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
-}
-
-function App() {
-  const [locale, setLocale] = useState<Locale>(getInitialLocale)
+function App({ request, locale, onLocaleChange }: {
+  request: AuthenticatedFetch
+  locale: Locale
+  onLocaleChange: (locale: Locale) => void
+}) {
   const [search, setSearch] = useState('')
   const [provider, setProvider] = useState('')
   const [contentLanguage, setContentLanguage] = useState<ContentLanguage>('')
@@ -21,10 +21,6 @@ function App() {
   const [hasError, setHasError] = useState(false)
   const [retryKey, setRetryKey] = useState(0)
   const copy = translations[locale]
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-  }, [locale])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -37,6 +33,7 @@ function App() {
         const results = await fetchCertifications(
           { search, provider, language: contentLanguage, status },
           controller.signal,
+          request,
         )
         setCertifications(results)
       } catch (error) {
@@ -52,7 +49,7 @@ function App() {
 
     void loadCatalog()
     return () => controller.abort()
-  }, [contentLanguage, provider, retryKey, search, status])
+  }, [contentLanguage, provider, request, retryKey, search, status])
 
   return (
     <div className="app-shell">
@@ -83,7 +80,7 @@ function App() {
         <button
           className="language-toggle"
           type="button"
-          onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
+          onClick={() => onLocaleChange(locale === 'fr' ? 'en' : 'fr')}
           aria-label={copy.languageButton}
         >
           <span aria-hidden="true">◎</span>

@@ -48,6 +48,21 @@ param sqlAdminObjectId string
 @description('Tenant ID containing the Microsoft Entra SQL administrator.')
 param sqlAdminTenantId string
 
+@description('Single tenant admitted by the application (separate from deployment identity).')
+@minLength(36)
+@maxLength(36)
+param entraTenantId string
+
+@description('Dedicated Entra API application client ID; configure v2 access tokens and the acct optional claim.')
+@minLength(36)
+@maxLength(36)
+param entraApiClientId string
+
+@description('Dedicated Entra SPA application client ID; no client secret.')
+@minLength(36)
+@maxLength(36)
+param entraPortalClientId string
+
 @description('Resource owner tag value.')
 param ownerTag string
 
@@ -73,6 +88,9 @@ module appService 'modules/app-service.bicep' = {
     appServicePlanName: appServicePlanName
     appServicePlanSkuName: appServicePlanSkuName
     appServicePlanSkuTier: appServicePlanSkuTier
+    entraTenantId: entraTenantId
+    entraApiClientId: entraApiClientId
+    entraPortalClientId: entraPortalClientId
     location: location
     tags: tags
   }

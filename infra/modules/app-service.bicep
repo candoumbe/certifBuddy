@@ -5,6 +5,15 @@ param appServicePlanSkuTier string
 param location string
 param tags object
 
+@description('Tenant admitted by the application.')
+param entraTenantId string
+
+@description('Dedicated Entra API application client ID.')
+param entraApiClientId string
+
+@description('Dedicated Entra SPA application client ID.')
+param entraPortalClientId string
+
 resource appServicePlan 'Microsoft.Web/serverfarms@2024-11-01' = {
   name: appServicePlanName
   location: location
@@ -45,6 +54,18 @@ resource appService 'Microsoft.Web/sites@2024-11-01' = {
         {
           name: 'WEBSITE_RUN_FROM_PACKAGE'
           value: '1'
+        }
+        {
+          name: 'Entra__TenantId'
+          value: entraTenantId
+        }
+        {
+          name: 'Entra__ApiClientId'
+          value: entraApiClientId
+        }
+        {
+          name: 'Entra__PortalClientId'
+          value: entraPortalClientId
         }
       ]
     }

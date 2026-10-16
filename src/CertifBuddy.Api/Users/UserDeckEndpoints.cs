@@ -22,7 +22,7 @@ public static class UserDeckEndpoints
 
     public static IEndpointRouteBuilder MapUserDeckEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/me");
+        var group = endpoints.MapGroup("/api/me").RequireAuthorization();
         group.MapPost("/decks/import", ImportAsync)
             .WithMetadata(new RequestSizeLimitAttribute(MaximumImportBytes));
         group.MapPost("/decks/import/tabular/preview", PreviewTabularAsync)

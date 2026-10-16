@@ -5,11 +5,13 @@ using CertifBuddy.Api.Users;
 using CertifBuddy.Infrastructure.Catalog;
 using CertifBuddy.Infrastructure.Users;
 using Microsoft.EntityFrameworkCore;
+using CertifBuddy.Api.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<ICertificationRepository, InMemoryCertificationRepository>();
 builder.Services.AddSingleton<CertificationCatalog>();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddEntraAuthentication();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContext<UserDataContext>(options =>
 {
@@ -25,17 +27,11 @@ builder.Services.AddScoped<DeckJsonV1Parser>();
 builder.Services.AddScoped<TabularSourceReader>();
 builder.Services.AddScoped<TabularDeckImportService>();
 builder.Services.AddScoped<UserDeckService>();
-
-if (builder.Environment.IsDevelopment())
-{
-    builder.Services.AddScoped<ICurrentUser, DevelopmentCurrentUser>();
-}
-else
-{
-    builder.Services.AddScoped<ICurrentUser, UnauthenticatedCurrentUser>();
-}
+builder.Services.AddScoped<IUserAccountRepository, SqlUserAccountRepository>();
+builder.Services.AddScoped<ICurrentUser, AuthenticatedCurrentUser>();
 
 var app = builder.Build();
+_ = app.Services.GetRequiredService<EntraAuthenticationOptions>();
 
 if (app.Environment.IsDevelopment())
 {
@@ -46,8 +42,23 @@ if (app.Environment.IsDevelopment())
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/api"))
+    {
+        context.Response.Headers.CacheControl = "no-store";
+    }
+    await next(context);
+});
+app.UseAuthentication();
+app.UseAuthorization();
 
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
+app.MapGet("/api/auth/config", (EntraAuthenticationOptions options) =>
+    options.IsConfigured
+        ? Results.Ok(new { options.TenantId, clientId = options.PortalClientId, options.Authority, options.ApiScope })
+        : Results.Json(new { code = "authentication_not_configured" }, statusCode: 503))
+    .AllowAnonymous();
 
 app.MapGet("/api/certifications", GetCertifications);
 app.MapUserProfileEndpoints();
@@ -82,3 +93,5 @@ static IResult GetCertifications(
 
     return Results.Ok(catalog.Search(search, provider, language, status));
 }
+
+public partial class Program;

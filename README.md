@@ -5,8 +5,9 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 
 > **Périmètre actuel :** les certifications sont des données d’exemple en
 > mémoire. L’API propose un profil et une bibliothèque personnelle de paquets de
-> cartes, persistés en SQLite pour le développement. L’authentification Entra
-> ID, le partage, les fichiers, les likes, la persistance Azure, les conversions
+> cartes, persistés en SQLite pour le développement. Le portail et l’API utilisent
+> désormais Entra ID mono-tenant (à configurer). Le partage, les fichiers, les
+> likes, la persistance Azure, les conversions
 > PDF/DOCX avec IA et l’assistant Windows ne sont pas encore implémentés.
 > Cette version ne doit pas être utilisée pour partager de vraies ressources.
 
@@ -18,6 +19,10 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 - Aspire CLI
 
 ## Démarrage avec Aspire
+
+Configurer d’abord Entra ID comme indiqué ci-dessous. Sans configuration en
+Development, seuls la santé et le diagnostic de configuration sont disponibles :
+aucune identité de démonstration ne permet de contourner la connexion.
 
 Depuis la racine du dépôt :
 
@@ -67,6 +72,7 @@ dotnet build src\CertifBuddy.Api\CertifBuddy.Api.csproj
 Set-Location src\CertifBuddy.Portal
 npm run build
 npm run lint
+npm test
 ```
 
 ## Fonctionnalités de cette version
@@ -90,12 +96,80 @@ Les filtres API acceptent `search`, `provider`, `language` (`fr` ou `en`) et
 `status` (`active` ou `outdated`). Les valeurs de langue ou de statut inconnues
 sont rejetées avec une erreur HTTP 400.
 
-En environnement `Development`, `GET` et `PUT /api/me/profile` utilisent
-l’en-tête temporaire `X-Demo-User-ID` pour isoler les profils de test. Cet
-en-tête est ignoré hors développement ; les routes personnelles répondent alors
-HTTP 401 tant que l’authentification n’est pas intégrée. La base SQLite est
-créée dans le répertoire de l’API sous `certifbuddy-userdata.db` (ou configurée
-via `ConnectionStrings:UserData`) et n’est pas destinée à la production.
+### Connexion Entra ID — première sous-tâche P0
+
+Créer deux inscriptions d’application **mono-tenant distinctes** :
+
+1. **API** : exposer `api://<client-id-api>/access_as_user` ; demander des
+   jetons d’accès v2 (`api.requestedAccessTokenVersion: 2`) et ajouter la
+   revendication optionnelle **`acct` aux access tokens**, pas seulement aux
+   ID tokens. `acct=0` identifie un membre ; un invité (`1`) ou un jeton sans
+   cette revendication est refusé.
+2. **Portail SPA** : déclarer l’origine exacte du portail comme URI de
+   redirection SPA, par exemple `http://localhost:5173` pour Vite lancé sur ce
+   port, puis l’origine HTTPS App Service. Autoriser la permission déléguée
+   `access_as_user` de l’API et accorder le consentement nécessaire dans le
+   tenant. Utiliser code d’autorisation + PKCE, **sans secret ni flux implicite**.
+   Avec Aspire, enregistrer l’origine effectivement affichée ; un changement
+   de port nécessite une URI correspondante dans Entra.
+
+Configurer l’API avant son lancement (identifiants publics, pas des secrets) :
+
+```powershell
+$env:Entra__TenantId = '<tenant-guid>'
+$env:Entra__ApiClientId = '<client-id-api-guid>'
+$env:Entra__PortalClientId = '<client-id-spa-guid>'
+```
+
+Le scope court est `access_as_user` par défaut (`Entra__RequiredScope` pour
+le changer, avec adaptation de l’inscription API). Le portail obtient ces
+identifiants publics via `GET /api/auth/config` ; aucun jeton ni secret n’est
+renvoyé par cette route. MSAL conserve sa session dans le stockage de session
+du navigateur, acquiert un access token de l’API et l’envoie uniquement à
+`/api/`. Connexion, refus, erreur et déconnexion sont affichés en FR/EN.
+
+Toutes les routes métier, catalogue compris, exigent un access token signé,
+non expiré, du bon issuer/tenant et de la bonne audience, avec le scope délégué
+requis. Les ID tokens, invités et appels applicatifs sans utilisateur sont
+refusés. L’en-tête `X-Demo-User-ID` n’est plus utilisé, même en développement.
+L’identité personnelle est la paire immuable `tenantId:oid`, jamais un email
+ou un identifiant fourni par la requête. Les données des anciens utilisateurs
+de démonstration ne sont pas réaffectées automatiquement à un vrai compte.
+
+Un membre est enregistré dans `UserAccounts` à sa première requête autorisée.
+La colonne `IsActive` est vérifiée en base à **chaque requête**, sans cache.
+Pour désactiver un compte, l’exploitant autorisé met cette colonne à faux ;
+ne pas supprimer cette ligne, ce qui permettrait une réinscription. Il n’existe
+pas de route permettant à un utilisateur de modifier son admission.
+La désactivation dans Entra elle-même reste soumise à la durée de validité de
+ses jetons ; ce n’est pas une révocation instantanée d’un JWT déjà émis.
+
+La policy `Maintenance` exige en plus le rôle applicatif Entra `Maintenance`
+(à déclarer et affecter explicitement pour les futures opérations de P1).
+Elle ne donne aucun passe-droit sur les profils, paquets ou exports d’autrui.
+Aucune route de maintenance de catalogue n’est ajoutée à ce stade.
+Les réponses API portent `Cache-Control: no-store` ; les refus d’authentification
+utilisent des codes stables et des messages FR/EN sans détail de jeton.
+
+Sans configuration en Development, `/api/auth/config` retourne 503 et les
+routes métier 401. Une configuration partielle ou une absence de configuration
+hors Development empêche le démarrage. La base SQLite est créée dans le
+répertoire de l’API sous `certifbuddy-userdata.db` (ou configurée via
+`ConnectionStrings:UserData`) ; les migrations locales incluent les comptes.
+**La bascule Azure SQL/Blob et la gouvernance restent les sous-tâches P0
+suivantes : cette étape d’authentification ne rend pas l’application prête
+pour des données personnelles réelles ni pour la production.**
+
+Les tests HTTP utilisent de vrais JWT synthétiques signés et une base isolée :
+signatures, expiration, issuer, audience, tenant, scope, invités, désactivation,
+concurrence d’inscription et isolation A/B/C, y compris avec le rôle maintenance.
+Ils ne remplacent pas un essai de connexion réel dans le tenant Entra, qui reste
+à réaliser après configuration des inscriptions et des URI.
+
+Références :
+[revendications optionnelles Entra](https://learn.microsoft.com/entra/identity-platform/optional-claims-reference),
+[validation des revendications](https://learn.microsoft.com/entra/identity-platform/claims-validation),
+[MSAL Browser](https://learn.microsoft.com/entra/msal/javascript/browser/initialization).
 
 La bibliothèque personnelle expose `POST /api/me/decks/import` (JSON v1),
 `POST /api/me/decks/import/tabular/preview` et
@@ -141,8 +215,9 @@ aucun paquet partiel n’est persisté.
 
 ## Suite envisagée
 
-Le jalon suivant est le socle de partage : configuration Entra, modèle de
-données persistant, ressources et autorisations. La connexion à un abonnement
+Le jalon en cours est P0 : l’authentification est implémentée localement ;
+restent la persistance Azure et la gestion des données avant le partage.
+La connexion à un abonnement
 Azure et le choix d’un budget seront nécessaires avant tout déploiement ou
 utilisation de services payants.
 
@@ -157,6 +232,6 @@ et le build du portail, ainsi que la compilation Bicep. Après fusion sur
 `what-if`. Configure les SKU, la région et l'identité OIDC de l'environnement
 GitHub `production` après avoir fixé le budget.
 
-Le workflow n'a pas été lancé contre Azure. Le POC utilise toujours des
+Le workflow n'a pas été lancé contre Azure. Le catalogue utilise toujours des
 données en mémoire ; SQL et Blob Storage sont des fondations non encore
 consommées par l'application.

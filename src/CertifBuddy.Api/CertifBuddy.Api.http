@@ -1,4 +1,6 @@
 @CertifBuddy.Api_HostAddress = http://localhost:5198
+# Store a short-lived API access token in the REST client's local environment, never in this file.
+@accessToken = {{$processEnv CERTIFBUDDY_ACCESS_TOKEN}}
 
 GET {{CertifBuddy.Api_HostAddress}}/api/health
 Accept: application/json
@@ -6,28 +8,31 @@ Accept: application/json
 ###
 
 GET {{CertifBuddy.Api_HostAddress}}/api/certifications?search=AZ-104
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ###
 
 GET {{CertifBuddy.Api_HostAddress}}/api/certifications?provider=Microsoft&language=en&status=active
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ###
 
 GET {{CertifBuddy.Api_HostAddress}}/api/certifications?language=de
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ###
 
 GET {{CertifBuddy.Api_HostAddress}}/api/me/profile
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ###
 
 PUT {{CertifBuddy.Api_HostAddress}}/api/me/profile
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -38,7 +43,7 @@ Content-Type: application/json
 ###
 
 POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/import
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -63,7 +68,7 @@ Content-Type: application/json
 ###
 
 POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/import/tabular/preview
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Content-Type: multipart/form-data; boundary=CertifBuddyBoundary
 
 --CertifBuddyBoundary
@@ -85,7 +90,7 @@ What is an availability zone?,A physically separate location.,en
 ###
 
 POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/import/tabular
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Content-Type: multipart/form-data; boundary=CertifBuddyBoundary
 
 --CertifBuddyBoundary
@@ -112,20 +117,20 @@ What is an availability zone?,A physically separate location.,en
 ###
 
 GET {{CertifBuddy.Api_HostAddress}}/api/me/decks
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ###
 
 GET {{CertifBuddy.Api_HostAddress}}/api/me/decks/00000000-0000-0000-0000-000000000000
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ###
 
 # Remplacer l'ID du paquet et des cartes par ceux renvoyés par l'import.
 POST {{CertifBuddy.Api_HostAddress}}/api/me/decks/00000000-0000-0000-0000-000000000000/confirm
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -136,5 +141,5 @@ Content-Type: application/json
 ###
 
 GET {{CertifBuddy.Api_HostAddress}}/api/me/decks/00000000-0000-0000-0000-000000000000/export
-X-Demo-User-ID: demo-user-a
+Authorization: Bearer {{accessToken}}
 Accept: application/json

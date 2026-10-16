@@ -17,6 +17,23 @@ namespace CertifBuddy.Infrastructure.Users.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.13");
 
+            modelBuilder.Entity("CertifBuddy.Domain.Users.UserAccount", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserAccounts");
+                });
+
             modelBuilder.Entity("CertifBuddy.Domain.Users.UserProfile", b =>
                 {
                     b.Property<string>("UserId")

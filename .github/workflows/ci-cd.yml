@@ -48,6 +48,9 @@ jobs:
       - name: Lint portal
         run: npm run lint --prefix src/CertifBuddy.Portal
 
+      - name: Test authenticated portal client
+        run: npm test --prefix src/CertifBuddy.Portal
+
       - name: Build portal
         run: npm run build --prefix src/CertifBuddy.Portal
 
@@ -73,6 +76,9 @@ jobs:
     env:
       AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
       AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ENTRA_TENANT_ID: ${{ vars.ENTRA_TENANT_ID }}
+      ENTRA_API_CLIENT_ID: ${{ vars.ENTRA_API_CLIENT_ID }}
+      ENTRA_PORTAL_CLIENT_ID: ${{ vars.ENTRA_PORTAL_CLIENT_ID }}
       AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
       AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
@@ -122,6 +128,9 @@ jobs:
           required_vars=(
             AZURE_CLIENT_ID
             AZURE_TENANT_ID
+            ENTRA_TENANT_ID
+            ENTRA_API_CLIENT_ID
+            ENTRA_PORTAL_CLIENT_ID
             AZURE_SUBSCRIPTION_ID
             AZURE_RESOURCE_GROUP
             AZURE_LOCATION
@@ -166,6 +175,9 @@ jobs:
               sqlAdminLogin="$SQL_ADMIN_LOGIN" \
               sqlAdminObjectId="$SQL_ADMIN_OBJECT_ID" \
               sqlAdminTenantId="$AZURE_TENANT_ID" \
+              entraTenantId="$ENTRA_TENANT_ID" \
+              entraApiClientId="$ENTRA_API_CLIENT_ID" \
+              entraPortalClientId="$ENTRA_PORTAL_CLIENT_ID" \
               storageSkuName="$STORAGE_SKU_NAME" \
               ownerTag="$RESOURCE_OWNER"
 
@@ -187,6 +199,9 @@ jobs:
               sqlAdminLogin="$SQL_ADMIN_LOGIN" \
               sqlAdminObjectId="$SQL_ADMIN_OBJECT_ID" \
               sqlAdminTenantId="$AZURE_TENANT_ID" \
+              entraTenantId="$ENTRA_TENANT_ID" \
+              entraApiClientId="$ENTRA_API_CLIENT_ID" \
+              entraPortalClientId="$ENTRA_PORTAL_CLIENT_ID" \
               storageSkuName="$STORAGE_SKU_NAME" \
               ownerTag="$RESOURCE_OWNER" \
             --query 'properties.outputs.appServiceName.value' \
