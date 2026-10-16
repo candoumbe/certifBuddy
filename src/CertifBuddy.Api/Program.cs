@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<ICertificationRepository, InMemoryCertificationRepository>();
 builder.Services.AddSingleton<CertificationCatalog>();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddEntraAuthentication();
+builder.Services.AddClerkAuthentication();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContext<UserDataContext>(options =>
 {
@@ -31,7 +31,7 @@ builder.Services.AddScoped<IUserAccountRepository, SqlUserAccountRepository>();
 builder.Services.AddScoped<ICurrentUser, AuthenticatedCurrentUser>();
 
 var app = builder.Build();
-_ = app.Services.GetRequiredService<EntraAuthenticationOptions>();
+_ = app.Services.GetRequiredService<ClerkAuthenticationOptions>();
 
 if (app.Environment.IsDevelopment())
 {
@@ -54,9 +54,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
-app.MapGet("/api/auth/config", (EntraAuthenticationOptions options) =>
+app.MapGet("/api/auth/config", (ClerkAuthenticationOptions options) =>
     options.IsConfigured
-        ? Results.Ok(new { options.TenantId, clientId = options.PortalClientId, options.Authority, options.ApiScope })
+        ? Results.Ok(new { options.PublishableKey, options.JwtTemplate })
         : Results.Json(new { code = "authentication_not_configured" }, statusCode: 503))
     .AllowAnonymous();
 

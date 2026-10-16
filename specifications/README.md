@@ -36,7 +36,7 @@ Version 0.2 — révision du cadrage initial du 15/10/2026.
 7. Interdictions de contenu affichées ; **pas de scan antivirus dans le POC**.
 8. Conversion PDF/Word textuels et CSV/Excel avec aperçu/correction ; IA Azure autorisée pour proposer des cartes, confirmation utilisateur avant révision.
 9. Cartes internes et import/export **JSON versionné** ; aucune compatibilité Anki requise au POC.
-10. Entreprise unique et authentification Entra ID.
+10. Entreprise unique et authentification Clerk, avec accès sur invitation.
 11. Progression personnelle privée, sans tableau ni API manager/RH.
 12. Retirer un partage coupe les nouveaux accès à la source, mais laisse utilisables les paquets personnels déjà créés ; les copies téléchargées/exportées ne peuvent pas être rappelées.
 
@@ -54,7 +54,9 @@ La version 0.1.0 contient un catalogue de démonstration exécutable localement
 (portail React et API ASP.NET Core). Les tests du catalogue API, la compilation
 du portail et son lint ont été exécutés avec succès pour ce jalon.
 
-Entra ID, le partage réel, la persistance, les services Azure et l'assistant
-Windows ne sont pas encore implémentés ou provisionnés. Les détails proposés
-et les dépendances à vérifier restent isolés dans le registre. Aucun blocage
+L'authentification Clerk est intégrée au portail et à l'API, mais l'instance
+Clerk doit encore être configurée dans son tableau de bord pour valider une
+connexion réelle. Le partage réel, la persistance Azure et l'assistant Windows
+ne sont pas encore implémentés ou provisionnés. Les détails proposés et les
+dépendances à vérifier restent isolés dans le registre. Aucun blocage
 administratif préalable au développement n'est imposé.

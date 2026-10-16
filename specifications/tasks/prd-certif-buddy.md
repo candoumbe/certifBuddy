@@ -83,7 +83,7 @@ Les blobs restent non publics ; l'API vérifie l'audience pour les listes, reche
 
 ## 9. Stack et faisabilité
 
-`[Validated]` Backend .NET, Azure et Entra ID ; React souhaité ; jusqu'à 100 utilisateurs. `[Assumed: verify — porteur, M]` React/TypeScript/Vite, ASP.NET Core modulaire, WPF, SQL/Blob et un traitement de fond durable dans le même App Service pour commencer. Séparation du worker seulement si nécessaire.
+`[Validated]` Backend .NET, infrastructure Azure, authentification Clerk sur invitation et React souhaité ; jusqu'à 100 utilisateurs. Entra ID reste réservé à l'identité Azure et n'est pas le fournisseur de comptes de l'application. `[Assumed: verify — porteur, M]` React/TypeScript/Vite, ASP.NET Core modulaire, WPF, SQL/Blob et un traitement de fond durable dans le même App Service pour commencer. Séparation du worker seulement si nécessaire.
 
 Les accès Azure/Entra sont annoncés largement disponibles mais pas techniquement vérifiés. Modèle IA, région, corpus réel et budget sont à choisir par le porteur avant leur utilisation, pas à faire approuver par des rôles inexistants.
 
@@ -104,4 +104,6 @@ Plus de contradiction majeure de périmètre après les clarifications. Restent 
 
 La version 0.1.0 fournit le premier jalon local du catalogue de démonstration.
 Elle ne constitue pas encore le socle de partage décrit dans la recette et
-n'inclut ni authentification Entra ID ni déploiement Azure.
+n'inclut pas encore de déploiement Azure. Le parcours d'authentification Clerk
+est intégré au portail et à l'API ; une instance Clerk configurée est nécessaire
+pour valider une connexion réelle.

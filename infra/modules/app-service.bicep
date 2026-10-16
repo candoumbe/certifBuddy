@@ -5,14 +5,20 @@ param appServicePlanSkuTier string
 param location string
 param tags object
 
-@description('Tenant admitted by the application.')
-param entraTenantId string
+@description('Clerk issuer URL for the application instance.')
+param clerkIssuer string
 
-@description('Dedicated Entra API application client ID.')
-param entraApiClientId string
+@description('Public Clerk publishable key.')
+param clerkPublishableKey string
 
-@description('Dedicated Entra SPA application client ID.')
-param entraPortalClientId string
+@description('Expected API audience in the Clerk JWT template.')
+param clerkAudience string
+
+@description('Clerk JWT template name.')
+param clerkJwtTemplate string
+
+@description('Comma-separated exact browser origins allowed to issue Clerk tokens.')
+param clerkAuthorizedParties string
 
 resource appServicePlan 'Microsoft.Web/serverfarms@2024-11-01' = {
   name: appServicePlanName
@@ -56,16 +62,24 @@ resource appService 'Microsoft.Web/sites@2024-11-01' = {
           value: '1'
         }
         {
-          name: 'Entra__TenantId'
-          value: entraTenantId
+          name: 'Clerk__Issuer'
+          value: clerkIssuer
         }
         {
-          name: 'Entra__ApiClientId'
-          value: entraApiClientId
+          name: 'Clerk__PublishableKey'
+          value: clerkPublishableKey
         }
         {
-          name: 'Entra__PortalClientId'
-          value: entraPortalClientId
+          name: 'Clerk__Audience'
+          value: clerkAudience
+        }
+        {
+          name: 'Clerk__JwtTemplate'
+          value: clerkJwtTemplate
+        }
+        {
+          name: 'Clerk__AuthorizedParties'
+          value: clerkAuthorizedParties
         }
       ]
     }

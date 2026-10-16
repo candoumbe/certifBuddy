@@ -13,7 +13,7 @@ Conventions : [guide](README.md). Les règles détaillées ci-dessous sont `[Ass
 - B : destinataire autorisé.
 - C : compte admis mais non destinataire.
 - P : compte du porteur avec permission de maintenance, sans accès fonctionnel aux historiques d'autrui.
-- X : compte hors tenant ; N : compte désactivé en application.
+- X : compte non invité, qui ne peut pas s'authentifier en mode Invite-only ; N : compte désactivé dans l'application.
 
 Ces identités servent aux tests ; elles ne représentent pas des membres d'une équipe projet.
 
@@ -71,7 +71,7 @@ Les critères unitaires de chaque spec restent à tester ; le tableau E2E ne rem
 
 | Étape | Livrable démontrable | Vérification avant suite |
 |---|---|---|
-| 1 — socle partage | Entra, catalogue, fichiers/outils/retex, audiences, likes, UI FR/EN | E2E-01/07/13/14/15 ; contrôles d'accès testés |
+| 1 — socle partage | Authentification Clerk sur invitation, catalogue, fichiers/outils/retex, audiences, likes, UI FR/EN | E2E-01/07/13/14/15 ; contrôles d'accès testés |
 | 2 — cartes structurées | CSV/XLSX/JSON, éditeur, confirmation, bibliothèque, révision manuelle | E2E-02/04/10/17 ; aucune carte approuvée implicitement |
 | 3 — extraction documentaire | PDF/DOCX/IA Azure, sources et bilans | E2E-03/09 et mesure qualité réelle, limites connues affichées |
 | 4 — assistant Windows | Planning, affichage, progression et FR/EN | E2E-05/06/08/11/16 et poste réel |

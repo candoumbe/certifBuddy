@@ -28,7 +28,7 @@ OUT `[Assumed: verify — porteur, H]` : service système obligatoire, mode hors
 
 Signature de l'installateur et canal de mise à jour industriel : hors POC ; exécutable de développement ou installation utilisateur locale pour démonstration. `[Validated — POC solo ; Assumed: verify — mode de distribution]` Ne pas désactiver une protection du poste pour contourner un blocage.
 
-OUT `[depends-on: paquets confirmés et API Entra — statut: à implémenter]`. Le retrait d'un partage source n'interrompt pas les révisions d'un paquet personnel déjà confirmé.
+OUT `[depends-on: paquets confirmés et API authentifiée par Clerk — statut: à implémenter]`. Le retrait d'un partage source n'interrompt pas les révisions d'un paquet personnel déjà confirmé.
 
 ### Préférences et comportement proposés
 
@@ -80,7 +80,7 @@ Si le créneau est bloqué à l'instant prévu, ne pas afficher et recalculer, s
 
 | ID | Type | Critère | Score | Annotation |
 |---|---|---|---|---|
-| REV-01 | Dépendance | Sur le poste Windows de démonstration, l'application démarre, se connecte à Entra et se ferme ; aucun démarrage automatique sans opt-in et aucune approbation/signature externe n'est requise par la spec POC | 3 | `[Validated — solo ; Assumed: verify — distribution]` |
+| REV-01 | Dépendance | Sur le poste Windows de démonstration, l'application démarre, se connecte avec Clerk et se ferme ; aucun démarrage automatique sans opt-in et aucune approbation/signature externe n'est requise par la spec POC | 3 | `[Validated — solo ; Assumed: verify — distribution]` |
 | REV-02 | Comportement | Enregistrer paquets/fuseau/jours/plages/quotas conserve les valeurs ; chevauchement, borne invalide ou paquet non confirmé donne une erreur localisée sans activer le planning invalide | 3 | `[Assumed: verify — porteur]` |
 | REV-03 | Négatif | Horloge et hasard contrôlés : zéro affichage hors plage, pendant pause/verrouillage/plein écran détecté, au-delà du quota ou avant espacement ; ignorer ne change pas l'état de rappel | 3 | `[Assumed: verify — porteur]` |
 | REV-04 | Non fonctionnel | Focus clavier conservé ; fenêtre entièrement visible à 100/150/200 % sur un et deux écrans ; débrancher un écran replace la fenêtre sur le principal | 3 | `[Assumed: verify — porteur]` |

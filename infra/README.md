@@ -15,11 +15,13 @@ The catalog still uses an in-memory repository. SQL and Blob are infrastructure
 foundations and are not yet consumed by application code. The AI model is not
 provisioned: its service, region, deployment, quota, and budget remain open in
 the specification and must be selected before adding it.
-Entra authentication is implemented in the API and portal. The API initializes
-its local SQLite account/profile/deck database only in Development; production
-does not initialize a SQLite file in the deployed package. **Do not deploy this
-intermediate P0 step for real users:** the Azure SQL application integration,
-schema provisioning and data governance are still pending.
+Clerk authentication is implemented in the API and portal. Clerk is the
+user-facing identity provider; Entra remains only for GitHub-to-Azure OIDC and
+the Azure SQL administrator. The API initializes its local SQLite
+account/profile/deck database only in Development; production does not initialize
+a SQLite file in the deployed package. **Do not deploy this intermediate P0
+step for real users:** the Azure SQL application integration, schema
+provisioning and data governance are still pending.
 
 ## Deployment inputs
 
@@ -31,9 +33,9 @@ the GitHub `production` environment before merging a deployment change:
 | --- | --- |
 | `AZURE_CLIENT_ID` | Entra application/client ID configured for GitHub OIDC |
 | `AZURE_TENANT_ID` | Entra tenant ID |
-| `ENTRA_TENANT_ID` | Tenant admitted by the application (not inferred from deployment credentials) |
-| `ENTRA_API_CLIENT_ID` | Dedicated single-tenant API app registration client ID |
-| `ENTRA_PORTAL_CLIENT_ID` | Distinct single-tenant SPA app registration client ID |
+| `CLERK_ISSUER` | Issuer URL of the Clerk instance used for user sign-in |
+| `CLERK_PUBLISHABLE_KEY` | Public Clerk publishable key (`pk_live_...` for production) |
+| `CLERK_AUTHORIZED_PARTIES` | Comma-separated exact portal origins permitted in JWT `azp` |
 | `AZURE_SUBSCRIPTION_ID` | Azure subscription ID |
 | `AZURE_RESOURCE_GROUP` | Existing resource group used for this deployment |
 | `AZURE_LOCATION` | Region for the deployment |
@@ -65,20 +67,23 @@ the App Service.
 
 ## Application identity
 
-Bicep passes the three `ENTRA_*` identifiers to App Service as `Entra__TenantId`,
-`Entra__ApiClientId` and `Entra__PortalClientId`. It does not create the Entra
-app registrations or grant consent. Follow the [application setup](../README.md#connexion-entra-id--première-sous-tâche-p0):
-API v2 access tokens, delegated `access_as_user` scope, mandatory optional
-`acct` access-token claim, and exact SPA redirect origins. No client secret is
-needed in the portal or API. Configure the optional `Maintenance` user app role
-only for the future maintenance operations; it never grants private-data access.
+Bicep sets `Clerk__Issuer`, `Clerk__PublishableKey`, `Clerk__Audience`,
+`Clerk__JwtTemplate` and `Clerk__AuthorizedParties` on App Service. It does not
+create or configure a Clerk instance. Configure **Invite-only** access in the
+Clerk Dashboard, create the `certif-buddy-api` JWT template with
+`aud=certif-buddy-api`, and use the exact HTTPS portal origin for
+`CLERK_AUTHORIZED_PARTIES`. The API retrieves signing keys from Clerk's public
+JWKS endpoint and validates issuer, audience, lifetime, algorithm and `azp`.
+No Clerk secret key is needed in the portal, API or deployment configuration.
+If a future maintenance operation needs a role, configure the `roles` claim
+from administrator-managed Clerk public metadata; it never grants private-data
+access.
 
-The production API refuses to start with missing or invalid identity settings.
-The deployment workflow validates all three environment variables before
-signing in to Azure. Local signed-JWT tests prove application checks, not the
-correct setup of an actual tenant: complete a real member/guest sign-in test
-after configuration. No Azure deployment or real tenant validation has been
-performed by this change.
+The production API refuses to start with missing or invalid Clerk settings. The
+deployment workflow validates the Clerk variables before signing in to Azure.
+Local signed-JWT tests prove application checks, not the configuration of a
+real Clerk instance: complete an invited-user sign-in test after setup. No
+Azure deployment or real provider login has been performed by this change.
 
 ## Pipelines
 

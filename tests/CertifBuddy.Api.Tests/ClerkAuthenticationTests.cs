@@ -20,9 +20,52 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace CertifBuddy.Api.Tests;
 
-public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
+public sealed class ClerkAuthenticationTests(AuthenticationApiFactory factory)
     : IClassFixture<AuthenticationApiFactory>
 {
+    [Fact]
+    public async Task ClerkJwksRetrieverLoadsSigningKeysForTheConfiguredIssuer()
+    {
+        using var rsa = RSA.Create(2048);
+        var parameters = rsa.ExportParameters(false);
+        var document = JsonSerializer.Serialize(new
+        {
+            keys = new[]
+            {
+                new
+                {
+                    kty = "RSA",
+                    use = "sig",
+                    kid = "clerk-signing-key",
+                    alg = "RS256",
+                    n = Base64UrlEncoder.Encode(parameters.Modulus!),
+                    e = Base64UrlEncoder.Encode(parameters.Exponent!)
+                }
+            }
+        });
+        var retriever = new StaticDocumentRetriever(document);
+        var jwksUri = $"{AuthenticationApiFactory.Issuer}/.well-known/jwks.json";
+
+        var configuration = await new ClerkJwksConfigurationRetriever(AuthenticationApiFactory.Issuer)
+            .GetConfigurationAsync(jwksUri, retriever, CancellationToken.None);
+
+        Assert.Equal(AuthenticationApiFactory.Issuer, configuration.Issuer);
+        Assert.Equal(jwksUri, retriever.RequestedAddress);
+        Assert.Equal("clerk-signing-key", Assert.Single(configuration.SigningKeys).KeyId);
+    }
+
+    [Fact]
+    public async Task ClerkJwksRetrieverRejectsDocumentsWithoutSigningKeys()
+    {
+        var retriever = new StaticDocumentRetriever("""{"keys":[]}""");
+        var authenticator = new ClerkJwksConfigurationRetriever(AuthenticationApiFactory.Issuer);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => authenticator.GetConfigurationAsync(
+            $"{AuthenticationApiFactory.Issuer}/.well-known/jwks.json",
+            retriever,
+            CancellationToken.None));
+    }
+
     [Theory]
     [InlineData("/api/certifications")]
     [InlineData("/api/me/profile")]
@@ -48,14 +91,9 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
     [InlineData("audience", 401)]
     [InlineData("signature", 401)]
     [InlineData("unsigned", 401)]
-    [InlineData("tenant", 403)]
-    [InlineData("scope", 403)]
-    [InlineData("id-token", 403)]
-    [InlineData("guest", 403)]
-    [InlineData("missing-acct", 403)]
-    [InlineData("missing-oid", 403)]
-    [InlineData("invalid-oid", 403)]
-    [InlineData("version", 403)]
+    [InlineData("authorized-party", 401)]
+    [InlineData("missing-sub", 403)]
+    [InlineData("invalid-sub", 403)]
     public async Task InvalidOrIneligibleTokensAreRejected(string variation, int expectedStatus)
     {
         var subject = Guid.NewGuid();
@@ -66,11 +104,11 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
         using var scope = factory.Services.CreateScope();
         var database = scope.ServiceProvider.GetRequiredService<UserDataContext>();
         Assert.False(await database.UserAccounts.AnyAsync(account =>
-            account.UserId == $"{AuthenticationApiFactory.TenantId}:{subject:D}"));
+            account.UserId == AuthenticationApiFactory.UserId(subject)));
     }
 
     [Fact]
-    public async Task MemberIsRegisteredOnceAndDemoHeaderCannotChangeIdentity()
+    public async Task AdmittedUserIsRegisteredOnceAndRequestIdentityCannotChangeIt()
     {
         var subject = Guid.NewGuid();
         using var client = factory.AuthenticatedClient(subject);
@@ -78,13 +116,13 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
         using var first = await client.GetAsync("/api/me/profile?userId=another-user");
         Assert.Equal(HttpStatusCode.OK, first.StatusCode);
         var profile = await first.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal($"{AuthenticationApiFactory.TenantId}:{subject:D}", profile.GetProperty("userId").GetString());
+        Assert.Equal(AuthenticationApiFactory.UserId(subject), profile.GetProperty("userId").GetString());
         using var second = await client.GetAsync("/api/me/profile");
         Assert.Equal(HttpStatusCode.OK, second.StatusCode);
         using var scope = factory.Services.CreateScope();
         var database = scope.ServiceProvider.GetRequiredService<UserDataContext>();
         Assert.Equal(1, await database.UserAccounts.CountAsync(account =>
-            account.UserId == $"{AuthenticationApiFactory.TenantId}:{subject:D}"));
+            account.UserId == AuthenticationApiFactory.UserId(subject)));
     }
 
     [Fact]
@@ -98,7 +136,7 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
         {
             var database = scope.ServiceProvider.GetRequiredService<UserDataContext>();
             var account = await database.UserAccounts.SingleAsync(item =>
-                item.UserId == $"{AuthenticationApiFactory.TenantId}:{subject:D}");
+                item.UserId == AuthenticationApiFactory.UserId(subject));
             account.Disable();
             await database.SaveChangesAsync();
         }
@@ -114,11 +152,9 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
         using var scope = factory.Services.CreateScope();
         var authorization = scope.ServiceProvider.GetRequiredService<IAuthorizationService>();
         var member = factory.Principal(Guid.NewGuid(), maintenance: false);
-        Assert.False((await authorization.AuthorizeAsync(member, null, EntraAuthentication.MaintenancePolicy)).Succeeded);
+        Assert.False((await authorization.AuthorizeAsync(member, null, ClerkAuthentication.MaintenancePolicy)).Succeeded);
         var maintainer = factory.Principal(Guid.NewGuid(), maintenance: true);
-        Assert.True((await authorization.AuthorizeAsync(maintainer, null, EntraAuthentication.MaintenancePolicy)).Succeeded);
-        var guest = factory.Principal(Guid.NewGuid(), maintenance: true, guest: true);
-        Assert.False((await authorization.AuthorizeAsync(guest, null, EntraAuthentication.MaintenancePolicy)).Succeeded);
+        Assert.True((await authorization.AuthorizeAsync(maintainer, null, ClerkAuthentication.MaintenancePolicy)).Succeeded);
     }
 
     [Theory]
@@ -206,7 +242,7 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
         }
         using var scope = factory.Services.CreateScope();
         Assert.Equal(1, await scope.ServiceProvider.GetRequiredService<UserDataContext>()
-            .UserAccounts.CountAsync(item => item.UserId == $"{AuthenticationApiFactory.TenantId}:{subject:D}"));
+            .UserAccounts.CountAsync(item => item.UserId == AuthenticationApiFactory.UserId(subject)));
     }
 
     [Fact]
@@ -216,9 +252,11 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
             builder.ConfigureAppConfiguration(configuration => configuration.AddInMemoryCollection(
                 new Dictionary<string, string?>
                 {
-                    ["Entra:TenantId"] = "",
-                    ["Entra:ApiClientId"] = "",
-                    ["Entra:PortalClientId"] = ""
+                    ["Clerk:Issuer"] = "",
+                    ["Clerk:PublishableKey"] = "",
+                    ["Clerk:Audience"] = "",
+                    ["Clerk:JwtTemplate"] = "",
+                    ["Clerk:AuthorizedParties"] = ""
                 })));
         using var client = unconfigured.CreateClient();
         using var response = await client.GetAsync("/api/auth/config");
@@ -236,27 +274,30 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
             builder.ConfigureAppConfiguration(configuration => configuration.AddInMemoryCollection(
                 new Dictionary<string, string?>
                 {
-                    ["Entra:TenantId"] = "",
-                    ["Entra:ApiClientId"] = "",
-                    ["Entra:PortalClientId"] = ""
+                    ["Clerk:Issuer"] = "",
+                    ["Clerk:PublishableKey"] = "",
+                    ["Clerk:Audience"] = "",
+                    ["Clerk:JwtTemplate"] = "",
+                    ["Clerk:AuthorizedParties"] = ""
                 }));
         });
         var error = Assert.Throws<InvalidOperationException>(() => unconfigured.CreateClient());
-        Assert.Contains("Configure Entra", error.Message);
+        Assert.Contains("Configure Clerk", error.Message);
     }
 
     [Theory]
-    [InlineData("Entra:TenantId", "not-a-guid")]
-    [InlineData("Entra:TenantId", "00000000-0000-0000-0000-000000000000")]
-    [InlineData("Entra:PortalClientId", AuthenticationApiFactory.ApiClientId)]
-    [InlineData("Entra:RequiredScope", "access_as_user another_scope")]
+    [InlineData("Clerk:Issuer", "http://issuer.invalid")]
+    [InlineData("Clerk:PublishableKey", "sk_test_do-not-use-secret-key")]
+    [InlineData("Clerk:Audience", "invalid audience")]
+    [InlineData("Clerk:JwtTemplate", "template name with spaces")]
+    [InlineData("Clerk:AuthorizedParties", "https://portal.invalid/untrusted-path")]
     public void InvalidConfigurationNeverFallsBackToDemoIdentity(string key, string value)
     {
         using var invalid = factory.WithWebHostBuilder(builder =>
             builder.ConfigureAppConfiguration(configuration => configuration.AddInMemoryCollection(
                 new Dictionary<string, string?> { [key] = value })));
         var error = Assert.Throws<InvalidOperationException>(() => invalid.CreateClient());
-        Assert.Contains("Configure Entra", error.Message);
+        Assert.Contains("Configure Clerk", error.Message);
     }
 
     [Fact]
@@ -279,12 +320,11 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
         using var response = await client.GetAsync("/api/auth/config");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var config = await response.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal(["tenantId", "clientId", "authority", "apiScope"],
+        Assert.Equal(["publishableKey", "jwtTemplate"],
             config.EnumerateObject().Select(property => property.Name));
-        Assert.Equal($"https://login.microsoftonline.com/{AuthenticationApiFactory.TenantId}",
-            config.GetProperty("authority").GetString());
-        Assert.Equal($"api://{AuthenticationApiFactory.ApiClientId}/access_as_user",
-            config.GetProperty("apiScope").GetString());
+        Assert.Equal(AuthenticationApiFactory.PublishableKey,
+            config.GetProperty("publishableKey").GetString());
+        Assert.Equal(AuthenticationApiFactory.Audience, config.GetProperty("jwtTemplate").GetString());
         using var health = await client.GetAsync("/api/health");
         Assert.Equal(HttpStatusCode.OK, health.StatusCode);
     }
@@ -292,10 +332,10 @@ public sealed class EntraAuthenticationTests(AuthenticationApiFactory factory)
 
 public sealed class AuthenticationApiFactory : WebApplicationFactory<Program>
 {
-    public const string TenantId = "11111111-1111-1111-1111-111111111111";
-    public const string ApiClientId = "22222222-2222-2222-2222-222222222222";
-    private const string PortalClientId = "33333333-3333-3333-3333-333333333333";
-    private const string Issuer = $"https://login.microsoftonline.com/{TenantId}/v2.0";
+    public const string Issuer = "https://certif-buddy.clerk.accounts.dev";
+    public const string PortalOrigin = "http://localhost:5173";
+    public const string Audience = "certif-buddy-api";
+    public const string PublishableKey = "pk_test_Y2xlcmsuZXhhbXBsZS5jb20";
     private readonly RSA signingRsa = RSA.Create(2048);
     private readonly RSA untrustedRsa = RSA.Create(2048);
     private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"certifbuddy-auth-{Guid.NewGuid():N}.db");
@@ -306,9 +346,11 @@ public sealed class AuthenticationApiFactory : WebApplicationFactory<Program>
         builder.ConfigureAppConfiguration(configuration => configuration.AddInMemoryCollection(
             new Dictionary<string, string?>
             {
-                ["Entra:TenantId"] = TenantId,
-                ["Entra:ApiClientId"] = ApiClientId,
-                ["Entra:PortalClientId"] = PortalClientId,
+                ["Clerk:Issuer"] = Issuer,
+                ["Clerk:PublishableKey"] = PublishableKey,
+                ["Clerk:Audience"] = Audience,
+                ["Clerk:JwtTemplate"] = Audience,
+                ["Clerk:AuthorizedParties"] = PortalOrigin,
                 ["ConnectionStrings:UserData"] = $"Data Source={databasePath};Pooling=False",
                 ["Logging:LogLevel:Default"] = "Warning"
             }));
@@ -324,19 +366,15 @@ public sealed class AuthenticationApiFactory : WebApplicationFactory<Program>
     public HttpClient AuthenticatedClient(Guid subject, string variation = "", bool maintenance = false)
     {
         var client = CreateClient();
-        var claims = Principal(subject, maintenance, variation == "guest").Claims.ToList();
-        if (variation == "tenant") claims.Replace("tid", Guid.NewGuid().ToString("D"));
-        if (variation is "id-token" or "scope") claims.RemoveAll(claim => claim.Type == "scp");
-        if (variation == "scope") claims.Add(new Claim("scp", "access_as_user_extra"));
-        if (variation == "missing-acct") claims.RemoveAll(claim => claim.Type == "acct");
-        if (variation == "missing-oid") claims.RemoveAll(claim => claim.Type == "oid");
-        if (variation == "invalid-oid") claims.Replace("oid", "not-an-object-id");
-        if (variation == "version") claims.Replace("ver", "1.0");
+        var claims = Principal(subject, maintenance).Claims.ToList();
+        if (variation == "authorized-party") claims.Replace("azp", "https://untrusted.invalid");
+        if (variation == "missing-sub") claims.RemoveAll(claim => claim.Type == "sub");
+        if (variation == "invalid-sub") claims.Replace("sub", "not-a-clerk-user-id");
         var now = DateTime.UtcNow;
         var key = new RsaSecurityKey(variation == "signature" ? untrustedRsa : signingRsa) { KeyId = "test-signing-key" };
         var token = new JwtSecurityToken(
-            issuer: variation == "issuer" ? "https://untrusted.invalid/v2.0" : Issuer,
-            audience: variation == "audience" ? PortalClientId : ApiClientId,
+            issuer: variation == "issuer" ? "https://untrusted.invalid" : Issuer,
+            audience: variation == "audience" ? "another-api" : Audience,
             claims: claims,
             notBefore: variation == "future" ? now.AddMinutes(10) : now.AddHours(-2),
             expires: variation == "expired" ? now.AddHours(-1) : now.AddHours(1),
@@ -346,16 +384,18 @@ public sealed class AuthenticationApiFactory : WebApplicationFactory<Program>
         return client;
     }
 
-    public ClaimsPrincipal Principal(Guid subject, bool maintenance, bool guest = false)
+    public ClaimsPrincipal Principal(Guid subject, bool maintenance)
     {
         var claims = new List<Claim>
         {
-            new("tid", TenantId), new("oid", subject.ToString("D")), new("ver", "2.0"),
-            new("acct", guest ? "1" : "0"), new("scp", "other_scope access_as_user")
+            new("sub", UserSubject(subject)), new("azp", PortalOrigin)
         };
         if (maintenance) claims.Add(new Claim("roles", "Maintenance"));
-        return new ClaimsPrincipal(new ClaimsIdentity(claims, "test", "oid", "roles"));
+        return new ClaimsPrincipal(new ClaimsIdentity(claims, "test", "sub", "roles"));
     }
+
+    public static string UserSubject(Guid subject) => $"user_{subject:D}";
+    public static string UserId(Guid subject) => $"clerk:{UserSubject(subject)}";
 
     protected override void Dispose(bool disposing)
     {
@@ -368,6 +408,17 @@ public sealed class AuthenticationApiFactory : WebApplicationFactory<Program>
             File.Delete(databasePath + "-wal");
             File.Delete(databasePath + "-shm");
         }
+    }
+}
+
+internal sealed class StaticDocumentRetriever(string document) : IDocumentRetriever
+{
+    public string? RequestedAddress { get; private set; }
+
+    public Task<string> GetDocumentAsync(string address, CancellationToken cancel)
+    {
+        RequestedAddress = address;
+        return Task.FromResult(document);
     }
 }
 

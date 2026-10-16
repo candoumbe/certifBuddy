@@ -9,10 +9,11 @@ var api = builder.AddProject("api", "./src/CertifBuddy.Api/CertifBuddy.Api.cspro
 
 foreach (var setting in new[]
 {
-    (ConfigurationKey: "Entra:TenantId", EnvironmentKey: "Entra__TenantId"),
-    (ConfigurationKey: "Entra:ApiClientId", EnvironmentKey: "Entra__ApiClientId"),
-    (ConfigurationKey: "Entra:PortalClientId", EnvironmentKey: "Entra__PortalClientId"),
-    (ConfigurationKey: "Entra:RequiredScope", EnvironmentKey: "Entra__RequiredScope")
+    (ConfigurationKey: "Clerk:Issuer", EnvironmentKey: "Clerk__Issuer"),
+    (ConfigurationKey: "Clerk:PublishableKey", EnvironmentKey: "Clerk__PublishableKey"),
+    (ConfigurationKey: "Clerk:Audience", EnvironmentKey: "Clerk__Audience"),
+    (ConfigurationKey: "Clerk:JwtTemplate", EnvironmentKey: "Clerk__JwtTemplate"),
+    (ConfigurationKey: "Clerk:AuthorizedParties", EnvironmentKey: "Clerk__AuthorizedParties")
 })
 {
     var value = builder.Configuration[setting.ConfigurationKey];

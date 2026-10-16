@@ -48,20 +48,20 @@ param sqlAdminObjectId string
 @description('Tenant ID containing the Microsoft Entra SQL administrator.')
 param sqlAdminTenantId string
 
-@description('Single tenant admitted by the application (separate from deployment identity).')
-@minLength(36)
-@maxLength(36)
-param entraTenantId string
+@description('Clerk issuer URL for the application instance.')
+param clerkIssuer string
 
-@description('Dedicated Entra API application client ID; configure v2 access tokens and the acct optional claim.')
-@minLength(36)
-@maxLength(36)
-param entraApiClientId string
+@description('Public Clerk publishable key; never pass the Clerk secret key here.')
+param clerkPublishableKey string
 
-@description('Dedicated Entra SPA application client ID; no client secret.')
-@minLength(36)
-@maxLength(36)
-param entraPortalClientId string
+@description('Comma-separated exact browser origins allowed to issue Clerk tokens.')
+param clerkAuthorizedParties string
+
+@description('Audience configured in the Clerk JWT template.')
+param clerkAudience string = 'certif-buddy-api'
+
+@description('JWT template name configured in Clerk and requested by the portal.')
+param clerkJwtTemplate string = 'certif-buddy-api'
 
 @description('Resource owner tag value.')
 param ownerTag string
@@ -88,9 +88,11 @@ module appService 'modules/app-service.bicep' = {
     appServicePlanName: appServicePlanName
     appServicePlanSkuName: appServicePlanSkuName
     appServicePlanSkuTier: appServicePlanSkuTier
-    entraTenantId: entraTenantId
-    entraApiClientId: entraApiClientId
-    entraPortalClientId: entraPortalClientId
+    clerkIssuer: clerkIssuer
+    clerkPublishableKey: clerkPublishableKey
+    clerkAudience: clerkAudience
+    clerkJwtTemplate: clerkJwtTemplate
+    clerkAuthorizedParties: clerkAuthorizedParties
     location: location
     tags: tags
   }

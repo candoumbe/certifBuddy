@@ -25,7 +25,7 @@ Le portail et l'assistant utilisent une API .NET dans Azure qui applique audienc
 | API | ASP.NET Core sur .NET LTS supporté, .NET 10 proposé | Version corrective à figer au démarrage |
 | Organisation | Monolithe modulaire : catalogue, partage, conversion, bibliothèque, révision | Pas de microservices sans besoin mesuré |
 | Portail | React/TypeScript strict/Vite, servi avec l'API | Pas de SSR nécessaire pour un portail interne |
-| Windows | .NET/WPF, client public Entra | React/WebView2 si la réutilisation UI devient plus importante |
+| Windows | .NET/WPF, client public Clerk | React/WebView2 si la réutilisation UI devient plus importante |
 | Données | EF Core/Azure SQL et Blob Storage privé | Un seul moteur relationnel |
 | Conversion | Traitement de fond .NET avec jobs persistés SQL, dans le même déploiement que l'API au départ | Worker isolé si contention ou exigences de parsing l'imposent |
 | IA | Modèle Azure avec sortie structurée, appelé côté backend uniquement | Pas d'agent autonome ni de fournisseur externe de repli |
@@ -69,14 +69,14 @@ Entrée web authentifiée via HTTPS ; identité ne signifie pas réseau privé. 
 
 OUT : AKS, Redis, recherche vectorielle, bus distribué, API Management, multi-région, antivirus, annuaire Graph complet, homologation et signature obligatoire du desktop. Motif : pas nécessaires au parcours POC.
 
-OUT `[depends-on: tenant Entra, abonnement Azure et poste Windows — statut: accès annoncés mais non vérifiés]`. Le porteur configure les accès nécessaires au moment des essais ; pas d'approbateurs à nommer.
+OUT `[depends-on: instance Clerk configurée, abonnement Azure et poste Windows — statut: configuration Clerk à effectuer ; accès Azure annoncés mais non vérifiés]`. Le porteur configure les accès nécessaires au moment des essais ; pas d'approbateurs à nommer.
 
 ## 3. Critères d'acceptation
 
 | ID | Type | Critère | Score | Annotation |
 |---|---|---|---|---|
-| ARCH-01 | Dépendance | Avec tenant, client web, client Windows et API configurés par le porteur, un compte admis se connecte et un compte hors tenant ou inactif est refusé | 3 | `[Validated — Entra ; Assumed: verify — admission]` |
-| ARCH-02 | Négatif | Jeton expiré, mauvais issuer/tenant/audience ou sans scope refusé ; aucun secret client dans React ni Windows ; ID token non accepté comme access token | 3 | `[Assumed: verify — contrat identité]` |
+| ARCH-01 | Dépendance | Avec instance Clerk, client web, client Windows et API configurés par le porteur, un compte invité et admis utilise ses données, tandis qu'un compte inactif est refusé | 3 | `[Validated — Clerk sur invitation ; configuration réelle à effectuer]` |
+| ARCH-02 | Négatif | Jeton expiré, mauvaise signature, issuer, audience ou origine `azp` refusé ; sujet Clerk invalide non admis ; aucun secret client dans React ni Windows | 3 | `[Validated — vérifications locales par JWT signé ; configuration réelle à effectuer]` |
 | ARCH-03 | Négatif | Matrice d'accès A/B/C sur chaque route : ni source restreinte, ni brouillon, paquet, export ou progression n'est accessible sans audience/propriété ; rôle maintenance ne donne pas accès aux historiques d'un autre compte | 3 | `[Validated — confidentialité/partage]` |
 | ARCH-04 | Comportement | Une conversion retourne 202 et URL de suivi seulement après persistance ; redémarrer pendant un job permet reprise/échec explicite après expiration du bail ; rejeu ne crée pas deux paquets | 3 | `[Assumed: verify — durabilité]` |
 | ARCH-05 | Limite | Au plus 3 tentatives et 10 min par job ; échec/expiration persistants ; panne IA n'empêche ni catalogue ni révisions existantes ; dépassement de quota refuse de nouveaux jobs IA explicitement | 3 | `[Assumed: verify — bornes]` |
@@ -108,7 +108,7 @@ Porteur = produit, développement et vérification. Un rôle applicatif de maint
 
 | Entité | Champs structurants | Invariants |
 |---|---|---|
-| User | id, tenantId, entraObjectId, displayName, professionalEmail, status, uiLanguage | Unicité tenant/objet Entra ; email non clé ; langue `fr/en` |
+| User | id, identityIssuer, identitySubject, displayName, professionalEmail, status, uiLanguage | Unicité issuer/sujet Clerk ; email non clé ; langue `fr/en` |
 | UserRole | userId, role | Maintenance explicite pour le porteur ; pas de rôle manager |
 | Certification | id, provider, code, title, versionLabel, language, status | Catalogue commun, pas de compteur de ressources cachées |
 | Contribution | id, authorId, certificationId, kind, title, description, language, status, visibility, publishedAt, rowVersion | kind set/tool/retex ; visibility private/all/selected |
@@ -147,9 +147,9 @@ Supprimer une source ne supprime pas en cascade les Deck/CardVersion : garder un
 
 ### Identité et localisation
 
-Entra mono-tenant, code d'autorisation + PKCE, clients publics web/desktop et API dédiés. Valider access token issuer/audience/tenant/scopes/expiration ; aucun secret embarqué. Admission POC : comptes du tenant autorisé enregistrés à première connexion, invités exclus par défaut ; un compte désactivé en application est refusé à chaque requête. `[Assumed: verify — porteur, H]`
+Clerk est le fournisseur d'identité des comptes utilisateurs, distinct d'Entra ID qui reste réservé à l'accès aux ressources Azure. Le portail et l'API utilisent des clients publics ; le portail acquiert un JWT du modèle `certif-buddy-api`. L'API valide la signature via le JWKS Clerk, l'issuer, l'audience, l'expiration, l'algorithme et l'origine `azp`. Aucun secret Clerk n'est embarqué. Admission POC : instance Clerk en mode Invite-only ; à la première requête authentifiée, l'API enregistre le sujet Clerk immuable, puis vérifie le statut actif à chaque requête. `[Validated — fournisseur et mode d'accès ; configuration réelle de l'instance à effectuer]`
 
-La révocation d'ACL applicative est immédiate pour les nouvelles requêtes après commit ; ne pas confondre avec l'expiration/révocation d'un jeton Entra autonome. Téléchargement déjà en cours non rappelable.
+La révocation d'ACL applicative est immédiate pour les nouvelles requêtes après commit ; ne pas confondre avec l'expiration/révocation d'un jeton Clerk autonome. Téléchargement déjà en cours non rappelable.
 
 Libellés FR/EN côté clients, erreurs API à codes stables et messages localisés via `Accept-Language` (`fr/en`, défaut en). Profil `uiLanguage` partagé ; langue du contenu séparée. Champs libres jamais traduits automatiquement.
 
@@ -304,7 +304,7 @@ La réponse peut être fournie avec la carte : « révéler » est une règle UI
 Références consultées pour le cadrage initial le 15/10/2026 ; vérifier versions/capacités avant implémentation si plus de 30 jours se sont écoulés.
 
 - [WPF et Windows](https://learn.microsoft.com/dotnet/desktop/wpf/overview/).
-- [Entra : authorization code et PKCE](https://learn.microsoft.com/entra/identity-platform/v2-oauth2-auth-code-flow).
+- [Clerk : JWT templates](https://clerk.com/docs/backend-requests/making/jwt-templates).
 - [Confidentialité et traitement des modèles Azure](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/data-privacy).
 - [SQL serverless : auto-pause et reprise](https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-auto-pause-resume?view=azuresql).
 - [Container Apps Jobs, seulement si séparation nécessaire](https://learn.microsoft.com/azure/container-apps/jobs).

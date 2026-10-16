@@ -14,7 +14,7 @@ Version 0.2. Source : conversation avec le porteur, cadrage initial du 15/10/202
 | D04 | Portail et assistant Windows dès le POC | `[Validated]` |
 | D05 | Parcours complet limité : partage, conversion, révisions et progression | `[Validated]` |
 | D06 | Sources PDF/Word textuelles et CSV/Excel avec aperçu/correction ; Anki n'est plus une exigence | `[Validated — remplace le périmètre APKG initial]` |
-| D07 | Une entreprise, authentification Entra ID | `[Validated]` |
+| D07 | Une entreprise, authentification Clerk avec accès sur invitation ; Entra reste réservé à l'identité Azure | `[Validated — choix après indisponibilité de l'administration Entra]` |
 | D08 | IA Azure pour proposer des cartes et confirmation humaine du paquet avant révision | `[Validated — décision initiale maintenue ; pas de validation organisationnelle]` |
 | D09 | Pas de réponse inventée présentée comme certaine | `[Validated]` |
 | D10 | Réponses et progression privées, aucun tableau/API manager ou RH | `[Validated]` |

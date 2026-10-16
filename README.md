@@ -6,7 +6,7 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 > **Périmètre actuel :** les certifications sont des données d’exemple en
 > mémoire. L’API propose un profil et une bibliothèque personnelle de paquets de
 > cartes, persistés en SQLite pour le développement. Le portail et l’API utilisent
-> désormais Entra ID mono-tenant (à configurer). Le partage, les fichiers, les
+> Clerk (instance et accès sur invitation à configurer). Le partage, les fichiers, les
 > likes, la persistance Azure, les conversions
 > PDF/DOCX avec IA et l’assistant Windows ne sont pas encore implémentés.
 > Cette version ne doit pas être utilisée pour partager de vraies ressources.
@@ -20,7 +20,7 @@ Première version exécutable du POC : un catalogue de démonstration bilingue
 
 ## Démarrage avec Aspire
 
-Configurer d’abord Entra ID comme indiqué ci-dessous. Les variables définies
+Configurer d’abord Clerk comme indiqué ci-dessous. Les variables définies
 dans le même terminal que `aspire start` sont transmises à l’API. Sans
 configuration en Development, seuls la santé et le diagnostic de configuration
 sont disponibles : aucune identité de démonstration ne permet de contourner la
@@ -98,61 +98,56 @@ Les filtres API acceptent `search`, `provider`, `language` (`fr` ou `en`) et
 `status` (`active` ou `outdated`). Les valeurs de langue ou de statut inconnues
 sont rejetées avec une erreur HTTP 400.
 
-### Connexion Entra ID — première sous-tâche P0
+### Connexion Clerk — accès sur invitation
 
-Créer deux inscriptions d’application **mono-tenant distinctes** :
+Créer/configurer une instance Clerk et activer son mode **Invite-only** dans
+le tableau de bord. Les inscriptions publiques ne doivent pas être ouvertes ;
+les invitations sont envoyées depuis Clerk. L’intégration ne crée aucune
+application Clerk distante et ne requiert pas de clé secrète Clerk.
 
-1. **API** : exposer `api://<client-id-api>/access_as_user` ; demander des
-   jetons d’accès v2 (`api.requestedAccessTokenVersion: 2`) et ajouter la
-   revendication optionnelle **`acct` aux access tokens**, pas seulement aux
-   ID tokens. `acct=0` identifie un membre ; un invité (`1`) ou un jeton sans
-   cette revendication est refusé.
-2. **Portail SPA** : déclarer l’origine exacte du portail comme URI de
-   redirection SPA, par exemple `http://localhost:5173` pour Vite lancé sur ce
-   port, puis l’origine HTTPS App Service. Autoriser la permission déléguée
-   `access_as_user` de l’API et accorder le consentement nécessaire dans le
-   tenant. Utiliser code d’autorisation + PKCE, **sans secret ni flux implicite**.
-   Avec Aspire, enregistrer l’origine effectivement affichée ; un changement
-   de port nécessite une URI correspondante dans Entra.
+Créer un modèle JWT nommé `certif-buddy-api` avec la revendication
+`"aud": "certif-buddy-api"`. Le portail demande explicitement ce modèle ; l’API
+valide sa signature Clerk, son issuer, son audience, son expiration et
+l’origine `azp`. `sub` (identifiant Clerk immuable) seul détermine l’identité
+locale ; email et identifiants de requête ne sont jamais utilisés.
 
-Configurer l’API avant son lancement (identifiants publics, pas des secrets) :
+Configurer l’API avant son lancement :
 
 ```powershell
-$env:Entra__TenantId = '<tenant-guid>'
-$env:Entra__ApiClientId = '<client-id-api-guid>'
-$env:Entra__PortalClientId = '<client-id-spa-guid>'
+$env:Clerk__Issuer = 'https://<instance>.clerk.accounts.dev'
+$env:Clerk__PublishableKey = 'pk_test_...'
+$env:Clerk__AuthorizedParties = 'http://localhost:5173'
 ```
 
-Lancer ensuite `aspire start` depuis ce terminal ; `apphost.cs` transmet ces
-valeurs à l’API Aspire. Après une modification, arrêter puis redémarrer Aspire.
-Le scope court est `access_as_user` par défaut (`Entra__RequiredScope` pour
-le changer, avec adaptation de l’inscription API). Le portail obtient ces
-identifiants publics via `GET /api/auth/config` ; aucun jeton ni secret n’est
-renvoyé par cette route. MSAL conserve sa session dans le stockage de session
-du navigateur, acquiert un access token de l’API et l’envoie uniquement à
-`/api/`. Connexion, refus, erreur et déconnexion sont affichés en FR/EN.
-L’autorité fournie à MSAL est `https://login.microsoftonline.com/<tenant-guid>`
-(sans `/v2.0`) ; l’API, elle, valide l’émetteur v2
-`https://login.microsoftonline.com/<tenant-guid>/v2.0`.
+`Clerk__Issuer` est l’issuer public de l’instance, `Clerk__PublishableKey` la
+clé publique `pk_test_`/`pk_live_`, et `Clerk__AuthorizedParties` une liste
+séparée par virgules d’origines exactes (schéma, hôte et port, sans chemin).
+Pour le portail déployé, utiliser son origine HTTPS. En manuel, Vite utilise
+`http://localhost:5173`; sous Aspire, utiliser l’origine affichée pour le
+portail. Le modèle et l’audience sont `certif-buddy-api` par défaut.
+`apphost.cs` transmet ces paramètres à l’API. `GET /api/auth/config` renvoie
+uniquement la publishable key et le nom du modèle ; aucun jeton ni secret n’est
+renvoyé. Le portail acquiert le JWT avec le modèle configuré et l’envoie
+uniquement aux routes de même origine `/api/`. Connexion, refus, erreur et
+déconnexion sont affichés en FR/EN.
 
-Toutes les routes métier, catalogue compris, exigent un access token signé,
-non expiré, du bon issuer/tenant et de la bonne audience, avec le scope délégué
-requis. Les ID tokens, invités et appels applicatifs sans utilisateur sont
-refusés. L’en-tête `X-Demo-User-ID` n’est plus utilisé, même en développement.
-L’identité personnelle est la paire immuable `tenantId:oid`, jamais un email
-ou un identifiant fourni par la requête. Les données des anciens utilisateurs
-de démonstration ne sont pas réaffectées automatiquement à un vrai compte.
+Toutes les routes métier, catalogue compris, exigent un jeton signé par Clerk,
+non expiré, du bon issuer et de la bonne audience, avec un `azp` configuré.
+L’en-tête `X-Demo-User-ID` n’est jamais utilisé. L’identité personnelle est
+`clerk:<sub>`, jamais un email ou un identifiant fourni par la requête. Les
+données des anciens utilisateurs de démonstration ne sont pas réaffectées
+automatiquement à un vrai compte.
 
-Un membre est enregistré dans `UserAccounts` à sa première requête autorisée.
+Un compte admis est enregistré dans `UserAccounts` à sa première requête autorisée.
 La colonne `IsActive` est vérifiée en base à **chaque requête**, sans cache.
 Pour désactiver un compte, l’exploitant autorisé met cette colonne à faux ;
 ne pas supprimer cette ligne, ce qui permettrait une réinscription. Il n’existe
 pas de route permettant à un utilisateur de modifier son admission.
-La désactivation dans Entra elle-même reste soumise à la durée de validité de
+La désactivation dans Clerk elle-même reste soumise à la durée de validité de
 ses jetons ; ce n’est pas une révocation instantanée d’un JWT déjà émis.
 
-La policy `Maintenance` exige en plus le rôle applicatif Entra `Maintenance`
-(à déclarer et affecter explicitement pour les futures opérations de P1).
+La policy `Maintenance` exige en plus le rôle `Maintenance` dans le claim
+`roles` du JWT (à configurer uniquement pour les opérations futures de P1).
 Elle ne donne aucun passe-droit sur les profils, paquets ou exports d’autrui.
 Aucune route de maintenance de catalogue n’est ajoutée à ce stade.
 Les réponses API portent `Cache-Control: no-store` ; les refus d’authentification
@@ -168,15 +163,18 @@ suivantes : cette étape d’authentification ne rend pas l’application prête
 pour des données personnelles réelles ni pour la production.**
 
 Les tests HTTP utilisent de vrais JWT synthétiques signés et une base isolée :
-signatures, expiration, issuer, audience, tenant, scope, invités, désactivation,
-concurrence d’inscription et isolation A/B/C, y compris avec le rôle maintenance.
-Ils ne remplacent pas un essai de connexion réel dans le tenant Entra, qui reste
-à réaliser après configuration des inscriptions et des URI.
+signature/JWKS, expiration, issuer, audience, origine autorisée, sujet Clerk,
+désactivation, concurrence d’inscription et isolation A/B/C, y compris avec le
+rôle maintenance. Ils ne remplacent pas un essai de connexion réel. Avant cet
+essai, créer/configurer l’instance Clerk, activer **Invite-only**, créer le
+modèle JWT ci-dessus et renseigner ses paramètres publics.
 
 Références :
-[revendications optionnelles Entra](https://learn.microsoft.com/entra/identity-platform/optional-claims-reference),
-[validation des revendications](https://learn.microsoft.com/entra/identity-platform/claims-validation),
-[MSAL Browser](https://learn.microsoft.com/entra/msal/javascript/browser/initialization).
+[Clerk React](https://clerk.com/docs/react/getting-started/quickstart),
+[vérification JWT et JWKS](https://clerk.com/docs/guides/sessions/manual-jwt-verification),
+[modèles JWT](https://clerk.com/docs/guides/sessions/jwt-templates),
+[accès Invite-only](https://clerk.com/docs/guides/secure/restricting-access#invite-only),
+[invitations](https://clerk.com/docs/guides/users/inviting).
 
 La bibliothèque personnelle expose `POST /api/me/decks/import` (JSON v1),
 `POST /api/me/decks/import/tabular/preview` et

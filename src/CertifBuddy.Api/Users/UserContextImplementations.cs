@@ -1,4 +1,5 @@
 using CertifBuddy.Application.Users;
+using CertifBuddy.Api.Authentication;
 
 namespace CertifBuddy.Api.Users;
 
@@ -9,10 +10,10 @@ public sealed class AuthenticatedCurrentUser(IHttpContextAccessor httpContextAcc
         get
         {
             var user = httpContextAccessor.HttpContext?.User;
+            var subject = user?.FindFirst("sub")?.Value;
             return user?.Identity?.IsAuthenticated == true
-                && Guid.TryParseExact(user.FindFirst("tid")?.Value, "D", out var tenantId)
-                && Guid.TryParseExact(user.FindFirst("oid")?.Value, "D", out var objectId)
-                    ? $"{tenantId:D}:{objectId:D}"
+                && ClerkAuthenticationOptions.IsValidSubject(subject)
+                    ? $"clerk:{subject}"
                     : null;
         }
     }

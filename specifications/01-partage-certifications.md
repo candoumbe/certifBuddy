@@ -59,7 +59,7 @@ Commentaires, followers, classement de contributeurs, coédition, groupes dynami
 
 Antivirus et approbation préalable des publications : explicitement hors POC. `[Validated]` Les autorisations ne sont pas exclues : elles sont indispensables au partage nominatif.
 
-OUT `[depends-on: comptes Entra et stockage Azure — statut: non configuré]` : contrats dans l'[architecture](04-architecture-donnees-api-azure.md).
+OUT `[depends-on: comptes Clerk sur invitation et stockage Azure — statut: instance Clerk à configurer]` : contrats dans l'[architecture](04-architecture-donnees-api-azure.md).
 
 ## 3. Critères d'acceptation
 
