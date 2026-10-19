@@ -389,31 +389,68 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void GetNextReviewCardId_UsesPackageEligibilityAndSkipsLastCardWhenPossible()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 3);
+        var (otherPackage, otherCards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        _store.CreatePackage(otherPackage, otherCards, Utc(2026, 10, 19, 9));
+        ExecuteSql("""
+            UPDATE card_review_state
+            SET due_at = '2026-10-19T08:00:00.000Z',
+                last_reviewed_at = '2026-10-19T07:00:00.000Z'
+            WHERE card_id = $card_id;
+            """, ("$card_id", otherCards[0].Id));
+        ExecuteSql("""
+            UPDATE card_review_state
+            SET due_at = '2026-10-19T10:01:00.000Z',
+                last_reviewed_at = '2026-10-19T10:00:00.000Z'
+            WHERE card_id = $card_id;
+            """, ("$card_id", cards[2].Id));
+
+        var now = Utc(2026, 10, 19, 10);
+        var expectedFirst = cards.Take(2).OrderBy(card => card.Id, StringComparer.Ordinal).First();
+        var expectedSecond = cards.Take(2).Single(card => card.Id != expectedFirst.Id);
+
+        Assert.AreEqual(expectedFirst.Id, _store.GetNextReviewCardId(package.Id, now));
+        Assert.AreEqual(
+            expectedSecond.Id,
+            _store.GetNextReviewCardId(package.Id, now, expectedFirst.Id));
+    }
+
+    [TestMethod]
+    public void GetNextReviewCardId_RejectsBlankPackageId()
+    {
+        Assert.ThrowsExactly<ArgumentException>(
+            () => _store.GetNextReviewCardId("", Utc(2026, 10, 19, 10)));
+        Assert.ThrowsExactly<ArgumentException>(
+            () => _store.GetNextReviewCardId("   ", Utc(2026, 10, 19, 10)));
+    }
+
+    [TestMethod]
     public void CompleteReview_AtomicallyPersistsResultAndReviewStateAcrossDatabaseReopen()
     {
         var (package, cards) = CreatePackageData(cardCount: 1);
         _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
         var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
         var answeredAt = Utc(2026, 10, 19, 10, 1);
-        var dueAt = Utc(2026, 10, 19, 14);
+        var dueAt = answeredAt.AddHours(1);
 
         var completed = _store.CompleteReview(
             review.Id,
             answeredAt,
-            ReviewOutcome.Good,
-            resultingLevel: 2,
-            resultingDueAt: dueAt);
+            ReviewOutcome.Good);
 
         Assert.AreEqual(ReviewOutcome.Good, completed.Outcome);
         Assert.AreEqual(answeredAt, completed.AnsweredAt);
-        Assert.AreEqual(2, completed.LevelAfter);
+        Assert.AreEqual(1, completed.LevelAfter);
         Assert.AreEqual(dueAt, completed.DueAtAfter);
 
         var reopenedDatabase = new LocalDatabase(_databaseFilePath);
         reopenedDatabase.Initialize();
         var reopenedStore = new LocalStore(reopenedDatabase);
         Assert.AreEqual(
-            new CardReviewState(cards[0].Id, 2, dueAt, answeredAt),
+            new CardReviewState(cards[0].Id, 1, dueAt, answeredAt),
             reopenedStore.GetReviewState(cards[0].Id));
         Assert.AreEqual(completed, reopenedStore.GetReviewEvents(package.Id).Single());
     }
@@ -436,9 +473,7 @@ public sealed class LocalStoreTests
             _store.CompleteReview(
                 review.Id,
                 Utc(2026, 10, 19, 10, 1),
-                ReviewOutcome.Good,
-                resultingLevel: 1,
-                resultingDueAt: Utc(2026, 10, 19, 11)));
+                ReviewOutcome.Good));
 
         Assert.AreEqual(
             new CardReviewState(cards[0].Id, 0, Utc(2026, 10, 19, 9), null),
@@ -468,9 +503,7 @@ public sealed class LocalStoreTests
             _store.CompleteReview(
                 review.Id,
                 Utc(2026, 10, 19, 10, 1),
-                ReviewOutcome.Good,
-                resultingLevel: 1,
-                resultingDueAt: Utc(2026, 10, 19, 11)));
+                ReviewOutcome.Good));
 
         Assert.AreEqual(
             new CardReviewState(cards[0].Id, 0, Utc(2026, 10, 19, 9), null),
@@ -489,12 +522,12 @@ public sealed class LocalStoreTests
         _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
         var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
         var answeredAt = Utc(2026, 10, 19, 10, 1);
-        _store.CompleteReview(review.Id, answeredAt, ReviewOutcome.Again, 0, Utc(2026, 10, 19, 10, 3));
+        _store.CompleteReview(review.Id, answeredAt, ReviewOutcome.Again);
 
         Assert.ThrowsExactly<LocalStorageException>(() =>
-            _store.CompleteReview(review.Id, answeredAt, ReviewOutcome.Good, 1, Utc(2026, 10, 19, 11)));
+            _store.CompleteReview(review.Id, answeredAt, ReviewOutcome.Good));
         Assert.ThrowsExactly<LocalStorageException>(() =>
-            _store.CompleteReview(Guid.NewGuid().ToString("D"), answeredAt, ReviewOutcome.Good, 1, Utc(2026, 10, 19, 11)));
+            _store.CompleteReview(Guid.NewGuid().ToString("D"), answeredAt, ReviewOutcome.Good));
         Assert.AreEqual(ReviewOutcome.Again, _store.GetReviewEvents(package.Id).Single().Outcome);
     }
 
@@ -503,31 +536,34 @@ public sealed class LocalStoreTests
     {
         var (package, cards) = CreatePackageData(cardCount: 1);
         _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
-        var baseline = new CardReviewState(cards[0].Id, 0, Utc(2026, 10, 19, 9), null);
+        var firstReview = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 9));
+        var firstAnsweredAt = Utc(2026, 10, 19, 9, 30);
+        _store.CompleteReview(firstReview.Id, firstAnsweredAt, ReviewOutcome.Good);
+        var baseline = new CardReviewState(
+            cards[0].Id,
+            1,
+            firstAnsweredAt.AddHours(1),
+            firstAnsweredAt);
 
         var passed = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
         var passedResult = _store.CompleteReview(
             passed.Id,
             Utc(2026, 10, 19, 10, 1),
-            ReviewOutcome.Passed,
-            resultingLevel: 5,
-            resultingDueAt: Utc(2026, 10, 26, 10));
+            ReviewOutcome.Passed);
         Assert.AreEqual(baseline, _store.GetReviewState(cards[0].Id));
-        Assert.AreEqual(0, passedResult.LevelAfter);
+        Assert.AreEqual(baseline.Level, passedResult.LevelAfter);
         Assert.AreEqual(baseline.DueAt, passedResult.DueAtAfter);
 
         var noResult = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 11));
         var noResultEvent = _store.CompleteReview(
             noResult.Id,
             Utc(2026, 10, 19, 11, 1),
-            ReviewOutcome.NoResult,
-            resultingLevel: 4,
-            resultingDueAt: Utc(2026, 10, 23, 11));
+            ReviewOutcome.NoResult);
         Assert.AreEqual(baseline, _store.GetReviewState(cards[0].Id));
-        Assert.AreEqual(0, noResultEvent.LevelAfter);
+        Assert.AreEqual(baseline.Level, noResultEvent.LevelAfter);
         Assert.AreEqual(baseline.DueAt, noResultEvent.DueAtAfter);
         CollectionAssert.AreEqual(
-            new[] { ReviewOutcome.Passed, ReviewOutcome.NoResult },
+            new[] { ReviewOutcome.Good, ReviewOutcome.Passed, ReviewOutcome.NoResult },
             _store.GetReviewEvents(package.Id).Select(item => item.Outcome!.Value).ToArray());
     }
 

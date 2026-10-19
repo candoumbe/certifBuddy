@@ -250,6 +250,35 @@ public sealed class LocalStore
         });
     }
 
+    public string? GetNextReviewCardId(
+        string packageId,
+        DateTimeOffset now,
+        string? lastCardId = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        return InConnection(connection =>
+        {
+            var reviewStates = new List<CardReviewState>();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = """
+                    SELECT state.card_id, state.level, state.due_at, state.last_reviewed_at
+                    FROM card_review_state AS state
+                    INNER JOIN cards ON cards.id = state.card_id
+                    WHERE cards.package_id = $package_id;
+                    """;
+                command.Parameters.AddWithValue("$package_id", packageId);
+                using var reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    reviewStates.Add(ReadReviewState(reader));
+                }
+            }
+
+            return ReviewScheduler.SelectNextCard(reviewStates, now, lastCardId)?.CardId;
+        });
+    }
+
     public ReviewEvent StartReview(string cardId, DateTimeOffset shownAt)
     {
         ValidateUuidV4(cardId, nameof(cardId));
@@ -317,16 +346,9 @@ public sealed class LocalStore
     public ReviewEvent CompleteReview(
         string eventId,
         DateTimeOffset answeredAt,
-        ReviewOutcome outcome,
-        int resultingLevel,
-        DateTimeOffset resultingDueAt)
+        ReviewOutcome outcome)
     {
         ValidateUuidV4(eventId, nameof(eventId));
-        if (resultingLevel is < 0 or > 5)
-        {
-            throw new ArgumentOutOfRangeException(nameof(resultingLevel));
-        }
-
         if (!Enum.IsDefined(outcome))
         {
             throw new ArgumentOutOfRangeException(nameof(outcome));
@@ -369,9 +391,10 @@ public sealed class LocalStore
                         $"La sollicitation « {eventId} » a déjà été finalisée.");
                 }
 
-                var changesReviewState = outcome is not (ReviewOutcome.Passed or ReviewOutcome.NoResult);
-                var levelAfter = changesReviewState ? resultingLevel : currentState.Level;
-                var dueAtAfter = changesReviewState ? resultingDueAt : currentState.DueAt;
+                var nextState = ReviewScheduler.CalculateNextState(currentState, outcome, answeredAt);
+                var changesReviewState = nextState != currentState;
+                var levelAfter = nextState.Level;
+                var dueAtAfter = nextState.DueAt;
 
                 if (changesReviewState)
                 {
@@ -380,8 +403,8 @@ public sealed class LocalStore
                         SET level = $level, due_at = $due_at, last_reviewed_at = $reviewed_at
                         WHERE card_id = $card_id;
                         """,
-                        ("$level", levelAfter),
-                        ("$due_at", FormatDate(dueAtAfter)),
+                        ("$level", nextState.Level),
+                        ("$due_at", FormatDate(nextState.DueAt)),
                         ("$reviewed_at", FormatDate(answeredAt)),
                         ("$card_id", reviewEvent.CardId));
                     if (updated != 1)

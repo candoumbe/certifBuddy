@@ -60,7 +60,9 @@ public sealed class ImportedPackagePersistenceTests
         Assert.AreEqual("Même question", storedCards[1].Question);
         Assert.AreEqual("Même réponse", storedCards[0].Answer);
         CollectionAssert.AreEqual(new[] { "tag" }, storedCards[0].Tags.ToArray());
-        Assert.AreEqual(importedAt, _store.GetReviewState(storedCards[0].Id)!.DueAt);
+        Assert.AreEqual(
+            new CardReviewState(storedCards[0].Id, 0, importedAt, null),
+            _store.GetReviewState(storedCards[0].Id));
     }
 
     [TestMethod]

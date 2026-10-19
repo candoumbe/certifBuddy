@@ -1,6 +1,6 @@
 # Certif Buddy — décisions et questions ouvertes
 
-Version 1.3 — décisions produit et techniques acceptées propagées dans les spécifications du MVP local.
+Version 1.4 — Q-6 confirmé avant l’implémentation de la sélection des cartes.
 
 ## 1. Décisions confirmées
 
@@ -22,6 +22,7 @@ Version 1.3 — décisions produit et techniques acceptées propagées dans les 
 | D-14 | SQLite est le stockage structuré du MVP ; Cosmos DB est écarté car il s’agit d’un service cloud incompatible avec la cible hors ligne. | `[Validated — proposition acceptée par le porteur]` |
 | D-15 | L’assistant ne démarre pas avec Windows. Le réglage d’activation est conservé ; au lancement manuel avec ce réglage actif, attendre un intervalle global complet avant la première sollicitation. | `[Validated — réponse du porteur à Q-4]` |
 | D-16 | Lors de la première activation manuelle pendant une session active, afficher immédiatement la première carte admissible, s’il en existe une. | `[Validated — réponse du porteur à Q-5]` |
+| D-17 | Parmi les cartes admissibles, choisir l’échéance la plus ancienne ; départager les égalités par identifiant stable en ordre ordinal croissant, sans aléatoire. | `[Validated — confirmation du porteur pour Q-6, 19/10/2026]` |
 
 Les délais de 2 et 8 minutes rendent une carte admissible ; ils ne garantissent pas son affichage à cet instant. L’affichage reste soumis à la cadence globale. Par exemple, avec la cadence par défaut de 10 minutes, une carte rendue admissible 2 minutes après une réponse attendra le prochain créneau global autorisé.
 
@@ -35,13 +36,13 @@ Les délais de 2 et 8 minutes rendent une carte admissible ; ils ne garantissent
 
 Le contenu détaillé du contrat JSON v1 est fixé dans la spécification 01 et le schéma JSON Schema associé. Le porteur doit fournir un exemple de corpus réel pour vérifier son adéquation avant de figer définitivement l’implémentation ; cela ne remet pas en cause le format JSON confirmé.
 
-## 3. Seule proposition fonctionnelle restante
+## 3. Question fonctionnelle résolue
 
 | ID | Question | Proposition par défaut | Responsable / moment |
 |---|---|---|---|
-| Q-6 | Quel ordre appliquer quand plusieurs cartes sont dues ? | Échéance la plus ancienne, puis identifiant stable ; aucune sélection aléatoire. | À confirmer avant l’implémentation du moteur de sélection. |
+| Q-6 | Quel ordre appliquer quand plusieurs cartes sont dues ? | Échéance la plus ancienne, puis identifiant stable en ordre ordinal croissant ; aucune sélection aléatoire. | Confirmée par le porteur avant l’implémentation du moteur de sélection (19/10/2026). |
 
-Les choix de plateforme, stockage, format et cycle de vie sont décidés ; ils ne sont pas bloquants pour le cadrage. Q-6 reste une proposition de sélection et doit être confirmée avant l’implémentation du moteur concerné. L’adéquation du schéma aux cartes réelles est une vérification de données, pas un choix de format en suspens.
+Les choix de plateforme, stockage, format, cycle de vie et ordre de sélection sont décidés. L’adéquation du schéma aux cartes réelles reste une vérification de données, pas un choix de format en suspens.
 
 ## 4. Éléments explicitement retirés
 
@@ -68,3 +69,4 @@ Si deux hypothèses ou plus sont invalidées par les premières utilisations, re
 | 1.1 — 19/10/2026 | JSON retenu comme format initial ; répétition espacée selon autoévaluation ajoutée au périmètre. |
 | 1.2 | Windows uniquement, interface FR/EN, cadence 10 min (réglable de 1 min à 2 h), barème de répétition, non-rattrapage et recommandation SQLite intégrés. |
 | 1.3 | Contrat JSON v1, WPF, SQLite, activation manuelle, attente au redémarrage et première sollicitation immédiate à la première activation confirmés ; Q-6 demeure à confirmer. |
+| 1.4 | Q-6 confirmé : échéance la plus ancienne, puis identifiant stable en ordre ordinal croissant. |

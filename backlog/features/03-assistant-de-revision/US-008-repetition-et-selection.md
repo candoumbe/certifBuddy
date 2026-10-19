@@ -2,7 +2,7 @@
 
 - **Feature :** Assistant de révision
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** US-002
 - **Références :** [Assistant de révision](../../../specifications/02-assistant-revision.md), [Décisions et questions](../../../specifications/06-decisions-et-questions.md)
 
@@ -16,20 +16,20 @@ Implémenter la règle déterministe de répétition par carte. Une nouvelle car
 
 ## Critères d’acceptation
 
-- [ ] Une carte nouvellement importée a le niveau 0, une échéance égale à l’instant d’import et aucune date de révision antérieure.
-- [ ] « À revoir » produit le niveau 0 et une échéance exactement 2 minutes après la finalisation.
-- [ ] « Difficile » conserve le niveau et produit une échéance exactement 8 minutes après la finalisation.
-- [ ] « Correct » avance d’un niveau et « Facile » de deux, avec un plafond strict de niveau 5.
-- [ ] Aux niveaux 1 à 5, les échéances utilisent respectivement +1 h, +4 h, +24 h, +72 h et +168 h.
-- [ ] Une carte à échéance future n’est jamais sélectionnée ; une carte non vue ou arrivée à échéance est admissible.
-- [ ] Le porteur confirme explicitement le départage Q-6 avant intégration du moteur de sélection ; les égalités utilisent alors un ordre stable déterministe.
-- [ ] Les résultats indépendants sont testables avec une horloge contrôlée, sans attendre le temps réel.
+- [x] Une carte nouvellement importée a le niveau 0, une échéance égale à l’instant d’import et aucune date de révision antérieure.
+- [x] « À revoir » produit le niveau 0 et une échéance exactement 2 minutes après la finalisation.
+- [x] « Difficile » conserve le niveau et produit une échéance exactement 8 minutes après la finalisation.
+- [x] « Correct » avance d’un niveau et « Facile » de deux, avec un plafond strict de niveau 5.
+- [x] Aux niveaux 1 à 5, les échéances utilisent respectivement +1 h, +4 h, +24 h, +72 h et +168 h.
+- [x] Une carte à échéance future n’est jamais sélectionnée ; une carte non vue ou arrivée à échéance est admissible.
+- [x] Le porteur confirme explicitement le départage Q-6 avant intégration du moteur de sélection ; les égalités utilisent alors un ordre stable déterministe.
+- [x] Les résultats indépendants sont testables avec un instant de référence contrôlé, sans attendre le temps réel.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Confirmer et documenter la décision Q-6 avant de coder le départage.
-- [ ] Implémenter une fonction métier pure calculant niveau et échéance à partir du résultat et de l’instant.
-- [ ] Injecter une horloge/instant de référence pour rendre les tests déterministes.
-- [ ] Ajouter la sélection des cartes admissibles et l’ordre stable confirmé.
-- [ ] Tester toutes les évaluations, frontières de niveau, égalités, cartes futures et cartes nouvelles.
-- [ ] Persister le niveau avant/après et l’échéance dans l’événement et l’état de carte de manière atomique.
+- [x] Confirmer et documenter la décision Q-6 avant de coder le départage.
+- [x] Implémenter une fonction métier pure calculant niveau et échéance à partir du résultat et de l’instant.
+- [x] Injecter un instant de référence pour rendre les tests déterministes.
+- [x] Ajouter la sélection des cartes admissibles et l’ordre stable confirmé.
+- [x] Tester toutes les évaluations, frontières de niveau, égalités, cartes futures et cartes nouvelles.
+- [x] Persister le niveau avant/après et l’échéance dans l’événement et l’état de carte de manière atomique.

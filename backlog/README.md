@@ -23,7 +23,7 @@ Les priorités ordonnent le travail ; une US P2 reste à terminer avant de consi
 | [US-005](features/02-import-et-paquets/US-005-gestion-des-paquets.md) | Import et paquets | Gérer les paquets locaux | 1 — High | [ ] |
 | [US-006](features/03-assistant-de-revision/US-006-configuration-assistant.md) | Assistant de révision | Choisir le paquet et configurer l’assistant | 1 — High | [ ] |
 | [US-007](features/03-assistant-de-revision/US-007-sollicitation-et-autoevaluation.md) | Assistant de révision | Répondre à une sollicitation et enregistrer son résultat | 1 — High | [ ] |
-| [US-008](features/03-assistant-de-revision/US-008-repetition-et-selection.md) | Assistant de révision | Calculer l’admissibilité et l’échéance des cartes | 1 — High | [ ] |
+| [US-008](features/03-assistant-de-revision/US-008-repetition-et-selection.md) | Assistant de révision | Calculer l’admissibilité et l’échéance des cartes | 1 — High | [x] |
 | [US-009](features/03-assistant-de-revision/US-009-cadence-et-reprise.md) | Assistant de révision | Respecter la cadence, la pause et la reprise sans rattrapage | 1 — High | [ ] |
 | [US-010](features/03-assistant-de-revision/US-010-compagnon-wpf.md) | Assistant de révision | Utiliser le compagnon flottant sans gêner les autres applications | 2 — Medium | [ ] |
 | [US-016](features/07-personnage-pixel-art/US-016-personnage-et-etats-essentiels.md) | Personnage pixel art | Créer le personnage pixel art et ses états essentiels | 2 — Medium | [~] |
