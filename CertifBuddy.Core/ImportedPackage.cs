@@ -25,7 +25,32 @@ public sealed record ImportedPackage(
         string packageName,
         DateTimeOffset importedAt)
     {
+        return CreateRecords(packageName, Cards, importedAt);
+    }
+
+    public PackageImportRecords CreateRecords(
+        string packageName,
+        IReadOnlyList<ImportedCard> cards,
+        DateTimeOffset importedAt)
+    {
         ArgumentNullException.ThrowIfNull(packageName);
+        ArgumentNullException.ThrowIfNull(cards);
+        if (cards.Count == 0)
+        {
+            throw new ArgumentException(
+                "Le paquet doit contenir au moins une carte acceptée.",
+                nameof(cards));
+        }
+
+        if (cards.Any(card =>
+                string.IsNullOrWhiteSpace(card.Question)
+                || string.IsNullOrWhiteSpace(card.Answer)))
+        {
+            throw new ArgumentException(
+                "Toutes les cartes acceptées doivent avoir une question et une réponse non blanches.",
+                nameof(cards));
+        }
+
         var normalizedName = packageName.Trim();
         var characterCount = CountCharacters(normalizedName);
         if (characterCount is < 1 or > 100)
@@ -41,7 +66,7 @@ public sealed record ImportedPackage(
             normalizedName,
             importedAt,
             importedAt);
-        var cards = Cards
+        var cardRecords = cards
             .Select((card, position) => new CardRecord(
                 Guid.NewGuid().ToString("D"),
                 packageId,
@@ -54,7 +79,7 @@ public sealed record ImportedPackage(
                 card.Tags))
             .ToArray();
 
-        return new PackageImportRecords(package, cards, importedAt);
+        return new PackageImportRecords(package, cardRecords, importedAt);
     }
 
     private static int CountCharacters(string value)

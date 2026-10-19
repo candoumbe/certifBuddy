@@ -3,9 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Aperçu de l’import"
         Width="820"
-        Height="640"
+        Height="720"
         MinWidth="600"
-        MinHeight="440"
+        MinHeight="500"
         WindowStartupLocation="CenterOwner"
         Background="#F5F7FB">
     <Grid Margin="24">
@@ -24,26 +24,37 @@
             <TextBox x:Name="PackageNameTextBox"
                      Margin="0,8,0,0"
                      Padding="9,7"
-                     MaxLength="200"
-                     FontSize="14" />
+                     MaxLength="100"
+                     FontSize="14"
+                     AutomationProperties.Name="Nom du paquet" />
             <TextBlock x:Name="PackageNameError"
                        Margin="0,4,0,0"
                        Foreground="#B42318"
                        FontSize="12"
-                       TextWrapping="Wrap" />
+                       TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Assertive" />
         </StackPanel>
 
-        <TextBlock x:Name="CardCountText"
-                   Grid.Row="1"
-                   Margin="0,14,0,10"
-                   Foreground="#526078"
-                   FontSize="13" />
+        <StackPanel Grid.Row="1"
+                    Margin="0,14,0,10">
+            <TextBlock x:Name="CardCountText"
+                       Foreground="#526078"
+                       FontSize="13" />
+            <TextBlock x:Name="ReviewSummaryText"
+                       Margin="0,5,0,0"
+                       Foreground="#26344D"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Text="{Binding Summary}"
+                       AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
 
         <ListView x:Name="CardsList"
                   Grid.Row="2"
                   BorderThickness="0"
                   Background="Transparent"
-                  ScrollViewer.VerticalScrollBarVisibility="Auto">
+                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  AutomationProperties.Name="Cartes de l’aperçu">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border Margin="0,0,0,10"
@@ -51,26 +62,60 @@
                             Background="White"
                             CornerRadius="8">
                         <StackPanel>
-                            <TextBlock Text="{Binding Question}"
-                                       Foreground="#17243A"
+                            <TextBlock Foreground="#17243A"
                                        FontWeight="SemiBold"
-                                       TextWrapping="Wrap" />
-                            <TextBlock Margin="0,6,0,0"
-                                       Text="{Binding Answer}"
-                                       Foreground="#26344D"
-                                       TextWrapping="Wrap" />
-                            <TextBlock Margin="0,6,0,0"
-                                       Text="{Binding Explanation}"
+                                       Text="{Binding DisplayLabel}" />
+                            <TextBlock Margin="0,3,0,0"
                                        Foreground="#526078"
+                                       Text="{Binding Status}" />
+                            <TextBlock Margin="0,8,0,3"
+                                       Foreground="#26344D"
+                                       FontWeight="SemiBold"
+                                       Text="Question" />
+                            <TextBox Padding="8,6"
+                                     AcceptsReturn="True"
+                                     MinHeight="38"
+                                     Text="{Binding Question, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     TextWrapping="Wrap"
+                                     AutomationProperties.Name="Question de la carte" />
+                            <TextBlock Margin="0,3,0,0"
+                                       Foreground="#B42318"
+                                       FontSize="12"
+                                       Text="{Binding QuestionDiagnostic}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Margin="0,8,0,3"
+                                       Foreground="#26344D"
+                                       FontWeight="SemiBold"
+                                       Text="Réponse" />
+                            <TextBox Padding="8,6"
+                                     AcceptsReturn="True"
+                                     MinHeight="38"
+                                     Text="{Binding Answer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     TextWrapping="Wrap"
+                                     AutomationProperties.Name="Réponse de la carte" />
+                            <TextBlock Margin="0,3,0,0"
+                                       Foreground="#B42318"
+                                       FontSize="12"
+                                       Text="{Binding AnswerDiagnostic}"
                                        TextWrapping="Wrap" />
                             <TextBlock Margin="0,6,0,0"
+                                       Foreground="#526078"
+                                       TextWrapping="Wrap">
+                                <Run Text="Explication : " />
+                                <Run Text="{Binding OriginalCard.Explanation}" />
+                            </TextBlock>
+                            <TextBlock Margin="0,4,0,0"
                                        Foreground="#718096"
                                        TextWrapping="Wrap">
                                 <Run Text="Langue : " />
-                                <Run Text="{Binding Language}" />
+                                <Run Text="{Binding OriginalCard.Language}" />
                                 <Run Text="  |  Tags : " />
-                                <Run Text="{Binding TagsDisplay}" />
+                                <Run Text="{Binding OriginalCard.TagsDisplay}" />
                             </TextBlock>
+                            <CheckBox Margin="0,10,0,0"
+                                      Content="Exclure explicitement cette carte de l’import"
+                                      IsChecked="{Binding IsExcluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      AutomationProperties.Name="Exclure cette carte de l’import" />
                         </StackPanel>
                     </Border>
                 </DataTemplate>
@@ -88,7 +133,8 @@
                     BorderThickness="0"
                     Content="Annuler"
                     IsCancel="True" />
-            <Button Width="170"
+            <Button x:Name="CreatePackageButton"
+                    Width="170"
                     Margin="10,0,0,0"
                     Padding="12,8"
                     Background="#3858D6"
@@ -96,6 +142,7 @@
                     BorderThickness="0"
                     Content="Créer le paquet"
                     IsDefault="True"
+                    IsEnabled="{Binding CanConfirm}"
                     Click="CreatePackage_Click" />
         </StackPanel>
     </Grid>

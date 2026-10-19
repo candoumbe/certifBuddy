@@ -188,16 +188,7 @@ public sealed class PackageImportParser
 
         ValidateKnownProperties(element, CardProperties, path);
         var question = ReadRequiredString(element, "question", path);
-        if (string.IsNullOrWhiteSpace(question))
-        {
-            throw Invalid($"{path}.question", "la question ne peut pas être vide ou blanche");
-        }
-
         var answer = ReadRequiredString(element, "answer", path);
-        if (string.IsNullOrWhiteSpace(answer))
-        {
-            throw Invalid($"{path}.answer", "la réponse ne peut pas être vide ou blanche");
-        }
 
         string? explanation = null;
         if (element.TryGetProperty("explanation", out var explanationElement)

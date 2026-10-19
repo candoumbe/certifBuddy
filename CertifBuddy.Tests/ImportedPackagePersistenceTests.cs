@@ -64,6 +64,40 @@ public sealed class ImportedPackagePersistenceTests
     }
 
     [TestMethod]
+    public void ConfirmedReview_PersistsOnlyCorrectedAndRetainedCards()
+    {
+        var importedPackage = new PackageImportParser().Parse(Encoding.UTF8.GetBytes("""
+            {"format":"certif-buddy","schemaVersion":1,"title":"Vérifié","cards":[
+              {"question":"Conservée","answer":"Réponse 1","tags":["premier"]},
+              {"question":"","answer":"Réponse corrigée"},
+              {"question":"Exclue","answer":"Réponse 3"}
+            ]}
+            """));
+        var review = new PackageImportReview(importedPackage);
+        review.Cards[1].Question = "Question corrigée";
+        review.Cards[2].IsExcluded = true;
+        var importedAt = new DateTimeOffset(2026, 10, 19, 12, 0, 0, TimeSpan.Zero);
+        var records = review.CreateRecords("Vérifié", importedAt);
+
+        Assert.IsEmpty(_store.GetPackages());
+
+        _store.CreatePackage(records.Package, records.Cards, records.ImportedAt);
+
+        var storedCards = _store.GetCards(records.Package.Id);
+        Assert.HasCount(2, storedCards);
+        Assert.AreEqual("Conservée", storedCards[0].Question);
+        Assert.AreEqual("Réponse 1", storedCards[0].Answer);
+        CollectionAssert.AreEqual(new[] { "premier" }, storedCards[0].Tags.ToArray());
+        Assert.AreEqual("Question corrigée", storedCards[1].Question);
+        Assert.AreEqual("Réponse corrigée", storedCards[1].Answer);
+        Assert.AreEqual(0, storedCards[0].Position);
+        Assert.AreEqual(1, storedCards[1].Position);
+        Assert.AreEqual(importedAt, _store.GetReviewState(storedCards[0].Id)!.DueAt);
+        Assert.AreEqual(importedAt, _store.GetReviewState(storedCards[1].Id)!.DueAt);
+        Assert.HasCount(1, _store.GetPackages());
+    }
+
+    [TestMethod]
     public void CreateRecords_RejectsInvalidEditedTitle()
     {
         var importedPackage = new PackageImportParser().Parse(Encoding.UTF8.GetBytes("""

@@ -93,19 +93,23 @@ Le contrat JSON v1 est retenu et le parseur décrit par ce contrat est implémen
 
 La fenêtre principale propose un sélecteur de fichier JSON local et un bouton d’enregistrement du modèle JSON v1 dans un emplacement choisi par l’utilisateur. Le modèle généré par l’application est validé par le même parseur que les imports. Le lecteur refuse les fichiers de plus de 10 Mio et le parseur vérifie l’UTF-8 strict, le contrat v1, les doublons de propriétés, les champs inconnus et les limites avant de présenter les cartes et le titre dans un aperçu. Le titre peut être ajusté ; Annuler ne modifie pas la base. La confirmation génère des UUID locaux puis crée le paquet, ses cartes, tags et états initiaux via l’écriture transactionnelle de l’US-002. Le chemin du fichier source n’est pas transmis au stockage.
 
-Les questions, réponses, explications et tags sont affichés comme texte simple. Les cartes identiques restent présentes et ordonnées. Une entrée structurellement invalide est refusée avec son chemin JSON ; la correction ou l’exclusion d’une carte invalide dans l’aperçu appartient à l’US-004 et n’est pas encore livrée.
+Les questions, réponses, explications et tags sont affichés comme texte simple. Les cartes identiques restent présentes et ordonnées. Une entrée structurellement invalide est refusée avec son chemin JSON. Les chaînes question/réponse vides ou blanches restent disponibles dans l’aperçu pour correction ou exclusion (US-004).
+
+### Implémentation US-004
+
+L’aperçu affiche le titre proposé, toutes les cartes, leurs champs modifiables, les diagnostics liés aux chemins JSON et le bilan des cartes valides, corrigées, exclues et encore invalides. Les cartes invalides ne peuvent être confirmées qu’après correction ou exclusion explicite ; la confirmation est désactivée lorsqu’il reste une carte invalide ou qu’aucune carte n’est retenue. L’annulation ou la fermeture de l’aperçu ne lance aucune écriture. Après confirmation, seuls les champs corrigés et les cartes retenues sont remis à la création transactionnelle ; leur ordre et métadonnées optionnelles sont conservés. Les modifications restent en mémoire et ne touchent pas au fichier source. Les erreurs structurelles et propriétés inconnues restent bloquantes au parseur.
 
 ## 3. Critères d’acceptation
 
 | ID | Type | Critère | Score | Annotation |
 |---|---|---|:---:|---|
 | IMP-01 | Fonctionnel | Un fichier JSON conforme au contrat ci-dessus contenant N cartes permet de prévisualiser N cartes ; confirmer crée exactement les cartes retenues dans l’ordre source. | 3 | `[Implémenté — parser et persistance testés ; aperçu WPF compilé ; corpus réel à valider]` |
-| IMP-02 | Cas limite | Une carte avec `question` ou `answer` vide/blanc est identifiée par son index/chemin JSON et ne devient pas une carte tant qu’elle n’est pas corrigée dans l’aperçu ou exclue explicitement. | 3 | `[Diagnostic implémenté ; correction/exclusion réservée à l’US-004]` |
+| IMP-02 | Cas limite | Une carte avec `question` ou `answer` vide/blanc est identifiée par son index/chemin JSON et ne devient pas une carte tant qu’elle n’est pas corrigée dans l’aperçu ou exclue explicitement. | 3 | `[Implémenté — aperçu, correction et exclusion testés]` |
 | IMP-03 | Fonctionnel | Format, titre, nombre de cartes et contenu sont visibles avant confirmation ; JSON invalide, version inconnue ou champs requis absents produisent un diagnostic compréhensible. | 3 | `[Implémenté — parseur testé, aperçu WPF compilé]` |
 | IMP-04 | Limite | Un fichier de plus de 10 Mio ou contenant plus de 5 000 cartes est refusé intégralement avec indication de la limite dépassée. | 3 | `[Implémenté — limites exactes testées]` |
 | IMP-05 | Négatif | Le contenu importé est traité comme texte ; l’application n’exécute pas de contenu du fichier et n’envoie pas le fichier à un service distant. | 3 | `[Implémenté — texte simple et import local ; tests de contenu inerte]` |
 | IMP-06 | Fonctionnel | Créer, renommer, choisir comme actif et supprimer un paquet modifie uniquement ce paquet et sa sélection locale ; suppression du paquet demande confirmation. | 3 | `[Assumed: verify]` |
-| IMP-07 | Cas limite | Annuler l’import avant confirmation ne crée pas de paquet ni de carte ; le bilan indique le nombre accepté, corrigé, exclu et invalide. | 3 | `[Annulation implémentée ; bilan détaillé de correction/exclusion réservé à l’US-004]` |
+| IMP-07 | Cas limite | Annuler l’import avant confirmation ne crée pas de paquet ni de carte ; le bilan indique le nombre accepté, corrigé, exclu et invalide. | 3 | `[Implémenté — annulation sans écriture ; bilan et contenu confirmé testés]` |
 | IMP-08 | Persistance | Après fermeture et redémarrage, le paquet confirmé, son titre et ses cartes sont identiques. | 3 | `[Implémenté — création et relecture SQLite testées]` |
 
 ## 4. Contexte et règles métier

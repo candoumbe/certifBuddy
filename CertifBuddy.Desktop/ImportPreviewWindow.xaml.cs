@@ -5,17 +5,19 @@ namespace CertifBuddy.Desktop;
 
 public partial class ImportPreviewWindow : Window
 {
-    private readonly ImportedPackage _package;
+    private readonly PackageImportReview _review;
     private PackageImportRecords? _importRecords;
 
     public ImportPreviewWindow(ImportedPackage package)
     {
-        _package = package ?? throw new ArgumentNullException(nameof(package));
+        ArgumentNullException.ThrowIfNull(package);
+        _review = new PackageImportReview(package);
         InitializeComponent();
         PackageNameTextBox.Text = package.Title;
         var cardLabel = package.Cards.Count == 1 ? "carte" : "cartes";
-        CardCountText.Text = $"{package.Cards.Count} {cardLabel} seront créées dans l’ordre du fichier.";
-        CardsList.ItemsSource = package.Cards;
+        CardCountText.Text = $"{package.Cards.Count} {cardLabel} dans le fichier source.";
+        DataContext = _review;
+        CardsList.ItemsSource = _review.Cards;
     }
 
     public PackageImportRecords ImportRecords =>
@@ -24,9 +26,14 @@ public partial class ImportPreviewWindow : Window
 
     private void CreatePackage_Click(object sender, RoutedEventArgs e)
     {
+        if (!_review.CanConfirm)
+        {
+            return;
+        }
+
         try
         {
-            _importRecords = _package.CreateRecords(
+            _importRecords = _review.CreateRecords(
                 PackageNameTextBox.Text,
                 DateTimeOffset.UtcNow);
             DialogResult = true;

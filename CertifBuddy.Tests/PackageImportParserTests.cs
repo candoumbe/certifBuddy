@@ -350,25 +350,27 @@ public sealed class PackageImportParserTests
     }
 
     [TestMethod]
-    public void Parse_BlankQuestion_ReportsQuestionPath()
+    public void Parse_BlankQuestion_PreservesCardForPreviewCorrection()
     {
-        var exception = Assert.ThrowsExactly<PackageImportException>(() => Parse("""
+        var package = Parse("""
             {"format":"certif-buddy","schemaVersion":1,"title":"Minimal",
              "cards":[{"question":" \t","answer":"A"}]}
-            """));
+            """);
 
-        StringAssert.Contains(exception.Message, "$.cards[0].question");
+        Assert.AreEqual(" \t", package.Cards[0].Question);
+        Assert.AreEqual("A", package.Cards[0].Answer);
     }
 
     [TestMethod]
-    public void Parse_BlankAnswer_ReportsAnswerPath()
+    public void Parse_BlankAnswer_PreservesCardForPreviewCorrection()
     {
-        var exception = Assert.ThrowsExactly<PackageImportException>(() => Parse("""
+        var package = Parse("""
             {"format":"certif-buddy","schemaVersion":1,"title":"Minimal",
              "cards":[{"question":"Q","answer":"\n"}]}
-            """));
+            """);
 
-        StringAssert.Contains(exception.Message, "$.cards[0].answer");
+        Assert.AreEqual("Q", package.Cards[0].Question);
+        Assert.AreEqual("\n", package.Cards[0].Answer);
     }
 
     [TestMethod]
