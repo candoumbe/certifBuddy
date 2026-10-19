@@ -1,0 +1,240 @@
+using Microsoft.Data.Sqlite;
+
+namespace CertifBuddy.Infrastructure;
+
+public sealed class LocalDatabase
+{
+    public const int CurrentSchemaVersion = 1;
+
+    private readonly string _databaseFilePath;
+    private readonly string _connectionString;
+
+    public LocalDatabase(string? databaseFilePath = null)
+    {
+        _databaseFilePath = Path.GetFullPath(
+            databaseFilePath ?? LocalDataPaths.GetDatabaseFilePath());
+        _connectionString = new SqliteConnectionStringBuilder
+        {
+            DataSource = _databaseFilePath,
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Cache = SqliteCacheMode.Private,
+            Pooling = false
+        }.ToString();
+    }
+
+    public string DatabaseFilePath => _databaseFilePath;
+
+    public void Initialize()
+    {
+        try
+        {
+            var directoryPath = Path.GetDirectoryName(_databaseFilePath)
+                ?? throw new InvalidOperationException(
+                    "Le dossier de la base locale est introuvable.");
+            Directory.CreateDirectory(directoryPath);
+
+            using var connection = OpenConnection();
+            Migrate(connection);
+        }
+        catch (LocalStorageException)
+        {
+            throw;
+        }
+        catch (Exception exception) when (
+            exception is SqliteException
+                or IOException
+                or UnauthorizedAccessException
+                or InvalidOperationException)
+        {
+            throw new LocalStorageException(
+                $"La base locale n’a pas pu être initialisée à « {_databaseFilePath} ».",
+                exception);
+        }
+    }
+
+    internal SqliteConnection OpenConnection()
+    {
+        var connection = new SqliteConnection(_connectionString);
+        try
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "PRAGMA foreign_keys = ON;";
+            command.ExecuteNonQuery();
+            command.CommandText = "PRAGMA foreign_keys;";
+            if (Convert.ToInt32(command.ExecuteScalar()) != 1)
+            {
+                throw new InvalidOperationException(
+                    "SQLite n’a pas activé les clés étrangères pour cette connexion.");
+            }
+
+            return connection;
+        }
+        catch (Exception exception) when (
+            exception is SqliteException
+                or IOException
+                or UnauthorizedAccessException
+                or InvalidOperationException)
+        {
+            connection.Dispose();
+            throw new LocalStorageException(
+                $"La connexion à la base locale « {_databaseFilePath} » a échoué.",
+                exception);
+        }
+    }
+
+    private static void Migrate(SqliteConnection connection)
+    {
+        var version = ReadSchemaVersion(connection);
+        if (version > CurrentSchemaVersion)
+        {
+            throw new LocalStorageException(
+                $"La base utilise une version de schéma plus récente ({version}) que cette version de Certif Buddy ({CurrentSchemaVersion}).",
+                new InvalidOperationException("Une migration vers l’arrière est interdite."));
+        }
+
+        while (version < CurrentSchemaVersion)
+        {
+            var migratingFromVersion = version;
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                switch (version)
+                {
+                    case 0:
+                        ApplyInitialSchema(connection, transaction);
+                        version = 1;
+                        break;
+                    default:
+                        throw new InvalidOperationException(
+                            $"Aucune migration n’est définie depuis la version {version}.");
+                }
+
+                using var command = connection.CreateCommand();
+                command.Transaction = transaction;
+                command.CommandText = $"PRAGMA user_version = {version};";
+                command.ExecuteNonQuery();
+                transaction.Commit();
+            }
+            catch (LocalStorageException)
+            {
+                transaction.Rollback();
+                throw;
+            }
+            catch (Exception exception) when (
+                exception is SqliteException or InvalidOperationException)
+            {
+                transaction.Rollback();
+                throw new LocalStorageException(
+                    $"La migration de la base locale depuis la version {migratingFromVersion} a échoué.",
+                    exception);
+            }
+        }
+    }
+
+    private static int ReadSchemaVersion(SqliteConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA user_version;";
+        return Convert.ToInt32(command.ExecuteScalar());
+    }
+
+    private static void ApplyInitialSchema(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            CREATE TABLE packages (
+                id TEXT PRIMARY KEY NOT NULL,
+                name TEXT NOT NULL CHECK (length(trim(name)) BETWEEN 1 AND 100),
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE cards (
+                id TEXT PRIMARY KEY NOT NULL,
+                package_id TEXT NOT NULL REFERENCES packages(id) ON DELETE CASCADE,
+                position INTEGER NOT NULL CHECK (position >= 0),
+                question TEXT NOT NULL CHECK (length(trim(question)) > 0),
+                answer TEXT NOT NULL CHECK (length(trim(answer)) > 0),
+                explanation TEXT,
+                language TEXT,
+                created_at TEXT NOT NULL,
+                UNIQUE (package_id, position)
+            );
+
+            CREATE INDEX ix_cards_package_position
+                ON cards(package_id, position);
+
+            CREATE TABLE card_tags (
+                card_id TEXT NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                tag TEXT NOT NULL CHECK (length(trim(tag)) BETWEEN 1 AND 64),
+                position INTEGER NOT NULL CHECK (position >= 0),
+                PRIMARY KEY (card_id, tag)
+            );
+
+            CREATE TABLE card_review_state (
+                card_id TEXT PRIMARY KEY NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                level INTEGER NOT NULL CHECK (level BETWEEN 0 AND 5),
+                due_at TEXT NOT NULL,
+                last_reviewed_at TEXT
+            );
+
+            CREATE INDEX ix_card_review_state_due_at
+                ON card_review_state(due_at);
+
+            CREATE TABLE review_events (
+                id TEXT PRIMARY KEY NOT NULL,
+                card_id TEXT NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                shown_at TEXT NOT NULL,
+                answered_at TEXT,
+                outcome TEXT CHECK (
+                    outcome IS NULL OR outcome IN (
+                        'again', 'hard', 'good', 'easy', 'passed', 'no_result'
+                    )
+                ),
+                level_before INTEGER NOT NULL CHECK (level_before BETWEEN 0 AND 5),
+                level_after INTEGER CHECK (level_after BETWEEN 0 AND 5),
+                due_at_before TEXT NOT NULL,
+                due_at_after TEXT,
+                CHECK (
+                    (outcome IS NULL AND answered_at IS NULL
+                        AND level_after IS NULL AND due_at_after IS NULL)
+                    OR
+                    (outcome IS NOT NULL AND answered_at IS NOT NULL
+                        AND level_after IS NOT NULL AND due_at_after IS NOT NULL)
+                )
+            );
+
+            CREATE INDEX ix_review_events_card_shown
+                ON review_events(card_id, shown_at);
+
+            CREATE TABLE app_settings (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                active_package_id TEXT REFERENCES packages(id) ON DELETE SET NULL,
+                interval_seconds INTEGER NOT NULL DEFAULT 600
+                    CHECK (interval_seconds BETWEEN 60 AND 7200),
+                assistant_enabled INTEGER NOT NULL DEFAULT 0
+                    CHECK (assistant_enabled IN (0, 1)),
+                ui_language TEXT NOT NULL DEFAULT 'fr'
+                    CHECK (ui_language IN ('fr', 'en')),
+                monitor_device_id TEXT,
+                position_x REAL CHECK (position_x IS NULL OR position_x BETWEEN 0 AND 1),
+                position_y REAL CHECK (position_y IS NULL OR position_y BETWEEN 0 AND 1)
+            );
+
+            INSERT INTO app_settings (
+                id, active_package_id, interval_seconds, assistant_enabled, ui_language
+            ) VALUES (1, NULL, 600, 0, 'fr');
+
+            CREATE TRIGGER prevent_app_settings_deletion
+            BEFORE DELETE ON app_settings
+            BEGIN
+                SELECT RAISE(ABORT, 'app_settings is a required singleton row');
+            END;
+            """;
+        command.ExecuteNonQuery();
+    }
+}

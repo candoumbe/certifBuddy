@@ -1,94 +1,71 @@
-# Certif Buddy — vérification et réalisation du POC
+# Certif Buddy — recette du MVP local
 
-Version 0.2. **Plan de tests, pas compte rendu de tests exécutés.**
-Le porteur développe, teste et décide seul. Aucun rôle QA, lead, architecte, comité ou procès-verbal d'approbation n'est requis. `[Validated]`
+Version 1.2 — règles confirmées de cadence et de répétition intégrées. Les scénarios ci-dessous sont un plan de tests, pas un compte rendu d’exécution.
 
-Conventions : [guide](README.md). Les règles détaillées ci-dessous sont `[Assumed: verify — porteur]`, sauf les décisions produit confirmées auxquelles elles se rapportent.
+## 1. Jeu de données de test
 
-## 1. Comptes et corpus de démonstration
+Créer un JSON synthétique de version 1 selon le contrat de la [spécification Import](01-import-paquets.md) ; les données doivent être autorisées :
 
-### Comptes de test
+1. Trois cartes valides, dont une avec accents, une explication, une langue et des tags.
+2. Une question ou réponse contenant guillemets, antislash, retour à la ligne et caractères Unicode.
+3. Une carte avec question vide, une avec réponse vide, et un tableau de cartes vide.
+4. Deux cartes identiques pour vérifier la politique de doublon.
+5. Un fichier vide, un JSON mal formé, une version de schéma inconnue, un champ requis absent et un champ inconnu.
+6. Un fichier dépassant les limites proposées pour valider le refus intégral.
+7. Une chaîne ressemblant à du HTML/script ; elle doit s’afficher comme texte inerte.
 
-- A : auteur et apprenant.
-- B : destinataire autorisé.
-- C : compte admis mais non destinataire.
-- P : compte du porteur avec permission de maintenance, sans accès fonctionnel aux historiques d'autrui.
-- X : compte non invité, qui ne peut pas s'authentifier en mode Invite-only ; N : compte désactivé dans l'application.
+Ne pas utiliser de données confidentielles ou de banques de questions dont l’utilisation n’est pas autorisée.
 
-Ces identités servent aux tests ; elles ne représentent pas des membres d'une équipe projet.
+## 2. Scénarios bout en bout
 
-### Corpus synthétique ou autorisé
-
-1. CSV UTF-8 FR/EN : accents, guillemets, séparateurs, retours à la ligne, ligne invalide.
-2. XLSX : plusieurs feuilles, en-têtes décalés, cellules vides/formules ; XLS/XLSM refusés.
-3. PDF textuel simple, multi-colonnes, sans réponse et PDF scanné exclu.
-4. DOCX texte/tableau et image ignorée signalée.
-5. JSON v1 Basic/QCM, langues/tags/provenance ; version inconnue, ID de choix inexistant, champs de droits/historique interdits.
-6. Bornes : 20 Mio/+1 octet, 200/201 pages, 2 000/2 001 cartes, archives DOCX/XLSX >100 Mio décompressés ou >5 000 entrées.
-7. Contenu HTML/script inerte, archive à chemin sortant et instructions documentaires de détournement du modèle ; **pas de malware réel ni d'essai de scan antivirus**.
-8. Évaluation IA : ≥100 questions sur ≥10 PDF/DOCX avec réponses attendues annotées par le porteur ; garder un jeu distinct pour vérifier les ajustements.
-
-Noter modèle/prompt/parseur, version Windows, DPI et configuration utilisée. Un essai local ne prouve pas les mêmes performances sur Azure.
-
-## 2. Scénarios transversaux
-
-| Test | Procédure | Résultat attendu | Critères |
+| ID | Procédure | Résultat attendu | Critères |
 |---|---|---|---|
-| E2E-01 | A publie un CSV pour tous avec déclaration de droits ; B le recherche/télécharge | Version exacte, provenance et mention « non analysé » ; aucun scan attendu | PART-01/02/03/08, ARCH-07 |
-| E2E-02 | B convertit, corrige, exclut une carte et confirme | Aucun candidat révisable avant confirmation ; paquet privé complet | CONV-01/02/05, ARCH-03 |
-| E2E-03 | Convertir PDF/DOCX avec puis sans réponse | Localisateurs/extraits visibles ; réponse absente bloquée jusqu'à correction ou exclusion | CONV-03/06/10 |
-| E2E-04 | Exporter/réimporter JSON Basic/QCM et essayer version inconnue | Contenu/langues conservés, nouveaux IDs et approbations requises ; aucun historique/ACL, version inconnue refusée | CONV-04/07 |
-| E2E-05 | Confirmer planning, répondre Basic/QCM et consulter tableau | Une évaluation et échéance exacte, mesures QCM distinctes | REV-01/02/05/06/08 |
-| E2E-06 | Pause, hors plage, verrouillage, réveil, plein écran détecté, ignore | Aucun affichage interdit/rafale ni note pour ignore | REV-03/04/09 |
-| E2E-07 | B/C/P/X/N appellent toutes les routes avec IDs privés de A | Seul propriétaire obtient données personnelles ; tenant/activité vérifiés ; maintenance sans passe-droit historique | ARCH-01/02/03, REV-08/10 |
-| E2E-08 | Perdre le réseau après réponse puis rejouer ; lancer second appareil | Une évaluation ; attente/conflit explicite ; pas deux assistants actifs | REV-07/09 |
-| E2E-09 | Redémarrer backend pendant extraction, couper modèle, rejouer job | Job durable/repris ou échec explicite ; pas double paquet ; lectures/révisions maintenues | CONV-09, ARCH-04/05 |
-| E2E-10 | B confirme un paquet, démarre un second brouillon ; A révoque B | Nouveaux accès/brouillon/confirmation bloqués ; premier paquet toujours utilisable, sans lien source actif | PART-05, CONV-01, ARCH-08 |
-| E2E-11 | Simuler fuseau/heure été-hiver/fin de plage/quota épuisé | Seulement minutes autorisées, quota respecté, aucune rafale | REV-02/03/09 |
-| E2E-12 | Export personnel, suppression puis restauration jeu SQL/Blob | Export réservé au demandeur ; purge selon durées retenues ; restauration conserve ACL et réapplique suppressions | ARCH-03/10 |
-| E2E-13 | A partage seulement à B ; C cherche titre, IDs et liste populaire | Aucun titre/fichier/extrait/compteur/like privé divulgué ; les totaux ne révèlent pas le set caché | PART-04/07, ARCH-03/08 |
-| E2E-14 | B ajoute/retire deux fois le même like, y compris en parallèle ; A se like | Un effet par cible ; auto-like refusé ; tri stable ; après révocation, like de B exclu du compteur | PART-06/07 |
-| E2E-15 | A ajoute une version à un fichier puis un second fichier ; tester outil/retex | Like conservé sur fichier logique uniquement ; outil likable ; retex non likable ; aucune somme opaque de likes du set | PART-03/06/07 |
-| E2E-16 | Exécuter parcours portail/Windows en FR puis EN, y compris erreurs | Tous les libellés sont localisés, préférence persistée ; aucune traduction des cartes ni échéance changée | REV-05, ARCH-09 |
-| E2E-17 | Révoquer pendant job et exactement avant confirmation ; tenter de modifier audience comme B | Pas de création après révocation commise ; B ne modifie pas l'audience ; téléchargement déjà emporté non rappelé | PART-04/05, CONV-01, ARCH-08 |
-| E2E-18 | Retirer une contribution puis tenter download/conversion comme auteur et destinataire ; republier explicitement | Contenu bloqué pour tous pendant retrait, métadonnées de gestion accessibles à l'auteur ; après republication, audience courante appliquée ; anciens paquets confirmés inchangés | PART-03/05, CONV-01, ARCH-08 |
-
-Les critères unitaires de chaque spec restent à tester ; le tableau E2E ne remplace pas les tests de composants.
+| E2E-01 | Lancer l’application hors réseau, sélectionner un JSON valide et examiner l’aperçu. | Questions, réponses et cartes affichées correctement ; aucune connexion réseau nécessaire. | IMP-01, IMP-03, LOC-01 |
+| E2E-02 | Importer le corpus avec cartes vides et incomplètes. | Cartes invalides localisées par index/chemin JSON ; aucune carte incomplète créée sans correction ou exclusion. | IMP-02, IMP-07 |
+| E2E-03 | Corriger puis confirmer l’aperçu. | Le paquet contient exactement les cartes valides confirmées et le bilan correspond au contenu créé. | IMP-01, IMP-07 |
+| E2E-04 | Tenter JSON mal formé, version inconnue, champs manquants/inconnus et taille dépassée. | Refus explicite, aucun import partiel ou tronqué caché. | IMP-03, IMP-04 |
+| E2E-05 | Créer deux paquets, renommer, basculer le paquet actif et supprimer un paquet. | Seul le paquet visé change ; suppression confirmée enlève également sa sélection et ses données associées. | IMP-06, STAT-06 |
+| E2E-06 | Régler la cadence à 1 minute, démarrer, révéler une réponse et s’autoévaluer. | Une carte admissible apparaît ; la réponse demeure cachée jusque-là ; le réglage est accepté et l’échéance suivante est enregistrée. | AST-01, AST-02, AST-03 |
+| E2E-07 | Passer une question, mettre en pause et reprendre. | Passage n’est pas compté comme incorrect ; aucune sollicitation pendant pause ; reprise sans rattrapage en rafale. | AST-03, AST-04, AST-05 |
+| E2E-08 | Avec horloge contrôlée, appliquer À revoir, Difficile, Correct puis Facile à des cartes aux niveaux connus. | À revoir fixe +2 min et niveau 0 ; Difficile fixe +8 min sans changer le niveau ; Correct avance d’un niveau ; Facile de deux ; les niveaux 1–5 valent 1 h, 4 h, 1 j, 3 j, 7 j. Aucun niveau ne dépasse 5. | AST-03, AST-07 |
+| E2E-09 | Fermer et rouvrir l’application après des révisions. | Paquets, sélection, rythme, niveaux, échéances et statistiques restaurés sans doublon. | IMP-08, AST-01, LOC-04, STAT-03 |
+| E2E-10 | Enregistrer un jeu de sollicitations et échéances de composition connue. | Compteurs par résultat, nombre de cartes dues et prochaine échéance correspondent exactement au calcul attendu. | STAT-01, STAT-02 |
+| E2E-11 | Vérifier la sollicitation alors qu’une autre application a le focus, puis simuler fermeture, pause, verrouillage et veille pendant qu’une carte devient due. | Aucun focus volé ; aucun rattrapage immédiat ou en rafale ; le prochain affichage est au plus tôt un intervalle global complet après reprise. | AST-05, AST-06 |
+| E2E-12 | Inspecter les requêtes réseau et journaux pendant import et révision. | Aucun envoi réseau du contenu ; aucune question/réponse dans les journaux. | LOC-02, LOC-03, STAT-05 |
+| E2E-13 | Faire échouer l’accès au stockage, puis relancer l’application. | Erreur explicite ; pas de confirmation de succès ni d’état vide trompeur. | LOC-04, LOC-05 |
 
 ## 3. Vérifications ciblées
 
-- **Likes/audiences :** unicité en base, retrait idempotent, comptes inactifs, accès rétabli, anciennes versions, publication privée/all/selected, filtrage avant totaux/tri/pagination.
-- **Moteur :** 24 combinaisons niveau/évaluation, cartes dues/futures, quota nouvelles, ordre stable, génération après reset, état concurrent.
-- **Import/export :** comparaison des champs exacts, rejet des propriétés interdites, contenu non approuvé après import, origine manuelle distincte d'une réponse sourcée.
-- **IA :** publier numérateurs/dénominateurs et erreurs de précision/rappel ; cibles proposées 95 %/90 %, sans les prétendre mesurées. Document avec instruction malveillante = donnée, jamais déclencheur d'action externe.
-- **FR/EN :** navigation, formulaires, aides, avertissements, erreurs API, états vide/attente/conflit, évaluations Windows ; pas de clés brutes ou de libellés manquants dans les parcours supportés.
-- **Desktop réel :** 1/2 écrans, DPI 100/150/200 %, débranchement écran, focus, UAC et session verrouillée ; pas seulement mocks.
-- **Accessibilité :** parcours clavier, libellés de lecteur d'écran, absence de piège de focus ; cible web WCAG 2.2 AA, contraste texte normal ≥4,5:1 proposée.
-- **Charge :** PART-10/ARCH-06 ; noter p50/p95, erreurs, cold start et impact d'une conversion sur l'API.
-- **Données :** zéro contenu sensible dans logs, purge temporaires/exports, restauration cohérente SQL/Blob, pas de cascade effaçant les paquets lors de purge source.
+- Import JSON : accents, Unicode, caractères échappés, champs optionnels, tableaux vides, JSON mal formé, version inconnue, champs inconnus, doublons et limites exactes.
+- Rythme global : 10 minutes par défaut, limites 1 minute et 2 heures ; aucune fenêtre avant le délai configuré après une présentation ; si aucune carte n’est due à l’expiration du délai, afficher dès qu’une carte devient due ; pause bloque ; fermeture/indisponibilité n’entraîne pas de rattrapage et remet le délai global à la reprise.
+- Répétition espacée : tester chaque autoévaluation, l’intervalle exact, les plafonds, les cartes dues/futures et le choix entre plusieurs cartes dues avec horloge contrôlée.
+- Statistiques : chaque sollicitation et finalisation est comptée au plus une fois ; résultats distincts ; suppression de paquet conforme.
+- Persistance : fermeture normale et interruption contrôlée ; état local cohérent au redémarrage.
+- Interface : question et réponse restent lisibles, fenêtre fermable, clavier utilisable ; libellés UI vérifiés en français et en anglais.
 
 ## 4. Ordre de réalisation proposé
 
-| Étape | Livrable démontrable | Vérification avant suite |
+| Jalon | Livrable | Vérification de sortie |
 |---|---|---|
-| 1 — socle partage | Authentification Clerk sur invitation, catalogue, fichiers/outils/retex, audiences, likes, UI FR/EN | E2E-01/07/13/14/15 ; contrôles d'accès testés |
-| 2 — cartes structurées | CSV/XLSX/JSON, éditeur, confirmation, bibliothèque, révision manuelle | E2E-02/04/10/17 ; aucune carte approuvée implicitement |
-| 3 — extraction documentaire | PDF/DOCX/IA Azure, sources et bilans | E2E-03/09 et mesure qualité réelle, limites connues affichées |
-| 4 — assistant Windows | Planning, affichage, progression et FR/EN | E2E-05/06/08/11/16 et poste réel |
-| 5 — démo POC complète | Parcours Azure, nettoyage et reprise | E2E-12, jeu complet et limitations documentées |
+| 1. Cadrage technique | Socle WPF/.NET, SQLite et contrat JSON v1 | Vérifier l’adéquation du format sur un corpus réel et valider le prototype d’overlay transparent/non intrusif sur Windows. |
+| 2. Import local | Prévisualisation, corrections/exclusions, création et persistance des paquets | E2E-01 à E2E-05 passent. |
+| 3. Révision manuelle | Afficher une question, révéler et enregistrer un résultat sans minuteur | Réponses et statistiques vérifiables. |
+| 4. Sollicitation planifiée | Intervalle, pause, fenêtre et reprise après fermeture/veille | E2E-06/07/10 passent sur le poste cible. |
+| 5. Statistiques et finition | Compteurs, suppression, messages d’erreur et vérification réseau | E2E-09 à E2E-13 passent. |
 
-Pas de « J0 » administratif, de signature du périmètre ou de validation d'équipe préalable. Le porteur choisit versions/modèle/budget au moment nécessaire. L'algorithme et les paramètres restent ajustables par lui, sans comité.
+Le modèle SQLite, les relations, le JSON v1 et leur correspondance sont visualisés dans [07 — Schéma visuel des données](07-schema-des-donnees.md). La validation du diagramme n’est pas un substitut aux tests d’import, de migration et de persistance.
 
-## 5. Définition de « POC démontré »
+## 5. Définition de « MVP démontré »
 
-- Parcours de bout en bout exécuté, y compris audience refusée et révocation.
-- Likes/popularité et interface FR/EN fonctionnent sur ressources accessibles seulement.
-- Cartes JSON fidèles au profil annoncé ; erreurs de conversion visibles ; confirmation utilisateur effective.
-- Progression privée, événements idempotents et assistant désactivable sans voler le focus.
-- Aucun échec connu d'isolation ou de duplication des révisions laissé ouvert.
-- Risque « pas d'antivirus », limites Windows et choix expérimentaux IA explicitement affichés.
-- Budget et durées choisis par le porteur ; aucun engagement de production/SLA implicite.
+- L’import d’un JSON conforme produit le paquet attendu ; les erreurs de schéma/version sont visibles et les données ne sont pas tronquées silencieusement.
+- L’utilisateur sélectionne un paquet et règle le rythme entre sollicitations.
+- L’assistant présente une carte due ou nouvelle et permet de révéler la réponse, s’autoévaluer ou passer.
+- Une autoévaluation modifie l’échéance de cette carte conformément à la règle retenue ; aucune carte future n’est présentée en avance.
+- Pause, fermeture et absence de paquet empêchent l’émission de questions ; aucun rattrapage en rafale.
+- Les indicateurs correspondent exactement à un jeu d’événements connu et persistent après redémarrage.
+- L’utilisation principale fonctionne hors réseau ; les données de révision ne sont pas transmises.
+- Aucun partage, compte, service distant, génération IA ou conversion de document libre ne subsiste dans le parcours testé.
 
-## 6. Vérification de la présente livraison documentaire
+## 6. Ce que la recette ne démontre pas
 
-Contrôler présence des huit documents, liens locaux, références de critères et cohérence du recadrage. Aucun test applicatif/Windows/Azure n'est possible ici puisqu'aucun logiciel n'a été implémenté.
+La recette ne démontre ni efficacité pédagogique, ni préparation garantie à une certification, ni sécurité contre un administrateur local, ni compatibilité avec d’autres OS. Toute diffusion élargie, synchronisation ou traitement de documents non structurés demanderait une nouvelle spécification.

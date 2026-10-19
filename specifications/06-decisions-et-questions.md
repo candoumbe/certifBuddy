@@ -1,110 +1,70 @@
-# Certif Buddy — décisions et points restant à préciser
+# Certif Buddy — décisions et questions ouvertes
 
-Version 0.2. Source : conversation avec le porteur, cadrage initial du 15/10/2026 et clarifications suivantes.
-
-**Un seul décideur/exécutant : le porteur.** Pas de rôles lead/QA/architecte à nommer ni d'approbations externes exigées par ces specs. Les propositions ne sont pas des décisions déjà confirmées.
+Version 1.3 — décisions produit et techniques acceptées propagées dans les spécifications du MVP local.
 
 ## 1. Décisions confirmées
 
-| ID | Décision | Statut |
+| ID | Décision | Source |
 |---|---|---|
-| D01 | Backend .NET | `[Validated]` |
-| D02 | Infrastructure Azure | `[Validated]` |
-| D03 | React souhaité pour le web, alternatives recevables | `[Validated — préférence]` |
-| D04 | Portail et assistant Windows dès le POC | `[Validated]` |
-| D05 | Parcours complet limité : partage, conversion, révisions et progression | `[Validated]` |
-| D06 | Sources PDF/Word textuelles et CSV/Excel avec aperçu/correction ; Anki n'est plus une exigence | `[Validated — remplace le périmètre APKG initial]` |
-| D07 | Une entreprise, authentification Clerk avec accès sur invitation ; Entra reste réservé à l'identité Azure | `[Validated — choix après indisponibilité de l'administration Entra]` |
-| D08 | IA Azure pour proposer des cartes et confirmation humaine du paquet avant révision | `[Validated — décision initiale maintenue ; pas de validation organisationnelle]` |
-| D09 | Pas de réponse inventée présentée comme certaine | `[Validated]` |
-| D10 | Réponses et progression privées, aucun tableau/API manager ou RH | `[Validated]` |
-| D11 | POC solo jusqu'à 100 utilisateurs, enveloppe budgétaire à préciser | `[Validated]` |
-| D12 | Livraison documentaire complète, pas de développement lancé dans cette phase | `[Validated — phase de cadrage documentaire terminée avant le jalon 0.1.0]` |
-| D13 | Likes sur fichiers/outils et tri par popularité | `[Validated]` |
-| D14 | Portail et assistant FR/EN ; langue originale des contenus, sans traduction automatique | `[Validated — clarification]` |
-| D15 | Interdictions de fichiers/contenus affichées, pas de scan antivirus pour le POC | `[Validated]` |
-| D16 | Possibilité de limiter le partage à des personnes désignées | `[Validated]` |
-| D17 | Cartes internes + JSON versionné ; aucune compatibilité Anki requise au POC | `[Validated — choix explicite]` |
-| D18 | Révocation coupe les nouveaux accès source mais conserve les paquets personnels déjà créés ; copies téléchargées/exportées non rappelables | `[Validated — choix explicite]` |
-| D19 | Pas de lead, QA, architecte ou autre intervenant à inventer : le porteur réalise le projet seul | `[Validated — clarification]` |
+| D-1 | Abandon définitif de toute fonctionnalité de partage d’information ou de ressources. | `[Validated — demande du porteur, 19/10/2026]` |
+| D-2 | Le produit importe des questions-réponses préexistantes, propose le choix du paquet, la fréquence des sollicitations et des statistiques. | `[Validated — demande du porteur, 19/10/2026]` |
+| D-3 | Le produit fonctionne localement pour le moment. | `[Validated — demande du porteur, 19/10/2026]` |
+| D-4 | Aucun partage, compte distant, rôle d’entreprise, API/Azure ou génération IA ne fait partie du périmètre refondu. | `[Validated — conséquence directe du périmètre, 19/10/2026]` |
+| D-5 | JSON est le format initial d’import des questions-réponses. | `[Validated — demande du porteur, 19/10/2026]` |
+| D-6 | Les cartes doivent être reproposées à des intervalles qui dépendent de l’autoévaluation de l’utilisateur. | `[Validated — demande du porteur, 19/10/2026]` |
+| D-7 | La première version cible Windows uniquement. | `[Validated — choix du porteur]` |
+| D-8 | La cadence globale est de 10 minutes par défaut, réglable de 1 minute à 2 heures. | `[Validated — choix du porteur]` |
+| D-9 | L’interface est disponible en français et en anglais ; les cartes importées ne sont pas traduites. | `[Validated — choix du porteur]` |
+| D-10 | « À revoir » rend la carte admissible après 2 minutes et remet son niveau à 0 ; « Difficile » la rend admissible après 8 minutes sans changer son niveau ; « Correct » avance d’un niveau et « Facile » de deux. Les niveaux 1 à 5 correspondent à 1 h, 4 h, 1 j, 3 j et 7 j. | `[Validated — choix du porteur]` |
+| D-11 | Aucun rattrapage de sollicitations manquées après fermeture, pause, veille, verrouillage ou autre indisponibilité. Le délai global repart à la reprise. | `[Validated — choix du porteur]` |
+| D-12 | Le format d’import MVP est le contrat JSON v1 : `format`, `schemaVersion`, `title`, `cards`, avec `question` et `answer` requis par carte et `explanation`, `language`, `tags` facultatifs. | `[Validated — proposition acceptée par le porteur]` |
+| D-13 | L’interface de bureau est une application WPF en C#/.NET avec un compagnon transparent, flottant, animé et sans cadre classique. | `[Validated — proposition acceptée par le porteur]` |
+| D-14 | SQLite est le stockage structuré du MVP ; Cosmos DB est écarté car il s’agit d’un service cloud incompatible avec la cible hors ligne. | `[Validated — proposition acceptée par le porteur]` |
+| D-15 | L’assistant ne démarre pas avec Windows. Le réglage d’activation est conservé ; au lancement manuel avec ce réglage actif, attendre un intervalle global complet avant la première sollicitation. | `[Validated — réponse du porteur à Q-4]` |
+| D-16 | Lors de la première activation manuelle pendant une session active, afficher immédiatement la première carte admissible, s’il en existe une. | `[Validated — réponse du porteur à Q-5]` |
 
-## 2. Propositions de détail
+Les délais de 2 et 8 minutes rendent une carte admissible ; ils ne garantissent pas son affichage à cet instant. L’affichage reste soumis à la cadence globale. Par exemple, avec la cadence par défaut de 10 minutes, une carte rendue admissible 2 minutes après une réponse attendra le prochain créneau global autorisé.
 
-Toutes `[Assumed: verify — porteur]`. Le porteur peut les adopter ou ajuster au moment indiqué, sans workflow d'approbation.
+## 2. Propositions techniques ou fonctionnelles — acceptées
 
-| ID | Proposition | Confiance / moment de vérification |
+| ID | Proposition acceptée | Source / limite |
 |---|---|---|
-| P01 | React/TypeScript/Vite, ASP.NET Core modulaire, WPF pour Windows | M ; avant socle technique |
-| P02 | API + traitement de fond initialement dans un même App Service, jobs durables SQL, Blob privé | M ; avant déploiement, réviser si parseur non bornable ou contention |
-| P03 | DOCX/XLSX, sans anciens formats/OCR/médias indispensables ; JSON v1 Basic/QCM | H ; sur corpus avant parseurs |
-| P04 | Audience private/all/selected au niveau contribution, privée initialement ; fichiers héritent | H ; avant partage |
-| P05 | Destinataires déjà inscrits dans l'application, sans annuaire Graph complet | M ; avant sélection nominative |
-| P06 | Likes par fichier logique et outil, un par compte, retirable, sans auto-like ni liste nominative | H ; avant popularité |
-| P07 | Compteur excluant les likes de comptes inactifs ou sans accès courant ; tri stable compteur/date/ID | H ; avant popularité |
-| P08 | Conversion non confirmée bloquée après révocation, paquet confirmé indépendant ; référence source non active si retirée | H ; avant bibliothèque |
-| P09 | Révisions connectées, Basic autoévaluée, QCM exact sans crédit partiel, un assistant actif | M ; avant moteur |
-| P10 | Niveaux 0..5, quatre évaluations, intervalles 1/3/7/14/30 jours | M ; avant moteur |
-| P11 | 6 sollicitations/jour, espacement 30 minutes, 5 nouvelles cartes/jour ; opt-in et pause prioritaires | M ; avant assistant |
-| P12 | Préférence FR/EN commune au compte, initialisée depuis navigateur (`fr` sinon `en`) | H ; avant UI |
-| P13 | Limites 20 Mio, 200 pages, 2 000 cartes, archives 100 Mio/5 000 entrées, job 10 min/3 tentatives | M ; sur premiers exemples |
-| P14 | Maintenance catalogue et retrait des signalements par le compte du porteur, sans passe-droit progression | H ; avant partage |
+| P-1 | Prévisualiser, corriger ou exclure les cartes invalides et confirmer explicitement la création du paquet. | `[Validated — proposition acceptée]` |
+| P-2 | Afficher une carte à la fois, révéler la réponse sur demande, puis proposer les quatre autoévaluations et l’action distincte « Passer ». | `[Validated — proposition acceptée]` |
+| P-3 | Afficher des statistiques personnelles de sollicitations, autoévaluations, passages, cartes dues et prochaine échéance par paquet. | `[Validated — proposition acceptée]` |
 
-## 3. Ce qui reste réellement à préciser
+Le contenu détaillé du contrat JSON v1 est fixé dans la spécification 01 et le schéma JSON Schema associé. Le porteur doit fournir un exemple de corpus réel pour vérifier son adéquation avant de figer définitivement l’implémentation ; cela ne remet pas en cause le format JSON confirmé.
 
-Plus de contradiction majeure de périmètre après les clarifications. Ce registre ne signifie pas que toute faisabilité technique est prouvée.
+## 3. Seule proposition fonctionnelle restante
 
-| ID | Inconnue ou choix | Proposition / preuve attendue | Responsable et moment nécessaire |
+| ID | Question | Proposition par défaut | Responsable / moment |
 |---|---|---|---|
-| Q01 | Corpus réel | Quelques exemples autorisés FR/EN par format ; proportion de documents sans réponses/scannés ; aucun dump d'examen illicite | `[Unknown: TBD — porteur, avant qualification de chaque parseur et IA]` |
-| Q02 | Modèle/région/type de déploiement IA et quota | Vérifier disponibilité, traitement/conservation, mesurer qualité/coût ; pas d'agent autonome | `[Unknown: TBD — porteur, avant premier appel IA sur données réelles]` |
-| Q03 | Budget Azure cible | Enveloppe mensuelle choisie, limites tokens/conversions et coût des services ; pas de prix inventé | `[Unknown: TBD — porteur, avant provisionnement payant]` |
-| Q04 | Versions/accès effectifs | SDK .NET/React, licences parseurs, tenant/app registrations et poste Windows de référence ; accès annoncés disponibles mais non testés | `[Unknown: TBD — porteur, pendant initialisation et avant essais intégrés]` |
-| Q05 | Réglages de révision | P09/P10/P11 proposés complètement dans la spec ; ajuster selon usage, pas besoin d'un comité pédagogique | Porteur, avant moteur/assistant |
-| Q06 | Durées de conservation | Proposition §4, modalités de suppression et sauvegardes à tester | Porteur, avant démo avec données personnelles réelles |
+| Q-6 | Quel ordre appliquer quand plusieurs cartes sont dues ? | Échéance la plus ancienne, puis identifiant stable ; aucune sélection aléatoire. | À confirmer avant l’implémentation du moteur de sélection. |
 
-Ne pas refaire valider au porteur les choix déjà confirmés, notamment JSON sans Anki, absence de scan et FR/EN sans traduction.
+Les choix de plateforme, stockage, format et cycle de vie sont décidés ; ils ne sont pas bloquants pour le cadrage. Q-6 reste une proposition de sélection et doit être confirmée avant l’implémentation du moteur concerné. L’adéquation du schéma aux cartes réelles est une vérification de données, pas un choix de format en suspens.
 
-## 4. Conservation proposée pour le POC
+## 4. Éléments explicitement retirés
 
-`[Assumed: verify — porteur, M, avant données personnelles réelles]` Durées techniques proposées, pas politique juridique approuvée ni obligation de production.
+Ne plus traiter comme exigences ou décisions actives : Clerk, Azure, Entra, API backend, portail web comme produit final, entreprise unique, 100 utilisateurs, audiences privée/tous/personnes désignées, fichier partagé, likes, popularité, signalement, révocation, licences de partage, Blob Storage, conversion IA de documents, jobs de conversion, commentaires, retex, rôle maintenance, tableaux de managers, synchronisation et rétention cloud. CSV n’est pas retenu pour le MVP ; JSON est le format initial.
 
-| Donnée | Durée proposée | Effet |
-|---|---|---|
-| Source partagée publiée | Tant que publiée | Retrait immédiat des nouveaux accès ; purge source sous 30 jours après demande de suppression |
-| Fichier privé/candidats non confirmés | 30 jours après activité | Avertir avant expiration ; après révocation source, candidats immédiatement non consultables |
-| Temporaires | Fin de job, au plus 24 h après échec | Supprimer fichiers/extraits techniques inutiles |
-| Export JSON de cartes/export personnel | 24 h | Téléchargement privé puis purge ; copie emportée non rappelable |
-| Paquets personnels confirmés | Jusqu'à suppression par leur propriétaire | Révocation source sans effet sur contenu/progression ; référence nullable à la purge source |
-| Historiques de révision | 12 mois glissants | Réinitialisation crée une génération et exclut immédiatement l'ancien historique du tableau courant |
-| Demande d'effacement de compte | Purge active sous 30 jours | Bloquer nouveaux usages, laisser suivi de la demande jusqu'à achèvement ; retirer contributions du compte puis purger sources ; copies d'autres utilisateurs déjà confirmées préservées |
-| Journaux techniques | 30 jours | Aucun texte de document/carte ni évaluation nominative |
-| Sauvegardes | 35 jours, à vérifier selon services/SKU | Expiration différée ; réappliquer suppressions avant remise en service d'une restauration |
+Le code déjà présent peut contenir ces éléments ; leur présence dans le code ne les réactive pas comme exigences produit.
 
-Cette proposition de suppression de compte conserve le choix D18 pour les copies dérivées et leur provenance minimale, sans identité d'auteur dans les exports. Un contenu interdit exige un traitement manuel distinct : ne pas prétendre effacer ses exports hors application. La rétention du fournisseur IA est indépendante des durées applicatives.
+## 5. Hypothèses à surveiller
 
-## 5. Limites et contradictions résolues
+| ID | Hypothèse | Niveau | Signal d’invalidation |
+|---|---|:---:|---|
+| A-1 | Le schéma JSON v1 représente les questions-réponses réelles du porteur. | M | Les cartes réelles nécessitent des champs ou types non prévus ; vérifier un échantillon avant le parseur final. |
+| A-2 | Le créneau global de présentation peut être indépendant de l’admissibilité individuelle des cartes. | H | Les premiers essais montrent que la distinction empêche le rythme de révision souhaité. |
+| A-3 | Le prototype WPF pourra satisfaire l’exigence d’overlay transparent, mobile et non intrusif sous Windows. | M | Le prototype intercepte les clics, vole le focus ou échoue en multi-écran. |
 
-- **Solo n'est pas une équipe :** les anciennes validations IT/DPO/lead/QA ne sont plus des prérequis du POC.
-- **Confirmation utilisateur ≠ approbation externe :** elle évite de réviser des propositions IA non relues ; elle reste dans le parcours.
-- **Sans scan ≠ sain :** interdictions et avertissement visibles, bornes/type/parsing conservés.
-- **Partage restreint ≠ rappel de copies :** contrôle courant des accès source, pas DRM.
-- **Popularité ≠ qualité certifiée :** compteur fichier/outil, pas score des collaborateurs ni garantie d'exactitude.
-- **Bilingue ≠ traduction :** interface FR/EN, texte des cartes inchangé.
-- **JSON ≠ standard universel :** contrat natif versionné ; connecteur Anki différé.
-- **Privé ≠ illisible par l'exploitant :** pas de fonctionnalités RH, mais accès technique du développeur possible.
-- **Alerte budget ≠ arrêt des dépenses :** quotas applicatifs en complément.
+Si deux hypothèses ou plus sont invalidées par les premières utilisations, revoir le périmètre avant de poursuivre l’architecture.
 
-## 6. Évolutions non engagées
+## 6. Historique de cadrage
 
-OCR/médias/cloze, import/export Anki, FSRS, mode hors ligne complet, autres OS, commentaires/coédition, groupes d'annuaire, connecteurs Teams/SharePoint et plusieurs entreprises : réouvrir le périmètre uniquement sur besoin concret.
-
-Avant diffusion élargie au-delà du POC : réexaminer antivirus, distribution signée/mises à jour, sauvegarde/reprise, protection des données et exploitation. Ce n'est pas une liste d'approbations à obtenir pour commencer le prototype.
-
-## 7. Journal des révisions
-
-| Version | Modification | Source |
-|---|---|---|
-| 0.1 — 15/10/2026 | Premier cadrage, trop orienté pilote entreprise et gouvernance | Demande initiale et propositions de rédaction |
-| 0.2 | Recadrage solo ; likes/audiences/FR-EN ; scan retiré ; JSON sans Anki ; copies conservées ; architecture et recette allégées | Remarques et clarifications du porteur dans la conversation |
-
-Prochaine action recommandée : rassembler un petit corpus autorisé et choisir les détails techniques au début de chaque étape, pas créer de circuit de validation.
+| Version | Évolution |
+|---|---|
+| 0.x | Produit précédemment orienté partage de ressources, conversion documentaire assistée et infrastructure cloud. Retiré de la cible. |
+| 1.0 — 19/10/2026 | Refonte vers une application locale personnelle d’import, de révision à fréquence choisie et de statistiques. |
+| 1.1 — 19/10/2026 | JSON retenu comme format initial ; répétition espacée selon autoévaluation ajoutée au périmètre. |
+| 1.2 | Windows uniquement, interface FR/EN, cadence 10 min (réglable de 1 min à 2 h), barème de répétition, non-rattrapage et recommandation SQLite intégrés. |
+| 1.3 | Contrat JSON v1, WPF, SQLite, activation manuelle, attente au redémarrage et première sollicitation immédiate à la première activation confirmés ; Q-6 demeure à confirmer. |

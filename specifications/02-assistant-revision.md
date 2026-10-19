@@ -1,0 +1,95 @@
+# Spécification 02 — assistant de révision à l’écran
+
+> **Type :** produit/fonctionnalité. **Statut :** Windows, WPF, interface FR/EN, cadence globale et règles de répétition confirmés.  
+> **Décideur/exécutant :** porteur du projet. **Date :** 19/10/2026.
+
+## 1. Résultat attendu
+
+Lorsque l’utilisateur active l’assistant pour un paquet et n’est pas en pause, un compagnon animé, flottant et sans cadre classique se déplace dans la zone de travail de l’écran et présente les questions admissibles dans une bulle attachée au compagnon. L’utilisateur peut révéler la réponse et indiquer le résultat de sa révision.
+
+L’autoévaluation d’une carte détermine sa prochaine échéance individuelle : une carte difficile revient plus tôt, une carte maîtrisée revient plus tard. Le rythme global règle la cadence maximale de présentation ; il ne remplace pas le calendrier individuel de répétition espacée.
+
+## 2. Périmètre
+
+### Inclus
+
+- Sélection d’un paquet non vide et activation/désactivation de l’assistant.
+- Réglage de l’intervalle entre sollicitations.
+- Compagnon WPF transparent sans cadre, animé, déplaçable par glisser-déposer et pouvant être mis en pause séparément.
+- Bulle affichant une question, puis sa réponse sur demande.
+- Actions d’autoévaluation « À revoir », « Difficile », « Correct » et « Facile », ainsi que « Passer » et « Mettre en pause ».
+- Répétition espacée : enregistrer l’autoévaluation de chaque carte et recalculer sa prochaine échéance.
+- Une sollicitation au plus à la fois ; reprise sans rattrapage des occasions manquées.
+- Interface et messages en français/anglais ; la langue des questions et réponses reste celle du contenu importé. `[Validated — choix du porteur]`
+
+### Exclu
+
+- Forcer l’apparition au-dessus d’une session verrouillée, d’un écran sécurisé ou d’une fenêtre plein écran exclusive.
+- Voler le focus, simuler des frappes, prendre des captures ou surveiller le contenu des autres applications.
+- Exécuter obligatoirement comme service système ou démarrer automatiquement sans opt-in.
+- Plusieurs appareils, une file d’attente distribuée ou fonctionnement connecté à un backend.
+- Prédiction de réussite à l’examen ou prétention que l’autoévaluation constitue une mesure objective des connaissances.
+
+## 3. Comportement et règle de répétition
+
+- **Rythme des sollicitations** : délai minimum configurable entre la finalisation d’une sollicitation et l’affichage de la suivante : 10 minutes par défaut, réglable de 1 minute à 2 heures. Une sollicitation est finalisée par une autoévaluation, « Passer » ou la fermeture de la bulle. `[Validated — choix du porteur ; sémantique précisée]`
+- **Échéance de répétition** : délai individuel avant qu’une carte déjà vue puisse revenir, calculé à partir de l’autoévaluation précédente. Les cartes non encore vues sont disponibles immédiatement ; parmi les cartes dues, la plus ancienne échéance passe en premier, puis égalité par identifiant stable.
+- Une question est présentée seulement s’il existe une carte non vue ou arrivée à échéance et si l’intervalle global minimum après finalisation de la sollicitation précédente est écoulé. Si aucune carte n’est admissible à l’expiration de cet intervalle, l’assistant attend ; une carte qui devient admissible ensuite peut être affichée dès qu’elle est due.
+- Une même sollicitation ne présente qu’une seule carte. Après réponse, l’assistant attend le délai global complet avant le prochain affichage, même si d’autres cartes sont dues. Ne pas répéter immédiatement la dernière carte s’il existe une autre carte admissible.
+- La question est affichée d’abord ; la réponse reste cachée jusqu’à l’action « Révéler la réponse ».
+- L’échelle de réponse est « À revoir », « Difficile », « Correct » et « Facile ». L’autoévaluation recalcule l’échéance ; « Passer » enregistre uniquement un passage et ne modifie pas l’échéance. `[Validated — choix du porteur]`
+- Règle de répétition retenue, simple et transparente, sans revendication de conformité à FSRS ou SM-2 : chaque carte a un niveau de progression 0..5 ; une carte nouvelle commence au niveau 0. « À revoir » remet la carte au niveau 0 et la rend admissible 2 minutes après l’évaluation ; « Difficile » conserve son niveau et la rend admissible 8 minutes après l’évaluation. « Correct » avance d’un niveau et « Facile » de deux niveaux, sans dépasser le niveau 5. Les niveaux 1 à 5 correspondent respectivement à 1 heure, 4 heures, 1 jour, 3 jours et 7 jours après l’évaluation. Un jour = 24 heures. `[Validated — choix du porteur]`
+- Une carte passée n’est pas notée comme erreur et sa prochaine échéance demeure inchangée ; elle pourra être choisie de nouveau après les autres cartes admissibles.
+- À la première activation manuelle de l’assistant pendant une session active, la première carte admissible est présentée immédiatement. `[Validated — choix du porteur]`
+- Si l’application est relancée avec l’assistant déjà activé dans les préférences, elle ne démarre pas automatiquement avec Windows ; au lancement manuel, elle attend un intervalle global complet avant la première sollicitation. Une pause reprise, un déverrouillage et le retour de veille appliquent la même attente complète. Les questions manquées ne sont jamais rattrapées.
+- Hors affichage d’une question, le compagnon se déplace de façon autonome, lentement, dans la zone de travail du moniteur où il se trouve. Le mouvement est suspendu pendant la pause, lorsqu’une question est affichée, pendant le verrouillage et lorsque l’application est fermée. Le glisser-déposer par l’utilisateur repositionne le compagnon et met à jour sa position enregistrée. `[Validated — compagnon choisi ; détail de comportement recommandé]`
+- La bulle se place à côté du compagnon sans sortir de la zone de travail ; près d’un bord, elle bascule du côté disposant de l’espace. La position du compagnon est mémorisée par moniteur et normalisée à la zone de travail.
+- Assistant non activé par défaut au premier lancement.
+
+## 4. Critères d’acceptation
+
+| ID | Type | Critère | Score | Annotation |
+|---|---|---|:---:|---|
+| AST-01 | Fonctionnel | L’utilisateur sélectionne un paquet non vide, règle l’intervalle de 1 à 120 minutes (10 par défaut) et active l’assistant ; les réglages persistent après redémarrage. | 3 | `[Validated — choix du porteur]` |
+| AST-02 | Fonctionnel | Une carte non vue ou arrivée à échéance du paquet actif est affichée si et seulement si elle est admissible et que le délai global depuis la finalisation précédente est écoulé ; une carte future n’est jamais affichée avant son échéance. La première question après activation manuelle est immédiate. La réponse reste cachée jusqu’à action explicite. | 3 | `[Validated — règles du porteur]` |
+| AST-03 | Fonctionnel | « À revoir » remet le niveau à 0 et fixe l’échéance à +2 min ; « Difficile » conserve le niveau et fixe l’échéance à +8 min ; « Correct » avance d’un niveau et « Facile » de deux, selon les intervalles du §3, plafonnés au niveau 5 ; « Passer » ne modifie ni niveau ni échéance. Une seule action finale est enregistrée par sollicitation. | 3 | `[Validated — choix du porteur]` |
+| AST-04 | Négatif | Pause, assistant désactivé, application fermée, paquet absent ou vide entraînent zéro nouvelle fenêtre de question. | 3 | `[Assumed: verify]` |
+| AST-05 | Négatif | Après lancement manuel avec préférence activée, veille, verrouillage ou reprise de pause, aucune sollicitation manquée n’est rattrapée ; la prochaine question survient au plus tôt après un intervalle global complet depuis le lancement/reprise. | 3 | `[Validated — choix du porteur et réponse Q-4]` |
+| AST-06 | Non fonctionnel | La fenêtre ne prend pas le focus clavier à une autre application lors de son affichage. | 3 | `[Assumed: verify — comportement à vérifier sur le poste cible]` |
+| AST-07 | Limite | Une carte dont l’échéance est dans le futur n’est pas présentée avant cette échéance, même si aucune autre carte n’est due ; les nouvelles cartes restent admissibles. Parmi plusieurs cartes admissibles, la plus ancienne échéance est prioritaire, puis l’identifiant stable départage les égalités. | 3 | `[Validated — interdiction d’anticiper ; sélection proposée]` |
+| AST-08 | Négatif | Aucun démarrage automatique, accès réseau, capture d’écran, frappe globale ou surveillance des autres applications n’a lieu sans exigence distincte confirmée. | 3 | `[Assumed: verify — périmètre local]` |
+| AST-09 | Cas limite | Si la configuration devient invalide ou si le paquet est supprimé alors que l’assistant est actif, l’assistant s’arrête et affiche la raison ; aucune question n’est émise. | 3 | `[Assumed: verify]` |
+| AST-10 | Interface | Sur Windows, le compagnon sans bordure se déplace dans la zone de travail de son moniteur ; en 60 secondes d’activité non suspendue, sa position change. Le glisser-déposer le repositionne, la bulle reste intégralement visible et l’interaction avec l’application sous-jacente fonctionne hors des surfaces du compagnon. | 3 | `[Validated — demande de compagnon ; comportement WPF choisi]` |
+| AST-11 | Reprise | Une relance de l’application avec `assistant_enabled=1` ne déclenche pas Windows au démarrage ni de question immédiate ; la première question admissible apparaît après un intervalle global complet depuis le lancement manuel. | 3 | `[Validated — réponse Q-4]` |
+
+## 5. Conditions d’échec
+
+| ID | Hypothèse | Signal | Action |
+|---|---|---|---|
+| FC-AST-1 | L’overlay WPF peut rester flottant sans perturber les applications en dessous. | L’overlay vole le focus ou intercepte clics/clavier hors de la mascotte ou de la bulle. | Suspendre le mouvement et les sollicitations automatiques ; corriger et revalider AST-10 avant livraison. |
+| FC-AST-2 | L’intervalle global est mesuré après finalisation de chaque question et après toute reprise d’indisponibilité. | Deux bulles apparaissent à moins d’un intervalle global après l’action précédente ou la reprise. | Bloquer le minuteur de sollicitation jusqu’à ce que le délai complet soit écoulé ; ne jamais rattraper une occasion manquée. |
+
+**Pire interprétation :** « apparaît à l’écran » ne donne pas le droit de forcer le focus, d’interrompre un écran sécurisé ou de surveiller l’activité de l’utilisateur.
+
+## 6. Précisions et décisions encore ouvertes
+
+| Question | État |
+|---|---|
+| Quelle est la forme de la fenêtre et le framework ? | Compagnon WPF/C#/.NET transparent, animé, flottant et sans cadre classique ; le choix est documenté dans la spécification 04. |
+| Comment choisir parmi plusieurs cartes admissibles ? | Proposition : échéance la plus ancienne, puis identifiant stable ; à confirmer avant le moteur de sélection. Voir Q-6 du [registre](06-decisions-et-questions.md). |
+| Le premier affichage après activation manuelle est-il immédiat ? | Oui, si une carte est admissible. |
+| L’assistant reste-t-il activé dans les préférences après fermeture ? | Oui ; aucune relance automatique de Windows. Au prochain lancement manuel, attendre un intervalle global complet avant toute question. |
+
+## Registre d’hypothèses
+
+| ID | Hypothèse | Confiance | Invalidation |
+|---|---|:---:|---|
+| A-AST-1 | Un rythme global de sollicitations distinct des échéances individuelles est utile. | H | Le porteur demande une cadence de questions et une répétition liée à l’autoévaluation. |
+| A-AST-2 | Les questions ne s’affichent que lorsque l’application est lancée manuellement et que Windows est disponible. | H | Le porteur demande des notifications application fermée ou le démarrage automatique. |
+| A-AST-3 | Les niveaux et intervalles confirmés fournissent un MVP suffisamment simple. | M | Les essais montrent que les niveaux ou délais sont incompréhensibles/inadaptés. |
+
+## Déclencheurs de révision
+
+1. Le porteur demande des plages horaires plutôt qu’un rythme de sollicitation — revoir le déclencheur sans confondre celui-ci avec l’échéance des cartes.
+2. Le système cible ne permet pas une fenêtre discrète — revoir le mode de présentation et l’architecture.
+3. Des réponses doivent être tapées ou des QCM ajoutés — définir le modèle de carte avant modification de l’interface.

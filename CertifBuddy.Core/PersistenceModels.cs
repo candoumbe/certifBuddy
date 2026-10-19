@@ -1,0 +1,58 @@
+namespace CertifBuddy.Core;
+
+public sealed record PackageRecord(
+    string Id,
+    string Name,
+    DateTimeOffset CreatedAt,
+    DateTimeOffset UpdatedAt);
+
+public sealed record CardRecord(
+    string Id,
+    string PackageId,
+    int Position,
+    string Question,
+    string Answer,
+    string? Explanation,
+    string? Language,
+    DateTimeOffset CreatedAt,
+    IReadOnlyList<string> Tags);
+
+public sealed record CardReviewState(
+    string CardId,
+    int Level,
+    DateTimeOffset DueAt,
+    DateTimeOffset? LastReviewedAt);
+
+public enum ReviewOutcome
+{
+    Again,
+    Hard,
+    Good,
+    Easy,
+    Passed,
+    NoResult
+}
+
+public sealed record ReviewEvent(
+    string Id,
+    string CardId,
+    DateTimeOffset ShownAt,
+    DateTimeOffset? AnsweredAt,
+    ReviewOutcome? Outcome,
+    int LevelBefore,
+    int? LevelAfter,
+    DateTimeOffset DueAtBefore,
+    DateTimeOffset? DueAtAfter);
+
+public sealed record AppSettings(
+    string? ActivePackageId,
+    int IntervalSeconds,
+    bool AssistantEnabled,
+    string UiLanguage,
+    string? MonitorDeviceId,
+    double? PositionX,
+    double? PositionY)
+{
+    public static AppSettings Default { get; } =
+        new(null, 600, false, "fr", null, null, null);
+}

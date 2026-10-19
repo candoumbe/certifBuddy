@@ -1,0 +1,738 @@
+using CertifBuddy.Core;
+using CertifBuddy.Infrastructure;
+using Microsoft.Data.Sqlite;
+
+namespace CertifBuddy.Tests;
+
+[TestClass]
+public sealed class LocalStoreTests
+{
+    private string _testDirectory = null!;
+    private string _databaseFilePath = null!;
+    private LocalDatabase _database = null!;
+    private LocalStore _store = null!;
+
+    [TestInitialize]
+    public void Initialize()
+    {
+        _testDirectory = Path.Combine(
+            Path.GetTempPath(),
+            "CertifBuddy.Tests",
+            Guid.NewGuid().ToString("N"));
+        _databaseFilePath = Path.Combine(_testDirectory, "certif-buddy.db");
+        _database = new LocalDatabase(_databaseFilePath);
+        _database.Initialize();
+        _store = new LocalStore(_database);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        if (Directory.Exists(_testDirectory))
+        {
+            Directory.Delete(_testDirectory, recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public void Initialize_CreatesDatabaseSchemaIndexesAndDefaultSettings()
+    {
+        Assert.IsTrue(File.Exists(_databaseFilePath));
+
+        var tables = QueryStrings("""
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name NOT LIKE 'sqlite_%'
+            ORDER BY name;
+            """);
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                "app_settings",
+                "card_review_state",
+                "card_tags",
+                "cards",
+                "packages",
+                "review_events"
+            },
+            tables.ToArray());
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                "ix_card_review_state_due_at",
+                "ix_cards_package_position",
+                "ix_review_events_card_shown"
+            },
+            QueryStrings("""
+                SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'ix_%'
+                ORDER BY name;
+                """).ToArray());
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual(AppSettings.Default, _store.GetSettings());
+        var expectedColumns = new Dictionary<string, string[]>
+        {
+            ["packages"] = ["id", "name", "created_at", "updated_at"],
+            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at"],
+            ["card_tags"] = ["card_id", "tag", "position"],
+            ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
+            ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y"]
+        };
+        foreach (var (tableName, columns) in expectedColumns)
+        {
+            CollectionAssert.AreEqual(
+                columns,
+                QueryStrings($"PRAGMA table_info({tableName});", columnIndex: 1).ToArray());
+        }
+    }
+
+    [TestMethod]
+    public void LocalDataPath_UsesTheCurrentUsersLocalApplicationDataFolder()
+    {
+        var expected = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "CertifBuddy",
+            "certif-buddy.db");
+
+        Assert.AreEqual(expected, LocalDataPaths.GetDatabaseFilePath());
+    }
+
+    [TestMethod]
+    public void EveryOpenedConnection_EnablesForeignKeyEnforcement()
+    {
+        using var firstConnection = _database.OpenConnection();
+        using var secondConnection = _database.OpenConnection();
+
+        Assert.AreEqual(1, ExecuteScalarInt32(firstConnection, "PRAGMA foreign_keys;"));
+        Assert.AreEqual(1, ExecuteScalarInt32(secondConnection, "PRAGMA foreign_keys;"));
+    }
+
+    [TestMethod]
+    public void CreatePackage_PersistsCardsTagsAndInitialReviewStatesInPositionOrder()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+
+        CollectionAssert.AreEqual(new[] { package }, _store.GetPackages().ToArray());
+        var storedCards = _store.GetCards(package.Id);
+        CollectionAssert.AreEqual(new[] { "Question 0", "Question 1" }, storedCards.Select(card => card.Question).ToArray());
+        CollectionAssert.AreEqual(new[] { "first", "second" }, storedCards[0].Tags.ToArray());
+        CollectionAssert.AreEqual(new[] { "last" }, storedCards[1].Tags.ToArray());
+        foreach (var card in storedCards)
+        {
+            Assert.AreEqual(new CardReviewState(
+                card.Id,
+                0,
+                Utc(2026, 10, 19, 9),
+                null), _store.GetReviewState(card.Id));
+        }
+    }
+
+    [TestMethod]
+    public void CreatePackage_RejectsEmptyAndOversizedPackagesWithoutWriting()
+    {
+        var (package, _) = CreatePackageData(cardCount: 1);
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => _store.CreatePackage(package, Array.Empty<CardRecord>(), Utc(2026, 10, 19, 9)));
+
+        var tooManyCards = Enumerable.Range(0, 5001)
+            .Select(position => CreateCard(package.Id, position))
+            .ToArray();
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => _store.CreatePackage(package, tooManyCards, Utc(2026, 10, 19, 9)));
+        Assert.IsEmpty(_store.GetPackages());
+    }
+
+    [TestMethod]
+    public void CreatePackage_RollsBackPackageAndCardsWhenOneCardViolatesConstraints()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        var invalidCards = cards
+            .Select(card => card.Position == 1 ? card with { Question = " " } : card)
+            .ToArray();
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.CreatePackage(package, invalidCards, Utc(2026, 10, 19, 9)));
+
+        Assert.IsEmpty(_store.GetPackages());
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM cards;"));
+    }
+
+    [TestMethod]
+    public void CreatePackage_RejectsNonV4IdentifiersBeforeWriting()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+
+        foreach (var invalidId in new[] { Guid.Empty.ToString("D"), "00000000-0000-1000-8000-000000000001" })
+        {
+            var invalidPackage = package with { Id = invalidId };
+            Assert.ThrowsExactly<ArgumentException>(
+                () => _store.CreatePackage(invalidPackage, cards, Utc(2026, 10, 19, 9)));
+        }
+
+        Assert.IsEmpty(_store.GetPackages());
+    }
+
+    [TestMethod]
+    public void CreatePackage_NormalizesPersistedTimestampsToUtc()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        var localOffset = TimeSpan.FromHours(2);
+        var offsetPackage = package with
+        {
+            CreatedAt = new DateTimeOffset(2026, 10, 19, 10, 0, 0, localOffset),
+            UpdatedAt = new DateTimeOffset(2026, 10, 19, 11, 0, 0, localOffset)
+        };
+        var importedAt = new DateTimeOffset(2026, 10, 19, 12, 0, 0, localOffset);
+
+        _store.CreatePackage(offsetPackage, cards, importedAt);
+
+        Assert.AreEqual(Utc(2026, 10, 19, 8), _store.GetPackage(package.Id)!.CreatedAt);
+        Assert.AreEqual(Utc(2026, 10, 19, 9), _store.GetPackage(package.Id)!.UpdatedAt);
+        Assert.AreEqual(Utc(2026, 10, 19, 10), _store.GetReviewState(cards[0].Id)!.DueAt);
+        Assert.AreEqual(TimeSpan.Zero, _store.GetPackage(package.Id)!.CreatedAt.Offset);
+    }
+
+    [TestMethod]
+    public void SaveSettings_PersistsValidValuesAndRejectsConstraintViolations()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var settings = new AppSettings(package.Id, 7200, true, "en", "monitor-1", 0.0, 1.0);
+
+        _store.SaveSettings(settings);
+
+        Assert.AreEqual(settings, _store.GetSettings());
+        _store.SaveSettings(settings with { IntervalSeconds = 60 });
+        Assert.AreEqual(60, _store.GetSettings().IntervalSeconds);
+        _store.SaveSettings(settings);
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { IntervalSeconds = 59 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { IntervalSeconds = 7201 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { UiLanguage = "fr-FR" }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { PositionX = 1.01 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { PositionY = -0.01 }));
+        Assert.AreEqual(settings, _store.GetSettings());
+    }
+
+    [TestMethod]
+    public void SaveSettings_EnforcesSingletonAndExistingActivePackage()
+    {
+        var (package, _) = CreatePackageData(cardCount: 1);
+
+        Assert.ThrowsExactly<SqliteException>(
+            () => ExecuteSql("""
+                INSERT INTO app_settings (id, interval_seconds, assistant_enabled, ui_language)
+                VALUES (2, 600, 0, 'fr');
+                """));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(AppSettings.Default with
+            {
+                ActivePackageId = Guid.NewGuid().ToString("D")
+            }));
+
+        Assert.AreEqual(AppSettings.Default, _store.GetSettings());
+        Assert.IsNull(_store.GetPackage(package.Id));
+    }
+
+    [TestMethod]
+    public void Schema_EnforcesPackageCardTagReviewAndSingletonConstraints()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var card = cards[0];
+
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO packages VALUES ($id, ' ', $created, $updated);",
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$created", "2026-10-19T09:00:00.000Z"),
+                ("$updated", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO packages VALUES ($id, $name, $created, $updated);",
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$name", new string('x', 101)),
+                ("$created", "2026-10-19T09:00:00.000Z"),
+                ("$updated", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, -1, 'question', 'answer', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", package.Id),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, 1, 'question', ' ', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", package.Id),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, 0, 'duplicate', 'answer', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", package.Id),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, ' ', 0);",
+                ("$id", card.Id)));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, $tag, 0);",
+                ("$id", card.Id),
+                ("$tag", new string('x', 65))));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, 'negative', -1);",
+                ("$id", card.Id)));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, 'orphan', 0);",
+                ("$id", Guid.NewGuid().ToString("D"))));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO card_review_state (card_id, level, due_at)
+                VALUES ($id, 0, '2026-10-19T09:00:00.000Z');
+                """,
+                ("$id", Guid.NewGuid().ToString("D"))));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE card_review_state SET level = 6 WHERE card_id = $id;",
+                ("$id", card.Id)));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO review_events (
+                    id, card_id, shown_at, outcome, level_before, due_at_before
+                ) VALUES ($id, $card_id, $shown, 'unknown', 0, $due);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$card_id", card.Id),
+                ("$shown", "2026-10-19T10:00:00.000Z"),
+                ("$due", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO review_events (
+                    id, card_id, shown_at, outcome, level_before, due_at_before
+                ) VALUES ($id, $card_id, $shown, 'again', 0, $due);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$card_id", Guid.NewGuid().ToString("D")),
+                ("$shown", "2026-10-19T10:00:00.000Z"),
+                ("$due", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("DELETE FROM app_settings WHERE id = 1;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, 2, 'question', 'answer', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", Guid.NewGuid().ToString("D")),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+    }
+
+    [TestMethod]
+    public void DeletePackage_CascadesCardsTagsReviewStateEventsAndClearsSelection()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        _store.SaveSettings(AppSettings.Default with { ActivePackageId = package.Id });
+
+        Assert.IsTrue(_store.DeletePackage(package.Id));
+
+        Assert.IsNull(_store.GetPackage(package.Id));
+        Assert.IsEmpty(_store.GetCards(package.Id));
+        Assert.IsNull(_store.GetReviewState(cards[0].Id));
+        Assert.IsEmpty(_store.GetReviewEvents(package.Id));
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM card_tags WHERE card_id = $id;", ("$id", cards[0].Id)));
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM review_events WHERE id = $id;", ("$id", review.Id)));
+        Assert.IsNull(_store.GetSettings().ActivePackageId);
+        Assert.IsFalse(_store.DeletePackage(package.Id));
+    }
+
+    [TestMethod]
+    public void StartReview_CreatesOpenEventWithTheCurrentReviewStateSnapshot()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var shownAt = Utc(2026, 10, 19, 10);
+
+        var review = _store.StartReview(cards[0].Id, shownAt);
+
+        Assert.AreEqual(cards[0].Id, review.CardId);
+        Assert.AreEqual(shownAt, review.ShownAt);
+        Assert.IsNull(review.AnsweredAt);
+        Assert.IsNull(review.Outcome);
+        Assert.AreEqual(0, review.LevelBefore);
+        Assert.IsNull(review.LevelAfter);
+        Assert.AreEqual(Utc(2026, 10, 19, 9), review.DueAtBefore);
+        Assert.IsNull(review.DueAtAfter);
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.StartReview(Guid.NewGuid().ToString("D"), shownAt));
+    }
+
+    [TestMethod]
+    public void GetReviewEvents_ReturnsEventsInShownTimeOrder()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var later = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 11));
+        var earlier = _store.StartReview(cards[1].Id, Utc(2026, 10, 19, 10));
+
+        CollectionAssert.AreEqual(
+            new[] { earlier.Id, later.Id },
+            _store.GetReviewEvents(package.Id).Select(item => item.Id).ToArray());
+    }
+
+    [TestMethod]
+    public void CompleteReview_AtomicallyPersistsResultAndReviewStateAcrossDatabaseReopen()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        var answeredAt = Utc(2026, 10, 19, 10, 1);
+        var dueAt = Utc(2026, 10, 19, 14);
+
+        var completed = _store.CompleteReview(
+            review.Id,
+            answeredAt,
+            ReviewOutcome.Good,
+            resultingLevel: 2,
+            resultingDueAt: dueAt);
+
+        Assert.AreEqual(ReviewOutcome.Good, completed.Outcome);
+        Assert.AreEqual(answeredAt, completed.AnsweredAt);
+        Assert.AreEqual(2, completed.LevelAfter);
+        Assert.AreEqual(dueAt, completed.DueAtAfter);
+
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+        Assert.AreEqual(
+            new CardReviewState(cards[0].Id, 2, dueAt, answeredAt),
+            reopenedStore.GetReviewState(cards[0].Id));
+        Assert.AreEqual(completed, reopenedStore.GetReviewEvents(package.Id).Single());
+    }
+
+    [TestMethod]
+    public void CompleteReview_RollsBackEventWhenReviewStateUpdateFails()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        ExecuteSql("""
+            CREATE TRIGGER reject_review_state_update
+            BEFORE UPDATE ON card_review_state
+            BEGIN
+                SELECT RAISE(ABORT, 'test rollback');
+            END;
+            """);
+
+        Assert.ThrowsExactly<LocalStorageException>(() =>
+            _store.CompleteReview(
+                review.Id,
+                Utc(2026, 10, 19, 10, 1),
+                ReviewOutcome.Good,
+                resultingLevel: 1,
+                resultingDueAt: Utc(2026, 10, 19, 11)));
+
+        Assert.AreEqual(
+            new CardReviewState(cards[0].Id, 0, Utc(2026, 10, 19, 9), null),
+            _store.GetReviewState(cards[0].Id));
+        var storedEvent = _store.GetReviewEvents(package.Id).Single();
+        Assert.IsNull(storedEvent.Outcome);
+        Assert.IsNull(storedEvent.AnsweredAt);
+        Assert.IsNull(storedEvent.LevelAfter);
+        Assert.IsNull(storedEvent.DueAtAfter);
+    }
+
+    [TestMethod]
+    public void CompleteReview_RollsBackReviewStateWhenEventFinalizationFails()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        ExecuteSql("""
+            CREATE TRIGGER reject_review_event_update
+            BEFORE UPDATE ON review_events
+            BEGIN
+                SELECT RAISE(ABORT, 'test rollback');
+            END;
+            """);
+
+        Assert.ThrowsExactly<LocalStorageException>(() =>
+            _store.CompleteReview(
+                review.Id,
+                Utc(2026, 10, 19, 10, 1),
+                ReviewOutcome.Good,
+                resultingLevel: 1,
+                resultingDueAt: Utc(2026, 10, 19, 11)));
+
+        Assert.AreEqual(
+            new CardReviewState(cards[0].Id, 0, Utc(2026, 10, 19, 9), null),
+            _store.GetReviewState(cards[0].Id));
+        var storedEvent = _store.GetReviewEvents(package.Id).Single();
+        Assert.IsNull(storedEvent.Outcome);
+        Assert.IsNull(storedEvent.AnsweredAt);
+        Assert.IsNull(storedEvent.LevelAfter);
+        Assert.IsNull(storedEvent.DueAtAfter);
+    }
+
+    [TestMethod]
+    public void CompleteReview_RejectsRepeatedFinalizationAndUnknownEvents()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        var answeredAt = Utc(2026, 10, 19, 10, 1);
+        _store.CompleteReview(review.Id, answeredAt, ReviewOutcome.Again, 0, Utc(2026, 10, 19, 10, 3));
+
+        Assert.ThrowsExactly<LocalStorageException>(() =>
+            _store.CompleteReview(review.Id, answeredAt, ReviewOutcome.Good, 1, Utc(2026, 10, 19, 11)));
+        Assert.ThrowsExactly<LocalStorageException>(() =>
+            _store.CompleteReview(Guid.NewGuid().ToString("D"), answeredAt, ReviewOutcome.Good, 1, Utc(2026, 10, 19, 11)));
+        Assert.AreEqual(ReviewOutcome.Again, _store.GetReviewEvents(package.Id).Single().Outcome);
+    }
+
+    [TestMethod]
+    public void CompleteReview_PassedAndNoResultPreserveReviewState()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var baseline = new CardReviewState(cards[0].Id, 0, Utc(2026, 10, 19, 9), null);
+
+        var passed = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        var passedResult = _store.CompleteReview(
+            passed.Id,
+            Utc(2026, 10, 19, 10, 1),
+            ReviewOutcome.Passed,
+            resultingLevel: 5,
+            resultingDueAt: Utc(2026, 10, 26, 10));
+        Assert.AreEqual(baseline, _store.GetReviewState(cards[0].Id));
+        Assert.AreEqual(0, passedResult.LevelAfter);
+        Assert.AreEqual(baseline.DueAt, passedResult.DueAtAfter);
+
+        var noResult = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 11));
+        var noResultEvent = _store.CompleteReview(
+            noResult.Id,
+            Utc(2026, 10, 19, 11, 1),
+            ReviewOutcome.NoResult,
+            resultingLevel: 4,
+            resultingDueAt: Utc(2026, 10, 23, 11));
+        Assert.AreEqual(baseline, _store.GetReviewState(cards[0].Id));
+        Assert.AreEqual(0, noResultEvent.LevelAfter);
+        Assert.AreEqual(baseline.DueAt, noResultEvent.DueAtAfter);
+        CollectionAssert.AreEqual(
+            new[] { ReviewOutcome.Passed, ReviewOutcome.NoResult },
+            _store.GetReviewEvents(package.Id).Select(item => item.Outcome!.Value).ToArray());
+    }
+
+    [TestMethod]
+    public void MigrationFailure_RollsBackPartialSchemaAndPreservesExistingData()
+    {
+        var databasePath = Path.Combine(_testDirectory, "blocked-migration.db");
+        using (var connection = OpenRawConnection(databasePath))
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                CREATE TABLE cards (id TEXT PRIMARY KEY);
+                INSERT INTO cards (id) VALUES ('preserved');
+                """;
+            command.ExecuteNonQuery();
+        }
+
+        var database = new LocalDatabase(databasePath);
+
+        Assert.ThrowsExactly<LocalStorageException>(database.Initialize);
+
+        using var verifiedConnection = OpenRawConnection(databasePath);
+        Assert.AreEqual(0, ExecuteScalarInt32(verifiedConnection,
+            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'packages';"));
+        Assert.AreEqual(1, ExecuteScalarInt32(verifiedConnection, "SELECT COUNT(*) FROM cards WHERE id = 'preserved';"));
+        Assert.AreEqual(0, ExecuteScalarInt32(verifiedConnection, "PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_RejectsNewerSchemaVersionWithoutChangingDatabase()
+    {
+        var databasePath = Path.Combine(_testDirectory, "newer-schema.db");
+        using (var connection = OpenRawConnection(databasePath))
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                CREATE TABLE preserve_me (value TEXT NOT NULL);
+                INSERT INTO preserve_me (value) VALUES ('existing');
+                PRAGMA user_version = 99;
+                """;
+            command.ExecuteNonQuery();
+        }
+
+        var exception = Assert.ThrowsExactly<LocalStorageException>(
+            () => new LocalDatabase(databasePath).Initialize());
+
+        StringAssert.Contains(exception.Message, "version de schéma plus récente");
+        using var verifiedConnection = OpenRawConnection(databasePath);
+        Assert.AreEqual(99, ExecuteScalarInt32(verifiedConnection, "PRAGMA user_version;"));
+        Assert.AreEqual(1, ExecuteScalarInt32(verifiedConnection, "SELECT COUNT(*) FROM preserve_me;"));
+        Assert.AreEqual(0, ExecuteScalarInt32(verifiedConnection,
+            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'packages';"));
+    }
+
+    [TestMethod]
+    public void Initialize_FailureToCreateDatabaseDirectoryIsReportedExplicitly()
+    {
+        var blockerPath = Path.Combine(_testDirectory, "not-a-directory");
+        File.WriteAllText(blockerPath, "occupied");
+        var inaccessiblePath = Path.Combine(blockerPath, "database.db");
+
+        var exception = Assert.ThrowsExactly<LocalStorageException>(
+            () => new LocalDatabase(inaccessiblePath).Initialize());
+
+        StringAssert.Contains(exception.Message, "base locale n’a pas pu être initialisée");
+        Assert.IsNotNull(exception.InnerException);
+        Assert.IsFalse(File.Exists(inaccessiblePath));
+    }
+
+    [TestMethod]
+    public void Initialize_IsIdempotentAndKeepsExistingSettingsAndPackageData()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var settings = AppSettings.Default with { ActivePackageId = package.Id, UiLanguage = "en" };
+        _store.SaveSettings(settings);
+
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+
+        Assert.AreEqual(settings, reopenedStore.GetSettings());
+        Assert.AreEqual(package, reopenedStore.GetPackage(package.Id));
+        Assert.AreEqual(cards[0].Question, reopenedStore.GetCards(package.Id).Single().Question);
+        Assert.AreEqual(1, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_ReportsCorruptDatabaseWithoutReplacingItsContents()
+    {
+        var corruptPath = Path.Combine(_testDirectory, "corrupt.db");
+        var originalContent = System.Text.Encoding.UTF8.GetBytes("not a SQLite database");
+        File.WriteAllBytes(corruptPath, originalContent);
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => new LocalDatabase(corruptPath).Initialize());
+
+        CollectionAssert.AreEqual(originalContent, File.ReadAllBytes(corruptPath));
+    }
+
+    private (PackageRecord Package, IReadOnlyList<CardRecord> Cards) CreatePackageData(int cardCount)
+    {
+        var now = Utc(2026, 10, 19, 8);
+        var package = new PackageRecord(Guid.NewGuid().ToString("D"), "Réseaux", now, now);
+        var cards = Enumerable.Range(0, cardCount)
+            .Select(position => CreateCard(package.Id, position))
+            .ToArray();
+        return (package, cards);
+    }
+
+    private static CardRecord CreateCard(string packageId, int position)
+    {
+        var tags = position switch
+        {
+            0 => new[] { "first", "second" },
+            1 => new[] { "last" },
+            _ => Array.Empty<string>()
+        };
+        return new CardRecord(
+            Guid.NewGuid().ToString("D"),
+            packageId,
+            position,
+            $"Question {position}",
+            $"Answer {position}",
+            position == 0 ? "An explanation" : null,
+            "fr",
+            Utc(2026, 10, 19, 8),
+            tags);
+    }
+
+    private void ExecuteSql(string sql, params (string Name, object? Value)[] parameters)
+    {
+        using var connection = _database.OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        AddParameters(command, parameters);
+        command.ExecuteNonQuery();
+    }
+
+    private int QueryInt32(string sql, params (string Name, object? Value)[] parameters)
+    {
+        using var connection = _database.OpenConnection();
+        return ExecuteScalarInt32(connection, sql, parameters);
+    }
+
+    private List<string> QueryStrings(string sql)
+    {
+        return QueryStrings(sql, 0);
+    }
+
+    private List<string> QueryStrings(string sql, int columnIndex)
+    {
+        using var connection = _database.OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        using var reader = command.ExecuteReader();
+        var values = new List<string>();
+        while (reader.Read())
+        {
+            values.Add(reader.GetString(columnIndex));
+        }
+
+        return values;
+    }
+
+    private static int ExecuteScalarInt32(
+        SqliteConnection connection,
+        string sql,
+        params (string Name, object? Value)[] parameters)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        AddParameters(command, parameters);
+        return Convert.ToInt32(command.ExecuteScalar());
+    }
+
+    private static void AddParameters(
+        SqliteCommand command,
+        IEnumerable<(string Name, object? Value)> parameters)
+    {
+        foreach (var (name, value) in parameters)
+        {
+            command.Parameters.AddWithValue(name, value ?? DBNull.Value);
+        }
+    }
+
+    private static SqliteConnection OpenRawConnection(string databasePath)
+    {
+        var connection = new SqliteConnection(new SqliteConnectionStringBuilder
+        {
+            DataSource = databasePath,
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Pooling = false
+        }.ToString());
+        connection.Open();
+        return connection;
+    }
+
+    private static DateTimeOffset Utc(
+        int year,
+        int month,
+        int day,
+        int hour,
+        int minute = 0)
+    {
+        return new DateTimeOffset(year, month, day, hour, minute, 0, TimeSpan.Zero);
+    }
+}
