@@ -11,6 +11,7 @@ public partial class MainWindow : Window
 {
     private readonly AssistantSession _assistantSession;
     private readonly LocalStore _localStore;
+    private readonly CompanionCharacterStateMachine _characterStateMachine = new();
     private readonly PackageImportFileReader _packageImportFileReader = new();
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
@@ -18,6 +19,7 @@ public partial class MainWindow : Window
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
         InitializeComponent();
+        _characterStateMachine.StateChanged += state => CompanionCharacter.State = state;
         RefreshAssistantControls();
     }
 
@@ -182,6 +184,7 @@ public partial class MainWindow : Window
 
     private void RefreshAssistantControls()
     {
+        CompanionCharacter.IsPaused = !_assistantSession.IsActive;
         AssistantStatus.Text = _assistantSession.IsActive
             ? "L’assistant est démarré pour cette session."
             : "L’assistant est en pause.";

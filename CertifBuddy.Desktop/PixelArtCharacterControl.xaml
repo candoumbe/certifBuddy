@@ -1,0 +1,14 @@
+<UserControl x:Class="CertifBuddy.Desktop.PixelArtCharacterControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.Name="Personnage pixel art de Certif Buddy"
+             Focusable="False"
+             Background="Transparent">
+    <Image x:Name="CharacterImage"
+           Width="112"
+           Height="112"
+           Stretch="Fill"
+           SnapsToDevicePixels="True"
+           UseLayoutRounding="True"
+           RenderOptions.BitmapScalingMode="NearestNeighbor" />
+</UserControl>
