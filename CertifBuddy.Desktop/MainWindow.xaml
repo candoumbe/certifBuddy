@@ -1,6 +1,7 @@
 ﻿<Window x:Class="CertifBuddy.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:CertifBuddy.Desktop"
         Title="Certif Buddy"
         Width="560"
         Height="520"
@@ -15,16 +16,23 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel>
-            <TextBlock Text="CERTIF BUDDY"
-                       Foreground="#526078"
-                       FontSize="12"
-                       FontWeight="Bold" />
-            <TextBlock Text="Votre espace de révision"
-                       Margin="0,8,0,0"
-                       Foreground="#17243A"
-                       FontSize="26"
-                       FontWeight="SemiBold" />
+        <StackPanel Orientation="Horizontal">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="CERTIF BUDDY"
+                           Foreground="#526078"
+                           FontSize="12"
+                           FontWeight="Bold" />
+                <TextBlock Text="Votre espace de révision"
+                           Margin="0,8,0,0"
+                           Foreground="#17243A"
+                           FontSize="26"
+                           FontWeight="SemiBold" />
+            </StackPanel>
+            <controls:PixelArtCharacterControl x:Name="CompanionCharacter"
+                                               Width="112"
+                                               Height="112"
+                                               Margin="12,0,0,0"
+                                               VerticalAlignment="Center" />
         </StackPanel>
 
         <Border Grid.Row="1"
