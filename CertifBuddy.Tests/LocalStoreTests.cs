@@ -342,9 +342,15 @@ public sealed class LocalStoreTests
         Assert.AreEqual(settings, _store.GetSettings());
         _store.SaveSettings(settings with { IntervalSeconds = 60 });
         Assert.AreEqual(60, _store.GetSettings().IntervalSeconds);
+        _store.SaveSettings(settings with { IntervalSeconds = 600 });
+        Assert.AreEqual(600, _store.GetSettings().IntervalSeconds);
         _store.SaveSettings(settings);
         Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { IntervalSeconds = 59 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { IntervalSeconds = 61 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { IntervalSeconds = 7199 }));
         Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { IntervalSeconds = 7201 }));
         Assert.ThrowsExactly<LocalStorageException>(
@@ -374,6 +380,40 @@ public sealed class LocalStoreTests
 
         Assert.AreEqual(AppSettings.Default, _store.GetSettings());
         Assert.IsNull(_store.GetPackage(package.Id));
+    }
+
+    [TestMethod]
+    public void SaveSettings_RefusesToEnableAssistantWithoutActivePackage()
+    {
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(AppSettings.Default with { AssistantEnabled = true }));
+
+        Assert.AreEqual(AppSettings.Default, _store.GetSettings());
+    }
+
+    [TestMethod]
+    public void SaveSettings_RefusesToEnableAssistantForAnEmptyPackage()
+    {
+        var (package, _) = CreatePackageData(cardCount: 1);
+        ExecuteSql(
+            """
+            INSERT INTO packages (id, name, created_at, updated_at)
+            VALUES ($id, $name, $created_at, $updated_at);
+            """,
+            ("$id", package.Id),
+            ("$name", package.Name),
+            ("$created_at", "2026-10-19T08:00:00.000Z"),
+            ("$updated_at", "2026-10-19T08:00:00.000Z"));
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(AppSettings.Default with
+            {
+                ActivePackageId = package.Id,
+                AssistantEnabled = true
+            }));
+
+        Assert.AreEqual(AppSettings.Default, _store.GetSettings());
+        Assert.AreEqual(0, _store.GetPackageSummaries().Single().CardCount);
     }
 
     [TestMethod]
@@ -775,7 +815,13 @@ public sealed class LocalStoreTests
     {
         var (package, cards) = CreatePackageData(cardCount: 1);
         _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
-        var settings = AppSettings.Default with { ActivePackageId = package.Id, UiLanguage = "en" };
+        var settings = AppSettings.Default with
+        {
+            ActivePackageId = package.Id,
+            IntervalSeconds = 1200,
+            AssistantEnabled = true,
+            UiLanguage = "en"
+        };
         _store.SaveSettings(settings);
 
         var reopenedDatabase = new LocalDatabase(_databaseFilePath);

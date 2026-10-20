@@ -40,118 +40,145 @@
                 Padding="22"
                 Background="White"
                 CornerRadius="12">
-            <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="Assistant de révision"
-                           Foreground="#17243A"
-                           FontSize="18"
-                           FontWeight="SemiBold" />
-                <TextBlock x:Name="AssistantStatus"
-                           Margin="0,12,0,0"
-                           Text="L’assistant est arrêté. Il ne démarrera qu’à votre demande."
-                           Foreground="#526078"
-                           FontSize="14"
-                           TextWrapping="Wrap" />
-                <TextBlock Margin="0,10,0,0"
-                           Text="La programmation des sollicitations sera disponible dans une prochaine étape."
-                           Foreground="#718096"
-                           FontSize="12"
-                           TextWrapping="Wrap" />
-                <StackPanel Margin="0,20,0,0"
-                            Orientation="Horizontal">
-                    <Button x:Name="StartButton"
-                            Padding="16,9"
-                            Background="#3858D6"
-                            Foreground="White"
-                            BorderThickness="0"
-                            Content="Démarrer l’assistant"
-                            Click="StartAssistant_Click" />
-                    <Button x:Name="PauseButton"
-                            Margin="10,0,0,0"
-                            Padding="16,9"
-                            Background="#E8ECF4"
-                            Foreground="#26344D"
-                            BorderThickness="0"
-                            Content="Mettre en pause"
-                            IsEnabled="False"
-                            Click="PauseAssistant_Click" />
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel VerticalAlignment="Top">
+                    <TextBlock Text="Assistant de révision"
+                               Foreground="#17243A"
+                               FontSize="18"
+                               FontWeight="SemiBold" />
+                    <TextBlock x:Name="AssistantStatus"
+                               Margin="0,12,0,0"
+                               Text="L’assistant est arrêté. Il ne démarrera qu’à votre demande."
+                               Foreground="#526078"
+                               FontSize="14"
+                               TextWrapping="Wrap" />
+                    <TextBlock Margin="0,20,0,8"
+                               Text="Intervalle entre les sollicitations (minutes)"
+                               Foreground="#526078"
+                               FontSize="13" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="IntervalMinutesTextBox"
+                                 Width="72"
+                                 Padding="8,6"
+                                 VerticalContentAlignment="Center"
+                                 ToolTip="Valeur entière de 1 à 120 minutes" />
+                        <Button Margin="8,0,0,0"
+                                Padding="12,7"
+                                Background="#E8ECF4"
+                                Foreground="#26344D"
+                                BorderThickness="0"
+                                Content="Enregistrer"
+                                Click="SaveInterval_Click" />
+                    </StackPanel>
+                    <TextBlock Margin="0,12,0,8"
+                               Text="Langue de l’interface"
+                               Foreground="#526078"
+                               FontSize="13" />
+                    <ComboBox x:Name="UiLanguageComboBox"
+                              Width="140"
+                              HorizontalAlignment="Left"
+                              SelectedValuePath="Tag"
+                              SelectionChanged="UiLanguageComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Français" Tag="fr" />
+                        <ComboBoxItem Content="English" Tag="en" />
+                    </ComboBox>
+                    <StackPanel Margin="0,20,0,0"
+                                Orientation="Horizontal">
+                        <Button x:Name="StartButton"
+                                Padding="16,9"
+                                Background="#3858D6"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Content="Démarrer l’assistant"
+                                Click="StartAssistant_Click" />
+                        <Button x:Name="PauseButton"
+                                Margin="10,0,0,0"
+                                Padding="16,9"
+                                Background="#E8ECF4"
+                                Foreground="#26344D"
+                                BorderThickness="0"
+                                Content="Mettre en pause"
+                                IsEnabled="False"
+                                Click="PauseAssistant_Click" />
+                    </StackPanel>
+                    <Separator Margin="0,22,0,18" />
+                    <TextBlock Text="Paquets de révision"
+                               Foreground="#17243A"
+                               FontSize="16"
+                               FontWeight="SemiBold" />
+                    <TextBlock Margin="0,6,0,12"
+                               Text="Importez un paquet de questions au format JSON Certif Buddy v1."
+                               Foreground="#526078"
+                               FontSize="13"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Width="190"
+                                Padding="14,8"
+                                HorizontalAlignment="Left"
+                                Background="#E8ECF4"
+                                Foreground="#26344D"
+                                BorderThickness="0"
+                                Content="Importer un paquet JSON"
+                                Click="ImportPackage_Click" />
+                        <Button Width="200"
+                                Margin="10,0,0,0"
+                                Padding="14,8"
+                                Background="#E8ECF4"
+                                Foreground="#26344D"
+                                BorderThickness="0"
+                                Content="Télécharger un modèle JSON"
+                                Click="DownloadImportTemplate_Click" />
+                    </StackPanel>
+                    <TextBlock Margin="0,22,0,8"
+                               Text="Paquets enregistrés"
+                               Foreground="#17243A"
+                               FontSize="15"
+                               FontWeight="SemiBold" />
+                    <ListBox x:Name="PackagesList"
+                             Height="120"
+                             SelectionMode="Single"
+                             SelectionChanged="PackagesList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="2">
+                                    <TextBlock DockPanel.Dock="Right"
+                                               Margin="12,0,4,0"
+                                               Foreground="#718096"
+                                               Text="{Binding CardCount, StringFormat={}{0} cartes}" />
+                                    <TextBlock Foreground="#26344D"
+                                               Text="{Binding Package.Name}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Margin="0,10,0,0"
+                                Orientation="Horizontal">
+                        <TextBox x:Name="PackageNameTextBox"
+                                 Width="240"
+                                 Padding="8,6"
+                                 VerticalContentAlignment="Center"
+                                 ToolTip="Nom du paquet (1 à 100 caractères)" />
+                        <Button x:Name="RenamePackageButton"
+                                Margin="8,0,0,0"
+                                Padding="12,7"
+                                Background="#E8ECF4"
+                                Foreground="#26344D"
+                                BorderThickness="0"
+                                Content="Renommer"
+                                IsEnabled="False"
+                                Click="RenamePackage_Click" />
+                        <Button x:Name="DeletePackageButton"
+                                Margin="8,0,0,0"
+                                Padding="12,7"
+                                Background="#FDECEC"
+                                Foreground="#8A2525"
+                                BorderThickness="0"
+                                Content="Supprimer"
+                                IsEnabled="False"
+                                Click="DeletePackage_Click" />
+                    </StackPanel>
                 </StackPanel>
-                <Separator Margin="0,22,0,18" />
-                <TextBlock Text="Paquets de révision"
-                           Foreground="#17243A"
-                           FontSize="16"
-                           FontWeight="SemiBold" />
-                <TextBlock Margin="0,6,0,12"
-                           Text="Importez un paquet de questions au format JSON Certif Buddy v1."
-                           Foreground="#526078"
-                           FontSize="13"
-                           TextWrapping="Wrap" />
-                <StackPanel Orientation="Horizontal">
-                    <Button Width="190"
-                            Padding="14,8"
-                            HorizontalAlignment="Left"
-                            Background="#E8ECF4"
-                            Foreground="#26344D"
-                            BorderThickness="0"
-                            Content="Importer un paquet JSON"
-                            Click="ImportPackage_Click" />
-                    <Button Width="200"
-                            Margin="10,0,0,0"
-                            Padding="14,8"
-                            Background="#E8ECF4"
-                            Foreground="#26344D"
-                            BorderThickness="0"
-                            Content="Télécharger un modèle JSON"
-                            Click="DownloadImportTemplate_Click" />
-                </StackPanel>
-                <TextBlock Margin="0,22,0,8"
-                           Text="Paquets enregistrés"
-                           Foreground="#17243A"
-                           FontSize="15"
-                           FontWeight="SemiBold" />
-                <ListBox x:Name="PackagesList"
-                         Height="120"
-                         SelectionMode="Single"
-                         SelectionChanged="PackagesList_SelectionChanged">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <DockPanel Margin="2">
-                                <TextBlock DockPanel.Dock="Right"
-                                           Margin="12,0,4,0"
-                                           Foreground="#718096"
-                                           Text="{Binding CardCount, StringFormat={}{0} cartes}" />
-                                <TextBlock Foreground="#26344D"
-                                           Text="{Binding Package.Name}" />
-                            </DockPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-                <StackPanel Margin="0,10,0,0"
-                            Orientation="Horizontal">
-                    <TextBox x:Name="PackageNameTextBox"
-                             Width="240"
-                             Padding="8,6"
-                             VerticalContentAlignment="Center"
-                             ToolTip="Nom du paquet (1 à 100 caractères)" />
-                    <Button x:Name="RenamePackageButton"
-                            Margin="8,0,0,0"
-                            Padding="12,7"
-                            Background="#E8ECF4"
-                            Foreground="#26344D"
-                            BorderThickness="0"
-                            Content="Renommer"
-                            IsEnabled="False"
-                            Click="RenamePackage_Click" />
-                    <Button x:Name="DeletePackageButton"
-                            Margin="8,0,0,0"
-                            Padding="12,7"
-                            Background="#FDECEC"
-                            Foreground="#8A2525"
-                            BorderThickness="0"
-                            Content="Supprimer"
-                            IsEnabled="False"
-                            Click="DeletePackage_Click" />
-                </StackPanel>
-            </StackPanel>
+            </ScrollViewer>
         </Border>
 
         <Button Grid.Row="2"

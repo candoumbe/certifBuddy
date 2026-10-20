@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Globalization;
+using System.IO;
 using System.Text;
 using System.Windows;
 using Microsoft.Win32;
@@ -14,6 +15,7 @@ public partial class MainWindow : Window
     private readonly CompanionCharacterStateMachine _characterStateMachine = new();
     private readonly PackageImportFileReader _packageImportFileReader = new();
     private bool _isRefreshingPackages;
+    private bool _isRefreshingPreferences;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
@@ -22,6 +24,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _characterStateMachine.StateChanged += state => CompanionCharacter.State = state;
         RefreshAssistantControls();
+        RefreshAssistantPreferences();
         RefreshPackageList();
     }
 
@@ -33,6 +36,60 @@ public partial class MainWindow : Window
     private void PauseAssistant_Click(object sender, RoutedEventArgs e)
     {
         UpdateAssistantState(isActive: false);
+    }
+
+    private void SaveInterval_Click(object sender, RoutedEventArgs e)
+    {
+        if (!int.TryParse(
+                IntervalMinutesTextBox.Text,
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out var intervalMinutes)
+            || intervalMinutes is < 1 or > 120)
+        {
+            MessageBox.Show(
+                "Saisissez un nombre entier de minutes compris entre 1 et 120.",
+                "Intervalle invalide",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            RefreshAssistantPreferences();
+            return;
+        }
+
+        try
+        {
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with
+            {
+                IntervalSeconds = intervalMinutes * 60
+            });
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+            RefreshAssistantPreferences();
+        }
+    }
+
+    private void UiLanguageComboBox_SelectionChanged(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences
+            || UiLanguageComboBox.SelectedValue is not string language
+            || language is not ("fr" or "en"))
+        {
+            return;
+        }
+
+        try
+        {
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with { UiLanguage = language });
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+            RefreshAssistantPreferences();
+        }
     }
 
     private void Quit_Click(object sender, RoutedEventArgs e)
@@ -275,6 +332,20 @@ public partial class MainWindow : Window
         try
         {
             var settings = _localStore.GetSettings();
+            if (isActive
+                && (settings.ActivePackageId is not { } activePackageId
+                    || !_localStore.GetPackageSummaries().Any(
+                        summary => summary.Package.Id == activePackageId
+                            && summary.CardCount > 0)))
+            {
+                MessageBox.Show(
+                    "Aucun paquet non vide n’est sélectionné. Sélectionnez ou importez un paquet contenant au moins une carte, puis réessayez.",
+                    "Activation impossible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
             _localStore.SaveSettings(settings with { AssistantEnabled = isActive });
             if (isActive)
             {
@@ -295,6 +366,35 @@ public partial class MainWindow : Window
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
+    }
+
+    private void RefreshAssistantPreferences()
+    {
+        try
+        {
+            _isRefreshingPreferences = true;
+            var settings = _localStore.GetSettings();
+            IntervalMinutesTextBox.Text = (settings.IntervalSeconds / 60)
+                .ToString(CultureInfo.InvariantCulture);
+            UiLanguageComboBox.SelectedValue = settings.UiLanguage;
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+        }
+        finally
+        {
+            _isRefreshingPreferences = false;
+        }
+    }
+
+    private static void ShowSettingsStorageError(LocalStorageException exception)
+    {
+        MessageBox.Show(
+            $"Les préférences n’ont pas pu être enregistrées ou chargées : {exception.Message}",
+            "Erreur de stockage",
+            MessageBoxButton.OK,
+            MessageBoxImage.Error);
     }
 
     private void RefreshAssistantControls()

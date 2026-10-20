@@ -8,6 +8,8 @@ namespace CertifBuddy.Infrastructure;
 public sealed class LocalStore
 {
     private const int MaximumCardsPerPackage = 5000;
+    private const int MinimumAssistantIntervalSeconds = 60;
+    private const int MaximumAssistantIntervalSeconds = 7200;
     private readonly LocalDatabase _database;
 
     public LocalStore(LocalDatabase database)
@@ -591,8 +593,39 @@ public sealed class LocalStore
     public void SaveSettings(AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        if (settings.IntervalSeconds is < MinimumAssistantIntervalSeconds
+            or > MaximumAssistantIntervalSeconds
+            || settings.IntervalSeconds % 60 != 0)
+        {
+            throw new LocalStorageException(
+                "L’intervalle de sollicitation doit être un nombre entier de minutes compris entre 1 et 120.",
+                new ArgumentOutOfRangeException(nameof(settings), settings.IntervalSeconds, null));
+        }
+
         InConnection(connection =>
         {
+            if (settings.AssistantEnabled)
+            {
+                using var command = connection.CreateCommand();
+                command.CommandText = """
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM packages
+                        INNER JOIN cards ON cards.package_id = packages.id
+                        WHERE packages.id = $active_package_id
+                    );
+                    """;
+                command.Parameters.AddWithValue(
+                    "$active_package_id",
+                    settings.ActivePackageId is null ? DBNull.Value : settings.ActivePackageId);
+                if (Convert.ToInt32(command.ExecuteScalar()) != 1)
+                {
+                    throw new LocalStorageException(
+                        "Sélectionnez un paquet contenant au moins une carte avant d’activer l’assistant.",
+                        new InvalidOperationException("L’assistant nécessite un paquet actif non vide."));
+                }
+            }
+
             Execute(connection, null, """
                 INSERT INTO app_settings (
                     id, active_package_id, interval_seconds, assistant_enabled,

@@ -2,7 +2,7 @@
 
 - **Feature :** Assistant de révision
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** US-002, US-005
 - **Références :** [Assistant de révision](../../../specifications/02-assistant-revision.md), [Schéma des données](../../../specifications/07-schema-des-donnees.md)
 
@@ -16,18 +16,19 @@ Exposer les préférences persistantes du paquet actif, de la cadence globale (1
 
 ## Critères d’acceptation
 
-- [ ] La cadence initiale est de 10 minutes ; les valeurs configurables sont comprises entre 1 et 120 minutes inclusivement.
-- [ ] Une valeur hors limites est refusée avec une erreur visible et n’écrase pas la préférence précédente.
-- [ ] L’utilisateur peut choisir un paquet non vide et activer/désactiver l’assistant.
-- [ ] Au premier lancement, l’assistant est désactivé.
-- [ ] Les préférences sont restaurées après fermeture et relance.
-- [ ] L’activation avec aucun paquet ou un paquet vide est refusée avec une indication de l’action nécessaire.
+- [x] La cadence initiale est de 10 minutes ; les valeurs configurables sont comprises entre 1 et 120 minutes inclusivement (`Initialize_CreatesDatabaseSchemaIndexesAndDefaultSettings`, `SaveSettings_PersistsValidValuesAndRejectsConstraintViolations`).
+- [x] Une valeur hors limites ou non entière est refusée avec une erreur visible et n’écrase pas la préférence précédente (`SaveSettings_PersistsValidValuesAndRejectsConstraintViolations`).
+- [x] L’utilisateur peut choisir un paquet non vide et activer/désactiver l’assistant (`SaveSettings_PersistsValidValuesAndRejectsConstraintViolations`).
+- [x] Au premier lancement, l’assistant est désactivé (`Initialize_CreatesDatabaseSchemaIndexesAndDefaultSettings`).
+- [x] Les préférences de paquet, cadence, activation et langue sont restaurées après fermeture et relance (`Initialize_IsIdempotentAndKeepsExistingSettingsAndPackageData`).
+- [x] L’utilisateur peut choisir français ou anglais comme préférence de langue de l’interface ; les traductions sont réalisées par US-012 (`Initialize_IsIdempotentAndKeepsExistingSettingsAndPackageData`).
+- [x] L’activation sans paquet actif ou avec un paquet vide est refusée sans modifier les préférences (`SaveSettings_RefusesToEnableAssistantWithoutActivePackage`, `SaveSettings_RefusesToEnableAssistantForAnEmptyPackage`).
 
 ## Checklist de réalisation et vérification
 
-- [ ] Créer les contrôles de paquet actif, d’intervalle et d’activation.
-- [ ] Valider l’intervalle en minutes et convertir en secondes pour le stockage.
-- [ ] Persister/récupérer les préférences via SQLite.
-- [ ] Gérer le cas paquet absent/vide et la suppression du paquet actif.
-- [ ] Tester les bornes 1, 10 et 120 minutes ainsi que les valeurs invalides.
-- [ ] Vérifier les préférences après redémarrage.
+- [x] Créer les contrôles de paquet actif, d’intervalle, de langue et d’activation.
+- [x] Valider l’intervalle en minutes et convertir en secondes pour le stockage.
+- [x] Persister/récupérer les préférences via SQLite.
+- [x] Gérer le cas paquet absent/vide et la suppression du paquet actif.
+- [x] Tester les bornes 1, 10 et 120 minutes ainsi que les valeurs invalides.
+- [x] Vérifier les préférences après redémarrage.
