@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private readonly AssistantSession _assistantSession;
     private readonly LocalStore _localStore;
     private readonly CompanionCharacterStateMachine _characterStateMachine = new();
+    private readonly CompanionWindow _companionWindow;
     private readonly PackageImportFileReader _packageImportFileReader = new();
     private readonly DispatcherTimer _reviewTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _isRefreshingPackages;
@@ -30,10 +31,18 @@ public partial class MainWindow : Window
     {
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
-        _uiLanguage = _localStore.GetSettings().UiLanguage;
+        var settings = _localStore.GetSettings();
+        _uiLanguage = settings.UiLanguage;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
-        _characterStateMachine.StateChanged += state => CompanionCharacter.State = state;
+        _companionWindow = new CompanionWindow(
+            settings.MonitorDeviceId,
+            settings.PositionX,
+            settings.PositionY);
+        _companionWindow.PositionCommitted += CompanionWindow_PositionCommitted;
+        _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
+        _characterStateMachine.StateChanged += state => _companionWindow.CharacterControl.State = state;
+        ContentRendered += MainWindow_ContentRendered;
         _reviewTimer.Tick += ReviewTimer_Tick;
         SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
         SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
@@ -133,7 +142,34 @@ public partial class MainWindow : Window
         SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
         SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
         _assistantSession.Close();
-        _activePromptWindow?.Close();
+        _activePromptWindow?.CloseIfOpen();
+        _companionWindow.CloseForShutdown();
+    }
+
+    private void MainWindow_ContentRendered(object? sender, EventArgs e)
+    {
+        ContentRendered -= MainWindow_ContentRendered;
+        if (!_isClosed)
+        {
+            _companionWindow.Show();
+        }
+    }
+
+    private void CompanionWindow_PositionCommitted(string monitorDeviceId, NormalizedPosition position)
+    {
+        try
+        {
+            _localStore.SaveCompanionPosition(monitorDeviceId, position);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+        }
+    }
+
+    private void CompanionWindow_BoundsChanged()
+    {
+        _activePromptWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
     }
 
     private void ImportPackage_Click(object sender, RoutedEventArgs e)
@@ -487,7 +523,7 @@ public partial class MainWindow : Window
         if (_isSystemLocked || _isSystemSuspended)
         {
             _assistantSession.Suspend();
-            _activePromptWindow?.Close();
+            _activePromptWindow?.CloseIfOpen();
         }
         else
         {
@@ -553,32 +589,7 @@ public partial class MainWindow : Window
                 return;
             }
 
-            try
-            {
-                var promptWindow = new ReviewPromptWindow(card, _localStore)
-                {
-                    Owner = this
-                };
-                _activePromptWindow = promptWindow;
-                promptWindow.ShowDialog();
-                if (promptWindow.HasStorageFailure)
-                {
-                    _reviewTimer.Stop();
-                    _assistantSession.Pause();
-                    RefreshAssistantControls();
-                }
-
-                RefreshStatistics();
-                if (promptWindow.HasReviewEvent)
-                {
-                    _lastReviewCardId = card.Id;
-                }
-            }
-            finally
-            {
-                _activePromptWindow = null;
-                _assistantSession.CompletePresentation();
-            }
+            ShowReviewBubble(card);
         }
         catch (LocalStorageException exception)
         {
@@ -586,6 +597,68 @@ public partial class MainWindow : Window
             _assistantSession.Pause();
             RefreshAssistantControls();
             ShowPackageStorageError("ReviewPromptNotSaved", exception);
+        }
+    }
+
+    private void ShowReviewBubble(CardRecord card)
+    {
+        var solicitationId = Guid.NewGuid().ToString("N");
+        var promptWindow = new ReviewPromptWindow(card, _localStore);
+        promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, card.Id, solicitationId);
+        _activePromptWindow = promptWindow;
+        _characterStateMachine.BeginQuestion(solicitationId);
+        _companionWindow.IsQuestionDisplayed = true;
+        try
+        {
+            if (!_companionWindow.IsVisible)
+            {
+                _companionWindow.Show();
+            }
+
+            promptWindow.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+            promptWindow.Show();
+        }
+        catch
+        {
+            _activePromptWindow = null;
+            _companionWindow.IsQuestionDisplayed = false;
+            _characterStateMachine.CompleteSolicitation(solicitationId, null);
+            _assistantSession.CompletePresentation();
+            throw;
+        }
+    }
+
+    private void ReviewBubble_Closed(ReviewPromptWindow promptWindow, string cardId, string solicitationId)
+    {
+        if (!ReferenceEquals(_activePromptWindow, promptWindow))
+        {
+            return;
+        }
+
+        _activePromptWindow = null;
+        _assistantSession.CompletePresentation();
+        if (_isClosed)
+        {
+            return;
+        }
+
+        if (promptWindow.HasReviewEvent)
+        {
+            _lastReviewCardId = cardId;
+        }
+
+        _companionWindow.IsQuestionDisplayed = false;
+        _characterStateMachine.CompleteSolicitation(solicitationId, promptWindow.RecordedOutcome);
+        if (promptWindow.HasStorageFailure)
+        {
+            _reviewTimer.Stop();
+            _assistantSession.Pause();
+            RefreshAssistantControls();
+        }
+        RefreshStatistics();
+        if (promptWindow.PauseRequested)
+        {
+            UpdateAssistantState(isActive: false);
         }
     }
 
@@ -616,7 +689,7 @@ public partial class MainWindow : Window
 
     private void RefreshAssistantControls()
     {
-        CompanionCharacter.IsPaused = !_assistantSession.IsActive;
+        _companionWindow.IsAssistantActive = _assistantSession.IsActive;
         AssistantStatus.Text = _assistantSession.IsActive
             ? Text("AssistantStarted")
             : Text("AssistantStopped");

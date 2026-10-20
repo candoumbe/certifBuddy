@@ -1,0 +1,31 @@
+<Window x:Class="CertifBuddy.Desktop.CompanionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:CertifBuddy.Desktop"
+        Title="{DynamicResource CompanionName}"
+        Width="112"
+        Height="112"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        Focusable="False"
+        WindowStartupLocation="Manual"
+        SourceInitialized="Window_SourceInitialized"
+        LocationChanged="Window_LocationChanged"
+        Closing="Window_Closing"
+        Closed="Window_Closed">
+    <!-- Alpha-0 pixels of a layered window let clicks pass through: only the sprite catches the mouse. -->
+    <Grid x:Name="CompanionSurface"
+          Background="Transparent"
+          Cursor="SizeAll"
+          ToolTip="{DynamicResource CompanionDragHint}"
+          MouseLeftButtonDown="CompanionSurface_MouseLeftButtonDown">
+        <controls:PixelArtCharacterControl x:Name="Character"
+                                           Width="112"
+                                           Height="112" />
+    </Grid>
+</Window>

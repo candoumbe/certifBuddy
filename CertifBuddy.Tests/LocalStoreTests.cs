@@ -364,6 +364,46 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void SaveCompanionPosition_PersistsMonitorAndPositionAcrossRestartWithoutChangingOtherSettings()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var settings = new AppSettings(package.Id, 1200, true, "en", null, null, null);
+        _store.SaveSettings(settings);
+
+        _store.SaveCompanionPosition(@"\\.\DISPLAY2", new NormalizedPosition(0.25, 1));
+
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        Assert.AreEqual(
+            settings with { MonitorDeviceId = @"\\.\DISPLAY2", PositionX = 0.25, PositionY = 1 },
+            new LocalStore(reopenedDatabase).GetSettings());
+    }
+
+    [TestMethod]
+    [DataRow("", 0.5, 0.5)]
+    [DataRow(" ", 0.5, 0.5)]
+    [DataRow("monitor", -0.01, 0.5)]
+    [DataRow("monitor", 0.5, 1.01)]
+    [DataRow("monitor", double.NaN, 0.5)]
+    [DataRow("monitor", 0.5, double.PositiveInfinity)]
+    public void SaveCompanionPosition_RejectsInvalidValuesAndKeepsPreviousPosition(
+        string monitorDeviceId,
+        double x,
+        double y)
+    {
+        _store.SaveCompanionPosition("monitor-1", new NormalizedPosition(0.1, 0.2));
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveCompanionPosition(monitorDeviceId, new NormalizedPosition(x, y)));
+
+        var settings = _store.GetSettings();
+        Assert.AreEqual("monitor-1", settings.MonitorDeviceId);
+        Assert.AreEqual(0.1, settings.PositionX);
+        Assert.AreEqual(0.2, settings.PositionY);
+    }
+
+    [TestMethod]
     public void SaveSettings_EnforcesSingletonAndExistingActivePackage()
     {
         var (package, _) = CreatePackageData(cardCount: 1);

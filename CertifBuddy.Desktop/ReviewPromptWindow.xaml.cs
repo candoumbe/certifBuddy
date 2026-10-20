@@ -7,11 +7,15 @@ namespace CertifBuddy.Desktop;
 
 public partial class ReviewPromptWindow : Window
 {
+    private const double BubbleGap = 2;
+
     private readonly CardRecord _card;
     private readonly LocalStore _localStore;
     private ReviewEvent? _reviewEvent;
     private bool _isFinalizing;
     private bool _isFinalized;
+    private ScreenRect? _companionBounds;
+    private ScreenRect? _workArea;
 
     public ReviewPromptWindow(CardRecord card, LocalStore localStore)
     {
@@ -31,6 +35,65 @@ public partial class ReviewPromptWindow : Window
 
     public bool HasStorageFailure { get; private set; }
 
+    /// <summary>Gets whether the bubble is already closing (a nested message loop may still be running).</summary>
+    public bool IsClosing { get; private set; }
+
+    /// <summary>Closes the bubble unless it is already closing, which WPF would reject.</summary>
+    public void CloseIfOpen()
+    {
+        if (!IsClosing)
+        {
+            Close();
+        }
+    }
+
+    /// <summary>Gets the outcome persisted for this solicitation, if any.</summary>
+    public ReviewOutcome? RecordedOutcome { get; private set; }
+
+    /// <summary>Gets whether the user asked to pause the assistant from the bubble.</summary>
+    public bool PauseRequested { get; private set; }
+
+    /// <summary>Gets the side of the companion where the bubble is displayed.</summary>
+    public BubbleSide Side { get; private set; } = BubbleSide.Right;
+
+    /// <summary>Places the bubble beside the companion, entirely inside the work area.</summary>
+    public void PlaceNextTo(ScreenRect companionBounds, ScreenRect workArea)
+    {
+        _companionBounds = companionBounds;
+        _workArea = workArea;
+        UpdatePlacement();
+    }
+
+    private void UpdatePlacement()
+    {
+        if (_companionBounds is not { } companion || _workArea is not { } workArea)
+        {
+            return;
+        }
+
+        var height = ActualHeight > 0 ? ActualHeight : Math.Min(MaxHeight, 240);
+        var placement = CompanionLayout.PlaceBubble(
+            workArea,
+            companion,
+            new ScreenSize(Width, height),
+            BubbleGap);
+        Side = placement.Side;
+        TailLeft.Visibility = Side == BubbleSide.Right ? Visibility.Visible : Visibility.Collapsed;
+        TailRight.Visibility = Side == BubbleSide.Left ? Visibility.Visible : Visibility.Collapsed;
+        Left = placement.Bounds.Left;
+        Top = placement.Bounds.Top;
+    }
+
+    private void Window_SourceInitialized(object? sender, EventArgs e)
+    {
+        NonActivatingWindow.Apply(this);
+    }
+
+    private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        UpdatePlacement();
+    }
+
     private void Window_ContentRendered(object? sender, EventArgs e)
     {
         try
@@ -40,7 +103,7 @@ public partial class ReviewPromptWindow : Window
         catch (LocalStorageException exception)
         {
             ShowStorageError("ReviewPromptNotSaved", exception);
-            Close();
+            CloseIfOpen();
         }
     }
 
@@ -76,8 +139,20 @@ public partial class ReviewPromptWindow : Window
         FinalizeAndClose(ReviewOutcome.Passed);
     }
 
+    private void CloseBubble_Click(object sender, RoutedEventArgs e)
+    {
+        CloseIfOpen();
+    }
+
+    private void Pause_Click(object sender, RoutedEventArgs e)
+    {
+        PauseRequested = true;
+        CloseIfOpen();
+    }
+
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
+        IsClosing = true;
         if (_reviewEvent is not null && !_isFinalized)
         {
             TryFinalize(ReviewOutcome.NoResult);
@@ -88,7 +163,7 @@ public partial class ReviewPromptWindow : Window
     {
         if (TryFinalize(outcome))
         {
-            DialogResult = true;
+            CloseIfOpen();
         }
     }
 
@@ -108,6 +183,7 @@ public partial class ReviewPromptWindow : Window
                 DateTimeOffset.UtcNow,
                 outcome);
             _isFinalized = true;
+            RecordedOutcome = outcome;
             return true;
         }
         catch (LocalStorageException exception)

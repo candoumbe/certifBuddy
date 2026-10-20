@@ -1,0 +1,272 @@
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Threading;
+using CertifBuddy.Core;
+using Microsoft.Win32;
+
+namespace CertifBuddy.Desktop;
+
+/// <summary>
+/// Transparent, borderless and non-activating overlay hosting the pixel-art companion.
+/// </summary>
+public partial class CompanionWindow : Window
+{
+    private static readonly NormalizedPosition DefaultPosition = new(0.95, 0.9);
+
+    private readonly CompanionWanderer _wanderer = new(new Random());
+    private readonly DispatcherTimer _motionTimer = new(DispatcherPriority.Render)
+    {
+        Interval = TimeSpan.FromMilliseconds(40)
+    };
+    private readonly string? _savedMonitorDeviceId;
+    private readonly NormalizedPosition? _savedPosition;
+    private HwndSource? _source;
+    private MonitorWorkArea? _currentMonitor;
+    private DateTimeOffset _lastMotionTick;
+    private bool _isAssistantActive;
+    private bool _isQuestionDisplayed;
+    private bool _isDragging;
+    private bool _isClosed;
+    private bool _isShutdownRequested;
+
+    public CompanionWindow(string? savedMonitorDeviceId, double? savedPositionX, double? savedPositionY)
+    {
+        _savedMonitorDeviceId = savedMonitorDeviceId;
+        _savedPosition = savedPositionX is { } x && savedPositionY is { } y
+            ? new NormalizedPosition(x, y)
+            : null;
+        InitializeComponent();
+        _motionTimer.Tick += MotionTimer_Tick;
+        IsVisibleChanged += (_, _) => UpdateMotion();
+        SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
+    }
+
+    /// <summary>Raised after the user dropped the companion at a new position.</summary>
+    public event Action<string, NormalizedPosition>? PositionCommitted;
+
+    /// <summary>Raised whenever the companion moved, so that an open bubble can follow it.</summary>
+    public event Action? BoundsChanged;
+
+    public PixelArtCharacterControl CharacterControl => Character;
+
+    /// <summary>Gets the companion bounds in device-independent screen units.</summary>
+    public ScreenRect Bounds => new(Left, Top, CompanionSize.Width, CompanionSize.Height);
+
+    /// <summary>Gets the work area of the monitor where the companion currently is.</summary>
+    public ScreenRect WorkArea => CurrentMonitor.WorkArea;
+
+    public bool IsAssistantActive
+    {
+        get => _isAssistantActive;
+        set
+        {
+            _isAssistantActive = value;
+            UpdateMotion();
+        }
+    }
+
+    public bool IsQuestionDisplayed
+    {
+        get => _isQuestionDisplayed;
+        set
+        {
+            _isQuestionDisplayed = value;
+            UpdateMotion();
+        }
+    }
+
+    /// <summary>Gets whether the companion is currently moving on its own.</summary>
+    public bool IsWandering => _motionTimer.IsEnabled;
+
+    private ScreenSize CompanionSize => new(Width, Height);
+
+    private MonitorWorkArea CurrentMonitor => _currentMonitor ??= FindMonitorOfCompanion();
+
+    private void Window_SourceInitialized(object? sender, EventArgs e)
+    {
+        _source = NonActivatingWindow.Apply(this);
+        _source.AddHook(ConstrainMoveHook);
+        RestorePosition();
+    }
+
+    private void RestorePosition()
+    {
+        var monitors = ScreenMonitors.GetAll(this);
+        var monitor = monitors.FirstOrDefault(
+                candidate => string.Equals(candidate.DeviceId, _savedMonitorDeviceId, StringComparison.Ordinal))
+            ?? monitors.FirstOrDefault(candidate => candidate.IsPrimary)
+            ?? ScreenMonitors.FromPoint(this, new ScreenPoint(0, 0));
+        var topLeft = CompanionLayout.Denormalize(
+            monitor.WorkArea,
+            CompanionSize,
+            SanitizeNormalizedPosition(_savedPosition) ?? DefaultPosition);
+        _currentMonitor = monitor;
+        MoveTo(topLeft);
+    }
+
+    private static NormalizedPosition? SanitizeNormalizedPosition(NormalizedPosition? position) =>
+        position is { } value && double.IsFinite(value.X) && double.IsFinite(value.Y)
+            ? value
+            : null;
+
+    private void CompanionSurface_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (_isClosed || e.ButtonState != MouseButtonState.Pressed)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        _isDragging = true;
+        UpdateMotion();
+        try
+        {
+            // DragMove runs the system move loop: it keeps working while the window stays inactive.
+            DragMove();
+        }
+        catch (InvalidOperationException)
+        {
+        }
+        finally
+        {
+            _isDragging = false;
+            CommitPosition();
+            UpdateMotion();
+        }
+    }
+
+    private void CommitPosition()
+    {
+        if (_isClosed)
+        {
+            return;
+        }
+
+        _wanderer.Reset();
+        _currentMonitor = FindMonitorOfCompanion();
+        MoveTo(CompanionLayout.ClampToWorkArea(WorkArea, CompanionSize, Bounds.TopLeft));
+        if (!string.IsNullOrEmpty(_currentMonitor.DeviceId))
+        {
+            PositionCommitted?.Invoke(
+                _currentMonitor.DeviceId,
+                CompanionLayout.Normalize(WorkArea, CompanionSize, Bounds.TopLeft));
+        }
+    }
+
+    private void UpdateMotion()
+    {
+        var canWander = !_isClosed
+            && IsVisible
+            && CompanionMotionPolicy.CanWander(_isAssistantActive, _isQuestionDisplayed, _isDragging);
+        Character.IsPaused = !_isAssistantActive || _isQuestionDisplayed || _isClosed;
+        if (canWander == _motionTimer.IsEnabled)
+        {
+            return;
+        }
+
+        if (canWander)
+        {
+            _lastMotionTick = DateTimeOffset.UtcNow;
+            _motionTimer.Start();
+        }
+        else
+        {
+            _motionTimer.Stop();
+        }
+    }
+
+    private void MotionTimer_Tick(object? sender, EventArgs e)
+    {
+        var now = DateTimeOffset.UtcNow;
+        var elapsed = now - _lastMotionTick;
+        _lastMotionTick = now;
+        MoveTo(_wanderer.Advance(Bounds.TopLeft, WorkArea, CompanionSize, elapsed));
+    }
+
+    private void MoveTo(ScreenPoint topLeft)
+    {
+        Left = topLeft.X;
+        Top = topLeft.Y;
+    }
+
+    private MonitorWorkArea FindMonitorOfCompanion() =>
+        ScreenMonitors.FromPoint(
+            this,
+            new ScreenPoint(Left + CompanionSize.Width / 2, Top + CompanionSize.Height / 2));
+
+    private void Window_LocationChanged(object? sender, EventArgs e)
+    {
+        BoundsChanged?.Invoke();
+    }
+
+    private void SystemEvents_DisplaySettingsChanged(object? sender, EventArgs e)
+    {
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (_isClosed)
+            {
+                return;
+            }
+
+            _wanderer.Reset();
+            _currentMonitor = FindMonitorOfCompanion();
+            MoveTo(CompanionLayout.ClampToWorkArea(WorkArea, CompanionSize, Bounds.TopLeft));
+        });
+    }
+
+    /// <summary>Closes the companion together with the application.</summary>
+    public void CloseForShutdown()
+    {
+        _isShutdownRequested = true;
+        Close();
+    }
+
+    private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        // The companion lives as long as the application: an external WM_CLOSE must not orphan it.
+        e.Cancel = !_isShutdownRequested;
+    }
+
+    private void Window_Closed(object? sender, EventArgs e)
+    {
+        _isClosed = true;
+        _motionTimer.Stop();
+        Character.IsPaused = true;
+        SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
+        _source?.RemoveHook(ConstrainMoveHook);
+    }
+
+    /// <summary>Keeps the window inside the work area of the monitor under the cursor while dragging.</summary>
+    private static IntPtr ConstrainMoveHook(
+        IntPtr hwnd,
+        int message,
+        IntPtr wParam,
+        IntPtr lParam,
+        ref bool handled)
+    {
+        if (message != NativeMethods.WM_MOVING || lParam == IntPtr.Zero)
+        {
+            return IntPtr.Zero;
+        }
+
+        if (ScreenMonitors.GetDeviceWorkAreaUnderCursor() is not { } workArea)
+        {
+            return IntPtr.Zero;
+        }
+
+        var rect = Marshal.PtrToStructure<NativeMethods.RECT>(lParam);
+        var width = rect.Right - rect.Left;
+        var height = rect.Bottom - rect.Top;
+        var left = Math.Clamp(rect.Left, workArea.Left, Math.Max(workArea.Left, workArea.Right - width));
+        var top = Math.Clamp(rect.Top, workArea.Top, Math.Max(workArea.Top, workArea.Bottom - height));
+        rect.Left = left;
+        rect.Top = top;
+        rect.Right = left + width;
+        rect.Bottom = top + height;
+        Marshal.StructureToPtr(rect, lParam, fDeleteOld: false);
+        handled = true;
+        return new IntPtr(1);
+    }
+}

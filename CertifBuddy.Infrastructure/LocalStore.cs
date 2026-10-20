@@ -752,6 +752,39 @@ public sealed class LocalStore
         });
     }
 
+    /// <summary>
+    /// Persists the companion monitor and its position normalized to that monitor work area,
+    /// without touching the other preferences.
+    /// </summary>
+    public void SaveCompanionPosition(string monitorDeviceId, NormalizedPosition position)
+    {
+        if (string.IsNullOrWhiteSpace(monitorDeviceId)
+            || !double.IsFinite(position.X)
+            || !double.IsFinite(position.Y)
+            || position.X is < 0 or > 1
+            || position.Y is < 0 or > 1)
+        {
+            throw new LocalStorageException(
+                "La position du compagnon doit indiquer un moniteur et des coordonnées normalisées entre 0 et 1.",
+                new ArgumentOutOfRangeException(nameof(position), position, null));
+        }
+
+        InConnection(connection =>
+        {
+            Execute(connection, null, """
+                UPDATE app_settings
+                SET monitor_device_id = $monitor_device_id,
+                    position_x = $position_x,
+                    position_y = $position_y
+                WHERE id = 1;
+                """,
+                ("$monitor_device_id", monitorDeviceId),
+                ("$position_x", position.X),
+                ("$position_y", position.Y));
+            return true;
+        });
+    }
+
     private T InConnection<T>(Func<SqliteConnection, T> operation)
     {
         try

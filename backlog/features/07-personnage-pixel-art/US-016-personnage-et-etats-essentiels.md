@@ -2,7 +2,7 @@
 
 - **Feature :** Personnage pixel art
 - **Priorité :** 2 — Medium
-- **État :** [~] Implémentation prête, validation avec l’hôte US-010 à terminer
+- **État :** [x] Terminé — intégration et validation visuelle réalisées avec l’hôte compagnon de l’US-010
 - **Dépendances :** US-001 pour le socle WPF
 - **Références :** [Assistant de révision](../../../specifications/02-assistant-revision.md), [Compagnon WPF](../03-assistant-de-revision/US-010-compagnon-wpf.md)
 
@@ -16,7 +16,7 @@ Créer un personnage original en pixel art, adapté à l’affichage transparent
 
 ## Critères d’acceptation
 
-- [~] Le personnage est fourni en pixel art transparent dans un contrôle WPF réutilisable et affiché dans l’application ; son intégration et sa validation dans l’hôte compagnon restent à faire avec l’US-010.
+- [x] Le personnage est fourni en pixel art transparent dans un contrôle WPF réutilisable, hébergé par la fenêtre compagnon de l’US-010 et validé sur Windows.
 - [x] Un état idle est disponible lorsque le compagnon n’affiche pas de question ni de réaction.
 - [x] Un état question est affiché pendant la sollicitation, avant et après révélation de la réponse.
 - [x] Une réaction distincte est disponible pour chacun des résultats À revoir, Difficile, Correct et Facile.
@@ -31,6 +31,6 @@ Créer un personnage original en pixel art, adapté à l’affichage transparent
 - [x] Produire les sprites idle et question, avec une animation de clignement.
 - [x] Produire une réaction identifiable par autoévaluation (À revoir, Difficile, Correct, Facile).
 - [x] Définir et implémenter le mapping entre l’état du compagnon, le résultat enregistré et le sprite affiché.
-- [x] Intégrer le contrôle WPF local dans l’interface existante, prêt à être hébergé par le compagnon de l’US-010.
-- [ ] Vérifier visuellement lisibilité, transparence et échelle réelle sur le compagnon Windows (à valider avec l’hôte US-010).
+- [x] Intégrer le contrôle WPF local dans la fenêtre compagnon de l’US-010.
+- [x] Vérifier visuellement lisibilité, transparence et échelle réelle sur le compagnon Windows (validé avec l’hôte US-010).
 - [x] Tester que passage et fermeture sans résultat ramènent à idle sans déclencher une réaction d’autoévaluation.
