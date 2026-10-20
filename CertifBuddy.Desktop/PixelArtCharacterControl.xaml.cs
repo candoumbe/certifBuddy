@@ -9,6 +9,7 @@ namespace CertifBuddy.Desktop;
 
 public partial class PixelArtCharacterControl : UserControl
 {
+    private static readonly double[] ReactionScaleFactors = [1.04, 1.08, 1.04, 1.01, 1.0];
     private static readonly IReadOnlyDictionary<(CompanionCharacterState State, bool Blink), BitmapSource> Sprites =
         CreateSprites();
 
@@ -16,16 +17,22 @@ public partial class PixelArtCharacterControl : UserControl
     {
         Interval = TimeSpan.FromSeconds(3.5)
     };
+    private readonly DispatcherTimer _reactionAnimationTimer = new()
+    {
+        Interval = TimeSpan.FromMilliseconds(60)
+    };
 
     private CompanionCharacterState _state = CompanionCharacterState.Idle;
     private bool _isPaused;
     private bool _isLoaded;
     private bool _isBlinking;
+    private int _reactionAnimationFrame;
 
     public PixelArtCharacterControl()
     {
         InitializeComponent();
         _animationTimer.Tick += AnimationTimer_Tick;
+        _reactionAnimationTimer.Tick += ReactionAnimationTimer_Tick;
         Loaded += PixelArtCharacterControl_Loaded;
         Unloaded += PixelArtCharacterControl_Unloaded;
         ShowCurrentSprite();
@@ -43,7 +50,13 @@ public partial class PixelArtCharacterControl : UserControl
 
             _state = value;
             _isBlinking = false;
+            StopReactionAnimation();
             ShowCurrentSprite();
+
+            if (IsReactionState(value) && _isLoaded && !_isPaused)
+            {
+                StartReactionAnimation();
+            }
         }
     }
 
@@ -72,6 +85,7 @@ public partial class PixelArtCharacterControl : UserControl
     {
         _isLoaded = false;
         _animationTimer.Stop();
+        StopReactionAnimation();
         _isBlinking = false;
         ShowCurrentSprite();
     }
@@ -85,9 +99,22 @@ public partial class PixelArtCharacterControl : UserControl
             : TimeSpan.FromSeconds(3.5);
     }
 
+    private void ReactionAnimationTimer_Tick(object? sender, EventArgs e)
+    {
+        if (_reactionAnimationFrame >= ReactionScaleFactors.Length)
+        {
+            StopReactionAnimation();
+            return;
+        }
+
+        SetCharacterScale(ReactionScaleFactors[_reactionAnimationFrame]);
+        _reactionAnimationFrame++;
+    }
+
     private void UpdateAnimation()
     {
         _animationTimer.Stop();
+        _reactionAnimationTimer.Stop();
         _isBlinking = false;
         ShowCurrentSprite();
 
@@ -95,8 +122,39 @@ public partial class PixelArtCharacterControl : UserControl
         {
             _animationTimer.Interval = TimeSpan.FromSeconds(3.5);
             _animationTimer.Start();
+
+            if (_reactionAnimationFrame > 0)
+            {
+                _reactionAnimationTimer.Start();
+            }
         }
     }
+
+    private void StartReactionAnimation()
+    {
+        _reactionAnimationFrame = 1;
+        SetCharacterScale(ReactionScaleFactors[0]);
+        _reactionAnimationTimer.Start();
+    }
+
+    private void StopReactionAnimation()
+    {
+        _reactionAnimationTimer.Stop();
+        _reactionAnimationFrame = 0;
+        SetCharacterScale(1.0);
+    }
+
+    private void SetCharacterScale(double scale)
+    {
+        CharacterScaleTransform.ScaleX = scale;
+        CharacterScaleTransform.ScaleY = scale;
+    }
+
+    private static bool IsReactionState(CompanionCharacterState state) =>
+        state is CompanionCharacterState.NeedsReview
+            or CompanionCharacterState.Difficult
+            or CompanionCharacterState.Correct
+            or CompanionCharacterState.Easy;
 
     private void ShowCurrentSprite()
     {

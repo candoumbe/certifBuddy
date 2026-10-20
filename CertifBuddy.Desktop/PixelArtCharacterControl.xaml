@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              AutomationProperties.Name="Personnage pixel art de Certif Buddy"
              Focusable="False"
+             IsHitTestVisible="False"
              Background="Transparent">
     <Image x:Name="CharacterImage"
            Width="112"
@@ -10,5 +11,10 @@
            Stretch="Fill"
            SnapsToDevicePixels="True"
            UseLayoutRounding="True"
-           RenderOptions.BitmapScalingMode="NearestNeighbor" />
+           RenderOptions.BitmapScalingMode="NearestNeighbor"
+           RenderTransformOrigin="0.5,0.5">
+        <Image.RenderTransform>
+            <ScaleTransform x:Name="CharacterScaleTransform" />
+        </Image.RenderTransform>
+    </Image>
 </UserControl>
