@@ -29,6 +29,8 @@ public partial class ReviewPromptWindow : Window
 
     public bool HasReviewEvent => _reviewEvent is not null;
 
+    public bool HasStorageFailure { get; private set; }
+
     private void Window_ContentRendered(object? sender, EventArgs e)
     {
         try
@@ -125,14 +127,7 @@ public partial class ReviewPromptWindow : Window
 
     private void ShowStorageError(string operationKey, LocalStorageException exception)
     {
-        MessageBox.Show(
-            $"{UiText.Get(operationKey, UiResources.CurrentLanguage)}{Environment.NewLine}"
-            + UiText.Format(
-                "StorageDiagnostic",
-                UiResources.CurrentLanguage,
-                exception.InnerException?.Message ?? exception.Message),
-            UiText.Get("StorageErrorTitle", UiResources.CurrentLanguage),
-            MessageBoxButton.OK,
-            MessageBoxImage.Error);
+        HasStorageFailure = true;
+        StorageErrorDialog.Show(this, operationKey, exception);
     }
 }

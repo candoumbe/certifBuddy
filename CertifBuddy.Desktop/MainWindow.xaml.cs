@@ -193,11 +193,7 @@ public partial class MainWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            MessageBox.Show(
-                FormatStorageFailure("PackageSaveFailed", exception),
-                Text("StorageErrorTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
+            StorageErrorDialog.Show(this, "PackageSaveFailed", exception);
         }
     }
 
@@ -375,13 +371,6 @@ public partial class MainWindow : Window
             MessageBoxImage.Error);
     }
 
-    private string FormatStorageFailure(string messageKey, LocalStorageException exception) =>
-        $"{Text(messageKey)}{Environment.NewLine}"
-        + UiText.Format(
-            "StorageDiagnostic",
-            _uiLanguage,
-            exception.InnerException?.Message ?? exception.Message);
-
     private void UpdateAssistantState(bool isActive)
     {
         try
@@ -416,11 +405,7 @@ public partial class MainWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            MessageBox.Show(
-                FormatStorageFailure("AssistantSettingsFailure", exception),
-                Text("ApplicationTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
+            StorageErrorDialog.Show(this, "AssistantSettingsFailure", exception);
         }
     }
 
@@ -576,6 +561,13 @@ public partial class MainWindow : Window
                 };
                 _activePromptWindow = promptWindow;
                 promptWindow.ShowDialog();
+                if (promptWindow.HasStorageFailure)
+                {
+                    _reviewTimer.Stop();
+                    _assistantSession.Pause();
+                    RefreshAssistantControls();
+                }
+
                 RefreshStatistics();
                 if (promptWindow.HasReviewEvent)
                 {
@@ -619,11 +611,7 @@ public partial class MainWindow : Window
 
     private void ShowSettingsStorageError(LocalStorageException exception)
     {
-        MessageBox.Show(
-            FormatStorageFailure("PreferencesFailure", exception),
-            Text("StorageErrorTitle"),
-            MessageBoxButton.OK,
-            MessageBoxImage.Error);
+        StorageErrorDialog.Show(this, "PreferencesFailure", exception);
     }
 
     private void RefreshAssistantControls()
@@ -723,18 +711,7 @@ public partial class MainWindow : Window
 
     private void ShowPackageStorageError(string operationKey, LocalStorageException exception)
     {
-        MessageBox.Show(
-            UiText.Format(
-                "PackageStorageOperation",
-                _uiLanguage,
-                Text(operationKey),
-                UiText.Format(
-                    "StorageDiagnostic",
-                    _uiLanguage,
-                    exception.InnerException?.Message ?? exception.Message)),
-            Text("StorageErrorTitle"),
-            MessageBoxButton.OK,
-            MessageBoxImage.Error);
+        StorageErrorDialog.Show(this, operationKey, exception);
     }
 
     private string Text(string key) => UiText.Get(key, _uiLanguage);

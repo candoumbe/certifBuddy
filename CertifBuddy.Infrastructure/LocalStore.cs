@@ -671,8 +671,10 @@ public sealed class LocalStore
             using var reader = command.ExecuteReader();
             if (!reader.Read())
             {
-                throw new InvalidOperationException(
-                    "La ligne de configuration locale est absente.");
+                throw new LocalStorageException(
+                    "La ligne de configuration locale est absente.",
+                    new InvalidOperationException("La ligne app_settings id = 1 est absente."),
+                    LocalStorageErrorKind.Corrupted);
             }
 
             return new AppSettings(
@@ -765,7 +767,10 @@ public sealed class LocalStore
             exception is SqliteException
                 or IOException
                 or UnauthorizedAccessException
-                or InvalidOperationException)
+                or InvalidOperationException
+                or FormatException
+                or InvalidCastException
+                or OverflowException)
         {
             throw new LocalStorageException(
                 "Une opération sur la base locale a échoué.",
@@ -841,7 +846,7 @@ public sealed class LocalStore
             "easy" => ReviewOutcome.Easy,
             "passed" => ReviewOutcome.Passed,
             "no_result" => ReviewOutcome.NoResult,
-            _ => throw new InvalidOperationException(
+            _ => throw new FormatException(
                 $"L’issue de révision « {outcome} » n’est pas reconnue.")
         };
     }

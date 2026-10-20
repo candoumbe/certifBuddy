@@ -38,6 +38,10 @@ La solution `CertifBuddy.sln` sépare l’interface WPF, le domaine testable, le
 
 `LocalStore` expose les opérations typées de paquets, cartes/tags, états et événements de révision et réglages sans exposer de connexion SQLite à l’interface. La création d’un paquet, de ses cartes, tags et états initiaux est transactionnelle. La finalisation d’une révision met à jour événement et état dans une transaction unique ; « Passer » et « sans résultat » finalisent l’événement sans changer l’état de répétition. La suppression d’un paquet cascade sur ses données et met la sélection active à `NULL`. L’interface initialise le stockage avant d’afficher sa fenêtre et signale les erreurs locales ; ses actions Démarrer/Mettre en pause persistent également l’activation choisie.
 
+### Hors ligne et erreurs de stockage (US-013)
+
+Les erreurs SQLite et fichier sont classées par `LocalStorageException.Kind` (inaccessible, échec d’écriture, corruption, version incompatible, autre) et présentées par un formateur bilingue unique (opération, explication, détail technique ; emplacement du fichier au démarrage). Seule l’initialisation peut créer `certif-buddy.db` : les opérations courantes ouvrent la base sans création, si bien qu’un fichier disparu produit une erreur et non une base vide. Le démarrage exécute `PRAGMA quick_check` avant migration, puis vérifie la présence des six tables et de la ligne de réglages ; un échec bloque l’ouverture sans modifier le fichier. Aucun journal applicatif n’est écrit, les exceptions inattendues de l’interface sont interceptées pour ne pas être consignées par le runtime, et la fenêtre principale affiche les limites de protection locale. Des tests statiques interdisent les API réseau, de journalisation, de démarrage automatique et de surveillance globale ainsi que les paquets de télémétrie.
+
 ### Schéma des données
 
 Le modèle relationnel complet, les relations Mermaid, le contrat JSON v1 et la correspondance JSON vers SQLite sont centralisés dans [07 — Schéma visuel des données](07-schema-des-donnees.md). Le [JSON Schema machine-readable](schemas/certif-buddy-package-v1.schema.json) sert à valider automatiquement la structure d’un paquet final.
@@ -59,10 +63,10 @@ Les identifiants internes sont des UUID v4 texte et les horodatages sont en UTC 
 |---|---|---|:---:|---|
 | LOC-01 | Dépendance | Importer, réviser et consulter des statistiques fonctionne lorsque le réseau est déconnecté. | 3 | `[Validated — local uniquement]` |
 | LOC-02 | Négatif | Au cours d’un parcours complet, aucune connexion sortante n’est nécessaire pour traiter les fichiers ou afficher questions/réponses. | 3 | `[Validated — local uniquement]` |
-| LOC-03 | Négatif | Le contenu des questions/réponses et les événements ne sont pas écrits dans des journaux de diagnostic. | 3 | `[Assumed: verify]` |
+| LOC-03 | Négatif | Le contenu des questions/réponses et les événements ne sont pas écrits dans des journaux de diagnostic. | 3 | `[Validated — US-013 : aucun journal, tests statiques et de messages]` |
 | LOC-04 | Persistance | Fermer et relancer l’application restaure paquets, états de révision, paramètres et statistiques ; une erreur de stockage est signalée comme erreur et non comme succès. Toute réponse et mise à jour d’échéance est atomique. | 3 | `[Validated — SQLite et modèle local retenus ; validation par test]` |
-| LOC-05 | Erreur | Une corruption ou une base inaccessible produit un message explicite et ne remplace pas automatiquement les données par un état vide présenté comme normal. | 3 | `[Assumed: verify]` |
-| LOC-06 | Négatif | Aucun démarrage système, surveillance globale, capture d’écran ou accès distant n’est activé sans consentement/choix distinct. | 3 | `[Assumed: verify]` |
+| LOC-05 | Erreur | Une corruption ou une base inaccessible produit un message explicite et ne remplace pas automatiquement les données par un état vide présenté comme normal. | 3 | `[Validated — US-013 : tests d’accès, d’écriture et de corruption]` |
+| LOC-06 | Négatif | Aucun démarrage système, surveillance globale, capture d’écran ou accès distant n’est activé sans consentement/choix distinct. | 3 | `[Validated — US-013 : garde-fous statiques]` |
 | LOC-07 | Interface | Sur Windows, le compagnon s’affiche sans bordure ni barre de titre, avec un fond transparent ; il peut être déplacé par glisser-déposer et sa position réapparaît après redémarrage lorsque l’écran est disponible. | 3 | `[Validated — choix WPF accepté]` |
 | LOC-08 | Interaction | La surcouche ne prend pas le focus et ne bloque pas l’interaction avec les applications sous-jacentes en dehors de la mascotte et de la bulle de question. | 3 | `[Validated — exigence de compagnon non classique ; à vérifier sur Windows]` |
 

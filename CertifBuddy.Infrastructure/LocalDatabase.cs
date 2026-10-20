@@ -6,20 +6,30 @@ public sealed class LocalDatabase
 {
     public const int CurrentSchemaVersion = 1;
 
+    private const int MaximumDiagnosticLength = 200;
+
+    private static readonly string[] RequiredTables =
+    [
+        "app_settings",
+        "card_review_state",
+        "card_tags",
+        "cards",
+        "packages",
+        "review_events"
+    ];
+
     private readonly string _databaseFilePath;
+    private readonly string _initializationConnectionString;
     private readonly string _connectionString;
 
     public LocalDatabase(string? databaseFilePath = null)
     {
         _databaseFilePath = Path.GetFullPath(
             databaseFilePath ?? LocalDataPaths.GetDatabaseFilePath());
-        _connectionString = new SqliteConnectionStringBuilder
-        {
-            DataSource = _databaseFilePath,
-            Mode = SqliteOpenMode.ReadWriteCreate,
-            Cache = SqliteCacheMode.Private,
-            Pooling = false
-        }.ToString();
+        _initializationConnectionString = CreateConnectionString(SqliteOpenMode.ReadWriteCreate);
+        // Only initialization may create the file: a database that disappears at runtime
+        // must surface as an error instead of being silently recreated empty.
+        _connectionString = CreateConnectionString(SqliteOpenMode.ReadWrite);
     }
 
     public string DatabaseFilePath => _databaseFilePath;
@@ -33,8 +43,10 @@ public sealed class LocalDatabase
                     "Le dossier de la base locale est introuvable.");
             Directory.CreateDirectory(directoryPath);
 
-            using var connection = OpenConnection();
+            using var connection = OpenConnection(_initializationConnectionString);
+            VerifyIntegrity(connection);
             Migrate(connection);
+            VerifySchema(connection);
         }
         catch (LocalStorageException)
         {
@@ -52,9 +64,20 @@ public sealed class LocalDatabase
         }
     }
 
-    internal SqliteConnection OpenConnection()
+    internal SqliteConnection OpenConnection() => OpenConnection(_connectionString);
+
+    private string CreateConnectionString(SqliteOpenMode mode) =>
+        new SqliteConnectionStringBuilder
+        {
+            DataSource = _databaseFilePath,
+            Mode = mode,
+            Cache = SqliteCacheMode.Private,
+            Pooling = false
+        }.ToString();
+
+    private SqliteConnection OpenConnection(string connectionString)
     {
-        var connection = new SqliteConnection(_connectionString);
+        var connection = new SqliteConnection(connectionString);
         try
         {
             connection.Open();
@@ -90,7 +113,8 @@ public sealed class LocalDatabase
         {
             throw new LocalStorageException(
                 $"La base utilise une version de schéma plus récente ({version}) que cette version de Certif Buddy ({CurrentSchemaVersion}).",
-                new InvalidOperationException("Une migration vers l’arrière est interdite."));
+                new InvalidOperationException("Une migration vers l’arrière est interdite."),
+                LocalStorageErrorKind.IncompatibleVersion);
         }
 
         while (version < CurrentSchemaVersion)
@@ -129,6 +153,63 @@ public sealed class LocalDatabase
                     $"La migration de la base locale depuis la version {migratingFromVersion} a échoué.",
                     exception);
             }
+        }
+    }
+
+    private static void VerifyIntegrity(SqliteConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA quick_check(1);";
+        var result = Convert.ToString(command.ExecuteScalar());
+        if (string.Equals(result, "ok", StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        var diagnostic = result is { Length: > MaximumDiagnosticLength }
+            ? result[..MaximumDiagnosticLength]
+            : result;
+        throw new LocalStorageException(
+            "La vérification d’intégrité de la base locale a échoué ; la base n’a pas été modifiée.",
+            new InvalidOperationException($"PRAGMA quick_check : {diagnostic}"),
+            LocalStorageErrorKind.Corrupted);
+    }
+
+    private static void VerifySchema(SqliteConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name NOT LIKE 'sqlite_%';
+            """;
+        var existingTables = new HashSet<string>(StringComparer.Ordinal);
+        using (var reader = command.ExecuteReader())
+        {
+            while (reader.Read())
+            {
+                existingTables.Add(reader.GetString(0));
+            }
+        }
+
+        var missingTables = RequiredTables
+            .Where(table => !existingTables.Contains(table))
+            .ToArray();
+        if (missingTables.Length > 0)
+        {
+            throw new LocalStorageException(
+                "La structure de la base locale est incomplète ; la base n’a pas été modifiée.",
+                new InvalidOperationException(
+                    $"Tables absentes : {string.Join(", ", missingTables)}."),
+                LocalStorageErrorKind.Corrupted);
+        }
+
+        command.CommandText = "SELECT COUNT(*) FROM app_settings WHERE id = 1;";
+        if (Convert.ToInt32(command.ExecuteScalar()) != 1)
+        {
+            throw new LocalStorageException(
+                "La ligne de réglages de la base locale est absente ; la base n’a pas été modifiée.",
+                new InvalidOperationException("La ligne app_settings id = 1 est absente."),
+                LocalStorageErrorKind.Corrupted);
         }
     }
 

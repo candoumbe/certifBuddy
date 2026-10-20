@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Threading;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 
@@ -8,10 +9,12 @@ public partial class App : Application
 {
     private SingleInstanceCoordinator? _singleInstanceCoordinator;
     private LocalDatabase? _localDatabase;
+    private bool _isClosingAfterUnexpectedError;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        DispatcherUnhandledException += App_DispatcherUnhandledException;
 
         try
         {
@@ -48,6 +51,20 @@ public partial class App : Application
             _ = ObserveActivationListenerAsync(listenerTask);
             mainWindow.Show();
         }
+        catch (LocalStorageException exception)
+        {
+            var databaseFilePath = _localDatabase?.DatabaseFilePath
+                ?? LocalDataPaths.GetDatabaseFilePath();
+            MessageBox.Show(
+                LocalStorageErrorText.FormatStartupFailure(
+                    exception,
+                    databaseFilePath,
+                    UiResources.CurrentLanguage),
+                UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            Shutdown();
+        }
         catch (Exception exception)
         {
             MessageBox.Show(
@@ -64,6 +81,32 @@ public partial class App : Application
     {
         _singleInstanceCoordinator?.Dispose();
         base.OnExit(e);
+    }
+
+    // Handling UI-thread exceptions here keeps the runtime from writing their details,
+    // which could include card content, to Windows diagnostic logs.
+    private void App_DispatcherUnhandledException(
+        object sender,
+        DispatcherUnhandledExceptionEventArgs e)
+    {
+        e.Handled = true;
+        if (_isClosingAfterUnexpectedError)
+        {
+            return;
+        }
+
+        _isClosingAfterUnexpectedError = true;
+        var language = UiResources.CurrentLanguage;
+        var message = e.Exception is LocalStorageException storageException
+            ? LocalStorageErrorText.Format("UnexpectedErrorMessage", storageException, language)
+            : $"{UiText.Get("UnexpectedErrorMessage", language)}{Environment.NewLine}"
+                + UiText.Format("StorageDiagnostic", language, e.Exception.GetType().Name);
+        MessageBox.Show(
+            message,
+            UiText.Get("ApplicationTitle", language),
+            MessageBoxButton.OK,
+            MessageBoxImage.Error);
+        Shutdown(1);
     }
 
     private void ActivateMainWindow()

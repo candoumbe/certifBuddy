@@ -40,4 +40,38 @@ public sealed class UiTextTests
             UiText.Get("SelfAssessmentDisclaimer", "en"),
             "do not predict");
     }
+
+    [TestMethod]
+    public void Catalog_DoesNotPromiseEncryptionBackupSynchronizationOrSecurity()
+    {
+        var forbiddenClaims = new System.Text.RegularExpressions.Regex(
+            "chiffré|chiffrement|chiffrer|crypt|sauvegard|backup|backed up|synchronis|synchroniz|\\bsync|sécuris|secur|cloud|compte|account",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+        foreach (var key in UiText.Keys.Where(key => key != "LocalDataNotice"))
+        {
+            foreach (var language in new[] { "fr", "en" })
+            {
+                var text = UiText.Get(key, language);
+                Assert.IsFalse(
+                    forbiddenClaims.IsMatch(text),
+                    $"{key} ({language}) mentions a protection the MVP does not provide: {text}");
+            }
+        }
+    }
+
+    [TestMethod]
+    public void LocalDataNotice_StatesLocalStorageLimitsExplicitly()
+    {
+        var french = UiText.Get("LocalDataNotice", "fr");
+        var english = UiText.Get("LocalDataNotice", "en");
+
+        StringAssert.Contains(french, "uniquement sur cet appareil");
+        StringAssert.Contains(french, "n’est pas chiffrée");
+        StringAssert.Contains(french, "ni sauvegardée ni synchronisée");
+        StringAssert.Contains(french, "pas contre un administrateur");
+        StringAssert.Contains(english, "only on this device");
+        StringAssert.Contains(english, "not encrypted, backed up, or synchronized");
+        StringAssert.Contains(english, "not against an administrator");
+    }
 }

@@ -221,6 +221,17 @@
                                Foreground="#526078"
                                FontSize="13"
                                TextWrapping="Wrap" />
+                    <Separator Margin="0,22,0,18" />
+                    <TextBlock Text="{DynamicResource LocalDataHeading}"
+                               Foreground="#17243A"
+                               FontSize="16"
+                               FontWeight="SemiBold" />
+                    <TextBlock x:Name="LocalDataNotice"
+                               Margin="0,6,0,0"
+                               Text="{DynamicResource LocalDataNotice}"
+                               Foreground="#526078"
+                               FontSize="12"
+                               TextWrapping="Wrap" />
                 </StackPanel>
             </ScrollViewer>
         </Border>
