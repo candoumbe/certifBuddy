@@ -6,6 +6,8 @@ public sealed record PackageRecord(
     DateTimeOffset CreatedAt,
     DateTimeOffset UpdatedAt);
 
+public sealed record PackageSummary(PackageRecord Package, int CardCount);
+
 public sealed record CardRecord(
     string Id,
     string PackageId,

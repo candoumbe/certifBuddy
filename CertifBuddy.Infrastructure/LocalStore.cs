@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using CertifBuddy.Core;
 using Microsoft.Data.Sqlite;
 
@@ -133,6 +134,36 @@ public sealed class LocalStore
         });
     }
 
+    public IReadOnlyList<PackageSummary> GetPackageSummaries()
+    {
+        return InConnection(connection =>
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = """
+                SELECT packages.id, packages.name, packages.created_at, packages.updated_at,
+                       COUNT(cards.id)
+                FROM packages
+                LEFT JOIN cards ON cards.package_id = packages.id
+                GROUP BY packages.id, packages.name, packages.created_at, packages.updated_at
+                ORDER BY packages.created_at, packages.id;
+                """;
+            using var reader = command.ExecuteReader();
+            var summaries = new List<PackageSummary>();
+            while (reader.Read())
+            {
+                summaries.Add(new PackageSummary(
+                    new PackageRecord(
+                        reader.GetString(0),
+                        reader.GetString(1),
+                        ParseDate(reader.GetString(2)),
+                        ParseDate(reader.GetString(3))),
+                    reader.GetInt32(4)));
+            }
+
+            return (IReadOnlyList<PackageSummary>)summaries;
+        });
+    }
+
     public PackageRecord? GetPackage(string packageId)
     {
         return InConnection(connection =>
@@ -153,6 +184,33 @@ public sealed class LocalStore
                     ParseDate(reader.GetString(3)))
                 : null;
         });
+    }
+
+    public bool RenamePackage(string packageId, string name)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        ArgumentNullException.ThrowIfNull(name);
+        var normalizedName = name.Trim();
+        var characterCount = normalizedName.EnumerateRunes().Count();
+        if (characterCount is < 1 or > 100)
+        {
+            throw new ArgumentException(
+                "Le nom du paquet doit contenir entre 1 et 100 caractères après suppression des espaces superflus.",
+                nameof(name));
+        }
+
+        return InConnection(connection =>
+            Execute(
+                connection,
+                null,
+                """
+                UPDATE packages
+                SET name = $name, updated_at = $updated_at
+                WHERE id = $id;
+                """,
+                ("$name", normalizedName),
+                ("$updated_at", FormatDate(DateTimeOffset.UtcNow)),
+                ("$id", packageId)) > 0);
     }
 
     public IReadOnlyList<CardRecord> GetCards(string packageId)
@@ -228,8 +286,35 @@ public sealed class LocalStore
 
     public bool DeletePackage(string packageId)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
         return InConnection(connection =>
-            Execute(connection, null, "DELETE FROM packages WHERE id = $id;", ("$id", packageId)) > 0);
+        {
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                Execute(
+                    connection,
+                    transaction,
+                    """
+                    UPDATE app_settings
+                    SET assistant_enabled = 0
+                    WHERE active_package_id = $id;
+                    """,
+                    ("$id", packageId));
+                var deleted = Execute(
+                    connection,
+                    transaction,
+                    "DELETE FROM packages WHERE id = $id;",
+                    ("$id", packageId)) > 0;
+                transaction.Commit();
+                return deleted;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        });
     }
 
     public CardReviewState? GetReviewState(string cardId)

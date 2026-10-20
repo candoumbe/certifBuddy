@@ -13,6 +13,7 @@ public partial class MainWindow : Window
     private readonly LocalStore _localStore;
     private readonly CompanionCharacterStateMachine _characterStateMachine = new();
     private readonly PackageImportFileReader _packageImportFileReader = new();
+    private bool _isRefreshingPackages;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
@@ -21,6 +22,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _characterStateMachine.StateChanged += state => CompanionCharacter.State = state;
         RefreshAssistantControls();
+        RefreshPackageList();
     }
 
     private void StartAssistant_Click(object sender, RoutedEventArgs e)
@@ -82,6 +84,7 @@ public partial class MainWindow : Window
         {
             var records = previewWindow.ImportRecords;
             _localStore.CreatePackage(records.Package, records.Cards, records.ImportedAt);
+            RefreshPackageList();
             MessageBox.Show(
                 $"Le paquet « {records.Package.Name} » et ses {records.Cards.Count} cartes ont été importés.",
                 "Import terminé",
@@ -95,6 +98,118 @@ public partial class MainWindow : Window
                 "Erreur de stockage",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
+        }
+    }
+
+    private void PackagesList_SelectionChanged(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPackages)
+        {
+            return;
+        }
+
+        if (SelectedPackage is not { } selectedPackage)
+        {
+            RefreshPackageList();
+            return;
+        }
+
+        try
+        {
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with
+            {
+                ActivePackageId = selectedPackage.Package.Id
+            });
+            PackageNameTextBox.Text = selectedPackage.Package.Name;
+            UpdatePackageActions();
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("La sélection du paquet n’a pas été enregistrée", exception);
+            RefreshPackageList();
+        }
+    }
+
+    private void RenamePackage_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedPackage is not { } selectedPackage)
+        {
+            return;
+        }
+
+        try
+        {
+            if (!_localStore.RenamePackage(selectedPackage.Package.Id, PackageNameTextBox.Text))
+            {
+                MessageBox.Show(
+                    "Ce paquet n’existe plus dans le stockage local.",
+                    "Renommage impossible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                RefreshPackageList();
+                return;
+            }
+
+            RefreshPackageList();
+        }
+        catch (ArgumentException exception)
+        {
+            MessageBox.Show(
+                exception.Message,
+                "Nom de paquet invalide",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("Le paquet n’a pas été renommé", exception);
+        }
+    }
+
+    private void DeletePackage_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedPackage is not { } selectedPackage)
+        {
+            return;
+        }
+
+        var confirmation = MessageBox.Show(
+            this,
+            $"Supprimer le paquet « {selectedPackage.Package.Name} » et toutes ses cartes, étiquettes et données de révision ? Cette action est définitive.",
+            "Confirmer la suppression",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+        if (confirmation != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        try
+        {
+            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            if (!_localStore.DeletePackage(selectedPackage.Package.Id))
+            {
+                MessageBox.Show(
+                    "Ce paquet n’existe plus dans le stockage local.",
+                    "Suppression impossible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                RefreshPackageList();
+                return;
+            }
+
+            if (activePackageId == selectedPackage.Package.Id)
+            {
+                _assistantSession.Pause();
+                RefreshAssistantControls();
+            }
+
+            RefreshPackageList();
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("Le paquet n’a pas été supprimé", exception);
         }
     }
 
@@ -191,4 +306,49 @@ public partial class MainWindow : Window
         StartButton.IsEnabled = !_assistantSession.IsActive;
         PauseButton.IsEnabled = _assistantSession.IsActive;
     }
+
+    private void RefreshPackageList()
+    {
+        try
+        {
+            _isRefreshingPackages = true;
+            var summaries = _localStore.GetPackageSummaries();
+            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            PackagesList.ItemsSource = summaries;
+            PackagesList.SelectedItem = summaries.FirstOrDefault(
+                summary => summary.Package.Id == activePackageId);
+            PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
+            UpdatePackageActions();
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("La liste des paquets n’a pas pu être chargée", exception);
+            PackagesList.ItemsSource = Array.Empty<PackageSummary>();
+            PackagesList.SelectedItem = null;
+            PackageNameTextBox.Clear();
+            UpdatePackageActions();
+        }
+        finally
+        {
+            _isRefreshingPackages = false;
+        }
+    }
+
+    private void UpdatePackageActions()
+    {
+        var hasSelection = SelectedPackage is not null;
+        RenamePackageButton.IsEnabled = hasSelection;
+        DeletePackageButton.IsEnabled = hasSelection;
+    }
+
+    private static void ShowPackageStorageError(string operation, LocalStorageException exception)
+    {
+        MessageBox.Show(
+            $"{operation} : {exception.Message}",
+            "Erreur de stockage",
+            MessageBoxButton.OK,
+            MessageBoxImage.Error);
+    }
+
+    private PackageSummary? SelectedPackage => PackagesList.SelectedItem as PackageSummary;
 }

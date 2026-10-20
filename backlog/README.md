@@ -20,7 +20,7 @@ Les priorités ordonnent le travail ; une US P2 reste à terminer avant de consi
 | [US-002](features/01-socle-local/US-002-stockage-sqlite.md) | Socle local | Persister les paquets, cartes, réglages et révisions dans SQLite | 1 — High | [x] |
 | [US-003](features/02-import-et-paquets/US-003-import-json.md) | Import et paquets | Importer un paquet JSON v1 valide sans perte ni exécution de contenu | 1 — High | [~] |
 | [US-004](features/02-import-et-paquets/US-004-apercu-et-confirmation.md) | Import et paquets | Vérifier, corriger ou exclure les cartes avant création | 1 — High | [x] |
-| [US-005](features/02-import-et-paquets/US-005-gestion-des-paquets.md) | Import et paquets | Gérer les paquets locaux | 1 — High | [ ] |
+| [US-005](features/02-import-et-paquets/US-005-gestion-des-paquets.md) | Import et paquets | Gérer les paquets locaux | 1 — High | [x] |
 | [US-006](features/03-assistant-de-revision/US-006-configuration-assistant.md) | Assistant de révision | Choisir le paquet et configurer l’assistant | 1 — High | [ ] |
 | [US-007](features/03-assistant-de-revision/US-007-sollicitation-et-autoevaluation.md) | Assistant de révision | Répondre à une sollicitation et enregistrer son résultat | 1 — High | [ ] |
 | [US-008](features/03-assistant-de-revision/US-008-repetition-et-selection.md) | Assistant de révision | Calculer l’admissibilité et l’échéance des cartes | 1 — High | [x] |

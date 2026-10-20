@@ -107,6 +107,143 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void GetPackageSummaries_ReturnsEveryPackageWithItsCardCount()
+    {
+        Assert.IsEmpty(_store.GetPackageSummaries());
+        var (firstPackage, firstCards) = CreatePackageData(cardCount: 2);
+        var (secondPackage, secondCards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(firstPackage, firstCards, Utc(2026, 10, 19, 9));
+        _store.CreatePackage(secondPackage, secondCards, Utc(2026, 10, 19, 9));
+
+        var summaries = _store.GetPackageSummaries();
+
+        Assert.HasCount(2, summaries);
+        Assert.AreEqual(2, summaries.Single(summary => summary.Package.Id == firstPackage.Id).CardCount);
+        Assert.AreEqual(1, summaries.Single(summary => summary.Package.Id == secondPackage.Id).CardCount);
+        Assert.AreEqual(firstPackage, summaries.Single(summary => summary.Package.Id == firstPackage.Id).Package);
+    }
+
+    [TestMethod]
+    public void SaveSettings_SelectsOnePackageAndPersistsSelectionWithoutChangingOthers()
+    {
+        var (selectedPackage, selectedCards) = CreatePackageData(cardCount: 1);
+        var (otherPackage, otherCards) = CreatePackageData(cardCount: 2);
+        _store.CreatePackage(selectedPackage, selectedCards, Utc(2026, 10, 19, 9));
+        _store.CreatePackage(otherPackage, otherCards, Utc(2026, 10, 19, 9));
+
+        _store.SaveSettings(AppSettings.Default with { ActivePackageId = selectedPackage.Id });
+
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+        Assert.AreEqual(selectedPackage.Id, reopenedStore.GetSettings().ActivePackageId);
+        Assert.AreEqual(selectedPackage, reopenedStore.GetPackage(selectedPackage.Id));
+        Assert.AreEqual(otherPackage, reopenedStore.GetPackage(otherPackage.Id));
+        Assert.HasCount(1, reopenedStore.GetCards(selectedPackage.Id));
+        Assert.HasCount(2, reopenedStore.GetCards(otherPackage.Id));
+    }
+
+    [TestMethod]
+    public void RenamePackage_TrimsValidNamesAndRejectsNamesOutsideOneToOneHundredCharacters()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+
+        Assert.IsTrue(_store.RenamePackage(package.Id, "  x  "));
+        Assert.AreEqual("x", _store.GetPackage(package.Id)!.Name);
+        Assert.IsTrue(_store.RenamePackage(package.Id, $"  {new string('n', 100)}  "));
+        Assert.AreEqual(new string('n', 100), _store.GetPackage(package.Id)!.Name);
+
+        Assert.ThrowsExactly<ArgumentException>(() => _store.RenamePackage(package.Id, "   "));
+        Assert.ThrowsExactly<ArgumentException>(
+            () => _store.RenamePackage(package.Id, new string('n', 101)));
+        Assert.AreEqual(new string('n', 100), _store.GetPackage(package.Id)!.Name);
+
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        Assert.AreEqual(new string('n', 100), new LocalStore(reopenedDatabase).GetPackage(package.Id)!.Name);
+    }
+
+    [TestMethod]
+    public void RenamePackage_UsesUnicodeCharacterCountConsistentWithSqlite()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var oneHundredCharacters = string.Concat(Enumerable.Repeat("😀", 100));
+
+        Assert.IsTrue(_store.RenamePackage(package.Id, oneHundredCharacters));
+        Assert.AreEqual(oneHundredCharacters, _store.GetPackage(package.Id)!.Name);
+        Assert.ThrowsExactly<ArgumentException>(
+            () => _store.RenamePackage(package.Id, string.Concat(oneHundredCharacters, "😀")));
+    }
+
+    [TestMethod]
+    public void DeletePackage_RemovesOnlyTargetAndItsCardsTagsReviewStatesAndEvents()
+    {
+        var (deletedPackage, deletedCards) = CreatePackageData(cardCount: 2);
+        var (retainedPackage, retainedCards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(deletedPackage, deletedCards, Utc(2026, 10, 19, 9));
+        _store.CreatePackage(retainedPackage, retainedCards, Utc(2026, 10, 19, 9));
+        _store.StartReview(deletedCards[0].Id, Utc(2026, 10, 19, 10));
+        _store.StartReview(retainedCards[0].Id, Utc(2026, 10, 19, 10));
+        _store.SaveSettings(AppSettings.Default with
+        {
+            ActivePackageId = deletedPackage.Id,
+            AssistantEnabled = true
+        });
+
+        Assert.IsTrue(_store.DeletePackage(deletedPackage.Id));
+
+        Assert.IsNull(_store.GetPackage(deletedPackage.Id));
+        Assert.IsEmpty(_store.GetCards(deletedPackage.Id));
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM card_tags WHERE card_id IN ($first, $second);",
+            ("$first", deletedCards[0].Id), ("$second", deletedCards[1].Id)));
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM card_review_state WHERE card_id IN ($first, $second);",
+            ("$first", deletedCards[0].Id), ("$second", deletedCards[1].Id)));
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM review_events WHERE card_id IN ($first, $second);",
+            ("$first", deletedCards[0].Id), ("$second", deletedCards[1].Id)));
+        Assert.AreEqual(retainedPackage, _store.GetPackage(retainedPackage.Id));
+        Assert.HasCount(1, _store.GetCards(retainedPackage.Id));
+        Assert.HasCount(1, _store.GetReviewEvents(retainedPackage.Id));
+        Assert.AreEqual(AppSettings.Default with
+        {
+            ActivePackageId = null,
+            AssistantEnabled = false
+        }, _store.GetSettings());
+
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+        Assert.AreEqual(AppSettings.Default with
+        {
+            ActivePackageId = null,
+            AssistantEnabled = false
+        }, reopenedStore.GetSettings());
+        Assert.AreEqual(retainedPackage, reopenedStore.GetPackage(retainedPackage.Id));
+    }
+
+    [TestMethod]
+    public void DeletePackage_NonActivePackageKeepsActivePackageAndAssistantEnabled()
+    {
+        var (activePackage, activeCards) = CreatePackageData(cardCount: 1);
+        var (otherPackage, otherCards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(activePackage, activeCards, Utc(2026, 10, 19, 9));
+        _store.CreatePackage(otherPackage, otherCards, Utc(2026, 10, 19, 9));
+        var activeSettings = AppSettings.Default with
+        {
+            ActivePackageId = activePackage.Id,
+            AssistantEnabled = true
+        };
+        _store.SaveSettings(activeSettings);
+
+        Assert.IsTrue(_store.DeletePackage(otherPackage.Id));
+
+        Assert.AreEqual(activeSettings, _store.GetSettings());
+        Assert.AreEqual(activePackage, _store.GetPackage(activePackage.Id));
+        Assert.IsNull(_store.GetPackage(otherPackage.Id));
+    }
+
+    [TestMethod]
     public void CreatePackage_PersistsCardsTagsAndInitialReviewStatesInPositionOrder()
     {
         var (package, cards) = CreatePackageData(cardCount: 2);
