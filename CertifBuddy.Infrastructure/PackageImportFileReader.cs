@@ -6,9 +6,13 @@ public sealed class PackageImportFileReader
 {
     private readonly PackageImportParser _parser = new();
 
-    public ImportedPackage Read(string filePath)
+    public ImportedPackage Read(string filePath, string uiLanguage = "fr")
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
+        if (uiLanguage is not ("fr" or "en"))
+        {
+            throw new ArgumentOutOfRangeException(nameof(uiLanguage));
+        }
 
         try
         {
@@ -19,7 +23,7 @@ public sealed class PackageImportFileReader
                 FileShare.Read);
             if (stream.Length > PackageImportParser.MaximumFileSizeBytes)
             {
-                throw FileTooLarge();
+                throw FileTooLarge(uiLanguage);
             }
 
             var bytes = new byte[PackageImportParser.MaximumFileSizeBytes + 1];
@@ -37,10 +41,10 @@ public sealed class PackageImportFileReader
 
             if (bytesRead > PackageImportParser.MaximumFileSizeBytes)
             {
-                throw FileTooLarge();
+                throw FileTooLarge(uiLanguage);
             }
 
-            return _parser.Parse(bytes.AsSpan(0, bytesRead));
+            return _parser.Parse(bytes.AsSpan(0, bytesRead), uiLanguage);
         }
         catch (PackageImportException)
         {
@@ -50,14 +54,17 @@ public sealed class PackageImportFileReader
             exception is IOException or UnauthorizedAccessException)
         {
             throw new PackageImportException(
-                $"Le fichier « {filePath} » n’a pas pu être lu.",
+                UiText.Format("ParserFileUnreadable", uiLanguage, filePath),
                 exception);
         }
     }
 
-    private static PackageImportException FileTooLarge()
+    private static PackageImportException FileTooLarge(string uiLanguage)
     {
         return new PackageImportException(
-            $"Le fichier dépasse la limite de {PackageImportParser.MaximumFileSizeBytes / 1024 / 1024} Mio.");
+            UiText.Format(
+                "ParserFileTooLarge",
+                uiLanguage,
+                PackageImportParser.MaximumFileSizeBytes / 1024 / 1024));
     }
 }

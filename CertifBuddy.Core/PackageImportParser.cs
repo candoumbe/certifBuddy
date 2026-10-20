@@ -62,12 +62,20 @@ public sealed class PackageImportParser
             "zh-xiang"
         };
 
-    public ImportedPackage Parse(ReadOnlySpan<byte> utf8Json)
+    public ImportedPackage Parse(ReadOnlySpan<byte> utf8Json, string uiLanguage = "fr")
     {
+        if (uiLanguage is not ("fr" or "en"))
+        {
+            throw new ArgumentOutOfRangeException(nameof(uiLanguage));
+        }
+
         if (utf8Json.Length > MaximumFileSizeBytes)
         {
             throw new PackageImportException(
-                $"Le fichier dépasse la limite de {MaximumFileSizeBytes / 1024 / 1024} Mio.");
+                UiText.Format(
+                    "ParserFileTooLarge",
+                    uiLanguage,
+                    MaximumFileSizeBytes / 1024 / 1024));
         }
 
         string json;
@@ -78,7 +86,7 @@ public sealed class PackageImportParser
         catch (DecoderFallbackException exception)
         {
             throw new PackageImportException(
-                "Le fichier n’est pas encodé en UTF-8 valide.",
+                UiText.Get("ParserInvalidUtf8", uiLanguage),
                 exception);
         }
 
@@ -99,14 +107,23 @@ public sealed class PackageImportParser
                 });
 
             ValidateNoDuplicateProperties(document.RootElement, "$");
-            return ReadPackage(document.RootElement);
+            try
+            {
+                return ReadPackage(document.RootElement);
+            }
+            catch (PackageImportException exception)
+            {
+                throw new PackageImportException(
+                    UiText.TranslateImportError(exception.Message, uiLanguage),
+                    exception);
+            }
         }
         catch (JsonException exception)
         {
             var line = (exception.LineNumber ?? 0) + 1;
             var column = (exception.BytePositionInLine ?? 0) + 1;
             throw new PackageImportException(
-                $"Le JSON est mal formé à la ligne {line}, colonne {column}.",
+                UiText.Format("ParserMalformedJson", uiLanguage, line, column),
                 exception);
         }
     }

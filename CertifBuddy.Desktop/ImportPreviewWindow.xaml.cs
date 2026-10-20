@@ -11,18 +11,24 @@ public partial class ImportPreviewWindow : Window
     public ImportPreviewWindow(ImportedPackage package)
     {
         ArgumentNullException.ThrowIfNull(package);
-        _review = new PackageImportReview(package);
+        _review = new PackageImportReview(package, UiResources.CurrentLanguage);
         InitializeComponent();
         PackageNameTextBox.Text = package.Title;
-        var cardLabel = package.Cards.Count == 1 ? "carte" : "cartes";
-        CardCountText.Text = $"{package.Cards.Count} {cardLabel} dans le fichier source.";
+        var countKey = package.Cards.Count == 1
+            ? "CardCountInSourceSingular"
+            : "CardCountInSourcePlural";
+        CardCountText.Text = UiText.Format(
+            countKey,
+            UiResources.CurrentLanguage,
+            package.Cards.Count);
         DataContext = _review;
         CardsList.ItemsSource = _review.Cards;
     }
 
     public PackageImportRecords ImportRecords =>
         _importRecords
-        ?? throw new InvalidOperationException("Aucun import n’a été confirmé.");
+        ?? throw new InvalidOperationException(
+            UiText.Get("NoImportConfirmed", UiResources.CurrentLanguage));
 
     private void CreatePackage_Click(object sender, RoutedEventArgs e)
     {
@@ -40,7 +46,11 @@ public partial class ImportPreviewWindow : Window
         }
         catch (ArgumentException exception)
         {
-            PackageNameError.Text = exception.Message;
+            PackageNameError.Text = exception.Message.Contains(
+                "entre 1 et 100 caractères",
+                StringComparison.Ordinal)
+                ? UiText.Get("PackageNameValidation", UiResources.CurrentLanguage)
+                : exception.Message;
             PackageNameTextBox.Focus();
         }
     }

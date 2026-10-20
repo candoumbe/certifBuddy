@@ -214,6 +214,20 @@ public sealed class PackageImportParserTests
     }
 
     [TestMethod]
+    public void Parse_EnglishInvalidVersion_TranslatesDiagnosticAndPreservesJsonPath()
+    {
+        var exception = Assert.ThrowsExactly<PackageImportException>(() =>
+            _parser.Parse(
+                Encoding.UTF8.GetBytes("""
+                    {"format":"certif-buddy","schemaVersion":2,"title":"Minimal",
+                     "cards":[{"question":"Q","answer":"A"}]}
+                    """),
+                "en"));
+
+        Assert.AreEqual("$.schemaVersion: version 2 is not supported.", exception.Message);
+    }
+
+    [TestMethod]
     public void Parse_InvalidUtf8_ReportsEncodingDiagnostic()
     {
         var exception = Assert.ThrowsExactly<PackageImportException>(

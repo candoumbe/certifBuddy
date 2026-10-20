@@ -37,7 +37,7 @@ public partial class ReviewPromptWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            ShowStorageError("La sollicitation n’a pas pu être enregistrée", exception);
+            ShowStorageError("ReviewPromptNotSaved", exception);
             Close();
         }
     }
@@ -110,7 +110,7 @@ public partial class ReviewPromptWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            ShowStorageError("Le résultat n’a pas pu être enregistré", exception);
+            ShowStorageError("ReviewResultNotSaved", exception);
             return false;
         }
         finally
@@ -123,11 +123,15 @@ public partial class ReviewPromptWindow : Window
         }
     }
 
-    private static void ShowStorageError(string operation, LocalStorageException exception)
+    private void ShowStorageError(string operationKey, LocalStorageException exception)
     {
         MessageBox.Show(
-            $"{operation} : {exception.Message}",
-            "Erreur de stockage",
+            $"{UiText.Get(operationKey, UiResources.CurrentLanguage)}{Environment.NewLine}"
+            + UiText.Format(
+                "StorageDiagnostic",
+                UiResources.CurrentLanguage,
+                exception.InnerException?.Message ?? exception.Message),
+            UiText.Get("StorageErrorTitle", UiResources.CurrentLanguage),
             MessageBoxButton.OK,
             MessageBoxImage.Error);
     }

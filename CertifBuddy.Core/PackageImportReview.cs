@@ -5,14 +5,16 @@ namespace CertifBuddy.Core;
 
 public sealed class ReviewedImportCard : INotifyPropertyChanged
 {
+    private readonly string _uiLanguage;
     private string _question;
     private string _answer;
     private bool _isExcluded;
 
-    internal ReviewedImportCard(int index, ImportedCard card)
+    internal ReviewedImportCard(int index, ImportedCard card, string uiLanguage)
     {
         Index = index;
         OriginalCard = card;
+        _uiLanguage = uiLanguage;
         _question = card.Question;
         _answer = card.Answer;
     }
@@ -21,7 +23,7 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
 
     public int Index { get; }
 
-    public string DisplayLabel => $"Carte {Index + 1}";
+    public string DisplayLabel => UiText.Format("CardLabel", _uiLanguage, Index + 1);
 
     public ImportedCard OriginalCard { get; }
 
@@ -85,12 +87,12 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
 
     public string QuestionDiagnostic =>
         string.IsNullOrWhiteSpace(Question)
-            ? $"$.cards[{Index}].question : la question ne peut pas être vide ou blanche."
+            ? $"$.cards[{Index}].question: {UiText.Get("QuestionRequired", _uiLanguage)}"
             : string.Empty;
 
     public string AnswerDiagnostic =>
         string.IsNullOrWhiteSpace(Answer)
-            ? $"$.cards[{Index}].answer : la réponse ne peut pas être vide ou blanche."
+            ? $"$.cards[{Index}].answer: {UiText.Get("AnswerRequired", _uiLanguage)}"
             : string.Empty;
 
     public string Diagnostic => string.Join(
@@ -106,12 +108,12 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
         && (Question != OriginalCard.Question || Answer != OriginalCard.Answer);
 
     public string Status => IsExcluded
-        ? "Exclue"
+        ? UiText.Get("CardExcluded", _uiLanguage)
         : !IsValid
-            ? "Invalide — corrigez la question et la réponse ou excluez cette carte."
+            ? UiText.Get("CardInvalid", _uiLanguage)
             : IsCorrected
-                ? "Corrigée"
-                : "Valide";
+                ? UiText.Get("CardCorrected", _uiLanguage)
+                : UiText.Get("CardValid", _uiLanguage);
 
     internal ImportedCard ToImportedCard() =>
         OriginalCard with { Question = Question, Answer = Answer };
@@ -123,13 +125,20 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
 public sealed class PackageImportReview : INotifyPropertyChanged
 {
     private readonly IReadOnlyList<ReviewedImportCard> _cards;
+    private readonly string _uiLanguage;
 
-    public PackageImportReview(ImportedPackage package)
+    public PackageImportReview(ImportedPackage package, string uiLanguage = "fr")
     {
         ArgumentNullException.ThrowIfNull(package);
+        if (uiLanguage is not ("fr" or "en"))
+        {
+            throw new ArgumentOutOfRangeException(nameof(uiLanguage));
+        }
+
+        _uiLanguage = uiLanguage;
         Title = package.Title;
         _cards = package.Cards
-            .Select((card, index) => new ReviewedImportCard(index, card))
+            .Select((card, index) => new ReviewedImportCard(index, card, _uiLanguage))
             .ToArray();
 
         foreach (var card in _cards)
@@ -159,20 +168,44 @@ public sealed class PackageImportReview : INotifyPropertyChanged
 
     public bool CanConfirm => AcceptedCount > 0 && InvalidCount == 0;
 
-    public string Summary =>
-        $"{AcceptedCount} acceptée{(AcceptedCount == 1 ? string.Empty : "s")} "
-        + $"({ValidCount} valide{(ValidCount == 1 ? string.Empty : "s")}, "
-        + $"{CorrectedCount} corrigée{(CorrectedCount == 1 ? string.Empty : "s")}), "
-        + $"{ExcludedCount} exclue{(ExcludedCount == 1 ? string.Empty : "s")}, "
-        + $"{InvalidCount} invalide{(InvalidCount == 1 ? string.Empty : "s")} "
-        + $"sur {_cards.Count} carte{(_cards.Count == 1 ? string.Empty : "s")}.";
+    public string Summary => _uiLanguage == "en"
+        ? UiText.Format(
+            "ImportSummary",
+            _uiLanguage,
+            AcceptedCount,
+            string.Empty,
+            ValidCount,
+            string.Empty,
+            CorrectedCount,
+            string.Empty,
+            ExcludedCount,
+            string.Empty,
+            InvalidCount,
+            string.Empty,
+            _cards.Count,
+            string.Empty)
+        : UiText.Format(
+            "ImportSummary",
+            _uiLanguage,
+            AcceptedCount,
+            AcceptedCount == 1 ? string.Empty : "s",
+            ValidCount,
+            ValidCount == 1 ? string.Empty : "s",
+            CorrectedCount,
+            CorrectedCount == 1 ? string.Empty : "s",
+            ExcludedCount,
+            ExcludedCount == 1 ? string.Empty : "s",
+            InvalidCount,
+            InvalidCount == 1 ? string.Empty : "s",
+            _cards.Count,
+            _cards.Count == 1 ? string.Empty : "s");
 
     public PackageImportRecords CreateRecords(string packageName, DateTimeOffset importedAt)
     {
         if (!CanConfirm)
         {
             throw new InvalidOperationException(
-                "Corrigez ou excluez les cartes invalides et conservez au moins une carte avant de confirmer.");
+                UiText.Get("FixOrExcludeCards", _uiLanguage));
         }
 
         var acceptedCards = _cards

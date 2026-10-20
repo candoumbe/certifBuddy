@@ -16,12 +16,15 @@ public partial class MainWindow : Window
     private readonly PackageImportFileReader _packageImportFileReader = new();
     private bool _isRefreshingPackages;
     private bool _isRefreshingPreferences;
+    private string _uiLanguage;
     private string? _lastReviewCardId;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
+        _uiLanguage = _localStore.GetSettings().UiLanguage;
+        UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
         _characterStateMachine.StateChanged += state => CompanionCharacter.State = state;
         RefreshAssistantControls();
@@ -58,8 +61,8 @@ public partial class MainWindow : Window
             || intervalMinutes is < 1 or > 120)
         {
             MessageBox.Show(
-                "Saisissez un nombre entier de minutes compris entre 1 et 120.",
-                "Intervalle invalide",
+                Text("InvalidIntervalMessage"),
+                Text("InvalidIntervalTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
             RefreshAssistantPreferences();
@@ -94,6 +97,10 @@ public partial class MainWindow : Window
         {
             var settings = _localStore.GetSettings();
             _localStore.SaveSettings(settings with { UiLanguage = language });
+            _uiLanguage = language;
+            UiResources.SetLanguage(language);
+            RefreshAssistantControls();
+            RefreshPackageList();
         }
         catch (LocalStorageException exception)
         {
@@ -111,8 +118,8 @@ public partial class MainWindow : Window
     {
         var fileDialog = new OpenFileDialog
         {
-            Title = "Sélectionner un paquet JSON Certif Buddy",
-            Filter = "Paquet JSON Certif Buddy (*.json)|*.json",
+            Title = Text("SelectImportFileTitle"),
+            Filter = Text("ImportFileFilter"),
             DefaultExt = ".json",
             CheckFileExists = true,
             Multiselect = false
@@ -126,13 +133,13 @@ public partial class MainWindow : Window
         ImportedPackage package;
         try
         {
-            package = _packageImportFileReader.Read(fileDialog.FileName);
+            package = _packageImportFileReader.Read(fileDialog.FileName, _uiLanguage);
         }
         catch (PackageImportException exception)
         {
             MessageBox.Show(
-                exception.Message,
-                "Import impossible",
+                UiText.TranslateImportError(exception.Message, _uiLanguage),
+                Text("ImportFailedTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             return;
@@ -153,16 +160,20 @@ public partial class MainWindow : Window
             _localStore.CreatePackage(records.Package, records.Cards, records.ImportedAt);
             RefreshPackageList();
             MessageBox.Show(
-                $"Le paquet « {records.Package.Name} » et ses {records.Cards.Count} cartes ont été importés.",
-                "Import terminé",
+                UiText.Format(
+                    "ImportCompletedMessage",
+                    _uiLanguage,
+                    records.Package.Name,
+                    records.Cards.Count),
+                Text("ImportCompletedTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
         catch (LocalStorageException exception)
         {
             MessageBox.Show(
-                $"Le paquet n’a pas été enregistré : {exception.Message}",
-                "Erreur de stockage",
+                FormatStorageFailure("PackageSaveFailed", exception),
+                Text("StorageErrorTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
@@ -193,7 +204,7 @@ public partial class MainWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            ShowPackageStorageError("La sélection du paquet n’a pas été enregistrée", exception);
+            ShowPackageStorageError("PackageSelectionNotSaved", exception);
             RefreshPackageList();
         }
     }
@@ -210,8 +221,8 @@ public partial class MainWindow : Window
             if (!_localStore.RenamePackage(selectedPackage.Package.Id, PackageNameTextBox.Text))
             {
                 MessageBox.Show(
-                    "Ce paquet n’existe plus dans le stockage local.",
-                    "Renommage impossible",
+                    Text("PackageMissing"),
+                    Text("RenameFailed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
                 RefreshPackageList();
@@ -223,14 +234,14 @@ public partial class MainWindow : Window
         catch (ArgumentException exception)
         {
             MessageBox.Show(
-                exception.Message,
-                "Nom de paquet invalide",
+                TranslatePackageNameError(exception),
+                Text("PackageNameInvalid"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
         catch (LocalStorageException exception)
         {
-            ShowPackageStorageError("Le paquet n’a pas été renommé", exception);
+            ShowPackageStorageError("PackageNotRenamed", exception);
         }
     }
 
@@ -243,8 +254,8 @@ public partial class MainWindow : Window
 
         var confirmation = MessageBox.Show(
             this,
-            $"Supprimer le paquet « {selectedPackage.Package.Name} » et toutes ses cartes, étiquettes et données de révision ? Cette action est définitive.",
-            "Confirmer la suppression",
+            UiText.Format("ConfirmDeleteMessage", _uiLanguage, selectedPackage.Package.Name),
+            Text("ConfirmDeleteTitle"),
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning);
         if (confirmation != MessageBoxResult.Yes)
@@ -258,8 +269,8 @@ public partial class MainWindow : Window
             if (!_localStore.DeletePackage(selectedPackage.Package.Id))
             {
                 MessageBox.Show(
-                    "Ce paquet n’existe plus dans le stockage local.",
-                    "Suppression impossible",
+                    Text("PackageMissing"),
+                    Text("DeleteFailed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
                 RefreshPackageList();
@@ -276,7 +287,7 @@ public partial class MainWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            ShowPackageStorageError("Le paquet n’a pas été supprimé", exception);
+            ShowPackageStorageError("PackageNotDeleted", exception);
         }
     }
 
@@ -284,10 +295,10 @@ public partial class MainWindow : Window
     {
         var fileDialog = new SaveFileDialog
         {
-            Title = "Enregistrer un modèle de paquet JSON",
-            Filter = "Paquet JSON Certif Buddy (*.json)|*.json",
+            Title = Text("TemplateSaveTitle"),
+            Filter = Text("ImportFileFilter"),
             DefaultExt = ".json",
-            FileName = "certif-buddy-package-v1.json",
+            FileName = Text("TemplateFileName"),
             AddExtension = true,
             OverwritePrompt = true,
             ValidateNames = true
@@ -305,8 +316,12 @@ public partial class MainWindow : Window
                 PackageImportTemplate.CreateJson(),
                 new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
             MessageBox.Show(
-                $"Le modèle JSON a été enregistré dans :{Environment.NewLine}{fileDialog.FileName}{Environment.NewLine}{Environment.NewLine}Remplacez les exemples en conservant les noms de champs et la structure.",
-                "Modèle enregistré",
+                UiText.Format(
+                    "TemplateSavedMessage",
+                    _uiLanguage,
+                    Environment.NewLine,
+                    fileDialog.FileName),
+                Text("TemplateSavedTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
@@ -328,14 +343,21 @@ public partial class MainWindow : Window
         }
     }
 
-    private static void ShowTemplateSaveError(Exception exception)
+    private void ShowTemplateSaveError(Exception exception)
     {
         MessageBox.Show(
-            $"Le modèle n’a pas pu être enregistré : {exception.Message}",
-            "Erreur d’enregistrement",
+            UiText.Format("TemplateSaveFailed", _uiLanguage, exception.Message),
+            Text("SaveErrorTitle"),
             MessageBoxButton.OK,
             MessageBoxImage.Error);
     }
+
+    private string FormatStorageFailure(string messageKey, LocalStorageException exception) =>
+        $"{Text(messageKey)}{Environment.NewLine}"
+        + UiText.Format(
+            "StorageDiagnostic",
+            _uiLanguage,
+            exception.InnerException?.Message ?? exception.Message);
 
     private void UpdateAssistantState(bool isActive)
     {
@@ -349,8 +371,8 @@ public partial class MainWindow : Window
                             && summary.CardCount > 0)))
             {
                 MessageBox.Show(
-                    "Aucun paquet non vide n’est sélectionné. Sélectionnez ou importez un paquet contenant au moins une carte, puis réessayez.",
-                    "Activation impossible",
+                    Text("NoActivePackage"),
+                    Text("ActivationFailed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
                 return;
@@ -371,8 +393,8 @@ public partial class MainWindow : Window
         catch (LocalStorageException exception)
         {
             MessageBox.Show(
-                $"Le réglage de l’assistant n’a pas été enregistré : {exception.Message}",
-                "Certif Buddy",
+                FormatStorageFailure("AssistantSettingsFailure", exception),
+                Text("ApplicationTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
@@ -391,8 +413,8 @@ public partial class MainWindow : Window
             if (activePackageId is null)
             {
                 MessageBox.Show(
-                    "Sélectionnez un paquet contenant des cartes avant de lancer une révision.",
-                    "Aucune carte disponible",
+                    Text("SelectPackageForReview"),
+                    Text("NoCardsAvailable"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 return;
@@ -405,8 +427,8 @@ public partial class MainWindow : Window
             if (cardId is null)
             {
                 MessageBox.Show(
-                    "Aucune carte n’est actuellement à réviser.",
-                    "Révision terminée",
+                    Text("NoCardDue"),
+                    Text("ReviewCompleted"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 return;
@@ -417,7 +439,7 @@ public partial class MainWindow : Window
             if (card is null)
             {
                 throw new LocalStorageException(
-                    "La carte sélectionnée n’existe plus dans le paquet actif.",
+                    Text("ReviewCardMissing"),
                     new InvalidOperationException($"Carte introuvable : {cardId}."));
             }
 
@@ -433,7 +455,7 @@ public partial class MainWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            ShowPackageStorageError("La sollicitation n’a pas pu être enregistrée", exception);
+            ShowPackageStorageError("ReviewPromptNotSaved", exception);
         }
     }
 
@@ -457,11 +479,11 @@ public partial class MainWindow : Window
         }
     }
 
-    private static void ShowSettingsStorageError(LocalStorageException exception)
+    private void ShowSettingsStorageError(LocalStorageException exception)
     {
         MessageBox.Show(
-            $"Les préférences n’ont pas pu être enregistrées ou chargées : {exception.Message}",
-            "Erreur de stockage",
+            FormatStorageFailure("PreferencesFailure", exception),
+            Text("StorageErrorTitle"),
             MessageBoxButton.OK,
             MessageBoxImage.Error);
     }
@@ -470,8 +492,8 @@ public partial class MainWindow : Window
     {
         CompanionCharacter.IsPaused = !_assistantSession.IsActive;
         AssistantStatus.Text = _assistantSession.IsActive
-            ? "L’assistant est démarré pour cette session."
-            : "L’assistant est en pause.";
+            ? Text("AssistantStarted")
+            : Text("AssistantStopped");
         StartButton.IsEnabled = !_assistantSession.IsActive;
         PauseButton.IsEnabled = _assistantSession.IsActive;
         PresentReviewButton.IsEnabled = _assistantSession.IsActive;
@@ -492,7 +514,7 @@ public partial class MainWindow : Window
         }
         catch (LocalStorageException exception)
         {
-            ShowPackageStorageError("La liste des paquets n’a pas pu être chargée", exception);
+            ShowPackageStorageError("PackageListNotLoaded", exception);
             PackagesList.ItemsSource = Array.Empty<PackageSummary>();
             PackagesList.SelectedItem = null;
             PackageNameTextBox.Clear();
@@ -511,14 +533,28 @@ public partial class MainWindow : Window
         DeletePackageButton.IsEnabled = hasSelection;
     }
 
-    private static void ShowPackageStorageError(string operation, LocalStorageException exception)
+    private void ShowPackageStorageError(string operationKey, LocalStorageException exception)
     {
         MessageBox.Show(
-            $"{operation} : {exception.Message}",
-            "Erreur de stockage",
+            UiText.Format(
+                "PackageStorageOperation",
+                _uiLanguage,
+                Text(operationKey),
+                UiText.Format(
+                    "StorageDiagnostic",
+                    _uiLanguage,
+                    exception.InnerException?.Message ?? exception.Message)),
+            Text("StorageErrorTitle"),
             MessageBoxButton.OK,
             MessageBoxImage.Error);
     }
+
+    private string Text(string key) => UiText.Get(key, _uiLanguage);
+
+    private string TranslatePackageNameError(ArgumentException exception) =>
+        exception.Message.Contains("entre 1 et 100 caractères", StringComparison.Ordinal)
+            ? Text("PackageNameValidation")
+            : exception.Message;
 
     private PackageSummary? SelectedPackage => PackagesList.SelectedItem as PackageSummary;
 }

@@ -1,0 +1,288 @@
+namespace CertifBuddy.Core;
+
+public static class UiText
+{
+    private static readonly IReadOnlyDictionary<string, (string French, string English)> Texts =
+        new Dictionary<string, (string French, string English)>(StringComparer.Ordinal)
+        {
+            ["Brand"] = ("CERTIF BUDDY", "CERTIF BUDDY"),
+            ["HomeSubtitle"] = ("Votre espace de révision", "Your revision space"),
+            ["AssistantHeading"] = ("Assistant de révision", "Revision assistant"),
+            ["AssistantStopped"] = ("L’assistant est en pause.", "The assistant is paused."),
+            ["AssistantStarted"] = ("L’assistant est démarré pour cette session.", "The assistant is running for this session."),
+            ["AssistantInterval"] = ("Intervalle entre les sollicitations (minutes)", "Interval between prompts (minutes)"),
+            ["IntervalTooltip"] = ("Valeur entière de 1 à 120 minutes", "Whole number from 1 to 120 minutes"),
+            ["Save"] = ("Enregistrer", "Save"),
+            ["InterfaceLanguage"] = ("Langue de l’interface", "Interface language"),
+            ["French"] = ("Français", "French"),
+            ["English"] = ("English", "English"),
+            ["StartAssistant"] = ("Démarrer l’assistant", "Start assistant"),
+            ["PauseAssistant"] = ("Mettre en pause", "Pause"),
+            ["PresentReview"] = ("Présenter une question", "Present a question"),
+            ["NoCardsAvailable"] = ("Aucune carte disponible", "No cards available"),
+            ["SelectPackageForReview"] = ("Sélectionnez un paquet contenant des cartes avant de lancer une révision.", "Select a package with cards before starting a review."),
+            ["ReviewCompleted"] = ("Révision terminée", "Review complete"),
+            ["NoCardDue"] = ("Aucune carte n’est actuellement à réviser.", "No cards are currently due for review."),
+            ["ReviewCardMissing"] = ("La carte sélectionnée n’existe plus dans le paquet actif.", "The selected card no longer exists in the active package."),
+            ["ReviewPromptNotSaved"] = ("La sollicitation n’a pas pu être enregistrée", "The prompt could not be saved"),
+            ["ReviewWindowTitle"] = ("Révision", "Review"),
+            ["RevealAnswerButton"] = ("Révéler la réponse", "Reveal answer"),
+            ["CloseWithoutResultHint"] = ("Fermer cette fenêtre termine la sollicitation sans résultat.", "Closing this window ends the prompt without a result."),
+            ["ReviewResultNotSaved"] = ("Le résultat n’a pas pu être enregistré", "The result could not be saved"),
+            ["PackagesHeading"] = ("Paquets de révision", "Revision packages"),
+            ["ImportDescription"] = ("Importez un paquet de questions au format JSON Certif Buddy v1.", "Import a question package in Certif Buddy v1 JSON format."),
+            ["ImportPackage"] = ("Importer un paquet JSON", "Import JSON package"),
+            ["DownloadTemplate"] = ("Télécharger un modèle JSON", "Download JSON template"),
+            ["SavedPackages"] = ("Paquets enregistrés", "Saved packages"),
+            ["PackageCardCount"] = ("{0} carte", "{0} card"),
+            ["PackageCardCountPlural"] = ("{0} cartes", "{0} cards"),
+            ["PackageNameTooltip"] = ("Nom du paquet (1 à 100 caractères)", "Package name (1 to 100 characters)"),
+            ["Rename"] = ("Renommer", "Rename"),
+            ["Delete"] = ("Supprimer", "Delete"),
+            ["Quit"] = ("Quitter", "Quit"),
+            ["InvalidIntervalMessage"] = ("Saisissez un nombre entier de minutes compris entre 1 et 120.", "Enter a whole number of minutes between 1 and 120."),
+            ["InvalidIntervalTitle"] = ("Intervalle invalide", "Invalid interval"),
+            ["SelectImportFileTitle"] = ("Sélectionner un paquet JSON Certif Buddy", "Select a Certif Buddy JSON package"),
+            ["ImportFileFilter"] = ("Paquet JSON Certif Buddy (*.json)|*.json", "Certif Buddy JSON package (*.json)|*.json"),
+            ["ImportFailedTitle"] = ("Import impossible", "Import failed"),
+            ["ImportCompletedTitle"] = ("Import terminé", "Import complete"),
+            ["ImportCompletedMessage"] = ("Le paquet « {0} » et ses {1} cartes ont été importés.", "Package “{0}” and its {1} cards were imported."),
+            ["PackageSaveFailed"] = ("Le paquet n’a pas été enregistré.", "The package could not be saved."),
+            ["StorageErrorTitle"] = ("Erreur de stockage", "Storage error"),
+            ["PackageSelectionNotSaved"] = ("La sélection du paquet n’a pas été enregistrée", "The package selection could not be saved"),
+            ["PackageMissing"] = ("Ce paquet n’existe plus dans le stockage local.", "This package no longer exists in local storage."),
+            ["RenameFailed"] = ("Renommage impossible", "Rename failed"),
+            ["PackageNameInvalid"] = ("Nom de paquet invalide", "Invalid package name"),
+            ["PackageNameValidation"] = ("Le nom du paquet doit contenir entre 1 et 100 caractères.", "The package name must contain 1 to 100 characters."),
+            ["ConfirmDeleteMessage"] = ("Supprimer le paquet « {0} » et toutes ses cartes, étiquettes et données de révision ? Cette action est définitive.", "Delete package “{0}” and all its cards, tags, and review data? This cannot be undone."),
+            ["ConfirmDeleteTitle"] = ("Confirmer la suppression", "Confirm deletion"),
+            ["DeleteFailed"] = ("Suppression impossible", "Delete failed"),
+            ["TemplateSaveTitle"] = ("Enregistrer un modèle de paquet JSON", "Save a JSON package template"),
+            ["TemplateFileName"] = ("certif-buddy-package-v1.json", "certif-buddy-package-v1.json"),
+            ["TemplateSavedMessage"] = ("Le modèle JSON a été enregistré dans :{0}{1}{0}{0}Remplacez les exemples en conservant les noms de champs et la structure.", "The JSON template was saved to:{0}{1}{0}{0}Replace the examples while keeping the field names and structure."),
+            ["TemplateSavedTitle"] = ("Modèle enregistré", "Template saved"),
+            ["TemplateSaveFailed"] = ("Le modèle n’a pas pu être enregistré : {0}", "The template could not be saved: {0}"),
+            ["SaveErrorTitle"] = ("Erreur d’enregistrement", "Save error"),
+            ["NoActivePackage"] = ("Aucun paquet non vide n’est sélectionné. Sélectionnez ou importez un paquet contenant au moins une carte, puis réessayez.", "No non-empty package is selected. Select or import a package with at least one card, then try again."),
+            ["ActivationFailed"] = ("Activation impossible", "Cannot start assistant"),
+            ["AssistantSettingsFailure"] = ("Le réglage de l’assistant n’a pas été enregistré.", "The assistant setting could not be saved."),
+            ["StorageDiagnostic"] = ("Détail technique : {0}", "Technical details: {0}"),
+            ["ApplicationTitle"] = ("Certif Buddy", "Certif Buddy"),
+            ["PreferencesFailure"] = ("Les préférences n’ont pas pu être enregistrées ou chargées.", "Preferences could not be saved or loaded."),
+            ["PackageListNotLoaded"] = ("La liste des paquets n’a pas pu être chargée", "The package list could not be loaded"),
+            ["PackageNotRenamed"] = ("Le paquet n’a pas été renommé", "The package could not be renamed"),
+            ["PackageNotDeleted"] = ("Le paquet n’a pas été supprimé", "The package could not be deleted"),
+            ["PackageStorageOperation"] = ("{0} : {1}", "{0}: {1}"),
+            ["PreviewTitle"] = ("Aperçu de l’import", "Import preview"),
+            ["PackageName"] = ("Nom du paquet", "Package name"),
+            ["CardCountInSourceSingular"] = ("{0} carte dans le fichier source.", "{0} card in the source file."),
+            ["CardCountInSourcePlural"] = ("{0} cartes dans le fichier source.", "{0} cards in the source file."),
+            ["PreviewCards"] = ("Cartes de l’aperçu", "Preview cards"),
+            ["Question"] = ("Question", "Question"),
+            ["Answer"] = ("Réponse", "Answer"),
+            ["QuestionCard"] = ("Question de la carte", "Card question"),
+            ["AnswerCard"] = ("Réponse de la carte", "Card answer"),
+            ["ExplanationPrefix"] = ("Explication : ", "Explanation: "),
+            ["LanguagePrefix"] = ("Langue : ", "Language: "),
+            ["TagsPrefix"] = ("  |  Tags : ", "  |  Tags: "),
+            ["ExcludeCard"] = ("Exclure explicitement cette carte de l’import", "Explicitly exclude this card from the import"),
+            ["Cancel"] = ("Annuler", "Cancel"),
+            ["CreatePackage"] = ("Créer le paquet", "Create package"),
+            ["CardLabel"] = ("Carte {0}", "Card {0}"),
+            ["CardExcluded"] = ("Exclue", "Excluded"),
+            ["CardInvalid"] = ("Invalide — corrigez la question et la réponse ou excluez cette carte.", "Invalid — correct the question and answer, or exclude this card."),
+            ["CardCorrected"] = ("Corrigée", "Corrected"),
+            ["CardValid"] = ("Valide", "Valid"),
+            ["RevealAnswer"] = ("Afficher la réponse", "Reveal answer"),
+            ["HideAnswer"] = ("Masquer la réponse", "Hide answer"),
+            ["ReviewAgain"] = ("À revoir", "Again"),
+            ["ReviewHard"] = ("Difficile", "Hard"),
+            ["ReviewGood"] = ("Correct", "Good"),
+            ["ReviewEasy"] = ("Facile", "Easy"),
+            ["PassCard"] = ("Passer", "Pass"),
+            ["Close"] = ("Fermer", "Close"),
+            ["NextCard"] = ("Question suivante", "Next question"),
+            ["StatisticsHeading"] = ("Statistiques", "Statistics"),
+            ["GlobalSummary"] = ("Résumé global", "Overall summary"),
+            ["PackageStatistics"] = ("Statistiques du paquet", "Package statistics"),
+            ["PromptsShown"] = ("Sollicitations présentées", "Prompts shown"),
+            ["ReviewsCompleted"] = ("Révisions terminées", "Reviews completed"),
+            ["CardsDue"] = ("Cartes à revoir", "Cards due"),
+            ["NextDueDate"] = ("Prochaine échéance", "Next due"),
+            ["ReviewAgainCount"] = ("À revoir", "Again"),
+            ["ReviewHardCount"] = ("Difficile", "Hard"),
+            ["ReviewGoodCount"] = ("Correct", "Good"),
+            ["ReviewEasyCount"] = ("Facile", "Easy"),
+            ["NoStatistics"] = ("Aucune statistique disponible.", "No statistics available."),
+            ["QuestionRequired"] = ("la question ne peut pas être vide ou blanche.", "the question cannot be empty or whitespace."),
+            ["AnswerRequired"] = ("la réponse ne peut pas être vide ou blanche.", "the answer cannot be empty or whitespace."),
+            ["ImportSummary"] = ("{0} acceptée{1} ({2} valide{3}, {4} corrigée{5}), {6} exclue{7}, {8} invalide{9} sur {10} carte{11}.", "{0} accepted ({2} valid, {4} corrected), {6} excluded, {8} invalid out of {10} cards."),
+            ["NoImportConfirmed"] = ("Aucun import n’a été confirmé.", "No import has been confirmed."),
+            ["FixOrExcludeCards"] = ("Corrigez ou excluez les cartes invalides et conservez au moins une carte avant de confirmer.", "Correct or exclude invalid cards and keep at least one card before confirming."),
+            ["CompanionName"] = ("Personnage pixel art de Certif Buddy", "Certif Buddy pixel-art character"),
+            ["ParserFileTooLarge"] = ("Le fichier dépasse la limite de {0} Mio.", "The file exceeds the {0} MiB limit."),
+            ["ParserInvalidUtf8"] = ("Le fichier n’est pas encodé en UTF-8 valide.", "The file is not valid UTF-8."),
+            ["ParserMalformedJson"] = ("Le JSON est mal formé à la ligne {0}, colonne {1}.", "Malformed JSON at line {0}, column {1}."),
+            ["ParserFileUnreadable"] = ("Le fichier « {0} » n’a pas pu être lu.", "File “{0}” could not be read."),
+            ["ParserRootObject"] = ("la racine JSON doit être un objet", "the JSON root must be an object"),
+            ["ParserExpectedFormat"] = ("la valeur attendue est « certif-buddy »", "the expected value is “certif-buddy”"),
+            ["ParserRequiredField"] = ("champ obligatoire absent", "required field is missing"),
+            ["ParserExpectedInteger"] = ("un entier est attendu", "an integer is required"),
+            ["ParserExpectedString"] = ("une chaîne est attendue", "a string is required"),
+            ["ParserVersionUnsupported"] = ("la version {0} n’est pas prise en charge", "version {0} is not supported"),
+            ["ParserTitleLength"] = ("le titre doit contenir entre 1 et 100 caractères après trim", "the title must contain 1 to 100 characters after trimming"),
+            ["ParserExpectedArray"] = ("un tableau est attendu", "an array is required"),
+            ["ParserCardCount"] = ("le paquet doit contenir entre 1 et {0} cartes", "the package must contain 1 to {0} cards"),
+            ["ParserCardObject"] = ("une carte doit être un objet", "a card must be an object"),
+            ["ParserExpectedStringOrNull"] = ("une chaîne ou null est attendu", "a string or null is required"),
+            ["ParserExpectedLanguageTag"] = ("une balise de langue BCP 47 est attendue", "a BCP 47 language tag is required"),
+            ["ParserInvalidLanguageTag"] = ("la balise de langue BCP 47 est invalide", "the BCP 47 language tag is invalid"),
+            ["ParserExpectedStringArray"] = ("un tableau de chaînes est attendu", "an array of strings is required"),
+            ["ParserMaxTags"] = ("au plus {0} tags sont autorisés", "at most {0} tags are allowed"),
+            ["ParserTagString"] = ("un tag doit être une chaîne", "a tag must be a string"),
+            ["ParserTagLength"] = ("un tag doit contenir entre 1 et 64 caractères après trim", "a tag must contain 1 to 64 characters after trimming"),
+            ["ParserUnknownProperty"] = ("propriété inconnue", "unknown property"),
+            ["ParserDuplicateProperty"] = ("propriété JSON dupliquée", "duplicate JSON property"),
+            ["StartupInstanceUnresponsive"] = ("L’instance déjà ouverte n’a pas répondu. Réessayez dans quelques instants.", "The existing instance did not respond. Try again in a few moments."),
+            ["StartupFailure"] = ("Certif Buddy n’a pas pu démarrer.", "Certif Buddy could not start."),
+            ["ActivationServiceFailure"] = ("Le service d’activation de Certif Buddy a échoué.", "The Certif Buddy activation service failed.")
+        };
+
+    public static IReadOnlyCollection<string> Keys => Texts.Keys.ToArray();
+
+    public static string Get(string key, string language = "fr")
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        if (!Texts.TryGetValue(key, out var text))
+        {
+            throw new KeyNotFoundException($"Unknown UI text: {key}.");
+        }
+
+        return language switch
+        {
+            "fr" => text.French,
+            "en" => text.English,
+            _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
+        };
+    }
+
+    public static string Format(string key, string language, params object?[] arguments) =>
+        string.Format(
+            language == "en"
+                ? System.Globalization.CultureInfo.GetCultureInfo("en-US")
+                : System.Globalization.CultureInfo.GetCultureInfo("fr-FR"),
+            Get(key, language),
+            arguments);
+
+    public static string TranslateImportDetail(string detail, string language)
+    {
+        ValidateLanguage(language);
+        if (language == "fr")
+        {
+            return detail;
+        }
+
+        var dynamicMatch = System.Text.RegularExpressions.Regex.Match(
+            detail,
+            @"^(?:la version )(?<version>-?\d+)(?: n’est pas prise en charge)$");
+        if (dynamicMatch.Success)
+        {
+            return Format("ParserVersionUnsupported", language, dynamicMatch.Groups["version"].Value);
+        }
+
+        dynamicMatch = System.Text.RegularExpressions.Regex.Match(
+            detail,
+            @"^le paquet doit contenir entre 1 et (?<count>\d+) cartes$");
+        if (dynamicMatch.Success)
+        {
+            return Format("ParserCardCount", language, dynamicMatch.Groups["count"].Value);
+        }
+
+        dynamicMatch = System.Text.RegularExpressions.Regex.Match(
+            detail,
+            @"^au plus (?<count>\d+) tags sont autorisés$");
+        if (dynamicMatch.Success)
+        {
+            return Format("ParserMaxTags", language, dynamicMatch.Groups["count"].Value);
+        }
+
+        var keys = new[]
+        {
+            "ParserRootObject", "ParserExpectedFormat", "ParserRequiredField",
+            "ParserExpectedInteger", "ParserExpectedString", "ParserTitleLength", "ParserExpectedArray",
+            "ParserCardObject", "ParserExpectedStringOrNull", "ParserExpectedLanguageTag",
+            "ParserInvalidLanguageTag", "ParserExpectedStringArray", "ParserTagString",
+            "ParserTagLength", "ParserUnknownProperty", "ParserDuplicateProperty"
+        };
+        foreach (var key in keys)
+        {
+            if (Get(key) == detail)
+            {
+                return Get(key, language);
+            }
+        }
+
+        return detail;
+    }
+
+    public static string TranslateImportError(string message, string language)
+    {
+        ValidateLanguage(language);
+        if (language == "fr")
+        {
+            return message;
+        }
+
+        var malformedMatch = System.Text.RegularExpressions.Regex.Match(
+            message,
+            @"^Le JSON est mal formé à la ligne (?<line>\d+), colonne (?<column>\d+)\.$");
+        if (malformedMatch.Success)
+        {
+            return Format(
+                "ParserMalformedJson",
+                language,
+                malformedMatch.Groups["line"].Value,
+                malformedMatch.Groups["column"].Value);
+        }
+
+        var sizeMatch = System.Text.RegularExpressions.Regex.Match(
+            message,
+            @"^Le fichier dépasse la limite de (?<size>\d+) Mio\.$");
+        if (sizeMatch.Success)
+        {
+            return Format("ParserFileTooLarge", language, sizeMatch.Groups["size"].Value);
+        }
+
+        if (message == Get("ParserInvalidUtf8"))
+        {
+            return Get("ParserInvalidUtf8", language);
+        }
+
+        var unreadableMatch = System.Text.RegularExpressions.Regex.Match(
+            message,
+            "^Le fichier « (?<path>.*) » n’a pas pu être lu\\.$");
+        if (unreadableMatch.Success)
+        {
+            return Format("ParserFileUnreadable", language, unreadableMatch.Groups["path"].Value);
+        }
+
+        var invalidMatch = System.Text.RegularExpressions.Regex.Match(
+            message,
+            @"^(?<path>\$.*?) : (?<detail>.*)\.$");
+        if (invalidMatch.Success)
+        {
+            return $"{invalidMatch.Groups["path"].Value}: "
+                + $"{TranslateImportDetail(invalidMatch.Groups["detail"].Value, language)}.";
+        }
+
+        return message;
+    }
+
+    private static void ValidateLanguage(string language)
+    {
+        if (language is not ("fr" or "en"))
+        {
+            throw new ArgumentOutOfRangeException(nameof(language));
+        }
+    }
+}

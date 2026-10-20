@@ -1,7 +1,7 @@
 <Window x:Class="CertifBuddy.Desktop.ImportPreviewWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Aperçu de l’import"
+        Title="{DynamicResource PreviewTitle}"
         Width="820"
         Height="720"
         MinWidth="600"
@@ -17,7 +17,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
-            <TextBlock Text="Nom du paquet"
+            <TextBlock Text="{DynamicResource PackageName}"
                        Foreground="#17243A"
                        FontSize="15"
                        FontWeight="SemiBold" />
@@ -26,7 +26,7 @@
                      Padding="9,7"
                      MaxLength="100"
                      FontSize="14"
-                     AutomationProperties.Name="Nom du paquet" />
+                     AutomationProperties.Name="{DynamicResource PackageName}" />
             <TextBlock x:Name="PackageNameError"
                        Margin="0,4,0,0"
                        Foreground="#B42318"
@@ -54,7 +54,7 @@
                   BorderThickness="0"
                   Background="Transparent"
                   ScrollViewer.VerticalScrollBarVisibility="Auto"
-                  AutomationProperties.Name="Cartes de l’aperçu">
+                  AutomationProperties.Name="{DynamicResource PreviewCards}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border Margin="0,0,0,10"
@@ -71,13 +71,13 @@
                             <TextBlock Margin="0,8,0,3"
                                        Foreground="#26344D"
                                        FontWeight="SemiBold"
-                                       Text="Question" />
+                                       Text="{DynamicResource Question}" />
                             <TextBox Padding="8,6"
                                      AcceptsReturn="True"
                                      MinHeight="38"
                                      Text="{Binding Question, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      TextWrapping="Wrap"
-                                     AutomationProperties.Name="Question de la carte" />
+                                     AutomationProperties.Name="{DynamicResource QuestionCard}" />
                             <TextBlock Margin="0,3,0,0"
                                        Foreground="#B42318"
                                        FontSize="12"
@@ -86,13 +86,13 @@
                             <TextBlock Margin="0,8,0,3"
                                        Foreground="#26344D"
                                        FontWeight="SemiBold"
-                                       Text="Réponse" />
+                                       Text="{DynamicResource Answer}" />
                             <TextBox Padding="8,6"
                                      AcceptsReturn="True"
                                      MinHeight="38"
                                      Text="{Binding Answer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      TextWrapping="Wrap"
-                                     AutomationProperties.Name="Réponse de la carte" />
+                                     AutomationProperties.Name="{DynamicResource AnswerCard}" />
                             <TextBlock Margin="0,3,0,0"
                                        Foreground="#B42318"
                                        FontSize="12"
@@ -101,21 +101,21 @@
                             <TextBlock Margin="0,6,0,0"
                                        Foreground="#526078"
                                        TextWrapping="Wrap">
-                                <Run Text="Explication : " />
+                                <Run Text="{DynamicResource ExplanationPrefix}" />
                                 <Run Text="{Binding OriginalCard.Explanation, Mode=OneWay}" />
                             </TextBlock>
                             <TextBlock Margin="0,4,0,0"
                                        Foreground="#718096"
                                        TextWrapping="Wrap">
-                                <Run Text="Langue : " />
+                                <Run Text="{DynamicResource LanguagePrefix}" />
                                 <Run Text="{Binding OriginalCard.Language, Mode=OneWay}" />
-                                <Run Text="  |  Tags : " />
+                                <Run Text="{DynamicResource TagsPrefix}" />
                                 <Run Text="{Binding OriginalCard.TagsDisplay, Mode=OneWay}" />
                             </TextBlock>
                             <CheckBox Margin="0,10,0,0"
-                                      Content="Exclure explicitement cette carte de l’import"
+                                      Content="{DynamicResource ExcludeCard}"
                                       IsChecked="{Binding IsExcluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                      AutomationProperties.Name="Exclure cette carte de l’import" />
+                                      AutomationProperties.Name="{DynamicResource ExcludeCard}" />
                         </StackPanel>
                     </Border>
                 </DataTemplate>
@@ -131,7 +131,7 @@
                     Background="Transparent"
                     Foreground="#526078"
                     BorderThickness="0"
-                    Content="Annuler"
+                    Content="{DynamicResource Cancel}"
                     IsCancel="True" />
             <Button x:Name="CreatePackageButton"
                     Width="170"
@@ -140,7 +140,7 @@
                     Background="#3858D6"
                     Foreground="White"
                     BorderThickness="0"
-                    Content="Créer le paquet"
+                    Content="{DynamicResource CreatePackage}"
                     IsDefault="True"
                     IsEnabled="{Binding CanConfirm}"
                     Click="CreatePackage_Click" />

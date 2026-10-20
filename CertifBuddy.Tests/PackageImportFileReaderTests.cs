@@ -75,4 +75,15 @@ public sealed class PackageImportFileReaderTests
 
         StringAssert.Contains(exception.Message, "n’a pas pu être lu");
     }
+
+    [TestMethod]
+    public void Read_EnglishMissingFile_ReportsLocalizedReadError()
+    {
+        var exception = Assert.ThrowsExactly<PackageImportException>(
+            () => _reader.Read(Path.Combine(_testDirectory, "missing.json"), "en"));
+
+        Assert.AreEqual(
+            $"File “{Path.Combine(_testDirectory, "missing.json")}” could not be read.",
+            exception.Message);
+    }
 }

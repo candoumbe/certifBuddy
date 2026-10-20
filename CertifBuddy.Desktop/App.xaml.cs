@@ -22,8 +22,8 @@ public partial class App : Application
                 if (!activated)
                 {
                     MessageBox.Show(
-                        "L’instance déjà ouverte n’a pas répondu. Réessayez dans quelques instants.",
-                        "Certif Buddy",
+                        UiText.Get("StartupInstanceUnresponsive"),
+                        UiText.Get("ApplicationTitle"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
                 }
@@ -36,7 +36,9 @@ public partial class App : Application
             _localDatabase.Initialize();
             var localStore = new LocalStore(_localDatabase);
             localStore.RecoverOpenReviews(DateTimeOffset.UtcNow);
-            var assistantSession = new AssistantSession(localStore.GetSettings().AssistantEnabled);
+            var settings = localStore.GetSettings();
+            UiResources.SetLanguage(settings.UiLanguage);
+            var assistantSession = new AssistantSession(settings.AssistantEnabled);
             var mainWindow = new MainWindow(assistantSession, localStore);
             MainWindow = mainWindow;
             var listenerTask = _singleInstanceCoordinator.StartActivationListener(
@@ -47,8 +49,9 @@ public partial class App : Application
         catch (Exception exception)
         {
             MessageBox.Show(
-                $"Certif Buddy n’a pas pu démarrer : {exception.Message}",
-                "Certif Buddy",
+                $"{UiText.Get("StartupFailure", UiResources.CurrentLanguage)}{Environment.NewLine}"
+                + UiText.Format("StorageDiagnostic", UiResources.CurrentLanguage, exception.Message),
+                UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown();
@@ -93,8 +96,9 @@ public partial class App : Application
         catch (Exception exception)
         {
             MessageBox.Show(
-                $"Le service d’activation de Certif Buddy a échoué : {exception.Message}",
-                "Certif Buddy",
+                $"{UiText.Get("ActivationServiceFailure", UiResources.CurrentLanguage)}{Environment.NewLine}"
+                + UiText.Format("StorageDiagnostic", UiResources.CurrentLanguage, exception.Message),
+                UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown();

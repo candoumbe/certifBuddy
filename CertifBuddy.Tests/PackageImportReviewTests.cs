@@ -146,6 +146,30 @@ public sealed class PackageImportReviewTests
         CollectionAssert.AreEqual(originalSource, source);
     }
 
+    [TestMethod]
+    public void Review_EnglishLocalizesPreviewWithoutChangingImportedContent()
+    {
+        var package = Parse(
+            """{"question":"  ","answer":"Réponse"}""",
+            """{"question":"Question valide","answer":"Answer"}""");
+        var review = new PackageImportReview(package, "en");
+
+        Assert.AreEqual("Card 1", review.Cards[0].DisplayLabel);
+        Assert.AreEqual("Invalid — correct the question and answer, or exclude this card.", review.Cards[0].Status);
+        Assert.AreEqual(
+            "$.cards[0].question: the question cannot be empty or whitespace.",
+            review.Cards[0].QuestionDiagnostic);
+        Assert.AreEqual(
+            "1 accepted (1 valid, 0 corrected), 0 excluded, 1 invalid out of 2 cards.",
+            review.Summary);
+
+        review.Cards[0].Question = "Corrected question";
+
+        Assert.AreEqual("  ", package.Cards[0].Question);
+        Assert.AreEqual("Réponse", package.Cards[0].Answer);
+        Assert.AreEqual("Corrected question", review.Cards[0].Question);
+    }
+
     private static PackageImportReview CreateReview(params string[] cards) =>
         new(Parse(cards));
 

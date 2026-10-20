@@ -2,13 +2,16 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:CertifBuddy.Desktop"
-        Title="Certif Buddy"
+        Title="{DynamicResource ApplicationTitle}"
         Width="560"
         Height="760"
         MinWidth="500"
         MinHeight="680"
         WindowStartupLocation="CenterScreen"
         Background="#F5F7FB">
+    <Window.Resources>
+        <controls:PackageCardCountConverter x:Key="PackageCardCountConverter" />
+    </Window.Resources>
     <Grid Margin="28">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -18,11 +21,11 @@
 
         <StackPanel Orientation="Horizontal">
             <StackPanel VerticalAlignment="Top">
-                <TextBlock Text="CERTIF BUDDY"
+                <TextBlock Text="{DynamicResource Brand}"
                            Foreground="#526078"
                            FontSize="12"
                            FontWeight="Bold" />
-                <TextBlock Text="Votre espace de révision"
+                <TextBlock Text="{DynamicResource HomeSubtitle}"
                            Margin="0,8,0,0"
                            Foreground="#17243A"
                            FontSize="26"
@@ -42,18 +45,18 @@
                 CornerRadius="12">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel VerticalAlignment="Top">
-                    <TextBlock Text="Assistant de révision"
+                    <TextBlock Text="{DynamicResource AssistantHeading}"
                                Foreground="#17243A"
                                FontSize="18"
                                FontWeight="SemiBold" />
                     <TextBlock x:Name="AssistantStatus"
                                Margin="0,12,0,0"
-                               Text="L’assistant est arrêté. Il ne démarrera qu’à votre demande."
+                               Text="{DynamicResource AssistantStopped}"
                                Foreground="#526078"
                                FontSize="14"
                                TextWrapping="Wrap" />
                     <TextBlock Margin="0,20,0,8"
-                               Text="Intervalle entre les sollicitations (minutes)"
+                               Text="{DynamicResource AssistantInterval}"
                                Foreground="#526078"
                                FontSize="13" />
                     <StackPanel Orientation="Horizontal">
@@ -61,17 +64,17 @@
                                  Width="72"
                                  Padding="8,6"
                                  VerticalContentAlignment="Center"
-                                 ToolTip="Valeur entière de 1 à 120 minutes" />
+                                 ToolTip="{DynamicResource IntervalTooltip}" />
                         <Button Margin="8,0,0,0"
                                 Padding="12,7"
                                 Background="#E8ECF4"
                                 Foreground="#26344D"
                                 BorderThickness="0"
-                                Content="Enregistrer"
+                                Content="{DynamicResource Save}"
                                 Click="SaveInterval_Click" />
                     </StackPanel>
                     <TextBlock Margin="0,12,0,8"
-                               Text="Langue de l’interface"
+                               Text="{DynamicResource InterfaceLanguage}"
                                Foreground="#526078"
                                FontSize="13" />
                     <ComboBox x:Name="UiLanguageComboBox"
@@ -79,8 +82,8 @@
                               HorizontalAlignment="Left"
                               SelectedValuePath="Tag"
                               SelectionChanged="UiLanguageComboBox_SelectionChanged">
-                        <ComboBoxItem Content="Français" Tag="fr" />
-                        <ComboBoxItem Content="English" Tag="en" />
+                        <ComboBoxItem Content="{DynamicResource French}" Tag="fr" />
+                        <ComboBoxItem Content="{DynamicResource English}" Tag="en" />
                     </ComboBox>
                     <StackPanel Margin="0,20,0,0"
                                 Orientation="Horizontal">
@@ -89,7 +92,7 @@
                                 Background="#3858D6"
                                 Foreground="White"
                                 BorderThickness="0"
-                                Content="Démarrer l’assistant"
+                                Content="{DynamicResource StartAssistant}"
                                 Click="StartAssistant_Click" />
                         <Button x:Name="PauseButton"
                                 Margin="10,0,0,0"
@@ -97,7 +100,7 @@
                                 Background="#E8ECF4"
                                 Foreground="#26344D"
                                 BorderThickness="0"
-                                Content="Mettre en pause"
+                                Content="{DynamicResource PauseAssistant}"
                                 IsEnabled="False"
                                 Click="PauseAssistant_Click" />
                     </StackPanel>
@@ -108,16 +111,16 @@
                             Background="#E8ECF4"
                             Foreground="#26344D"
                             BorderThickness="0"
-                            Content="Présenter une question"
+                            Content="{DynamicResource PresentReview}"
                             IsEnabled="False"
                             Click="PresentReview_Click" />
                     <Separator Margin="0,22,0,18" />
-                    <TextBlock Text="Paquets de révision"
+                    <TextBlock Text="{DynamicResource PackagesHeading}"
                                Foreground="#17243A"
                                FontSize="16"
                                FontWeight="SemiBold" />
                     <TextBlock Margin="0,6,0,12"
-                               Text="Importez un paquet de questions au format JSON Certif Buddy v1."
+                               Text="{DynamicResource ImportDescription}"
                                Foreground="#526078"
                                FontSize="13"
                                TextWrapping="Wrap" />
@@ -128,7 +131,7 @@
                                 Background="#E8ECF4"
                                 Foreground="#26344D"
                                 BorderThickness="0"
-                                Content="Importer un paquet JSON"
+                                Content="{DynamicResource ImportPackage}"
                                 Click="ImportPackage_Click" />
                         <Button Width="200"
                                 Margin="10,0,0,0"
@@ -136,11 +139,11 @@
                                 Background="#E8ECF4"
                                 Foreground="#26344D"
                                 BorderThickness="0"
-                                Content="Télécharger un modèle JSON"
+                                Content="{DynamicResource DownloadTemplate}"
                                 Click="DownloadImportTemplate_Click" />
                     </StackPanel>
                     <TextBlock Margin="0,22,0,8"
-                               Text="Paquets enregistrés"
+                               Text="{DynamicResource SavedPackages}"
                                Foreground="#17243A"
                                FontSize="15"
                                FontWeight="SemiBold" />
@@ -154,7 +157,7 @@
                                     <TextBlock DockPanel.Dock="Right"
                                                Margin="12,0,4,0"
                                                Foreground="#718096"
-                                               Text="{Binding CardCount, StringFormat={}{0} cartes}" />
+                                               Text="{Binding CardCount, Converter={StaticResource PackageCardCountConverter}}" />
                                     <TextBlock Foreground="#26344D"
                                                Text="{Binding Package.Name}" />
                                 </DockPanel>
@@ -167,14 +170,14 @@
                                  Width="240"
                                  Padding="8,6"
                                  VerticalContentAlignment="Center"
-                                 ToolTip="Nom du paquet (1 à 100 caractères)" />
+                                 ToolTip="{DynamicResource PackageNameTooltip}" />
                         <Button x:Name="RenamePackageButton"
                                 Margin="8,0,0,0"
                                 Padding="12,7"
                                 Background="#E8ECF4"
                                 Foreground="#26344D"
                                 BorderThickness="0"
-                                Content="Renommer"
+                                Content="{DynamicResource Rename}"
                                 IsEnabled="False"
                                 Click="RenamePackage_Click" />
                         <Button x:Name="DeletePackageButton"
@@ -183,7 +186,7 @@
                                 Background="#FDECEC"
                                 Foreground="#8A2525"
                                 BorderThickness="0"
-                                Content="Supprimer"
+                                Content="{DynamicResource Delete}"
                                 IsEnabled="False"
                                 Click="DeletePackage_Click" />
                     </StackPanel>
@@ -198,7 +201,7 @@
                 Background="Transparent"
                 Foreground="#526078"
                 BorderThickness="0"
-                Content="Quitter"
+                Content="{DynamicResource Quit}"
                 Click="Quit_Click" />
     </Grid>
 </Window>

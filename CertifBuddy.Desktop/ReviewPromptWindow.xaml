@@ -1,7 +1,7 @@
 <Window x:Class="CertifBuddy.Desktop.ReviewPromptWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Révision"
+        Title="{DynamicResource ReviewWindowTitle}"
         Width="520"
         Height="460"
         MinWidth="440"
@@ -18,7 +18,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Question"
+        <TextBlock Text="{DynamicResource Question}"
                    Foreground="#17243A"
                    FontSize="22"
                    FontWeight="SemiBold" />
@@ -41,7 +41,7 @@
                             CornerRadius="8"
                             Visibility="Collapsed">
                         <StackPanel>
-                            <TextBlock Text="Réponse"
+                            <TextBlock Text="{DynamicResource Answer}"
                                        Foreground="#526078"
                                        FontSize="12"
                                        FontWeight="Bold" />
@@ -69,7 +69,7 @@
                     Background="#3858D6"
                     Foreground="White"
                     BorderThickness="0"
-                    Content="Révéler la réponse"
+                    Content="{DynamicResource RevealAnswerButton}"
                     Click="RevealAnswer_Click" />
             <StackPanel x:Name="ReviewActionsPanel"
                         Margin="0,12,0,0"
@@ -79,28 +79,28 @@
                         Background="#FDECEC"
                         Foreground="#8A2525"
                         BorderThickness="0"
-                        Content="À revoir"
+                        Content="{DynamicResource ReviewAgain}"
                         Click="Again_Click" />
                 <Button Margin="8,0,0,0"
                         Padding="12,8"
                         Background="#FFF2D8"
                         Foreground="#72510A"
                         BorderThickness="0"
-                        Content="Difficile"
+                        Content="{DynamicResource ReviewHard}"
                         Click="Hard_Click" />
                 <Button Margin="8,0,0,0"
                         Padding="12,8"
                         Background="#E4F4EA"
                         Foreground="#25603C"
                         BorderThickness="0"
-                        Content="Correct"
+                        Content="{DynamicResource ReviewGood}"
                         Click="Good_Click" />
                 <Button Margin="8,0,0,0"
                         Padding="12,8"
                         Background="#E1F1F8"
                         Foreground="#24556B"
                         BorderThickness="0"
-                        Content="Facile"
+                        Content="{DynamicResource ReviewEasy}"
                         Click="Easy_Click" />
             </StackPanel>
         </StackPanel>
@@ -112,13 +112,13 @@
                     Background="#E8ECF4"
                     Foreground="#26344D"
                     BorderThickness="0"
-                    Content="Passer"
+                    Content="{DynamicResource PassCard}"
                     Click="Pass_Click" />
             <TextBlock Margin="12,0,0,0"
                        VerticalAlignment="Center"
                        Foreground="#718096"
                        FontSize="12"
-                       Text="Fermer cette fenêtre termine la sollicitation sans résultat." />
+                       Text="{DynamicResource CloseWithoutResultHint}" />
         </StackPanel>
     </Grid>
 </Window>
