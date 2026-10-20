@@ -35,6 +35,7 @@ public partial class App : Application
             _localDatabase = new LocalDatabase();
             _localDatabase.Initialize();
             var localStore = new LocalStore(_localDatabase);
+            localStore.RecoverOpenReviews(DateTimeOffset.UtcNow);
             var assistantSession = new AssistantSession(localStore.GetSettings().AssistantEnabled);
             var mainWindow = new MainWindow(assistantSession, localStore);
             MainWindow = mainWindow;

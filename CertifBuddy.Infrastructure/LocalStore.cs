@@ -535,6 +535,33 @@ public sealed class LocalStore
         });
     }
 
+    public int RecoverOpenReviews(DateTimeOffset recoveredAt)
+    {
+        return InConnection(connection =>
+        {
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                var recovered = Execute(connection, transaction, """
+                    UPDATE review_events
+                    SET answered_at = $recovered_at,
+                        outcome = 'no_result',
+                        level_after = level_before,
+                        due_at_after = due_at_before
+                    WHERE outcome IS NULL AND answered_at IS NULL;
+                    """,
+                    ("$recovered_at", FormatDate(recoveredAt)));
+                transaction.Commit();
+                return recovered;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        });
+    }
+
     public IReadOnlyList<ReviewEvent> GetReviewEvents(string packageId)
     {
         return InConnection(connection =>

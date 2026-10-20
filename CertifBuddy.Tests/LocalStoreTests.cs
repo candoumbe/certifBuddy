@@ -745,6 +745,41 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void RecoverOpenReviews_FinalizesInterruptedEventsWithoutChangingReviewState()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var alreadyCompleted = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        _store.CompleteReview(
+            alreadyCompleted.Id,
+            Utc(2026, 10, 19, 10, 1),
+            ReviewOutcome.Good);
+        var openReview = _store.StartReview(cards[1].Id, Utc(2026, 10, 19, 11));
+        var originalState = _store.GetReviewState(cards[1].Id);
+        Assert.IsNotNull(originalState);
+        var recoveredAt = new DateTimeOffset(
+            2026, 10, 19, 14, 0, 0, TimeSpan.FromHours(2));
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+
+        var recoveredCount = reopenedStore.RecoverOpenReviews(recoveredAt);
+        var recoveredAgainCount = reopenedStore.RecoverOpenReviews(recoveredAt.AddMinutes(1));
+
+        Assert.AreEqual(1, recoveredCount);
+        Assert.AreEqual(0, recoveredAgainCount);
+        Assert.AreEqual(originalState, reopenedStore.GetReviewState(cards[1].Id));
+
+        var events = reopenedStore.GetReviewEvents(package.Id);
+        var recoveredEvent = events.Single(item => item.Id == openReview.Id);
+        Assert.AreEqual(ReviewOutcome.NoResult, recoveredEvent.Outcome);
+        Assert.AreEqual(recoveredAt.ToUniversalTime(), recoveredEvent.AnsweredAt);
+        Assert.AreEqual(originalState!.Level, recoveredEvent.LevelAfter);
+        Assert.AreEqual(originalState.DueAt, recoveredEvent.DueAtAfter);
+        Assert.AreEqual(ReviewOutcome.Good, events.Single(item => item.Id == alreadyCompleted.Id).Outcome);
+    }
+
+    [TestMethod]
     public void MigrationFailure_RollsBackPartialSchemaAndPreservesExistingData()
     {
         var databasePath = Path.Combine(_testDirectory, "blocked-migration.db");

@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private readonly PackageImportFileReader _packageImportFileReader = new();
     private bool _isRefreshingPackages;
     private bool _isRefreshingPreferences;
+    private string? _lastReviewCardId;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
@@ -31,11 +32,20 @@ public partial class MainWindow : Window
     private void StartAssistant_Click(object sender, RoutedEventArgs e)
     {
         UpdateAssistantState(isActive: true);
+        if (_assistantSession.IsActive)
+        {
+            PresentNextReviewCard();
+        }
     }
 
     private void PauseAssistant_Click(object sender, RoutedEventArgs e)
     {
         UpdateAssistantState(isActive: false);
+    }
+
+    private void PresentReview_Click(object sender, RoutedEventArgs e)
+    {
+        PresentNextReviewCard();
     }
 
     private void SaveInterval_Click(object sender, RoutedEventArgs e)
@@ -368,6 +378,65 @@ public partial class MainWindow : Window
         }
     }
 
+    private void PresentNextReviewCard()
+    {
+        if (!_assistantSession.IsActive)
+        {
+            return;
+        }
+
+        try
+        {
+            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            if (activePackageId is null)
+            {
+                MessageBox.Show(
+                    "Sélectionnez un paquet contenant des cartes avant de lancer une révision.",
+                    "Aucune carte disponible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            var cardId = _localStore.GetNextReviewCardId(
+                activePackageId,
+                DateTimeOffset.UtcNow,
+                _lastReviewCardId);
+            if (cardId is null)
+            {
+                MessageBox.Show(
+                    "Aucune carte n’est actuellement à réviser.",
+                    "Révision terminée",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            var card = _localStore.GetCards(activePackageId).FirstOrDefault(
+                candidate => candidate.Id == cardId);
+            if (card is null)
+            {
+                throw new LocalStorageException(
+                    "La carte sélectionnée n’existe plus dans le paquet actif.",
+                    new InvalidOperationException($"Carte introuvable : {cardId}."));
+            }
+
+            var promptWindow = new ReviewPromptWindow(card, _localStore)
+            {
+                Owner = this
+            };
+            promptWindow.ShowDialog();
+            if (promptWindow.HasReviewEvent)
+            {
+                _lastReviewCardId = card.Id;
+            }
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("La sollicitation n’a pas pu être enregistrée", exception);
+        }
+    }
+
     private void RefreshAssistantPreferences()
     {
         try
@@ -405,6 +474,7 @@ public partial class MainWindow : Window
             : "L’assistant est en pause.";
         StartButton.IsEnabled = !_assistantSession.IsActive;
         PauseButton.IsEnabled = _assistantSession.IsActive;
+        PresentReviewButton.IsEnabled = _assistantSession.IsActive;
     }
 
     private void RefreshPackageList()
