@@ -27,7 +27,7 @@ Indicateurs de répétition espacée :
 |---|---|
 | Cartes dues | Nombre de cartes non vues ou dont l’échéance est atteinte. |
 | Prochaine révision | Échéance locale la plus proche parmi les cartes du paquet. |
-| Niveau de répétition | Niveau de progression de 0 à 5 conservé pour chaque carte, selon la règle confirmée dans la spécification [02 — Assistant](02-assistant-revision.md). |
+| Niveau de répétition | Niveau de progression de 0 à 5 conservé pour chaque carte, selon la règle confirmée dans la spécification [02 — Assistant](02-assistant-revision.md). Le résumé global affiche la moyenne arithmétique par carte (niveaux inclusifs de 0 à 5, y compris les cartes non révisées au niveau 0) ; il ne somme jamais les niveaux entre cartes. |
 
 L’écran affiche les compteurs et indicateurs de répétition pour le paquet sélectionné et un total global adapté (pas d’addition de niveaux entre cartes). Toute visualisation par période est hors MVP, sauf décision ultérieure. Les données mesurent des actions déclarées, pas la connaissance objective ni la probabilité de réussir une certification.
 

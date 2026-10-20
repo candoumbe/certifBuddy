@@ -1,3 +1,4 @@
+using System.Globalization;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 using Microsoft.Data.Sqlite;
@@ -566,6 +567,166 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void GetReviewStatistics_ReturnsExactPackageEventCountsAndReviewStates()
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (package, cards) = CreatePackageData(cardCount: 7);
+        _store.CreatePackage(package, cards, now.AddDays(-1));
+
+        var again = _store.StartReview(cards[0].Id, now.AddMinutes(-10));
+        _store.CompleteReview(again.Id, now.AddMinutes(-2), ReviewOutcome.Again);
+        var hard = _store.StartReview(cards[1].Id, now.AddMinutes(-9));
+        _store.CompleteReview(hard.Id, now.AddMinutes(-1), ReviewOutcome.Hard);
+        var good = _store.StartReview(cards[2].Id, now.AddMinutes(-8));
+        _store.CompleteReview(good.Id, now, ReviewOutcome.Good);
+        var easy = _store.StartReview(cards[3].Id, now.AddMinutes(-7));
+        _store.CompleteReview(easy.Id, now, ReviewOutcome.Easy);
+        var passed = _store.StartReview(cards[4].Id, now.AddMinutes(-6));
+        _store.CompleteReview(passed.Id, now, ReviewOutcome.Passed);
+        var noResult = _store.StartReview(cards[5].Id, now.AddMinutes(-5));
+        _store.CompleteReview(noResult.Id, now, ReviewOutcome.NoResult);
+        ExecuteSql("""
+            UPDATE card_review_state
+            SET due_at = $due_at
+            WHERE card_id = $card_id;
+            """,
+            ("$due_at", SqlDate(now.AddDays(1))),
+            ("$card_id", cards[6].Id));
+
+        var statistics = _store.GetReviewStatistics(package.Id, now);
+
+        Assert.AreEqual(
+            new ReviewStatistics(
+                Presented: 6,
+                Again: 1,
+                Hard: 1,
+                Good: 1,
+                Easy: 1,
+                Passed: 1,
+                NoResult: 1,
+                CardsDue: 4,
+                NextDueAt: now.AddMinutes(7),
+                AverageReviewLevel: 3m / 7m),
+            statistics);
+    }
+
+    [TestMethod]
+    public void GetReviewStatistics_GlobalAggregatesPackagesAndAveragesCardLevels()
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (firstPackage, firstCards) = CreatePackageData(cardCount: 2);
+        var (secondPackage, secondCards) = CreatePackageData(cardCount: 2);
+        _store.CreatePackage(firstPackage, firstCards, now.AddDays(-1));
+        _store.CreatePackage(secondPackage, secondCards, now.AddDays(-2));
+
+        var good = _store.StartReview(firstCards[0].Id, now.AddMinutes(-10));
+        _store.CompleteReview(good.Id, now, ReviewOutcome.Good);
+        ExecuteSql("""
+            UPDATE card_review_state
+            SET level = 5, due_at = $due_at, last_reviewed_at = $reviewed_at
+            WHERE card_id = $card_id;
+            """,
+            ("$due_at", SqlDate(now.AddHours(2))),
+            ("$reviewed_at", SqlDate(now.AddHours(-1))),
+            ("$card_id", secondCards[0].Id));
+        ExecuteSql("""
+            UPDATE card_review_state
+            SET level = 3, due_at = $due_at, last_reviewed_at = $reviewed_at
+            WHERE card_id = $card_id;
+            """,
+            ("$due_at", SqlDate(now.AddHours(-1))),
+            ("$reviewed_at", SqlDate(now.AddDays(-1))),
+            ("$card_id", secondCards[1].Id));
+
+        var globalStatistics = _store.GetReviewStatistics(null, now);
+        var secondPackageStatistics = _store.GetReviewStatistics(secondPackage.Id, now);
+
+        Assert.AreEqual(
+            new ReviewStatistics(
+                Presented: 1,
+                Again: 0,
+                Hard: 0,
+                Good: 1,
+                Easy: 0,
+                Passed: 0,
+                NoResult: 0,
+                CardsDue: 2,
+                NextDueAt: now.AddHours(1),
+                AverageReviewLevel: 2.25m),
+            globalStatistics);
+        Assert.AreEqual(
+            new ReviewStatistics(
+                Presented: 0,
+                Again: 0,
+                Hard: 0,
+                Good: 0,
+                Easy: 0,
+                Passed: 0,
+                NoResult: 0,
+                CardsDue: 1,
+                NextDueAt: now.AddHours(2),
+                AverageReviewLevel: 4m),
+            secondPackageStatistics);
+    }
+
+    [TestMethod]
+    public void GetReviewStatistics_EmptyStoreReturnsZeroCountsAndNoAverage()
+    {
+        var statistics = _store.GetReviewStatistics(null, Utc(2026, 10, 19, 10));
+
+        Assert.AreEqual(
+            new ReviewStatistics(0, 0, 0, 0, 0, 0, 0, 0, null, null),
+            statistics);
+    }
+
+    [TestMethod]
+    public void GetReviewStatistics_PersistsOnceAcrossReopenAndRepeatedCompletion()
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, now.AddDays(-1));
+        var review = _store.StartReview(cards[0].Id, now.AddMinutes(-1));
+        _store.CompleteReview(review.Id, now, ReviewOutcome.Good);
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => reopenedStore.CompleteReview(review.Id, now, ReviewOutcome.Good));
+        Assert.AreEqual(
+            new ReviewStatistics(1, 0, 0, 1, 0, 0, 0, 0, now.AddHours(1), 1m),
+            reopenedStore.GetReviewStatistics(package.Id, now));
+    }
+
+    [TestMethod]
+    public void GetReviewStatistics_ExcludesDeletedPackageAndItsEvents()
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, now.AddDays(-1));
+        var review = _store.StartReview(cards[0].Id, now.AddMinutes(-1));
+        _store.CompleteReview(review.Id, now, ReviewOutcome.Easy);
+
+        Assert.IsTrue(_store.DeletePackage(package.Id));
+
+        Assert.AreEqual(
+            new ReviewStatistics(0, 0, 0, 0, 0, 0, 0, 0, null, null),
+            _store.GetReviewStatistics(null, now));
+        Assert.AreEqual(
+            new ReviewStatistics(0, 0, 0, 0, 0, 0, 0, 0, null, null),
+            _store.GetReviewStatistics(package.Id, now));
+    }
+
+    [TestMethod]
+    public void GetReviewStatistics_RejectsBlankPackageId()
+    {
+        Assert.ThrowsExactly<ArgumentException>(
+            () => _store.GetReviewStatistics("", Utc(2026, 10, 19, 10)));
+        Assert.ThrowsExactly<ArgumentException>(
+            () => _store.GetReviewStatistics("  ", Utc(2026, 10, 19, 10)));
+    }
+
+    [TestMethod]
     public void GetNextReviewCardId_UsesPackageEligibilityAndSkipsLastCardWhenPossible()
     {
         var (package, cards) = CreatePackageData(cardCount: 3);
@@ -988,5 +1149,12 @@ public sealed class LocalStoreTests
         int minute = 0)
     {
         return new DateTimeOffset(year, month, day, hour, minute, 0, TimeSpan.Zero);
+    }
+
+    private static string SqlDate(DateTimeOffset value)
+    {
+        return value.UtcDateTime.ToString(
+            "yyyy-MM-dd'T'HH:mm:ss.fff'Z'",
+            CultureInfo.InvariantCulture);
     }
 }

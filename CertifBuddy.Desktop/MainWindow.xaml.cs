@@ -201,6 +201,7 @@ public partial class MainWindow : Window
             });
             PackageNameTextBox.Text = selectedPackage.Package.Name;
             UpdatePackageActions();
+            RefreshStatistics();
         }
         catch (LocalStorageException exception)
         {
@@ -448,6 +449,7 @@ public partial class MainWindow : Window
                 Owner = this
             };
             promptWindow.ShowDialog();
+            RefreshStatistics();
             if (promptWindow.HasReviewEvent)
             {
                 _lastReviewCardId = card.Id;
@@ -511,6 +513,7 @@ public partial class MainWindow : Window
                 summary => summary.Package.Id == activePackageId);
             PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
             UpdatePackageActions();
+            RefreshStatistics();
         }
         catch (LocalStorageException exception)
         {
@@ -519,11 +522,60 @@ public partial class MainWindow : Window
             PackagesList.SelectedItem = null;
             PackageNameTextBox.Clear();
             UpdatePackageActions();
+            PackageStatisticsText.Text = Text("StatisticsNotLoaded");
+            GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
         }
         finally
         {
             _isRefreshingPackages = false;
         }
+    }
+
+    private void RefreshStatistics()
+    {
+        try
+        {
+            var now = DateTimeOffset.UtcNow;
+            var packageId = SelectedPackage?.Package.Id;
+            PackageStatisticsText.Text = packageId is null
+                ? Text("NoPackageSelectedForStatistics")
+                : FormatStatistics(_localStore.GetReviewStatistics(
+                    packageId,
+                    now));
+            GlobalStatisticsText.Text = FormatStatistics(
+                _localStore.GetReviewStatistics(null, now));
+        }
+        catch (LocalStorageException exception)
+        {
+            PackageStatisticsText.Text = Text("StatisticsNotLoaded");
+            GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
+            ShowPackageStorageError("StatisticsNotLoaded", exception);
+        }
+    }
+
+    private string FormatStatistics(ReviewStatistics statistics)
+    {
+        var nextDueAt = statistics.NextDueAt?.ToLocalTime().ToString(
+            "g",
+            CultureInfo.CurrentCulture)
+            ?? Text("NoUpcomingDeadline");
+        var averageReviewLevel = statistics.AverageReviewLevel?.ToString(
+            "0.0",
+            CultureInfo.CurrentCulture)
+            ?? "—";
+
+        return string.Join(
+            Environment.NewLine,
+            $"{Text("PromptsShown")}: {statistics.Presented}",
+            $"{Text("ReviewAgainCount")}: {statistics.Again}",
+            $"{Text("ReviewHardCount")}: {statistics.Hard}",
+            $"{Text("ReviewGoodCount")}: {statistics.Good}",
+            $"{Text("ReviewEasyCount")}: {statistics.Easy}",
+            $"{Text("ReviewPassedCount")}: {statistics.Passed}",
+            $"{Text("ReviewNoResultCount")}: {statistics.NoResult}",
+            $"{Text("CardsDue")}: {statistics.CardsDue}",
+            $"{Text("NextDueDate")}: {nextDueAt}",
+            $"{Text("AverageReviewLevel")}: {averageReviewLevel}/5");
     }
 
     private void UpdatePackageActions()

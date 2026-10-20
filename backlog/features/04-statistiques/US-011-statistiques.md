@@ -2,7 +2,7 @@
 
 - **Feature :** Statistiques
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** US-002, US-005, US-007, US-008
 - **Références :** [Statistiques et données locales](../../../specifications/03-statistiques-et-donnees-locales.md), [Schéma des données](../../../specifications/07-schema-des-donnees.md)
 
@@ -16,20 +16,20 @@ Dériver les indicateurs des événements locaux, sans compteur dupliqué : pré
 
 ## Critères d’acceptation
 
-- [ ] Les compteurs par paquet distinguent présentées, les quatre autoévaluations, passées et sans résultat.
-- [ ] Les cartes dues incluent les cartes non vues et celles dont l’échéance est atteinte.
-- [ ] La prochaine échéance affichée est la plus proche parmi les cartes du paquet ; aucune échéance future n’est comptée comme due.
-- [ ] Le résumé global est cohérent et ne calcule pas une somme de niveaux de répétition entre cartes.
-- [ ] Pour un jeu d’événements contrôlé, tous les compteurs et cartes dues correspondent exactement aux valeurs attendues.
-- [ ] Une sollicitation ou une action finale répétée ne compte pas deux fois, y compris après redémarrage.
-- [ ] L’interface indique que les résultats sont des autoévaluations et ne prétend pas prédire la réussite à un examen.
-- [ ] Après suppression confirmée d’un paquet, ses statistiques ne sont plus visibles.
+- [x] Les compteurs par paquet distinguent présentées, les quatre autoévaluations, passées et sans résultat.
+- [x] Les cartes dues incluent les cartes non vues et celles dont l’échéance est atteinte.
+- [x] La prochaine échéance affichée est la plus proche parmi les cartes du paquet ; aucune échéance future n’est comptée comme due.
+- [x] Le résumé global est cohérent et ne calcule pas une somme de niveaux de répétition entre cartes ; il affiche le niveau moyen par carte.
+- [x] Pour un jeu d’événements contrôlé, tous les compteurs et cartes dues correspondent exactement aux valeurs attendues.
+- [x] Une sollicitation ou une action finale répétée ne compte pas deux fois, y compris après redémarrage.
+- [x] L’interface indique que les résultats sont des autoévaluations et ne prétend pas prédire la réussite à un examen.
+- [x] Après suppression confirmée d’un paquet, ses statistiques ne sont plus visibles.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Créer les requêtes statistiques à partir des événements et états de cartes persistés.
-- [ ] Implémenter l’affichage par paquet et le résumé global.
-- [ ] Définir explicitement l’agrégation globale sans somme de niveaux par carte.
-- [ ] Ajouter le libellé d’interprétation des autoévaluations.
-- [ ] Tester un jeu connu, les échéances, les résultats distincts et l’idempotence.
-- [ ] Vérifier persistance après redémarrage et disparition après suppression.
+- [x] Créer les requêtes statistiques à partir des événements et états de cartes persistés.
+- [x] Implémenter l’affichage par paquet et le résumé global.
+- [x] Définir explicitement l’agrégation globale sans somme de niveaux par carte.
+- [x] Ajouter le libellé d’interprétation des autoévaluations.
+- [x] Tester un jeu connu, les échéances, les résultats distincts et l’idempotence.
+- [x] Vérifier persistance après redémarrage et disparition après suppression.

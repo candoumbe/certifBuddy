@@ -23,4 +23,21 @@ public sealed class UiTextTests
 
         Assert.AreEqual("language", exception.ParamName);
     }
+
+    [TestMethod]
+    public void Get_SelfAssessmentDisclaimerDoesNotPredictExamSuccess()
+    {
+        StringAssert.Contains(
+            UiText.Get("SelfAssessmentDisclaimer", "fr"),
+            "autoévaluations");
+        StringAssert.Contains(
+            UiText.Get("SelfAssessmentDisclaimer", "fr"),
+            "ne prédisent pas");
+        StringAssert.Contains(
+            UiText.Get("SelfAssessmentDisclaimer", "en"),
+            "self-assessments");
+        StringAssert.Contains(
+            UiText.Get("SelfAssessmentDisclaimer", "en"),
+            "do not predict");
+    }
 }

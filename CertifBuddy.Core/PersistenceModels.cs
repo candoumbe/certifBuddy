@@ -46,6 +46,18 @@ public sealed record ReviewEvent(
     DateTimeOffset DueAtBefore,
     DateTimeOffset? DueAtAfter);
 
+public sealed record ReviewStatistics(
+    int Presented,
+    int Again,
+    int Hard,
+    int Good,
+    int Easy,
+    int Passed,
+    int NoResult,
+    int CardsDue,
+    DateTimeOffset? NextDueAt,
+    decimal? AverageReviewLevel);
+
 public sealed record AppSettings(
     string? ActivePackageId,
     int IntervalSeconds,

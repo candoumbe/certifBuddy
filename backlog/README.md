@@ -28,7 +28,7 @@ Les priorités ordonnent le travail ; une US P2 reste à terminer avant de consi
 | [US-010](features/03-assistant-de-revision/US-010-compagnon-wpf.md) | Assistant de révision | Utiliser le compagnon flottant sans gêner les autres applications | 2 — Medium | [ ] |
 | [US-016](features/07-personnage-pixel-art/US-016-personnage-et-etats-essentiels.md) | Personnage pixel art | Créer le personnage pixel art et ses états essentiels | 2 — Medium | [~] |
 | [US-017](features/07-personnage-pixel-art/US-017-animations-complementaires.md) | Personnage pixel art | Ajouter des animations complémentaires facultatives | 3 — Low | [x] |
-| [US-011](features/04-statistiques/US-011-statistiques.md) | Statistiques | Consulter les statistiques fiables d’un paquet et le résumé global | 1 — High | [ ] |
+| [US-011](features/04-statistiques/US-011-statistiques.md) | Statistiques | Consulter les statistiques fiables d’un paquet et le résumé global | 1 — High | [x] |
 | [US-012](features/05-confidentialite-et-interface/US-012-interface-bilingue.md) | Confidentialité et interface | Utiliser l’interface en français ou en anglais | 2 — Medium | [x] |
 | [US-013](features/05-confidentialite-et-interface/US-013-hors-ligne-et-erreurs.md) | Confidentialité et interface | Utiliser l’application hors ligne et comprendre les erreurs de stockage | 1 — High | [ ] |
 | [US-014](features/06-recette-et-livraison/US-014-tests-automatises.md) | Recette et livraison | Vérifier automatiquement les règles métier et les cas limites | 1 — High | [ ] |
