@@ -87,6 +87,32 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void Initialize_MigratesAnExistingVersionZeroDatabaseToCurrentSchema()
+    {
+        var existingDatabasePath = Path.Combine(_testDirectory, "version-zero.db");
+        using (var connection = OpenRawConnection(existingDatabasePath))
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "PRAGMA user_version = 0;";
+            command.ExecuteNonQuery();
+        }
+
+        var database = new LocalDatabase(existingDatabasePath);
+        database.Initialize();
+
+        using var migratedConnection = database.OpenConnection();
+        Assert.AreEqual(
+            LocalDatabase.CurrentSchemaVersion,
+            ExecuteScalarInt32(migratedConnection, "PRAGMA user_version;"));
+        Assert.AreEqual(
+            6,
+            ExecuteScalarInt32(
+                migratedConnection,
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"));
+        Assert.AreEqual(AppSettings.Default, new LocalStore(database).GetSettings());
+    }
+
+    [TestMethod]
     public void LocalDataPath_UsesTheCurrentUsersLocalApplicationDataFolder()
     {
         var expected = Path.Combine(
@@ -726,6 +752,11 @@ public sealed class LocalStoreTests
         var (package, cards) = CreatePackageData(cardCount: 1);
         _store.CreatePackage(package, cards, now.AddDays(-1));
         var review = _store.StartReview(cards[0].Id, now.AddMinutes(-1));
+
+        Assert.AreEqual(
+            new ReviewStatistics(1, 0, 0, 0, 0, 0, 0, 1, null, 0m),
+            _store.GetReviewStatistics(package.Id, now));
+
         _store.CompleteReview(review.Id, now, ReviewOutcome.Good);
         var reopenedDatabase = new LocalDatabase(_databaseFilePath);
         reopenedDatabase.Initialize();

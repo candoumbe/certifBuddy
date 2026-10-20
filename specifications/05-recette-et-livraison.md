@@ -43,6 +43,16 @@ Ne pas utiliser de données confidentielles ou de banques de questions dont l’
 - Persistance : fermeture normale et interruption contrôlée ; état local cohérent au redémarrage.
 - Interface : question et réponse restent lisibles, fenêtre fermable, clavier utilisable ; libellés UI vérifiés en français et en anglais.
 
+### Commande des tests automatisés
+
+Depuis la racine du dépôt sous Windows, exécuter le projet MSTest :
+
+```powershell
+dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --logger "console;verbosity=normal"
+```
+
+La sortie détaillée affiche les cas exécutés, le bilan `Passed` / `Failed` / `Skipped` et les diagnostics des tests en échec ; un échec conserve un code de sortie non nul.
+
 ## 4. Ordre de réalisation proposé
 
 | Jalon | Livrable | Vérification de sortie |

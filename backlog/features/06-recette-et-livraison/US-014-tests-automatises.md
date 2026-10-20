@@ -2,7 +2,7 @@
 
 - **Feature :** Recette et livraison
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** US-002, US-003, US-007, US-008, US-009, US-011
 - **Références :** [Recette et livraison](../../../specifications/05-recette-et-livraison.md), [Schéma des données](../../../specifications/07-schema-des-donnees.md)
 
@@ -16,19 +16,34 @@ Ajouter les tests unitaires et d’intégration appropriés aux composants sans 
 
 ## Critères d’acceptation
 
-- [ ] Les tests de répétition vérifient chaque résultat, les niveaux 0 et 5, et les délais exacts.
-- [ ] Les tests d’ordonnanceur couvrent cadence globale, admissibilité, pause, reprise, lancement manuel et absence de rattrapage sans attente réelle.
-- [ ] Les tests d’import couvrent JSON valide/invalide, encodage, champs inconnus, erreurs par carte, limites et ordre.
-- [ ] Les tests vérifient qu’une sollicitation et sa finalisation ne sont comptabilisées qu’une fois.
-- [ ] Les tests SQLite vérifient transaction atomique, migration, clés étrangères et persistance après fermeture/réouverture.
-- [ ] Les tests des statistiques vérifient les compteurs exacts, les cartes dues et la prochaine échéance sur un jeu connu.
-- [ ] Les tests automatisés ciblés passent sur Windows et leurs échecs sont visibles dans la sortie du runner.
+- [x] Les tests de répétition vérifient chaque résultat, les niveaux 0 et 5, et les délais exacts.
+- [x] Les tests d’ordonnanceur couvrent cadence globale, admissibilité, pause, reprise, lancement manuel et absence de rattrapage sans attente réelle.
+- [x] Les tests d’import couvrent JSON valide/invalide, encodage, champs inconnus, erreurs par carte, limites et ordre.
+- [x] Les tests vérifient qu’une sollicitation et sa finalisation ne sont comptabilisées qu’une fois.
+- [x] Les tests SQLite vérifient transaction atomique, migration, clés étrangères et persistance après fermeture/réouverture.
+- [x] Les tests des statistiques vérifient les compteurs exacts, les cartes dues et la prochaine échéance sur un jeu connu.
+- [x] Les tests automatisés ciblés passent sur Windows et leurs échecs sont visibles dans la sortie du runner.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Créer/compléter les projets de tests adaptés au socle.
-- [ ] Injecter temps et stockage de test plutôt que d’utiliser des attentes réelles.
-- [ ] Couvrir les chemins positifs, négatifs, limites et erreurs de persistance.
-- [ ] Exécuter le jeu ciblé avec la commande du projet.
-- [ ] Corriger tout test intermittent ou dépendant de l’heure système.
-- [ ] Noter dans la recette les commandes de test reproductibles.
+- [x] Créer/compléter les projets de tests adaptés au socle.
+- [x] Injecter temps et stockage de test plutôt que d’utiliser des attentes réelles.
+- [x] Couvrir les chemins positifs, négatifs, limites et erreurs de persistance.
+- [x] Exécuter le jeu ciblé avec la commande du projet.
+- [x] Corriger tout test intermittent ou dépendant de l’heure système.
+- [x] Noter dans la recette les commandes de test reproductibles.
+
+## Preuves
+
+- Répétition et disponibilité : `CalculateNextState_GoodAdvancesOneLevelAndUsesLevelInterval`, `CalculateNextState_EasyAdvancesTwoLevelsAndCapsAtFive`, `PauseAndRestart_WaitAFullIntervalBeforePresentingAgain`, `SuspendAndResume_WaitAFullIntervalAfterSystemAvailabilityReturns`.
+- Import : `Parse_ValidPackage_PreservesContentOrderAndDuplicateCards`, `Parse_InvalidUtf8_ReportsEncodingDiagnostic`, `Parse_UnknownCardProperty_ReportsCardPropertyPath`, `Parse_ExactlyMaximumCards_AcceptsPackage`, `Parse_TooManyCards_RejectsPackageWithoutTruncation`.
+- Idempotence et statistiques : `GetReviewStatistics_PersistsOnceAcrossReopenAndRepeatedCompletion`, `GetReviewStatistics_ReturnsExactPackageEventCountsAndReviewStates`.
+- SQLite : `Initialize_MigratesAnExistingVersionZeroDatabaseToCurrentSchema`, `CreatePackage_RollsBackPackageAndCardsWhenOneCardViolatesConstraints`, `CompleteReview_AtomicallyPersistsResultAndReviewStateAcrossDatabaseReopen`, `EveryOpenedConnection_EnablesForeignKeyEnforcement`.
+- Commande reproductible : `dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --logger "console;verbosity=normal"` (voir [la recette du MVP](../../../specifications/05-recette-et-livraison.md)).
+
+## Fichiers concernés
+
+- `CertifBuddy.Tests/LocalStoreTests.cs`
+- `specifications/05-recette-et-livraison.md`
+- `backlog/features/06-recette-et-livraison/US-014-tests-automatises.md`
+- `backlog/README.md`
