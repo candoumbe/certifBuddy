@@ -2,7 +2,7 @@
 
 - **Feature :** Assistant de révision
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** US-006, US-007, US-008
 - **Références :** [Assistant de révision](../../../specifications/02-assistant-revision.md), [Recette et livraison](../../../specifications/05-recette-et-livraison.md)
 
@@ -16,20 +16,27 @@ Distinguer l’intervalle global entre présentations de l’échéance individu
 
 ## Critères d’acceptation
 
-- [ ] L’assistant ne montre au plus qu’une sollicitation à la fois.
-- [ ] Après une finalisation, aucune nouvelle sollicitation n’apparaît avant l’intervalle global configuré.
-- [ ] Une carte déjà admissible est présentée dès que l’intervalle global est écoulé ; une carte qui devient admissible après ce délai attend jusqu’à son échéance.
-- [ ] À la première activation manuelle de la session, la première carte admissible peut être présentée immédiatement.
-- [ ] Pause, désactivation, fermeture, absence de paquet, veille et verrouillage empêchent toute sollicitation.
-- [ ] À la reprise et après lancement manuel avec préférence activée, l’application attend un intervalle complet ; aucune sollicitation manquée n’est rattrapée.
-- [ ] Aucun démarrage automatique de Windows n’est installé ou activé.
+- [x] L’assistant ne montre au plus qu’une sollicitation à la fois.
+- [x] Après une finalisation, aucune nouvelle sollicitation n’apparaît avant l’intervalle global configuré.
+- [x] Une carte déjà admissible est présentée dès que l’intervalle global est écoulé ; une carte qui devient admissible après ce délai attend jusqu’à son échéance.
+- [x] À la première activation manuelle de la session, la première carte admissible peut être présentée immédiatement.
+- [x] Pause, désactivation, fermeture, absence de paquet, veille et verrouillage empêchent toute sollicitation.
+- [x] À la reprise et après lancement manuel avec préférence activée, l’application attend un intervalle complet ; aucune sollicitation manquée n’est rattrapée.
+- [x] Aucun démarrage automatique de Windows n’est installé ou activé.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Implémenter l’ordonnanceur avec une horloge contrôlable.
-- [ ] Séparer intervalle global et échéance individuelle au niveau métier.
-- [ ] Gérer activation initiale, pause/reprise et lancement manuel après redémarrage.
-- [ ] Réinitialiser la prochaine échéance globale au retour de veille/déverrouillage.
-- [ ] Vérifier l’arrêt en cas de paquet absent/vide, assistant désactivé ou application fermée.
-- [ ] Tester absence de rattrapage et absence de rafale avec des scénarios temporels contrôlés.
-- [ ] Vérifier qu’aucun mécanisme de démarrage Windows n’est enregistré.
+- [x] Implémenter l’ordonnanceur avec une horloge contrôlable (`TimeProvider`).
+- [x] Séparer intervalle global et échéance individuelle au niveau métier.
+- [x] Gérer activation initiale, pause/reprise et lancement manuel après redémarrage.
+- [x] Réinitialiser la prochaine échéance globale au retour de veille/déverrouillage.
+- [x] Vérifier l’arrêt en cas de paquet absent/vide, assistant désactivé ou application fermée.
+- [x] Tester absence de rattrapage et absence de rafale avec des scénarios temporels contrôlés.
+- [x] Vérifier qu’aucun mécanisme de démarrage Windows n’est enregistré.
+
+## Vérifications réalisées
+
+- `AssistantSessionTests` couvre l’activation immédiate, le délai exact, l’absence de carte admissible, les présentations concurrentes, la pause/reprise, la veille/verrouillage, la fermeture et les limites de cadence.
+- La solution et le projet WPF compilent ; `dotnet test CertifBuddy.sln` passe.
+- L’intégration WPF interroge séparément l’admissibilité de la carte, attend via un minuteur sans rattrapage, ferme la sollicitation pendant le verrouillage/la veille et retire ses écouteurs à la fermeture.
+- Recherche dans le dépôt : aucun mécanisme de démarrage automatique Windows n’est présent.

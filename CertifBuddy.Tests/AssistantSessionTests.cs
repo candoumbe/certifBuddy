@@ -5,30 +5,206 @@ namespace CertifBuddy.Tests;
 [TestClass]
 public sealed class AssistantSessionTests
 {
+    private static readonly DateTimeOffset InitialTime =
+        new(2026, 10, 20, 9, 0, 0, TimeSpan.Zero);
+
     [TestMethod]
     public void NewSession_IsInactiveUntilExplicitlyStarted()
     {
-        var session = new AssistantSession();
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(timeProvider: timeProvider);
 
         Assert.IsFalse(session.IsActive);
 
         session.Start();
 
         Assert.IsTrue(session.IsActive);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
     }
 
     [TestMethod]
-    public void Pause_DeactivatesSession_AndStartCanResumeIt()
+    public void InitiallyActiveSession_WaitsAFullIntervalAfterManualApplicationLaunch()
     {
-        var session = new AssistantSession();
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            initiallyActive: true,
+            interval: TimeSpan.FromMinutes(10),
+            timeProvider: timeProvider);
+
+        Assert.IsFalse(session.CanPresent);
+
+        timeProvider.Advance(TimeSpan.FromMinutes(10) - TimeSpan.FromTicks(1));
+        Assert.IsFalse(session.CanPresent);
+
+        timeProvider.Advance(TimeSpan.FromTicks(1));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void CompletePresentation_EnforcesTheFullIntervalAndAllowsTheExactBoundary()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(timeProvider: timeProvider);
         session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+
+        session.CompletePresentation();
+
+        timeProvider.Advance(TimeSpan.FromMinutes(10) - TimeSpan.FromTicks(1));
+        Assert.IsFalse(session.CanPresent);
+
+        timeProvider.Advance(TimeSpan.FromTicks(1));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void TryBeginPresentation_WaitsForACardThatBecomesEligibleAfterTheInterval()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(timeProvider: timeProvider);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation();
+
+        timeProvider.Advance(TimeSpan.FromMinutes(10));
+
+        Assert.IsFalse(session.TryBeginPresentation(hasEligibleCard: false));
+        timeProvider.Advance(TimeSpan.FromMinutes(1));
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+    }
+
+    [TestMethod]
+    public void TryBeginPresentation_AllowsAtMostOnePresentationAtATime()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+        session.Start();
+
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        Assert.IsFalse(session.TryBeginPresentation(hasEligibleCard: true));
+
+        session.CompletePresentation();
+
+        Assert.IsFalse(session.TryBeginPresentation(hasEligibleCard: true));
+    }
+
+    [TestMethod]
+    public void PauseAndRestart_WaitAFullIntervalBeforePresentingAgain()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(timeProvider: timeProvider);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation();
 
         session.Pause();
-
         Assert.IsFalse(session.IsActive);
-
+        Assert.IsFalse(session.TryBeginPresentation(hasEligibleCard: true));
+        timeProvider.Advance(TimeSpan.FromHours(1));
         session.Start();
 
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromMinutes(10));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void SuspendAndResume_WaitAFullIntervalAfterSystemAvailabilityReturns()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            initiallyActive: true,
+            interval: TimeSpan.FromMinutes(10),
+            timeProvider: timeProvider);
+
+        session.Suspend();
+        Assert.IsFalse(session.IsActive);
+        timeProvider.Advance(TimeSpan.FromHours(1));
+        session.Resume();
+
         Assert.IsTrue(session.IsActive);
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromMinutes(10));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void TryBeginPresentation_WithoutAnEligibleCardDoesNotConsumeTheNextInterval()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(timeProvider: timeProvider);
+        session.Start();
+
+        Assert.IsFalse(session.TryBeginPresentation(hasEligibleCard: false));
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+    }
+
+    [TestMethod]
+    public void Close_PreventsAllFuturePresentations()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+        session.Start();
+
+        session.Close();
+
+        Assert.IsFalse(session.IsActive);
+        Assert.IsFalse(session.CanPresent);
+        Assert.IsFalse(session.TryBeginPresentation(hasEligibleCard: true));
+    }
+
+    [TestMethod]
+    public void SetInterval_ResetsTheCurrentWaitToTheNewInterval()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(timeProvider: timeProvider);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation();
+        timeProvider.Advance(TimeSpan.FromMinutes(5));
+
+        session.SetInterval(TimeSpan.FromMinutes(2));
+
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromMinutes(2));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void Constructor_RejectsIntervalsOutsideTheSupportedRange()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => new AssistantSession(interval: TimeSpan.FromSeconds(59), timeProvider: timeProvider));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => new AssistantSession(interval: TimeSpan.FromMinutes(121), timeProvider: timeProvider));
+    }
+
+    [TestMethod]
+    [DataRow(1)]
+    [DataRow(120)]
+    public void Constructor_AcceptsBothSupportedIntervalBoundaries(int intervalMinutes)
+    {
+        var session = new AssistantSession(
+            interval: TimeSpan.FromMinutes(intervalMinutes),
+            timeProvider: new FakeTimeProvider(InitialTime));
+
+        Assert.IsFalse(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void CompletePresentation_RejectsCallsWhenNoPresentationIsOpen()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+
+        Assert.ThrowsExactly<InvalidOperationException>(session.CompletePresentation);
+    }
+
+    private sealed class FakeTimeProvider(DateTimeOffset utcNow) : TimeProvider
+    {
+        private DateTimeOffset _utcNow = utcNow;
+
+        public override DateTimeOffset GetUtcNow() => _utcNow;
+
+        public void Advance(TimeSpan amount) => _utcNow += amount;
     }
 }

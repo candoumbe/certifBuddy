@@ -38,7 +38,9 @@ public partial class App : Application
             localStore.RecoverOpenReviews(DateTimeOffset.UtcNow);
             var settings = localStore.GetSettings();
             UiResources.SetLanguage(settings.UiLanguage);
-            var assistantSession = new AssistantSession(settings.AssistantEnabled);
+            var assistantSession = new AssistantSession(
+                settings.AssistantEnabled,
+                TimeSpan.FromSeconds(settings.IntervalSeconds));
             var mainWindow = new MainWindow(assistantSession, localStore);
             MainWindow = mainWindow;
             var listenerTask = _singleInstanceCoordinator.StartActivationListener(

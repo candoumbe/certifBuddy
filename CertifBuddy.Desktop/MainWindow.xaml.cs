@@ -1,7 +1,9 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Windows;
+using System.Windows.Threading;
 using Microsoft.Win32;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
@@ -14,8 +16,13 @@ public partial class MainWindow : Window
     private readonly LocalStore _localStore;
     private readonly CompanionCharacterStateMachine _characterStateMachine = new();
     private readonly PackageImportFileReader _packageImportFileReader = new();
+    private readonly DispatcherTimer _reviewTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _isRefreshingPackages;
     private bool _isRefreshingPreferences;
+    private bool _isSystemLocked;
+    private bool _isSystemSuspended;
+    private bool _isClosed;
+    private ReviewPromptWindow? _activePromptWindow;
     private string _uiLanguage;
     private string? _lastReviewCardId;
 
@@ -27,9 +34,13 @@ public partial class MainWindow : Window
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
         _characterStateMachine.StateChanged += state => CompanionCharacter.State = state;
+        _reviewTimer.Tick += ReviewTimer_Tick;
+        SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
+        SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
         RefreshAssistantControls();
         RefreshAssistantPreferences();
         RefreshPackageList();
+        _reviewTimer.Start();
     }
 
     private void StartAssistant_Click(object sender, RoutedEventArgs e)
@@ -76,6 +87,7 @@ public partial class MainWindow : Window
             {
                 IntervalSeconds = intervalMinutes * 60
             });
+            _assistantSession.SetInterval(TimeSpan.FromMinutes(intervalMinutes));
         }
         catch (LocalStorageException exception)
         {
@@ -112,6 +124,16 @@ public partial class MainWindow : Window
     private void Quit_Click(object sender, RoutedEventArgs e)
     {
         Close();
+    }
+
+    private void Window_Closing(object? sender, CancelEventArgs e)
+    {
+        _isClosed = true;
+        _reviewTimer.Stop();
+        SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
+        SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
+        _assistantSession.Close();
+        _activePromptWindow?.Close();
     }
 
     private void ImportPackage_Click(object sender, RoutedEventArgs e)
@@ -383,6 +405,7 @@ public partial class MainWindow : Window
             if (isActive)
             {
                 _assistantSession.Start();
+                _reviewTimer.Start();
             }
             else
             {
@@ -401,9 +424,97 @@ public partial class MainWindow : Window
         }
     }
 
-    private void PresentNextReviewCard()
+    private void ReviewTimer_Tick(object? sender, EventArgs e)
     {
-        if (!_assistantSession.IsActive)
+        if (_assistantSession.CanPresent)
+        {
+            PresentNextReviewCard(showNoCardMessage: false);
+        }
+    }
+
+    private void SystemEvents_SessionSwitch(object? sender, SessionSwitchEventArgs e)
+    {
+        var isLocked = e.Reason switch
+        {
+            SessionSwitchReason.SessionLock
+                or SessionSwitchReason.RemoteDisconnect
+                or SessionSwitchReason.ConsoleDisconnect => true,
+            SessionSwitchReason.SessionUnlock
+                or SessionSwitchReason.SessionLogon
+                or SessionSwitchReason.RemoteConnect
+                or SessionSwitchReason.ConsoleConnect => false,
+            _ => (bool?)null
+        };
+        if (isLocked is not { } locked)
+        {
+            return;
+        }
+
+        if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished)
+        {
+            return;
+        }
+
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (_isClosed)
+            {
+                return;
+            }
+
+            _isSystemLocked = locked;
+            UpdateSystemAvailability();
+        }));
+    }
+
+    private void SystemEvents_PowerModeChanged(object? sender, PowerModeChangedEventArgs e)
+    {
+        var isSuspended = e.Mode switch
+        {
+            PowerModes.Suspend => true,
+            PowerModes.Resume => false,
+            _ => (bool?)null
+        };
+        if (isSuspended is not { } suspended)
+        {
+            return;
+        }
+
+        if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished)
+        {
+            return;
+        }
+
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (_isClosed)
+            {
+                return;
+            }
+
+            _isSystemSuspended = suspended;
+            UpdateSystemAvailability();
+        }));
+    }
+
+    private void UpdateSystemAvailability()
+    {
+        if (_isSystemLocked || _isSystemSuspended)
+        {
+            _assistantSession.Suspend();
+            _activePromptWindow?.Close();
+        }
+        else
+        {
+            _assistantSession.Resume();
+        }
+
+        RefreshAssistantControls();
+    }
+
+    private void PresentNextReviewCard(bool showNoCardMessage = true)
+    {
+        if (_isClosed || !_assistantSession.IsActive || !_assistantSession.CanPresent)
         {
             return;
         }
@@ -413,11 +524,15 @@ public partial class MainWindow : Window
             var activePackageId = _localStore.GetSettings().ActivePackageId;
             if (activePackageId is null)
             {
-                MessageBox.Show(
-                    Text("SelectPackageForReview"),
-                    Text("NoCardsAvailable"),
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                if (showNoCardMessage)
+                {
+                    MessageBox.Show(
+                        Text("SelectPackageForReview"),
+                        Text("NoCardsAvailable"),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                }
+
                 return;
             }
 
@@ -427,11 +542,15 @@ public partial class MainWindow : Window
                 _lastReviewCardId);
             if (cardId is null)
             {
-                MessageBox.Show(
-                    Text("NoCardDue"),
-                    Text("ReviewCompleted"),
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                if (showNoCardMessage)
+                {
+                    MessageBox.Show(
+                        Text("NoCardDue"),
+                        Text("ReviewCompleted"),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                }
+
                 return;
             }
 
@@ -444,19 +563,36 @@ public partial class MainWindow : Window
                     new InvalidOperationException($"Carte introuvable : {cardId}."));
             }
 
-            var promptWindow = new ReviewPromptWindow(card, _localStore)
+            if (!_assistantSession.TryBeginPresentation(hasEligibleCard: true))
             {
-                Owner = this
-            };
-            promptWindow.ShowDialog();
-            RefreshStatistics();
-            if (promptWindow.HasReviewEvent)
+                return;
+            }
+
+            try
             {
-                _lastReviewCardId = card.Id;
+                var promptWindow = new ReviewPromptWindow(card, _localStore)
+                {
+                    Owner = this
+                };
+                _activePromptWindow = promptWindow;
+                promptWindow.ShowDialog();
+                RefreshStatistics();
+                if (promptWindow.HasReviewEvent)
+                {
+                    _lastReviewCardId = card.Id;
+                }
+            }
+            finally
+            {
+                _activePromptWindow = null;
+                _assistantSession.CompletePresentation();
             }
         }
         catch (LocalStorageException exception)
         {
+            _reviewTimer.Stop();
+            _assistantSession.Pause();
+            RefreshAssistantControls();
             ShowPackageStorageError("ReviewPromptNotSaved", exception);
         }
     }
