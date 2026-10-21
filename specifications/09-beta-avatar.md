@@ -3,8 +3,8 @@
 > **Spec type:** Product/feature  
 > **Load-bearing frameworks:** F1 (outcome), F2 (acceptance criteria), F3 (scope), F4 (executor context) | **Supporting:** F5 (failure conditions), F6 (ambiguity audit)  
 > **Date:** 2026-10-20 | **Author:** Copilot avec le porteur de projet | **Decision owner:** porteur de projet  
-> **Statut:** DRAFT — comportements, trois presets et plan B confirmés ; chaîne d’auteur Atelier qualifiée le 2026-10-21 (BETA-US-019) ; story-board à valider.  
-> **Zero-Question Score:** 1 détail à valider (voir §6).
+> **Statut:** DRAFT — story-board et contrat BETA-US-020 approuvés par le porteur (2026-10-21) ; production et validation des presets finaux restent dans BETA-US-021/022/023.<br>
+> **Zero-Question Score:** 0 décision du porteur en suspens pour BETA-US-020 ; les inventaires de provenance/droits des exports finaux sont suivis avec chaque preset.
 
 ---
 
@@ -84,10 +84,10 @@
 | AC-2 | Behavioral | Cliquer l’invitation de retour restaure le compagnon et commence la série planifiée définie dans la [spécification 08](08-beta-ui-ux.md) : une première carte admissible, puis les suivantes une à une dans la limite de X, sans doublon. L’invitation peut être ignorée ; cela ne crée pas de résultat de révision et aucun rattrapage en rafale n’a lieu. | 3 | `[Validated — rappel confirmé le 2026-10-20 ; séries ajoutées le 2026-10-21]` |
 | AC-3 | Behavioral | Lorsqu’aucune question n’est ouverte, une demande volontaire déclenchée depuis le compagnon présente immédiatement une seule carte admissible prioritaire du paquet actif, sans attendre la cadence globale, même si le nombre X de questions par série est supérieur à 1. Elle ne lance pas une série de X questions. La règle de priorité alpha reste appliquée : échéance la plus ancienne, puis identifiant stable ordinal. | 3 | `[Validated — contournement de la cadence seulement ; question manuelle unique confirmée par le porteur, 2026-10-21]` |
 | AC-4 | Edge case | Une demande volontaire pendant une question déjà ouverte n’ouvre pas une seconde question. Si aucune carte n’est admissible, l’application indique qu’aucune question n’est disponible, sans afficher de carte prématurée, créer un événement de sollicitation ou changer un compteur. | 3 | `[Assumed: verify — comportement de demande sans carte admissible]` |
-| AC-5 | Dependency | Les trois presets et leurs sept familles d’animations sont produits par la voie qualifiée dans BETA-US-019 (Atelier, ou scripts locaux après activation du plan B), exportés selon le contrat commun validé dans BETA-US-020 et inclus dans l’application. Depuis les sources versionnées, la procédure documentée régénère hors réseau les mêmes pixels, ordre de frames, durées et boucles. L’inventaire contient provenance et droits de distribution des sources et exports ; aucun service distant n’intervient. | 3 | `[Validated — Atelier prioritaire et repli local confirmés par le porteur, 2026-10-21 ; contrat technique à valider en BETA-US-020]` |
+| AC-5 | Dependency | Les trois presets et leurs sept familles d’animations sont produits par la voie qualifiée dans BETA-US-019 (Atelier, ou scripts locaux après activation du plan B), exportés selon le contrat commun validé dans BETA-US-020 et inclus dans l’application. Depuis les sources versionnées, la procédure documentée régénère hors réseau les mêmes pixels, ordre de frames, durées et boucles. L’inventaire contient provenance et droits de distribution des sources et exports ; aucun service distant n’intervient. | 3 | `[Contrat v1.0.0 et storyboard validés par le porteur en BETA-US-020, 2026-10-21 ; production, régénération et inventaire des exports finaux à vérifier en BETA-US-021/022/023]` |
 | AC-6 | Negative | Certif Buddy ne démarre ni n’installe Atelier, les scripts ou un autre outil d’auteur à l’exécution. Sur un poste Windows dépourvu de ces outils, les trois presets, leur prévisualisation et leurs animations fonctionnent hors réseau à partir des exports livrés. | 3 | `[Validated — rôle de création uniquement, étendu au repli local le 2026-10-21]` |
 | AC-7 | Behavioral | La page Avatar présente exactement trois presets livrés avec l’application, permet de les prévisualiser et d’en sélectionner un. Après sélection, toutes les animations prises en charge utilisent ce preset ; le choix reste identique après redémarrage. | 3 | `[Validated — trois presets confirmés par le porteur, 2026-10-20]` |
-| AC-8 | Behavioral | L’application dispose d’une séquence identifiable pour chacun des états suivants : repos quand visible et sans action, déplacement lorsqu’un mouvement est permis, apparition/disparition aux transitions de visibilité, demande lors de l’invitation ou de l’affichage d’une question, réflexion après une réponse à retravailler/difficile, célébration après une évaluation Correct/Facile, sommeil pendant la pause. Les transitions n’altèrent ni le résultat ni l’échéance de la carte. | 2 | `[Validated pour la liste d’animations ; [Assumed: verify] pour les déclencheurs réflexion/célébration et les durées]` |
+| AC-8 | Behavioral | L’application dispose d’une séquence identifiable pour chacun des états suivants : repos quand visible et sans action, déplacement lorsqu’un mouvement est permis, apparition/disparition aux transitions de visibilité, demande lors de l’invitation ou de l’affichage d’une question, réflexion après une réponse à retravailler/difficile, célébration après une évaluation Correct/Facile, sommeil pendant la pause. Les transitions n’altèrent ni le résultat ni l’échéance de la carte. | 2 | `[Liste, déclencheurs, transitions et durées approuvés en BETA-US-020 le 2026-10-21 ; réalisation et validation runtime à effectuer dans les US d’implémentation]` |
 | AC-9 | Dependency / Edge case | Après au plus 4 h de spike Atelier sans démonstrateur reproductible lisible dans WPF, ou dès un blocage technique/de droits établi, le responsable technique consigne les preuves et demande au porteur la poursuite d’Atelier ou l’activation du plan B. Sans accord, la branche assets reste bloquée. Après accord de repli, un sprite transparent et une animation générés localement par scripts doivent être régénérés puis lus dans WPF Windows avant production finale. Si le repli échoue, la branche reste bloquée et le porteur décide de la suite ; aucun retour silencieux à l’avatar alpha ni retrait de preset/animation n’est permis. | 3 | `[Validated — choix du porteur pour la voie et l’autorisation ; timebox et protocole de preuve définis dans le backlog]` |
 
 **Complexity check:** Medium (9 critères, avec une dépendance d’assets indépendante de l’interface principale).
@@ -98,13 +98,13 @@
 
 **Choix de voie :** `[Validated — porteur, 2026-10-21]` Le repli fabrique les assets pendant le développement, sans éditeur supplémentaire obligatoire. Il ne génère rien chez l’utilisateur et ne change ni les interactions, ni les trois presets, ni les sept familles d’animations.
 
-**Pipeline proposé :** `[Assumed: verify — responsable technique en BETA-US-019, porteur en BETA-US-020 avant production finale]`
+**Pipeline proposé :** `[Contrat d’export validé par le porteur en BETA-US-020, 2026-10-21 ; génération locale de repli non activée]`
 
 1. Décrire chaque personnage par une palette explicite, une grille de pixels/couches et des poses clés versionnées. Produire les frames par poses et transformations contrôlées (déplacement, clignement, oscillation, expression), sans génération aléatoire non maîtrisée.
 2. Utiliser un petit générateur local déterministe, de préférence avec l’outillage .NET déjà présent. BETA-US-019 fixe les versions, prérequis et commandes réellement testés sous Windows ; aucune installation ni faisabilité n’est déclarée acquise ici.
-3. Exporter des frames PNG RGBA transparentes et un manifeste JSON versionné. Ce format cible commun est à confirmer dans BETA-US-020 pour les deux voies ; un export Atelier peut être normalisé avant intégration. Le manifeste décrit version du contrat, identifiants stables de preset et d’animation, dimensions logiques, chemins/ordre des frames, durée positive de chaque frame en millisecondes et boucle. Dimensions, échelle et nombre de frames sont fixés au storyboard ; le lecteur WPF ne dépend pas du logiciel d’auteur.
+3. Exporter des frames PNG RGBA transparentes et un manifeste JSON versionné selon le contrat v1.0.0 approuvé dans BETA-US-020 ; un export Atelier peut être normalisé avant intégration. Le manifeste décrit version du contrat, identifiants stables de preset et d’animation, dimensions logiques, chemins/ordre des frames, durée positive de chaque frame en millisecondes et boucle. Dimensions, échelle et nombre de frames sont fixés au storyboard ; le lecteur WPF ne dépend pas du logiciel d’auteur.
 4. Conserver sources éditables, scripts/recettes de la voie retenue, versions des outils, commande de régénération, exports et inventaire de provenance/licences dans le dépôt. Une régénération propre vérifie pixels décodés et métadonnées, sans exiger l’identité binaire d’un encodage PNG.
-5. Faire approuver la planche des trois concepts et toutes les séquences à la taille cible. Des transformations d’un dessin ne remplacent pas les réactions prévues : aucun placeholder, avatar alpha recyclé ou état manquant ne vaut une validation artistique.
+5. Produire les trois presets à partir de la planche et des séquences approuvées dans BETA-US-020. Des transformations d’un dessin ne remplacent pas les réactions prévues : aucun placeholder, avatar alpha recyclé ou état manquant ne vaut une validation artistique.
 
 **Décision de bascule :** le constat de BETA-US-019 nomme le blocage (exécution/build d’Atelier, export WPF inutilisable, non-reproductibilité ou droits incompatibles), les essais/versions, le résultat, la décision du porteur, sa date et la voie retenue. L’absence de binaire Windows ne suffit pas seule à déclarer Atelier impossible si un environnement d’auteur compatible est disponible. L’accord de principe sur ce plan B ne vaut pas activation.
 
@@ -195,12 +195,12 @@
 | # | Ambiguity Type | Question an Executor Would Ask | Resolution | Confidence |
 |---|---|---|---|---|
 | AMB-1 | Interaction | Comment distinguer un clic de demande immédiate du glisser-déposer déjà utilisé pour déplacer le compagnon ? | Résolu : un clic bref déclenche la demande ; un déplacement qui dépasse le seuil système de glisser-déposer repositionne le compagnon. `[Validated — porteur, 2026-10-20]` |
-| AMB-2 | Scope / Design | Combien de presets faut-il livrer ? | Résolu : exactement trois presets ; leurs concepts visuels seront validés sur une planche avant production finale. `[Validated — porteur, 2026-10-20]` |
-| AMB-3 | Temporal / Visual | Les animations ont-elles des durées, boucles ou variantes imposées ? | Noms et principaux déclencheurs sont définis en AC-8 ; rythme visuel et nombre de frames restent à déterminer au moment du story-board. |
+| AMB-2 | Scope / Design | Combien de presets faut-il livrer ? | Résolu : exactement trois presets ; concepts visuels approuvés sur la planche avant production finale. `[Validated — porteur, 2026-10-21]` |
+| AMB-3 | Temporal / Visual | Les animations ont-elles des durées, boucles ou variantes imposées ? | Résolu : 7 familles (8 IDs), transitions, priorités, frames, durées, concepts et contrat v1.0.0 approuvés par le porteur le 2026-10-21 dans le [storyboard BETA-US-020](avatars/BETA-US-020-storyboard.md). |
 | AMB-4 | External dependency | Que faire si Atelier est inutilisable ? | Résolu : Atelier qualifié le 2026-10-21 sous WSL2 ; versions, commandes, formats et contraintes dans [tools/avatar-assets](../tools/avatar-assets/README.md). Le repli par scripts reste le recours documenté si Atelier devenait inutilisable, après constat et accord du porteur. | H |
 
-**Zero-Question Score:** 1 détail reste à préciser : story-board (AMB-3, porteur avant production finale). La chaîne d’auteur est qualifiée (AMB-4) ; le choix et l’autorité de bascule du plan B sont résolus.  
-**Spec status:** Draft — les comportements, le geste, les trois presets et la chaîne d’auteur Atelier sont décidés ; le story-board reste à valider avant la production des assets.
+**Zero-Question Score:** 0 décision du porteur en suspens pour BETA-US-020. La chaîne d’auteur Atelier est qualifiée (AMB-4) ; le choix et l’autorité de bascule du plan B sont résolus. La production finale reste dans BETA-US-021/022/023.<br>
+**Spec status:** Draft — les concepts, le contrat et les transitions sont approuvés ; la production des presets et leur validation de rendu restent à réaliser.
 
 ---
 
@@ -237,7 +237,7 @@
 
 ## Open Tensions
 
-Le jalon M-1 est atteint le 2026-10-21 : Atelier est qualifié (D-AV-9) et le repli local, non activé, est non applicable. Le porteur approuve encore le rendu au storyboard (BETA-US-020) ; les nouveaux personnages ne dérivent pas de l’avatar alpha (D-AV-8).
+Le jalon M-1 est atteint le 2026-10-21 : Atelier est qualifié (D-AV-9) et le repli local, non activé, est non applicable. Le porteur a approuvé le storyboard et le contrat BETA-US-020 le 2026-10-21 ; les nouveaux personnages ne dérivent pas de l’avatar alpha (D-AV-8).
 
 ---
 

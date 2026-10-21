@@ -3,7 +3,7 @@
 - **Feature :** Assets avatar — Atelier ou repli local
 - **Type :** Conception et validation
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminée — storyboard, contrat et droits approuvés par le porteur le 2026-10-21
 - **Dépendances :** BETA-US-001, BETA-US-019
 - **Références :** [Avatar beta, AC-7, AC-8 et AMB-3](../../../../specifications/09-beta-avatar.md)
 
@@ -13,17 +13,19 @@ En tant qu’utilisateur, je veux trois avatars cohérents et des réactions com
 
 ## Critères d’acceptation
 
-- [ ] Une planche distingue exactement trois concepts de presets, validés par le porteur.
-- [ ] Chaque concept couvre repos, déplacement, apparition/disparition, demande, réflexion, célébration et sommeil/pause.
-- [ ] Déclencheurs, priorités de transition, durée, boucle, nombre de frames et retour à l’état stable sont définis et validés.
-- [ ] Taille logique, échelle, transparence, nommage et identifiants stables sont fixés selon la voie qualifiée en BETA-US-019 ; un succès Atelier n’est pas exigé si le repli est autorisé et qualifié.
-- [ ] Le contrat commun est validé indépendamment du logiciel d’auteur : cible PNG RGBA transparents + manifeste JSON versionné (version du contrat, IDs preset/animation, dimensions, chemins/ordre des frames, durées positives en ms et boucle). Toute adaptation est reportée dans la spécification avant le lecteur et la production finale.
-- [ ] Sources éditables, recettes/scripts et exports de la voie retenue ont un inventaire de provenance, de droits de distribution et une procédure de régénération ; un éditeur externe n’est pas imposé par le repli.
-- [ ] « Passer » et « sans résultat » ne deviennent pas une autoévaluation ; les animations ne modifient pas le calendrier.
-- [ ] Les décisions complètent la spécification avatar ; aucune production finale ne commence sur un storyboard non approuvé.
+- [x] Une planche distingue exactement trois concepts de presets, validés par le porteur le 2026-10-21.
+- [x] Chaque concept couvre repos, déplacement, apparition/disparition, demande, réflexion, célébration et sommeil/pause.
+- [x] Déclencheurs, priorités de transition, durée, boucle, nombre de frames et retour à l’état stable sont définis et validés par le porteur le 2026-10-21.
+- [x] Taille logique, échelle, transparence, nommage et identifiants stables sont fixés selon la voie qualifiée en BETA-US-019.
+- [x] Le contrat commun PNG RGBA + manifeste JSON versionné est validé indépendamment du logiciel d’auteur et reporté dans la spécification avant le lecteur et la production finale.
+- [x] Les sources éditables, la recette du spike, la provenance et la procédure de régénération sont inventoriées ; le porteur autorise la distribution des assets créés pour le projet. La provenance et les droits de chaque export final seront consignés dans BETA-US-021/022/023.
+- [x] « Passer » et « sans résultat » ne deviennent pas une autoévaluation ; les animations ne modifient pas le calendrier.
+- [x] Les décisions complètent la spécification avatar ; la production finale reste réservée aux US de production.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Préparer la planche et une matrice états/transitions pour les sept familles d’animations.
-- [ ] Vérifier compatibilité avec les maquettes et le contrat de rendu démontré, quelle que soit la voie ; le repli conserve les trois concepts et les sept familles, sans placeholder.
-- [ ] Faire valider concepts et déclencheurs, puis reporter les décisions dans les spécifications.
+- [x] Préparer la planche et une matrice états/transitions pour les sept familles d’animations — [storyboard approuvé](../../../../specifications/avatars/BETA-US-020-storyboard.md).
+- [x] Vérifier la compatibilité avec les maquettes BETA-US-001 et le contrat de rendu démontré en BETA-US-019 ; compatibilité confirmée par le porteur le 2026-10-21.
+- [x] Faire valider concepts, déclencheurs et droits par le porteur, puis reporter les décisions dans les spécifications le 2026-10-21.
+
+**Décision enregistrée :** concepts, storyboard, contrat et compatibilité aux maquettes approuvés le 2026-10-21 ; distribution des assets créés pour le projet autorisée. Les recettes, la provenance et les droits des trois exports finaux restent à suivre dans BETA-US-021/022/023.

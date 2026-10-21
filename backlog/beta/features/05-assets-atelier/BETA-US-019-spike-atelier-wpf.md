@@ -23,7 +23,7 @@ Deux voies alternatives, pas deux prérequis cumulatifs : A — Atelier ; B — 
 - [x] Les limites Windows, les éventuelles conditions de distribution et la reproductibilité sont vérifiées, pas supposées.
 - [x] En cas de blocage Atelier (exécution/build, export, reproductibilité ou droits), les essais, versions et preuves sont consignés ; après 4 h sans démonstrateur, le porteur décide de poursuivre Atelier ou d’activer le plan B. Sans accord, la branche assets reste bloquée. — Sans objet : aucun blocage, démonstrateur obtenu en ≈ 1 h 20.
 - [x] Si le plan B est autorisé, des grilles/couches pixel art, palettes et poses versionnées alimentent un générateur local déterministe ; un sprite transparent et une animation sont exportés, régénérés et affichés dans WPF Windows. Le choix d’outillage/versions/commandes est consigné, de préférence avec .NET déjà présent. — Non applicable : plan B non activé.
-- [x] La voie qualifiée propose le même contrat PNG RGBA + manifeste JSON à BETA-US-020 ; le lecteur ne dépend pas du logiciel d’auteur. Pixels décodés, ordre des frames, durées et boucles sont identiques après régénération hors réseau.
+- [x] La voie qualifiée utilise le contrat PNG RGBA + manifeste JSON v1.0.0 validé en BETA-US-020 ; le lecteur ne dépend pas du logiciel d’auteur. Pixels décodés, ordre des frames, durées et boucles sont identiques après régénération hors réseau.
 - [x] L’US se termine avec une voie qualifiée et une décision datée ; un succès Atelier rend le démonstrateur B non applicable, pas obligatoire. Un échec des deux voies ne clôt pas l’US et n’autorise ni retour à l’avatar alpha ni retrait d’animation/preset.
 
 ## Checklist de réalisation et vérification
@@ -35,9 +35,9 @@ Deux voies alternatives, pas deux prérequis cumulatifs : A — Atelier ; B — 
 
 ## Résultat du spike — 21/10/2026
 
-**Décision :** Atelier 0.2.0 sous WSL2 est la voie qualifiée ; le plan B par scripts locaux est non applicable (non activé). Décision technique validée par le porteur le 21/10/2026. Procédure, versions, contrat proposé et contraintes : [chaîne d’auteur des assets avatar](../../../../tools/avatar-assets/README.md).
+**Décision :** Atelier 0.2.0 sous WSL2 est la voie qualifiée ; le plan B par scripts locaux est non applicable (non activé). Décision technique validée par le porteur le 21/10/2026. Procédure, versions, contrat v1.0.0 approuvé et contraintes : [chaîne d’auteur des assets avatar](../../../../tools/avatar-assets/README.md).
 
-**Exigence ajoutée par le porteur (21/10/2026) :** la mascotte alpha n’est pas conservée ; une nouvelle mascotte, meilleure, est attendue. Le démonstrateur utilise donc un concept neuf (chouette à mortier 32×32), sans valeur de validation artistique : les trois concepts restent à faire valider en BETA-US-020.
+**Exigence ajoutée par le porteur (21/10/2026) :** la mascotte alpha n’est pas conservée ; une nouvelle mascotte, meilleure, est attendue. Le démonstrateur utilise donc un concept neuf (chouette à mortier 32×32), sans valeur de validation artistique : les trois concepts ont été approuvés en BETA-US-020 le 21/10/2026.
 
 | Preuve | Résultat |
 |---|---|

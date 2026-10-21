@@ -8,6 +8,8 @@ namespace CertifBuddy.AvatarAssets;
 /// <summary>Image décodée en octets RGBA 8 bits non prémultipliés, indépendante de l'encodage PNG.</summary>
 internal sealed class RgbaImage
 {
+    private static readonly byte[] PngSignature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+
     public RgbaImage(int width, int height, byte[] rgba)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
@@ -49,6 +51,18 @@ internal sealed class RgbaImage
     public static RgbaImage Load(string path)
     {
         using var stream = File.OpenRead(path);
+        Span<byte> header = stackalloc byte[29];
+        stream.ReadExactly(header);
+        if (!header[..PngSignature.Length].SequenceEqual(PngSignature)
+            || !header.Slice(12, 4).SequenceEqual("IHDR"u8)
+            || header[24] != 8
+            || header[25] != 6
+            || header[28] != 0)
+        {
+            throw new InvalidDataException($"PNG RGBA 8 bits non entrelacé attendu : {path}.");
+        }
+
+        stream.Position = 0;
         var decoder = new PngBitmapDecoder(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
         return FromBitmapSource(decoder.Frames[0]);
     }

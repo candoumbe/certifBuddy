@@ -13,20 +13,91 @@ internal static class AssetComparer
     {
         var problems = new List<string>();
         var manifest = AvatarAssetManifest.Load(directory);
-        if (manifest.LogicalWidth <= 0 || manifest.LogicalHeight <= 0)
+        if (manifest.ContractVersion != AvatarAssetManifest.CurrentContractVersion)
         {
-            problems.Add("Dimensions logiques non positives.");
+            problems.Add($"Version de contrat non prise en charge : {manifest.ContractVersion}.");
         }
 
+        if (!AvatarAssetManifest.IsStableIdentifier(manifest.PresetId))
+        {
+            problems.Add($"Identifiant de preset invalide : {manifest.PresetId}.");
+        }
+
+        if (manifest.LogicalWidth != 32 || manifest.LogicalHeight != 32)
+        {
+            problems.Add($"Dimensions logiques attendues : 32x32 (reçu {manifest.LogicalWidth}x{manifest.LogicalHeight}).");
+        }
+
+        if (manifest.Source is null
+            || !AvatarAssetManifest.IsValidSourceToolId(manifest.Source.Tool)
+            || string.IsNullOrWhiteSpace(manifest.Source.ToolVersion)
+            || !AvatarAssetManifest.IsSafeRelativePath(manifest.Source.Recipe))
+        {
+            problems.Add("Provenance source invalide (outil, version ou recette).");
+        }
+
+        if (manifest.Animations is not { Count: > 0 })
+        {
+            problems.Add("Le manifeste doit contenir au moins une animation.");
+            return problems;
+        }
+
+        var animationIds = new HashSet<string>(StringComparer.Ordinal);
+        var framePaths = new HashSet<string>(StringComparer.Ordinal);
         foreach (var animation in manifest.Animations)
         {
-            if (animation.Frames.Count == 0)
+            if (animation is null)
+            {
+                problems.Add("Le manifeste contient une animation nulle.");
+                continue;
+            }
+
+            if (!AvatarAssetManifest.IsStableIdentifier(animation.Id))
+            {
+                problems.Add($"Identifiant d’animation invalide : {animation.Id}.");
+            }
+            else if (!animationIds.Add(animation.Id))
+            {
+                problems.Add($"Identifiant d’animation dupliqué : {animation.Id}.");
+            }
+
+            if (animation.Frames is not { Count: > 0 })
             {
                 problems.Add($"{animation.Id} : aucune frame.");
+                continue;
             }
 
             foreach (var frame in animation.Frames)
             {
+                if (frame is null)
+                {
+                    problems.Add($"{animation.Id} : frame nulle.");
+                    continue;
+                }
+
+                if (!AvatarAssetManifest.IsValidFramePath(frame.Path, animation.Id))
+                {
+                    problems.Add($"{frame.Path} : chemin de frame invalide.");
+                    continue;
+                }
+
+                if (!framePaths.Add(frame.Path))
+                {
+                    problems.Add($"{frame.Path} : chemin de frame dupliqué.");
+                    continue;
+                }
+
+                if (frame.DurationMs <= 0)
+                {
+                    problems.Add($"{frame.Path} : durée non positive.");
+                }
+
+                if (!AvatarAssetManifest.IsValidRgbaSha256(frame.RgbaSha256))
+                {
+                    problems.Add($"{frame.Path} : empreinte SHA-256 invalide.");
+                    continue;
+                }
+
                 var path = Path.Combine(directory, frame.Path.Replace('/', Path.DirectorySeparatorChar));
                 if (!File.Exists(path))
                 {
@@ -40,9 +111,17 @@ internal static class AssetComparer
                     problems.Add($"{frame.Path} : {image.Width}x{image.Height} au lieu de {manifest.LogicalWidth}x{manifest.LogicalHeight}.");
                 }
 
-                if (frame.DurationMs <= 0)
+                var hasTransparency = false;
+                var hasVisiblePixel = false;
+                for (var alphaIndex = 3; alphaIndex < image.Rgba.Length; alphaIndex += 4)
                 {
-                    problems.Add($"{frame.Path} : durée non positive.");
+                    hasTransparency |= image.Rgba[alphaIndex] < byte.MaxValue;
+                    hasVisiblePixel |= image.Rgba[alphaIndex] > 0;
+                }
+
+                if (!hasTransparency || !hasVisiblePixel)
+                {
+                    problems.Add($"{frame.Path} : l’image doit contenir des pixels visibles et transparents.");
                 }
 
                 if (image.Sha256() != frame.RgbaSha256)
@@ -60,6 +139,10 @@ internal static class AssetComparer
         var problems = new List<string>();
         problems.AddRange(Verify(expectedDirectory).Select(p => $"attendu : {p}"));
         problems.AddRange(Verify(actualDirectory).Select(p => $"obtenu : {p}"));
+        if (problems.Count > 0)
+        {
+            return problems;
+        }
 
         var expected = AvatarAssetManifest.Load(expectedDirectory);
         var actual = AvatarAssetManifest.Load(actualDirectory);

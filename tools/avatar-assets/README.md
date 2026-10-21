@@ -68,14 +68,16 @@ Commandes unitaires de l’outil Windows (`dotnet run --project tools/avatar-ass
 | `render <dossier> <capture.png> [--scale 4] [--dpi 96]` | Rend chaque frame dans des `Image` WPF et contrôle chaque pixel logique |
 | `show <dossier> [--animation idle] [--seconds 3] [--screenshot capture.png]` | Joue l’animation dans une fenêtre de bureau transparente, sans focus |
 
-## Contrat d’export proposé à BETA-US-020
+## Contrat commun des exports
 
-Version `0.1-spike`, à confirmer ou faire évoluer en BETA-US-020 :
+Le storyboard BETA-US-020 et le contrat indépendant de l’outil d’auteur en version `1.0.0` ont été approuvés par le porteur le 2026-10-21. La production des presets finaux relève de BETA-US-021/022/023 :
 
 - un dossier par preset ; `manifest.json` (UTF-8, LF) et une frame PNG RGBA 8 bits non entrelacée par fichier, `<animation>/<NN>.png` ;
+- dimensions de production : 32 × 32 pixels logiques ; identifiants ASCII stables en kebab-case ;
 - manifeste : `contractVersion`, `presetId`, `logicalWidth`, `logicalHeight`, `source` (`tool`, `toolVersion`, `recipe`) et `animations[]` (`id`, `loop`, `frames[]` ordonnées avec `path`, `durationMs` > 0, `rgbaSha256`) ;
+- le [JSON Schema v1.0.0](../../specifications/schemas/avatar-asset-manifest.schema.json) fixe la structure et les types ; le vérificateur contrôle aussi versions, identifiants, chemins, durées, empreintes et dimensions réelles des PNG ;
 - `rgbaSha256` est l’empreinte des octets RGBA **décodés**, non prémultipliés : la reproductibilité porte sur les pixels, pas sur l’encodage binaire du PNG ;
-- les animations proviennent des tags Atelier (`forward` ou `reverse`) ; `pingpong` est refusé tant que le contrat ne le définit pas ; Atelier n’exporte pas de nombre de boucles, le spike boucle donc toujours.
+- les animations proviennent des tags Atelier (`forward` ou `reverse`) ; `pingpong` n’est pas pris en charge et doit être converti explicitement par la recette avant export. Le lecteur ne dépend ni d’Atelier ni de ses métadonnées.
 
 ## Contraintes vérifiées
 

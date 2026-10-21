@@ -9,7 +9,16 @@ internal static class AssetNormalizer
 
     public static NormalizedPreset Normalize(AtelierSheet sheet, RgbaImage sheetImage, string presetId, string recipe)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(presetId);
+        if (!AvatarAssetManifest.IsStableIdentifier(presetId))
+        {
+            throw new InvalidDataException($"Identifiant de preset invalide : {presetId}.");
+        }
+
+        if (!AvatarAssetManifest.IsSafeRelativePath(recipe))
+        {
+            throw new InvalidDataException($"Chemin de recette invalide : {recipe}.");
+        }
+
         if (sheet.Meta.App != "atelier" || sheet.Meta.Format != "RGBA8888" || sheet.Meta.Scale != "1")
         {
             throw new InvalidDataException(
@@ -23,6 +32,17 @@ internal static class AssetNormalizer
 
         var timeline = sheet.OrderedFrames();
         var size = timeline[0].Frame;
+        if (size.W != 32 || size.H != 32)
+        {
+            throw new InvalidDataException($"Dimensions logiques attendues : 32x32 (reçu {size.W}x{size.H}).");
+        }
+
+        if (sheet.Meta.FrameTags.Any(tag => !AvatarAssetManifest.IsStableIdentifier(tag.Name))
+            || sheet.Meta.FrameTags.Select(tag => tag.Name).Distinct(StringComparer.Ordinal).Count() != sheet.Meta.FrameTags.Count)
+        {
+            throw new InvalidDataException("Les identifiants d’animation doivent être valides et uniques.");
+        }
+
         var frames = new Dictionary<string, RgbaImage>(StringComparer.Ordinal);
         var animations = new List<AvatarAnimation>();
 
@@ -65,7 +85,7 @@ internal static class AssetNormalizer
         }
 
         var manifest = new AvatarAssetManifest(
-            AvatarAssetManifest.SpikeContractVersion,
+            AvatarAssetManifest.CurrentContractVersion,
             presetId,
             size.W,
             size.H,
