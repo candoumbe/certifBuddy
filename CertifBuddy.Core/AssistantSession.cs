@@ -110,6 +110,17 @@ public sealed class AssistantSession
 
     public void CompletePresentation() => CompletePresentation(hasMoreEligibleCards: false);
 
+    public void CompletePresentation(ReviewOutcome outcome, bool hasMoreEligibleCards)
+    {
+        if (!Enum.IsDefined(outcome))
+        {
+            throw new ArgumentOutOfRangeException(nameof(outcome));
+        }
+
+        CompletePresentation(
+            hasMoreEligibleCards && outcome != ReviewOutcome.NoResult);
+    }
+
     public void CompletePresentation(bool hasMoreEligibleCards)
     {
         if (!_isPresentationInProgress)

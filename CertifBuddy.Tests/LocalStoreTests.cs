@@ -1144,6 +1144,31 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void CompleteReview_UsesEachAnswerTimeForItsOwnDueDate()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var first = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        var second = _store.StartReview(cards[1].Id, Utc(2026, 10, 19, 10, 1));
+        var firstAnsweredAt = Utc(2026, 10, 19, 10, 5);
+        var secondAnsweredAt = Utc(2026, 10, 19, 10, 9);
+
+        var firstResult = _store.CompleteReview(
+            first.Id,
+            firstAnsweredAt,
+            ReviewOutcome.Good);
+        var secondResult = _store.CompleteReview(
+            second.Id,
+            secondAnsweredAt,
+            ReviewOutcome.Easy);
+
+        Assert.AreEqual(firstAnsweredAt, firstResult.AnsweredAt);
+        Assert.AreEqual(firstAnsweredAt.AddHours(1), firstResult.DueAtAfter);
+        Assert.AreEqual(secondAnsweredAt, secondResult.AnsweredAt);
+        Assert.AreEqual(secondAnsweredAt.AddHours(4), secondResult.DueAtAfter);
+    }
+
+    [TestMethod]
     public void RecoverOpenReviews_FinalizesInterruptedEventsWithoutChangingReviewState()
     {
         var (package, cards) = CreatePackageData(cardCount: 2);

@@ -29,8 +29,8 @@
               Margin="0,0,-1,0"
               VerticalAlignment="Center"
               Data="M 12,0 L 0,10 L 12,20 Z"
-              Fill="White"
-              Stroke="#C9D2E3"
+              Fill="{DynamicResource SurfaceBrush}"
+              Stroke="{DynamicResource CardBorderBrush}"
               StrokeThickness="1"
               Visibility="Collapsed" />
         <Path x:Name="TailRight"
@@ -38,17 +38,13 @@
               Margin="-1,0,0,0"
               VerticalAlignment="Center"
               Data="M 0,0 L 12,10 L 0,20 Z"
-              Fill="White"
-              Stroke="#C9D2E3"
+              Fill="{DynamicResource SurfaceBrush}"
+              Stroke="{DynamicResource CardBorderBrush}"
               StrokeThickness="1"
               Visibility="Collapsed" />
 
         <Border Grid.Column="1"
-                Padding="18,14,18,16"
-                Background="White"
-                BorderBrush="#C9D2E3"
-                BorderThickness="1"
-                CornerRadius="14">
+                Style="{StaticResource ReviewPromptSurfaceStyle}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -61,20 +57,15 @@
                     <Button DockPanel.Dock="Right"
                             Width="28"
                             Height="28"
-                            Padding="0"
-                            Background="Transparent"
-                            Foreground="#526078"
-                            BorderThickness="0"
-                            FontSize="16"
+                            Style="{StaticResource ReviewPromptCloseButtonStyle}"
                             Content="✕"
                             ToolTip="{DynamicResource CloseBubble}"
                             AutomationProperties.Name="{DynamicResource CloseBubble}"
                             Click="CloseBubble_Click" />
                     <TextBlock VerticalAlignment="Center"
                                Text="{DynamicResource Question}"
-                               Foreground="#17243A"
-                               FontSize="17"
-                               FontWeight="SemiBold" />
+                               Style="{StaticResource SectionHeadingTextStyle}"
+                               FontSize="17" />
                 </DockPanel>
 
                 <ScrollViewer Grid.Row="1"
@@ -83,28 +74,24 @@
                               VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock x:Name="QuestionTextBlock"
-                                   Foreground="#26344D"
+                                   Style="{StaticResource BodyTextStyle}"
                                    FontSize="16"
                                    TextWrapping="Wrap" />
                         <Border x:Name="AnswerPanel"
-                                Margin="0,14,0,0"
-                                Padding="12"
-                                Background="#F0F4FF"
-                                CornerRadius="8"
+                                Style="{StaticResource ReviewAnswerSurfaceStyle}"
                                 Visibility="Collapsed">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Answer}"
-                                           Foreground="#526078"
-                                           FontSize="12"
+                                           Style="{StaticResource CaptionTextStyle}"
                                            FontWeight="Bold" />
                                 <TextBlock x:Name="AnswerTextBlock"
                                            Margin="0,6,0,0"
-                                           Foreground="#17243A"
+                                           Style="{StaticResource BodyTextStyle}"
                                            FontSize="15"
                                            TextWrapping="Wrap" />
                                 <TextBlock x:Name="ExplanationTextBlock"
                                            Margin="0,8,0,0"
-                                           Foreground="#526078"
+                                           Style="{StaticResource SecondaryTextStyle}"
                                            FontSize="13"
                                            TextWrapping="Wrap"
                                            Visibility="Collapsed" />
@@ -115,42 +102,27 @@
 
                 <StackPanel Grid.Row="2">
                     <Button x:Name="RevealAnswerButton"
-                            Padding="14,7"
                             HorizontalAlignment="Left"
-                            Background="#3858D6"
-                            Foreground="White"
-                            BorderThickness="0"
+                            Style="{StaticResource ReviewRevealButtonStyle}"
                             Content="{DynamicResource RevealAnswerButton}"
                             Click="RevealAnswer_Click" />
                     <WrapPanel x:Name="ReviewActionsPanel"
                                Margin="0,4,0,0"
                                Visibility="Collapsed">
                         <Button Margin="0,6,6,0"
-                                Padding="10,7"
-                                Background="#FDECEC"
-                                Foreground="#8A2525"
-                                BorderThickness="0"
+                                Style="{StaticResource ReviewAgainButtonStyle}"
                                 Content="{DynamicResource ReviewAgain}"
                                 Click="Again_Click" />
                         <Button Margin="0,6,6,0"
-                                Padding="10,7"
-                                Background="#FFF2D8"
-                                Foreground="#72510A"
-                                BorderThickness="0"
+                                Style="{StaticResource ReviewHardButtonStyle}"
                                 Content="{DynamicResource ReviewHard}"
                                 Click="Hard_Click" />
                         <Button Margin="0,6,6,0"
-                                Padding="10,7"
-                                Background="#E4F4EA"
-                                Foreground="#25603C"
-                                BorderThickness="0"
+                                Style="{StaticResource ReviewGoodButtonStyle}"
                                 Content="{DynamicResource ReviewGood}"
                                 Click="Good_Click" />
                         <Button Margin="0,6,0,0"
-                                Padding="10,7"
-                                Background="#E1F1F8"
-                                Foreground="#24556B"
-                                BorderThickness="0"
+                                Style="{StaticResource ReviewEasyButtonStyle}"
                                 Content="{DynamicResource ReviewEasy}"
                                 Click="Easy_Click" />
                     </WrapPanel>
@@ -158,23 +130,16 @@
 
                 <StackPanel Grid.Row="3" Margin="0,12,0,0">
                     <StackPanel Orientation="Horizontal">
-                        <Button Padding="12,7"
-                                Background="#E8ECF4"
-                                Foreground="#26344D"
-                                BorderThickness="0"
+                        <Button Style="{StaticResource ReviewNeutralButtonStyle}"
                                 Content="{DynamicResource PassCard}"
                                 Click="Pass_Click" />
                         <Button Margin="8,0,0,0"
-                                Padding="12,7"
-                                Background="#E8ECF4"
-                                Foreground="#26344D"
-                                BorderThickness="0"
+                                Style="{StaticResource ReviewNeutralButtonStyle}"
                                 Content="{DynamicResource PauseAssistant}"
                                 Click="Pause_Click" />
                     </StackPanel>
                     <TextBlock Margin="0,8,0,0"
-                               Foreground="#718096"
-                               FontSize="11"
+                               Style="{StaticResource CaptionTextStyle}"
                                TextWrapping="Wrap"
                                Text="{DynamicResource CloseWithoutResultHint}" />
                 </StackPanel>

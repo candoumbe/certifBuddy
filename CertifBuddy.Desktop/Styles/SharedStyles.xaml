@@ -76,6 +76,20 @@
         <Setter Property="Padding" Value="22" />
     </Style>
 
+    <Style x:Key="ReviewPromptSurfaceStyle"
+           TargetType="{x:Type Border}"
+           BasedOn="{StaticResource CardSurfaceStyle}">
+        <Setter Property="Padding" Value="18,14,18,16" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
+    <Style x:Key="ReviewAnswerSurfaceStyle" TargetType="{x:Type Border}">
+        <Setter Property="Margin" Value="0,14,0,0" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
     <Style x:Key="ErrorBannerStyle" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource ErrorSurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
@@ -171,6 +185,78 @@
                 <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <SolidColorBrush x:Key="ReviewHardSurfaceBrush" Color="#FFF2D8" />
+    <SolidColorBrush x:Key="ReviewHardTextBrush" Color="#72510A" />
+    <SolidColorBrush x:Key="ReviewGoodSurfaceBrush" Color="#E4F4EA" />
+    <SolidColorBrush x:Key="ReviewGoodTextBrush" Color="#25603C" />
+    <SolidColorBrush x:Key="ReviewEasySurfaceBrush" Color="#E1F1F8" />
+    <SolidColorBrush x:Key="ReviewEasyTextBrush" Color="#24556B" />
+
+    <Style x:Key="ReviewPromptCloseButtonStyle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SecondaryButtonStyle}">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+
+    <Style x:Key="ReviewRevealButtonStyle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="Padding" Value="14,7" />
+    </Style>
+
+    <Style x:Key="ReviewAgainButtonStyle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Background" Value="{DynamicResource ErrorSurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style x:Key="ReviewHardButtonStyle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Background" Value="{DynamicResource ReviewHardSurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ReviewHardTextBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style x:Key="ReviewGoodButtonStyle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Background" Value="{DynamicResource ReviewGoodSurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ReviewGoodTextBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style x:Key="ReviewEasyButtonStyle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Background" Value="{DynamicResource ReviewEasySurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ReviewEasyTextBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style x:Key="ReviewNeutralButtonStyle"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
     </Style>
 
     <Style x:Key="NavigationButtonStyle"

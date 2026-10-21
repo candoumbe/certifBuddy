@@ -826,7 +826,9 @@ public partial class MainWindow : Window
             }
         }
 
-        _assistantSession.CompletePresentation(hasMoreEligibleCards);
+        _assistantSession.CompletePresentation(
+            promptWindow.RecordedOutcome ?? ReviewOutcome.NoResult,
+            hasMoreEligibleCards);
         if (!_assistantSession.IsSeriesActive)
         {
             _presentedCardIds.Clear();

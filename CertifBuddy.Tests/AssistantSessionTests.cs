@@ -143,6 +143,28 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
+    public void NoResultEndsTheCurrentSeriesEvenWhenAnotherCardIsEligible()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: timeProvider,
+            questionsPerSeries: 3);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+
+        session.CompletePresentation(ReviewOutcome.NoResult, hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromMinutes(10) - TimeSpan.FromTicks(1));
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromTicks(1));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
     public void PauseAndRestart_CancelsTheCurrentSeriesAndWaitsAFullInterval()
     {
         var timeProvider = new FakeTimeProvider(InitialTime);
