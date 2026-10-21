@@ -2,6 +2,8 @@
 
 Backlog du MVP local décrit dans [les spécifications](../specifications/README.md) et le [PRD](../specifications/tasks/prd-certif-buddy.md).
 
+Ce registre conserve les **US alpha**. Les nouvelles US et le graphe de dépendances de la beta sont dans le [backlog beta séparé](beta/README.md).
+
 ## Priorités
 
 - **1 — High** : indispensable au parcours cœur ou bloque une autre fonctionnalité.

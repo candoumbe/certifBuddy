@@ -3,6 +3,8 @@
 > **Type :** produit/fonctionnalité. **Statut :** Windows, WPF, interface FR/EN, cadence globale et règles de répétition confirmés.  
 > **Décideur/exécutant :** porteur du projet. **Date :** 19/10/2026.
 
+> **Évolution beta — 21/10/2026 :** la [spécification 08](08-beta-ui-ux.md) remplace la règle alpha d’attente entre chaque question planifiée par des séries d’au plus X questions distinctes (1 par défaut, sans maximum métier), suivies de Y minutes d’attente après leur fin. Les échéances individuelles, l’affichage d’une seule question à la fois et l’absence de rattrapage restent applicables. La [spécification 09](09-beta-avatar.md) conserve une seule question pour la demande manuelle depuis l’avatar. Les critères alpha ci-dessous restent la référence de l’alpha ; en cas de divergence sur les séries, les règles beta prévalent.
+
 ## 1. Résultat attendu
 
 Lorsque l’utilisateur active l’assistant pour un paquet et n’est pas en pause, un compagnon animé, flottant et sans cadre classique se déplace dans la zone de travail de l’écran et présente les questions admissibles dans une bulle attachée au compagnon. L’utilisateur peut révéler la réponse et indiquer le résultat de sa révision.
