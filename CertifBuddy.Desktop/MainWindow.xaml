@@ -99,6 +99,12 @@
                             Content="{DynamicResource PresentReview}"
                             IsEnabled="False"
                             Click="PresentReview_Click" />
+                    <Button x:Name="CompanionVisibilityButton"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource HideCompanion}"
+                            Click="CompanionVisibility_Click" />
                     <Separator Margin="0,22,0,18" />
                     <TextBlock Text="{DynamicResource PackagesHeading}"
                                Style="{StaticResource SectionHeadingTextStyle}" />

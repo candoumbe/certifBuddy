@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private readonly AssistantSession _assistantSession;
     private readonly LocalStore _localStore;
     private readonly CompanionCharacterStateMachine _characterStateMachine = new();
+    private readonly CompanionDisplayStateMachine _companionDisplayStateMachine = new();
     private readonly CompanionWindow _companionWindow;
     private readonly PackageImportFileReader _packageImportFileReader = new();
     private readonly DispatcherTimer _reviewTimer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -40,9 +41,11 @@ public partial class MainWindow : Window
             settings.MonitorDeviceId,
             settings.PositionX,
             settings.PositionY);
+        _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         _companionWindow.PositionCommitted += CompanionWindow_PositionCommitted;
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
         _characterStateMachine.StateChanged += state => _companionWindow.CharacterControl.State = state;
+        _companionDisplayStateMachine.StateChanged += CompanionDisplayStateMachine_StateChanged;
         ContentRendered += MainWindow_ContentRendered;
         _reviewTimer.Tick += ReviewTimer_Tick;
         SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
@@ -70,6 +73,23 @@ public partial class MainWindow : Window
     private void PresentReview_Click(object sender, RoutedEventArgs e)
     {
         PresentNextReviewCard(manual: true);
+    }
+
+    private void CompanionVisibility_Click(object sender, RoutedEventArgs e)
+    {
+        if (_companionDisplayStateMachine.IsQuestionDisplayed)
+        {
+            return;
+        }
+
+        if (_companionDisplayStateMachine.IsHidden)
+        {
+            _companionDisplayStateMachine.Show();
+        }
+        else
+        {
+            _companionDisplayStateMachine.TryHide();
+        }
     }
 
     private void SaveInterval_Click(object sender, RoutedEventArgs e)
@@ -161,8 +181,14 @@ public partial class MainWindow : Window
         ContentRendered -= MainWindow_ContentRendered;
         if (!_isClosed)
         {
-            _companionWindow.Show();
+            _companionWindow.SetCompanionVisible(!_companionDisplayStateMachine.IsHidden);
         }
+    }
+
+    private void CompanionDisplayStateMachine_StateChanged(CompanionDisplayState state)
+    {
+        _companionWindow.SetCompanionVisible(state != CompanionDisplayState.Hidden);
+        RefreshCompanionVisibilityButton();
     }
 
     private void CompanionWindow_PositionCommitted(string monitorDeviceId, NormalizedPosition position)
@@ -644,6 +670,7 @@ public partial class MainWindow : Window
         promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, card.Id, solicitationId);
         _activePromptWindow = promptWindow;
         _characterStateMachine.BeginQuestion(solicitationId);
+        _companionDisplayStateMachine.BeginQuestion();
         _companionWindow.IsQuestionDisplayed = true;
         try
         {
@@ -659,6 +686,7 @@ public partial class MainWindow : Window
         {
             _activePromptWindow = null;
             _companionWindow.IsQuestionDisplayed = false;
+            _companionDisplayStateMachine.CompleteQuestion();
             _characterStateMachine.CompleteSolicitation(solicitationId, null);
             _assistantSession.CompletePresentation(hasMoreEligibleCards: false);
             throw;
@@ -719,7 +747,7 @@ public partial class MainWindow : Window
             _lastReviewCardId = cardId;
         }
 
-        _companionWindow.IsQuestionDisplayed = false;
+        _companionDisplayStateMachine.CompleteQuestion();
         _characterStateMachine.CompleteSolicitation(solicitationId, promptWindow.RecordedOutcome);
         if (promptWindow.HasStorageFailure)
         {
@@ -765,12 +793,21 @@ public partial class MainWindow : Window
     private void RefreshAssistantControls()
     {
         _companionWindow.IsAssistantActive = _assistantSession.IsActive;
+        _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         AssistantStatus.Text = _assistantSession.IsActive
             ? Text("AssistantStarted")
             : Text("AssistantStopped");
         StartButton.IsEnabled = !_assistantSession.IsActive;
         PauseButton.IsEnabled = _assistantSession.IsActive;
         PresentReviewButton.IsEnabled = _assistantSession.CanPresentManually;
+        RefreshCompanionVisibilityButton();
+    }
+
+    private void RefreshCompanionVisibilityButton()
+    {
+        CompanionVisibilityButton.Content = Text(
+            _companionDisplayStateMachine.IsHidden ? "ShowCompanion" : "HideCompanion");
+        CompanionVisibilityButton.IsEnabled = !_companionDisplayStateMachine.IsQuestionDisplayed;
     }
 
     private void RefreshPackageList()

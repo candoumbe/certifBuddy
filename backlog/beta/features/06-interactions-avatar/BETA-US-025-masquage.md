@@ -2,7 +2,7 @@
 
 - **Feature :** Interactions avatar
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** BETA-US-008
 - **Références :** [Avatar beta, AC-1](../../../../specifications/09-beta-avatar.md)
 
@@ -16,14 +16,14 @@ Introduire les états visible, masqué, invitation, question et pause en réutil
 
 ## Critères d’acceptation
 
-- [ ] Hors question ouverte, une action permet de masquer le compagnon et le retirer de l’écran.
-- [ ] Masquer ne désactive pas le planificateur et ne remet pas son délai à zéro.
-- [ ] Une question ouverte ne peut pas disparaître par une action de masquage sans sa finalisation normale.
-- [ ] Pause et masquage restent distincts ; les indisponibilités alpha gardent leur priorité.
-- [ ] Les transitions ne produisent ni question ni événement de révision par elles-mêmes.
+- [x] Hors question ouverte, une action permet de masquer le compagnon et le retirer de l’écran.
+- [x] Masquer ne désactive pas le planificateur et ne remet pas son délai à zéro.
+- [x] Une question ouverte ne peut pas disparaître par une action de masquage sans sa finalisation normale.
+- [x] Pause et masquage restent distincts ; les indisponibilités alpha gardent leur priorité.
+- [x] Les transitions ne produisent ni question ni événement de révision par elles-mêmes.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Modéliser les transitions séparément du rendu des sprites.
-- [ ] Tester masquage, pause puis reprise avec horloge contrôlée.
-- [ ] Vérifier l’absence de surfaces invisibles interceptant les clics.
+- [x] Modéliser les transitions séparément du rendu des sprites.
+- [x] Tester masquage, pause puis reprise avec horloge contrôlée.
+- [x] Vérifier l’absence de surfaces invisibles interceptant les clics.

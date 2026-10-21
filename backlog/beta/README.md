@@ -45,7 +45,7 @@ Les checklists découpent le travail en unités visées de 1 à 4 h ; il ne s’
 | [BETA-US-022](features/05-assets-atelier/BETA-US-022-preset-deux.md) | Assets avatar — Atelier ou repli local | Produire le deuxième preset complet | 2 — Medium | [ ] |
 | [BETA-US-023](features/05-assets-atelier/BETA-US-023-preset-trois.md) | Assets avatar — Atelier ou repli local | Produire le troisième preset complet | 2 — Medium | [ ] |
 | [BETA-US-024](features/05-assets-atelier/BETA-US-024-lecteur-wpf.md) | Assets avatar — Atelier ou repli local | Lire les assets et animations locaux dans WPF | 1 — High | [ ] |
-| [BETA-US-025](features/06-interactions-avatar/BETA-US-025-masquage.md) | Interactions avatar | Masquer le compagnon sans arrêter les révisions | 1 — High | [ ] |
+| [BETA-US-025](features/06-interactions-avatar/BETA-US-025-masquage.md) | Interactions avatar | Masquer le compagnon sans arrêter les révisions | 1 — High | [x] |
 | [BETA-US-026](features/06-interactions-avatar/BETA-US-026-invitation-laterale.md) | Interactions avatar | Revenir par une invitation pour la série due | 1 — High | [ ] |
 | [BETA-US-027](features/06-interactions-avatar/BETA-US-027-demande-et-glisser.md) | Interactions avatar | Demander une question au clic sans casser le déplacement | 1 — High | [ ] |
 | [BETA-US-028](features/06-interactions-avatar/BETA-US-028-page-avatar.md) | Interactions avatar | Prévisualiser et sélectionner un des trois avatars | 2 — Medium | [ ] |

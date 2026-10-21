@@ -21,6 +21,8 @@ public static class UiText
             ["StartAssistant"] = ("Démarrer l’assistant", "Start assistant"),
             ["PauseAssistant"] = ("Mettre en pause", "Pause"),
             ["PresentReview"] = ("Présenter une question", "Present a question"),
+            ["HideCompanion"] = ("Masquer le compagnon", "Hide companion"),
+            ["ShowCompanion"] = ("Afficher le compagnon", "Show companion"),
             ["NoCardsAvailable"] = ("Aucune carte disponible", "No cards available"),
             ["SelectPackageForReview"] = ("Sélectionnez un paquet contenant des cartes avant de lancer une révision.", "Select a package with cards before starting a review."),
             ["ReviewCompleted"] = ("Révision terminée", "Review complete"),

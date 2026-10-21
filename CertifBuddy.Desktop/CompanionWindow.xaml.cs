@@ -77,6 +77,25 @@ public partial class CompanionWindow : Window
         }
     }
 
+    public void SetCompanionVisible(bool isVisible)
+    {
+        if (_isClosed)
+        {
+            return;
+        }
+
+        if (isVisible && !IsVisible)
+        {
+            Show();
+        }
+        else if (!isVisible && IsVisible)
+        {
+            Hide();
+        }
+
+        UpdateMotion();
+    }
+
     /// <summary>Gets whether the companion is currently moving on its own.</summary>
     public bool IsWandering => _motionTimer.IsEnabled;
 
