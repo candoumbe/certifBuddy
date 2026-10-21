@@ -23,7 +23,7 @@ Les checklists découpent le travail en unités visées de 1 à 4 h ; il ne s’
 |---|---|---|:---:|:---:|
 | [BETA-US-001](features/01-interface-et-accueil/BETA-US-001-maquettes.md) | Interface et accueil | Valider les maquettes des quatre espaces | 1 — High | [ ] |
 | [BETA-US-002](features/01-interface-et-accueil/BETA-US-002-styles-partages.md) | Interface et accueil | Appliquer un langage visuel WPF partagé | 1 — High | [ ] |
-| [BETA-US-003](features/01-interface-et-accueil/BETA-US-003-navigation.md) | Interface et accueil | Naviguer entre les quatre espaces | 1 — High | [ ] |
+| [BETA-US-003](features/01-interface-et-accueil/BETA-US-003-navigation.md) | Interface et accueil | Naviguer entre les quatre espaces | 1 — High | [x] |
 | [BETA-US-004](features/01-interface-et-accueil/BETA-US-004-accueil.md) | Interface et accueil | Piloter les révisions depuis l’accueil | 1 — High | [ ] |
 | [BETA-US-005](features/02-series-de-revision/BETA-US-005-reglages-persistants.md) | Séries de révision | Conserver le nombre de questions et la cadence | 1 — High | [ ] |
 | [BETA-US-006](features/02-series-de-revision/BETA-US-006-reglage-xy.md) | Séries de révision | Régler X questions toutes les Y minutes | 1 — High | [ ] |

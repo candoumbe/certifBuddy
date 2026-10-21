@@ -3,9 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:CertifBuddy.Desktop"
         Title="{DynamicResource ApplicationTitle}"
-        Width="560"
+        Width="1100"
         Height="760"
-        MinWidth="500"
+        MinWidth="900"
         MinHeight="680"
         WindowStartupLocation="CenterScreen"
         Closing="Window_Closing"
@@ -13,24 +13,118 @@
     <Window.Resources>
         <controls:PackageCardCountConverter x:Key="PackageCardCountConverter" />
     </Window.Resources>
-    <Grid Margin="28">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal">
-            <StackPanel VerticalAlignment="Top">
-                <TextBlock Text="{DynamicResource Brand}"
+        <Border Grid.Column="0"
+                Grid.RowSpan="3"
+                Margin="0,0,20,0"
+                Padding="18"
+                Style="{StaticResource CardSurfaceStyle}"
+                AutomationProperties.Name="{DynamicResource NavigationHeading}">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="{DynamicResource Brand}"
                            Style="{StaticResource BrandTextStyle}" />
-                <TextBlock Text="{DynamicResource HomeSubtitle}"
-                           Margin="0,8,0,0"
-                           Style="{StaticResource PageTitleTextStyle}" />
-            </StackPanel>
+                <StackPanel Margin="0,24,0,0"
+                            KeyboardNavigation.TabNavigation="Continue">
+                    <TextBlock Margin="0,0,0,10"
+                               Text="{DynamicResource NavigationHeading}"
+                               Style="{StaticResource SectionHeadingTextStyle}" />
+                    <Grid MinHeight="48">
+                        <Button x:Name="NavigationHomeButton"
+                                MinHeight="48"
+                                HorizontalAlignment="Stretch"
+                                Padding="38,8,14,8"
+                                Style="{StaticResource NavigationButtonStyle}"
+                                Content="{DynamicResource NavigationHome}"
+                                Click="NavigateHome_Click" />
+                        <TextBlock x:Name="NavigationHomeActiveIndicator"
+                                   Text="✓"
+                                   Margin="14,0,0,0"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   FontWeight="Bold"
+                                   Visibility="Collapsed" />
+                    </Grid>
+                    <Grid Margin="0,8,0,0" MinHeight="48">
+                        <Button x:Name="NavigationPackagesButton"
+                                MinHeight="48"
+                                HorizontalAlignment="Stretch"
+                                Padding="38,8,14,8"
+                                Style="{StaticResource NavigationButtonStyle}"
+                                Content="{DynamicResource NavigationPackages}"
+                                Click="NavigatePackages_Click" />
+                        <TextBlock x:Name="NavigationPackagesActiveIndicator"
+                                   Text="✓"
+                                   Margin="14,0,0,0"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   FontWeight="Bold"
+                                   Visibility="Collapsed" />
+                    </Grid>
+                    <Grid Margin="0,8,0,0" MinHeight="48">
+                        <Button x:Name="NavigationStatisticsButton"
+                                MinHeight="48"
+                                HorizontalAlignment="Stretch"
+                                Padding="38,8,14,8"
+                                Style="{StaticResource NavigationButtonStyle}"
+                                Content="{DynamicResource NavigationStatistics}"
+                                Click="NavigateStatistics_Click" />
+                        <TextBlock x:Name="NavigationStatisticsActiveIndicator"
+                                   Text="✓"
+                                   Margin="14,0,0,0"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   FontWeight="Bold"
+                                   Visibility="Collapsed" />
+                    </Grid>
+                    <Grid Margin="0,8,0,0" MinHeight="48">
+                        <Button x:Name="NavigationAvatarButton"
+                                MinHeight="48"
+                                HorizontalAlignment="Stretch"
+                                Padding="38,8,14,8"
+                                Style="{StaticResource NavigationButtonStyle}"
+                                Content="{DynamicResource NavigationAvatar}"
+                                Click="NavigateAvatar_Click" />
+                        <TextBlock x:Name="NavigationAvatarActiveIndicator"
+                                   Text="✓"
+                                   Margin="14,0,0,0"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   FontWeight="Bold"
+                                   Visibility="Collapsed" />
+                    </Grid>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <StackPanel Grid.Column="1"
+                    VerticalAlignment="Top">
+            <TextBlock x:Name="CurrentPageTitle"
+                       Text="{DynamicResource PageHomeTitle}"
+                       Style="{StaticResource PageTitleTextStyle}" />
+            <TextBlock x:Name="CurrentPageDescription"
+                       Text="{DynamicResource HomeSubtitle}"
+                       Margin="0,8,0,0"
+                       Style="{StaticResource SecondaryTextStyle}" />
         </StackPanel>
 
-        <Border Grid.Row="1"
+        <Border x:Name="HomePageContent"
+                Grid.Column="1"
+                Grid.Row="1"
                 Margin="0,24,0,20"
                 Style="{StaticResource CardSurfaceStyle}">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -203,7 +297,39 @@
             </ScrollViewer>
         </Border>
 
-        <Button Grid.Row="2"
+        <Border x:Name="PlaceholderPageContent"
+                Grid.Column="1"
+                Grid.Row="1"
+                Margin="0,24,0,20"
+                Style="{StaticResource CardSurfaceStyle}"
+                Visibility="Collapsed">
+            <StackPanel VerticalAlignment="Top">
+                <TextBlock Text="{DynamicResource NavigationPlaceholderHeading}"
+                           Style="{StaticResource SectionHeadingTextStyle}" />
+                <TextBlock x:Name="PlaceholderPageDescription"
+                           Margin="0,10,0,0"
+                           Style="{StaticResource SecondaryTextStyle}"
+                           TextWrapping="Wrap" />
+                <Border Margin="0,24,0,0"
+                        Background="{DynamicResource NeutralSurfaceBrush}"
+                        BorderBrush="{DynamicResource ControlBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="12">
+                    <TextBlock Text="{DynamicResource NavigationLegacyToolsNotice}"
+                               Style="{StaticResource BodyTextStyle}"
+                               TextWrapping="Wrap" />
+                </Border>
+                <Button Margin="0,20,0,0"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Content="{DynamicResource NavigationReturnHome}"
+                        Click="NavigateHome_Click" />
+            </StackPanel>
+        </Border>
+
+        <Button Grid.Column="1"
+                Grid.Row="2"
                 Width="90"
                 HorizontalAlignment="Right"
                 Style="{StaticResource SecondaryButtonStyle}"

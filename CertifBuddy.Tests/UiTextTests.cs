@@ -25,6 +25,31 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void NavigationLabels_UseDistinctKeyboardAccessKeysInBothLanguages()
+    {
+        var navigationLabelKeys = new[]
+        {
+            "NavigationHome",
+            "NavigationPackages",
+            "NavigationStatistics",
+            "NavigationAvatar"
+        };
+
+        foreach (var language in new[] { "fr", "en" })
+        {
+            var accessKeys = navigationLabelKeys
+                .Select(key => GetAccessKey(UiText.Get(key, language)))
+                .Select(char.ToUpperInvariant)
+                .ToArray();
+
+            Assert.AreEqual(
+                accessKeys.Length,
+                accessKeys.Distinct().Count(),
+                $"Navigation access keys must be unique in {language}.");
+        }
+    }
+
+    [TestMethod]
     public void Get_SelfAssessmentDisclaimerDoesNotPredictExamSuccess()
     {
         StringAssert.Contains(
@@ -73,5 +98,12 @@ public sealed class UiTextTests
         StringAssert.Contains(english, "only on this device");
         StringAssert.Contains(english, "not encrypted, backed up, or synchronized");
         StringAssert.Contains(english, "not against an administrator");
+    }
+
+    private static char GetAccessKey(string label)
+    {
+        var markerIndex = label.IndexOf('_');
+        Assert.IsTrue(markerIndex >= 0 && markerIndex < label.Length - 1, $"No access key in {label}.");
+        return label[markerIndex + 1];
     }
 }

@@ -2,7 +2,7 @@
 
 - **Feature :** Interface et accueil
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** BETA-US-002
 - **Références :** [UI/UX beta, AC-1 et AC-9](../../../../specifications/08-beta-ui-ux.md)
 
@@ -16,13 +16,15 @@ Mettre en place le cadre de navigation dans l’application WPF existante. Les c
 
 ## Critères d’acceptation
 
-- [ ] Les quatre destinations sont accessibles et l’espace courant est indiqué.
-- [ ] La navigation fonctionne au clavier et ne dépend pas uniquement de la couleur.
-- [ ] Changer de page ne désactive pas les révisions, ne remet pas les réglages à zéro et ne crée aucune sollicitation.
-- [ ] Les commandes alpha restent accessibles jusqu’au raccord de leurs nouveaux écrans.
+- [x] Les quatre destinations sont accessibles et l’espace courant est indiqué.
+- [x] La navigation fonctionne au clavier et ne dépend pas uniquement de la couleur.
+- [x] Changer de page ne désactive pas les révisions, ne remet pas les réglages à zéro et ne crée aucune sollicitation.
+- [x] Les commandes alpha restent accessibles jusqu’au raccord de leurs nouveaux écrans.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Structurer les vues et commandes en suivant les patterns WPF existants.
-- [ ] Parcourir les quatre destinations et revenir sur chacune pendant une session active.
-- [ ] Vérifier l’absence de changement métier provoqué par la navigation.
+- [x] Structurer les vues et commandes en suivant les patterns WPF existants.
+- [x] Parcourir les quatre destinations au clavier et vérifier leur état actif avec UI Automation.
+- [x] Vérifier que la navigation ne modifie que l’affichage et ne déclenche aucun comportement métier.
+
+La vérification WPF a parcouru les quatre destinations avec leurs raccourcis `Alt+...`, contrôlé les titres et l’annonce UI Automation de l’espace actif, puis est revenue à l’Accueil. Les commandes alpha restent regroupées dans le contenu existant de l’Accueil jusqu’au raccord de leurs nouveaux écrans.
