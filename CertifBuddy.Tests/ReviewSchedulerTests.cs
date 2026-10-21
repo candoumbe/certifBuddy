@@ -190,6 +190,39 @@ public sealed class ReviewSchedulerTests
     }
 
     [TestMethod]
+    public void SelectNextCard_ExcludesPresentedCardsEvenWhenTheyBecomeEligibleAgain()
+    {
+        var presented = State("card-a", level: 1, dueAt: FinalizedAt, reviewedAt: FinalizedAt);
+        var other = State("card-b", level: 1, dueAt: FinalizedAt, reviewedAt: FinalizedAt);
+        var excluded = new HashSet<string>(StringComparer.Ordinal) { presented.CardId };
+
+        var next = ReviewScheduler.SelectNextCard(
+            [presented, other],
+            FinalizedAt,
+            excludedCardIds: excluded);
+
+        Assert.AreEqual(other, next);
+    }
+
+    [TestMethod]
+    public void SelectNextCard_ReturnsNullWhenAllEligibleCardsHaveBeenPresented()
+    {
+        var states = new[]
+        {
+            State("card-a", level: 1, dueAt: FinalizedAt, reviewedAt: FinalizedAt),
+            State("card-b", level: 1, dueAt: FinalizedAt, reviewedAt: FinalizedAt)
+        };
+        var excluded = new HashSet<string>(states.Select(state => state.CardId), StringComparer.Ordinal);
+
+        var next = ReviewScheduler.SelectNextCard(
+            states,
+            FinalizedAt,
+            excludedCardIds: excluded);
+
+        Assert.IsNull(next);
+    }
+
+    [TestMethod]
     public void SelectNextCard_ReturnsNullWhenNoCardsAreEligible()
     {
         Assert.IsNull(ReviewScheduler.SelectNextCard([], FinalizedAt));

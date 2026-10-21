@@ -43,6 +43,17 @@
                                Style="{StaticResource SecondaryTextStyle}"
                                TextWrapping="Wrap" />
                     <TextBlock Margin="0,20,0,8"
+                               Text="{DynamicResource QuestionsPerSeries}"
+                               Foreground="#526078"
+                               FontSize="13" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="QuestionsPerSeriesTextBox"
+                                 Width="128"
+                                 Padding="8,6"
+                                 VerticalContentAlignment="Center"
+                                 ToolTip="{DynamicResource QuestionsPerSeriesTooltip}" />
+                    </StackPanel>
+                    <TextBlock Margin="0,12,0,8"
                                Text="{DynamicResource AssistantInterval}"
                                Style="{StaticResource FieldLabelTextStyle}" />
                     <StackPanel Orientation="Horizontal">

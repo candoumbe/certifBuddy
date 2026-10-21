@@ -43,7 +43,8 @@ public partial class App : Application
             UiResources.SetLanguage(settings.UiLanguage);
             var assistantSession = new AssistantSession(
                 settings.AssistantEnabled,
-                TimeSpan.FromSeconds(settings.IntervalSeconds));
+                TimeSpan.FromSeconds(settings.IntervalSeconds),
+                questionsPerSeries: settings.QuestionsPerSeries);
             var mainWindow = new MainWindow(assistantSession, localStore);
             MainWindow = mainWindow;
             var listenerTask = _singleInstanceCoordinator.StartActivationListener(

@@ -58,6 +58,185 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
+    public void PlannedSeries_PresentsTargetQuestionsWithoutWaitingBetweenThem()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: timeProvider,
+            questionsPerSeries: 3);
+        session.Start();
+
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.IsSeriesActive);
+        Assert.IsTrue(session.CanPresent);
+
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.CanPresent);
+
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.IsFalse(session.CanPresent);
+
+        timeProvider.Advance(TimeSpan.FromMinutes(10) - TimeSpan.FromTicks(1));
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromTicks(1));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void SingleQuestionSeriesEndsAfterOneCardEvenWhenAnotherIsEligible()
+    {
+        var session = new AssistantSession(
+            timeProvider: new FakeTimeProvider(InitialTime),
+            questionsPerSeries: 1);
+        session.Start();
+
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.IsFalse(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void SeriesTarget_ChangesApplyToTheNextSeriesOnly()
+    {
+        var session = new AssistantSession(
+            timeProvider: new FakeTimeProvider(InitialTime),
+            questionsPerSeries: 3);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        session.SetQuestionsPerSeries(1);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.IsSeriesActive);
+        Assert.AreEqual(2L, session.QuestionsPresentedInSeries);
+
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsFalse(session.IsSeriesActive);
+    }
+
+    [TestMethod]
+    public void SeriesEndsEarlyWhenNoEligibleCardRemains()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: timeProvider,
+            questionsPerSeries: 5);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+
+        session.CompletePresentation(hasMoreEligibleCards: false);
+
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromMinutes(10));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void PauseAndRestart_CancelsTheCurrentSeriesAndWaitsAFullInterval()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: timeProvider,
+            questionsPerSeries: 3);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        session.Pause();
+        Assert.IsFalse(session.IsSeriesActive);
+        session.Start();
+        Assert.IsFalse(session.CanPresent);
+
+        timeProvider.Advance(TimeSpan.FromMinutes(10));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void SuspendAndResume_CancelsTheCurrentSeriesAndWaitsAFullInterval()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            initiallyActive: true,
+            timeProvider: timeProvider,
+            questionsPerSeries: 3);
+        timeProvider.Advance(TimeSpan.FromMinutes(10));
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        session.Suspend();
+        Assert.IsFalse(session.IsSeriesActive);
+        timeProvider.Advance(TimeSpan.FromHours(1));
+        session.Resume();
+        Assert.IsFalse(session.CanPresent);
+
+        timeProvider.Advance(TimeSpan.FromMinutes(10));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void ManualPresentation_BypassesCooldownButStartsItsOwnFullWait()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(timeProvider: timeProvider);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: false);
+        timeProvider.Advance(TimeSpan.FromMinutes(2));
+
+        Assert.IsTrue(session.TryBeginManualPresentation(hasEligibleCard: true));
+        Assert.IsTrue(session.IsManualPresentationInProgress);
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromMinutes(10) - TimeSpan.FromTicks(1));
+        Assert.IsFalse(session.CanPresent);
+        timeProvider.Advance(TimeSpan.FromTicks(1));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void ManualPresentation_CannotInterruptAnActivePlannedSeries()
+    {
+        var session = new AssistantSession(
+            timeProvider: new FakeTimeProvider(InitialTime),
+            questionsPerSeries: 3);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.TryBeginManualPresentation(hasEligibleCard: true));
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void QuestionsPerSeries_UsesPositiveInt64WithoutAnInt32Limit()
+    {
+        var session = new AssistantSession(
+            timeProvider: new FakeTimeProvider(InitialTime),
+            questionsPerSeries: long.MaxValue);
+        session.Start();
+
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.IsSeriesActive);
+        Assert.AreEqual(1L, session.QuestionsPresentedInSeries);
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => session.SetQuestionsPerSeries(0));
+    }
+
+    [TestMethod]
     public void TryBeginPresentation_WaitsForACardThatBecomesEligibleAfterTheInterval()
     {
         var timeProvider = new FakeTimeProvider(InitialTime);

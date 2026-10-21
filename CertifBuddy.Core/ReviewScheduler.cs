@@ -52,26 +52,28 @@ public static class ReviewScheduler
     public static CardReviewState? SelectNextCard(
         IEnumerable<CardReviewState> reviewStates,
         DateTimeOffset now,
-        string? lastCardId = null)
+        string? lastCardId = null,
+        IReadOnlySet<string>? excludedCardIds = null)
     {
         ArgumentNullException.ThrowIfNull(reviewStates);
 
         var eligible = reviewStates
-            .Where(state => state.LastReviewedAt is null || state.DueAt <= now)
+            .Where(state =>
+                (state.LastReviewedAt is null || state.DueAt <= now)
+                && (excludedCardIds is null || !excludedCardIds.Contains(state.CardId)))
             .OrderBy(state => state.DueAt)
-            .ThenBy(state => state.CardId, StringComparer.Ordinal)
-            .ToArray();
-        if (eligible.Length > 1 && lastCardId is not null)
+            .ThenBy(state => state.CardId, StringComparer.Ordinal);
+        CardReviewState? firstEligible = null;
+        foreach (var state in eligible)
         {
-            var nextDifferentCard = eligible.FirstOrDefault(
-                state => !string.Equals(state.CardId, lastCardId, StringComparison.Ordinal));
-            if (nextDifferentCard is not null)
+            firstEligible ??= state;
+            if (!string.Equals(state.CardId, lastCardId, StringComparison.Ordinal))
             {
-                return nextDifferentCard;
+                return state;
             }
         }
 
-        return eligible.FirstOrDefault();
+        return firstEligible;
     }
 
     private static TimeSpan IntervalForLevel(int level)

@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -129,6 +129,10 @@ public sealed class LocalDatabase
                         ApplyInitialSchema(connection, transaction);
                         version = 1;
                         break;
+                    case 1:
+                        ApplySeriesSettingsMigration(connection, transaction);
+                        version = 2;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -218,6 +222,20 @@ public sealed class LocalDatabase
         using var command = connection.CreateCommand();
         command.CommandText = "PRAGMA user_version;";
         return Convert.ToInt32(command.ExecuteScalar());
+    }
+
+    private static void ApplySeriesSettingsMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE app_settings
+            ADD COLUMN questions_per_series INTEGER NOT NULL DEFAULT 1
+                CHECK (questions_per_series >= 1);
+            """;
+        command.ExecuteNonQuery();
     }
 
     private static void ApplyInitialSchema(

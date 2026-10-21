@@ -69,6 +69,7 @@ public sealed class LocalStoreTests
                 """).ToArray());
         Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
         Assert.AreEqual(AppSettings.Default, _store.GetSettings());
+        Assert.AreEqual(1L, _store.GetSettings().QuestionsPerSeries);
         var expectedColumns = new Dictionary<string, string[]>
         {
             ["packages"] = ["id", "name", "created_at", "updated_at"],
@@ -76,7 +77,7 @@ public sealed class LocalStoreTests
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -110,6 +111,38 @@ public sealed class LocalStoreTests
                 migratedConnection,
                 "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"));
         Assert.AreEqual(AppSettings.Default, new LocalStore(database).GetSettings());
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionOneSettingsAndPreservesExistingPackageData()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var settings = AppSettings.Default with
+        {
+            ActivePackageId = package.Id,
+            IntervalSeconds = 1200,
+            AssistantEnabled = true,
+            UiLanguage = "en",
+            MonitorDeviceId = "monitor-1",
+            PositionX = 0.25,
+            PositionY = 0.75,
+            QuestionsPerSeries = 9
+        };
+        _store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN questions_per_series;
+            PRAGMA user_version = 1;
+            """);
+
+        var migratedDatabase = new LocalDatabase(_databaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedStore = new LocalStore(migratedDatabase);
+
+        Assert.AreEqual(settings with { QuestionsPerSeries = 1 }, migratedStore.GetSettings());
+        Assert.AreEqual(package, migratedStore.GetPackage(package.Id));
+        Assert.AreEqual(cards[0].Question, migratedStore.GetCards(package.Id).Single().Question);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
     }
 
     [TestMethod]
@@ -362,7 +395,15 @@ public sealed class LocalStoreTests
     {
         var (package, cards) = CreatePackageData(cardCount: 1);
         _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
-        var settings = new AppSettings(package.Id, 7200, true, "en", "monitor-1", 0.0, 1.0);
+        var settings = new AppSettings(
+            package.Id,
+            7200,
+            true,
+            "en",
+            "monitor-1",
+            0.0,
+            1.0,
+            3_000_000_000L);
 
         _store.SaveSettings(settings);
 
@@ -381,12 +422,53 @@ public sealed class LocalStoreTests
         Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { IntervalSeconds = 7201 }));
         Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { QuestionsPerSeries = 0 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { QuestionsPerSeries = -1 }));
+        Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { UiLanguage = "fr-FR" }));
         Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { PositionX = 1.01 }));
         Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { PositionY = -0.01 }));
         Assert.AreEqual(settings, _store.GetSettings());
+    }
+
+    [TestMethod]
+    public void SaveSettings_PersistsInt64QuestionCountsAcrossRestart()
+    {
+        var settings = AppSettings.Default with { QuestionsPerSeries = long.MaxValue };
+        _store.SaveSettings(settings);
+
+        var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+        reopenedDatabase.Initialize();
+
+        Assert.AreEqual(
+            long.MaxValue,
+            new LocalStore(reopenedDatabase).GetSettings().QuestionsPerSeries);
+    }
+
+    [TestMethod]
+    public void SaveSettings_StorageFailureReportsErrorAndKeepsPreviousSettings()
+    {
+        var previousSettings = AppSettings.Default with { QuestionsPerSeries = 12 };
+        _store.SaveSettings(previousSettings);
+        ExecuteSql("""
+            CREATE TRIGGER reject_app_settings_update
+            BEFORE UPDATE ON app_settings
+            BEGIN
+                SELECT RAISE(ABORT, 'settings write rejected');
+            END;
+            """);
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(previousSettings with
+            {
+                QuestionsPerSeries = 14,
+                IntervalSeconds = 1200
+            }));
+
+        Assert.AreEqual(previousSettings, _store.GetSettings());
     }
 
     [TestMethod]
@@ -878,6 +960,41 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void GetNextReviewCardId_ExcludesPresentedCardsAndRechecksEligibility()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        var now = Utc(2026, 10, 19, 9);
+        _store.CreatePackage(package, cards, now);
+        var excluded = new HashSet<string>(StringComparer.Ordinal);
+
+        var first = _store.GetNextReviewCardId(package.Id, now);
+        Assert.IsNotNull(first);
+        excluded.Add(first);
+        var second = _store.GetNextReviewCardId(
+            package.Id,
+            now,
+            excludedCardIds: excluded);
+        Assert.IsNotNull(second);
+        Assert.AreNotEqual(first, second);
+        excluded.Add(second);
+
+        ExecuteSql(
+            """
+            UPDATE card_review_state
+            SET due_at = $due_at, last_reviewed_at = $last_reviewed_at
+            WHERE card_id = $card_id;
+            """,
+            ("$due_at", SqlDate(now)),
+            ("$last_reviewed_at", SqlDate(now.AddMinutes(-1))),
+            ("$card_id", first));
+
+        Assert.IsNull(_store.GetNextReviewCardId(
+            package.Id,
+            now,
+            excludedCardIds: excluded));
+    }
+
+    [TestMethod]
     public void GetNextReviewCardId_RejectsBlankPackageId()
     {
         Assert.ThrowsExactly<ArgumentException>(
@@ -1148,7 +1265,7 @@ public sealed class LocalStoreTests
         Assert.AreEqual(settings, reopenedStore.GetSettings());
         Assert.AreEqual(package, reopenedStore.GetPackage(package.Id));
         Assert.AreEqual(cards[0].Question, reopenedStore.GetCards(package.Id).Single().Question);
-        Assert.AreEqual(1, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
     }
 
     [TestMethod]

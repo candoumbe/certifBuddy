@@ -10,6 +10,7 @@ public sealed class LocalStore
     private const int MaximumCardsPerPackage = 5000;
     private const int MinimumAssistantIntervalSeconds = 60;
     private const int MaximumAssistantIntervalSeconds = 7200;
+    private const long MinimumQuestionsPerSeries = 1;
     private readonly LocalDatabase _database;
 
     public LocalStore(LocalDatabase database)
@@ -340,7 +341,8 @@ public sealed class LocalStore
     public string? GetNextReviewCardId(
         string packageId,
         DateTimeOffset now,
-        string? lastCardId = null)
+        string? lastCardId = null,
+        IReadOnlySet<string>? excludedCardIds = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
         return InConnection(connection =>
@@ -362,7 +364,11 @@ public sealed class LocalStore
                 }
             }
 
-            return ReviewScheduler.SelectNextCard(reviewStates, now, lastCardId)?.CardId;
+            return ReviewScheduler.SelectNextCard(
+                reviewStates,
+                now,
+                lastCardId,
+                excludedCardIds)?.CardId;
         });
     }
 
@@ -690,7 +696,8 @@ public sealed class LocalStore
             using var command = connection.CreateCommand();
             command.CommandText = """
                 SELECT active_package_id, interval_seconds, assistant_enabled,
-                       ui_language, monitor_device_id, position_x, position_y
+                       ui_language, monitor_device_id, position_x, position_y,
+                       questions_per_series
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -710,7 +717,8 @@ public sealed class LocalStore
                 reader.GetString(3),
                 reader.IsDBNull(4) ? null : reader.GetString(4),
                 reader.IsDBNull(5) ? null : reader.GetDouble(5),
-                reader.IsDBNull(6) ? null : reader.GetDouble(6));
+                reader.IsDBNull(6) ? null : reader.GetDouble(6),
+                reader.GetInt64(7));
         });
     }
 
@@ -724,6 +732,16 @@ public sealed class LocalStore
             throw new LocalStorageException(
                 "L’intervalle de sollicitation doit être un nombre entier de minutes compris entre 1 et 120.",
                 new ArgumentOutOfRangeException(nameof(settings), settings.IntervalSeconds, null));
+        }
+
+        if (settings.QuestionsPerSeries < MinimumQuestionsPerSeries)
+        {
+            throw new LocalStorageException(
+                "Le nombre de questions par série doit être un entier positif.",
+                new ArgumentOutOfRangeException(
+                    nameof(settings),
+                    settings.QuestionsPerSeries,
+                    null));
         }
 
         InConnection(connection =>
@@ -753,10 +771,12 @@ public sealed class LocalStore
             Execute(connection, null, """
                 INSERT INTO app_settings (
                     id, active_package_id, interval_seconds, assistant_enabled,
-                    ui_language, monitor_device_id, position_x, position_y
+                    ui_language, monitor_device_id, position_x, position_y,
+                    questions_per_series
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
-                    $ui_language, $monitor_device_id, $position_x, $position_y
+                    $ui_language, $monitor_device_id, $position_x, $position_y,
+                    $questions_per_series
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -765,7 +785,8 @@ public sealed class LocalStore
                     ui_language = excluded.ui_language,
                     monitor_device_id = excluded.monitor_device_id,
                     position_x = excluded.position_x,
-                    position_y = excluded.position_y;
+                    position_y = excluded.position_y,
+                    questions_per_series = excluded.questions_per_series;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -773,7 +794,8 @@ public sealed class LocalStore
                 ("$ui_language", settings.UiLanguage),
                 ("$monitor_device_id", settings.MonitorDeviceId),
                 ("$position_x", settings.PositionX),
-                ("$position_y", settings.PositionY));
+                ("$position_y", settings.PositionY),
+                ("$questions_per_series", settings.QuestionsPerSeries));
             return true;
         });
     }

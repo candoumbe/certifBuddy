@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private ReviewPromptWindow? _activePromptWindow;
     private string _uiLanguage;
     private string? _lastReviewCardId;
+    private readonly HashSet<string> _presentedCardIds = new(StringComparer.Ordinal);
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
@@ -68,12 +69,18 @@ public partial class MainWindow : Window
 
     private void PresentReview_Click(object sender, RoutedEventArgs e)
     {
-        PresentNextReviewCard();
+        PresentNextReviewCard(manual: true);
     }
 
     private void SaveInterval_Click(object sender, RoutedEventArgs e)
     {
-        if (!int.TryParse(
+        if (!long.TryParse(
+                QuestionsPerSeriesTextBox.Text,
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out var questionsPerSeries)
+            || questionsPerSeries < 1
+            || !int.TryParse(
                 IntervalMinutesTextBox.Text,
                 NumberStyles.None,
                 CultureInfo.InvariantCulture,
@@ -81,7 +88,7 @@ public partial class MainWindow : Window
             || intervalMinutes is < 1 or > 120)
         {
             MessageBox.Show(
-                Text("InvalidIntervalMessage"),
+                Text("InvalidReviewSettingsMessage"),
                 Text("InvalidIntervalTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
@@ -94,9 +101,11 @@ public partial class MainWindow : Window
             var settings = _localStore.GetSettings();
             _localStore.SaveSettings(settings with
             {
-                IntervalSeconds = intervalMinutes * 60
+                IntervalSeconds = intervalMinutes * 60,
+                QuestionsPerSeries = questionsPerSeries
             });
             _assistantSession.SetInterval(TimeSpan.FromMinutes(intervalMinutes));
+            _assistantSession.SetQuestionsPerSeries(questionsPerSeries);
         }
         catch (LocalStorageException exception)
         {
@@ -142,6 +151,7 @@ public partial class MainWindow : Window
         SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
         SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
         _assistantSession.Close();
+        _presentedCardIds.Clear();
         _activePromptWindow?.CloseIfOpen();
         _companionWindow.CloseForShutdown();
     }
@@ -435,6 +445,8 @@ public partial class MainWindow : Window
             else
             {
                 _assistantSession.Pause();
+                _presentedCardIds.Clear();
+                _activePromptWindow?.CloseIfOpen();
             }
 
             RefreshAssistantControls();
@@ -523,6 +535,7 @@ public partial class MainWindow : Window
         if (_isSystemLocked || _isSystemSuspended)
         {
             _assistantSession.Suspend();
+            _presentedCardIds.Clear();
             _activePromptWindow?.CloseIfOpen();
         }
         else
@@ -533,9 +546,11 @@ public partial class MainWindow : Window
         RefreshAssistantControls();
     }
 
-    private void PresentNextReviewCard(bool showNoCardMessage = true)
+    private void PresentNextReviewCard(bool showNoCardMessage = true, bool manual = false)
     {
-        if (_isClosed || !_assistantSession.IsActive || !_assistantSession.CanPresent)
+        if (_isClosed
+            || !_assistantSession.IsActive
+            || (manual ? !_assistantSession.CanPresentManually : !_assistantSession.CanPresent))
         {
             return;
         }
@@ -560,9 +575,16 @@ public partial class MainWindow : Window
             var cardId = _localStore.GetNextReviewCardId(
                 activePackageId,
                 DateTimeOffset.UtcNow,
-                _lastReviewCardId);
+                _lastReviewCardId,
+                manual || !_assistantSession.IsSeriesActive ? null : _presentedCardIds);
             if (cardId is null)
             {
+                if (!manual && _assistantSession.IsSeriesActive)
+                {
+                    _assistantSession.EndSeries();
+                    _presentedCardIds.Clear();
+                }
+
                 if (showNoCardMessage)
                 {
                     MessageBox.Show(
@@ -584,17 +606,32 @@ public partial class MainWindow : Window
                     new InvalidOperationException($"Carte introuvable : {cardId}."));
             }
 
-            if (!_assistantSession.TryBeginPresentation(hasEligibleCard: true))
+            var canBegin = manual
+                ? _assistantSession.TryBeginManualPresentation(hasEligibleCard: true)
+                : _assistantSession.TryBeginPresentation(hasEligibleCard: true);
+            if (!canBegin)
             {
                 return;
             }
 
+            if (!manual)
+            {
+                if (_assistantSession.QuestionsPresentedInSeries == 0)
+                {
+                    _presentedCardIds.Clear();
+                }
+
+                _presentedCardIds.Add(card.Id);
+            }
+
+            RefreshAssistantControls();
             ShowReviewBubble(card);
         }
         catch (LocalStorageException exception)
         {
             _reviewTimer.Stop();
             _assistantSession.Pause();
+            _presentedCardIds.Clear();
             RefreshAssistantControls();
             ShowPackageStorageError("ReviewPromptNotSaved", exception);
         }
@@ -623,7 +660,7 @@ public partial class MainWindow : Window
             _activePromptWindow = null;
             _companionWindow.IsQuestionDisplayed = false;
             _characterStateMachine.CompleteSolicitation(solicitationId, null);
-            _assistantSession.CompletePresentation();
+            _assistantSession.CompletePresentation(hasMoreEligibleCards: false);
             throw;
         }
     }
@@ -636,12 +673,47 @@ public partial class MainWindow : Window
         }
 
         _activePromptWindow = null;
-        _assistantSession.CompletePresentation();
+        var hasMoreEligibleCards = false;
+        if (!_isClosed
+            && !promptWindow.HasStorageFailure
+            && !promptWindow.PauseRequested
+            && promptWindow.RecordedOutcome is { } outcome
+            && outcome != ReviewOutcome.NoResult
+            && _assistantSession.IsSeriesActive
+            && !_assistantSession.WillEndSeriesAfterCurrentPresentation)
+        {
+            try
+            {
+                var activePackageId = _localStore.GetSettings().ActivePackageId;
+                hasMoreEligibleCards = activePackageId is not null
+                    && _localStore.GetNextReviewCardId(
+                        activePackageId,
+                        DateTimeOffset.UtcNow,
+                        cardId,
+                        _presentedCardIds) is not null;
+            }
+            catch (LocalStorageException exception)
+            {
+                _reviewTimer.Stop();
+                _assistantSession.Pause();
+                _presentedCardIds.Clear();
+                RefreshAssistantControls();
+                ShowPackageStorageError("ReviewPromptNotSaved", exception);
+            }
+        }
+
+        _assistantSession.CompletePresentation(hasMoreEligibleCards);
+        if (!_assistantSession.IsSeriesActive)
+        {
+            _presentedCardIds.Clear();
+        }
+
         if (_isClosed)
         {
             return;
         }
 
+        RefreshAssistantControls();
         if (promptWindow.HasReviewEvent)
         {
             _lastReviewCardId = cardId;
@@ -653,6 +725,7 @@ public partial class MainWindow : Window
         {
             _reviewTimer.Stop();
             _assistantSession.Pause();
+            _presentedCardIds.Clear();
             RefreshAssistantControls();
         }
         RefreshStatistics();
@@ -668,6 +741,8 @@ public partial class MainWindow : Window
         {
             _isRefreshingPreferences = true;
             var settings = _localStore.GetSettings();
+            QuestionsPerSeriesTextBox.Text = settings.QuestionsPerSeries
+                .ToString(CultureInfo.InvariantCulture);
             IntervalMinutesTextBox.Text = (settings.IntervalSeconds / 60)
                 .ToString(CultureInfo.InvariantCulture);
             UiLanguageComboBox.SelectedValue = settings.UiLanguage;
@@ -695,7 +770,7 @@ public partial class MainWindow : Window
             : Text("AssistantStopped");
         StartButton.IsEnabled = !_assistantSession.IsActive;
         PauseButton.IsEnabled = _assistantSession.IsActive;
-        PresentReviewButton.IsEnabled = _assistantSession.IsActive;
+        PresentReviewButton.IsEnabled = _assistantSession.CanPresentManually;
     }
 
     private void RefreshPackageList()

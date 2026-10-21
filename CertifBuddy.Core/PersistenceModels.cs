@@ -65,7 +65,8 @@ public sealed record AppSettings(
     string UiLanguage,
     string? MonitorDeviceId,
     double? PositionX,
-    double? PositionY)
+    double? PositionY,
+    long QuestionsPerSeries = 1)
 {
     public static AppSettings Default { get; } =
         new(null, 600, false, "fr", null, null, null);
