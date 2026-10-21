@@ -633,6 +633,56 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void GetReviewTimelineStatistics_FiltersByPackageOrGlobalScopeAndLocalDateRange()
+    {
+        var firstDay = new DateOnly(2026, 10, 5);
+        var (firstPackage, firstCards) = CreatePackageData(cardCount: 2);
+        var (secondPackage, secondCards) = CreatePackageData(cardCount: 1);
+        var createdAt = Utc(2026, 10, 4, 9);
+        _store.CreatePackage(firstPackage, firstCards, createdAt);
+        _store.CreatePackage(secondPackage, secondCards, createdAt);
+
+        var firstPackageReview = _store.StartReview(firstCards[0].Id, Utc(2026, 10, 5, 4));
+        _store.CompleteReview(
+            firstPackageReview.Id,
+            Utc(2026, 10, 5, 4, 1),
+            ReviewOutcome.Good);
+        var outsideRangeReview = _store.StartReview(firstCards[1].Id, Utc(2026, 10, 6, 4));
+        _store.CompleteReview(
+            outsideRangeReview.Id,
+            Utc(2026, 10, 6, 4, 1),
+            ReviewOutcome.Passed);
+        var secondPackageReview = _store.StartReview(secondCards[0].Id, Utc(2026, 10, 5, 5));
+        _store.CompleteReview(
+            secondPackageReview.Id,
+            Utc(2026, 10, 5, 5, 1),
+            ReviewOutcome.Easy);
+
+        var packageTimeline = _store.GetReviewTimelineStatistics(
+            firstPackage.Id,
+            firstDay,
+            firstDay,
+            TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
+        var globalTimeline = _store.GetReviewTimelineStatistics(
+            null,
+            firstDay,
+            firstDay,
+            TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
+
+        var packagePeriod = Assert.ContainsSingle(packageTimeline.Periods);
+        Assert.AreEqual(1, packagePeriod.Presented);
+        Assert.AreEqual(1, packagePeriod.Good);
+        Assert.AreEqual(0, packagePeriod.Passed);
+        Assert.AreEqual(0, packagePeriod.Easy);
+
+        var globalPeriod = Assert.ContainsSingle(globalTimeline.Periods);
+        Assert.AreEqual(2, globalPeriod.Presented);
+        Assert.AreEqual(1, globalPeriod.Good);
+        Assert.AreEqual(1, globalPeriod.Easy);
+        Assert.AreEqual(0, globalPeriod.Passed);
+    }
+
+    [TestMethod]
     public void GetReviewStatistics_ReturnsExactPackageEventCountsAndReviewStates()
     {
         var now = Utc(2026, 10, 19, 10);

@@ -29,7 +29,18 @@ Indicateurs de répétition espacée :
 | Prochaine révision | Échéance locale la plus proche parmi les cartes du paquet. |
 | Niveau de répétition | Niveau de progression de 0 à 5 conservé pour chaque carte, selon la règle confirmée dans la spécification [02 — Assistant](02-assistant-revision.md). Le résumé global affiche la moyenne arithmétique par carte (niveaux inclusifs de 0 à 5, y compris les cartes non révisées au niveau 0) ; il ne somme jamais les niveaux entre cartes. |
 
-L’écran affiche les compteurs et indicateurs de répétition pour le paquet sélectionné et un total global adapté (pas d’addition de niveaux entre cartes). Toute visualisation par période est hors MVP, sauf décision ultérieure. Les données mesurent des actions déclarées, pas la connaissance objective ni la probabilité de réussir une certification.
+L’écran affiche les compteurs et indicateurs de répétition pour le paquet sélectionné et un total global adapté (pas d’addition de niveaux entre cartes). La visualisation par période est hors MVP alpha ; son contrat beta est défini au §2.1. Les données mesurent des actions déclarées, pas la connaissance objective ni la probabilité de réussir une certification.
+
+## 2.1 Contrat des agrégats temporels (beta)
+
+Les agrégats temporels beta sont calculés à partir des événements `review_events` réellement enregistrés, selon `ShownAt`. Ils respectent les règles suivantes :
+
+- Les dates de début et de fin sont des dates calendaires locales inclusives. Un événement appartient à la plage si sa date, après conversion de son instant UTC vers le fuseau local fourni à la consultation, est comprise entre ces deux dates. Il n’est jamais filtré sur la date de réponse.
+- La granularité est choisie à partir du nombre inclusif de jours calendaires : quotidienne de 1 à 30 jours, hebdomadaire de 31 à 180 jours, mensuelle à partir de 181 jours.
+- Une semaine commence le lundi et se termine le dimanche ; un mois va du premier au dernier jour calendaire. Chaque période intersectant la sélection produit un agrégat, y compris si son compteur est nul. Les dates `StartDate` et `EndDate` retournées sont bornées à la sélection : la première et la dernière période peuvent donc être partielles.
+- Chaque présentation de l’historique est affectée à une seule période. Les compteurs `À revoir`, `Difficile`, `Correct` et `Facile` sont distincts des compteurs `Passée` et `Sans résultat`. Un événement sans issue (`Outcome` nul) est une sollicitation en cours : il compte comme présenté et en cours, jamais comme sans résultat. Seule l’issue enregistrée `NoResult` signifie « Sans résultat ».
+- Un identifiant d’événement vide, dupliqué dans la plage, un événement absent ou une issue non reconnue rend la source invalide : le service échoue explicitement et ne renvoie pas d’agrégat partiel.
+- Le périmètre est un identifiant de paquet ou `null` pour tous les paquets. Le calcul et le filtrage sont locaux ; aucun accès réseau n’est nécessaire.
 
 ## 3. Données conservées
 

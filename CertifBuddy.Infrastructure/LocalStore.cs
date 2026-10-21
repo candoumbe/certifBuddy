@@ -562,8 +562,13 @@ public sealed class LocalStore
         });
     }
 
-    public IReadOnlyList<ReviewEvent> GetReviewEvents(string packageId)
+    public IReadOnlyList<ReviewEvent> GetReviewEvents(string? packageId)
     {
+        if (packageId is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        }
+
         return InConnection(connection =>
         {
             using var command = connection.CreateCommand();
@@ -573,10 +578,12 @@ public sealed class LocalStore
                        events.due_at_before, events.due_at_after
                 FROM review_events AS events
                 INNER JOIN cards ON cards.id = events.card_id
-                WHERE cards.package_id = $package_id
+                WHERE ($package_id IS NULL OR cards.package_id = $package_id)
                 ORDER BY events.shown_at, events.id;
                 """;
-            command.Parameters.AddWithValue("$package_id", packageId);
+            command.Parameters.AddWithValue(
+                "$package_id",
+                packageId is null ? DBNull.Value : packageId);
             using var reader = command.ExecuteReader();
             var events = new List<ReviewEvent>();
             while (reader.Read())
@@ -586,6 +593,25 @@ public sealed class LocalStore
 
             return (IReadOnlyList<ReviewEvent>)events;
         });
+    }
+
+    public ReviewTimelineStatistics GetReviewTimelineStatistics(
+        string? packageId,
+        DateOnly startDate,
+        DateOnly endDate,
+        TimeZoneInfo localTimeZone)
+    {
+        if (packageId is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        }
+
+        ArgumentNullException.ThrowIfNull(localTimeZone);
+        return ReviewTimelineAggregator.Aggregate(
+            GetReviewEvents(packageId),
+            startDate,
+            endDate,
+            localTimeZone);
     }
 
     public ReviewStatistics GetReviewStatistics(string? packageId, DateTimeOffset now)
