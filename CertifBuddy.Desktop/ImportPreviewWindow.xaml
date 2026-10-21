@@ -7,7 +7,7 @@
         MinWidth="600"
         MinHeight="500"
         WindowStartupLocation="CenterOwner"
-        Background="#F5F7FB">
+        Background="{DynamicResource PageBackgroundBrush}">
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -18,19 +18,16 @@
 
         <StackPanel>
             <TextBlock Text="{DynamicResource PackageName}"
-                       Foreground="#17243A"
-                       FontSize="15"
+                       Style="{StaticResource FieldLabelTextStyle}"
                        FontWeight="SemiBold" />
             <TextBox x:Name="PackageNameTextBox"
                      Margin="0,8,0,0"
-                     Padding="9,7"
+                     Style="{StaticResource FormFieldStyle}"
                      MaxLength="100"
-                     FontSize="14"
                      AutomationProperties.Name="{DynamicResource PackageName}" />
             <TextBlock x:Name="PackageNameError"
                        Margin="0,4,0,0"
-                       Foreground="#B42318"
-                       FontSize="12"
+                       Style="{StaticResource ValidationTextStyle}"
                        TextWrapping="Wrap"
                        AutomationProperties.LiveSetting="Assertive" />
         </StackPanel>
@@ -38,12 +35,10 @@
         <StackPanel Grid.Row="1"
                     Margin="0,14,0,10">
             <TextBlock x:Name="CardCountText"
-                       Foreground="#526078"
-                       FontSize="13" />
+                       Style="{StaticResource SecondaryTextStyle}" />
             <TextBlock x:Name="ReviewSummaryText"
                        Margin="0,5,0,0"
-                       Foreground="#26344D"
-                       FontSize="13"
+                       Style="{StaticResource BodyTextStyle}"
                        FontWeight="SemiBold"
                        Text="{Binding Summary}"
                        AutomationProperties.LiveSetting="Polite" />
@@ -58,54 +53,50 @@
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border Margin="0,0,0,10"
-                            Padding="14"
-                            Background="White"
-                            CornerRadius="8">
+                            Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
-                            <TextBlock Foreground="#17243A"
+                            <TextBlock Style="{StaticResource BodyTextStyle}"
                                        FontWeight="SemiBold"
                                        Text="{Binding DisplayLabel}" />
                             <TextBlock Margin="0,3,0,0"
-                                       Foreground="#526078"
+                                       Style="{StaticResource SecondaryTextStyle}"
                                        Text="{Binding Status}" />
                             <TextBlock Margin="0,8,0,3"
-                                       Foreground="#26344D"
+                                       Style="{StaticResource BodyTextStyle}"
                                        FontWeight="SemiBold"
                                        Text="{DynamicResource Question}" />
-                            <TextBox Padding="8,6"
+                            <TextBox Style="{StaticResource FormFieldStyle}"
                                      AcceptsReturn="True"
                                      MinHeight="38"
                                      Text="{Binding Question, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      TextWrapping="Wrap"
                                      AutomationProperties.Name="{DynamicResource QuestionCard}" />
                             <TextBlock Margin="0,3,0,0"
-                                       Foreground="#B42318"
-                                       FontSize="12"
+                                       Style="{StaticResource ValidationTextStyle}"
                                        Text="{Binding QuestionDiagnostic}"
                                        TextWrapping="Wrap" />
                             <TextBlock Margin="0,8,0,3"
-                                       Foreground="#26344D"
+                                       Style="{StaticResource BodyTextStyle}"
                                        FontWeight="SemiBold"
                                        Text="{DynamicResource Answer}" />
-                            <TextBox Padding="8,6"
+                            <TextBox Style="{StaticResource FormFieldStyle}"
                                      AcceptsReturn="True"
                                      MinHeight="38"
                                      Text="{Binding Answer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      TextWrapping="Wrap"
                                      AutomationProperties.Name="{DynamicResource AnswerCard}" />
                             <TextBlock Margin="0,3,0,0"
-                                       Foreground="#B42318"
-                                       FontSize="12"
+                                       Style="{StaticResource ValidationTextStyle}"
                                        Text="{Binding AnswerDiagnostic}"
                                        TextWrapping="Wrap" />
                             <TextBlock Margin="0,6,0,0"
-                                       Foreground="#526078"
+                                       Style="{StaticResource SecondaryTextStyle}"
                                        TextWrapping="Wrap">
                                 <Run Text="{DynamicResource ExplanationPrefix}" />
                                 <Run Text="{Binding OriginalCard.Explanation, Mode=OneWay}" />
                             </TextBlock>
                             <TextBlock Margin="0,4,0,0"
-                                       Foreground="#718096"
+                                       Style="{StaticResource CaptionTextStyle}"
                                        TextWrapping="Wrap">
                                 <Run Text="{DynamicResource LanguagePrefix}" />
                                 <Run Text="{Binding OriginalCard.Language, Mode=OneWay}" />
@@ -113,6 +104,7 @@
                                 <Run Text="{Binding OriginalCard.TagsDisplay, Mode=OneWay}" />
                             </TextBlock>
                             <CheckBox Margin="0,10,0,0"
+                                      Style="{StaticResource SharedCheckBoxStyle}"
                                       Content="{DynamicResource ExcludeCard}"
                                       IsChecked="{Binding IsExcluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       AutomationProperties.Name="{DynamicResource ExcludeCard}" />
@@ -127,19 +119,13 @@
                     HorizontalAlignment="Right"
                     Orientation="Horizontal">
             <Button Width="100"
-                    Padding="12,8"
-                    Background="Transparent"
-                    Foreground="#526078"
-                    BorderThickness="0"
+                    Style="{StaticResource SecondaryButtonStyle}"
                     Content="{DynamicResource Cancel}"
                     IsCancel="True" />
             <Button x:Name="CreatePackageButton"
                     Width="170"
                     Margin="10,0,0,0"
-                    Padding="12,8"
-                    Background="#3858D6"
-                    Foreground="White"
-                    BorderThickness="0"
+                    Style="{StaticResource PrimaryButtonStyle}"
                     Content="{DynamicResource CreatePackage}"
                     IsDefault="True"
                     IsEnabled="{Binding CanConfirm}"
