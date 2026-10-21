@@ -39,7 +39,7 @@ Les checklists découpent le travail en unités visées de 1 à 4 h ; il ne s’
 | [BETA-US-016](features/04-statistiques/BETA-US-016-graphique-evolution.md) | Statistiques | Visualiser les questions présentées dans le temps | 2 — Medium | [ ] |
 | [BETA-US-017](features/04-statistiques/BETA-US-017-graphique-evaluations.md) | Statistiques | Visualiser la répartition des autoévaluations | 2 — Medium | [ ] |
 | [BETA-US-018](features/04-statistiques/BETA-US-018-syntheses-et-etats.md) | Statistiques | Conserver les indicateurs fiables et états vides | 2 — Medium | [ ] |
-| [BETA-US-019](features/05-assets-atelier/BETA-US-019-spike-atelier-wpf.md) | Assets avatar — Atelier ou repli local | Qualifier Atelier ou le repli local vers WPF | 1 — High | [ ] |
+| [BETA-US-019](features/05-assets-atelier/BETA-US-019-spike-atelier-wpf.md) | Assets avatar — Atelier ou repli local | Qualifier Atelier ou le repli local vers WPF | 1 — High | [x] |
 | [BETA-US-020](features/05-assets-atelier/BETA-US-020-storyboard-et-contrat.md) | Assets avatar — Atelier ou repli local | Valider trois concepts et le contrat des animations | 1 — High | [ ] |
 | [BETA-US-021](features/05-assets-atelier/BETA-US-021-preset-un.md) | Assets avatar — Atelier ou repli local | Produire le premier preset complet | 2 — Medium | [ ] |
 | [BETA-US-022](features/05-assets-atelier/BETA-US-022-preset-deux.md) | Assets avatar — Atelier ou repli local | Produire le deuxième preset complet | 2 — Medium | [ ] |
@@ -180,7 +180,7 @@ flowchart TD
 
 - **BETA-US-001** : le porteur valide la direction visuelle avant les styles définitifs.
 - **BETA-US-014** : vérifier les événements réels et préciser les conventions calendaires (bornes inclusives, semaine, périodes partielles) avant les graphes. Ne pas inventer un contrat que les spécifications ne fixent pas encore.
-- **BETA-US-019** : ni Atelier ni le repli local par scripts ne sont encore démontrés. Le porteur valide la bascule après constat d’échec Atelier ; seule une voie qualifiée débloque la suite. Un échec des deux voies exige une décision explicite, sans retour silencieux à l’avatar alpha.
+- **BETA-US-019** : levé le 21/10/2026 — Atelier 0.2.0 sous WSL2 est qualifié vers WPF Windows (procédure dans [tools/avatar-assets](../../tools/avatar-assets/README.md)) ; le plan B par scripts est non applicable. Le porteur a aussi demandé une nouvelle mascotte : l’avatar alpha n’est pas conservé.
 - **BETA-US-020** : concepts, durées, boucles et déclencheurs des animations nécessitent la validation du porteur avant les trois productions finales. Les propositions encore annotées dans la spécification avatar doivent être confirmées à ce jalon.
 - **BETA-US-032 / BETA-US-034** : les vérifications réelles de bureau Windows et la validation visuelle ne sont pas remplacées par un build ou un test unitaire.
 
@@ -194,7 +194,8 @@ Ces points d’entrée sont des repères, pas une obligation de concentrer toute
 | Aperçu d’import alpha | [ImportPreviewWindow.xaml](../../CertifBuddy.Desktop/ImportPreviewWindow.xaml) | BETA-US-010 |
 | Bulle de révision | [ReviewPromptWindow.xaml](../../CertifBuddy.Desktop/ReviewPromptWindow.xaml) | BETA-US-009 |
 | Hôte du compagnon | [CompanionWindow.xaml](../../CertifBuddy.Desktop/CompanionWindow.xaml) | BETA-US-025 à BETA-US-029, BETA-US-032 |
-| Rendu pixel art alpha | [PixelArtCharacterControl.xaml](../../CertifBuddy.Desktop/PixelArtCharacterControl.xaml) | BETA-US-019, BETA-US-024, BETA-US-029 |
+| Rendu pixel art alpha | [PixelArtCharacterControl.xaml](../../CertifBuddy.Desktop/PixelArtCharacterControl.xaml) | BETA-US-024, BETA-US-029 |
+| Chaîne d’auteur des assets avatar | [tools/avatar-assets](../../tools/avatar-assets/README.md) | BETA-US-020 à BETA-US-024, BETA-US-033 |
 | Règles métier et session | [CertifBuddy.Core](../../CertifBuddy.Core) | BETA-US-005, BETA-US-007, BETA-US-008, BETA-US-014 |
 | Persistance locale | [CertifBuddy.Infrastructure](../../CertifBuddy.Infrastructure) | BETA-US-005, BETA-US-011 à BETA-US-014, BETA-US-028 |
 | Vérifications automatisées existantes | [CertifBuddy.Tests](../../CertifBuddy.Tests) | Tests ciblés dans chaque US ; BETA-US-033 pour l’intégration et la régression |

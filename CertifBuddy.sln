@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CertifBuddy.Core", "CertifB
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CertifBuddy.Tests", "CertifBuddy.Tests\CertifBuddy.Tests.csproj", "{33990E82-096E-43A3-96E2-C4A86AB8D2E4}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{07C2787E-EAC7-C090-1BA3-A61EC2A24D84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CertifBuddy.AvatarAssets", "tools\avatar-assets\CertifBuddy.AvatarAssets\CertifBuddy.AvatarAssets.csproj", "{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,8 +73,23 @@ Global
 		{33990E82-096E-43A3-96E2-C4A86AB8D2E4}.Release|x64.Build.0 = Release|Any CPU
 		{33990E82-096E-43A3-96E2-C4A86AB8D2E4}.Release|x86.ActiveCfg = Release|Any CPU
 		{33990E82-096E-43A3-96E2-C4A86AB8D2E4}.Release|x86.Build.0 = Release|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Debug|x64.Build.0 = Debug|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Debug|x86.Build.0 = Debug|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Release|x64.ActiveCfg = Release|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Release|x64.Build.0 = Release|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Release|x86.ActiveCfg = Release|Any CPU
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{746C0D82-8739-4CDE-B334-B2AD5A8E14E5} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 	EndGlobalSection
 EndGlobal

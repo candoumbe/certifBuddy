@@ -3,8 +3,8 @@
 > **Spec type:** Product/feature  
 > **Load-bearing frameworks:** F1 (outcome), F2 (acceptance criteria), F3 (scope), F4 (executor context) | **Supporting:** F5 (failure conditions), F6 (ambiguity audit)  
 > **Date:** 2026-10-20 | **Author:** Copilot avec le porteur de projet | **Decision owner:** porteur de projet  
-> **Statut:** DRAFT — comportements, trois presets et plan B confirmés ; story-board et chaîne d’auteur retenue à vérifier.  
-> **Zero-Question Score:** 2 détails à valider (voir §6).
+> **Statut:** DRAFT — comportements, trois presets et plan B confirmés ; chaîne d’auteur Atelier qualifiée le 2026-10-21 (BETA-US-019) ; story-board à valider.  
+> **Zero-Question Score:** 1 détail à valider (voir §6).
 
 ---
 
@@ -64,7 +64,7 @@
 
 - Le moteur de révision conserve la règle alpha : l’échéance rend une carte admissible ; le compteur global retarde les sollicitations planifiées. `[Validated — spécification 02]`
 - Les animations doivent s’appuyer sur les états existants ou futurs de l’assistant sans modifier les résultats statistiques ni les règles de répétition.
-- Une chaîne d’auteur doit être qualifiée : Atelier en priorité, ou génération locale par scripts selon AC-9. Le README du projet Atelier décrit l’outil comme un éditeur pixel art hors ligne, headless, avec exports PNG, spritesheet, GIF et APNG ; ses releases documentées sont macOS/Linux, sans binaire Windows documenté à la date de vérification (2026-10-20). La faisabilité des deux voies reste à démontrer, pas à supposer.
+- Une chaîne d’auteur doit être qualifiée : Atelier en priorité, ou génération locale par scripts selon AC-9. Le README du projet Atelier décrit l’outil comme un éditeur pixel art hors ligne, headless, avec exports PNG, spritesheet, GIF et APNG ; ses releases documentées sont macOS/Linux, sans binaire Windows documenté à la date de vérification (2026-10-20). La faisabilité des deux voies restait à démontrer ; BETA-US-019 a qualifié Atelier 0.2.0 sous WSL2 le 2026-10-21 (D-AV-9).
 
 ### Open Scope Tensions
 
@@ -145,12 +145,14 @@
 | D-AV-5 | Inclure repos, déplacement, apparition/disparition, demande, réflexion, célébration et sommeil/pause. | Liste confirmée par le porteur. | 2026-10-20 | `[Validated — porteur]` |
 | D-AV-6 | La beta contient exactement trois presets. | Nombre confirmé par le porteur ; les concepts visuels sont à valider sur une planche. | 2026-10-20 | `[Validated — porteur]` |
 | D-AV-7 | Un clic bref sur le compagnon déclenche une demande immédiate ; un mouvement dépassant le seuil système Windows le déplace. | Le geste reste utilisable sans supprimer le glisser-déposer alpha. | 2026-10-20 | `[Validated — porteur]` |
+| D-AV-8 | La mascotte alpha n’est pas conservée : les trois presets beta sont de nouveaux personnages, de meilleure qualité, sans dérivation de l’avatar alpha. | Demande du porteur. | 2026-10-21 | `[Validated — porteur]` |
+| D-AV-9 | Atelier 0.2.0, exécuté sous WSL2 sur le poste d’auteur, est la chaîne d’auteur qualifiée ; le plan B par scripts locaux est non applicable. | Démonstrateur transparent et animé régénéré hors réseau puis affiché dans WPF Windows en BETA-US-019 ; procédure dans [tools/avatar-assets](../tools/avatar-assets/README.md). | 2026-10-21 | `[Validated — porteur, sur preuves techniques BETA-US-019]` |
 
 ### Dependencies
 
 | # | Dependency | Type | Status | Owner | Blocker? |
 |---|---|---|---|---|---|
-| DEP-1 | Chaîne d’auteur qualifiée : Atelier ou scripts locaux autorisés | Outil créatif / technique | Deux voies cadrées, aucune démontrée dans ce projet ; BETA-US-019 tranche | Responsable technique ; porteur pour la bascule | Yes ; pas de succès Atelier exigé si repli qualifié |
+| DEP-1 | Chaîne d’auteur qualifiée : Atelier ou scripts locaux autorisés | Outil créatif / technique | Qualifiée le 2026-10-21 : Atelier 0.2.0 sous WSL2 (BETA-US-019, D-AV-9) ; plan B non applicable | Responsable technique ; porteur pour la bascule | No — levée |
 | DEP-2 | Export(s) du personnage et animations pixel art | Design / données | À produire ; inventaire et formats à approuver | Artiste / responsable des assets | Yes |
 | DEP-3 | États du compagnon et règles de révision de la spécification 02 | Technique / métier | Existent dans le produit alpha ; vérifier le raccord avec masquage/rappel | Équipe d’implémentation | Yes |
 | DEP-4 | Paramètres locaux pour l’identifiant de preset sélectionné | Persistance | SQLite local déjà utilisé pour les réglages ; schéma à vérifier/faire évoluer | Équipe d’implémentation | No |
@@ -195,10 +197,10 @@
 | AMB-1 | Interaction | Comment distinguer un clic de demande immédiate du glisser-déposer déjà utilisé pour déplacer le compagnon ? | Résolu : un clic bref déclenche la demande ; un déplacement qui dépasse le seuil système de glisser-déposer repositionne le compagnon. `[Validated — porteur, 2026-10-20]` |
 | AMB-2 | Scope / Design | Combien de presets faut-il livrer ? | Résolu : exactement trois presets ; leurs concepts visuels seront validés sur une planche avant production finale. `[Validated — porteur, 2026-10-20]` |
 | AMB-3 | Temporal / Visual | Les animations ont-elles des durées, boucles ou variantes imposées ? | Noms et principaux déclencheurs sont définis en AC-8 ; rythme visuel et nombre de frames restent à déterminer au moment du story-board. |
-| AMB-4 | External dependency | Que faire si Atelier est inutilisable ? | Voie prioritaire Atelier ; repli par scripts locaux après constat et accord du porteur. La voie retenue doit être démontrée vers WPF Windows en BETA-US-019 avant production. Versions et commandes restent `[Unknown: TBD by responsable technique before BETA-US-020]`. |
+| AMB-4 | External dependency | Que faire si Atelier est inutilisable ? | Résolu : Atelier qualifié le 2026-10-21 sous WSL2 ; versions, commandes, formats et contraintes dans [tools/avatar-assets](../tools/avatar-assets/README.md). Le repli par scripts reste le recours documenté si Atelier devenait inutilisable, après constat et accord du porteur. | H |
 
-**Zero-Question Score:** 2 détails restent à préciser : story-board (AMB-3, porteur avant production finale) et qualification technique de la chaîne retenue (AMB-4, responsable technique avant BETA-US-020). Le choix et l’autorité de bascule du plan B sont résolus.  
-**Spec status:** Draft — les comportements, le geste et les trois presets sont décidés ; le story-board et la faisabilité de la chaîne d’auteur restent à valider avant la production des assets.
+**Zero-Question Score:** 1 détail reste à préciser : story-board (AMB-3, porteur avant production finale). La chaîne d’auteur est qualifiée (AMB-4) ; le choix et l’autorité de bascule du plan B sont résolus.  
+**Spec status:** Draft — les comportements, le geste, les trois presets et la chaîne d’auteur Atelier sont décidés ; le story-board reste à valider avant la production des assets.
 
 ---
 
@@ -235,7 +237,7 @@
 
 ## Open Tensions
 
-Atelier reste prioritaire mais sa faisabilité n’est pas acquise. Le repli local est cadré et accepté en principe, pas encore activé ni testé. Le responsable technique apporte les preuves au jalon M-1 ; le porteur autorise la bascule avant qualification du repli, puis approuve le rendu au storyboard. Si aucune voie n’est qualifiée, la branche assets reste bloquée sans réduction silencieuse du périmètre.
+Le jalon M-1 est atteint le 2026-10-21 : Atelier est qualifié (D-AV-9) et le repli local, non activé, est non applicable. Le porteur approuve encore le rendu au storyboard (BETA-US-020) ; les nouveaux personnages ne dérivent pas de l’avatar alpha (D-AV-8).
 
 ---
 
@@ -246,7 +248,7 @@ Atelier reste prioritaire mais sa faisabilité n’est pas acquise. Le repli loc
 | A-1 | La cadence planifiée continue pendant que le compagnon est masqué. | AC-1, AC-2 | H | La demande décrit une apparition quand une question doit être posée ; les règles alpha ne définissent pas le masquage. | Le porteur veut que masquer le compagnon mette aussi les révisions en pause. |
 | A-2 | Un clic de relance peut être distingué du drag avec les seuils système Windows. | AC-3, FC-3 | H | Geste confirmé par le porteur le 2026-10-20. | Les essais confondent les deux gestes ou rendent le drag inaccessible. |
 | A-3 | Les presets sont des variantes complètes, pas des éléments mélangeables. | AC-7, D-AV-4 | H | Le porteur a choisi une sélection d’avatars prédéfinis. | Le porteur demande de combiner séparément vêtements, couleurs et accessoires. |
-| A-4 | Les exports statiques/animés d’Atelier peuvent être intégrés dans une application WPF. | AC-5, DEP-1 | M | Le dépôt Atelier annonce des exports d’image, spritesheet et animation ; le pipeline n’a pas encore été essayé dans ce projet. | Aucun export proposé ne peut être rendu ou inclus dans le build Windows. |
+| A-4 | Les exports statiques/animés d’Atelier peuvent être intégrés dans une application WPF. | AC-5, DEP-1 | H | Vérifié en BETA-US-019 : spritesheet PNG RGBA normalisée en frames + manifeste, rendue pixel pour pixel par WPF de 96 à 192 dpi, sans Atelier au runtime. | Un export nécessaire aux presets finaux (autre taille, tag `pingpong`, effet) n’entre pas dans le contrat validé en BETA-US-020. |
 | A-5 | Le générateur local peut reproduire le contrat et le rendu artistique attendu sans éditeur obligatoire. | AC-5, AC-9, FC-4 | M | `[Assumed: verify — solution de repli retenue en principe, non implémentée ; responsable technique en BETA-US-019 et porteur en BETA-US-020]` | Échec du démonstrateur local ou rejet visuel des concepts/séquences. |
 
 ---

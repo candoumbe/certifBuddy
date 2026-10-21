@@ -45,6 +45,7 @@ Version 2.4 — séries configurables et plan B local pour les assets avatar.
 | D-37 | Fermer la bulle termine la série en cours ; seule la question ouverte est enregistrée comme « sans résultat », puis le délai Y repart de la fermeture. | `[Validated — réponse du porteur, 21/10/2026]` |
 | D-38 | Modifier X pendant une série n’en change pas la cible ; la nouvelle valeur s’applique à la série suivante. | `[Validated — réponse du porteur, 21/10/2026]` |
 | D-39 | Si le spike Atelier échoue avec preuves, le porteur peut autoriser un plan B de génération locale par scripts et sources pixel art versionnées, sans autre éditeur obligatoire. Cet accord de principe ne vaut pas activation : la bascule exige sa validation explicite, puis une qualification WPF de la voie retenue. Trois presets, sept familles d’animations, exports locaux et absence d’outil d’auteur au runtime restent obligatoires. | `[Validated — choix du porteur par formulaire, 21/10/2026 ; détails techniques à qualifier selon la spécification 09]` |
+| D-40 | Atelier 0.2.0, exécuté sous WSL2 sur le poste d’auteur, est la chaîne qualifiée pour les assets avatar ; le plan B est non applicable. La mascotte alpha n’est pas conservée : les presets beta sont de nouveaux personnages. | `[Validated — porteur, 21/10/2026, sur preuves BETA-US-019 ; spécification 09 D-AV-8 et D-AV-9]` |
 
 Les délais de 2 et 8 minutes rendent une carte admissible ; ils ne garantissent pas son affichage à cet instant. L’affichage reste soumis à la cadence globale. Par exemple, avec la cadence par défaut de 10 minutes, une carte rendue admissible 2 minutes après une réponse attendra le prochain créneau global autorisé.
 
@@ -86,6 +87,7 @@ Si deux hypothèses ou plus sont invalidées par les premières utilisations, re
 
 | Version | Évolution |
 |---|---|
+| 2.5 — 21/10/2026 | Chaîne d’auteur Atelier qualifiée vers WPF (BETA-US-019) ; plan B non applicable ; nouvelle mascotte demandée en remplacement de l’avatar alpha. |
 | 2.4 — 21/10/2026 | Plan B local des assets avatar accepté en principe ; activation après échec documenté d’Atelier et validation du porteur, puis qualification technique sans réduction du périmètre. |
 | 0.x | Produit précédemment orienté partage de ressources, conversion documentaire assistée et infrastructure cloud. Retiré de la cible. |
 | 1.0 — 19/10/2026 | Refonte vers une application locale personnelle d’import, de révision à fréquence choisie et de statistiques. |
