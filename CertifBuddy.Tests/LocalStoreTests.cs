@@ -524,6 +524,121 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void DeleteCard_RemovesOnlyTargetCardAndRecalculatesHistoryAndStatistics()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        var (otherPackage, otherCards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        _store.CreatePackage(otherPackage, otherCards, Utc(2026, 10, 19, 9));
+        var targetReview = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        _store.CompleteReview(targetReview.Id, Utc(2026, 10, 19, 10, 1), ReviewOutcome.Good);
+        var retainedReview = _store.StartReview(cards[1].Id, Utc(2026, 10, 19, 11));
+        _store.CompleteReview(retainedReview.Id, Utc(2026, 10, 19, 11, 1), ReviewOutcome.Hard);
+        var otherReview = _store.StartReview(otherCards[0].Id, Utc(2026, 10, 19, 12));
+        _store.CompleteReview(otherReview.Id, Utc(2026, 10, 19, 12, 1), ReviewOutcome.Easy);
+
+        Assert.IsTrue(_store.DeleteCard(package.Id, cards[0].Id));
+
+        Assert.AreEqual(package, _store.GetPackage(package.Id));
+        Assert.AreEqual(otherPackage, _store.GetPackage(otherPackage.Id));
+        Assert.HasCount(1, _store.GetCards(package.Id));
+        Assert.AreEqual(cards[1].Id, _store.GetCards(package.Id).Single().Id);
+        Assert.IsNull(_store.GetReviewState(cards[0].Id));
+        Assert.AreEqual(0, QueryInt32(
+            "SELECT COUNT(*) FROM card_tags WHERE card_id = $card_id;",
+            ("$card_id", cards[0].Id)));
+        Assert.AreEqual(0, QueryInt32(
+            "SELECT COUNT(*) FROM review_events WHERE card_id = $card_id;",
+            ("$card_id", cards[0].Id)));
+        Assert.AreEqual(retainedReview.Id, _store.GetReviewEvents(package.Id).Single().Id);
+        Assert.AreEqual(otherReview.Id, _store.GetReviewEvents(otherPackage.Id).Single().Id);
+        Assert.AreEqual(1, _store.GetPackageSummaries().Single(
+            summary => summary.Package.Id == package.Id).CardCount);
+
+        var statistics = _store.GetReviewStatistics(package.Id, Utc(2026, 10, 20, 9));
+        Assert.AreEqual(1, statistics.Presented);
+        Assert.AreEqual(0, statistics.Good);
+        Assert.AreEqual(1, statistics.Hard);
+
+        Assert.ThrowsExactly<LocalStorageException>(() =>
+            _store.CompleteReview(
+                targetReview.Id,
+                Utc(2026, 10, 19, 10, 2),
+                ReviewOutcome.Easy));
+        Assert.AreEqual(retainedReview.Id, _store.GetReviewEvents(package.Id).Single().Id);
+    }
+
+    [TestMethod]
+    public void DeleteCard_LastCardLeavesPackageAndRemovesItsHistory()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+
+        Assert.IsTrue(_store.DeleteCard(package.Id, cards[0].Id));
+
+        Assert.AreEqual(package, _store.GetPackage(package.Id));
+        Assert.IsEmpty(_store.GetCards(package.Id));
+        Assert.IsEmpty(_store.GetReviewEvents(package.Id));
+        Assert.IsNull(_store.GetReviewState(cards[0].Id));
+        Assert.IsNull(_store.GetNextReviewCardId(package.Id, Utc(2026, 10, 19, 10)));
+        Assert.ThrowsExactly<LocalStorageException>(() =>
+            _store.CompleteReview(
+                review.Id,
+                Utc(2026, 10, 19, 10, 1),
+                ReviewOutcome.Good));
+        Assert.ThrowsExactly<LocalStorageException>(() =>
+            _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10, 2)));
+    }
+
+    [TestMethod]
+    public void DeleteCard_ReturnsFalseWhenCardIsOutsideTheRequestedPackage()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        var (otherPackage, otherCards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        _store.CreatePackage(otherPackage, otherCards, Utc(2026, 10, 19, 9));
+
+        Assert.IsFalse(_store.DeleteCard(package.Id, otherCards[0].Id));
+
+        Assert.HasCount(1, _store.GetCards(package.Id));
+        Assert.HasCount(1, _store.GetCards(otherPackage.Id));
+    }
+
+    [TestMethod]
+    public void DeleteCard_RejectsBlankIdentifiers()
+    {
+        Assert.ThrowsExactly<ArgumentException>(() => _store.DeleteCard(" ", Guid.NewGuid().ToString("D")));
+        Assert.ThrowsExactly<ArgumentException>(() => _store.DeleteCard(Guid.NewGuid().ToString("D"), " "));
+    }
+
+    [TestMethod]
+    public void DeleteCard_RollsBackCardProgressAndHistoryWhenCascadeFails()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 19, 10));
+        ExecuteSql("""
+            CREATE TRIGGER reject_review_event_delete
+            BEFORE DELETE ON review_events
+            BEGIN
+                SELECT RAISE(ABORT, 'test rollback');
+            END;
+            """);
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.DeleteCard(package.Id, cards[0].Id));
+
+        Assert.AreEqual(package, _store.GetPackage(package.Id));
+        Assert.HasCount(2, _store.GetCards(package.Id));
+        Assert.IsNotNull(_store.GetReviewState(cards[0].Id));
+        Assert.AreEqual(2, QueryInt32(
+            "SELECT COUNT(*) FROM card_tags WHERE card_id = $card_id;",
+            ("$card_id", cards[0].Id)));
+        Assert.AreEqual(review.Id, _store.GetReviewEvents(package.Id).Single().Id);
+    }
+
+    [TestMethod]
     public void CreatePackage_PersistsCardsTagsAndInitialReviewStatesInPositionOrder()
     {
         var (package, cards) = CreatePackageData(cardCount: 2);

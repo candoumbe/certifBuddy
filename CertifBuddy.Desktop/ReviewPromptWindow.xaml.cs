@@ -31,6 +31,8 @@ public partial class ReviewPromptWindow : Window
         }
     }
 
+    public string CardId => _card.Id;
+
     public bool HasReviewEvent => _reviewEvent is not null;
 
     public bool HasStorageFailure { get; private set; }
@@ -45,6 +47,12 @@ public partial class ReviewPromptWindow : Window
         {
             Close();
         }
+    }
+
+    internal void CloseAfterCardDeletion()
+    {
+        _isFinalized = true;
+        CloseIfOpen();
     }
 
     /// <summary>Gets the outcome persisted for this solicitation, if any.</summary>

@@ -650,8 +650,11 @@ public partial class MainWindow : Window
         RefreshStatistics();
     }
 
-    private void PackageCardsList_SelectionChanged(object sender, RoutedEventArgs e) =>
+    private void PackageCardsList_SelectionChanged(object sender, RoutedEventArgs e)
+    {
         UpdatePackageCardActions();
+        UpdateCardActions();
+    }
 
     private void AddCard_Click(object sender, RoutedEventArgs e)
     {
@@ -843,6 +846,54 @@ public partial class MainWindow : Window
         catch (LocalStorageException exception)
         {
             ShowPackageStorageError("PackageNotDeleted", exception);
+        }
+    }
+
+    private void DeleteCard_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedPackage is not { } selectedPackage
+            || SelectedPackageCard is not { } selectedCard)
+        {
+            return;
+        }
+
+        var confirmation = MessageBox.Show(
+            this,
+            UiText.Format(
+                "ConfirmDeleteCardMessage",
+                _uiLanguage,
+                selectedCard.Question),
+            Text("ConfirmDeleteTitle"),
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+        if (confirmation != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        try
+        {
+            if (!_localStore.DeleteCard(selectedPackage.Package.Id, selectedCard.Card.Id))
+            {
+                MessageBox.Show(
+                    Text("CardMissing"),
+                    Text("DeleteFailed"),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                RefreshPackageList(selectedPackage.Package.Id);
+                return;
+            }
+
+            if (_activePromptWindow?.CardId == selectedCard.Card.Id)
+            {
+                _activePromptWindow.CloseAfterCardDeletion();
+            }
+
+            RefreshPackageList(selectedPackage.Package.Id);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("CardNotDeleted", exception);
         }
     }
 
@@ -1787,6 +1838,10 @@ public partial class MainWindow : Window
         UpdatePackageCardActions();
     }
 
+    private void UpdateCardActions() =>
+        DeleteCardButton.IsEnabled = SelectedPackage is not null
+            && SelectedPackageCard is not null;
+
     private void UpdatePackageCardActions() =>
         EditCardButton.IsEnabled = SelectedPackage is not null
             && PackageCardsList.SelectedItem is PackageCardItem;
@@ -1804,6 +1859,7 @@ public partial class MainWindow : Window
                 ? Text("NoPackagesAvailable")
                 : Text("SelectPackageToViewCards");
             UpdatePackageCardActions();
+            UpdateCardActions();
             return;
         }
 
@@ -1825,6 +1881,7 @@ public partial class MainWindow : Window
             ShowPackageStorageError("PackageCardsNotLoaded", exception);
         }
         UpdatePackageCardActions();
+        UpdateCardActions();
     }
 
     private void ShowPackageStorageError(string operationKey, LocalStorageException exception)
@@ -1841,6 +1898,9 @@ public partial class MainWindow : Window
 
     private PackageSummary? SelectedPackage =>
         (PackagesList.SelectedItem as PackageListItem)?.Summary;
+
+    private PackageCardItem? SelectedPackageCard =>
+        PackageCardsList.SelectedItem as PackageCardItem;
 
     private sealed record PackageListItem(PackageSummary Summary, string ActiveLabel);
 

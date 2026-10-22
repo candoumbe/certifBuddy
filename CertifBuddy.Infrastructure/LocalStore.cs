@@ -410,6 +410,32 @@ public sealed class LocalStore
         });
     }
 
+    public bool DeleteCard(string packageId, string cardId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(cardId);
+        return InConnection(connection =>
+        {
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                var deleted = Execute(
+                    connection,
+                    transaction,
+                    "DELETE FROM cards WHERE id = $card_id AND package_id = $package_id;",
+                    ("$card_id", cardId),
+                    ("$package_id", packageId)) > 0;
+                transaction.Commit();
+                return deleted;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        });
+    }
+
     public bool DeletePackage(string packageId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(packageId);

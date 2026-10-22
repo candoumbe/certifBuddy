@@ -386,6 +386,12 @@
                                 Content="{DynamicResource EditCard}"
                                 IsEnabled="False"
                                 Click="EditCard_Click" />
+                        <Button x:Name="DeleteCardButton"
+                                Margin="8,0,0,0"
+                                Style="{StaticResource DestructiveButtonStyle}"
+                                Content="{DynamicResource Delete}"
+                                IsEnabled="False"
+                                Click="DeleteCard_Click" />
                     </StackPanel>
                     <TextBlock x:Name="PackageCardsStatusText"
                                Grid.Row="4"
