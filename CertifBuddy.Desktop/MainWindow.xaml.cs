@@ -5,6 +5,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using CertifBuddy.Core;
@@ -1589,6 +1590,8 @@ public partial class MainWindow : Window
                 filter.StartDate,
                 filter.EndDate,
                 TimeZoneInfo.Local);
+            RefreshStatisticsOutcomeDistribution(
+                ReviewOutcomeDistributionAggregator.Aggregate(timeline.Periods));
             var hasEvents = timeline.Periods.Any(period => period.Presented > 0);
             if (hasEvents)
             {
@@ -1621,6 +1624,69 @@ public partial class MainWindow : Window
             StatisticsTimelineErrorState.Visibility = Visibility.Visible;
             ShowPackageStorageError("StatisticsNotLoaded", exception);
         }
+    }
+
+    private void RefreshStatisticsOutcomeDistribution(
+        ReviewOutcomeDistribution distribution)
+    {
+        var hasAssessments = distribution.Total > 0;
+        StatisticsOutcomeDistributionView.ItemsSource = hasAssessments
+            ? CreateStatisticsOutcomeRows(distribution)
+            : null;
+        StatisticsOutcomeDistributionView.Visibility = hasAssessments
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        StatisticsOutcomeEmptyState.Visibility = hasAssessments
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+    }
+
+    private IReadOnlyList<StatisticsOutcomeRow> CreateStatisticsOutcomeRows(
+        ReviewOutcomeDistribution distribution)
+    {
+        var total = (double)distribution.Total;
+        return
+        [
+            CreateStatisticsOutcomeRow(
+                "ReviewAgainCount",
+                distribution.Again,
+                total,
+                Brushes.Firebrick),
+            CreateStatisticsOutcomeRow(
+                "ReviewHardCount",
+                distribution.Hard,
+                total,
+                Brushes.SaddleBrown),
+            CreateStatisticsOutcomeRow(
+                "ReviewGoodCount",
+                distribution.Good,
+                total,
+                Brushes.RoyalBlue),
+            CreateStatisticsOutcomeRow(
+                "ReviewEasyCount",
+                distribution.Easy,
+                total,
+                Brushes.DarkGreen)
+        ];
+    }
+
+    private StatisticsOutcomeRow CreateStatisticsOutcomeRow(
+        string labelKey,
+        int count,
+        double total,
+        Brush barBrush)
+    {
+        var label = Text(labelKey);
+        return new StatisticsOutcomeRow(
+            label,
+            count,
+            count / total,
+            barBrush,
+            UiText.Format(
+                "StatisticsOutcomeAccessibleValue",
+                _uiLanguage,
+                label,
+                count));
     }
 
     private void RefreshStatisticsSummary()
@@ -1679,6 +1745,9 @@ public partial class MainWindow : Window
         StatisticsTimelineChart.Visibility = Visibility.Collapsed;
         StatisticsTimelineEmptyState.Visibility = Visibility.Collapsed;
         StatisticsTimelineErrorState.Visibility = Visibility.Collapsed;
+        StatisticsOutcomeDistributionView.ItemsSource = null;
+        StatisticsOutcomeDistributionView.Visibility = Visibility.Collapsed;
+        StatisticsOutcomeEmptyState.Visibility = Visibility.Collapsed;
     }
 
     private string FormatStatistics(ReviewStatistics statistics)
@@ -1788,6 +1857,13 @@ public partial class MainWindow : Window
         StatisticsPackageComboBox.SelectedItem as StatisticsPackageOption;
 
     private sealed record StatisticsPackageOption(string? PackageId, string DisplayName);
+
+    private sealed record StatisticsOutcomeRow(
+        string Label,
+        int Count,
+        double Ratio,
+        Brush BarBrush,
+        string AccessibleText);
 
     private enum MainPage
     {

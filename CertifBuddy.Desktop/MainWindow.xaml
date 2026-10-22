@@ -632,6 +632,56 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
+                    <TextBlock Margin="0,22,0,8"
+                               Text="{DynamicResource StatisticsOutcomeHeading}"
+                               Style="{StaticResource SectionHeadingTextStyle}" />
+                    <TextBlock Margin="0,0,0,8"
+                               Text="{DynamicResource StatisticsOutcomeDescription}"
+                               Style="{StaticResource CaptionTextStyle}"
+                               TextWrapping="Wrap" />
+                    <TextBlock x:Name="StatisticsOutcomeEmptyState"
+                               Text="{DynamicResource StatisticsNoOutcomes}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed" />
+                    <ItemsControl x:Name="StatisticsOutcomeDistributionView"
+                                  Margin="0,8,0,0"
+                                  Visibility="Collapsed">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,10"
+                                        Padding="12"
+                                        Background="{DynamicResource NeutralSurfaceBrush}"
+                                        BorderBrush="{DynamicResource ControlBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        AutomationProperties.Name="{Binding AccessibleText}">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}"
+                                                       Style="{StaticResource BodyTextStyle}" />
+                                            <TextBlock Grid.Column="1"
+                                                       Margin="12,0,0,0"
+                                                       Text="{Binding Count}"
+                                                       Style="{StaticResource BodyTextStyle}" />
+                                        </Grid>
+                                        <ProgressBar Margin="0,8,0,0"
+                                                     Height="14"
+                                                     Minimum="0"
+                                                     Maximum="1"
+                                                     Value="{Binding Ratio}"
+                                                     Foreground="{Binding BarBrush}"
+                                                     Background="{DynamicResource SurfaceBrush}"
+                                                     IsHitTestVisible="False" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </StackPanel>
             </ScrollViewer>
         </Border>
