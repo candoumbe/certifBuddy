@@ -47,6 +47,8 @@ public static class UiText
             ["PresentReview"] = ("Présenter une question", "Present a question"),
             ["HideCompanion"] = ("Masquer le compagnon", "Hide companion"),
             ["ShowCompanion"] = ("Afficher le compagnon", "Show companion"),
+            ["ReviewInvitation"] = ("Une série de révision vous attend.", "A review series is ready."),
+            ["ReviewInvitationHint"] = ("Cliquez pour reprendre", "Click to resume"),
             ["NoCardsAvailable"] = ("Aucune carte disponible", "No cards available"),
             ["SelectPackageForReview"] = ("Sélectionnez un paquet contenant des cartes avant de lancer une révision.", "Select a package with cards before starting a review."),
             ["ReviewCompleted"] = ("Révision terminée", "Review complete"),

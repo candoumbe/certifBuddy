@@ -27,6 +27,7 @@ public partial class MainWindow : Window
     private bool _isClosed;
     private bool _isRefreshingStatisticsFilters;
     private ReviewPromptWindow? _activePromptWindow;
+    private ReviewInvitationWindow? _reviewInvitationWindow;
     private string _uiLanguage;
     private string? _activePackageId;
     private MainPage _currentPage = MainPage.Home;
@@ -328,6 +329,7 @@ public partial class MainWindow : Window
         _assistantSession.Close();
         _presentedCardIds.Clear();
         _activePromptWindow?.CloseIfOpen();
+        DismissScheduledReviewInvitation();
         _companionWindow.CloseForShutdown();
     }
 
@@ -371,7 +373,16 @@ public partial class MainWindow : Window
 
     private void CompanionDisplayStateMachine_StateChanged(CompanionDisplayState state)
     {
-        _companionWindow.SetCompanionVisible(state != CompanionDisplayState.Hidden);
+        _companionWindow.SetCompanionVisible(!_companionDisplayStateMachine.IsHidden);
+        if (state == CompanionDisplayState.Invitation)
+        {
+            ShowReviewInvitationWindow();
+        }
+        else
+        {
+            CloseReviewInvitationWindow();
+        }
+
         RefreshCompanionVisibilityButton();
     }
 
@@ -390,6 +401,7 @@ public partial class MainWindow : Window
     private void CompanionWindow_BoundsChanged()
     {
         _activePromptWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+        _reviewInvitationWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
     }
 
     private void CompanionWindow_ClickRequested()
@@ -494,6 +506,7 @@ public partial class MainWindow : Window
             });
             RefreshPackageList(selectedPackage.Package.Id);
             RefreshAssistantControls();
+            RefreshScheduledReviewInvitation();
         }
         catch (LocalStorageException exception)
         {
@@ -692,10 +705,18 @@ public partial class MainWindow : Window
     private void ReviewTimer_Tick(object? sender, EventArgs e)
     {
         RefreshAssistantControls();
-        if (_assistantSession.CanPresent)
+        if (!_companionDisplayStateMachine.IsHidden)
         {
-            PresentNextReviewCard(showNoCardMessage: false);
+            DismissScheduledReviewInvitation();
+            if (_assistantSession.CanPresent)
+            {
+                PresentNextReviewCard(showNoCardMessage: false);
+            }
+
+            return;
         }
+
+        RefreshScheduledReviewInvitation();
     }
 
     private void SystemEvents_SessionSwitch(object? sender, SessionSwitchEventArgs e)
@@ -869,6 +890,115 @@ public partial class MainWindow : Window
             RefreshAssistantControls();
             ShowPackageStorageError("ReviewPromptNotSaved", exception);
         }
+    }
+
+    private void RefreshScheduledReviewInvitation()
+    {
+        if (_companionDisplayStateMachine.IsHidden && HasEligibleScheduledReviewCard())
+        {
+            _companionDisplayStateMachine.TryShowInvitation();
+            return;
+        }
+
+        DismissScheduledReviewInvitation();
+    }
+
+    private bool HasEligibleScheduledReviewCard()
+    {
+        if (_isClosed
+            || _isSystemLocked
+            || _isSystemSuspended
+            || !_assistantSession.CanPresent
+            || !_companionDisplayStateMachine.IsHidden
+            || _companionDisplayStateMachine.IsQuestionDisplayed
+            || _activePromptWindow is not null)
+        {
+            return false;
+        }
+
+        try
+        {
+            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            return activePackageId is not null
+                && _localStore.GetNextReviewCardId(
+                    activePackageId,
+                    DateTimeOffset.UtcNow,
+                    _lastReviewCardId,
+                    _assistantSession.IsSeriesActive ? _presentedCardIds : null) is not null;
+        }
+        catch (LocalStorageException exception)
+        {
+            _reviewTimer.Stop();
+            _assistantSession.Pause();
+            _presentedCardIds.Clear();
+            DismissScheduledReviewInvitation();
+            RefreshAssistantControls();
+            ShowPackageStorageError("ReviewPromptNotSaved", exception);
+            return false;
+        }
+    }
+
+    private void ShowReviewInvitationWindow()
+    {
+        if (_reviewInvitationWindow is not null
+            || !_companionDisplayStateMachine.IsHidden
+            || !_companionDisplayStateMachine.IsInvitationDisplayed)
+        {
+            return;
+        }
+
+        var invitation = new ReviewInvitationWindow();
+        invitation.Accepted += ReviewInvitation_Accepted;
+        invitation.Closed += (_, _) => ReviewInvitation_Closed(invitation);
+        invitation.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+        _reviewInvitationWindow = invitation;
+        invitation.Show();
+    }
+
+    private void ReviewInvitation_Accepted(object? sender, EventArgs e)
+    {
+        if (sender is not ReviewInvitationWindow invitation
+            || !ReferenceEquals(_reviewInvitationWindow, invitation))
+        {
+            return;
+        }
+
+        DismissScheduledReviewInvitation();
+        if (HasEligibleScheduledReviewCard())
+        {
+            PresentNextReviewCard(showNoCardMessage: false);
+        }
+    }
+
+    private void ReviewInvitation_Closed(ReviewInvitationWindow invitation)
+    {
+        if (!ReferenceEquals(_reviewInvitationWindow, invitation))
+        {
+            return;
+        }
+
+        _reviewInvitationWindow = null;
+        invitation.Accepted -= ReviewInvitation_Accepted;
+        _companionDisplayStateMachine.DismissInvitation();
+    }
+
+    private void DismissScheduledReviewInvitation()
+    {
+        _companionDisplayStateMachine.DismissInvitation();
+        CloseReviewInvitationWindow();
+    }
+
+    private void CloseReviewInvitationWindow()
+    {
+        var invitation = _reviewInvitationWindow;
+        _reviewInvitationWindow = null;
+        if (invitation is null)
+        {
+            return;
+        }
+
+        invitation.Accepted -= ReviewInvitation_Accepted;
+        invitation.Close();
     }
 
     private void ShowReviewBubble(CardRecord card)

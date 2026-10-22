@@ -45,6 +45,26 @@ public sealed class CompanionDisplayStateMachineTests
     }
 
     [TestMethod]
+    public void InvitationDoesNotStartOrCompleteAScheduledPresentation()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            initiallyActive: true,
+            interval: TimeSpan.FromMinutes(5),
+            timeProvider: timeProvider,
+            questionsPerSeries: 3);
+        var display = new CompanionDisplayStateMachine();
+        timeProvider.Advance(TimeSpan.FromMinutes(5));
+        display.TryHide();
+
+        Assert.IsTrue(display.TryShowInvitation());
+
+        Assert.IsTrue(session.CanPresent);
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.AreEqual(0L, session.QuestionsPresentedInSeries);
+    }
+
+    [TestMethod]
     public void ActiveQuestionCannotBeHiddenAndFinishesNormally()
     {
         var display = new CompanionDisplayStateMachine();
@@ -84,14 +104,14 @@ public sealed class CompanionDisplayStateMachineTests
     }
 
     [TestMethod]
-    public void HideAndInvitationTransitionsDoNotStartQuestions()
+    public void HideAndInvitationTransitionsDoNotStartQuestionsOrRevealCompanion()
     {
         var display = new CompanionDisplayStateMachine();
         var states = new List<CompanionDisplayState>();
         display.StateChanged += states.Add;
 
         display.TryHide();
-        display.ShowInvitation();
+        Assert.IsTrue(display.TryShowInvitation());
         display.DismissInvitation();
 
         CollectionAssert.AreEqual(
@@ -99,9 +119,73 @@ public sealed class CompanionDisplayStateMachineTests
             {
                 CompanionDisplayState.Hidden,
                 CompanionDisplayState.Invitation,
-                CompanionDisplayState.Visible
+                CompanionDisplayState.Hidden
             },
             states);
+        Assert.IsTrue(display.IsHidden);
+        Assert.IsFalse(display.IsQuestionDisplayed);
+    }
+
+    [TestMethod]
+    public void Invitation_KeepsCompanionHiddenUntilTheQuestionIsAccepted()
+    {
+        var display = new CompanionDisplayStateMachine();
+
+        Assert.IsTrue(display.TryHide());
+        Assert.IsTrue(display.TryShowInvitation());
+
+        Assert.AreEqual(CompanionDisplayState.Invitation, display.State);
+        Assert.IsTrue(display.IsHidden);
+        Assert.IsTrue(display.IsInvitationDisplayed);
+        Assert.IsFalse(display.IsQuestionDisplayed);
+
+        display.DismissInvitation();
+
+        Assert.AreEqual(CompanionDisplayState.Hidden, display.State);
+        Assert.IsTrue(display.IsHidden);
+        Assert.IsFalse(display.IsInvitationDisplayed);
+        Assert.IsFalse(display.IsQuestionDisplayed);
+    }
+
+    [TestMethod]
+    public void Invitation_IsSingleAndCannotBeShownWhenVisiblePausedOrQuestionIsOpen()
+    {
+        var display = new CompanionDisplayStateMachine();
+        var stateChanges = 0;
+        display.StateChanged += _ => stateChanges++;
+
+        Assert.IsFalse(display.TryShowInvitation());
+        Assert.IsTrue(display.TryHide());
+        Assert.IsTrue(display.TryShowInvitation());
+        Assert.IsTrue(display.TryShowInvitation());
+        Assert.AreEqual(2, stateChanges);
+        Assert.IsTrue(display.IsInvitationDisplayed);
+
+        display.SetPaused(true);
+
+        Assert.IsFalse(display.IsInvitationDisplayed);
+        Assert.IsFalse(display.TryShowInvitation());
+        Assert.AreEqual(CompanionDisplayState.Hidden, display.State);
+
+        display.SetPaused(false);
+        display.BeginQuestion();
+        Assert.IsFalse(display.TryShowInvitation());
+        Assert.IsTrue(display.IsQuestionDisplayed);
+    }
+
+    [TestMethod]
+    public void PausingDismissesAnInvitationWithoutUnhidingTheCompanion()
+    {
+        var display = new CompanionDisplayStateMachine();
+        display.TryHide();
+        display.TryShowInvitation();
+
+        display.SetPaused(true);
+        display.SetPaused(false);
+
+        Assert.AreEqual(CompanionDisplayState.Hidden, display.State);
+        Assert.IsTrue(display.IsHidden);
+        Assert.IsFalse(display.IsInvitationDisplayed);
         Assert.IsFalse(display.IsQuestionDisplayed);
     }
 

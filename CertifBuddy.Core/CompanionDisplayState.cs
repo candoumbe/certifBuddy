@@ -21,6 +21,8 @@ public sealed class CompanionDisplayStateMachine
 
     public bool IsQuestionDisplayed { get; private set; }
 
+    public bool IsInvitationDisplayed => _isInvitationDisplayed;
+
     public event Action<CompanionDisplayState>? StateChanged;
 
     public bool TryHide()
@@ -43,16 +45,21 @@ public sealed class CompanionDisplayStateMachine
         UpdateState();
     }
 
-    public void ShowInvitation()
+    public bool TryShowInvitation()
     {
-        if (IsQuestionDisplayed)
+        if (!IsHidden || IsPaused || IsQuestionDisplayed)
         {
-            throw new InvalidOperationException("Une question est déjà affichée.");
+            return false;
         }
 
-        IsHidden = false;
+        if (_isInvitationDisplayed)
+        {
+            return true;
+        }
+
         _isInvitationDisplayed = true;
         UpdateState();
+        return true;
     }
 
     public void DismissInvitation()
@@ -93,6 +100,11 @@ public sealed class CompanionDisplayStateMachine
     public void SetPaused(bool isPaused)
     {
         IsPaused = isPaused;
+        if (isPaused)
+        {
+            _isInvitationDisplayed = false;
+        }
+
         UpdateState();
     }
 
