@@ -20,6 +20,7 @@ public partial class CompanionWindow : Window
     {
         Interval = TimeSpan.FromMilliseconds(40)
     };
+    private readonly CompanionPointerGesture _pointerGesture = new();
     private readonly string? _savedMonitorDeviceId;
     private readonly NormalizedPosition? _savedPosition;
     private HwndSource? _source;
@@ -27,6 +28,7 @@ public partial class CompanionWindow : Window
     private DateTimeOffset _lastMotionTick;
     private bool _isAssistantActive;
     private bool _isQuestionDisplayed;
+    private bool _isPointerPressed;
     private bool _isDragging;
     private bool _isClosed;
     private bool _isShutdownRequested;
@@ -48,6 +50,9 @@ public partial class CompanionWindow : Window
 
     /// <summary>Raised whenever the companion moved, so that an open bubble can follow it.</summary>
     public event Action? BoundsChanged;
+
+    /// <summary>Raised when the user clicks the companion without starting a drag.</summary>
+    public event Action? ClickRequested;
 
     public PixelArtCharacterControl CharacterControl => Character;
 
@@ -132,17 +137,42 @@ public partial class CompanionWindow : Window
 
     private void CompanionSurface_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        if (_isClosed || e.ButtonState != MouseButtonState.Pressed)
+        if (_isClosed
+            || e.ButtonState != MouseButtonState.Pressed
+            || !CompanionSurface.CaptureMouse())
+        {
+            return;
+        }
+
+        var position = e.GetPosition(CompanionSurface);
+        _pointerGesture.Begin(new ScreenPoint(position.X, position.Y));
+        _isPointerPressed = true;
+        e.Handled = true;
+        UpdateMotion();
+    }
+
+    private void CompanionSurface_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (!_isPointerPressed
+            || e.LeftButton != MouseButtonState.Pressed)
+        {
+            return;
+        }
+
+        var position = e.GetPosition(CompanionSurface);
+        if (!_pointerGesture.TryStartDrag(
+                new ScreenPoint(position.X, position.Y),
+                SystemParameters.MinimumHorizontalDragDistance,
+                SystemParameters.MinimumVerticalDragDistance))
         {
             return;
         }
 
         e.Handled = true;
         _isDragging = true;
-        UpdateMotion();
+        CompanionSurface.ReleaseMouseCapture();
         try
         {
-            // DragMove runs the system move loop: it keeps working while the window stays inactive.
             DragMove();
         }
         catch (InvalidOperationException)
@@ -150,10 +180,48 @@ public partial class CompanionWindow : Window
         }
         finally
         {
+            _pointerGesture.Complete();
+            _isPointerPressed = false;
             _isDragging = false;
-            CommitPosition();
-            UpdateMotion();
+            try
+            {
+                CommitPosition();
+            }
+            finally
+            {
+                UpdateMotion();
+            }
         }
+    }
+
+    private void CompanionSurface_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (!_isPointerPressed)
+        {
+            return;
+        }
+
+        var wasClick = _pointerGesture.Complete();
+        _isPointerPressed = false;
+        CompanionSurface.ReleaseMouseCapture();
+        UpdateMotion();
+        e.Handled = true;
+        if (wasClick)
+        {
+            ClickRequested?.Invoke();
+        }
+    }
+
+    private void CompanionSurface_LostMouseCapture(object sender, MouseEventArgs e)
+    {
+        if (!_isPointerPressed || _isDragging)
+        {
+            return;
+        }
+
+        _pointerGesture.Complete();
+        _isPointerPressed = false;
+        UpdateMotion();
     }
 
     private void CommitPosition()
@@ -178,7 +246,10 @@ public partial class CompanionWindow : Window
     {
         var canWander = !_isClosed
             && IsVisible
-            && CompanionMotionPolicy.CanWander(_isAssistantActive, _isQuestionDisplayed, _isDragging);
+            && CompanionMotionPolicy.CanWander(
+                _isAssistantActive,
+                _isQuestionDisplayed,
+                _isPointerPressed || _isDragging);
         Character.IsPaused = !_isAssistantActive || _isQuestionDisplayed || _isClosed;
         if (canWander == _motionTimer.IsEnabled)
         {

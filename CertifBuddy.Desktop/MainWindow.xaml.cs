@@ -50,6 +50,7 @@ public partial class MainWindow : Window
         _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         _companionWindow.PositionCommitted += CompanionWindow_PositionCommitted;
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
+        _companionWindow.ClickRequested += CompanionWindow_ClickRequested;
         _characterStateMachine.StateChanged += state => _companionWindow.CharacterControl.State = state;
         _companionDisplayStateMachine.StateChanged += CompanionDisplayStateMachine_StateChanged;
         ContentRendered += MainWindow_ContentRendered;
@@ -357,6 +358,17 @@ public partial class MainWindow : Window
     private void CompanionWindow_BoundsChanged()
     {
         _activePromptWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+    }
+
+    private void CompanionWindow_ClickRequested()
+    {
+        if (_companionDisplayStateMachine.State is CompanionDisplayState.Invitation
+            or CompanionDisplayState.Question)
+        {
+            return;
+        }
+
+        PresentNextReviewCard(manual: true);
     }
 
     private void ImportPackage_Click(object sender, RoutedEventArgs e)

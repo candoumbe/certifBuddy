@@ -25,6 +25,15 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void NoCardDue_ExplainsUnavailableCardsInBothLanguages()
+    {
+        StringAssert.Contains(UiText.Get("NoCardDue", "fr"), "Aucune carte");
+        StringAssert.Contains(UiText.Get("NoCardDue", "fr"), "à réviser");
+        StringAssert.Contains(UiText.Get("NoCardDue", "en"), "No cards");
+        StringAssert.Contains(UiText.Get("NoCardDue", "en"), "due for review");
+    }
+
+    [TestMethod]
     public void NavigationLabels_UseDistinctKeyboardAccessKeysInBothLanguages()
     {
         var navigationLabelKeys = new[]

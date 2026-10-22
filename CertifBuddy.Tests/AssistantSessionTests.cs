@@ -243,6 +243,52 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
+    public void ManualPresentation_WithThreeQuestionsConfigured_RemainsOneOff()
+    {
+        var session = new AssistantSession(
+            timeProvider: new FakeTimeProvider(InitialTime),
+            questionsPerSeries: 3);
+        session.Start();
+
+        Assert.IsTrue(session.TryBeginManualPresentation(hasEligibleCard: true));
+        Assert.IsFalse(session.IsSeriesActive);
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.AreEqual(0L, session.QuestionsPresentedInSeries);
+        Assert.IsTrue(session.CanPresentManually);
+    }
+
+    [TestMethod]
+    public void ManualPresentation_RejectsAnotherRequestWhileOneIsOpen()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+        session.Start();
+
+        Assert.IsTrue(session.TryBeginManualPresentation(hasEligibleCard: true));
+        Assert.IsFalse(session.TryBeginManualPresentation(hasEligibleCard: true));
+        Assert.IsTrue(session.IsManualPresentationInProgress);
+
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsManualPresentationInProgress);
+        Assert.IsFalse(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void ManualPresentationWithoutEligibleCard_DoesNotStartPresentation()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+        session.Start();
+
+        Assert.IsFalse(session.TryBeginManualPresentation(hasEligibleCard: false));
+        Assert.IsFalse(session.IsManualPresentationInProgress);
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.AreEqual(0L, session.QuestionsPresentedInSeries);
+        Assert.IsTrue(session.CanPresentManually);
+    }
+
+    [TestMethod]
     public void QuestionsPerSeries_UsesPositiveInt64WithoutAnInt32Limit()
     {
         var session = new AssistantSession(
