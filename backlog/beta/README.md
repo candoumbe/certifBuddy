@@ -30,7 +30,7 @@ Les checklists découpent le travail en unités visées de 1 à 4 h ; il ne s’
 | [BETA-US-007](features/02-series-de-revision/BETA-US-007-selection-serie.md) | Séries de révision | Sélectionner une série de cartes admissibles distinctes | 1 — High | [ ] |
 | [BETA-US-008](features/02-series-de-revision/BETA-US-008-cadence-cycle-de-vie.md) | Séries de révision | Attendre Y minutes après la fin d’une série | 1 — High | [ ] |
 | [BETA-US-009](features/02-series-de-revision/BETA-US-009-presentation-et-finalisation.md) | Séries de révision | Présenter et finaliser les questions d’une série | 1 — High | [x] |
-| [BETA-US-010](features/03-paquets-et-cartes/BETA-US-010-page-paquets.md) | Paquets et cartes | Retrouver les paquets et leurs cartes dans la nouvelle page | 1 — High | [ ] |
+| [BETA-US-010](features/03-paquets-et-cartes/BETA-US-010-page-paquets.md) | Paquets et cartes | Retrouver les paquets et leurs cartes dans la nouvelle page | 1 — High | [x] |
 | [BETA-US-011](features/03-paquets-et-cartes/BETA-US-011-creation-carte.md) | Paquets et cartes | Créer une carte directement dans un paquet | 2 — Medium | [ ] |
 | [BETA-US-012](features/03-paquets-et-cartes/BETA-US-012-edition-carte.md) | Paquets et cartes | Modifier une carte sans perdre sa progression | 1 — High | [ ] |
 | [BETA-US-013](features/03-paquets-et-cartes/BETA-US-013-suppression-carte.md) | Paquets et cartes | Supprimer une carte et son historique après confirmation | 1 — High | [ ] |

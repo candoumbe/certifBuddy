@@ -27,6 +27,7 @@ public partial class MainWindow : Window
     private bool _isClosed;
     private ReviewPromptWindow? _activePromptWindow;
     private string _uiLanguage;
+    private string? _activePackageId;
     private MainPage _currentPage = MainPage.Home;
     private string? _lastReviewCardId;
     private readonly HashSet<string> _presentedCardIds = new(StringComparer.Ordinal);
@@ -255,9 +256,12 @@ public partial class MainWindow : Window
         HomePageContent.Visibility = page == MainPage.Home
             ? Visibility.Visible
             : Visibility.Collapsed;
-        PlaceholderPageContent.Visibility = page == MainPage.Home
-            ? Visibility.Collapsed
-            : Visibility.Visible;
+        PackagesPageContent.Visibility = page == MainPage.Packages
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        PlaceholderPageContent.Visibility = page is MainPage.Statistics or MainPage.Avatar
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)
@@ -348,7 +352,7 @@ public partial class MainWindow : Window
         {
             var records = previewWindow.ImportRecords;
             _localStore.CreatePackage(records.Package, records.Cards, records.ImportedAt);
-            RefreshPackageList();
+            RefreshPackageList(records.Package.Id);
             MessageBox.Show(
                 UiText.Format(
                     "ImportCompletedMessage",
@@ -372,9 +376,17 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (SelectedPackage is not { } selectedPackage)
+        PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
+        UpdatePackageActions();
+        RefreshPackageCards(SelectedPackage);
+        RefreshStatistics();
+    }
+
+    private void SetActivePackage_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedPackage is not { } selectedPackage
+            || selectedPackage.Package.Id == _activePackageId)
         {
-            RefreshPackageList();
             return;
         }
 
@@ -385,14 +397,13 @@ public partial class MainWindow : Window
             {
                 ActivePackageId = selectedPackage.Package.Id
             });
-            PackageNameTextBox.Text = selectedPackage.Package.Name;
-            UpdatePackageActions();
-            RefreshStatistics();
+            RefreshPackageList(selectedPackage.Package.Id);
+            RefreshAssistantControls();
         }
         catch (LocalStorageException exception)
         {
             ShowPackageStorageError("PackageSelectionNotSaved", exception);
-            RefreshPackageList();
+            RefreshPackageList(selectedPackage.Package.Id);
         }
     }
 
@@ -452,7 +463,16 @@ public partial class MainWindow : Window
 
         try
         {
-            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            var settings = _localStore.GetSettings();
+            if (settings.ActivePackageId == selectedPackage.Package.Id)
+            {
+                _localStore.SaveSettings(settings with { AssistantEnabled = false });
+                _assistantSession.Pause();
+                _presentedCardIds.Clear();
+                _activePromptWindow?.CloseIfOpen();
+                RefreshAssistantControls();
+            }
+
             if (!_localStore.DeletePackage(selectedPackage.Package.Id))
             {
                 MessageBox.Show(
@@ -462,12 +482,6 @@ public partial class MainWindow : Window
                     MessageBoxImage.Warning);
                 RefreshPackageList();
                 return;
-            }
-
-            if (activePackageId == selectedPackage.Package.Id)
-            {
-                _assistantSession.Pause();
-                RefreshAssistantControls();
             }
 
             RefreshPackageList();
@@ -908,27 +922,53 @@ public partial class MainWindow : Window
         CompanionVisibilityButton.IsEnabled = !_companionDisplayStateMachine.IsQuestionDisplayed;
     }
 
-    private void RefreshPackageList()
+    private void RefreshPackageList(string? preferredPackageId = null)
     {
         try
         {
             _isRefreshingPackages = true;
             var summaries = _localStore.GetPackageSummaries();
             var activePackageId = _localStore.GetSettings().ActivePackageId;
-            PackagesList.ItemsSource = summaries;
-            PackagesList.SelectedItem = summaries.FirstOrDefault(
-                summary => summary.Package.Id == activePackageId);
+            var previouslyBrowsedPackageId = SelectedPackage?.Package.Id;
+            _activePackageId = activePackageId;
+            var packageItems = summaries
+                .Select(summary => new PackageListItem(
+                    summary,
+                    summary.Package.Id == activePackageId ? Text("ActivePackageBadge") : string.Empty))
+                .ToArray();
+            PackagesList.ItemsSource = packageItems;
+            PackagesList.SelectedItem = packageItems.FirstOrDefault(
+                item => item.Summary.Package.Id
+                    == (preferredPackageId ?? previouslyBrowsedPackageId))
+                ?? packageItems.FirstOrDefault(
+                    item => item.Summary.Package.Id == activePackageId)
+                ?? packageItems.FirstOrDefault();
+            PackageListStatusText.Text = packageItems.Length == 0
+                ? Text("NoPackagesAvailable")
+                : string.Empty;
+            PackageActiveStatusText.Text = packageItems
+                .FirstOrDefault(item => item.Summary.Package.Id == activePackageId) is { } activePackage
+                ? UiText.Format(
+                    "ActivePackageStatus",
+                    _uiLanguage,
+                    activePackage.Summary.Package.Name)
+                : Text("NoActivePackageStatus");
             PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
             UpdatePackageActions();
+            RefreshPackageCards(SelectedPackage);
             RefreshStatistics();
         }
         catch (LocalStorageException exception)
         {
             ShowPackageStorageError("PackageListNotLoaded", exception);
-            PackagesList.ItemsSource = Array.Empty<PackageSummary>();
+            PackagesList.ItemsSource = Array.Empty<PackageListItem>();
             PackagesList.SelectedItem = null;
+            _activePackageId = null;
+            PackageListStatusText.Text = Text("PackageListNotLoaded");
+            PackageActiveStatusText.Text = Text("NoActivePackageStatus");
             PackageNameTextBox.Clear();
             UpdatePackageActions();
+            RefreshPackageCards(null);
             PackageStatisticsText.Text = Text("StatisticsNotLoaded");
             GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
         }
@@ -987,9 +1027,45 @@ public partial class MainWindow : Window
 
     private void UpdatePackageActions()
     {
-        var hasSelection = SelectedPackage is not null;
-        RenamePackageButton.IsEnabled = hasSelection;
-        DeletePackageButton.IsEnabled = hasSelection;
+        var selectedPackage = SelectedPackage;
+        RenamePackageButton.IsEnabled = selectedPackage is not null;
+        DeletePackageButton.IsEnabled = selectedPackage is not null;
+        SetActivePackageButton.IsEnabled = selectedPackage is not null
+            && selectedPackage.Package.Id != _activePackageId;
+    }
+
+    private void RefreshPackageCards(PackageSummary? selectedPackage)
+    {
+        PackageCardsHeading.Text = selectedPackage?.Package.Name ?? Text("PackageCardsHeading");
+        PackageCardsList.ItemsSource = Array.Empty<PackageCardItem>();
+        if (selectedPackage is null)
+        {
+            PackageCardsStatusText.Text = PackagesList.Items.Count == 0
+                ? Text("NoPackagesAvailable")
+                : Text("SelectPackageToViewCards");
+            return;
+        }
+
+        try
+        {
+            var cards = _localStore.GetCards(selectedPackage.Package.Id)
+                .Select(card => new PackageCardItem(
+                    card.Question,
+                    card.Answer,
+                    card.Explanation,
+                    card.Language,
+                    string.Join(", ", card.Tags)))
+                .ToArray();
+            PackageCardsList.ItemsSource = cards;
+            PackageCardsStatusText.Text = cards.Length == 0
+                ? Text("PackageHasNoCards")
+                : string.Empty;
+        }
+        catch (LocalStorageException exception)
+        {
+            PackageCardsStatusText.Text = Text("PackageCardsNotLoaded");
+            ShowPackageStorageError("PackageCardsNotLoaded", exception);
+        }
     }
 
     private void ShowPackageStorageError(string operationKey, LocalStorageException exception)
@@ -1004,7 +1080,17 @@ public partial class MainWindow : Window
             ? Text("PackageNameValidation")
             : exception.Message;
 
-    private PackageSummary? SelectedPackage => PackagesList.SelectedItem as PackageSummary;
+    private PackageSummary? SelectedPackage =>
+        (PackagesList.SelectedItem as PackageListItem)?.Summary;
+
+    private sealed record PackageListItem(PackageSummary Summary, string ActiveLabel);
+
+    private sealed record PackageCardItem(
+        string Question,
+        string Answer,
+        string? Explanation,
+        string? Language,
+        string TagsDisplay);
 
     private enum MainPage
     {
