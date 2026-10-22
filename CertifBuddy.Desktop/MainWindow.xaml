@@ -583,6 +583,129 @@
             </ScrollViewer>
         </Border>
 
+        <Border x:Name="AvatarPageContent"
+                Grid.Column="1"
+                Grid.Row="1"
+                Margin="0,24,0,20"
+                Padding="22"
+                Style="{StaticResource CardSurfaceStyle}"
+                Visibility="Collapsed">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel VerticalAlignment="Top">
+                    <TextBlock Text="{DynamicResource AvatarPresetsHeading}"
+                               Style="{StaticResource SectionHeadingTextStyle}" />
+                    <TextBlock Margin="0,8,0,0"
+                               Text="{DynamicResource AvatarPresetsDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" />
+                    <TextBlock x:Name="AvatarSelectionStatus"
+                               Margin="0,14,0,0"
+                               Style="{StaticResource BodyTextStyle}"
+                               AutomationProperties.LiveSetting="Polite"
+                               TextWrapping="Wrap" />
+                    <UniformGrid Margin="0,20,0,0"
+                                 Columns="3">
+                        <RadioButton x:Name="AvatarOwlOption"
+                                     Margin="0,0,8,0"
+                                     Padding="10"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-owl"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarOwlName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarOwlPreview"
+                                                                   Width="128"
+                                                                   Height="128" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarOwlName}"
+                                           Style="{StaticResource BodyTextStyle}" />
+                                <TextBlock x:Name="AvatarOwlCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarOwlErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Foreground="{DynamicResource ErrorBrush}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="AvatarFoxOption"
+                                     Margin="4,0"
+                                     Padding="10"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-fox"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarFoxName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarFoxPreview"
+                                                                   Width="128"
+                                                                   Height="128" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarFoxName}"
+                                           Style="{StaticResource BodyTextStyle}" />
+                                <TextBlock x:Name="AvatarFoxCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarFoxErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Foreground="{DynamicResource ErrorBrush}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="AvatarAxolotlOption"
+                                     Margin="8,0,0,0"
+                                     Padding="10"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-axolotl"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarAxolotlName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarAxolotlPreview"
+                                                                   Width="128"
+                                                                   Height="128" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarAxolotlName}"
+                                           Style="{StaticResource BodyTextStyle}" />
+                                <TextBlock x:Name="AvatarAxolotlCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarAxolotlErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Foreground="{DynamicResource ErrorBrush}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
+                    </UniformGrid>
+                    <Button x:Name="ApplyAvatarPresetButton"
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Content="{DynamicResource AvatarApplySelection}"
+                            Click="ApplyAvatarPreset_Click"
+                            IsEnabled="False" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
         <Border x:Name="PlaceholderPageContent"
                 Grid.Column="1"
                 Grid.Row="1"

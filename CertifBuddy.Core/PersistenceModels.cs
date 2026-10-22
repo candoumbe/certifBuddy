@@ -66,8 +66,17 @@ public sealed record AppSettings(
     string? MonitorDeviceId,
     double? PositionX,
     double? PositionY,
-    long QuestionsPerSeries = 1)
+    long QuestionsPerSeries = 1,
+    string AvatarPresetId = AvatarStoryboard.OwlPresetId)
 {
     public static AppSettings Default { get; } =
-        new(null, 600, false, "fr", null, null, null);
+        new(
+            null,
+            600,
+            false,
+            "fr",
+            null,
+            null,
+            null,
+            AvatarPresetId: AvatarStoryboard.OwlPresetId);
 }

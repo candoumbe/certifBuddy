@@ -77,7 +77,7 @@ public sealed class LocalStoreTests
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -131,6 +131,7 @@ public sealed class LocalStoreTests
         };
         _store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
             ALTER TABLE app_settings DROP COLUMN questions_per_series;
             PRAGMA user_version = 1;
             """);
@@ -142,6 +143,31 @@ public sealed class LocalStoreTests
         Assert.AreEqual(settings with { QuestionsPerSeries = 1 }, migratedStore.GetSettings());
         Assert.AreEqual(package, migratedStore.GetPackage(package.Id));
         Assert.AreEqual(cards[0].Question, migratedStore.GetCards(package.Id).Single().Question);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionTwoDatabaseAndPreservesSettingsWithInitialAvatarPreset()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            QuestionsPerSeries = 5
+        };
+        _store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
+            PRAGMA user_version = 2;
+            """);
+
+        var migratedDatabase = new LocalDatabase(_databaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedSettings = new LocalStore(migratedDatabase).GetSettings();
+
+        Assert.AreEqual(
+            settings with { AvatarPresetId = AvatarStoryboard.OwlPresetId },
+            migratedSettings);
         Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
     }
 
@@ -431,7 +457,26 @@ public sealed class LocalStoreTests
             () => _store.SaveSettings(settings with { PositionX = 1.01 }));
         Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { PositionY = -0.01 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => _store.SaveSettings(settings with { AvatarPresetId = "preset-unapproved" }));
         Assert.AreEqual(settings, _store.GetSettings());
+    }
+
+    [TestMethod]
+    public void SaveSettings_PersistsEveryApprovedAvatarPresetAcrossRestart()
+    {
+        foreach (var presetId in AvatarStoryboard.PresetIds)
+        {
+            var settings = AppSettings.Default with { AvatarPresetId = presetId };
+            _store.SaveSettings(settings);
+
+            var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+            reopenedDatabase.Initialize();
+
+            Assert.AreEqual(
+                presetId,
+                new LocalStore(reopenedDatabase).GetSettings().AvatarPresetId);
+        }
     }
 
     [TestMethod]
@@ -465,7 +510,8 @@ public sealed class LocalStoreTests
             () => _store.SaveSettings(previousSettings with
             {
                 QuestionsPerSeries = 14,
-                IntervalSeconds = 1200
+                IntervalSeconds = 1200,
+                AvatarPresetId = AvatarStoryboard.FoxPresetId
             }));
 
         Assert.AreEqual(previousSettings, _store.GetSettings());

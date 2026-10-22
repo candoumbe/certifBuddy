@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Controls;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using CertifBuddy.Core;
@@ -33,13 +34,19 @@ public partial class MainWindow : Window
     private MainPage _currentPage = MainPage.Home;
     private string? _lastReviewCardId;
     private readonly HashSet<string> _presentedCardIds = new(StringComparer.Ordinal);
-    private readonly string? _avatarLoadError;
+    private readonly Dictionary<string, LoadedAvatarPreset> _avatarPresets = new(StringComparer.Ordinal);
+    private string? _avatarLoadError;
+    private string _activeAvatarPresetId = AvatarStoryboard.OwlPresetId;
+    private string _pendingAvatarPresetId = AvatarStoryboard.OwlPresetId;
+    private bool _isRefreshingAvatarSelection;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
         var settings = _localStore.GetSettings();
+        _activeAvatarPresetId = settings.AvatarPresetId;
+        _pendingAvatarPresetId = settings.AvatarPresetId;
         _uiLanguage = settings.UiLanguage;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
@@ -54,7 +61,8 @@ public partial class MainWindow : Window
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
         _companionWindow.ClickRequested += CompanionWindow_ClickRequested;
         _characterStateMachine.StateChanged += _companionWindow.SetCharacterState;
-        _avatarLoadError = LoadCompanionAvatar();
+        _avatarLoadError = LoadCompanionAvatar(_activeAvatarPresetId);
+        InitializeAvatarPresetOptions();
         _companionDisplayStateMachine.StateChanged += CompanionDisplayStateMachine_StateChanged;
         ContentRendered += MainWindow_ContentRendered;
         _reviewTimer.Tick += ReviewTimer_Tick;
@@ -154,6 +162,7 @@ public partial class MainWindow : Window
             _uiLanguage = language;
             UiResources.SetLanguage(language);
             UpdateNavigation(_currentPage);
+            RefreshAvatarSelectionStatus();
             RefreshAssistantControls();
             RefreshPackageList();
             if (_currentPage == MainPage.Statistics)
@@ -194,6 +203,175 @@ public partial class MainWindow : Window
             RefreshStatisticsTimeline();
         }
     }
+
+    private void AvatarPreset_SelectionChanged(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingAvatarSelection
+            || sender is not RadioButton { Tag: string presetId }
+            || !_avatarPresets.ContainsKey(presetId))
+        {
+            return;
+        }
+
+        _pendingAvatarPresetId = presetId;
+        AvatarSelectionStatus.Text = UiText.Format(
+            "AvatarSelectionPending",
+            _uiLanguage,
+            Text(GetAvatarNameKey(presetId)));
+        RefreshAvatarPresetSelectionState();
+    }
+
+    private void ApplyAvatarPreset_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pendingAvatarPresetId == _activeAvatarPresetId
+            || !_avatarPresets.TryGetValue(_pendingAvatarPresetId, out var preset))
+        {
+            return;
+        }
+
+        try
+        {
+            _ = preset.GetSequence(_companionWindow.CharacterControl.AnimationId);
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with { AvatarPresetId = _pendingAvatarPresetId });
+            _companionWindow.CharacterControl.Preset = preset;
+            _activeAvatarPresetId = _pendingAvatarPresetId;
+            _avatarLoadError = null;
+            AvatarSelectionStatus.Text = UiText.Format(
+                "AvatarSelectionApplied",
+                _uiLanguage,
+                Text(GetAvatarNameKey(_activeAvatarPresetId)));
+            RefreshAvatarPresetSelectionState();
+        }
+        catch (LocalStorageException exception)
+        {
+            AvatarSelectionStatus.Text = Text("AvatarSelectionSaveFailed");
+            ShowSettingsStorageError(exception);
+        }
+        catch (AvatarAssetException exception)
+        {
+            AvatarSelectionStatus.Text = UiText.Format(
+                "AvatarSelectionLoadFailure",
+                _uiLanguage,
+                exception.Message);
+        }
+    }
+
+    private void InitializeAvatarPresetOptions()
+    {
+        _isRefreshingAvatarSelection = true;
+        try
+        {
+            foreach (var option in GetAvatarOptions())
+            {
+                option.RadioButton.IsChecked = option.PresetId == _pendingAvatarPresetId;
+                option.CurrentIndicator.Visibility = option.PresetId == _activeAvatarPresetId
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+                try
+                {
+                    option.Preview.Preset = LoadAvatarPreset(option.PresetId);
+                }
+                catch (AvatarAssetException exception)
+                {
+                    option.RadioButton.IsEnabled = false;
+                    option.ErrorText.Text = UiText.Format(
+                        "AvatarPreviewFailure",
+                        _uiLanguage,
+                        exception.Message);
+                    option.ErrorText.Visibility = Visibility.Visible;
+                }
+            }
+        }
+        finally
+        {
+            _isRefreshingAvatarSelection = false;
+        }
+
+        RefreshAvatarSelectionStatus();
+        RefreshAvatarPresetSelectionState();
+    }
+
+    private void RefreshAvatarSelectionStatus()
+    {
+        if (_avatarLoadError is not null
+            || !AvatarStoryboard.PresetIds.Contains(_activeAvatarPresetId, StringComparer.Ordinal))
+        {
+            AvatarSelectionStatus.Text = Text("AvatarCurrentSelectionUnavailable");
+        }
+        else if (_pendingAvatarPresetId != _activeAvatarPresetId)
+        {
+            AvatarSelectionStatus.Text = UiText.Format(
+                "AvatarSelectionPending",
+                _uiLanguage,
+                Text(GetAvatarNameKey(_pendingAvatarPresetId)));
+        }
+        else
+        {
+            AvatarSelectionStatus.Text = UiText.Format(
+                "AvatarCurrentSelection",
+                _uiLanguage,
+                Text(GetAvatarNameKey(_activeAvatarPresetId)));
+        }
+    }
+
+    private void RefreshAvatarPresetSelectionState()
+    {
+        ApplyAvatarPresetButton.IsEnabled = _pendingAvatarPresetId != _activeAvatarPresetId
+            && _avatarPresets.ContainsKey(_pendingAvatarPresetId);
+        foreach (var option in GetAvatarOptions())
+        {
+            option.CurrentIndicator.Visibility = option.PresetId == _activeAvatarPresetId
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+        }
+    }
+
+    private LoadedAvatarPreset LoadAvatarPreset(string presetId)
+    {
+        if (_avatarPresets.TryGetValue(presetId, out var preset))
+        {
+            return preset;
+        }
+
+        preset = AvatarPresetLoader.Load(presetId);
+        _avatarPresets.Add(presetId, preset);
+        return preset;
+    }
+
+    private string? LoadCompanionAvatar(string presetId)
+    {
+        try
+        {
+            _companionWindow.CharacterControl.Preset = LoadAvatarPreset(presetId);
+            return null;
+        }
+        catch (AvatarAssetException exception)
+        {
+            _companionWindow.CharacterControl.ShowLoadError(exception.Message);
+            return exception.Message;
+        }
+    }
+
+    private string GetAvatarNameKey(string presetId) => presetId switch
+    {
+        AvatarStoryboard.OwlPresetId => "AvatarOwlName",
+        AvatarStoryboard.FoxPresetId => "AvatarFoxName",
+        AvatarStoryboard.AxolotlPresetId => "AvatarAxolotlName",
+        _ => throw new ArgumentOutOfRangeException(nameof(presetId), presetId, null)
+    };
+
+    private (
+        string PresetId,
+        RadioButton RadioButton,
+        PixelArtCharacterControl Preview,
+        TextBlock CurrentIndicator,
+        TextBlock ErrorText)[] GetAvatarOptions() =>
+    [
+        (AvatarStoryboard.OwlPresetId, AvatarOwlOption, AvatarOwlPreview, AvatarOwlCurrentIndicator, AvatarOwlErrorText),
+        (AvatarStoryboard.FoxPresetId, AvatarFoxOption, AvatarFoxPreview, AvatarFoxCurrentIndicator, AvatarFoxErrorText),
+        (AvatarStoryboard.AxolotlPresetId, AvatarAxolotlOption, AvatarAxolotlPreview, AvatarAxolotlCurrentIndicator, AvatarAxolotlErrorText)
+    ];
 
     private void InitializeStatisticsFilters()
     {
@@ -296,25 +474,25 @@ public partial class MainWindow : Window
 
         CurrentPageTitle.Text = Text(titleKey);
         CurrentPageDescription.Text = Text(descriptionKey);
+        PlaceholderPageDescription.Text = Text(descriptionKey);
         CurrentPageDescription.Visibility = page == MainPage.Home
             ? Visibility.Visible
             : Visibility.Collapsed;
-        PlaceholderPageDescription.Text = Text(descriptionKey);
         HomePageContent.Visibility = page == MainPage.Home
             ? Visibility.Visible
             : Visibility.Collapsed;
         PackagesPageContent.Visibility = page == MainPage.Packages
             ? Visibility.Visible
             : Visibility.Collapsed;
-        PlaceholderPageContent.Visibility = page is MainPage.Statistics or MainPage.Avatar
-            ? Visibility.Visible
-            : Visibility.Collapsed;
         StatisticsPageContent.Visibility = page == MainPage.Statistics
             ? Visibility.Visible
             : Visibility.Collapsed;
-        PlaceholderPageContent.Visibility = page is MainPage.Home or MainPage.Statistics
-            ? Visibility.Collapsed
-            : Visibility.Visible;
+        AvatarPageContent.Visibility = page == MainPage.Avatar
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        PlaceholderPageContent.Visibility = page == MainPage.Packages
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)
@@ -350,24 +528,6 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Loads the companion preset from the local application files. The first approved preset is used until the
-    /// Avatar page persists a choice (BETA-US-028).
-    /// </summary>
-    /// <returns>The diagnostic to display, or <see langword="null"/> when the preset was loaded.</returns>
-    private string? LoadCompanionAvatar()
-    {
-        try
-        {
-            _companionWindow.CharacterControl.Preset = AvatarPresetLoader.Load(AvatarStoryboard.OwlPresetId);
-            return null;
-        }
-        catch (AvatarAssetException exception)
-        {
-            _companionWindow.CharacterControl.ShowLoadError(exception.Message);
-            return exception.Message;
-        }
-    }
-
     private void CompanionDisplayStateMachine_StateChanged(CompanionDisplayState state)
     {
         _companionWindow.IsInvitationDisplayed = _companionDisplayStateMachine.IsInvitationDisplayed;

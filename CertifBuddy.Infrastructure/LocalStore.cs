@@ -697,7 +697,7 @@ public sealed class LocalStore
             command.CommandText = """
                 SELECT active_package_id, interval_seconds, assistant_enabled,
                        ui_language, monitor_device_id, position_x, position_y,
-                       questions_per_series
+                       questions_per_series, avatar_preset_id
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -718,7 +718,8 @@ public sealed class LocalStore
                 reader.IsDBNull(4) ? null : reader.GetString(4),
                 reader.IsDBNull(5) ? null : reader.GetDouble(5),
                 reader.IsDBNull(6) ? null : reader.GetDouble(6),
-                reader.GetInt64(7));
+                reader.GetInt64(7),
+                reader.GetString(8));
         });
     }
 
@@ -742,6 +743,13 @@ public sealed class LocalStore
                     nameof(settings),
                     settings.QuestionsPerSeries,
                     null));
+        }
+
+        if (!AvatarStoryboard.PresetIds.Contains(settings.AvatarPresetId, StringComparer.Ordinal))
+        {
+            throw new LocalStorageException(
+                $"Le preset avatar « {settings.AvatarPresetId} » n’est pas approuvé.",
+                new ArgumentOutOfRangeException(nameof(settings), settings.AvatarPresetId, null));
         }
 
         InConnection(connection =>
@@ -772,11 +780,11 @@ public sealed class LocalStore
                 INSERT INTO app_settings (
                     id, active_package_id, interval_seconds, assistant_enabled,
                     ui_language, monitor_device_id, position_x, position_y,
-                    questions_per_series
+                    questions_per_series, avatar_preset_id
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
-                    $questions_per_series
+                    $questions_per_series, $avatar_preset_id
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -786,7 +794,8 @@ public sealed class LocalStore
                     monitor_device_id = excluded.monitor_device_id,
                     position_x = excluded.position_x,
                     position_y = excluded.position_y,
-                    questions_per_series = excluded.questions_per_series;
+                    questions_per_series = excluded.questions_per_series,
+                    avatar_preset_id = excluded.avatar_preset_id;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -795,7 +804,8 @@ public sealed class LocalStore
                 ("$monitor_device_id", settings.MonitorDeviceId),
                 ("$position_x", settings.PositionX),
                 ("$position_y", settings.PositionY),
-                ("$questions_per_series", settings.QuestionsPerSeries));
+                ("$questions_per_series", settings.QuestionsPerSeries),
+                ("$avatar_preset_id", settings.AvatarPresetId));
             return true;
         });
     }

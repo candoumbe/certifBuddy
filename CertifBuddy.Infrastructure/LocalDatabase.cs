@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 3;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -133,6 +133,10 @@ public sealed class LocalDatabase
                         ApplySeriesSettingsMigration(connection, transaction);
                         version = 2;
                         break;
+                    case 2:
+                        ApplyAvatarPresetMigration(connection, transaction);
+                        version = 3;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -234,6 +238,20 @@ public sealed class LocalDatabase
             ALTER TABLE app_settings
             ADD COLUMN questions_per_series INTEGER NOT NULL DEFAULT 1
                 CHECK (questions_per_series >= 1);
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyAvatarPresetMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE app_settings
+            ADD COLUMN avatar_preset_id TEXT NOT NULL DEFAULT 'preset-owl'
+                CHECK (avatar_preset_id IN ('preset-owl', 'preset-fox', 'preset-axolotl'));
             """;
         command.ExecuteNonQuery();
     }
