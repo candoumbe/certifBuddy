@@ -151,7 +151,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBox x:Name="QuestionsPerSeriesTextBox"
                                  Width="128"
-                                 Padding="8,6"
+                                 Style="{StaticResource FormFieldStyle}"
                                  VerticalContentAlignment="Center"
                                  ToolTip="{DynamicResource QuestionsPerSeriesTooltip}" />
                     </StackPanel>
@@ -169,6 +169,10 @@
                                 Content="{DynamicResource Save}"
                                 Click="SaveInterval_Click" />
                     </StackPanel>
+                    <TextBlock Margin="0,6,0,0"
+                               Text="{DynamicResource ReviewIntervalStartHelp}"
+                               Style="{StaticResource CaptionTextStyle}"
+                               TextWrapping="Wrap" />
                     <TextBlock Margin="0,12,0,8"
                                Text="{DynamicResource InterfaceLanguage}"
                                Style="{StaticResource FieldLabelTextStyle}" />

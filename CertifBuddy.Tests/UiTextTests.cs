@@ -16,6 +16,13 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void ReviewIntervalStartHelp_ExplainsWhenTheDelayBeginsInBothLanguages()
+    {
+        StringAssert.Contains(UiText.Get("ReviewIntervalStartHelp", "fr"), "après la fin de la série");
+        StringAssert.Contains(UiText.Get("ReviewIntervalStartHelp", "en"), "after the series ends");
+    }
+
+    [TestMethod]
     public void Get_RejectsUnsupportedLanguages()
     {
         var exception = Assert.ThrowsExactly<ArgumentOutOfRangeException>(

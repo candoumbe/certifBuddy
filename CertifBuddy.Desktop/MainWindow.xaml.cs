@@ -104,18 +104,11 @@ public partial class MainWindow : Window
 
     private void SaveInterval_Click(object sender, RoutedEventArgs e)
     {
-        if (!long.TryParse(
+        if (!ReviewSettingsInput.TryParse(
                 QuestionsPerSeriesTextBox.Text,
-                NumberStyles.None,
-                CultureInfo.InvariantCulture,
-                out var questionsPerSeries)
-            || questionsPerSeries < 1
-            || !int.TryParse(
                 IntervalMinutesTextBox.Text,
-                NumberStyles.None,
-                CultureInfo.InvariantCulture,
-                out var intervalMinutes)
-            || intervalMinutes is < 1 or > 120)
+                out var questionsPerSeries,
+                out var intervalMinutes))
         {
             MessageBox.Show(
                 Text("InvalidReviewSettingsMessage"),
