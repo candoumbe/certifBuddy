@@ -13,4 +13,11 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Presets avatar livrés avec l’application (BETA-US-021/022/023) : seuls PNG et manifestes, aucun outil d’auteur. -->
+    <Content Include="..\assets\avatars\**\*.png;..\assets\avatars\**\manifest.json"
+             Link="Assets\Avatars\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

@@ -1,4 +1,5 @@
 using System.IO;
+using CertifBuddy.Core;
 using System.Text.Json;
 
 namespace CertifBuddy.AvatarAssets;
@@ -9,10 +10,15 @@ namespace CertifBuddy.AvatarAssets;
 /// </summary>
 internal static class AssetComparer
 {
-    public static IReadOnlyList<string> Verify(string directory)
+    public static IReadOnlyList<string> Verify(string directory, bool requireComplete = false)
     {
         var problems = new List<string>();
         var manifest = AvatarAssetManifest.Load(directory);
+        if (requireComplete)
+        {
+            problems.AddRange(VerifyStoryboard(manifest, Path.GetFileName(Path.TrimEndingDirectorySeparator(directory))));
+        }
+
         if (manifest.ContractVersion != AvatarAssetManifest.CurrentContractVersion)
         {
             problems.Add($"Version de contrat non prise en charge : {manifest.ContractVersion}.");
@@ -128,6 +134,43 @@ internal static class AssetComparer
                 {
                     problems.Add($"{frame.Path} : pixels décodés différents de l'empreinte du manifeste.");
                 }
+            }
+        }
+
+        return problems;
+    }
+
+    /// <summary>
+    /// Contrôle qu'un preset livré est complet : preset approuvé rangé dans son propre dossier, les huit animations
+    /// du storyboard dans l'ordre, leurs boucles et durées, et aucune frame provenant d'un autre dossier.
+    /// </summary>
+    public static IReadOnlyList<string> VerifyStoryboard(AvatarAssetManifest manifest, string folderName)
+    {
+        var problems = new List<string>();
+        if (!AvatarStoryboard.PresetIds.Contains(manifest.PresetId) || manifest.PresetId != folderName)
+        {
+            problems.Add($"Preset « {manifest.PresetId} » non approuvé ou rangé dans le dossier « {folderName} ».");
+        }
+
+        var actual = manifest.Animations?.Select(a => a?.Id).ToArray() ?? [];
+        var expected = AvatarStoryboard.Animations.Select(spec => spec.Id).ToArray();
+        if (!actual.SequenceEqual(expected))
+        {
+            problems.Add($"Animations [{string.Join(", ", actual)}] au lieu de [{string.Join(", ", expected)}] (storyboard).");
+            return problems;
+        }
+
+        foreach (var (animation, spec) in manifest.Animations!.Zip(AvatarStoryboard.Animations))
+        {
+            if (animation.Loop != spec.Loop)
+            {
+                problems.Add($"{spec.Id} : boucle {animation.Loop} au lieu de {spec.Loop}.");
+            }
+
+            var durations = animation.Frames?.Select(frame => frame?.DurationMs ?? 0).ToArray() ?? [];
+            if (!durations.SequenceEqual(spec.FrameDurationsMs))
+            {
+                problems.Add($"{spec.Id} : durées {string.Join("/", durations)} ms au lieu de {string.Join("/", spec.FrameDurationsMs)} ms.");
             }
         }
 

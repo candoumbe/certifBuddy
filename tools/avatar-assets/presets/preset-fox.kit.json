@@ -1,0 +1,248 @@
+{
+  // Preset 2 — Renard explorateur (concept approuvé en BETA-US-020, 2026-10-21).
+  // Dessiné indépendamment du preset 1 : aucune partie ni couleur partagée ; seul le contrat commun est réutilisé.
+  // Couches : [partie|@groupe, x, y, options…] ; options : flip, d50, d25, o:<couleur de contour>.
+  "presetId": "preset-fox",
+  "documentId": "5f1e0a19-0b19-4c6e-9a7e-022000000001",
+  "palette": {
+    "K": "#3b1f1a",
+    "R": "#c85b35",
+    "r": "#a2452a",
+    "H": "#f2c35d",
+    "h": "#d29a3c",
+    "I": "#fff0d7",
+    "P": "#5c3440",
+    "W": "#ffffff",
+    "S": "#3b1f1a55"
+  },
+  "parts": {
+    "head": [
+      "...KK..............KK...",
+      "...KRK............KRK...",
+      "...KRHK..........KHRK...",
+      "...KRHHK........KHHRK...",
+      "...KRHHRK......KRHHRK...",
+      "...KRRHRRKKKKKKRRHRRK...",
+      "..KRRRRRRRRRRRRRRRRRRK..",
+      "..KRRRRRRRRRRRRRRRRRRK..",
+      "..KRRRKKRRRRRRRRKKRRRK..",
+      "..KRRRKWRRRRRRRRKWRRRK..",
+      "..KRRRKKRRRRRRRRKKRRRK..",
+      "..KIIIIRRRRRRRRRRIIIIK..",
+      "...KIIIIIIRPPRIIIIIIK...",
+      "....KIIIIIKIIKIIIIIK....",
+      ".....KKIIIIIIIIIIKK....."
+    ],
+    "eyesOpen": [
+      "RKKR......RKKR",
+      "RKWR......RKWR",
+      "RKKR......RKKR"
+    ],
+    "eyesClosed": [
+      "RRRR......RRRR",
+      "RRRR......RRRR",
+      "RKKR......RKKR"
+    ],
+    "eyesHappy": [
+      "RKKR......RKKR",
+      "KRRK......KRRK",
+      "RRRR......RRRR"
+    ],
+    "eyesUp": [
+      "RKWR......RKWR",
+      "RKKR......RKKR",
+      "RRRR......RRRR"
+    ],
+    "eyesSleepy": [
+      "RRRR......RRRR",
+      "rKKr......rKKr",
+      "RRRR......RRRR"
+    ],
+    "body": [
+      "....KHHHHHHHHHHHHHHK....",
+      "...KhHHHHHHHHHHHHHHhK...",
+      "...KRRRRIIIHhIIIRRRRK...",
+      "...KRRRIIIIhhIIIIRRRK...",
+      "...KRRRIIIIIIIIIIRRRK...",
+      "...KRRRRIIIIIIIIRRRRK...",
+      "....KrRRRRRRRRRRRRrK....",
+      ".....KKKKKKKKKKKKKK....."
+    ],
+    "tail": [
+      ".....KK.",
+      "....KIIK",
+      "....KIIK",
+      "...KRIK.",
+      "...KRRK.",
+      "..KRRRK.",
+      "..KRRK..",
+      ".KRRRK..",
+      ".KRrK...",
+      "KRrK....",
+      "KKK....."
+    ],
+    "tailSwing": [
+      "......KK",
+      ".....KIK",
+      "....KIIK",
+      "....KIK.",
+      "...KRRK.",
+      "...KRRK.",
+      "..KRRK..",
+      ".KRRRK..",
+      ".KRrK...",
+      "KRrK....",
+      "KKK....."
+    ],
+    "tailUp": [
+      "...KK...",
+      "..KIIK..",
+      "..KIIK..",
+      "..KRIK..",
+      "..KRRK..",
+      "..KRRK..",
+      "..KRRK..",
+      ".KRRK...",
+      ".KRrK...",
+      "KRrK....",
+      "KKK....."
+    ],
+    "pawUp": [
+      ".KK..",
+      "KIIK.",
+      "KRRK.",
+      "KRRK.",
+      ".KRRK",
+      "..KRK",
+      "...KK"
+    ],
+    "foot": [
+      ".KRRK.",
+      "KIIIIK"
+    ],
+    "shadow": [
+      ".SSSSSSSSSSSSSSSS.",
+      "...SSSSSSSSSSSS..."
+    ],
+    "shadowSmall": [
+      "SSSSSSSSSSSS",
+      "..SSSSSSSS.."
+    ],
+    "sparkS": [
+      ".H.",
+      "HWH",
+      ".H."
+    ],
+    "sparkL": [
+      "..H..",
+      ".hWh.",
+      "HWWWH",
+      ".hWh.",
+      "..H.."
+    ],
+    "bubbleDot": [
+      ".W.",
+      "WWW",
+      ".W."
+    ],
+    "bubble": [
+      ".KKKKK.",
+      "KWRRRWK",
+      "KWWWRWK",
+      "KWWRRWK",
+      "KWWRWWK",
+      "KWWWWWK",
+      "KWWRWWK",
+      ".KKKKK."
+    ],
+    "dot1": [
+      "WW",
+      "WW"
+    ],
+    "dot2": [
+      ".W.",
+      "WWW",
+      ".W."
+    ],
+    "cloud": [
+      ".WWWW.",
+      "WWWWWW",
+      "WWWWWW",
+      ".WWWW."
+    ],
+    "zS": [
+      "HHHH",
+      "..H.",
+      ".H..",
+      "HHHH"
+    ],
+    "zL": [
+      "HHHHH",
+      "...H.",
+      "..H..",
+      ".H...",
+      "HHHHH"
+    ]
+  },
+  "groups": {
+    "ground": [ [ "shadow", 3, 24 ] ],
+    "feet": [ [ "foot", 5, 23 ], [ "foot", 13, 23 ] ],
+    "stand": [ [ "@ground", 0, 0 ], [ "@feet", 0, 0 ] ],
+    "torso": [ [ "tail", 19, 12 ], [ "body", 0, 15 ] ],
+    "torsoSwing": [ [ "tailSwing", 19, 12 ], [ "body", 0, 15 ] ],
+    "torsoUp": [ [ "tailUp", 19, 12 ], [ "body", 0, 15 ] ],
+    "fox": [ [ "@stand", 0, 0 ], [ "@torso", 0, 0 ], [ "head", 0, 0 ] ],
+    "paws": [ [ "pawUp", -1, 9 ], [ "pawUp", 20, 9, "flip" ] ]
+  },
+  "animations": {
+    "idle": [
+      [ [ "@fox", 4, 5 ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 4, 6 ] ],
+      [ [ "@fox", 4, 5 ] ],
+      [ [ "@fox", 4, 5 ], [ "eyesClosed", 9, 13 ] ]
+    ],
+    "move": [
+      [ [ "@ground", 4, 5 ], [ "foot", 9, 27 ], [ "foot", 17, 28 ], [ "@torsoSwing", 4, 4 ], [ "head", 4, 4 ] ],
+      [ [ "@fox", 4, 5 ] ],
+      [ [ "@ground", 4, 5 ], [ "foot", 9, 28 ], [ "foot", 17, 27 ], [ "@torsoSwing", 4, 4 ], [ "head", 4, 4 ] ],
+      [ [ "@fox", 4, 5 ] ]
+    ],
+    "appear": [
+      [ [ "shadowSmall", 10, 29 ], [ "sparkL", 13, 16 ] ],
+      [ [ "@fox", 4, 5, "d25" ], [ "sparkS", 2, 12 ], [ "sparkS", 27, 22 ] ],
+      [ [ "@fox", 4, 5, "d50" ], [ "sparkS", 1, 17 ], [ "sparkS", 28, 10 ] ],
+      [ [ "@fox", 4, 5 ], [ "sparkS", 0, 22 ], [ "sparkS", 28, 4 ] ]
+    ],
+    "disappear": [
+      [ [ "@fox", 4, 5 ], [ "eyesClosed", 9, 13 ] ],
+      [ [ "@fox", 4, 5, "d50" ], [ "sparkS", 1, 17 ], [ "sparkS", 28, 10 ] ],
+      [ [ "@fox", 4, 5, "d25" ], [ "sparkS", 2, 12 ], [ "sparkS", 27, 22 ] ],
+      [ [ "shadowSmall", 10, 29 ], [ "sparkL", 13, 16 ] ]
+    ],
+    "request": [
+      [ [ "@fox", 4, 5 ], [ "eyesUp", 9, 13 ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "pawUp", 24, 14, "flip" ], [ "head", 4, 5 ], [ "sparkS", 28, 9 ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "pawUp", 24, 14, "flip" ], [ "head", 4, 5 ], [ "bubbleDot", 2, 2, "o:K" ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "pawUp", 24, 14, "flip" ], [ "head", 4, 5 ], [ "eyesUp", 9, 13 ], [ "bubble", 0, 0 ] ]
+    ],
+    "think": [
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 3, 5 ], [ "eyesUp", 8, 13 ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 3, 5 ], [ "eyesUp", 8, 13 ], [ "dot1", 1, 14, "o:K" ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 3, 5 ], [ "eyesClosed", 8, 13 ], [ "dot1", 1, 14, "o:K" ], [ "dot2", 1, 8, "o:K" ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 3, 5 ], [ "eyesUp", 8, 13 ], [ "dot1", 1, 14, "o:K" ], [ "dot2", 1, 8, "o:K" ], [ "cloud", 1, 1, "o:K" ] ]
+    ],
+    "celebrate": [
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 6 ], [ "head", 4, 6 ], [ "eyesHappy", 9, 14 ] ],
+      [ [ "shadowSmall", 10, 29 ], [ "@feet", 4, 3 ], [ "@torsoUp", 4, 3 ], [ "@paws", 4, 3 ], [ "head", 4, 3 ], [ "eyesHappy", 9, 11 ] ],
+      [ [ "shadowSmall", 10, 29 ], [ "@feet", 4, 2 ], [ "@torsoUp", 4, 2 ], [ "@paws", 4, 2 ], [ "head", 4, 2 ], [ "eyesHappy", 9, 10 ], [ "sparkS", 1, 4 ], [ "sparkS", 28, 2 ] ],
+      [ [ "@ground", 4, 5 ], [ "@feet", 4, 4 ], [ "@torsoUp", 4, 4 ], [ "@paws", 4, 4 ], [ "head", 4, 4 ], [ "eyesHappy", 9, 12 ], [ "sparkL", 0, 2 ], [ "sparkS", 28, 6 ] ],
+      [ [ "@fox", 4, 5 ], [ "eyesHappy", 9, 13 ], [ "sparkS", 1, 7 ], [ "sparkL", 27, 1 ] ]
+    ],
+    "sleep": [
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 4, 6 ], [ "eyesSleepy", 9, 14 ], [ "zS", 1, 8, "o:K" ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 4, 6 ], [ "eyesClosed", 9, 14 ], [ "zS", 1, 4, "o:K" ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 4, 7 ], [ "eyesClosed", 9, 15 ], [ "zL", 1, 1, "o:K" ], [ "zS", 1, 9, "o:K" ] ],
+      [ [ "@stand", 4, 5 ], [ "@torso", 4, 5 ], [ "head", 4, 6 ], [ "eyesClosed", 9, 14 ], [ "zL", 1, 1, "o:K" ] ]
+    ]
+  }
+}

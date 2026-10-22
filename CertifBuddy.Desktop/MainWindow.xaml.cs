@@ -32,6 +32,7 @@ public partial class MainWindow : Window
     private MainPage _currentPage = MainPage.Home;
     private string? _lastReviewCardId;
     private readonly HashSet<string> _presentedCardIds = new(StringComparer.Ordinal);
+    private readonly string? _avatarLoadError;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
@@ -52,6 +53,7 @@ public partial class MainWindow : Window
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
         _companionWindow.ClickRequested += CompanionWindow_ClickRequested;
         _characterStateMachine.StateChanged += state => _companionWindow.CharacterControl.State = state;
+        _avatarLoadError = LoadCompanionAvatar();
         _companionDisplayStateMachine.StateChanged += CompanionDisplayStateMachine_StateChanged;
         ContentRendered += MainWindow_ContentRendered;
         _reviewTimer.Tick += ReviewTimer_Tick;
@@ -334,6 +336,35 @@ public partial class MainWindow : Window
         if (!_isClosed)
         {
             _companionWindow.SetCompanionVisible(!_companionDisplayStateMachine.IsHidden);
+        }
+
+        if (_avatarLoadError is { } diagnostic)
+        {
+            MessageBox.Show(
+                this,
+                $"{Text("AvatarLoadFailure")}{Environment.NewLine}{UiText.Format("StorageDiagnostic", _uiLanguage, diagnostic)}",
+                Text("ApplicationTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+    }
+
+    /// <summary>
+    /// Loads the companion preset from the local application files. The first approved preset is used until the
+    /// Avatar page persists a choice (BETA-US-028).
+    /// </summary>
+    /// <returns>The diagnostic to display, or <see langword="null"/> when the preset was loaded.</returns>
+    private string? LoadCompanionAvatar()
+    {
+        try
+        {
+            _companionWindow.CharacterControl.Preset = AvatarPresetLoader.Load(AvatarStoryboard.OwlPresetId);
+            return null;
+        }
+        catch (AvatarAssetException exception)
+        {
+            _companionWindow.CharacterControl.ShowLoadError(exception.Message);
+            return exception.Message;
         }
     }
 

@@ -1,4 +1,5 @@
 using System.IO;
+using CertifBuddy.Core;
 
 namespace CertifBuddy.AvatarAssets;
 
@@ -7,7 +8,7 @@ internal static class AssetNormalizer
 {
     public sealed record NormalizedPreset(AvatarAssetManifest Manifest, IReadOnlyDictionary<string, RgbaImage> Frames);
 
-    public static NormalizedPreset Normalize(AtelierSheet sheet, RgbaImage sheetImage, string presetId, string recipe)
+    public static NormalizedPreset Normalize(AtelierSheet sheet, RgbaImage sheetImage, string presetId, string recipe, bool requireComplete = false)
     {
         if (!AvatarAssetManifest.IsStableIdentifier(presetId))
         {
@@ -43,6 +44,13 @@ internal static class AssetNormalizer
             throw new InvalidDataException("Les identifiants d’animation doivent être valides et uniques.");
         }
 
+        if (requireComplete
+            && !sheet.Meta.FrameTags.Select(tag => tag.Name).SequenceEqual(AvatarStoryboard.Animations.Select(spec => spec.Id)))
+        {
+            throw new InvalidDataException(
+                $"Animations attendues dans l’ordre du storyboard : {string.Join(", ", AvatarStoryboard.Animations.Select(spec => spec.Id))}.");
+        }
+
         var frames = new Dictionary<string, RgbaImage>(StringComparer.Ordinal);
         var animations = new List<AvatarAnimation>();
 
@@ -53,6 +61,8 @@ internal static class AssetNormalizer
                 throw new InvalidDataException($"Plage invalide pour l'animation « {tag.Name} » : {tag.From}..{tag.To}.");
             }
 
+            var spec = AvatarStoryboard.Find(tag.Name)
+                ?? throw new InvalidDataException($"Animation « {tag.Name} » absente du storyboard approuvé.");
             var indexes = tag.Direction switch
             {
                 "forward" => Enumerable.Range(tag.From, tag.To - tag.From + 1),
@@ -80,8 +90,15 @@ internal static class AssetNormalizer
                 animationFrames.Add(new AvatarFrame(path, source.Duration, image.Sha256()));
             }
 
-            // Atelier n'exporte pas de nombre de boucles dans ses métadonnées : le spike boucle toujours.
-            animations.Add(new AvatarAnimation(tag.Name, Loop: true, animationFrames));
+            var durations = animationFrames.Select(frame => frame.DurationMs).ToArray();
+            if (!durations.SequenceEqual(spec.FrameDurationsMs))
+            {
+                throw new InvalidDataException(
+                    $"{tag.Name} : durées {string.Join("/", durations)} ms au lieu de {string.Join("/", spec.FrameDurationsMs)} ms (storyboard).");
+            }
+
+            // Atelier n'exporte pas la boucle dans ses métadonnées : elle provient du storyboard approuvé.
+            animations.Add(new AvatarAnimation(tag.Name, spec.Loop, animationFrames));
         }
 
         var manifest = new AvatarAssetManifest(

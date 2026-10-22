@@ -12,9 +12,12 @@ internal static class Program
 {
     private const string Usage = """
         Usage :
-          normalize <sheet.json> <dossier-sortie> --preset <id> --recipe <chemin-relatif>
-          verify    <dossier-preset>
+          compile   <kit.json> <recette.recipe> [--check]
+          draft     <kit.json> <dossier-sortie>
+          normalize <sheet.json> <dossier-sortie> --preset <id> --recipe <chemin-relatif> [--complete]
+          verify    <dossier-preset> [--complete]
           compare   <dossier-attendu> <dossier-obtenu>
+          planche   <dossier-preset> <planche.png> [--scale 4]
           render    <dossier-preset> <capture.png> [--scale 4] [--dpi 96]
           show      <dossier-preset> [--animation idle] [--scale 4] [--seconds 3] [--screenshot capture.png]
         """;
@@ -26,19 +29,51 @@ internal static class Program
         {
             return args.FirstOrDefault() switch
             {
+                "compile" when args.Length >= 3 => Compile(args),
+                "draft" when args.Length == 3 => Draft(args),
                 "normalize" when args.Length >= 3 => Normalize(args),
-                "verify" when args.Length == 2 => Report(AssetComparer.Verify(args[1]), $"Preset valide : {args[1]}"),
+                "verify" when args.Length >= 2 => Report(AssetComparer.Verify(args[1], args.Contains("--complete")), $"Preset valide : {args[1]}"),
                 "compare" when args.Length == 3 => Report(AssetComparer.Compare(args[1], args[2]), "Exports identiques : métadonnées et pixels décodés."),
+                "planche" when args.Length >= 3 => Planche(args),
                 "render" when args.Length >= 3 => Render(args),
                 "show" when args.Length >= 2 => ShowPreview(args),
                 _ => UsageError(),
             };
         }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or NotSupportedException or ArgumentException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        catch (Exception ex) when (ex is IOException or InvalidDataException or NotSupportedException or ArgumentException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or FormatException)
         {
             Console.Error.WriteLine($"Erreur : {ex.Message}");
             return 1;
         }
+    }
+
+    private static int Compile(string[] args)
+    {
+        var recipe = PoseKit.Load(args[1]).CompileRecipe();
+        if (args.Contains("--check"))
+        {
+            var current = File.Exists(args[2]) ? File.ReadAllText(args[2]).ReplaceLineEndings("\n") : null;
+            return Report(
+                current == recipe ? [] : [$"{args[2]} ne correspond pas au kit {args[1]} : relancer « compile »."],
+                $"Recette à jour : {args[2]}");
+        }
+
+        File.WriteAllText(args[2], recipe);
+        Console.WriteLine($"Recette écrite : {args[2]}");
+        return 0;
+    }
+
+    private static int Draft(string[] args)
+    {
+        PresetSheet.WriteDraft(PoseKit.Load(args[1]), args[2]);
+        return Report(AssetComparer.Verify(args[2], requireComplete: false), $"Brouillon écrit : {args[2]}");
+    }
+
+    private static int Planche(string[] args)
+    {
+        PresetSheet.Render(args[1], int.Parse(Option(args, "--scale") ?? "4")).SavePng(args[2]);
+        Console.WriteLine($"Planche écrite : {args[2]}");
+        return 0;
     }
 
     private static int Normalize(string[] args)
@@ -46,10 +81,11 @@ internal static class Program
         var sheetPath = args[1];
         var sheet = AtelierSheet.Load(sheetPath);
         var image = RgbaImage.Load(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sheetPath))!, sheet.Meta.Image));
-        var preset = AssetNormalizer.Normalize(sheet, image, Option(args, "--preset") ?? throw new ArgumentException("--preset requis."), Option(args, "--recipe") ?? throw new ArgumentException("--recipe requis."));
+        var complete = args.Contains("--complete");
+        var preset = AssetNormalizer.Normalize(sheet, image, Option(args, "--preset") ?? throw new ArgumentException("--preset requis."), Option(args, "--recipe") ?? throw new ArgumentException("--recipe requis."), complete);
         AssetNormalizer.Write(preset, args[2]);
         Console.WriteLine($"{preset.Frames.Count} frame(s) écrite(s) dans {args[2]}");
-        return Report(AssetComparer.Verify(args[2]), "Export normalisé vérifié.");
+        return Report(AssetComparer.Verify(args[2], complete), "Export normalisé vérifié.");
     }
 
     private static int Render(string[] args)

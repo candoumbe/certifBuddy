@@ -63,7 +63,7 @@ Le contrat commun **`1.0.0`** est approuvé et indépendant d'Atelier : le runti
 |---|---|---|---|
 | Cette planche SVG | Présente, concept approuvé | Croquis vectoriels originaux de ce dépôt, sans image tierce embarquée ; le porteur autorise leur distribution avec l’application (2026-10-21). | Éditer `specifications/avatars/BETA-US-020-storyboard.svg`. |
 | Démonstrateur `owl-demo` | Présent, preuve technique seulement | [Recette](../../tools/avatar-assets/atelier/owl-demo.recipe) et pixels propres au projet ; Atelier 0.2.0 est MIT et reste sur le poste d'auteur. Il ne s'agit pas d'un preset final. | [Exports versionnés](../../assets/avatar-spike/owl-demo/) ; régénération par [`regenerate-spike.ps1`](../../tools/avatar-assets/regenerate-spike.ps1) avec `-Verify` (Atelier sous WSL2, hors réseau durant le replay). |
-| Trois presets finaux | Non produits par cette US | L’autorisation du porteur couvre les assets créés pour le projet ; les recettes, exports, provenance et droits de chaque preset restent à inventorier pendant sa production. | À documenter pour chaque preset dans BETA-US-021/022/023. |
+| Trois presets finaux | Produits en BETA-US-021/022/023, planches validées le 2026-10-21 | Kits de poses et recettes propres au projet ; distribution autorisée par le porteur ([inventaire](../../assets/avatars/README.md)). | `regenerate-presets.ps1 -Verify` ([procédure](../../tools/avatar-assets/README.md#presets-livrés-beta-us-021022023)). |
 
 ## Décisions du porteur enregistrées
 

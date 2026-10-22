@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:CertifBuddy.Desktop"
         Title="{DynamicResource CompanionName}"
-        Width="112"
-        Height="112"
+        Width="128"
+        Height="128"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -28,7 +28,7 @@
           MouseLeftButtonUp="CompanionSurface_MouseLeftButtonUp"
           LostMouseCapture="CompanionSurface_LostMouseCapture">
         <controls:PixelArtCharacterControl x:Name="Character"
-                                           Width="112"
-                                           Height="112" />
+                                           Width="128"
+                                           Height="128" />
     </Grid>
 </Window>

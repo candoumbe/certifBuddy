@@ -177,6 +177,7 @@ public static class UiText
             ["FixOrExcludeCards"] = ("Corrigez ou excluez les cartes invalides et conservez au moins une carte avant de confirmer.", "Correct or exclude invalid cards and keep at least one card before confirming."),
             ["CompanionName"] = ("Personnage pixel art de Certif Buddy", "Certif Buddy pixel-art character"),
             ["CompanionDragHint"] = ("Glissez-déposez le compagnon pour le déplacer.", "Drag and drop the companion to move it."),
+            ["AvatarLoadFailure"] = ("L’avatar du compagnon n’a pas pu être chargé depuis les fichiers de l’application. Les révisions restent disponibles.", "The companion avatar could not be loaded from the application files. Reviews remain available."),
             ["CloseBubble"] = ("Fermer sans résultat", "Close without a result"),
             ["ParserFileTooLarge"] = ("Le fichier dépasse la limite de {0} Mio.", "The file exceeds the {0} MiB limit."),
             ["ParserInvalidUtf8"] = ("Le fichier n’est pas encodé en UTF-8 valide.", "The file is not valid UTF-8."),

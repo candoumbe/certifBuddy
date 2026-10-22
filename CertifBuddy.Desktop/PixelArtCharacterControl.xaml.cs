@@ -1,43 +1,56 @@
+using System.Diagnostics;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using CertifBuddy.Core;
 
 namespace CertifBuddy.Desktop;
 
+/// <summary>
+/// Plays the sequences of a loaded avatar preset in the companion overlay. A single timer is scheduled from a
+/// monotonic clock to the next frame boundary; it never runs while the control is unloaded, hidden or paused,
+/// nor after a non-looping sequence has ended.
+/// </summary>
 public partial class PixelArtCharacterControl : UserControl
 {
-    private static readonly double[] ReactionScaleFactors = [1.04, 1.08, 1.04, 1.01, 1.0];
-    private static readonly IReadOnlyDictionary<(CompanionCharacterState State, bool Blink), BitmapSource> Sprites =
-        CreateSprites();
+    private static readonly long ClockOrigin = Stopwatch.GetTimestamp();
 
-    private readonly DispatcherTimer _animationTimer = new()
-    {
-        Interval = TimeSpan.FromSeconds(3.5)
-    };
-    private readonly DispatcherTimer _reactionAnimationTimer = new()
-    {
-        Interval = TimeSpan.FromMilliseconds(60)
-    };
-
+    private readonly DispatcherTimer _frameTimer = new(DispatcherPriority.Render);
+    private LoadedAvatarPreset? _preset;
+    private AvatarSequence? _sequence;
     private CompanionCharacterState _state = CompanionCharacterState.Idle;
+    private TimeSpan _elapsedBeforeRun;
+    private TimeSpan? _runStartedAt;
     private bool _isPaused;
     private bool _isLoaded;
-    private bool _isBlinking;
-    private int _reactionAnimationFrame;
+    private bool _isCompleted;
 
     public PixelArtCharacterControl()
     {
         InitializeComponent();
-        _animationTimer.Tick += AnimationTimer_Tick;
-        _reactionAnimationTimer.Tick += ReactionAnimationTimer_Tick;
-        Loaded += PixelArtCharacterControl_Loaded;
-        Unloaded += PixelArtCharacterControl_Unloaded;
-        ShowCurrentSprite();
+        _frameTimer.Tick += (_, _) => Refresh();
+        Loaded += (_, _) => SetLoaded(true);
+        Unloaded += (_, _) => SetLoaded(false);
+        IsVisibleChanged += (_, _) => UpdateRunState();
     }
 
+    /// <summary>Raised when a non-looping sequence reaches its last frame.</summary>
+    public event Action<string>? AnimationCompleted;
+
+    /// <summary>Gets or sets the preset whose sequences are displayed; changing it restarts the current animation.</summary>
+    public LoadedAvatarPreset? Preset
+    {
+        get => _preset;
+        set
+        {
+            _preset = value;
+            AutomationProperties.SetHelpText(this, string.Empty);
+            Play(AnimationId);
+        }
+    }
+
+    /// <summary>Gets or sets the expression requested by the review state machine.</summary>
     public CompanionCharacterState State
     {
         get => _state;
@@ -49,14 +62,7 @@ public partial class PixelArtCharacterControl : UserControl
             }
 
             _state = value;
-            _isBlinking = false;
-            StopReactionAnimation();
-            ShowCurrentSprite();
-
-            if (IsReactionState(value) && _isLoaded && !_isPaused)
-            {
-                StartReactionAnimation();
-            }
+            Play(AvatarStoryboard.AnimationFor(value));
         }
     }
 
@@ -71,208 +77,105 @@ public partial class PixelArtCharacterControl : UserControl
             }
 
             _isPaused = value;
-            UpdateAnimation();
+            UpdateRunState();
         }
     }
 
-    private void PixelArtCharacterControl_Loaded(object sender, RoutedEventArgs e)
+    public string AnimationId { get; private set; } = AvatarStoryboard.Idle;
+
+    /// <summary>Gets the displayed frame index, or -1 when no preset is displayed.</summary>
+    public int FrameIndex { get; private set; } = -1;
+
+    public bool IsAnimationTimerRunning => _frameTimer.IsEnabled;
+
+    /// <summary>Monotonic clock; replaced by tests to control time.</summary>
+    internal Func<TimeSpan> Clock { get; set; } = static () => Stopwatch.GetElapsedTime(ClockOrigin);
+
+    private TimeSpan Elapsed => _elapsedBeforeRun + (_runStartedAt is { } start ? Clock() - start : TimeSpan.Zero);
+
+    private bool CanRun => _isLoaded && IsVisible && !_isPaused && _sequence is not null && !_isCompleted;
+
+    /// <summary>Replaces the current sequence and plays the new one from its first frame.</summary>
+    /// <exception cref="AvatarAssetException">The loaded preset has no such animation.</exception>
+    public void Play(string animationId)
     {
-        _isLoaded = true;
-        UpdateAnimation();
+        ArgumentException.ThrowIfNullOrWhiteSpace(animationId);
+        var sequence = _preset?.GetSequence(animationId);
+        AnimationId = animationId;
+        _sequence = sequence;
+        _isCompleted = false;
+        _elapsedBeforeRun = TimeSpan.Zero;
+        _runStartedAt = CanRun ? Clock() : null;
+        Refresh();
     }
 
-    private void PixelArtCharacterControl_Unloaded(object sender, RoutedEventArgs e)
+    /// <summary>Removes the preset and exposes the load diagnostic instead of a fallback sprite.</summary>
+    public void ShowLoadError(string diagnostic)
     {
-        _isLoaded = false;
-        _animationTimer.Stop();
-        StopReactionAnimation();
-        _isBlinking = false;
-        ShowCurrentSprite();
+        Preset = null;
+        AutomationProperties.SetHelpText(this, diagnostic);
     }
 
-    private void AnimationTimer_Tick(object? sender, EventArgs e)
+    /// <summary>Recomputes the displayed frame; called by the timer and by tests driving <see cref="Clock"/>.</summary>
+    internal void Refresh()
     {
-        _isBlinking = !_isBlinking;
-        CharacterImage.Source = Sprites[(_state, _isBlinking)];
-        _animationTimer.Interval = _isBlinking
-            ? TimeSpan.FromMilliseconds(120)
-            : TimeSpan.FromSeconds(3.5);
-    }
-
-    private void ReactionAnimationTimer_Tick(object? sender, EventArgs e)
-    {
-        if (_reactionAnimationFrame >= ReactionScaleFactors.Length)
+        _frameTimer.Stop();
+        if (_sequence is null)
         {
-            StopReactionAnimation();
+            CharacterImage.Source = null;
+            FrameIndex = -1;
             return;
         }
 
-        SetCharacterScale(ReactionScaleFactors[_reactionAnimationFrame]);
-        _reactionAnimationFrame++;
-    }
-
-    private void UpdateAnimation()
-    {
-        _animationTimer.Stop();
-        _reactionAnimationTimer.Stop();
-        _isBlinking = false;
-        ShowCurrentSprite();
-
-        if (_isLoaded && !_isPaused)
+        var position = _sequence.Timeline.GetPosition(Elapsed);
+        FrameIndex = position.FrameIndex;
+        CharacterImage.Source = _sequence.Frames[position.FrameIndex];
+        if (position.IsCompleted)
         {
-            _animationTimer.Interval = TimeSpan.FromSeconds(3.5);
-            _animationTimer.Start();
+            Complete();
+            return;
+        }
 
-            if (_reactionAnimationFrame > 0)
-            {
-                _reactionAnimationTimer.Start();
-            }
+        if (_runStartedAt is not null && position.UntilNextFrame is { } untilNextFrame)
+        {
+            _frameTimer.Interval = untilNextFrame < TimeSpan.FromMilliseconds(1) ? TimeSpan.FromMilliseconds(1) : untilNextFrame;
+            _frameTimer.Start();
         }
     }
 
-    private void StartReactionAnimation()
+    private void Complete()
     {
-        _reactionAnimationFrame = 1;
-        SetCharacterScale(ReactionScaleFactors[0]);
-        _reactionAnimationTimer.Start();
-    }
+        _elapsedBeforeRun = Elapsed;
+        _runStartedAt = null;
+        _isCompleted = true;
+        var completedId = AnimationId;
+        AnimationCompleted?.Invoke(completedId);
 
-    private void StopReactionAnimation()
-    {
-        _reactionAnimationTimer.Stop();
-        _reactionAnimationFrame = 0;
-        SetCharacterScale(1.0);
-    }
-
-    private void SetCharacterScale(double scale)
-    {
-        CharacterScaleTransform.ScaleX = scale;
-        CharacterScaleTransform.ScaleY = scale;
-    }
-
-    private static bool IsReactionState(CompanionCharacterState state) =>
-        state is CompanionCharacterState.NeedsReview
-            or CompanionCharacterState.Difficult
-            or CompanionCharacterState.Correct
-            or CompanionCharacterState.Easy;
-
-    private void ShowCurrentSprite()
-    {
-        CharacterImage.Source = Sprites[(_state, false)];
-    }
-
-    private static IReadOnlyDictionary<(CompanionCharacterState State, bool Blink), BitmapSource> CreateSprites()
-    {
-        var sprites = new Dictionary<(CompanionCharacterState State, bool Blink), BitmapSource>();
-        foreach (var state in Enum.GetValues<CompanionCharacterState>())
+        // Default stable state of the storyboard; priority resolution between states belongs to BETA-US-029.
+        if (_isCompleted && AnimationId == completedId && completedId != AvatarStoryboard.Disappear)
         {
-            var rows = GetRows(state);
-            sprites.Add((state, false), CreateBitmap(rows));
+            Play(AvatarStoryboard.Idle);
+        }
+    }
 
-            var blinkingRows = (string[])rows.Clone();
-            blinkingRows[6] = ".NCCCCCCCCCCCCN.";
-            sprites.Add((state, true), CreateBitmap(blinkingRows));
+    private void SetLoaded(bool isLoaded)
+    {
+        _isLoaded = isLoaded;
+        UpdateRunState();
+    }
+
+    private void UpdateRunState()
+    {
+        if (CanRun)
+        {
+            _runStartedAt ??= Clock();
+        }
+        else if (_runStartedAt is not null)
+        {
+            _elapsedBeforeRun = Elapsed;
+            _runStartedAt = null;
         }
 
-        return sprites;
-    }
-
-    private static string[] GetRows(CompanionCharacterState state)
-    {
-        var mouth = state switch
-        {
-            CompanionCharacterState.Idle => "..NCCLLGGLLCCN..",
-            CompanionCharacterState.Question => "..NCCLLWWLLCCN..",
-            CompanionCharacterState.NeedsReview => "..NCCLLPPPPCCN..",
-            CompanionCharacterState.Difficult => "..NCCLLRRLLCCN..",
-            CompanionCharacterState.Correct => "..NCCLLLLLLCCN..",
-            CompanionCharacterState.Easy => "..NCCGGGGGGCCN..",
-            _ => throw new ArgumentOutOfRangeException(nameof(state), state, "État du personnage non pris en charge.")
-        };
-
-        var eyes = state switch
-        {
-            CompanionCharacterState.Question => ".NCCWWCCCCWWCCN.",
-            CompanionCharacterState.Difficult => ".NCCICCCCCCICCN.",
-            CompanionCharacterState.Easy => ".NCCGCCCCCCGCCN.",
-            _ => ".NCCWCCCCCCWCCN."
-        };
-
-        return
-        [
-            "................",
-            ".......G........",
-            ".......N........",
-            "....NNNNNNNN....",
-            "...NNCCCCCCNN...",
-            "..NCCCCCCCCCCN..",
-            eyes,
-            ".NCCCCCCCCCCCCN.",
-            ".NCCCCCCCCCCCCN.",
-            ".NCCCCCCCCCCCCN.",
-            mouth,
-            "..NCCCCCCCCCCN..",
-            "....NNNNNNNN....",
-            "...NN......NN...",
-            "..NN........NN..",
-            "..NN........NN.."
-        ];
-    }
-
-    private static BitmapSource CreateBitmap(IReadOnlyList<string> rows)
-    {
-        const int size = 16;
-        if (rows.Count != size || rows.Any(row => row.Length != size))
-        {
-            throw new InvalidOperationException("Les sprites du personnage doivent mesurer 16 × 16 pixels.");
-        }
-
-        var palette = new Dictionary<char, Color>
-        {
-            ['N'] = Color.FromRgb(24, 48, 78),
-            ['C'] = Color.FromRgb(54, 190, 205),
-            ['G'] = Color.FromRgb(255, 207, 83),
-            ['W'] = Color.FromRgb(255, 255, 255),
-            ['I'] = Color.FromRgb(24, 48, 78),
-            ['L'] = Color.FromRgb(160, 235, 236),
-            ['P'] = Color.FromRgb(239, 105, 130),
-            ['R'] = Color.FromRgb(255, 159, 87)
-        };
-        var pixels = new byte[size * size * 4];
-
-        for (var y = 0; y < size; y++)
-        {
-            for (var x = 0; x < size; x++)
-            {
-                var pixel = rows[y][x];
-                if (pixel == '.')
-                {
-                    continue;
-                }
-
-                if (!palette.TryGetValue(pixel, out var color))
-                {
-                    throw new InvalidOperationException($"Le sprite contient un pixel non reconnu : {pixel}.");
-                }
-
-                var offset = (y * size + x) * 4;
-                pixels[offset] = color.B;
-                pixels[offset + 1] = color.G;
-                pixels[offset + 2] = color.R;
-                pixels[offset + 3] = color.A;
-            }
-        }
-
-        var bitmap = BitmapSource.Create(
-            size,
-            size,
-            96,
-            96,
-            PixelFormats.Bgra32,
-            null,
-            pixels,
-            size * 4);
-        bitmap.Freeze();
-        return bitmap;
+        Refresh();
     }
 }

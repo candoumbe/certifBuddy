@@ -41,10 +41,10 @@ Les checklists découpent le travail en unités visées de 1 à 4 h ; il ne s’
 | [BETA-US-018](features/04-statistiques/BETA-US-018-syntheses-et-etats.md) | Statistiques | Conserver les indicateurs fiables et états vides | 2 — Medium | [ ] |
 | [BETA-US-019](features/05-assets-atelier/BETA-US-019-spike-atelier-wpf.md) | Assets avatar — Atelier ou repli local | Qualifier Atelier ou le repli local vers WPF | 1 — High | [x] |
 | [BETA-US-020](features/05-assets-atelier/BETA-US-020-storyboard-et-contrat.md) | Assets avatar — Atelier ou repli local | Valider trois concepts et le contrat des animations | 1 — High | [x] |
-| [BETA-US-021](features/05-assets-atelier/BETA-US-021-preset-un.md) | Assets avatar — Atelier ou repli local | Produire le premier preset complet | 2 — Medium | [ ] |
-| [BETA-US-022](features/05-assets-atelier/BETA-US-022-preset-deux.md) | Assets avatar — Atelier ou repli local | Produire le deuxième preset complet | 2 — Medium | [ ] |
-| [BETA-US-023](features/05-assets-atelier/BETA-US-023-preset-trois.md) | Assets avatar — Atelier ou repli local | Produire le troisième preset complet | 2 — Medium | [ ] |
-| [BETA-US-024](features/05-assets-atelier/BETA-US-024-lecteur-wpf.md) | Assets avatar — Atelier ou repli local | Lire les assets et animations locaux dans WPF | 1 — High | [ ] |
+| [BETA-US-021](features/05-assets-atelier/BETA-US-021-preset-un.md) | Assets avatar — Atelier ou repli local | Produire le premier preset complet | 2 — Medium | [x] |
+| [BETA-US-022](features/05-assets-atelier/BETA-US-022-preset-deux.md) | Assets avatar — Atelier ou repli local | Produire le deuxième preset complet | 2 — Medium | [x] |
+| [BETA-US-023](features/05-assets-atelier/BETA-US-023-preset-trois.md) | Assets avatar — Atelier ou repli local | Produire le troisième preset complet | 2 — Medium | [x] |
+| [BETA-US-024](features/05-assets-atelier/BETA-US-024-lecteur-wpf.md) | Assets avatar — Atelier ou repli local | Lire les assets et animations locaux dans WPF | 1 — High | [x] |
 | [BETA-US-025](features/06-interactions-avatar/BETA-US-025-masquage.md) | Interactions avatar | Masquer le compagnon sans arrêter les révisions | 1 — High | [x] |
 | [BETA-US-026](features/06-interactions-avatar/BETA-US-026-invitation-laterale.md) | Interactions avatar | Revenir par une invitation pour la série due | 1 — High | [ ] |
 | [BETA-US-027](features/06-interactions-avatar/BETA-US-027-demande-et-glisser.md) | Interactions avatar | Demander une question au clic sans casser le déplacement | 1 — High | [x] |
@@ -182,6 +182,8 @@ flowchart TD
 - **BETA-US-014** : vérifier les événements réels et préciser les conventions calendaires (bornes inclusives, semaine, périodes partielles) avant les graphes. Ne pas inventer un contrat que les spécifications ne fixent pas encore.
 - **BETA-US-019** : levé le 21/10/2026 — Atelier 0.2.0 sous WSL2 est qualifié vers WPF Windows (procédure dans [tools/avatar-assets](../../tools/avatar-assets/README.md)) ; le plan B par scripts est non applicable. Le porteur a aussi demandé une nouvelle mascotte : l’avatar alpha n’est pas conservé.
 - **BETA-US-020** : concepts, durées, boucles et déclencheurs des animations ont été approuvés par le porteur le 21/10/2026 ; la production des trois presets et l’inventaire de leurs sources restent suivis dans BETA-US-021/022/023.
+- **BETA-US-021/022/023** : trois presets (`preset-owl`, `preset-fox`, `preset-axolotl`) produits par Atelier depuis des kits de poses versionnés, régénérés hors réseau à l’identique et planches validées par le porteur le 21/10/2026 ([inventaire](../../assets/avatars/README.md)).
+- **BETA-US-024** : lecteur WPF des exports locaux livré le 21/10/2026 dans le contrôle compagnon existant ; `preset-owl` est affiché jusqu’à la sélection de BETA-US-028.
 - **BETA-US-032 / BETA-US-034** : les vérifications réelles de bureau Windows et la validation visuelle ne sont pas remplacées par un build ou un test unitaire.
 
 ## Surfaces existantes à examiner avant implémentation

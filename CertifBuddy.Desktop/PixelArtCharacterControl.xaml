@@ -5,16 +5,12 @@
              Focusable="False"
              IsHitTestVisible="False"
              Background="Transparent">
+    <!-- 32 × 32 logical pixels at 4 DIP each: pixels stay regular from 100 % to 200 % scaling (BETA-US-019). -->
     <Image x:Name="CharacterImage"
-           Width="112"
-           Height="112"
+           Width="128"
+           Height="128"
            Stretch="Fill"
            SnapsToDevicePixels="True"
            UseLayoutRounding="True"
-           RenderOptions.BitmapScalingMode="NearestNeighbor"
-           RenderTransformOrigin="0.5,0.5">
-        <Image.RenderTransform>
-            <ScaleTransform x:Name="CharacterScaleTransform" />
-        </Image.RenderTransform>
-    </Image>
+           RenderOptions.BitmapScalingMode="NearestNeighbor" />
 </UserControl>

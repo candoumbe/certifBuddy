@@ -36,8 +36,8 @@ public sealed class AvatarAssetsSpikeTests
         var animation = manifest.Animations.Single();
         Assert.AreEqual("idle", animation.Id);
         Assert.IsTrue(animation.Loop);
-        CollectionAssert.AreEqual(new[] { "idle/00.png", "idle/01.png" }, animation.Frames.Select(f => f.Path).ToArray());
-        CollectionAssert.AreEqual(new[] { 400, 150 }, animation.Frames.Select(f => f.DurationMs).ToArray());
+        CollectionAssert.AreEqual(new[] { "idle/00.png", "idle/01.png", "idle/02.png", "idle/03.png" }, animation.Frames.Select(f => f.Path).ToArray());
+        CollectionAssert.AreEqual(new[] { 400, 200, 400, 150 }, animation.Frames.Select(f => f.DurationMs).ToArray());
         CollectionAssert.AreEqual(
             new byte[] { 255, 0, 0, 255, 0, 0, 0, 0 },
             preset.Frames["idle/00.png"].Rgba[..8]);
@@ -127,7 +127,10 @@ public sealed class AvatarAssetsSpikeTests
         var durationChanged = Path.Combine(_testDirectory, "duration");
         AssetNormalizer.Write(preset, expected);
         AssetNormalizer.Write(preset, pixelChanged);
-        AssetNormalizer.Write(AssetNormalizer.Normalize(CreateSheet(secondDuration: 151), CreateSheetImage(), "demo", "r"), durationChanged);
+        AssetNormalizer.Write(preset, durationChanged);
+        var idle = preset.Manifest.Animations.Single();
+        var changedFrame = idle.Frames[1] with { DurationMs = 201 };
+        (preset.Manifest with { Animations = [idle with { Frames = [idle.Frames[0], changedFrame, .. idle.Frames.Skip(2)] }] }).Save(durationChanged);
         var changedPixels = (byte[])preset.Frames["idle/00.png"].Rgba.Clone();
         changedPixels[3] = 1;
         new RgbaImage(32, 32, changedPixels).SavePng(Path.Combine(pixelChanged, "idle", "00.png"));
@@ -168,24 +171,56 @@ public sealed class AvatarAssetsSpikeTests
         CollectionAssert.AreEqual(new[] { 3, 4 }, atScale3.PixelWidths.ToArray());
     }
 
-    private static AtelierSheet CreateSheet(int secondDuration = 150, string direction = "forward") =>
-        new(
-            new Dictionary<string, AtelierSheetFrame>
-            {
-                // Ordre volontairement inversé : l'ordre doit venir de l'index de timeline, pas du dictionnaire.
-                ["sheet 1"] = new(secondDuration, new AtelierRect(32, 0, 32, 32), Trimmed: false, Rotated: false),
-                ["sheet 0"] = new(400, new AtelierRect(0, 0, 32, 32), Trimmed: false, Rotated: false),
-            },
-            new AtelierSheetMeta("atelier", "0.2.0", "RGBA8888", "sheet.png", "1", [new AtelierFrameTag("idle", 0, 1, direction)]));
+    [TestMethod]
+    public void Normalize_DurationDifferentFromStoryboard_IsRejected()
+    {
+        var exception = Assert.ThrowsExactly<InvalidDataException>(
+            () => AssetNormalizer.Normalize(CreateSheet(secondDuration: 201), CreateSheetImage(), "demo", "r"));
+
+        StringAssert.Contains(exception.Message, "storyboard");
+    }
+
+    [TestMethod]
+    public void Normalize_LoopComesFromTheApprovedStoryboard()
+    {
+        var sheet = CreateSheet(name: "request", durations: [100, 100, 180, 300]);
+
+        var animation = AssetNormalizer.Normalize(sheet, CreateSheetImage(), "demo", "r").Manifest.Animations.Single();
+
+        Assert.AreEqual("request", animation.Id);
+        Assert.IsFalse(animation.Loop);
+    }
+
+    [TestMethod]
+    public void Normalize_UnknownOrIncompleteAnimations_AreRejected()
+    {
+        Assert.ThrowsExactly<InvalidDataException>(() => AssetNormalizer.Normalize(CreateSheet(name: "dance"), CreateSheetImage(), "demo", "r"));
+        Assert.ThrowsExactly<InvalidDataException>(() => AssetNormalizer.Normalize(CreateSheet(), CreateSheetImage(), "demo", "r", requireComplete: true));
+    }
+
+    private static AtelierSheet CreateSheet(int secondDuration = 200, string direction = "forward", string name = "idle", int[]? durations = null)
+    {
+        durations ??= [400, secondDuration, 400, 150];
+        var frames = new Dictionary<string, AtelierSheetFrame>();
+        // Ordre volontairement inversé : l'ordre doit venir de l'index de timeline, pas du dictionnaire.
+        for (var index = durations.Length - 1; index >= 0; index--)
+        {
+            frames[$"sheet {index}"] = new(durations[index], new AtelierRect(index * 32, 0, 32, 32), Trimmed: false, Rotated: false);
+        }
+
+        return new(frames, new AtelierSheetMeta("atelier", "0.2.0", "RGBA8888", "sheet.png", "1", [new AtelierFrameTag(name, 0, durations.Length - 1, direction)]));
+    }
 
     private static RgbaImage CreateSheetImage()
     {
-        var pixels = new byte[64 * 32 * 4];
-        SetPixel(pixels, 64, 0, 0, [255, 0, 0, 255]);
-        SetPixel(pixels, 64, 1, 0, [0, 0, 0, 0]);
-        SetPixel(pixels, 64, 32, 0, [0, 0, 255, 96]);
-        SetPixel(pixels, 64, 33, 0, [0, 255, 0, 255]);
-        return new RgbaImage(64, 32, pixels);
+        var pixels = new byte[128 * 32 * 4];
+        SetPixel(pixels, 128, 0, 0, [255, 0, 0, 255]);
+        SetPixel(pixels, 128, 1, 0, [0, 0, 0, 0]);
+        SetPixel(pixels, 128, 32, 0, [0, 0, 255, 96]);
+        SetPixel(pixels, 128, 33, 0, [0, 255, 0, 255]);
+        SetPixel(pixels, 128, 64, 0, [9, 9, 9, 255]);
+        SetPixel(pixels, 128, 96, 0, [7, 7, 7, 255]);
+        return new RgbaImage(128, 32, pixels);
     }
 
     private static void SetPixel(byte[] pixels, int width, int x, int y, byte[] rgba) =>
