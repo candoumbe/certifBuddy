@@ -16,6 +16,7 @@ public partial class CompanionWindow : Window
     private static readonly NormalizedPosition DefaultPosition = new(0.95, 0.9);
 
     private readonly CompanionWanderer _wanderer = new(new Random());
+    private readonly CompanionAnimationStateMachine _animationStateMachine = new();
     private readonly DispatcherTimer _motionTimer = new(DispatcherPriority.Render)
     {
         Interval = TimeSpan.FromMilliseconds(40)
@@ -41,6 +42,9 @@ public partial class CompanionWindow : Window
             : null;
         InitializeComponent();
         _motionTimer.Tick += MotionTimer_Tick;
+        _animationStateMachine.AnimationRequested += CompanionAnimationStateMachine_AnimationRequested;
+        _animationStateMachine.CompanionHidden += CompanionAnimationStateMachine_CompanionHidden;
+        Character.AnimationCompleted += _animationStateMachine.AnimationCompleted;
         IsVisibleChanged += (_, _) => UpdateMotion();
         SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
     }
@@ -68,6 +72,7 @@ public partial class CompanionWindow : Window
         set
         {
             _isAssistantActive = value;
+            _animationStateMachine.SetPaused(!value);
             UpdateMotion();
         }
     }
@@ -78,8 +83,14 @@ public partial class CompanionWindow : Window
         set
         {
             _isQuestionDisplayed = value;
+            _animationStateMachine.SetQuestionDisplayed(value);
             UpdateMotion();
         }
+    }
+
+    public bool IsInvitationDisplayed
+    {
+        set => _animationStateMachine.SetInvitationDisplayed(value);
     }
 
     public void SetCompanionVisible(bool isVisible)
@@ -93,12 +104,23 @@ public partial class CompanionWindow : Window
         {
             Show();
         }
-        else if (!isVisible && IsVisible)
+
+        if (isVisible)
         {
-            Hide();
+            _animationStateMachine.SetVisible(true);
+        }
+        else if (IsVisible)
+        {
+            _animationStateMachine.SetVisible(false);
         }
 
         UpdateMotion();
+    }
+
+    public void SetCharacterState(CompanionCharacterState state)
+    {
+        Character.UpdateStateWithoutPlayback(state);
+        _animationStateMachine.SetReviewState(state);
     }
 
     /// <summary>Gets whether the companion is currently moving on its own.</summary>
@@ -250,7 +272,6 @@ public partial class CompanionWindow : Window
                 _isAssistantActive,
                 _isQuestionDisplayed,
                 _isPointerPressed || _isDragging);
-        Character.IsPaused = !_isAssistantActive || _isQuestionDisplayed || _isClosed;
         if (canWander == _motionTimer.IsEnabled)
         {
             return;
@@ -264,6 +285,7 @@ public partial class CompanionWindow : Window
         else
         {
             _motionTimer.Stop();
+            _animationStateMachine.SetMoving(false);
         }
     }
 
@@ -272,7 +294,27 @@ public partial class CompanionWindow : Window
         var now = DateTimeOffset.UtcNow;
         var elapsed = now - _lastMotionTick;
         _lastMotionTick = now;
-        MoveTo(_wanderer.Advance(Bounds.TopLeft, WorkArea, CompanionSize, elapsed));
+        var currentPosition = Bounds.TopLeft;
+        var nextPosition = _wanderer.Advance(currentPosition, WorkArea, CompanionSize, elapsed);
+        _animationStateMachine.SetMoving(nextPosition != currentPosition);
+        MoveTo(nextPosition);
+    }
+
+    private void CompanionAnimationStateMachine_AnimationRequested(string animationId)
+    {
+        Character.Play(animationId);
+        if (Character.Preset is null)
+        {
+            _animationStateMachine.AnimationCompleted(animationId);
+        }
+    }
+
+    private void CompanionAnimationStateMachine_CompanionHidden()
+    {
+        if (!_isClosed && IsVisible)
+        {
+            Hide();
+        }
     }
 
     private void MoveTo(ScreenPoint topLeft)
@@ -324,6 +366,9 @@ public partial class CompanionWindow : Window
         _isClosed = true;
         _motionTimer.Stop();
         Character.IsPaused = true;
+        Character.AnimationCompleted -= _animationStateMachine.AnimationCompleted;
+        _animationStateMachine.AnimationRequested -= CompanionAnimationStateMachine_AnimationRequested;
+        _animationStateMachine.CompanionHidden -= CompanionAnimationStateMachine_CompanionHidden;
         SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
         _source?.RemoveHook(ConstrainMoveHook);
     }

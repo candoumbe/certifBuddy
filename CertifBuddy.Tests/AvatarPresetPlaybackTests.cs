@@ -6,6 +6,7 @@ using System.Windows.Threading;
 using CertifBuddy.AvatarAssets;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
+using CertifBuddy.Infrastructure;
 
 namespace CertifBuddy.Tests;
 
@@ -148,6 +149,127 @@ public sealed class AvatarPresetPlaybackTests
     }
 
     [STATestMethod]
+    public void Control_RealStateTransitions_PlayTheApprovedStoryboardForEveryPreset()
+    {
+        RunWithShownControl((control, window) =>
+        {
+            var stateMachine = new CompanionAnimationStateMachine();
+            stateMachine.AnimationRequested += control.Play;
+            stateMachine.CompanionHidden += window.Hide;
+            control.AnimationCompleted += stateMachine.AnimationCompleted;
+            stateMachine.SetPaused(true);
+
+            foreach (var presetId in AvatarStoryboard.PresetIds)
+            {
+                control.Preset = AvatarPresetLoader.Load(presetId);
+                if (!window.IsVisible)
+                {
+                    window.Show();
+                }
+
+                stateMachine.SetVisible(true);
+                AssertAnimation(control, AvatarStoryboard.Appear);
+                Advance(control, 320);
+                AssertAnimation(control, AvatarStoryboard.Sleep);
+
+                stateMachine.SetPaused(false);
+                AssertAnimation(control, AvatarStoryboard.Idle);
+                stateMachine.SetMoving(true);
+                AssertAnimation(control, AvatarStoryboard.Move);
+
+                stateMachine.SetInvitationDisplayed(true);
+                AssertAnimation(control, AvatarStoryboard.Request);
+                Advance(control, 680);
+                AssertAnimation(control, AvatarStoryboard.Move);
+                stateMachine.SetInvitationDisplayed(false);
+                stateMachine.SetMoving(false);
+                AssertAnimation(control, AvatarStoryboard.Idle);
+
+                stateMachine.SetQuestionDisplayed(true);
+                AssertAnimation(control, AvatarStoryboard.Request);
+                Advance(control, 680);
+                AssertAnimation(control, AvatarStoryboard.Idle);
+                stateMachine.SetQuestionDisplayed(false);
+                stateMachine.SetQuestionDisplayed(true);
+                AssertAnimation(control, AvatarStoryboard.Request);
+                Advance(control, 680);
+                AssertAnimation(control, AvatarStoryboard.Idle);
+                stateMachine.SetQuestionDisplayed(false);
+
+                stateMachine.SetReviewState(CompanionCharacterState.NeedsReview);
+                AssertAnimation(control, AvatarStoryboard.Think);
+                Advance(control, 900);
+                AssertAnimation(control, AvatarStoryboard.Idle);
+
+                stateMachine.SetReviewState(CompanionCharacterState.Correct);
+                AssertAnimation(control, AvatarStoryboard.Celebrate);
+                Advance(control, 720);
+                AssertAnimation(control, AvatarStoryboard.Idle);
+
+                stateMachine.SetPaused(true);
+                AssertAnimation(control, AvatarStoryboard.Sleep);
+                stateMachine.SetVisible(false);
+                AssertAnimation(control, AvatarStoryboard.Disappear);
+                Advance(control, 300);
+
+                Assert.IsFalse(window.IsVisible);
+                Assert.IsFalse(control.IsAnimationTimerRunning);
+            }
+        });
+    }
+
+    [STATestMethod]
+    public void Control_AnimatedReview_LeavesHistoryAndScheduleEqualToUnanimatedReview()
+    {
+        var now = new DateTimeOffset(2026, 10, 22, 9, 0, 0, TimeSpan.Zero);
+        var packageId = Guid.NewGuid().ToString("D");
+        var cardId = Guid.NewGuid().ToString("D");
+        var package = new PackageRecord(packageId, "Package", now, now);
+        var card = new CardRecord(cardId, packageId, 0, "Question", "Answer", null, "en", now, []);
+        var unanimatedStore = CreateReviewStore("unanimated.db", package, card, now);
+        var animatedStore = CreateReviewStore("animated.db", package, card, now);
+        var unanimatedReview = unanimatedStore.StartReview(cardId, now);
+        var animatedReview = animatedStore.StartReview(cardId, now);
+
+        var expectedReview = unanimatedStore.CompleteReview(
+            unanimatedReview.Id,
+            now.AddMinutes(1),
+            ReviewOutcome.Good);
+        var expectedState = unanimatedStore.GetReviewState(cardId);
+
+        RunWithShownControl((control, window) =>
+        {
+            var animationStateMachine = new CompanionAnimationStateMachine();
+            var characterStateMachine = new CompanionCharacterStateMachine();
+            animationStateMachine.AnimationRequested += control.Play;
+            animationStateMachine.CompanionHidden += window.Hide;
+            control.AnimationCompleted += animationStateMachine.AnimationCompleted;
+            characterStateMachine.StateChanged += animationStateMachine.SetReviewState;
+
+            animationStateMachine.SetVisible(true);
+            Advance(control, 320);
+            characterStateMachine.BeginQuestion("solicitation-1");
+            animationStateMachine.SetQuestionDisplayed(true);
+            Advance(control, 680);
+
+            var actualReview = animatedStore.CompleteReview(
+                animatedReview.Id,
+                now.AddMinutes(1),
+                ReviewOutcome.Good);
+            animationStateMachine.SetQuestionDisplayed(false);
+            characterStateMachine.CompleteSolicitation("solicitation-1", actualReview.Outcome);
+            Advance(control, 720);
+
+            AssertAnimation(control, AvatarStoryboard.Idle);
+            Assert.AreEqual(expectedReview with { Id = actualReview.Id }, actualReview);
+            Assert.AreEqual(expectedState, animatedStore.GetReviewState(cardId));
+            Assert.AreEqual(
+                unanimatedStore.GetReviewEvents(packageId).Single() with { Id = actualReview.Id },
+                animatedStore.GetReviewEvents(packageId).Single());
+        });
+    }
+
+    [STATestMethod]
     public void Control_Disappear_HoldsItsLastFrameWithoutResidualTimer()
     {
         RunWithShownControl(control =>
@@ -262,6 +384,22 @@ public sealed class AvatarPresetPlaybackTests
     {
         _now += TimeSpan.FromMilliseconds(milliseconds);
         control.Refresh();
+    }
+
+    private static void AssertAnimation(PixelArtCharacterControl control, string expected) =>
+        Assert.AreEqual(expected, control.AnimationId);
+
+    private LocalStore CreateReviewStore(
+        string fileName,
+        PackageRecord package,
+        CardRecord card,
+        DateTimeOffset importedAt)
+    {
+        var database = new LocalDatabase(Path.Combine(_testDirectory, fileName));
+        database.Initialize();
+        var store = new LocalStore(database);
+        store.CreatePackage(package, [card], importedAt);
+        return store;
     }
 
     private static void Pump()

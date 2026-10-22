@@ -66,6 +66,8 @@ public partial class PixelArtCharacterControl : UserControl
         }
     }
 
+    internal void UpdateStateWithoutPlayback(CompanionCharacterState state) => _state = state;
+
     public bool IsPaused
     {
         get => _isPaused;
@@ -151,7 +153,7 @@ public partial class PixelArtCharacterControl : UserControl
         var completedId = AnimationId;
         AnimationCompleted?.Invoke(completedId);
 
-        // Default stable state of the storyboard; priority resolution between states belongs to BETA-US-029.
+        // Preserve standalone control behavior when no coordinator replaces the completed sequence.
         if (_isCompleted && AnimationId == completedId && completedId != AvatarStoryboard.Disappear)
         {
             Play(AvatarStoryboard.Idle);

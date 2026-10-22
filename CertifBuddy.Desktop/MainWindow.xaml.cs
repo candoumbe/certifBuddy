@@ -53,7 +53,7 @@ public partial class MainWindow : Window
         _companionWindow.PositionCommitted += CompanionWindow_PositionCommitted;
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
         _companionWindow.ClickRequested += CompanionWindow_ClickRequested;
-        _characterStateMachine.StateChanged += state => _companionWindow.CharacterControl.State = state;
+        _characterStateMachine.StateChanged += _companionWindow.SetCharacterState;
         _avatarLoadError = LoadCompanionAvatar();
         _companionDisplayStateMachine.StateChanged += CompanionDisplayStateMachine_StateChanged;
         ContentRendered += MainWindow_ContentRendered;
@@ -373,6 +373,7 @@ public partial class MainWindow : Window
 
     private void CompanionDisplayStateMachine_StateChanged(CompanionDisplayState state)
     {
+        _companionWindow.IsInvitationDisplayed = _companionDisplayStateMachine.IsInvitationDisplayed;
         _companionWindow.SetCompanionVisible(!_companionDisplayStateMachine.IsHidden);
         if (state == CompanionDisplayState.Invitation)
         {

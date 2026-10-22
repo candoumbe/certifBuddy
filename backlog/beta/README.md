@@ -49,7 +49,7 @@ Les checklists découpent le travail en unités visées de 1 à 4 h ; il ne s’
 | [BETA-US-026](features/06-interactions-avatar/BETA-US-026-invitation-laterale.md) | Interactions avatar | Revenir par une invitation pour la série due | 1 — High | [x] |
 | [BETA-US-027](features/06-interactions-avatar/BETA-US-027-demande-et-glisser.md) | Interactions avatar | Demander une question au clic sans casser le déplacement | 1 — High | [x] |
 | [BETA-US-028](features/06-interactions-avatar/BETA-US-028-page-avatar.md) | Interactions avatar | Prévisualiser et sélectionner un des trois avatars | 2 — Medium | [ ] |
-| [BETA-US-029](features/06-interactions-avatar/BETA-US-029-transitions-animees.md) | Interactions avatar | Jouer les animations selon l’état réel | 2 — Medium | [ ] |
+| [BETA-US-029](features/06-interactions-avatar/BETA-US-029-transitions-animees.md) | Interactions avatar | Jouer les animations selon l’état réel | 2 — Medium | [x] |
 | [BETA-US-030](features/07-validation-et-livraison/BETA-US-030-localisation.md) | Validation et livraison | Finaliser les parcours en français et en anglais | 2 — Medium | [ ] |
 | [BETA-US-031](features/07-validation-et-livraison/BETA-US-031-accessibilite.md) | Validation et livraison | Valider clavier, focus et contrastes | 2 — Medium | [ ] |
 | [BETA-US-032](features/07-validation-et-livraison/BETA-US-032-recette-overlay.md) | Validation et livraison | Vérifier le compagnon sur le bureau Windows | 1 — High | [ ] |
