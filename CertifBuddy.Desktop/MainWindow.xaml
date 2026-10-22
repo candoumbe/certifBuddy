@@ -136,6 +136,14 @@
                                Text="{DynamicResource AssistantStopped}"
                                Style="{StaticResource SecondaryTextStyle}"
                                TextWrapping="Wrap" />
+                    <TextBlock x:Name="ActivePackageStatus"
+                               Margin="0,8,0,0"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               TextWrapping="Wrap" />
+                    <TextBlock x:Name="NextSeriesStatus"
+                               Margin="0,8,0,0"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               TextWrapping="Wrap" />
                     <TextBlock Margin="0,20,0,8"
                                Text="{DynamicResource QuestionsPerSeries}"
                                Foreground="#526078"

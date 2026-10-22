@@ -135,6 +135,7 @@ public partial class MainWindow : Window
             });
             _assistantSession.SetInterval(TimeSpan.FromMinutes(intervalMinutes));
             _assistantSession.SetQuestionsPerSeries(questionsPerSeries);
+            RefreshAssistantControls();
         }
         catch (LocalStorageException exception)
         {
@@ -659,17 +660,18 @@ public partial class MainWindow : Window
                             && summary.CardCount > 0)))
             {
                 MessageBox.Show(
-                    Text("NoActivePackage"),
+                    Text("SelectPackageForReview"),
                     Text("ActivationFailed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
+                RefreshAssistantControls();
                 return;
             }
 
             _localStore.SaveSettings(settings with { AssistantEnabled = isActive });
             if (isActive)
             {
-                _assistantSession.Start();
+                _assistantSession.StartImmediately();
                 _reviewTimer.Start();
             }
             else
@@ -689,6 +691,7 @@ public partial class MainWindow : Window
 
     private void ReviewTimer_Tick(object? sender, EventArgs e)
     {
+        RefreshAssistantControls();
         if (_assistantSession.CanPresent)
         {
             PresentNextReviewCard(showNoCardMessage: false);
@@ -809,10 +812,11 @@ public partial class MainWindow : Window
                 manual || !_assistantSession.IsSeriesActive ? null : _presentedCardIds);
             if (cardId is null)
             {
-                if (!manual && _assistantSession.IsSeriesActive)
+                if (!manual)
                 {
                     _assistantSession.EndSeries();
                     _presentedCardIds.Clear();
+                    RefreshAssistantControls();
                 }
 
                 if (showNoCardMessage)
@@ -998,15 +1002,58 @@ public partial class MainWindow : Window
 
     private void RefreshAssistantControls()
     {
+        var hasUsablePackage = SelectedPackage is { CardCount: > 0 };
+        ActivePackageStatus.Text = SelectedPackage is { } selectedPackage
+            ? UiText.Format("ActivePackageStatus", _uiLanguage, selectedPackage.Package.Name)
+            : Text("NoActivePackageStatus");
         _companionWindow.IsAssistantActive = _assistantSession.IsActive;
         _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         AssistantStatus.Text = _assistantSession.IsActive
             ? Text("AssistantStarted")
             : Text("AssistantStopped");
-        StartButton.IsEnabled = !_assistantSession.IsActive;
+        NextSeriesStatus.Text = GetNextSeriesStatus(hasUsablePackage);
+        StartButton.IsEnabled = !_assistantSession.IsActive && hasUsablePackage;
         PauseButton.IsEnabled = _assistantSession.IsActive;
-        PresentReviewButton.IsEnabled = _assistantSession.CanPresentManually;
+        PresentReviewButton.IsEnabled = hasUsablePackage && _assistantSession.CanPresentManually;
         RefreshCompanionVisibilityButton();
+    }
+
+    private string GetNextSeriesStatus(bool hasUsablePackage)
+    {
+        if (!hasUsablePackage)
+        {
+            return Text("SelectPackageForReview");
+        }
+
+        if (!_assistantSession.IsActive)
+        {
+            return Text("NextSeriesWhenStopped");
+        }
+
+        if (_activePromptWindow is { IsClosing: false })
+        {
+            return _assistantSession.IsSeriesActive
+                ? UiText.Format(
+                    "SeriesInProgress",
+                    _uiLanguage,
+                    _assistantSession.QuestionsPresentedInSeries + 1,
+                    _assistantSession.SeriesTarget)
+                : Text("ManualReviewInProgress");
+        }
+
+        if (_assistantSession.IsSeriesActive)
+        {
+            return Text("NextSeriesQuestionAvailable");
+        }
+
+        return _assistantSession.CanPresent
+            ? Text("NextSeriesAvailable")
+            : UiText.Format(
+                "NextSeriesScheduled",
+                _uiLanguage,
+                _assistantSession.NextPresentationAt.ToLocalTime().ToString(
+                    "g",
+                    CultureInfo.CurrentCulture));
     }
 
     private void RefreshCompanionVisibilityButton()
@@ -1072,6 +1119,8 @@ public partial class MainWindow : Window
         {
             _isRefreshingPackages = false;
         }
+
+        RefreshAssistantControls();
     }
 
     private void RefreshStatistics()

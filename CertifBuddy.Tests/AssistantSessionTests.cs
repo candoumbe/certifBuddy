@@ -67,6 +67,7 @@ public sealed class AssistantSessionTests
         session.Start();
 
         Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        Assert.AreEqual(3L, session.SeriesTarget);
         session.CompletePresentation(hasMoreEligibleCards: true);
         Assert.IsTrue(session.IsSeriesActive);
         Assert.IsTrue(session.CanPresent);
@@ -165,6 +166,18 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
+    public void EndSeries_WithoutEligibleCardsDefersTheNextAttemptForTheConfiguredInterval()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+        session.Start();
+
+        session.EndSeries();
+
+        Assert.IsFalse(session.CanPresent);
+        Assert.AreEqual(InitialTime + TimeSpan.FromMinutes(10), session.NextPresentationAt);
+    }
+
+    [TestMethod]
     public void PauseAndRestart_CancelsTheCurrentSeriesAndWaitsAFullInterval()
     {
         var timeProvider = new FakeTimeProvider(InitialTime);
@@ -182,6 +195,47 @@ public sealed class AssistantSessionTests
 
         timeProvider.Advance(TimeSpan.FromMinutes(10));
         Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void StartImmediately_AfterPauseAllowsAnEligibleSeriesWithoutWaiting()
+    {
+        var timeProvider = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: timeProvider,
+            questionsPerSeries: 3);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        session.Pause();
+        timeProvider.Advance(TimeSpan.FromMinutes(1));
+
+        session.StartImmediately();
+
+        Assert.IsTrue(session.IsActive);
+        Assert.IsTrue(session.CanPresent);
+        Assert.AreEqual(InitialTime + TimeSpan.FromMinutes(1), session.NextPresentationAt);
+    }
+
+    [TestMethod]
+    public void Pause_DuringOpenQuestionCancelsSeriesAndAllowsSingleNoResultCompletion()
+    {
+        var session = new AssistantSession(
+            timeProvider: new FakeTimeProvider(InitialTime),
+            questionsPerSeries: 3);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+
+        session.Pause();
+
+        Assert.IsFalse(session.IsActive);
+        Assert.IsFalse(session.IsSeriesActive);
+        session.CompletePresentation(ReviewOutcome.NoResult, hasMoreEligibleCards: true);
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.ThrowsExactly<InvalidOperationException>(
+            () => session.CompletePresentation(ReviewOutcome.NoResult, hasMoreEligibleCards: true));
     }
 
     [TestMethod]

@@ -37,10 +37,14 @@ public sealed class AssistantSession
 
     public bool IsSeriesActive => _isSeriesActive;
 
+    public long SeriesTarget => _seriesTarget;
+
     public bool IsManualPresentationInProgress =>
         _isPresentationInProgress && _isManualPresentation;
 
     public long QuestionsPresentedInSeries => _questionsPresentedInSeries;
+
+    public DateTimeOffset NextPresentationAt => _nextPresentationAt;
 
     public bool WillEndSeriesAfterCurrentPresentation =>
         !_isSeriesActive
@@ -56,6 +60,18 @@ public sealed class AssistantSession
         _isEnabled = true;
         _nextPresentationAt = _timeProvider.GetUtcNow()
             + (_hasStarted ? _interval : TimeSpan.Zero);
+        _hasStarted = true;
+    }
+
+    public void StartImmediately()
+    {
+        if (_isClosed || _isEnabled)
+        {
+            return;
+        }
+
+        _isEnabled = true;
+        _nextPresentationAt = _timeProvider.GetUtcNow();
         _hasStarted = true;
     }
 
@@ -162,7 +178,7 @@ public sealed class AssistantSession
 
     public void EndSeries()
     {
-        if (!_isSeriesActive)
+        if (_isClosed)
         {
             return;
         }
