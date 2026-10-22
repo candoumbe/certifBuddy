@@ -67,6 +67,17 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void StatisticsStates_DistinguishEmptyDataFromStorageFailure()
+    {
+        foreach (var language in new[] { "fr", "en" })
+        {
+            Assert.AreNotEqual(
+                UiText.Get("StatisticsNoTimelineData", language),
+                UiText.Get("StatisticsNotLoaded", language));
+        }
+    }
+
+    [TestMethod]
     public void Catalog_DoesNotPromiseEncryptionBackupSynchronizationOrSecurity()
     {
         var forbiddenClaims = new System.Text.RegularExpressions.Regex(

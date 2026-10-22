@@ -765,6 +765,62 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void GetReviewTimelineStatistics_ReturnsEmptyPeriodsForDeletedPackage()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var filter = new ReviewTimelineFilter(
+            package.Id,
+            new DateOnly(2026, 10, 19),
+            new DateOnly(2026, 10, 19));
+
+        Assert.IsTrue(_store.DeletePackage(package.Id));
+
+        var result = _store.GetReviewTimelineStatistics(
+            filter.PackageId,
+            filter.StartDate,
+            filter.EndDate,
+            TimeZoneInfo.Utc);
+
+        var period = Assert.ContainsSingle(result.Periods);
+        Assert.AreEqual(0, period.Presented);
+        Assert.AreEqual(0, period.Again);
+        Assert.AreEqual(0, period.Hard);
+        Assert.AreEqual(0, period.Good);
+        Assert.AreEqual(0, period.Easy);
+        Assert.AreEqual(0, period.Passed);
+        Assert.AreEqual(0, period.NoResult);
+        Assert.AreEqual(0, period.InProgress);
+    }
+
+    [TestMethod]
+    public void GetReviewTimelineStatistics_DoesNotChangeActiveReviewPackage()
+    {
+        var (activePackage, activeCards) = CreatePackageData(cardCount: 1);
+        var (filteredPackage, filteredCards) = CreatePackageData(cardCount: 1);
+        var shownAt = Utc(2026, 10, 19, 9);
+        _store.CreatePackage(activePackage, activeCards, shownAt);
+        _store.CreatePackage(filteredPackage, filteredCards, shownAt);
+        _store.SaveSettings(AppSettings.Default with { ActivePackageId = activePackage.Id });
+
+        var review = _store.StartReview(filteredCards[0].Id, shownAt);
+        _store.CompleteReview(review.Id, shownAt.AddMinutes(1), ReviewOutcome.Good);
+        var filter = new ReviewTimelineFilter(
+            filteredPackage.Id,
+            new DateOnly(2026, 10, 19),
+            new DateOnly(2026, 10, 19));
+
+        var result = _store.GetReviewTimelineStatistics(
+            filter.PackageId,
+            filter.StartDate,
+            filter.EndDate,
+            TimeZoneInfo.Utc);
+
+        Assert.AreEqual(1, Assert.ContainsSingle(result.Periods).Good);
+        Assert.AreEqual(activePackage.Id, _store.GetSettings().ActivePackageId);
+    }
+
+    [TestMethod]
     public void GetReviewStatistics_ReturnsExactPackageEventCountsAndReviewStates()
     {
         var now = Utc(2026, 10, 19, 10);

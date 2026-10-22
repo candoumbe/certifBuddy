@@ -35,7 +35,7 @@ Les checklists découpent le travail en unités visées de 1 à 4 h ; il ne s’
 | [BETA-US-012](features/03-paquets-et-cartes/BETA-US-012-edition-carte.md) | Paquets et cartes | Modifier une carte sans perdre sa progression | 1 — High | [ ] |
 | [BETA-US-013](features/03-paquets-et-cartes/BETA-US-013-suppression-carte.md) | Paquets et cartes | Supprimer une carte et son historique après confirmation | 1 — High | [ ] |
 | [BETA-US-014](features/04-statistiques/BETA-US-014-agregats-temporels.md) | Statistiques | Calculer des agrégats temporels exacts | 1 — High | [ ] |
-| [BETA-US-015](features/04-statistiques/BETA-US-015-filtres-et-periode.md) | Statistiques | Choisir le paquet et la période des graphiques | 1 — High | [ ] |
+| [BETA-US-015](features/04-statistiques/BETA-US-015-filtres-et-periode.md) | Statistiques | Choisir le paquet et la période des graphiques | 1 — High | [x] |
 | [BETA-US-016](features/04-statistiques/BETA-US-016-graphique-evolution.md) | Statistiques | Visualiser les questions présentées dans le temps | 2 — Medium | [ ] |
 | [BETA-US-017](features/04-statistiques/BETA-US-017-graphique-evaluations.md) | Statistiques | Visualiser la répartition des autoévaluations | 2 — Medium | [ ] |
 | [BETA-US-018](features/04-statistiques/BETA-US-018-syntheses-et-etats.md) | Statistiques | Conserver les indicateurs fiables et états vides | 2 — Medium | [ ] |

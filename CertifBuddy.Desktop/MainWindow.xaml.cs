@@ -25,6 +25,7 @@ public partial class MainWindow : Window
     private bool _isSystemLocked;
     private bool _isSystemSuspended;
     private bool _isClosed;
+    private bool _isRefreshingStatisticsFilters;
     private ReviewPromptWindow? _activePromptWindow;
     private string _uiLanguage;
     private string? _activePackageId;
@@ -40,6 +41,7 @@ public partial class MainWindow : Window
         _uiLanguage = settings.UiLanguage;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
+        InitializeStatisticsFilters();
         UpdateNavigation(_currentPage);
         _companionWindow = new CompanionWindow(
             settings.MonitorDeviceId,
@@ -185,7 +187,50 @@ public partial class MainWindow : Window
     {
         _currentPage = page;
         UpdateNavigation(page);
+        if (page == MainPage.Statistics)
+        {
+            RefreshStatisticsTimeline();
+        }
     }
+
+    private void InitializeStatisticsFilters()
+    {
+        var filter = ReviewTimelineFilter.ForLastThirtyDays(
+            DateOnly.FromDateTime(DateTime.Now));
+        _isRefreshingStatisticsFilters = true;
+        try
+        {
+            StatisticsStartDatePicker.SelectedDate = filter.StartDate.ToDateTime(TimeOnly.MinValue);
+            StatisticsEndDatePicker.SelectedDate = filter.EndDate.ToDateTime(TimeOnly.MinValue);
+        }
+        finally
+        {
+            _isRefreshingStatisticsFilters = false;
+        }
+    }
+
+    private void StatisticsPackageComboBox_SelectionChanged(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (!_isRefreshingStatisticsFilters)
+        {
+            RefreshStatisticsTimeline();
+        }
+    }
+
+    private void StatisticsDatePicker_SelectedDateChanged(
+        object? sender,
+        RoutedEventArgs e)
+    {
+        if (!_isRefreshingStatisticsFilters)
+        {
+            RefreshStatisticsTimeline();
+        }
+    }
+
+    private void ApplyStatisticsFilters_Click(object sender, RoutedEventArgs e) =>
+        RefreshStatisticsTimeline();
 
     private void UpdateNavigation(MainPage page)
     {
@@ -262,6 +307,12 @@ public partial class MainWindow : Window
         PlaceholderPageContent.Visibility = page is MainPage.Statistics or MainPage.Avatar
             ? Visibility.Visible
             : Visibility.Collapsed;
+        StatisticsPageContent.Visibility = page == MainPage.Statistics
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        PlaceholderPageContent.Visibility = page is MainPage.Home or MainPage.Statistics
+            ? Visibility.Collapsed
+            : Visibility.Visible;
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)
@@ -971,6 +1022,8 @@ public partial class MainWindow : Window
             RefreshPackageCards(null);
             PackageStatisticsText.Text = Text("StatisticsNotLoaded");
             GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
+            ClearStatisticsTimeline();
+            StatisticsTimelineErrorState.Visibility = Visibility.Visible;
         }
         finally
         {
@@ -998,6 +1051,101 @@ public partial class MainWindow : Window
             GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
             ShowPackageStorageError("StatisticsNotLoaded", exception);
         }
+
+        RefreshStatisticsTimeline();
+    }
+
+    private void RefreshStatisticsPackageOptions(
+        IReadOnlyList<PackageSummary> summaries)
+    {
+        var selectedPackageId = SelectedStatisticsPackage?.PackageId;
+        var options = new List<StatisticsPackageOption>
+        {
+            new(null, Text("StatisticsGlobalScope"))
+        };
+        options.AddRange(summaries.Select(summary =>
+            new StatisticsPackageOption(summary.Package.Id, summary.Package.Name)));
+
+        _isRefreshingStatisticsFilters = true;
+        try
+        {
+            StatisticsPackageComboBox.ItemsSource = options;
+            StatisticsPackageComboBox.SelectedItem = options.FirstOrDefault(
+                option => option.PackageId == selectedPackageId) ?? options[0];
+        }
+        finally
+        {
+            _isRefreshingStatisticsFilters = false;
+        }
+    }
+
+    private void RefreshStatisticsTimeline()
+    {
+        if (StatisticsPackageComboBox.SelectedItem is not StatisticsPackageOption selectedScope)
+        {
+            return;
+        }
+
+        StatisticsCurrentScopeText.Text = selectedScope.PackageId is null
+            ? Text("StatisticsGlobalScope")
+            : UiText.Format("StatisticsPackageScope", _uiLanguage, selectedScope.DisplayName);
+
+        if (StatisticsStartDatePicker.SelectedDate is not DateTime startDateTime
+            || StatisticsEndDatePicker.SelectedDate is not DateTime endDateTime)
+        {
+            ShowStatisticsDateRangeError();
+            return;
+        }
+
+        var filter = new ReviewTimelineFilter(
+            selectedScope.PackageId,
+            DateOnly.FromDateTime(startDateTime),
+            DateOnly.FromDateTime(endDateTime));
+        if (filter.StartDate > filter.EndDate)
+        {
+            ShowStatisticsDateRangeError();
+            return;
+        }
+
+        StatisticsFilterErrorText.Visibility = Visibility.Collapsed;
+        try
+        {
+            filter.Validate();
+            var timeline = _localStore.GetReviewTimelineStatistics(
+                filter.PackageId,
+                filter.StartDate,
+                filter.EndDate,
+                TimeZoneInfo.Local);
+            var hasEvents = timeline.Periods.Any(period => period.Presented > 0);
+            StatisticsTimelinePeriodsView.ItemsSource = hasEvents ? timeline.Periods : null;
+            StatisticsTimelinePeriodsView.Visibility = hasEvents
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            StatisticsTimelineEmptyState.Visibility = hasEvents
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+            StatisticsTimelineErrorState.Visibility = Visibility.Collapsed;
+        }
+        catch (LocalStorageException exception)
+        {
+            ClearStatisticsTimeline();
+            StatisticsTimelineErrorState.Visibility = Visibility.Visible;
+            ShowPackageStorageError("StatisticsNotLoaded", exception);
+        }
+    }
+
+    private void ShowStatisticsDateRangeError()
+    {
+        StatisticsFilterErrorText.Visibility = Visibility.Visible;
+        ClearStatisticsTimeline();
+    }
+
+    private void ClearStatisticsTimeline()
+    {
+        StatisticsTimelinePeriodsView.ItemsSource = null;
+        StatisticsTimelinePeriodsView.Visibility = Visibility.Collapsed;
+        StatisticsTimelineEmptyState.Visibility = Visibility.Collapsed;
+        StatisticsTimelineErrorState.Visibility = Visibility.Collapsed;
     }
 
     private string FormatStatistics(ReviewStatistics statistics)
@@ -1091,6 +1239,11 @@ public partial class MainWindow : Window
         string? Explanation,
         string? Language,
         string TagsDisplay);
+
+    private StatisticsPackageOption? SelectedStatisticsPackage =>
+        StatisticsPackageComboBox.SelectedItem as StatisticsPackageOption;
+
+    private sealed record StatisticsPackageOption(string? PackageId, string DisplayName);
 
     private enum MainPage
     {

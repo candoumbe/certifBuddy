@@ -412,6 +412,126 @@
             </Grid>
         </Border>
 
+        <Border x:Name="StatisticsPageContent"
+                Grid.Column="1"
+                Grid.Row="1"
+                Margin="0,24,0,20"
+                Style="{StaticResource CardSurfaceStyle}"
+                Visibility="Collapsed">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel VerticalAlignment="Top">
+                    <TextBlock Text="{DynamicResource StatisticsHeading}"
+                               Style="{StaticResource SectionHeadingTextStyle}" />
+                    <TextBlock Margin="0,6,0,0"
+                               Text="{DynamicResource SelfAssessmentDisclaimer}"
+                               Style="{StaticResource CaptionTextStyle}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Margin="0,22,0,8"
+                               Text="{DynamicResource StatisticsFiltersHeading}"
+                               Style="{StaticResource SectionHeadingTextStyle}" />
+                    <TextBlock Margin="0,0,0,6"
+                               Text="{DynamicResource StatisticsScopeLabel}"
+                               Style="{StaticResource FieldLabelTextStyle}" />
+                    <ComboBox x:Name="StatisticsPackageComboBox"
+                              Width="280"
+                              HorizontalAlignment="Left"
+                              Style="{StaticResource FormComboBoxStyle}"
+                              DisplayMemberPath="DisplayName"
+                              SelectionChanged="StatisticsPackageComboBox_SelectionChanged" />
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Margin="0,0,0,6"
+                                       Text="{DynamicResource StatisticsStartDate}"
+                                       Style="{StaticResource FieldLabelTextStyle}" />
+                            <DatePicker x:Name="StatisticsStartDatePicker"
+                                        SelectedDateChanged="StatisticsDatePicker_SelectedDateChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Margin="0,0,0,6"
+                                       Text="{DynamicResource StatisticsEndDate}"
+                                       Style="{StaticResource FieldLabelTextStyle}" />
+                            <DatePicker x:Name="StatisticsEndDatePicker"
+                                        SelectedDateChanged="StatisticsDatePicker_SelectedDateChanged" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="StatisticsFilterErrorText"
+                               Margin="0,10,0,0"
+                               Foreground="#B42318"
+                               Text="{DynamicResource StatisticsDateRangeInvalid}"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed" />
+                    <Button Margin="0,14,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Content="{DynamicResource StatisticsApplyFilters}"
+                            Click="ApplyStatisticsFilters_Click" />
+                    <TextBlock x:Name="StatisticsCurrentScopeText"
+                               Margin="0,18,0,0"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Margin="0,22,0,8"
+                               Text="{DynamicResource StatisticsTimelineHeading}"
+                               Style="{StaticResource SectionHeadingTextStyle}" />
+                    <TextBlock x:Name="StatisticsTimelineEmptyState"
+                               Text="{DynamicResource StatisticsNoTimelineData}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed" />
+                    <TextBlock x:Name="StatisticsTimelineErrorState"
+                               Text="{DynamicResource StatisticsNotLoaded}"
+                               Foreground="#B42318"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed" />
+                    <ItemsControl x:Name="StatisticsTimelinePeriodsView"
+                                  Margin="0,8,0,0"
+                                  Visibility="Collapsed">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,8"
+                                        Padding="12"
+                                        Background="{DynamicResource NeutralSurfaceBrush}"
+                                        BorderBrush="{DynamicResource ControlBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{DynamicResource StatisticsPeriodLabel}"
+                                                       Style="{StaticResource CaptionTextStyle}" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding StartDate}" />
+                                                <TextBlock Margin="6,0"
+                                                           Text="–" />
+                                                <TextBlock Text="{Binding EndDate}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1"
+                                                   Margin="0,0,12,0"
+                                                   VerticalAlignment="Center"
+                                                   Text="{DynamicResource StatisticsPresentationsLabel}"
+                                                   Style="{StaticResource SecondaryTextStyle}" />
+                                        <TextBlock Grid.Column="2"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding Presented}"
+                                                   Style="{StaticResource BodyTextStyle}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
         <Border x:Name="PlaceholderPageContent"
                 Grid.Column="1"
                 Grid.Row="1"
