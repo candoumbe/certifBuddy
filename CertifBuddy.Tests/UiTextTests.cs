@@ -94,6 +94,21 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void StatisticsTimeline_ExplainsBothAxesAndEachGranularityInBothLanguages()
+    {
+        StringAssert.Contains(UiText.Get("StatisticsTimelineXAxis", "fr"), "Questions présentées");
+        StringAssert.Contains(UiText.Get("StatisticsTimelineXAxis", "en"), "Questions presented");
+        StringAssert.Contains(UiText.Get("StatisticsTimelineYAxis", "fr"), "Période");
+        StringAssert.Contains(UiText.Get("StatisticsTimelineYAxis", "en"), "Period");
+        StringAssert.Contains(UiText.Get("StatisticsGranularityDaily", "fr"), "jour");
+        StringAssert.Contains(UiText.Get("StatisticsGranularityDaily", "en"), "day");
+        StringAssert.Contains(UiText.Get("StatisticsGranularityWeekly", "fr"), "semaine");
+        StringAssert.Contains(UiText.Get("StatisticsGranularityWeekly", "en"), "week");
+        StringAssert.Contains(UiText.Get("StatisticsGranularityMonthly", "fr"), "mois");
+        StringAssert.Contains(UiText.Get("StatisticsGranularityMonthly", "en"), "month");
+    }
+
+    [TestMethod]
     public void Catalog_DoesNotPromiseEncryptionBackupSynchronizationOrSecurity()
     {
         var forbiddenClaims = new System.Text.RegularExpressions.Regex(

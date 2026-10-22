@@ -156,6 +156,10 @@ public partial class MainWindow : Window
             UpdateNavigation(_currentPage);
             RefreshAssistantControls();
             RefreshPackageList();
+            if (_currentPage == MainPage.Statistics)
+            {
+                RefreshStatisticsTimeline();
+            }
         }
         catch (LocalStorageException exception)
         {
@@ -1333,8 +1337,24 @@ public partial class MainWindow : Window
                 filter.EndDate,
                 TimeZoneInfo.Local);
             var hasEvents = timeline.Periods.Any(period => period.Presented > 0);
-            StatisticsTimelinePeriodsView.ItemsSource = hasEvents ? timeline.Periods : null;
-            StatisticsTimelinePeriodsView.Visibility = hasEvents
+            if (hasEvents)
+            {
+                var chart = StatisticsTimelineChartData.Create(timeline, _uiLanguage);
+                StatisticsTimelineGranularityText.Text = chart.GranularityLabel;
+                StatisticsTimelineAxisMidpointText.Text = chart.AxisMidpoint.ToString(
+                    "N0",
+                    CultureInfo.CurrentCulture);
+                StatisticsTimelineAxisMaximumText.Text = chart.AxisMaximum.ToString(
+                    "N0",
+                    CultureInfo.CurrentCulture);
+                StatisticsTimelinePeriodsView.ItemsSource = chart.Periods;
+            }
+            else
+            {
+                StatisticsTimelinePeriodsView.ItemsSource = null;
+            }
+
+            StatisticsTimelineChart.Visibility = hasEvents
                 ? Visibility.Visible
                 : Visibility.Collapsed;
             StatisticsTimelineEmptyState.Visibility = hasEvents
@@ -1359,7 +1379,7 @@ public partial class MainWindow : Window
     private void ClearStatisticsTimeline()
     {
         StatisticsTimelinePeriodsView.ItemsSource = null;
-        StatisticsTimelinePeriodsView.Visibility = Visibility.Collapsed;
+        StatisticsTimelineChart.Visibility = Visibility.Collapsed;
         StatisticsTimelineEmptyState.Visibility = Visibility.Collapsed;
         StatisticsTimelineErrorState.Visibility = Visibility.Collapsed;
     }

@@ -499,47 +499,86 @@
                                Foreground="#B42318"
                                TextWrapping="Wrap"
                                Visibility="Collapsed" />
-                    <ItemsControl x:Name="StatisticsTimelinePeriodsView"
-                                  Margin="0,8,0,0"
-                                  Visibility="Collapsed">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Margin="0,0,0,8"
-                                        Padding="12"
-                                        Background="{DynamicResource NeutralSurfaceBrush}"
-                                        BorderBrush="{DynamicResource ControlBorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="8">
-                                    <Grid>
+                    <StackPanel x:Name="StatisticsTimelineChart"
+                                Margin="0,8,0,0"
+                                Visibility="Collapsed">
+                        <TextBlock x:Name="StatisticsTimelineGranularityText"
+                                   Style="{StaticResource FieldLabelTextStyle}"
+                                   FontWeight="SemiBold" />
+                        <Grid Margin="0,8,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="60" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{DynamicResource StatisticsTimelineYAxis}"
+                                       Style="{StaticResource CaptionTextStyle}" />
+                            <StackPanel Grid.Column="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="StatisticsTimelineAxisMinimumText"
+                                               Text="0"
+                                               Style="{StaticResource CaptionTextStyle}" />
+                                    <TextBlock x:Name="StatisticsTimelineAxisMidpointText"
+                                               Grid.Column="1"
+                                               TextAlignment="Center"
+                                               Style="{StaticResource CaptionTextStyle}" />
+                                    <TextBlock x:Name="StatisticsTimelineAxisMaximumText"
+                                               Grid.Column="2"
+                                               TextAlignment="Right"
+                                               Style="{StaticResource CaptionTextStyle}" />
+                                </Grid>
+                                <TextBlock Margin="0,3,0,0"
+                                           Text="{DynamicResource StatisticsTimelineXAxis}"
+                                           TextAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2"
+                                       Text="{DynamicResource StatisticsPresentationsLabel}"
+                                       TextAlignment="Right"
+                                       Style="{StaticResource CaptionTextStyle}" />
+                        </Grid>
+                        <ItemsControl x:Name="StatisticsTimelinePeriodsView">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,2,0,2"
+                                          MinHeight="24"
+                                          ToolTip="{Binding AccessibleDescription}"
+                                          AutomationProperties.Name="{Binding AccessibleDescription}">
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="180" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="60" />
                                         </Grid.ColumnDefinitions>
-                                        <StackPanel>
-                                            <TextBlock Text="{DynamicResource StatisticsPeriodLabel}"
-                                                       Style="{StaticResource CaptionTextStyle}" />
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{Binding StartDate}" />
-                                                <TextBlock Margin="6,0"
-                                                           Text="–" />
-                                                <TextBlock Text="{Binding EndDate}" />
-                                            </StackPanel>
-                                        </StackPanel>
-                                        <TextBlock Grid.Column="1"
-                                                   Margin="0,0,12,0"
+                                        <TextBlock Text="{Binding PeriodLabel}"
                                                    VerticalAlignment="Center"
-                                                   Text="{DynamicResource StatisticsPresentationsLabel}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding AccessibleDescription}"
                                                    Style="{StaticResource SecondaryTextStyle}" />
+                                        <ProgressBar Grid.Column="1"
+                                                     Margin="4,3"
+                                                     Minimum="0"
+                                                     Maximum="{Binding AxisMaximum}"
+                                                     Value="{Binding Presented}"
+                                                     Foreground="{DynamicResource AccentBrush}"
+                                                     Background="{DynamicResource NeutralSurfaceBrush}"
+                                                     BorderBrush="{DynamicResource ControlBorderBrush}"
+                                                     BorderThickness="1"
+                                                     AutomationProperties.Name="{Binding AccessibleDescription}" />
                                         <TextBlock Grid.Column="2"
+                                                   Text="{Binding PresentedDisplay}"
+                                                   TextAlignment="Right"
                                                    VerticalAlignment="Center"
-                                                   Text="{Binding Presented}"
                                                    Style="{StaticResource BodyTextStyle}" />
                                     </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                 </StackPanel>
             </ScrollViewer>
         </Border>
