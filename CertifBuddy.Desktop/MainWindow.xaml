@@ -450,6 +450,41 @@
                               Style="{StaticResource FormComboBoxStyle}"
                               DisplayMemberPath="DisplayName"
                               SelectionChanged="StatisticsPackageComboBox_SelectionChanged" />
+                    <Border Margin="0,18,0,0"
+                            Padding="12"
+                            Background="{DynamicResource NeutralSurfaceBrush}"
+                            BorderBrush="{DynamicResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource StatisticsCurrentSummaryHeading}"
+                                       Style="{StaticResource SectionHeadingTextStyle}" />
+                            <TextBlock x:Name="StatisticsSummaryScopeText"
+                                       Margin="0,6,0,0"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Text="{DynamicResource StatisticsCurrentSummaryDescription}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock x:Name="StatisticsSummaryText"
+                                       Margin="0,12,0,0"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock x:Name="StatisticsSummaryEmptyState"
+                                       Margin="0,8,0,0"
+                                       Text="{DynamicResource StatisticsSummaryNoEvents}"
+                                       Style="{StaticResource SecondaryTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed" />
+                            <TextBlock x:Name="StatisticsSummaryErrorState"
+                                       Margin="0,8,0,0"
+                                       Text="{DynamicResource StatisticsNotLoaded}"
+                                       Foreground="#B42318"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
                     <Grid Margin="0,14,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />

@@ -1023,6 +1023,28 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void GetReviewStatistics_ReflectsCardDeletionAndCascadedHistory()
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (package, cards) = CreatePackageData(cardCount: 2);
+        _store.CreatePackage(package, cards, now.AddDays(-1));
+        var review = _store.StartReview(cards[0].Id, now.AddMinutes(-1));
+        _store.CompleteReview(review.Id, now, ReviewOutcome.Good);
+
+        Assert.AreEqual(
+            new ReviewStatistics(1, 0, 0, 1, 0, 0, 0, 1, now.AddHours(1), 0.5m),
+            _store.GetReviewStatistics(package.Id, now));
+
+        ExecuteSql(
+            "DELETE FROM cards WHERE id = $card_id;",
+            ("$card_id", cards[0].Id));
+
+        Assert.AreEqual(
+            new ReviewStatistics(0, 0, 0, 0, 0, 0, 0, 1, null, 0m),
+            _store.GetReviewStatistics(package.Id, now));
+    }
+
+    [TestMethod]
     public void GetReviewStatistics_RejectsBlankPackageId()
     {
         Assert.ThrowsExactly<ArgumentException>(

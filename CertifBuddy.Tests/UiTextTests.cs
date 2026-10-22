@@ -90,7 +90,27 @@ public sealed class UiTextTests
             Assert.AreNotEqual(
                 UiText.Get("StatisticsNoTimelineData", language),
                 UiText.Get("StatisticsNotLoaded", language));
+            Assert.AreNotEqual(
+                UiText.Get("StatisticsSummaryNoEvents", language),
+                UiText.Get("StatisticsNotLoaded", language));
         }
+    }
+
+    [TestMethod]
+    public void StatisticsCurrentSummary_SeparatesAllTimeIndicatorsFromPeriodCharts()
+    {
+        StringAssert.Contains(
+            UiText.Get("StatisticsCurrentSummaryDescription", "fr"),
+            "toutes les dates");
+        StringAssert.Contains(
+            UiText.Get("StatisticsCurrentSummaryDescription", "fr"),
+            "uniquement les graphiques");
+        StringAssert.Contains(
+            UiText.Get("StatisticsCurrentSummaryDescription", "en"),
+            "all dates");
+        StringAssert.Contains(
+            UiText.Get("StatisticsCurrentSummaryDescription", "en"),
+            "only the charts");
     }
 
     [TestMethod]

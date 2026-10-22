@@ -200,6 +200,7 @@ public partial class MainWindow : Window
         UpdateNavigation(page);
         if (page == MainPage.Statistics)
         {
+            RefreshStatisticsSummary();
             RefreshStatisticsTimeline();
         }
     }
@@ -395,6 +396,7 @@ public partial class MainWindow : Window
     {
         if (!_isRefreshingStatisticsFilters)
         {
+            RefreshStatisticsSummary();
             RefreshStatisticsTimeline();
         }
     }
@@ -1385,6 +1387,7 @@ public partial class MainWindow : Window
             PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
             UpdatePackageActions();
             RefreshPackageCards(SelectedPackage);
+            RefreshStatisticsPackageOptions(summaries);
             RefreshStatistics();
         }
         catch (LocalStorageException exception)
@@ -1400,6 +1403,8 @@ public partial class MainWindow : Window
             RefreshPackageCards(null);
             PackageStatisticsText.Text = Text("StatisticsNotLoaded");
             GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
+            ClearStatisticsSummary();
+            StatisticsSummaryErrorState.Visibility = Visibility.Visible;
             ClearStatisticsTimeline();
             StatisticsTimelineErrorState.Visibility = Visibility.Visible;
         }
@@ -1432,6 +1437,7 @@ public partial class MainWindow : Window
             ShowPackageStorageError("StatisticsNotLoaded", exception);
         }
 
+        RefreshStatisticsSummary();
         RefreshStatisticsTimeline();
     }
 
@@ -1528,6 +1534,50 @@ public partial class MainWindow : Window
             StatisticsTimelineErrorState.Visibility = Visibility.Visible;
             ShowPackageStorageError("StatisticsNotLoaded", exception);
         }
+    }
+
+    private void RefreshStatisticsSummary()
+    {
+        if (SelectedStatisticsPackage is not { } selectedScope)
+        {
+            ClearStatisticsSummary();
+            StatisticsSummaryErrorState.Visibility = Visibility.Visible;
+            return;
+        }
+
+        var scopeName = selectedScope.PackageId is null
+            ? Text("StatisticsGlobalScope")
+            : UiText.Format("StatisticsPackageScope", _uiLanguage, selectedScope.DisplayName);
+        StatisticsSummaryScopeText.Text = UiText.Format(
+            "StatisticsCurrentSummaryScope",
+            _uiLanguage,
+            scopeName);
+
+        try
+        {
+            var statistics = _localStore.GetReviewStatistics(
+                selectedScope.PackageId,
+                DateTimeOffset.UtcNow);
+            StatisticsSummaryText.Text = FormatStatistics(statistics);
+            StatisticsSummaryEmptyState.Visibility = statistics.Presented == 0
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            StatisticsSummaryErrorState.Visibility = Visibility.Collapsed;
+        }
+        catch (LocalStorageException exception)
+        {
+            ClearStatisticsSummary();
+            StatisticsSummaryErrorState.Visibility = Visibility.Visible;
+            ShowPackageStorageError("StatisticsNotLoaded", exception);
+        }
+    }
+
+    private void ClearStatisticsSummary()
+    {
+        StatisticsSummaryScopeText.Text = string.Empty;
+        StatisticsSummaryText.Text = string.Empty;
+        StatisticsSummaryEmptyState.Visibility = Visibility.Collapsed;
+        StatisticsSummaryErrorState.Visibility = Visibility.Collapsed;
     }
 
     private void ShowStatisticsDateRangeError()
