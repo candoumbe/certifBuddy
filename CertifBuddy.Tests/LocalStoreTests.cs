@@ -210,6 +210,200 @@ public sealed class LocalStoreTests
     }
 
     [TestMethod]
+    public void CreateCard_PersistsCardWithInitialReviewState()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        var importedAt = Utc(2026, 10, 19, 9);
+        _store.CreatePackage(package, cards, importedAt);
+        var createdAt = Utc(2026, 10, 20, 10);
+
+        var created = _store.CreateCard(
+            package.Id,
+            new CardContent(
+                "  Nouvelle question  ",
+                "Nouvelle réponse",
+                " Explication ",
+                "fr-CA",
+                [" réseau ", "DNS", "dns"]),
+            createdAt);
+
+        Assert.AreEqual(package.Id, created.PackageId);
+        Assert.AreEqual(1, created.Position);
+        Assert.AreEqual("  Nouvelle question  ", created.Question);
+        Assert.AreEqual("Nouvelle réponse", created.Answer);
+        Assert.AreEqual(" Explication ", created.Explanation);
+        Assert.AreEqual("fr-CA", created.Language);
+        CollectionAssert.AreEqual(new[] { "réseau", "DNS" }, created.Tags.ToArray());
+        Assert.IsTrue(Guid.TryParseExact(created.Id, "D", out _));
+        Assert.AreEqual(
+            new CardReviewState(created.Id, 0, createdAt, null),
+            _store.GetReviewState(created.Id));
+        Assert.AreEqual(
+            created.Id,
+            _store.GetNextReviewCardId(
+                package.Id,
+                createdAt,
+                excludedCardIds: new HashSet<string>(StringComparer.Ordinal) { cards[0].Id }));
+
+        var reopenedStore = new LocalStore(new LocalDatabase(_databaseFilePath));
+        var persisted = reopenedStore.GetCards(package.Id).Single(card => card.Id == created.Id);
+        Assert.AreEqual(created.Id, persisted.Id);
+        Assert.AreEqual(created.PackageId, persisted.PackageId);
+        Assert.AreEqual(created.Position, persisted.Position);
+        Assert.AreEqual(created.Question, persisted.Question);
+        Assert.AreEqual(created.Answer, persisted.Answer);
+        Assert.AreEqual(created.Explanation, persisted.Explanation);
+        Assert.AreEqual(created.Language, persisted.Language);
+        CollectionAssert.AreEqual(created.Tags.ToArray(), persisted.Tags.ToArray());
+        Assert.AreEqual(new CardReviewState(created.Id, 0, createdAt, null),
+            reopenedStore.GetReviewState(created.Id));
+    }
+
+    [TestMethod]
+    public void CreateCard_StorageFailureRollsBackCardAndReviewState()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        ExecuteSql("""
+            CREATE TRIGGER reject_card_review_state
+            BEFORE INSERT ON card_review_state
+            WHEN NEW.level = 0
+            BEGIN
+                SELECT RAISE(ABORT, 'review state rejected');
+            END;
+            """);
+
+        Assert.ThrowsExactly<LocalStorageException>(() => _store.CreateCard(
+            package.Id,
+            new CardContent("New question", "New answer", null, null, []),
+            Utc(2026, 10, 20, 10)));
+
+        Assert.HasCount(1, _store.GetCards(package.Id));
+        Assert.AreEqual(0, QueryInt32(
+            "SELECT COUNT(*) FROM cards WHERE question = 'New question';"));
+        Assert.AreEqual(0, QueryInt32(
+            "SELECT COUNT(*) FROM card_review_state WHERE card_id NOT IN ($id);",
+            ("$id", cards[0].Id)));
+    }
+
+    [TestMethod]
+    public void UpdateCard_PreservesProgressAndHistory()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        var importedAt = Utc(2026, 10, 19, 9);
+        _store.CreatePackage(package, cards, importedAt);
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 20, 10));
+        _store.CompleteReview(review.Id, Utc(2026, 10, 20, 10, 5), ReviewOutcome.Good);
+        var originalCard = _store.GetCards(package.Id).Single();
+        var originalState = _store.GetReviewState(originalCard.Id);
+        var originalEvents = _store.GetReviewEvents(package.Id);
+
+        Assert.IsTrue(_store.UpdateCard(
+            originalCard.Id,
+            new CardContent(
+                "Question corrigée",
+                "Réponse corrigée",
+                "Nouvelle explication",
+                "en-GB",
+                ["updated", "new"])));
+
+        var reopenedStore = new LocalStore(new LocalDatabase(_databaseFilePath));
+        var updated = reopenedStore.GetCards(package.Id).Single();
+        Assert.AreEqual(originalCard.Id, updated.Id);
+        Assert.AreEqual(originalCard.PackageId, updated.PackageId);
+        Assert.AreEqual(originalCard.Position, updated.Position);
+        Assert.AreEqual(originalCard.CreatedAt, updated.CreatedAt);
+        Assert.AreEqual("Question corrigée", updated.Question);
+        Assert.AreEqual("Réponse corrigée", updated.Answer);
+        Assert.AreEqual("Nouvelle explication", updated.Explanation);
+        Assert.AreEqual("en-GB", updated.Language);
+        CollectionAssert.AreEqual(new[] { "updated", "new" }, updated.Tags.ToArray());
+        Assert.AreEqual(originalState, reopenedStore.GetReviewState(originalCard.Id));
+        CollectionAssert.AreEqual(
+            originalEvents.ToArray(),
+            reopenedStore.GetReviewEvents(package.Id).ToArray());
+    }
+
+    [TestMethod]
+    public void UpdateCard_StorageFailureRollsBackContentAndTags()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var review = _store.StartReview(cards[0].Id, Utc(2026, 10, 20, 10));
+        _store.CompleteReview(review.Id, Utc(2026, 10, 20, 10, 5), ReviewOutcome.Good);
+        var originalCard = _store.GetCards(package.Id).Single();
+        var originalState = _store.GetReviewState(originalCard.Id);
+        var originalEvents = _store.GetReviewEvents(package.Id);
+        ExecuteSql("""
+            CREATE TRIGGER reject_card_tag
+            BEFORE INSERT ON card_tags
+            WHEN NEW.tag = 'rejected'
+            BEGIN
+                SELECT RAISE(ABORT, 'tag rejected');
+            END;
+            """);
+
+        Assert.ThrowsExactly<LocalStorageException>(() => _store.UpdateCard(
+            originalCard.Id,
+            new CardContent("Unsaved question", "Unsaved answer", null, null, ["rejected"])));
+
+        var unchanged = _store.GetCards(package.Id).Single();
+        Assert.AreEqual(originalCard.Id, unchanged.Id);
+        Assert.AreEqual(originalCard.Question, unchanged.Question);
+        Assert.AreEqual(originalCard.Answer, unchanged.Answer);
+        Assert.AreEqual(originalCard.Explanation, unchanged.Explanation);
+        Assert.AreEqual(originalCard.Language, unchanged.Language);
+        CollectionAssert.AreEqual(originalCard.Tags.ToArray(), unchanged.Tags.ToArray());
+        Assert.AreEqual(originalState, _store.GetReviewState(originalCard.Id));
+        CollectionAssert.AreEqual(originalEvents.ToArray(), _store.GetReviewEvents(package.Id).ToArray());
+    }
+
+    [TestMethod]
+    public void UpdateCard_InvalidContentLeavesPersistedCardUnchanged()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var original = _store.GetCards(package.Id).Single();
+
+        Assert.ThrowsExactly<ArgumentException>(() => _store.UpdateCard(
+            original.Id,
+            new CardContent(" ", "Invalid answer", null, null, [])));
+
+        var unchanged = _store.GetCards(package.Id).Single();
+        Assert.AreEqual(original.Id, unchanged.Id);
+        Assert.AreEqual(original.Question, unchanged.Question);
+        Assert.AreEqual(original.Answer, unchanged.Answer);
+        CollectionAssert.AreEqual(original.Tags.ToArray(), unchanged.Tags.ToArray());
+    }
+
+    [TestMethod]
+    public void UpdateCard_MissingCardReturnsFalse()
+    {
+        Assert.IsFalse(_store.UpdateCard(
+            Guid.NewGuid().ToString("D"),
+            new CardContent("Question", "Answer", null, null, [])));
+        Assert.IsEmpty(_store.GetPackages());
+    }
+
+    [TestMethod]
+    public void UpdateCard_DuringOpenReviewDoesNotCreateAnotherReviewEvent()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        _store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var openReview = _store.StartReview(cards[0].Id, Utc(2026, 10, 20, 10));
+        var stateBeforeUpdate = _store.GetReviewState(cards[0].Id);
+
+        Assert.IsTrue(_store.UpdateCard(
+            cards[0].Id,
+            new CardContent("Corrected question", "Corrected answer", null, null, [])));
+
+        var eventsAfterUpdate = _store.GetReviewEvents(package.Id);
+        Assert.HasCount(1, eventsAfterUpdate);
+        Assert.AreEqual(openReview, eventsAfterUpdate.Single());
+        Assert.AreEqual(stateBeforeUpdate, _store.GetReviewState(cards[0].Id));
+    }
+
+    [TestMethod]
     public void SaveSettings_SelectsOnePackageAndPersistsSelectionWithoutChangingOthers()
     {
         var (selectedPackage, selectedCards) = CreatePackageData(cardCount: 1);

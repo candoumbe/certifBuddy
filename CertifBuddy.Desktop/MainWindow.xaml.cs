@@ -649,6 +649,91 @@ public partial class MainWindow : Window
         RefreshStatistics();
     }
 
+    private void PackageCardsList_SelectionChanged(object sender, RoutedEventArgs e) =>
+        UpdatePackageCardActions();
+
+    private void AddCard_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedPackage is not { } selectedPackage
+            || selectedPackage.CardCount >= PackageImportParser.MaximumCards)
+        {
+            return;
+        }
+
+        var editor = new CardEditorWindow(card: null, _uiLanguage)
+        {
+            Owner = this
+        };
+        if (editor.ShowDialog() != true || editor.EditedContent is not { } content)
+        {
+            return;
+        }
+
+        try
+        {
+            var card = _localStore.CreateCard(
+                selectedPackage.Package.Id,
+                content,
+                DateTimeOffset.UtcNow);
+            RefreshPackageList(selectedPackage.Package.Id, card.Id);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("CardNotSaved", exception);
+            RefreshPackageList(selectedPackage.Package.Id);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            MessageBox.Show(
+                this,
+                Text("CardLimitReached"),
+                Text("CardEditorInvalidTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            RefreshPackageList(selectedPackage.Package.Id);
+        }
+    }
+
+    private void EditCard_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedPackage is not { } selectedPackage
+            || PackageCardsList.SelectedItem is not PackageCardItem selectedCard)
+        {
+            return;
+        }
+
+        var editor = new CardEditorWindow(selectedCard.Card, _uiLanguage)
+        {
+            Owner = this
+        };
+        if (editor.ShowDialog() != true || editor.EditedContent is not { } content)
+        {
+            return;
+        }
+
+        try
+        {
+            if (!_localStore.UpdateCard(selectedCard.Card.Id, content))
+            {
+                MessageBox.Show(
+                    this,
+                    Text("CardMissing"),
+                    Text("CardEditorInvalidTitle"),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                RefreshPackageList(selectedPackage.Package.Id);
+                return;
+            }
+
+            RefreshPackageList(selectedPackage.Package.Id, selectedCard.Card.Id);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("CardNotSaved", exception);
+            RefreshPackageList(selectedPackage.Package.Id, selectedCard.Card.Id);
+        }
+    }
+
     private void SetActivePackage_Click(object sender, RoutedEventArgs e)
     {
         if (SelectedPackage is not { } selectedPackage
@@ -1353,7 +1438,9 @@ public partial class MainWindow : Window
         CompanionVisibilityButton.IsEnabled = !_companionDisplayStateMachine.IsQuestionDisplayed;
     }
 
-    private void RefreshPackageList(string? preferredPackageId = null)
+    private void RefreshPackageList(
+        string? preferredPackageId = null,
+        string? preferredCardId = null)
     {
         try
         {
@@ -1386,7 +1473,7 @@ public partial class MainWindow : Window
                 : Text("NoActivePackageStatus");
             PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
             UpdatePackageActions();
-            RefreshPackageCards(SelectedPackage);
+            RefreshPackageCards(SelectedPackage, preferredCardId);
             RefreshStatisticsPackageOptions(summaries);
             RefreshStatistics();
         }
@@ -1626,31 +1713,39 @@ public partial class MainWindow : Window
         DeletePackageButton.IsEnabled = selectedPackage is not null;
         SetActivePackageButton.IsEnabled = selectedPackage is not null
             && selectedPackage.Package.Id != _activePackageId;
+        AddCardButton.IsEnabled = selectedPackage is not null
+            && selectedPackage.CardCount < PackageImportParser.MaximumCards;
+        UpdatePackageCardActions();
     }
 
-    private void RefreshPackageCards(PackageSummary? selectedPackage)
+    private void UpdatePackageCardActions() =>
+        EditCardButton.IsEnabled = SelectedPackage is not null
+            && PackageCardsList.SelectedItem is PackageCardItem;
+
+    private void RefreshPackageCards(
+        PackageSummary? selectedPackage,
+        string? preferredCardId = null)
     {
         PackageCardsHeading.Text = selectedPackage?.Package.Name ?? Text("PackageCardsHeading");
         PackageCardsList.ItemsSource = Array.Empty<PackageCardItem>();
+        PackageCardsList.SelectedItem = null;
         if (selectedPackage is null)
         {
             PackageCardsStatusText.Text = PackagesList.Items.Count == 0
                 ? Text("NoPackagesAvailable")
                 : Text("SelectPackageToViewCards");
+            UpdatePackageCardActions();
             return;
         }
 
         try
         {
             var cards = _localStore.GetCards(selectedPackage.Package.Id)
-                .Select(card => new PackageCardItem(
-                    card.Question,
-                    card.Answer,
-                    card.Explanation,
-                    card.Language,
-                    string.Join(", ", card.Tags)))
+                .Select(card => new PackageCardItem(card))
                 .ToArray();
             PackageCardsList.ItemsSource = cards;
+            PackageCardsList.SelectedItem = cards.FirstOrDefault(
+                card => card.Card.Id == preferredCardId);
             PackageCardsStatusText.Text = cards.Length == 0
                 ? Text("PackageHasNoCards")
                 : string.Empty;
@@ -1660,6 +1755,7 @@ public partial class MainWindow : Window
             PackageCardsStatusText.Text = Text("PackageCardsNotLoaded");
             ShowPackageStorageError("PackageCardsNotLoaded", exception);
         }
+        UpdatePackageCardActions();
     }
 
     private void ShowPackageStorageError(string operationKey, LocalStorageException exception)
@@ -1679,12 +1775,14 @@ public partial class MainWindow : Window
 
     private sealed record PackageListItem(PackageSummary Summary, string ActiveLabel);
 
-    private sealed record PackageCardItem(
-        string Question,
-        string Answer,
-        string? Explanation,
-        string? Language,
-        string TagsDisplay);
+    private sealed record PackageCardItem(CardRecord Card)
+    {
+        public string Question => Card.Question;
+        public string Answer => Card.Answer;
+        public string? Explanation => Card.Explanation;
+        public string? Language => Card.Language;
+        public string TagsDisplay => string.Join(", ", Card.Tags);
+    }
 
     private StatisticsPackageOption? SelectedStatisticsPackage =>
         StatisticsPackageComboBox.SelectedItem as StatisticsPackageOption;

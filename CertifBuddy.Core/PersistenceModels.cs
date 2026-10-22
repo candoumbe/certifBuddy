@@ -19,6 +19,13 @@ public sealed record CardRecord(
     DateTimeOffset CreatedAt,
     IReadOnlyList<string> Tags);
 
+public sealed record CardContent(
+    string Question,
+    string Answer,
+    string? Explanation,
+    string? Language,
+    IReadOnlyList<string> Tags);
+
 public sealed record CardReviewState(
     string CardId,
     int Level,

@@ -7,7 +7,7 @@ public sealed class PackageImportParser
 {
     public const int MaximumFileSizeBytes = 10 * 1024 * 1024;
     public const int MaximumCards = 5000;
-    private const int MaximumTagsPerCard = 20;
+    private const int MaximumTagsPerCard = CardContentValidator.MaximumTagsPerCard;
     private const int MaximumJsonDepth = 64;
 
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
@@ -347,7 +347,7 @@ public sealed class PackageImportParser
         }
     }
 
-    private static bool IsValidLanguageTag(string value)
+    internal static bool IsValidLanguageTag(string value)
     {
         if (GrandfatheredLanguageTags.Contains(value))
         {

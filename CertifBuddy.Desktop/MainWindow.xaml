@@ -353,6 +353,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <TextBlock x:Name="PackageCardsHeading"
@@ -371,17 +372,34 @@
                             Content="{DynamicResource SetActivePackage}"
                             IsEnabled="False"
                             Click="SetActivePackage_Click" />
+                    <StackPanel Grid.Row="3"
+                                Margin="0,12,0,0"
+                                Orientation="Horizontal">
+                        <Button x:Name="AddCardButton"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Content="{DynamicResource AddCard}"
+                                IsEnabled="False"
+                                Click="AddCard_Click" />
+                        <Button x:Name="EditCardButton"
+                                Margin="8,0,0,0"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{DynamicResource EditCard}"
+                                IsEnabled="False"
+                                Click="EditCard_Click" />
+                    </StackPanel>
                     <TextBlock x:Name="PackageCardsStatusText"
-                               Grid.Row="3"
+                               Grid.Row="4"
                                Margin="0,14,0,8"
                                Style="{StaticResource SecondaryTextStyle}"
                                TextWrapping="Wrap" />
                     <ListBox x:Name="PackageCardsList"
-                             Grid.Row="4"
+                             Grid.Row="5"
                              Background="Transparent"
                              BorderThickness="0"
                              ScrollViewer.VerticalScrollBarVisibility="Auto"
                              AutomationProperties.Name="{DynamicResource PackageCardsHeading}"
+                             SelectionMode="Single"
+                             SelectionChanged="PackageCardsList_SelectionChanged"
                              ItemContainerStyle="{StaticResource SelectableListItemStyle}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>

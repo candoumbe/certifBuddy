@@ -287,6 +287,129 @@ public sealed class LocalStore
         });
     }
 
+    public CardRecord CreateCard(
+        string packageId,
+        CardContent content,
+        DateTimeOffset createdAt)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        ValidateUuidV4(packageId, nameof(packageId));
+        var normalizedContent = CardContentValidator.ValidateAndNormalize(content);
+        var cardId = Guid.NewGuid().ToString("D");
+
+        return InConnection(connection =>
+        {
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                using var positionCommand = connection.CreateCommand();
+                positionCommand.Transaction = transaction;
+                positionCommand.CommandText = """
+                    SELECT COALESCE(MAX(position), -1) + 1
+                    FROM cards
+                    WHERE package_id = $package_id;
+                    """;
+                positionCommand.Parameters.AddWithValue("$package_id", packageId);
+                var position = Convert.ToInt32(positionCommand.ExecuteScalar());
+                if (position >= PackageImportParser.MaximumCards)
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(packageId),
+                        $"Un paquet ne peut pas contenir plus de {PackageImportParser.MaximumCards} cartes.");
+                }
+
+                Execute(connection, transaction, """
+                    INSERT INTO cards (
+                        id, package_id, position, question, answer,
+                        explanation, language, created_at
+                    ) VALUES (
+                        $id, $package_id, $position, $question, $answer,
+                        $explanation, $language, $created_at
+                    );
+                    """,
+                    ("$id", cardId),
+                    ("$package_id", packageId),
+                    ("$position", position),
+                    ("$question", normalizedContent.Question),
+                    ("$answer", normalizedContent.Answer),
+                    ("$explanation", normalizedContent.Explanation),
+                    ("$language", normalizedContent.Language),
+                    ("$created_at", FormatDate(createdAt)));
+
+                Execute(connection, transaction, """
+                    INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
+                    VALUES ($card_id, 0, $due_at, NULL);
+                    """,
+                    ("$card_id", cardId),
+                    ("$due_at", FormatDate(createdAt)));
+                InsertCardTags(connection, transaction, cardId, normalizedContent.Tags);
+                transaction.Commit();
+
+                return new CardRecord(
+                    cardId,
+                    packageId,
+                    position,
+                    normalizedContent.Question,
+                    normalizedContent.Answer,
+                    normalizedContent.Explanation,
+                    normalizedContent.Language,
+                    createdAt,
+                    normalizedContent.Tags);
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        });
+    }
+
+    public bool UpdateCard(string cardId, CardContent content)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(cardId);
+        var normalizedContent = CardContentValidator.ValidateAndNormalize(content);
+
+        return InConnection(connection =>
+        {
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                var updated = Execute(connection, transaction, """
+                    UPDATE cards
+                    SET question = $question,
+                        answer = $answer,
+                        explanation = $explanation,
+                        language = $language
+                    WHERE id = $id;
+                    """,
+                    ("$question", normalizedContent.Question),
+                    ("$answer", normalizedContent.Answer),
+                    ("$explanation", normalizedContent.Explanation),
+                    ("$language", normalizedContent.Language),
+                    ("$id", cardId));
+                if (updated == 0)
+                {
+                    transaction.Commit();
+                    return false;
+                }
+
+                Execute(
+                    connection,
+                    transaction,
+                    "DELETE FROM card_tags WHERE card_id = $card_id;",
+                    ("$card_id", cardId));
+                InsertCardTags(connection, transaction, cardId, normalizedContent.Tags);
+                transaction.Commit();
+                return true;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        });
+    }
+
     public bool DeletePackage(string packageId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
@@ -884,6 +1007,27 @@ public sealed class LocalStore
         }
 
         return command.ExecuteNonQuery();
+    }
+
+    private static void InsertCardTags(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string cardId,
+        IReadOnlyList<string> tags)
+    {
+        for (var position = 0; position < tags.Count; position++)
+        {
+            Execute(
+                connection,
+                transaction,
+                """
+                INSERT INTO card_tags (card_id, tag, position)
+                VALUES ($card_id, $tag, $position);
+                """,
+                ("$card_id", cardId),
+                ("$tag", tags[position]),
+                ("$position", position));
+        }
     }
 
     private static CardReviewState ReadReviewState(

@@ -2,7 +2,7 @@
 
 - **Feature :** Paquets et cartes
 - **Priorité :** 1 — High
-- **État :** [ ] À faire
+- **État :** [x] Terminé
 - **Dépendances :** BETA-US-011
 - **Références :** [UI/UX beta, AC-5](../../../../specifications/08-beta-ui-ux.md)
 
@@ -16,15 +16,15 @@ Réutiliser le formulaire et la validation introduits par BETA-US-011 ; cette r�
 
 ## Critères d’acceptation
 
-- [ ] Question, réponse, explication, langue et tags sont modifiables sur une carte importée ou créée.
-- [ ] Enregistrer conserve identifiant, historique, niveau et prochaine échéance.
-- [ ] Annuler ou saisir une carte invalide ne change pas les données persistées.
-- [ ] L’échec de stockage est explicite ; le contenu original reste récupérable.
-- [ ] Une édition pendant une révision ne crée pas de seconde sollicitation ni de résultat supplémentaire.
-- [ ] Les modifications sont conservées après redémarrage.
+- [x] Question, réponse, explication, langue et tags sont modifiables sur une carte importée ou créée.
+- [x] Enregistrer conserve identifiant, historique, niveau et prochaine échéance.
+- [x] Annuler ou saisir une carte invalide ne change pas les données persistées.
+- [x] L’échec de stockage est explicite ; le contenu original reste récupérable.
+- [x] Une édition pendant une révision ne crée pas de seconde sollicitation ni de résultat supplémentaire.
+- [x] Les modifications sont conservées après redémarrage.
 
 ## Checklist de réalisation et vérification
 
-- [ ] Implémenter une mise à jour des champs éditables uniquement.
-- [ ] Tester une carte avec historique et échéance future avant/après correction.
-- [ ] Vérifier annulation, erreur et édition d’une carte utilisée par l’assistant.
+- [x] Implémenter une mise à jour des champs éditables uniquement.
+- [x] Tester une carte avec historique et échéance future avant/après correction.
+- [x] Vérifier annulation, erreur et édition d’une carte utilisée par l’assistant.
