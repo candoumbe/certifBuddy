@@ -477,7 +477,6 @@ public partial class MainWindow : Window
 
         CurrentPageTitle.Text = Text(titleKey);
         CurrentPageDescription.Text = Text(descriptionKey);
-        PlaceholderPageDescription.Text = Text(descriptionKey);
         CurrentPageDescription.Visibility = page == MainPage.Home
             ? Visibility.Visible
             : Visibility.Collapsed;
@@ -491,9 +490,6 @@ public partial class MainWindow : Window
             ? Visibility.Visible
             : Visibility.Collapsed;
         AvatarPageContent.Visibility = page == MainPage.Avatar
-            ? Visibility.Visible
-            : Visibility.Collapsed;
-        PlaceholderPageContent.Visibility = page == MainPage.Packages
             ? Visibility.Visible
             : Visibility.Collapsed;
     }
