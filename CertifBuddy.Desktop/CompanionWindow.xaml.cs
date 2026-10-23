@@ -28,6 +28,7 @@ public partial class CompanionWindow : Window
     private MonitorWorkArea? _currentMonitor;
     private DateTimeOffset _lastMotionTick;
     private bool _isAssistantActive;
+    private bool _isWanderingEnabled = true;
     private bool _isQuestionDisplayed;
     private bool _isPointerPressed;
     private bool _isDragging;
@@ -84,6 +85,16 @@ public partial class CompanionWindow : Window
         {
             _isQuestionDisplayed = value;
             _animationStateMachine.SetQuestionDisplayed(value);
+            UpdateMotion();
+        }
+    }
+
+    public bool IsWanderingEnabled
+    {
+        get => _isWanderingEnabled;
+        set
+        {
+            _isWanderingEnabled = value;
             UpdateMotion();
         }
     }
@@ -271,7 +282,8 @@ public partial class CompanionWindow : Window
             && CompanionMotionPolicy.CanWander(
                 _isAssistantActive,
                 _isQuestionDisplayed,
-                _isPointerPressed || _isDragging);
+                _isPointerPressed || _isDragging,
+                _isWanderingEnabled);
         if (canWander == _motionTimer.IsEnabled)
         {
             return;
@@ -285,6 +297,7 @@ public partial class CompanionWindow : Window
         else
         {
             _motionTimer.Stop();
+            _wanderer.Reset();
             _animationStateMachine.SetMoving(false);
         }
     }

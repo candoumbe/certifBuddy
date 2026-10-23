@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 3;
+    public const int CurrentSchemaVersion = 4;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -137,6 +137,10 @@ public sealed class LocalDatabase
                         ApplyAvatarPresetMigration(connection, transaction);
                         version = 3;
                         break;
+                    case 3:
+                        ApplyCompanionWanderingMigration(connection, transaction);
+                        version = 4;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -252,6 +256,20 @@ public sealed class LocalDatabase
             ALTER TABLE app_settings
             ADD COLUMN avatar_preset_id TEXT NOT NULL DEFAULT 'preset-owl'
                 CHECK (avatar_preset_id IN ('preset-owl', 'preset-fox', 'preset-axolotl'));
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyCompanionWanderingMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE app_settings
+            ADD COLUMN companion_wandering_enabled INTEGER NOT NULL DEFAULT 1
+                CHECK (companion_wandering_enabled IN (0, 1));
             """;
         command.ExecuteNonQuery();
     }

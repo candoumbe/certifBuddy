@@ -62,6 +62,8 @@ public static class UiText
             ["PresentReview"] = ("Présenter une question", "Present a question"),
             ["HideCompanion"] = ("Masquer le compagnon", "Hide companion"),
             ["ShowCompanion"] = ("Afficher le compagnon", "Show companion"),
+            ["DisableCompanionWandering"] = ("Arrêter la marche du compagnon", "Stop companion walking"),
+            ["EnableCompanionWandering"] = ("Activer la marche du compagnon", "Enable companion walking"),
             ["ReviewInvitation"] = ("Une série de révision vous attend.", "A review series is ready."),
             ["ReviewInvitationHint"] = ("Cliquez pour reprendre", "Click to resume"),
             ["NoCardsAvailable"] = ("Aucune carte disponible", "No cards available"),

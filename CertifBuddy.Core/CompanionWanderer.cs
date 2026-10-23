@@ -100,8 +100,12 @@ public static class CompanionMotionPolicy
 {
     /// <summary>
     /// The companion wanders only while the assistant is active (not paused, locked, suspended or closed),
-    /// no question is displayed and the user is not dragging it.
+    /// no question is displayed, the user has enabled walking and is not dragging it.
     /// </summary>
-    public static bool CanWander(bool isAssistantActive, bool isQuestionDisplayed, bool isBeingDragged) =>
-        isAssistantActive && !isQuestionDisplayed && !isBeingDragged;
+    public static bool CanWander(
+        bool isAssistantActive,
+        bool isQuestionDisplayed,
+        bool isBeingDragged,
+        bool isWanderingEnabled = true) =>
+        isAssistantActive && isWanderingEnabled && !isQuestionDisplayed && !isBeingDragged;
 }

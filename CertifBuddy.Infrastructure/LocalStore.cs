@@ -846,7 +846,7 @@ public sealed class LocalStore
             command.CommandText = """
                 SELECT active_package_id, interval_seconds, assistant_enabled,
                        ui_language, monitor_device_id, position_x, position_y,
-                       questions_per_series, avatar_preset_id
+                       questions_per_series, avatar_preset_id, companion_wandering_enabled
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -868,7 +868,8 @@ public sealed class LocalStore
                 reader.IsDBNull(5) ? null : reader.GetDouble(5),
                 reader.IsDBNull(6) ? null : reader.GetDouble(6),
                 reader.GetInt64(7),
-                reader.GetString(8));
+                reader.GetString(8),
+                reader.GetInt32(9) == 1);
         });
     }
 
@@ -929,11 +930,11 @@ public sealed class LocalStore
                 INSERT INTO app_settings (
                     id, active_package_id, interval_seconds, assistant_enabled,
                     ui_language, monitor_device_id, position_x, position_y,
-                    questions_per_series, avatar_preset_id
+                    questions_per_series, avatar_preset_id, companion_wandering_enabled
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
-                    $questions_per_series, $avatar_preset_id
+                    $questions_per_series, $avatar_preset_id, $companion_wandering_enabled
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -944,7 +945,8 @@ public sealed class LocalStore
                     position_x = excluded.position_x,
                     position_y = excluded.position_y,
                     questions_per_series = excluded.questions_per_series,
-                    avatar_preset_id = excluded.avatar_preset_id;
+                    avatar_preset_id = excluded.avatar_preset_id,
+                    companion_wandering_enabled = excluded.companion_wandering_enabled;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -954,7 +956,8 @@ public sealed class LocalStore
                 ("$position_x", settings.PositionX),
                 ("$position_y", settings.PositionY),
                 ("$questions_per_series", settings.QuestionsPerSeries),
-                ("$avatar_preset_id", settings.AvatarPresetId));
+                ("$avatar_preset_id", settings.AvatarPresetId),
+                ("$companion_wandering_enabled", settings.CompanionWanderingEnabled ? 1 : 0));
             return true;
         });
     }

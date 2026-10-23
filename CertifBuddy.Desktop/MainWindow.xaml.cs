@@ -40,6 +40,7 @@ public partial class MainWindow : Window
     private string _activeAvatarPresetId = AvatarStoryboard.OwlPresetId;
     private string _pendingAvatarPresetId = AvatarStoryboard.OwlPresetId;
     private bool _isRefreshingAvatarSelection;
+    private bool _companionWanderingEnabled;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
     {
@@ -49,6 +50,7 @@ public partial class MainWindow : Window
         _activeAvatarPresetId = settings.AvatarPresetId;
         _pendingAvatarPresetId = settings.AvatarPresetId;
         _uiLanguage = settings.UiLanguage;
+        _companionWanderingEnabled = settings.CompanionWanderingEnabled;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
         InitializeStatisticsFilters();
@@ -57,6 +59,7 @@ public partial class MainWindow : Window
             settings.MonitorDeviceId,
             settings.PositionX,
             settings.PositionY);
+        _companionWindow.IsWanderingEnabled = _companionWanderingEnabled;
         _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         _companionWindow.PositionCommitted += CompanionWindow_PositionCommitted;
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
@@ -108,6 +111,23 @@ public partial class MainWindow : Window
         else
         {
             _companionDisplayStateMachine.TryHide();
+        }
+    }
+
+    private void CompanionWandering_Click(object sender, RoutedEventArgs e)
+    {
+        var enabled = !_companionWanderingEnabled;
+        try
+        {
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with { CompanionWanderingEnabled = enabled });
+            _companionWanderingEnabled = enabled;
+            _companionWindow.IsWanderingEnabled = enabled;
+            RefreshCompanionWanderingButton();
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
         }
     }
 
@@ -1439,6 +1459,7 @@ public partial class MainWindow : Window
         PauseButton.IsEnabled = _assistantSession.IsActive;
         PresentReviewButton.IsEnabled = hasUsablePackage && _assistantSession.CanPresentManually;
         RefreshCompanionVisibilityButton();
+        RefreshCompanionWanderingButton();
     }
 
     private string GetNextSeriesStatus(bool hasUsablePackage)
@@ -1485,6 +1506,10 @@ public partial class MainWindow : Window
             _companionDisplayStateMachine.IsHidden ? "ShowCompanion" : "HideCompanion");
         CompanionVisibilityButton.IsEnabled = !_companionDisplayStateMachine.IsQuestionDisplayed;
     }
+
+    private void RefreshCompanionWanderingButton() =>
+        CompanionWanderingButton.Content = Text(
+            _companionWanderingEnabled ? "DisableCompanionWandering" : "EnableCompanionWandering");
 
     private void RefreshPackageList(
         string? preferredPackageId = null,

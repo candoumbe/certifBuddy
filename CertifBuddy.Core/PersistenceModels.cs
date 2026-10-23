@@ -74,7 +74,8 @@ public sealed record AppSettings(
     double? PositionX,
     double? PositionY,
     long QuestionsPerSeries = 1,
-    string AvatarPresetId = AvatarStoryboard.OwlPresetId)
+    string AvatarPresetId = AvatarStoryboard.OwlPresetId,
+    bool CompanionWanderingEnabled = true)
 {
     public static AppSettings Default { get; } =
         new(
@@ -85,5 +86,6 @@ public sealed record AppSettings(
             null,
             null,
             null,
-            AvatarPresetId: AvatarStoryboard.OwlPresetId);
+            AvatarPresetId: AvatarStoryboard.OwlPresetId,
+            CompanionWanderingEnabled: true);
 }

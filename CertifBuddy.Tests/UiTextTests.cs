@@ -23,6 +23,15 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void CompanionWanderingActions_AreLocalizedAndDescribeTheNextAction()
+    {
+        Assert.AreEqual("Arrêter la marche du compagnon", UiText.Get("DisableCompanionWandering", "fr"));
+        Assert.AreEqual("Stop companion walking", UiText.Get("DisableCompanionWandering", "en"));
+        Assert.AreEqual("Activer la marche du compagnon", UiText.Get("EnableCompanionWandering", "fr"));
+        Assert.AreEqual("Enable companion walking", UiText.Get("EnableCompanionWandering", "en"));
+    }
+
+    [TestMethod]
     public void Get_RejectsUnsupportedLanguages()
     {
         var exception = Assert.ThrowsExactly<ArgumentOutOfRangeException>(

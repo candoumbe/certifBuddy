@@ -104,6 +104,25 @@ public sealed class CompanionWandererTests
     }
 
     [TestMethod]
+    public void Reset_ClearsRestSoWanderingCanResumeImmediately()
+    {
+        var wanderer = new CompanionWanderer(
+            new Random(3),
+            speedPerSecond: 100_000,
+            minimumRest: TimeSpan.FromSeconds(5),
+            maximumRest: TimeSpan.FromSeconds(5));
+        var start = new ScreenPoint(450, 350);
+        var reached = wanderer.Advance(start, WorkArea, Companion, TimeSpan.FromSeconds(1));
+
+        Assert.AreEqual(reached, wanderer.Advance(reached, WorkArea, Companion, TimeSpan.FromSeconds(1)));
+
+        wanderer.Reset();
+
+        var resumed = wanderer.Advance(reached, WorkArea, Companion, TimeSpan.FromMilliseconds(40));
+        Assert.IsGreaterThan(0, Distance(reached, resumed));
+    }
+
+    [TestMethod]
     public void Constructor_RejectsInvalidSettings()
     {
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(
@@ -116,19 +135,25 @@ public sealed class CompanionWandererTests
     }
 
     [TestMethod]
-    [DataRow(true, false, false, true)]
-    [DataRow(false, false, false, false)]
-    [DataRow(true, true, false, false)]
-    [DataRow(true, false, true, false)]
+    [DataRow(true, false, false, true, true)]
+    [DataRow(false, false, false, true, false)]
+    [DataRow(true, true, false, true, false)]
+    [DataRow(true, false, true, true, false)]
+    [DataRow(true, false, false, false, false)]
     public void MotionPolicy_StopsWanderingWhenPausedQuestionDisplayedOrDragged(
         bool isAssistantActive,
         bool isQuestionDisplayed,
         bool isBeingDragged,
+        bool isWanderingEnabled,
         bool expected)
     {
         Assert.AreEqual(
             expected,
-            CompanionMotionPolicy.CanWander(isAssistantActive, isQuestionDisplayed, isBeingDragged));
+            CompanionMotionPolicy.CanWander(
+                isAssistantActive,
+                isQuestionDisplayed,
+                isBeingDragged,
+                isWanderingEnabled));
     }
 
     [TestMethod]

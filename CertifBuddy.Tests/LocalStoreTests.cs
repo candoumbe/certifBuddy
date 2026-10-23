@@ -77,7 +77,7 @@ public sealed class LocalStoreTests
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -131,6 +131,7 @@ public sealed class LocalStoreTests
         };
         _store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
             ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
             ALTER TABLE app_settings DROP COLUMN questions_per_series;
             PRAGMA user_version = 1;
@@ -157,6 +158,7 @@ public sealed class LocalStoreTests
         };
         _store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
             ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
             PRAGMA user_version = 2;
             """);
@@ -169,6 +171,30 @@ public sealed class LocalStoreTests
             settings with { AvatarPresetId = AvatarStoryboard.OwlPresetId },
             migratedSettings);
         Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionThreeSettingsAndDefaultsCompanionWanderingToEnabled()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            QuestionsPerSeries = 5,
+            CompanionWanderingEnabled = false
+        };
+        _store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
+            PRAGMA user_version = 3;
+            """);
+
+        var migratedDatabase = new LocalDatabase(_databaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedSettings = new LocalStore(migratedDatabase).GetSettings();
+
+        Assert.AreEqual(settings with { CompanionWanderingEnabled = true }, migratedSettings);
+        Assert.AreEqual(4, QueryInt32("PRAGMA user_version;"));
     }
 
     [TestMethod]
@@ -769,6 +795,24 @@ public sealed class LocalStoreTests
         Assert.ThrowsExactly<LocalStorageException>(
             () => _store.SaveSettings(settings with { AvatarPresetId = "preset-unapproved" }));
         Assert.AreEqual(settings, _store.GetSettings());
+    }
+
+    [TestMethod]
+    public void SaveSettings_PersistsCompanionWanderingPreferenceAcrossRestart()
+    {
+        foreach (var enabled in new[] { false, true })
+        {
+            var settings = AppSettings.Default with { CompanionWanderingEnabled = enabled };
+            _store.SaveSettings(settings);
+
+            var reopenedDatabase = new LocalDatabase(_databaseFilePath);
+            reopenedDatabase.Initialize();
+
+            Assert.AreEqual(
+                settings,
+                new LocalStore(reopenedDatabase).GetSettings(),
+                $"The walking preference should remain {enabled} after restart.");
+        }
     }
 
     [TestMethod]
