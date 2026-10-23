@@ -26,7 +26,7 @@ En tant qu’utilisateur, je veux un graphique d’évolution des questions pré
 
 ## Fichiers pertinents
 
-- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.xaml.cs` — graphique local en barres, axes, granularité et états sans données.
+- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.Statistics.cs` — graphique local en barres, axes, granularité et états sans données.
 - `CertifBuddy.Desktop/StatisticsTimelineChartData.cs` et `CertifBuddy.Tests/StatisticsTimelineChartDataTests.cs` — préparation testable des graduations, valeurs et libellés du graphique.
 - `CertifBuddy.Core/UiText.cs` et `CertifBuddy.Tests/UiTextTests.cs` — libellés FR/EN et test de leur présence.
 - `CertifBuddy.Core/ReviewTimelineAggregator.cs` et `CertifBuddy.Tests/ReviewTimelineAggregatorTests.cs` — valeurs agrégées déjà vérifiées pour les granularités et tous les résultats.

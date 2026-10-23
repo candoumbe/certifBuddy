@@ -43,7 +43,7 @@ Ajouter les tests unitaires et d’intégration appropriés aux composants sans 
 
 ## Fichiers concernés
 
-- `CertifBuddy.Tests/LocalStoreTests.cs`
+- `CertifBuddy.Tests/LocalStoreTestBase.cs`, `LocalDatabaseSchemaTests.cs` et `LocalStore*Tests.cs` (paquets, cartes, réglages, révisions, statistiques)
 - `specifications/05-recette-et-livraison.md`
 - `backlog/features/06-recette-et-livraison/US-014-tests-automatises.md`
 - `backlog/README.md`

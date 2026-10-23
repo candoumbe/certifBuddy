@@ -44,7 +44,7 @@ Réaliser la surcouche WPF flottante, sans bordure ni barre de titre classique, 
 
 ## Vérifications réalisées
 
-- Tests automatisés : `CompanionLayoutTests` (bornage, normalisation aller-retour, moniteur secondaire à coordonnées négatives, placement et bascule de la bulle), `CompanionWandererTests` (déplacement lent, variation de position, repos, absence de saut, politique de mouvement selon pause/question/glisser/verrouillage/fermeture) et `LocalStoreTests` (persistance de la position normalisée et rejet des valeurs invalides). `dotnet test CertifBuddy.sln` passe.
+- Tests automatisés : `CompanionLayoutTests` (bornage, normalisation aller-retour, moniteur secondaire à coordonnées négatives, placement et bascule de la bulle), `CompanionWandererTests` (déplacement lent, variation de position, repos, absence de saut, politique de mouvement selon pause/question/glisser/verrouillage/fermeture) et `LocalStoreSettingsTests` (persistance de la position normalisée et rejet des valeurs invalides). `dotnet test CertifBuddy.sln` passe.
 - Validation sur le poste Windows cible (20/10/2026, deux moniteurs : `DISPLAY1` principal 1920 × 1032 utile et `DISPLAY2` 1920 × 1080 au-dessus), par un scénario automatisé Win32/UI Automation sur le bureau réel avec une autre application au premier plan :
   - styles `WS_EX_NOACTIVATE`, `WS_EX_TOOLWINDOW`, `WS_EX_LAYERED` et `WS_EX_TOPMOST` présents sur le compagnon et la bulle ;
   - l’application au premier plan le reste à l’apparition de la bulle, pendant les clics « Révéler la réponse »/« Correct », pendant le glisser-déposer et à l’apparition d’une seconde bulle ;

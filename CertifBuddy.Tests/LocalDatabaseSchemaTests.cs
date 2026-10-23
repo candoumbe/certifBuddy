@@ -1,0 +1,390 @@
+using CertifBuddy.Core;
+using CertifBuddy.Infrastructure;
+using Microsoft.Data.Sqlite;
+
+namespace CertifBuddy.Tests;
+
+[TestClass]
+public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
+{
+    [TestMethod]
+    public void Initialize_CreatesDatabaseSchemaIndexesAndDefaultSettings()
+    {
+        Assert.IsTrue(File.Exists(DatabaseFilePath));
+
+        var tables = QueryStrings("""
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name NOT LIKE 'sqlite_%'
+            ORDER BY name;
+            """);
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                "app_settings",
+                "card_review_state",
+                "card_tags",
+                "cards",
+                "packages",
+                "review_events"
+            },
+            tables.ToArray());
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                "ix_card_review_state_due_at",
+                "ix_cards_package_position",
+                "ix_review_events_card_shown"
+            },
+            QueryStrings("""
+                SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'ix_%'
+                ORDER BY name;
+                """).ToArray());
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual(AppSettings.Default, Store.GetSettings());
+        Assert.AreEqual(1L, Store.GetSettings().QuestionsPerSeries);
+        var expectedColumns = new Dictionary<string, string[]>
+        {
+            ["packages"] = ["id", "name", "created_at", "updated_at"],
+            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at"],
+            ["card_tags"] = ["card_id", "tag", "position"],
+            ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
+            ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled"]
+        };
+        foreach (var (tableName, columns) in expectedColumns)
+        {
+            CollectionAssert.AreEqual(
+                columns,
+                QueryStrings($"PRAGMA table_info({tableName});", columnIndex: 1).ToArray());
+        }
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesAnExistingVersionZeroDatabaseToCurrentSchema()
+    {
+        var existingDatabasePath = Path.Combine(TestDirectory, "version-zero.db");
+        using (var connection = OpenRawConnection(existingDatabasePath))
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "PRAGMA user_version = 0;";
+            command.ExecuteNonQuery();
+        }
+
+        var database = new LocalDatabase(existingDatabasePath);
+        database.Initialize();
+
+        using var migratedConnection = database.OpenConnection();
+        Assert.AreEqual(
+            LocalDatabase.CurrentSchemaVersion,
+            ExecuteScalarInt32(migratedConnection, "PRAGMA user_version;"));
+        Assert.AreEqual(
+            6,
+            ExecuteScalarInt32(
+                migratedConnection,
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"));
+        Assert.AreEqual(AppSettings.Default, new LocalStore(database).GetSettings());
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionOneSettingsAndPreservesExistingPackageData()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var settings = AppSettings.Default with
+        {
+            ActivePackageId = package.Id,
+            IntervalSeconds = 1200,
+            AssistantEnabled = true,
+            UiLanguage = "en",
+            MonitorDeviceId = "monitor-1",
+            PositionX = 0.25,
+            PositionY = 0.75,
+            QuestionsPerSeries = 9
+        };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
+            ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
+            ALTER TABLE app_settings DROP COLUMN questions_per_series;
+            PRAGMA user_version = 1;
+            """);
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedStore = new LocalStore(migratedDatabase);
+
+        Assert.AreEqual(settings with { QuestionsPerSeries = 1 }, migratedStore.GetSettings());
+        Assert.AreEqual(package, migratedStore.GetPackage(package.Id));
+        Assert.AreEqual(cards[0].Question, migratedStore.GetCards(package.Id).Single().Question);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionTwoDatabaseAndPreservesSettingsWithInitialAvatarPreset()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            QuestionsPerSeries = 5
+        };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
+            ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
+            PRAGMA user_version = 2;
+            """);
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedSettings = new LocalStore(migratedDatabase).GetSettings();
+
+        Assert.AreEqual(
+            settings with { AvatarPresetId = AvatarStoryboard.OwlPresetId },
+            migratedSettings);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionThreeSettingsAndDefaultsCompanionWanderingToEnabled()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            QuestionsPerSeries = 5,
+            CompanionWanderingEnabled = false
+        };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
+            PRAGMA user_version = 3;
+            """);
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedSettings = new LocalStore(migratedDatabase).GetSettings();
+
+        Assert.AreEqual(settings with { CompanionWanderingEnabled = true }, migratedSettings);
+        Assert.AreEqual(4, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void LocalDataPath_UsesTheCurrentUsersLocalApplicationDataFolder()
+    {
+        var expected = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "CertifBuddy",
+            "certif-buddy.db");
+
+        Assert.AreEqual(expected, LocalDataPaths.GetDatabaseFilePath());
+    }
+
+    [TestMethod]
+    public void EveryOpenedConnection_EnablesForeignKeyEnforcement()
+    {
+        using var firstConnection = Database.OpenConnection();
+        using var secondConnection = Database.OpenConnection();
+
+        Assert.AreEqual(1, ExecuteScalarInt32(firstConnection, "PRAGMA foreign_keys;"));
+        Assert.AreEqual(1, ExecuteScalarInt32(secondConnection, "PRAGMA foreign_keys;"));
+    }
+
+    [TestMethod]
+    public void Schema_EnforcesPackageCardTagReviewAndSingletonConstraints()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var card = cards[0];
+
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO packages VALUES ($id, ' ', $created, $updated);",
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$created", "2026-10-19T09:00:00.000Z"),
+                ("$updated", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO packages VALUES ($id, $name, $created, $updated);",
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$name", new string('x', 101)),
+                ("$created", "2026-10-19T09:00:00.000Z"),
+                ("$updated", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, -1, 'question', 'answer', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", package.Id),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, 1, 'question', ' ', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", package.Id),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, 0, 'duplicate', 'answer', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", package.Id),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, ' ', 0);",
+                ("$id", card.Id)));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, $tag, 0);",
+                ("$id", card.Id),
+                ("$tag", new string('x', 65))));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, 'negative', -1);",
+                ("$id", card.Id)));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("INSERT INTO card_tags (card_id, tag, position) VALUES ($id, 'orphan', 0);",
+                ("$id", Guid.NewGuid().ToString("D"))));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO card_review_state (card_id, level, due_at)
+                VALUES ($id, 0, '2026-10-19T09:00:00.000Z');
+                """,
+                ("$id", Guid.NewGuid().ToString("D"))));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE card_review_state SET level = 6 WHERE card_id = $id;",
+                ("$id", card.Id)));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO review_events (
+                    id, card_id, shown_at, outcome, level_before, due_at_before
+                ) VALUES ($id, $card_id, $shown, 'unknown', 0, $due);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$card_id", card.Id),
+                ("$shown", "2026-10-19T10:00:00.000Z"),
+                ("$due", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO review_events (
+                    id, card_id, shown_at, outcome, level_before, due_at_before
+                ) VALUES ($id, $card_id, $shown, 'again', 0, $due);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$card_id", Guid.NewGuid().ToString("D")),
+                ("$shown", "2026-10-19T10:00:00.000Z"),
+                ("$due", "2026-10-19T09:00:00.000Z")));
+        Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("DELETE FROM app_settings WHERE id = 1;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("""
+                INSERT INTO cards (id, package_id, position, question, answer, created_at)
+                VALUES ($id, $package_id, 2, 'question', 'answer', $created);
+                """,
+                ("$id", Guid.NewGuid().ToString("D")),
+                ("$package_id", Guid.NewGuid().ToString("D")),
+                ("$created", "2026-10-19T09:00:00.000Z")));
+    }
+
+    [TestMethod]
+    public void MigrationFailure_RollsBackPartialSchemaAndPreservesExistingData()
+    {
+        var databasePath = Path.Combine(TestDirectory, "blocked-migration.db");
+        using (var connection = OpenRawConnection(databasePath))
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                CREATE TABLE cards (id TEXT PRIMARY KEY);
+                INSERT INTO cards (id) VALUES ('preserved');
+                """;
+            command.ExecuteNonQuery();
+        }
+
+        var database = new LocalDatabase(databasePath);
+
+        Assert.ThrowsExactly<LocalStorageException>(database.Initialize);
+
+        using var verifiedConnection = OpenRawConnection(databasePath);
+        Assert.AreEqual(0, ExecuteScalarInt32(verifiedConnection,
+            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'packages';"));
+        Assert.AreEqual(1, ExecuteScalarInt32(verifiedConnection, "SELECT COUNT(*) FROM cards WHERE id = 'preserved';"));
+        Assert.AreEqual(0, ExecuteScalarInt32(verifiedConnection, "PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_RejectsNewerSchemaVersionWithoutChangingDatabase()
+    {
+        var databasePath = Path.Combine(TestDirectory, "newer-schema.db");
+        using (var connection = OpenRawConnection(databasePath))
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                CREATE TABLE preserve_me (value TEXT NOT NULL);
+                INSERT INTO preserve_me (value) VALUES ('existing');
+                PRAGMA user_version = 99;
+                """;
+            command.ExecuteNonQuery();
+        }
+
+        var exception = Assert.ThrowsExactly<LocalStorageException>(
+            () => new LocalDatabase(databasePath).Initialize());
+
+        StringAssert.Contains(exception.Message, "version de schéma plus récente");
+        using var verifiedConnection = OpenRawConnection(databasePath);
+        Assert.AreEqual(99, ExecuteScalarInt32(verifiedConnection, "PRAGMA user_version;"));
+        Assert.AreEqual(1, ExecuteScalarInt32(verifiedConnection, "SELECT COUNT(*) FROM preserve_me;"));
+        Assert.AreEqual(0, ExecuteScalarInt32(verifiedConnection,
+            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'packages';"));
+    }
+
+    [TestMethod]
+    public void Initialize_FailureToCreateDatabaseDirectoryIsReportedExplicitly()
+    {
+        var blockerPath = Path.Combine(TestDirectory, "not-a-directory");
+        File.WriteAllText(blockerPath, "occupied");
+        var inaccessiblePath = Path.Combine(blockerPath, "database.db");
+
+        var exception = Assert.ThrowsExactly<LocalStorageException>(
+            () => new LocalDatabase(inaccessiblePath).Initialize());
+
+        StringAssert.Contains(exception.Message, "base locale n’a pas pu être initialisée");
+        Assert.IsNotNull(exception.InnerException);
+        Assert.IsFalse(File.Exists(inaccessiblePath));
+    }
+
+    [TestMethod]
+    public void Initialize_IsIdempotentAndKeepsExistingSettingsAndPackageData()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var settings = AppSettings.Default with
+        {
+            ActivePackageId = package.Id,
+            IntervalSeconds = 1200,
+            AssistantEnabled = true,
+            UiLanguage = "en"
+        };
+        Store.SaveSettings(settings);
+
+        var reopenedDatabase = new LocalDatabase(DatabaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+
+        Assert.AreEqual(settings, reopenedStore.GetSettings());
+        Assert.AreEqual(package, reopenedStore.GetPackage(package.Id));
+        Assert.AreEqual(cards[0].Question, reopenedStore.GetCards(package.Id).Single().Question);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_ReportsCorruptDatabaseWithoutReplacingItsContents()
+    {
+        var corruptPath = Path.Combine(TestDirectory, "corrupt.db");
+        var originalContent = System.Text.Encoding.UTF8.GetBytes("not a SQLite database");
+        File.WriteAllBytes(corruptPath, originalContent);
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => new LocalDatabase(corruptPath).Initialize());
+
+        CollectionAssert.AreEqual(originalContent, File.ReadAllBytes(corruptPath));
+    }
+}

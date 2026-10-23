@@ -31,5 +31,5 @@ La page Statistiques utilise le fuseau local et transmet les événements agrég
 
 - `CertifBuddy.Core/ReviewTimelineFilter.cs` — période par défaut et validation des bornes.
 - `CertifBuddy.Core/UiText.cs` — libellés et états localisés.
-- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.xaml.cs` — filtres et rendu de la page Statistiques.
-- `CertifBuddy.Tests/ReviewTimelineFilterTests.cs`, `LocalStoreTests.cs` et `UiTextTests.cs` — tests des bornes, périmètres, états et absence d’effet sur le paquet actif.
+- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.Statistics.cs` — filtres et rendu de la page Statistiques.
+- `CertifBuddy.Tests/ReviewTimelineFilterTests.cs`, `LocalStoreStatisticsTests.cs` et `UiTextTests.cs` — tests des bornes, périmètres, états et absence d’effet sur le paquet actif.

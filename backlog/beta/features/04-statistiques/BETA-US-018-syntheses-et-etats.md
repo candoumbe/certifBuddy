@@ -28,6 +28,6 @@ La page Statistiques reprend les indicateurs du stockage alpha pour le paquet ch
 
 ## Fichiers pertinents
 
-- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.xaml.cs` — synthèse courante, périmètre et états de lecture.
+- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.Statistics.cs` — synthèse courante, périmètre et états de lecture.
 - `CertifBuddy.Core/UiText.cs` — explications FR/EN des périmètres et états vides.
-- `CertifBuddy.Tests/LocalStoreTests.cs` et `UiTextTests.cs` — agrégats, suppression et libellés.
+- `CertifBuddy.Tests/LocalStoreStatisticsTests.cs` et `UiTextTests.cs` — agrégats, suppression et libellés.

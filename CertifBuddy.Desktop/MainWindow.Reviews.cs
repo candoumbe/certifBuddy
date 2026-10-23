@@ -1,0 +1,316 @@
+using System.Windows;
+using CertifBuddy.Core;
+using CertifBuddy.Infrastructure;
+
+namespace CertifBuddy.Desktop;
+
+public partial class MainWindow
+{
+    private ReviewPromptWindow? _activePromptWindow;
+    private ReviewInvitationWindow? _reviewInvitationWindow;
+    private string? _lastReviewCardId;
+    private readonly HashSet<string> _presentedCardIds = new(StringComparer.Ordinal);
+
+    private void PresentNextReviewCard(bool showNoCardMessage = true, bool manual = false)
+    {
+        if (_isClosed
+            || !_assistantSession.IsActive
+            || (manual ? !_assistantSession.CanPresentManually : !_assistantSession.CanPresent))
+        {
+            return;
+        }
+
+        try
+        {
+            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            if (activePackageId is null)
+            {
+                if (showNoCardMessage)
+                {
+                    MessageBox.Show(
+                        Text("SelectPackageForReview"),
+                        Text("NoCardsAvailable"),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                }
+
+                return;
+            }
+
+            var cardId = _localStore.GetNextReviewCardId(
+                activePackageId,
+                DateTimeOffset.UtcNow,
+                _lastReviewCardId,
+                manual || !_assistantSession.IsSeriesActive ? null : _presentedCardIds);
+            if (cardId is null)
+            {
+                if (!manual)
+                {
+                    _assistantSession.EndSeries();
+                    _presentedCardIds.Clear();
+                    RefreshAssistantControls();
+                }
+
+                if (showNoCardMessage)
+                {
+                    MessageBox.Show(
+                        Text("NoCardDue"),
+                        Text("ReviewCompleted"),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                }
+
+                return;
+            }
+
+            var card = _localStore.GetCards(activePackageId).FirstOrDefault(
+                candidate => candidate.Id == cardId);
+            if (card is null)
+            {
+                throw new LocalStorageException(
+                    Text("ReviewCardMissing"),
+                    new InvalidOperationException($"Carte introuvable : {cardId}."));
+            }
+
+            var canBegin = manual
+                ? _assistantSession.TryBeginManualPresentation(hasEligibleCard: true)
+                : _assistantSession.TryBeginPresentation(hasEligibleCard: true);
+            if (!canBegin)
+            {
+                return;
+            }
+
+            if (!manual)
+            {
+                if (_assistantSession.QuestionsPresentedInSeries == 0)
+                {
+                    _presentedCardIds.Clear();
+                }
+
+                _presentedCardIds.Add(card.Id);
+            }
+
+            RefreshAssistantControls();
+            ShowReviewBubble(card);
+        }
+        catch (LocalStorageException exception)
+        {
+            _reviewTimer.Stop();
+            _assistantSession.Pause();
+            _presentedCardIds.Clear();
+            RefreshAssistantControls();
+            ShowPackageStorageError("ReviewPromptNotSaved", exception);
+        }
+    }
+
+    private void RefreshScheduledReviewInvitation()
+    {
+        if (_companionDisplayStateMachine.IsHidden && HasEligibleScheduledReviewCard())
+        {
+            _companionDisplayStateMachine.TryShowInvitation();
+            return;
+        }
+
+        DismissScheduledReviewInvitation();
+    }
+
+    private bool HasEligibleScheduledReviewCard()
+    {
+        if (_isClosed
+            || _isSystemLocked
+            || _isSystemSuspended
+            || !_assistantSession.CanPresent
+            || !_companionDisplayStateMachine.IsHidden
+            || _companionDisplayStateMachine.IsQuestionDisplayed
+            || _activePromptWindow is not null)
+        {
+            return false;
+        }
+
+        try
+        {
+            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            return activePackageId is not null
+                && _localStore.GetNextReviewCardId(
+                    activePackageId,
+                    DateTimeOffset.UtcNow,
+                    _lastReviewCardId,
+                    _assistantSession.IsSeriesActive ? _presentedCardIds : null) is not null;
+        }
+        catch (LocalStorageException exception)
+        {
+            _reviewTimer.Stop();
+            _assistantSession.Pause();
+            _presentedCardIds.Clear();
+            DismissScheduledReviewInvitation();
+            RefreshAssistantControls();
+            ShowPackageStorageError("ReviewPromptNotSaved", exception);
+            return false;
+        }
+    }
+
+    private void ShowReviewInvitationWindow()
+    {
+        if (_reviewInvitationWindow is not null
+            || !_companionDisplayStateMachine.IsHidden
+            || !_companionDisplayStateMachine.IsInvitationDisplayed)
+        {
+            return;
+        }
+
+        var invitation = new ReviewInvitationWindow();
+        invitation.Accepted += ReviewInvitation_Accepted;
+        invitation.Closed += (_, _) => ReviewInvitation_Closed(invitation);
+        invitation.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+        _reviewInvitationWindow = invitation;
+        invitation.Show();
+    }
+
+    private void ReviewInvitation_Accepted(object? sender, EventArgs e)
+    {
+        if (sender is not ReviewInvitationWindow invitation
+            || !ReferenceEquals(_reviewInvitationWindow, invitation))
+        {
+            return;
+        }
+
+        DismissScheduledReviewInvitation();
+        if (HasEligibleScheduledReviewCard())
+        {
+            PresentNextReviewCard(showNoCardMessage: false);
+        }
+    }
+
+    private void ReviewInvitation_Closed(ReviewInvitationWindow invitation)
+    {
+        if (!ReferenceEquals(_reviewInvitationWindow, invitation))
+        {
+            return;
+        }
+
+        _reviewInvitationWindow = null;
+        invitation.Accepted -= ReviewInvitation_Accepted;
+        _companionDisplayStateMachine.DismissInvitation();
+    }
+
+    private void DismissScheduledReviewInvitation()
+    {
+        _companionDisplayStateMachine.DismissInvitation();
+        CloseReviewInvitationWindow();
+    }
+
+    private void CloseReviewInvitationWindow()
+    {
+        var invitation = _reviewInvitationWindow;
+        _reviewInvitationWindow = null;
+        if (invitation is null)
+        {
+            return;
+        }
+
+        invitation.Accepted -= ReviewInvitation_Accepted;
+        invitation.Close();
+    }
+
+    private void ShowReviewBubble(CardRecord card)
+    {
+        var solicitationId = Guid.NewGuid().ToString("N");
+        var promptWindow = new ReviewPromptWindow(card, _localStore);
+        promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, card.Id, solicitationId);
+        _activePromptWindow = promptWindow;
+        _characterStateMachine.BeginQuestion(solicitationId);
+        _companionDisplayStateMachine.BeginQuestion();
+        _companionWindow.IsQuestionDisplayed = true;
+        try
+        {
+            if (!_companionWindow.IsVisible)
+            {
+                _companionWindow.Show();
+            }
+
+            promptWindow.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+            promptWindow.Show();
+        }
+        catch
+        {
+            _activePromptWindow = null;
+            _companionWindow.IsQuestionDisplayed = false;
+            _companionDisplayStateMachine.CompleteQuestion();
+            _characterStateMachine.CompleteSolicitation(solicitationId, null);
+            _assistantSession.CompletePresentation(hasMoreEligibleCards: false);
+            throw;
+        }
+    }
+
+    private void ReviewBubble_Closed(ReviewPromptWindow promptWindow, string cardId, string solicitationId)
+    {
+        if (!ReferenceEquals(_activePromptWindow, promptWindow))
+        {
+            return;
+        }
+
+        _activePromptWindow = null;
+        var hasMoreEligibleCards = false;
+        if (!_isClosed
+            && !promptWindow.HasStorageFailure
+            && !promptWindow.PauseRequested
+            && promptWindow.RecordedOutcome is { } outcome
+            && outcome != ReviewOutcome.NoResult
+            && _assistantSession.IsSeriesActive
+            && !_assistantSession.WillEndSeriesAfterCurrentPresentation)
+        {
+            try
+            {
+                var activePackageId = _localStore.GetSettings().ActivePackageId;
+                hasMoreEligibleCards = activePackageId is not null
+                    && _localStore.GetNextReviewCardId(
+                        activePackageId,
+                        DateTimeOffset.UtcNow,
+                        cardId,
+                        _presentedCardIds) is not null;
+            }
+            catch (LocalStorageException exception)
+            {
+                _reviewTimer.Stop();
+                _assistantSession.Pause();
+                _presentedCardIds.Clear();
+                RefreshAssistantControls();
+                ShowPackageStorageError("ReviewPromptNotSaved", exception);
+            }
+        }
+
+        _assistantSession.CompletePresentation(
+            promptWindow.RecordedOutcome ?? ReviewOutcome.NoResult,
+            hasMoreEligibleCards);
+        if (!_assistantSession.IsSeriesActive)
+        {
+            _presentedCardIds.Clear();
+        }
+
+        if (_isClosed)
+        {
+            return;
+        }
+
+        RefreshAssistantControls();
+        if (promptWindow.HasReviewEvent)
+        {
+            _lastReviewCardId = cardId;
+        }
+
+        _companionDisplayStateMachine.CompleteQuestion();
+        _characterStateMachine.CompleteSolicitation(solicitationId, promptWindow.RecordedOutcome);
+        if (promptWindow.HasStorageFailure)
+        {
+            _reviewTimer.Stop();
+            _assistantSession.Pause();
+            _presentedCardIds.Clear();
+            RefreshAssistantControls();
+        }
+        RefreshStatistics();
+        if (promptWindow.PauseRequested)
+        {
+            UpdateAssistantState(isActive: false);
+        }
+    }
+}
