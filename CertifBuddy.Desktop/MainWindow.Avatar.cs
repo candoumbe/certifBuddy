@@ -41,9 +41,11 @@ public partial class MainWindow
         try
         {
             _ = preset.GetSequence(_companionWindow.CharacterControl.AnimationId);
+            var icon = AvatarWindowIcon.Create(preset);
             var settings = _localStore.GetSettings();
             _localStore.SaveSettings(settings with { AvatarPresetId = _pendingAvatarPresetId });
             _companionWindow.CharacterControl.Preset = preset;
+            AvatarWindowIcon.Apply(icon);
             _activeAvatarPresetId = _pendingAvatarPresetId;
             _avatarLoadError = null;
             AvatarSelectionStatus.Text = UiText.Format(
@@ -152,7 +154,10 @@ public partial class MainWindow
     {
         try
         {
-            _companionWindow.CharacterControl.Preset = LoadAvatarPreset(presetId);
+            var preset = LoadAvatarPreset(presetId);
+            var icon = AvatarWindowIcon.Create(preset);
+            _companionWindow.CharacterControl.Preset = preset;
+            AvatarWindowIcon.Apply(icon);
             return null;
         }
         catch (AvatarAssetException exception)

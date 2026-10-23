@@ -45,6 +45,7 @@ public partial class App : Application
                 settings.AssistantEnabled,
                 TimeSpan.FromSeconds(settings.IntervalSeconds),
                 questionsPerSeries: settings.QuestionsPerSeries);
+            AvatarWindowIcon.Initialize();
             var mainWindow = new MainWindow(assistantSession, localStore);
             MainWindow = mainWindow;
             var listenerTask = _singleInstanceCoordinator.StartActivationListener(
