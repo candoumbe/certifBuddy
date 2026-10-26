@@ -150,19 +150,7 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
             context.BeginFigure(points[0], false, false);
             for (var index = 1; index < points.Length; index++)
             {
-                var previous = index > 1 ? points[index - 2] : points[0];
-                var current = points[index - 1];
-                var next = points[index];
-                var following = index < points.Length - 1
-                    ? points[index + 1]
-                    : points[^1];
-                var controlPointOne = new Point(
-                    current.X + (next.X - previous.X) / 6,
-                    current.Y + (next.Y - previous.Y) / 6);
-                var controlPointTwo = new Point(
-                    next.X - (following.X - current.X) / 6,
-                    next.Y - (following.Y - current.Y) / 6);
-                context.BezierTo(controlPointOne, controlPointTwo, next, true, true);
+                context.LineTo(points[index], true, false);
             }
         }
 

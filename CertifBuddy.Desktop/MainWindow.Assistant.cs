@@ -47,10 +47,7 @@ public partial class MainWindow
         {
             var settings = _localStore.GetSettings();
             if (isActive
-                && (settings.ActivePackageId is not { } activePackageId
-                    || !_localStore.GetPackageSummaries().Any(
-                        summary => summary.Package.Id == activePackageId
-                            && summary.CardCount > 0)))
+                && !SelectedReviewPackages.Any())
             {
                 MessageBox.Show(
                     Text("SelectPackageForReview"),
@@ -187,14 +184,23 @@ public partial class MainWindow
 
     private void RefreshAssistantControls()
     {
-        var activePackage = ActivePackage;
-        var hasUsablePackage = activePackage is { CardCount: > 0 };
+        var reviewPackages = SelectedReviewPackages;
+        var hasUsablePackage = reviewPackages.Length > 0;
         AssistantStatus.Text = Text(_isTeamsMeetingActive
             ? "AssistantPausedForTeams"
             : _assistantSession.IsActive ? "AssistantRunning" : "AssistantStopped");
-        ActivePackageStatus.Text = activePackage is { } package
-            ? UiText.Format("ActivePackageStatus", _uiLanguage, package.Package.Name)
-            : Text("NoActivePackageStatus");
+        ActivePackageStatus.Text = reviewPackages.Length switch
+        {
+            0 => Text("NoActivePackageStatus"),
+            1 => UiText.Format(
+                "ActivePackageStatus",
+                _uiLanguage,
+                reviewPackages[0].Package.Name),
+            _ => UiText.Format(
+                "ReviewPackagesStatus",
+                _uiLanguage,
+                string.Join(", ", reviewPackages.Select(package => package.Package.Name)))
+        };
         NextSeriesStatus.Text = GetNextSeriesStatus(hasUsablePackage);
         _companionWindow.SetNextQuestionCountdown(
             hasUsablePackage && _assistantSession.IsActive

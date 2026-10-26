@@ -25,8 +25,8 @@ public partial class MainWindow
 
         try
         {
-            var activePackageId = _localStore.GetSettings().ActivePackageId;
-            if (activePackageId is null)
+            var reviewPackages = SelectedReviewPackages;
+            if (reviewPackages.Length == 0)
             {
                 if (showNoCardMessage)
                 {
@@ -40,8 +40,11 @@ public partial class MainWindow
                 return;
             }
 
+            var reviewPackageIds = reviewPackages
+                .Select(package => package.Package.Id)
+                .ToArray();
             var cardId = _localStore.GetNextReviewCardId(
-                activePackageId,
+                reviewPackageIds,
                 DateTimeOffset.UtcNow,
                 _lastReviewCardId,
                 manual || !_assistantSession.IsSeriesActive ? null : _presentedCardIds);
@@ -66,9 +69,22 @@ public partial class MainWindow
                 return;
             }
 
-            var card = _localStore.GetCards(activePackageId).FirstOrDefault(
-                candidate => candidate.Id == cardId);
-            if (card is null)
+            CardRecord? card = null;
+            PackageRecord? sourcePackage = null;
+            foreach (var package in reviewPackages)
+            {
+                card = _localStore.GetCards(package.Package.Id).FirstOrDefault(
+                    candidate => candidate.Id == cardId);
+                if (card is null)
+                {
+                    continue;
+                }
+
+                sourcePackage = package.Package;
+                break;
+            }
+
+            if (card is null || sourcePackage is null)
             {
                 throw new LocalStorageException(
                     Text("ReviewCardMissing"),
@@ -94,7 +110,9 @@ public partial class MainWindow
             }
 
             RefreshAssistantControls();
-            ShowReviewBubble(card);
+            ShowReviewBubble(
+                card,
+                reviewPackages.Length > 1 ? sourcePackage.Name : null);
         }
         catch (LocalStorageException exception)
         {
@@ -142,10 +160,12 @@ public partial class MainWindow
 
         try
         {
-            var activePackageId = _localStore.GetSettings().ActivePackageId;
-            return activePackageId is not null
+            var reviewPackageIds = SelectedReviewPackages
+                .Select(package => package.Package.Id)
+                .ToArray();
+            return reviewPackageIds.Length > 0
                 && _localStore.GetNextReviewCardId(
-                    activePackageId,
+                    reviewPackageIds,
                     DateTimeOffset.UtcNow,
                     _lastReviewCardId,
                     _assistantSession.IsSeriesActive ? _presentedCardIds : null) is not null;
@@ -258,10 +278,10 @@ public partial class MainWindow
         invitation.Close();
     }
 
-    private void ShowReviewBubble(CardRecord card)
+    private void ShowReviewBubble(CardRecord card, string? packageName)
     {
         var solicitationId = Guid.NewGuid().ToString("N");
-        var promptWindow = new ReviewPromptWindow(card, _localStore);
+        var promptWindow = new ReviewPromptWindow(card, _localStore, packageName);
         promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, card.Id, solicitationId);
         _activePromptWindow = promptWindow;
         _characterStateMachine.BeginQuestion(solicitationId);
@@ -309,10 +329,12 @@ public partial class MainWindow
         {
             try
             {
-                var activePackageId = _localStore.GetSettings().ActivePackageId;
-                hasMoreEligibleCards = activePackageId is not null
+                var reviewPackageIds = SelectedReviewPackages
+                    .Select(package => package.Package.Id)
+                    .ToArray();
+                hasMoreEligibleCards = reviewPackageIds.Length > 0
                     && _localStore.GetNextReviewCardId(
-                        activePackageId,
+                        reviewPackageIds,
                         DateTimeOffset.UtcNow,
                         cardId,
                         _presentedCardIds) is not null;

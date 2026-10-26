@@ -15,7 +15,7 @@ public sealed partial class LocalStore
                        ui_language, monitor_device_id, position_x, position_y,
                        questions_per_series, avatar_preset_id, companion_wandering_enabled,
                        use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
-                       review_snooze_minutes
+                       review_snooze_minutes, review_package_ids
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -46,6 +46,36 @@ public sealed partial class LocalStore
                     LocalStorageErrorKind.Corrupted);
             }
 
+            string[]? reviewPackageIds;
+            try
+            {
+                reviewPackageIds = reader.IsDBNull(14)
+                    ? null
+                    : JsonSerializer.Deserialize<string[]>(reader.GetString(14))
+                        ?? throw new JsonException("La liste des paquets est nulle.");
+                if (reviewPackageIds is not null
+                    && (reviewPackageIds.Any(string.IsNullOrWhiteSpace)
+                        || reviewPackageIds.Distinct(StringComparer.Ordinal).Count()
+                            != reviewPackageIds.Length))
+                {
+                    throw new JsonException("La liste des paquets contient des identifiants invalides.");
+                }
+
+                if (reviewPackageIds is { Length: 1 }
+                    && !reader.IsDBNull(0)
+                    && string.Equals(reader.GetString(0), reviewPackageIds[0], StringComparison.Ordinal))
+                {
+                    reviewPackageIds = null;
+                }
+            }
+            catch (JsonException exception)
+            {
+                throw new LocalStorageException(
+                    "La sélection des paquets à réviser est invalide.",
+                    exception,
+                    LocalStorageErrorKind.Corrupted);
+            }
+
             return new AppSettings(
                 reader.IsDBNull(0) ? null : reader.GetString(0),
                 reader.GetInt32(1),
@@ -60,7 +90,8 @@ public sealed partial class LocalStore
                 useFixedSchedule,
                 slots,
                 reader.GetInt32(12) == 1,
-                reader.GetInt32(13));
+                reader.GetInt32(13),
+                reviewPackageIds);
         });
     }
 
@@ -112,28 +143,52 @@ public sealed partial class LocalStore
                 new ArgumentOutOfRangeException(nameof(settings), settings.AvatarPresetId, null));
         }
 
+        var reviewPackageIds = settings.ReviewPackageIds
+            ?? (settings.ActivePackageId is { } activePackageId ? [activePackageId] : []);
+        if (reviewPackageIds.Any(string.IsNullOrWhiteSpace)
+            || reviewPackageIds.Distinct(StringComparer.Ordinal).Count() != reviewPackageIds.Count)
+        {
+            throw new LocalStorageException(
+                "La sélection des paquets à réviser contient des identifiants invalides.",
+                new ArgumentException("Les identifiants doivent être non vides et uniques."));
+        }
+
+        var serializedReviewPackageIds = settings.ReviewPackageIds is null
+            && settings.ActivePackageId is null
+                ? null
+                : JsonSerializer.Serialize(reviewPackageIds);
+
         InConnection(connection =>
         {
-            if (settings.AssistantEnabled)
+            var hasCardsInReviewPackages = false;
+            foreach (var packageId in reviewPackageIds)
             {
                 using var command = connection.CreateCommand();
                 command.CommandText = """
-                    SELECT EXISTS (
+                    SELECT EXISTS (SELECT 1 FROM packages WHERE id = $package_id),
+                           EXISTS (
                         SELECT 1
-                        FROM packages
-                        INNER JOIN cards ON cards.package_id = packages.id
-                        WHERE packages.id = $active_package_id
+                        FROM cards
+                        WHERE cards.package_id = $package_id
                     );
                     """;
-                command.Parameters.AddWithValue(
-                    "$active_package_id",
-                    settings.ActivePackageId is null ? DBNull.Value : settings.ActivePackageId);
-                if (Convert.ToInt32(command.ExecuteScalar()) != 1)
+                command.Parameters.AddWithValue("$package_id", packageId);
+                using var reader = command.ExecuteReader();
+                if (!reader.Read() || reader.GetInt32(0) != 1)
                 {
                     throw new LocalStorageException(
-                        "Sélectionnez un paquet contenant au moins une carte avant d’activer l’assistant.",
-                        new InvalidOperationException("L’assistant nécessite un paquet actif non vide."));
+                        "Un paquet sélectionné pour les révisions n’existe plus.",
+                        new InvalidOperationException($"Le paquet « {packageId} » est introuvable."));
                 }
+
+                hasCardsInReviewPackages |= reader.GetInt32(1) == 1;
+            }
+
+            if (settings.AssistantEnabled && !hasCardsInReviewPackages)
+            {
+                throw new LocalStorageException(
+                    "Sélectionnez au moins un paquet contenant des cartes avant d’activer l’assistant.",
+                    new InvalidOperationException("L’assistant nécessite un paquet de révision non vide."));
             }
 
             Execute(connection, null, """
@@ -142,13 +197,13 @@ public sealed partial class LocalStore
                     ui_language, monitor_device_id, position_x, position_y,
                     questions_per_series, avatar_preset_id, companion_wandering_enabled,
                     use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
-                    review_snooze_minutes
+                    review_snooze_minutes, review_package_ids
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
                     $questions_per_series, $avatar_preset_id, $companion_wandering_enabled,
                     $use_fixed_schedule, $daily_review_slots, $pause_during_teams_meetings,
-                    $review_snooze_minutes
+                    $review_snooze_minutes, $review_package_ids
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -164,7 +219,8 @@ public sealed partial class LocalStore
                     use_fixed_schedule = excluded.use_fixed_schedule,
                     daily_review_slots = excluded.daily_review_slots,
                     pause_during_teams_meetings = excluded.pause_during_teams_meetings,
-                    review_snooze_minutes = excluded.review_snooze_minutes;
+                    review_snooze_minutes = excluded.review_snooze_minutes,
+                    review_package_ids = excluded.review_package_ids;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -180,7 +236,8 @@ public sealed partial class LocalStore
                 ("$pause_during_teams_meetings", settings.PauseDuringTeamsMeetings ? 1 : 0),
                 ("$review_snooze_minutes", settings.ReviewSnoozeMinutes),
                 ("$daily_review_slots", settings.DailyReviewSlots is null
-                    ? null : JsonSerializer.Serialize(settings.DailyReviewSlots)));
+                    ? null : JsonSerializer.Serialize(settings.DailyReviewSlots)),
+                ("$review_package_ids", serializedReviewPackageIds));
             return true;
         });
     }

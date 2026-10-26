@@ -115,6 +115,24 @@ public sealed class LocalStoreSettingsTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    [DataRow("not-json")]
+    [DataRow("null")]
+    [DataRow("[null]")]
+    [DataRow("[\"\"]")]
+    [DataRow("[\"same\",\"same\"]")]
+    public void GetSettings_ReportsCorruptedReviewPackageSelection(string json)
+    {
+        using var connection = Database.OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE app_settings SET review_package_ids = $json;";
+        command.Parameters.AddWithValue("$json", json);
+        command.ExecuteNonQuery();
+
+        var exception = Assert.ThrowsExactly<LocalStorageException>(() => Store.GetSettings());
+        Assert.AreEqual(LocalStorageErrorKind.Corrupted, exception.Kind);
+    }
+
+    [TestMethod]
     public void SaveSettings_SelectsOnePackageAndPersistsSelectionWithoutChangingOthers()
     {
         var (selectedPackage, selectedCards) = CreatePackageData(cardCount: 1);
@@ -132,6 +150,49 @@ public sealed class LocalStoreSettingsTests : LocalStoreTestBase
         Assert.AreEqual(otherPackage, reopenedStore.GetPackage(otherPackage.Id));
         Assert.HasCount(1, reopenedStore.GetCards(selectedPackage.Id));
         Assert.HasCount(2, reopenedStore.GetCards(otherPackage.Id));
+    }
+
+    [TestMethod]
+    public void SaveSettings_PersistsMultipleReviewPackagesAcrossRestart()
+    {
+        var (firstPackage, firstCards) = CreatePackageData(cardCount: 1);
+        var (secondPackage, secondCards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(firstPackage, firstCards, Utc(2026, 10, 19, 9));
+        Store.CreatePackage(secondPackage, secondCards, Utc(2026, 10, 19, 9));
+        var selectedPackageIds = new[] { firstPackage.Id, secondPackage.Id };
+
+        Store.SaveSettings(AppSettings.Default with
+        {
+            ActivePackageId = firstPackage.Id,
+            AssistantEnabled = true,
+            ReviewPackageIds = selectedPackageIds
+        });
+
+        var reopenedDatabase = new LocalDatabase(DatabaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedSettings = new LocalStore(reopenedDatabase).GetSettings();
+
+        CollectionAssert.AreEqual(selectedPackageIds, reopenedSettings.ReviewPackageIds!.ToArray());
+        Assert.IsTrue(reopenedSettings.AssistantEnabled);
+    }
+
+    [TestMethod]
+    public void SaveSettings_RejectsDuplicateOrMissingReviewPackageIds()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+
+        Assert.ThrowsExactly<LocalStorageException>(() => Store.SaveSettings(
+            AppSettings.Default with
+            {
+                ReviewPackageIds = [package.Id, package.Id]
+            }));
+        Assert.ThrowsExactly<LocalStorageException>(() => Store.SaveSettings(
+            AppSettings.Default with
+            {
+                ReviewPackageIds = [Guid.NewGuid().ToString("D")]
+            }));
+        Assert.AreEqual(AppSettings.Default, Store.GetSettings());
     }
 
     [TestMethod]

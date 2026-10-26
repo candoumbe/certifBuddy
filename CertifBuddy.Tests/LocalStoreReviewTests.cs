@@ -71,6 +71,41 @@ public sealed class LocalStoreReviewTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    public void GetNextReviewCardId_SelectsEligibleCardsFromAllSelectedPackagesOnly()
+    {
+        var (firstPackage, firstCards) = CreatePackageData(cardCount: 1);
+        var (secondPackage, secondCards) = CreatePackageData(cardCount: 1);
+        var (unselectedPackage, unselectedCards) = CreatePackageData(cardCount: 1);
+        var now = Utc(2026, 10, 19, 10);
+        Store.CreatePackage(firstPackage, firstCards, now);
+        Store.CreatePackage(secondPackage, secondCards, now);
+        Store.CreatePackage(unselectedPackage, unselectedCards, now);
+        var selectedPackageIds = new[] { firstPackage.Id, secondPackage.Id };
+
+        var first = Store.GetNextReviewCardId(selectedPackageIds, now);
+        Assert.IsNotNull(first);
+        CollectionAssert.Contains(
+            firstCards.Concat(secondCards).Select(card => card.Id).ToArray(),
+            first);
+
+        var second = Store.GetNextReviewCardId(
+            selectedPackageIds,
+            now,
+            excludedCardIds: new HashSet<string>([first], StringComparer.Ordinal));
+        Assert.IsNotNull(second);
+        CollectionAssert.Contains(
+            firstCards.Concat(secondCards).Select(card => card.Id).ToArray(),
+            second);
+        Assert.AreNotEqual(first, second);
+        Assert.IsFalse(unselectedCards.Any(card => card.Id == first || card.Id == second));
+        Assert.IsNull(Store.GetNextReviewCardId(
+            selectedPackageIds,
+            now,
+            excludedCardIds: new HashSet<string>([first, second], StringComparer.Ordinal)));
+        Assert.IsNull(Store.GetNextReviewCardId(Array.Empty<string>(), now));
+    }
+
+    [TestMethod]
     public void GetNextReviewCardId_ExcludesPresentedCardsAndRechecksEligibility()
     {
         var (package, cards) = CreatePackageData(cardCount: 2);

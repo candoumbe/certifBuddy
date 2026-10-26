@@ -17,13 +17,22 @@ public partial class ReviewPromptWindow : Window
     private ScreenRect? _companionBounds;
     private ScreenRect? _workArea;
 
-    public ReviewPromptWindow(CardRecord card, LocalStore localStore)
+    public ReviewPromptWindow(CardRecord card, LocalStore localStore, string? packageName = null)
     {
         _card = card ?? throw new ArgumentNullException(nameof(card));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
         InitializeComponent();
         QuestionTextBlock.Text = _card.Question;
         AnswerTextBlock.Text = _card.Answer;
+        if (!string.IsNullOrWhiteSpace(packageName))
+        {
+            PackageOriginTextBlock.Text = UiText.Format(
+                "ReviewPackageOrigin",
+                UiResources.CurrentLanguage,
+                packageName);
+            PackageOriginTextBlock.Visibility = Visibility.Visible;
+        }
+
         if (!string.IsNullOrWhiteSpace(_card.Explanation))
         {
             ExplanationTextBlock.Text = _card.Explanation;

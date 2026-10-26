@@ -1,3 +1,4 @@
+using System.Text.Json;
 using CertifBuddy.Core;
 
 namespace CertifBuddy.Infrastructure;
@@ -216,15 +217,90 @@ public sealed partial class LocalStore
             using var transaction = connection.BeginTransaction();
             try
             {
-                Execute(
-                    connection,
-                    transaction,
-                    """
+                string? activePackageId;
+                bool assistantEnabled;
+                string[]? storedReviewPackageIds;
+                using (var command = connection.CreateCommand())
+                {
+                    command.Transaction = transaction;
+                    command.CommandText = """
+                        SELECT active_package_id, assistant_enabled, review_package_ids,
+                               EXISTS (SELECT 1 FROM packages WHERE id = $id)
+                        FROM app_settings
+                        WHERE id = 1;
+                        """;
+                    command.Parameters.AddWithValue("$id", packageId);
+                    using var reader = command.ExecuteReader();
+                    if (!reader.Read() || reader.GetInt32(3) != 1)
+                    {
+                        transaction.Commit();
+                        return false;
+                    }
+
+                    activePackageId = reader.IsDBNull(0) ? null : reader.GetString(0);
+                    assistantEnabled = reader.GetInt32(1) == 1;
+                    try
+                    {
+                        storedReviewPackageIds = reader.IsDBNull(2)
+                            ? null
+                            : JsonSerializer.Deserialize<string[]>(reader.GetString(2))
+                                ?? throw new JsonException("La liste des paquets est nulle.");
+                    }
+                    catch (JsonException exception)
+                    {
+                        throw new LocalStorageException(
+                            "La sélection des paquets à réviser est invalide.",
+                            exception,
+                            LocalStorageErrorKind.Corrupted);
+                    }
+
+                    if (storedReviewPackageIds is not null
+                        && (storedReviewPackageIds.Any(string.IsNullOrWhiteSpace)
+                            || storedReviewPackageIds.Distinct(StringComparer.Ordinal).Count()
+                                != storedReviewPackageIds.Length))
+                    {
+                        throw new LocalStorageException(
+                            "La sélection des paquets à réviser est invalide.",
+                            new JsonException("La liste des paquets contient des identifiants invalides."),
+                            LocalStorageErrorKind.Corrupted);
+                    }
+                }
+
+                var reviewPackageIds = (storedReviewPackageIds
+                        ?? (activePackageId is { } id ? [id] : []))
+                    .Where(id => id != packageId)
+                    .ToArray();
+                if (activePackageId == packageId)
+                {
+                    activePackageId = reviewPackageIds.FirstOrDefault();
+                }
+
+                var hasCardsInReviewPackages = false;
+                foreach (var reviewPackageId in reviewPackageIds)
+                {
+                    using var command = connection.CreateCommand();
+                    command.Transaction = transaction;
+                    command.CommandText = """
+                        SELECT EXISTS (
+                            SELECT 1 FROM cards WHERE package_id = $package_id
+                        );
+                        """;
+                    command.Parameters.AddWithValue("$package_id", reviewPackageId);
+                    hasCardsInReviewPackages |= Convert.ToInt32(command.ExecuteScalar()) == 1;
+                }
+
+                Execute(connection, transaction, """
                     UPDATE app_settings
-                    SET assistant_enabled = 0
-                    WHERE active_package_id = $id;
+                    SET active_package_id = $active_package_id,
+                        assistant_enabled = $assistant_enabled,
+                        review_package_ids = $review_package_ids
+                    WHERE id = 1;
                     """,
-                    ("$id", packageId));
+                    ("$active_package_id", activePackageId),
+                    ("$assistant_enabled", assistantEnabled && hasCardsInReviewPackages ? 1 : 0),
+                    ("$review_package_ids", reviewPackageIds.Length == 0
+                        ? null
+                        : JsonSerializer.Serialize(reviewPackageIds)));
                 var deleted = Execute(
                     connection,
                     transaction,

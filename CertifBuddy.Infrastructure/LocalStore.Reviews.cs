@@ -30,18 +30,50 @@ public sealed partial class LocalStore
         IReadOnlySet<string>? excludedCardIds = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        return GetNextReviewCardId([packageId], now, lastCardId, excludedCardIds);
+    }
+
+    public string? GetNextReviewCardId(
+        IReadOnlyCollection<string> packageIds,
+        DateTimeOffset now,
+        string? lastCardId = null,
+        IReadOnlySet<string>? excludedCardIds = null)
+    {
+        ArgumentNullException.ThrowIfNull(packageIds);
+        if (packageIds.Any(string.IsNullOrWhiteSpace))
+        {
+            throw new ArgumentException(
+                "Les identifiants de paquets ne peuvent pas être vides.",
+                nameof(packageIds));
+        }
+
+        var ids = packageIds.Distinct(StringComparer.Ordinal).ToArray();
+        if (ids.Length == 0)
+        {
+            return null;
+        }
+
         return InConnection(connection =>
         {
             var reviewStates = new List<CardReviewState>();
             using (var command = connection.CreateCommand())
             {
+                var packageParameters = ids
+                    .Select((_, index) => $"$package_id_{index}")
+                    .ToArray();
                 command.CommandText = """
                     SELECT state.card_id, state.level, state.due_at, state.last_reviewed_at
                     FROM card_review_state AS state
                     INNER JOIN cards ON cards.id = state.card_id
-                    WHERE cards.package_id = $package_id;
+                    WHERE cards.package_id IN (
+                    """ + string.Join(", ", packageParameters) + """
+                    );
                     """;
-                command.Parameters.AddWithValue("$package_id", packageId);
+                for (var index = 0; index < ids.Length; index++)
+                {
+                    command.Parameters.AddWithValue(packageParameters[index], ids[index]);
+                }
+
                 using var reader = command.ExecuteReader();
                 while (reader.Read())
                 {

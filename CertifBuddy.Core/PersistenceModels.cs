@@ -84,7 +84,8 @@ public sealed record AppSettings(
     bool UseFixedSchedule = false,
     IReadOnlyList<DailyReviewSlot>? DailyReviewSlots = null,
     bool PauseDuringTeamsMeetings = true,
-    int ReviewSnoozeMinutes = 5)
+    int ReviewSnoozeMinutes = 5,
+    IReadOnlyList<string>? ReviewPackageIds = null)
 {
     public static AppSettings Default { get; } =
         new(

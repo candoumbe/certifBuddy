@@ -78,6 +78,11 @@
                                    Style="{StaticResource BodyTextStyle}"
                                    FontSize="16"
                                    TextWrapping="Wrap" />
+                        <TextBlock x:Name="PackageOriginTextBlock"
+                                   Margin="0,8,0,0"
+                                   Style="{StaticResource CaptionTextStyle}"
+                                   TextWrapping="Wrap"
+                                   Visibility="Collapsed" />
                         <Border x:Name="AnswerPanel"
                                 Style="{StaticResource ReviewAnswerSurfaceStyle}"
                                 Visibility="Collapsed">

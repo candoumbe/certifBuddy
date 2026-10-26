@@ -12,7 +12,9 @@ public partial class MainWindow
 {
     private readonly PackageImportFileReader _packageImportFileReader = new();
     private PackageListItem[] _packageItems = [];
+    private HashSet<string> _reviewPackageIds = new(StringComparer.Ordinal);
     private bool _isRefreshingPackages;
+    private bool _showOnlySelectedReviewPackages;
     private string? _activePackageId;
 
     private void ImportPackage_Click(object sender, RoutedEventArgs e)
@@ -89,6 +91,12 @@ public partial class MainWindow
     private void PackagesSearchTextBox_TextChanged(object sender, TextChangedEventArgs e) =>
         RefreshVisiblePackageItems();
 
+    private void SelectedPackagesFilter_Click(object sender, RoutedEventArgs e)
+    {
+        _showOnlySelectedReviewPackages = !_showOnlySelectedReviewPackages;
+        RefreshVisiblePackageItems();
+    }
+
     private void ManageQuestions_Click(object sender, RoutedEventArgs e)
     {
         if (PackageFromAction(sender) is not { } selectedPackage)
@@ -111,23 +119,73 @@ public partial class MainWindow
         window.ShowDialog();
     }
 
-    private void SetActivePackage_Click(object sender, RoutedEventArgs e)
+    private void ToggleReviewPackage_Click(object sender, RoutedEventArgs e)
     {
         if (PackageFromAction(sender) is not { } selectedPackage
-            || selectedPackage.Package.Id == _activePackageId)
+            || (selectedPackage.CardCount == 0
+                && !_reviewPackageIds.Contains(selectedPackage.Package.Id)))
         {
             return;
         }
 
+        UpdateReviewPackageSelection(selectedPackage, removeOnly: false);
+    }
+
+    private void RemoveReviewPackageTag_Click(object sender, RoutedEventArgs e)
+    {
+        if (PackageFromAction(sender) is { } selectedPackage)
+        {
+            UpdateReviewPackageSelection(selectedPackage, removeOnly: true);
+        }
+    }
+
+    private void UpdateReviewPackageSelection(PackageSummary selectedPackage, bool removeOnly)
+    {
         try
         {
             var settings = _localStore.GetSettings();
+            var reviewPackageIds = GetConfiguredReviewPackageIds(settings).ToList();
+            var isAlreadySelected = reviewPackageIds.Remove(selectedPackage.Package.Id);
+            if (removeOnly && !isAlreadySelected)
+            {
+                RefreshPackageList();
+                return;
+            }
+
+            if (!isAlreadySelected)
+            {
+                reviewPackageIds.Add(selectedPackage.Package.Id);
+            }
+
+            var activePackageId = settings.ActivePackageId;
+            if (!isAlreadySelected)
+            {
+                activePackageId = selectedPackage.Package.Id;
+            }
+            else if (activePackageId == selectedPackage.Package.Id)
+            {
+                activePackageId = reviewPackageIds.FirstOrDefault();
+            }
+
+            var hasReviewablePackage = _packageItems.Any(item =>
+                item.Summary.CardCount > 0
+                && reviewPackageIds.Contains(item.Summary.Package.Id, StringComparer.Ordinal));
+            var assistantEnabled = settings.AssistantEnabled && hasReviewablePackage;
             _localStore.SaveSettings(settings with
             {
-                ActivePackageId = selectedPackage.Package.Id
+                ActivePackageId = activePackageId,
+                AssistantEnabled = assistantEnabled,
+                ReviewPackageIds = reviewPackageIds
             });
+            if (settings.AssistantEnabled && !assistantEnabled)
+            {
+                _reviewTimer.Stop();
+                _assistantSession.Pause();
+                _presentedCardIds.Clear();
+                _activePromptWindow?.CloseIfOpen();
+            }
+
             RefreshPackageList(selectedPackage.Package.Id);
-            RefreshAssistantControls();
             RefreshScheduledReviewInvitation();
         }
         catch (LocalStorageException exception)
@@ -200,11 +258,26 @@ public partial class MainWindow
         try
         {
             var settings = _localStore.GetSettings();
-            if (settings.ActivePackageId == selectedPackage.Package.Id)
+            var reviewPackageIds = GetConfiguredReviewPackageIds(settings)
+                .Where(packageId => packageId != selectedPackage.Package.Id)
+                .ToArray();
+            var hasReviewablePackage = _packageItems.Any(item =>
+                item.Summary.Package.Id != selectedPackage.Package.Id
+                && item.Summary.CardCount > 0
+                && reviewPackageIds.Contains(item.Summary.Package.Id, StringComparer.Ordinal));
+            var shouldPauseAssistant = settings.AssistantEnabled && !hasReviewablePackage;
+            var deletesPromptCard = _activePromptWindow is { } promptWindow
+                && _localStore.GetCards(selectedPackage.Package.Id)
+                    .Any(card => card.Id == promptWindow.CardId);
+            if (shouldPauseAssistant)
             {
-                _localStore.SaveSettings(settings with { AssistantEnabled = false });
+                _reviewTimer.Stop();
                 _assistantSession.Pause();
                 _presentedCardIds.Clear();
+            }
+
+            if (shouldPauseAssistant || deletesPromptCard)
+            {
                 _activePromptWindow?.CloseIfOpen();
                 RefreshAssistantControls();
             }
@@ -217,10 +290,12 @@ public partial class MainWindow
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
                 RefreshPackageList();
+                RefreshScheduledReviewInvitation();
                 return;
             }
 
             RefreshPackageList();
+            RefreshScheduledReviewInvitation();
         }
         catch (LocalStorageException exception)
         {
@@ -295,16 +370,32 @@ public partial class MainWindow
         {
             _isRefreshingPackages = true;
             var summaries = _localStore.GetPackageSummaries();
-            var activePackageId = _localStore.GetSettings().ActivePackageId;
+            var settings = _localStore.GetSettings();
+            var activePackageId = settings.ActivePackageId;
             var previouslyBrowsedPackageId = SelectedPackage?.Package.Id;
             _activePackageId = activePackageId;
+            _reviewPackageIds = new HashSet<string>(
+                GetConfiguredReviewPackageIds(settings),
+                StringComparer.Ordinal);
             var packageItems = summaries
-                .Select(summary => new PackageListItem(
-                    summary,
-                    summary.Package.Id == activePackageId ? Text("ActivePackageBadge") : string.Empty,
-                    summary.Package.Id != activePackageId))
+                .Select(summary =>
+                {
+                    var isSelectedForReview = _reviewPackageIds.Contains(summary.Package.Id);
+                    return new PackageListItem(
+                        summary,
+                        isSelectedForReview ? Text("ReviewPackageSelected") : string.Empty,
+                        isSelectedForReview ? "\uE73E" : "\uE710",
+                        Text(isSelectedForReview
+                            ? "RemovePackageFromReviews"
+                            : "AddPackageToReviews"),
+                        summary.CardCount > 0 || isSelectedForReview,
+                        isSelectedForReview);
+                })
                 .ToArray();
             _packageItems = packageItems;
+            SelectedReviewPackageTags.ItemsSource = packageItems
+                .Where(item => item.IsSelectedForReview)
+                .ToArray();
             RefreshVisiblePackageItems(preferredPackageId ?? previouslyBrowsedPackageId);
             RefreshStatisticsPackageOptions(summaries);
             RefreshStatistics();
@@ -313,10 +404,13 @@ public partial class MainWindow
         {
             ShowPackageStorageError("PackageListNotLoaded", exception);
             _packageItems = [];
+            _reviewPackageIds.Clear();
+            SelectedReviewPackageTags.ItemsSource = Array.Empty<PackageListItem>();
             PackagesList.ItemsSource = Array.Empty<PackageListItem>();
             PackagesList.SelectedItem = null;
             _activePackageId = null;
             PackageListStatusText.Text = Text("PackageListNotLoaded");
+            UpdateSelectedPackagesFilterButton();
             ClearStatisticsSummary();
             StatisticsSummaryErrorState.Visibility = Visibility.Visible;
             ClearStatisticsTimeline();
@@ -335,6 +429,8 @@ public partial class MainWindow
         var selectedPackageId = preferredPackageId ?? SelectedPackage?.Package.Id;
         var query = PackagesSearchTextBox.Text.Trim();
         var visibleItems = _packageItems
+            .Where(item => !_showOnlySelectedReviewPackages
+                || _reviewPackageIds.Contains(item.Summary.Package.Id))
             .Where(item => item.Summary.Package.Name.Contains(
                 query,
                 StringComparison.CurrentCultureIgnoreCase))
@@ -349,12 +445,33 @@ public partial class MainWindow
         PackageListStatusText.Text = _packageItems.Length == 0
             ? Text("NoPackagesAvailable")
             : visibleItems.Length == 0
-                ? Text("NoPackagesMatchSearch")
+                ? _showOnlySelectedReviewPackages && _reviewPackageIds.Count == 0
+                    ? Text("NoReviewPackagesSelected")
+                    : Text("NoPackagesMatchSearch")
                 : string.Empty;
+        UpdateSelectedPackagesFilterButton();
+    }
+
+    private void UpdateSelectedPackagesFilterButton()
+    {
+        SelectedPackagesFilterButton.Content = Text(_showOnlySelectedReviewPackages
+            ? "ShowAllPackages"
+            : "ShowSelectedPackagesOnly");
+        System.Windows.Automation.AutomationProperties.SetName(
+            SelectedPackagesFilterButton,
+            Text(_showOnlySelectedReviewPackages
+                ? "ShowAllPackages"
+                : "ShowSelectedPackagesOnly"));
+        SelectedPackagesFilterButton.IsEnabled =
+            _showOnlySelectedReviewPackages || _reviewPackageIds.Count > 0;
     }
 
     private static PackageSummary? PackageFromAction(object sender) =>
         ((sender as FrameworkElement)?.DataContext as PackageListItem)?.Summary;
+
+    private static string[] GetConfiguredReviewPackageIds(AppSettings settings) =>
+        settings.ReviewPackageIds?.ToArray()
+        ?? (settings.ActivePackageId is { } activePackageId ? [activePackageId] : []);
 
     private void ShowPackageStorageError(string operationKey, LocalStorageException exception)
     {
@@ -369,9 +486,18 @@ public partial class MainWindow
     private PackageSummary? SelectedPackage =>
         (PackagesList.SelectedItem as PackageListItem)?.Summary;
 
-    private PackageSummary? ActivePackage =>
+    private PackageSummary[] SelectedReviewPackages =>
         _packageItems
-            .FirstOrDefault(item => item.Summary.Package.Id == _activePackageId)?.Summary;
+            .Where(item => _reviewPackageIds.Contains(item.Summary.Package.Id)
+                && item.Summary.CardCount > 0)
+            .Select(item => item.Summary)
+            .ToArray();
 
-    private sealed record PackageListItem(PackageSummary Summary, string ActiveLabel, bool CanActivate);
+    private sealed record PackageListItem(
+        PackageSummary Summary,
+        string ReviewPackageLabel,
+        string ReviewPackageGlyph,
+        string ReviewActionLabel,
+        bool CanReview,
+        bool IsSelectedForReview);
 }

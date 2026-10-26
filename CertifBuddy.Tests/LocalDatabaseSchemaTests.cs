@@ -49,7 +49,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -103,6 +103,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_package_ids;
             ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
             ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
             ALTER TABLE app_settings DROP COLUMN daily_review_slots;
@@ -134,6 +135,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_package_ids;
             ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
             ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
             ALTER TABLE app_settings DROP COLUMN daily_review_slots;
@@ -165,6 +167,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_package_ids;
             ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
             ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
             ALTER TABLE app_settings DROP COLUMN daily_review_slots;
@@ -187,6 +190,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var settings = AppSettings.Default with { IntervalSeconds = 1200, QuestionsPerSeries = 7 };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_package_ids;
             ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
             ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
             ALTER TABLE app_settings DROP COLUMN daily_review_slots;
@@ -207,6 +211,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var settings = AppSettings.Default with { UiLanguage = "en", IntervalSeconds = 1200 };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_package_ids;
             ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
             ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
             PRAGMA user_version = 5;
@@ -235,6 +240,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_package_ids;
             ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
             PRAGMA user_version = 6;
             """);

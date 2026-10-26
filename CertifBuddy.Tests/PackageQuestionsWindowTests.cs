@@ -13,7 +13,7 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 {
     [STATestMethod]
-    public void ManageQuestions_OpensSelectedPackageAndPersistsEditsWithoutChangingActivePackage()
+    public void ManageQuestionsAndReviewPrompt_SelectionPersistsAndShowsPackageOrigin()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
@@ -30,6 +30,25 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Store.SaveSettings(Store.GetSettings() with { ActivePackageId = first.Package.Id });
             main = new MainWindow(new AssistantSession(), Store, () => false);
             main.Show();
+            var multiPackagePrompt = new ReviewPromptWindow(second.Cards[0], Store, second.Package.Name);
+            var singlePackagePrompt = new ReviewPromptWindow(first.Cards[0], Store);
+            try
+            {
+                var origin = Control<TextBlock>(multiPackagePrompt, "PackageOriginTextBlock");
+                Assert.AreEqual(Visibility.Visible, origin.Visibility);
+                Assert.AreEqual(
+                    UiText.Format("ReviewPackageOrigin", UiResources.CurrentLanguage, second.Package.Name),
+                    origin.Text);
+                Assert.AreEqual(
+                    Visibility.Collapsed,
+                    Control<TextBlock>(singlePackagePrompt, "PackageOriginTextBlock").Visibility);
+            }
+            finally
+            {
+                multiPackagePrompt.Close();
+                singlePackagePrompt.Close();
+            }
+
             VerifyReviewInvitationActions();
             VerifyDailyScheduleSettings(main);
 
@@ -38,6 +57,21 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Control<Button>(main, "NavigationPackagesButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             main.UpdateLayout();
             var packages = Control<ListBox>(main, "PackagesList");
+            var packageFilter = Control<Button>(main, "SelectedPackagesFilterButton");
+            Assert.AreEqual(2, packages.Items.Count);
+            Assert.IsTrue(packageFilter.IsEnabled);
+            packageFilter.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            main.UpdateLayout();
+            Assert.AreEqual(1, packages.Items.Count);
+            Assert.AreEqual("Tous les paquets", packageFilter.Content);
+            var highlightedPackage = RowControl<Border>(packages, 0, "ReviewPackageHighlight");
+            Assert.AreEqual(
+                Color.FromRgb(228, 242, 232),
+                ((SolidColorBrush)highlightedPackage.Background).Color);
+            packageFilter.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            main.UpdateLayout();
+            Assert.AreEqual(2, packages.Items.Count);
+            Assert.AreEqual("Paquets sélectionnés", packageFilter.Content);
 
             var selectedIndex = Store.GetPackageSummaries()
                 .Select((summary, index) => (summary, index))
@@ -48,7 +82,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             var manage = RowControl<Button>(packages, selectedIndex, "ManageQuestionsButton");
             Assert.IsTrue(manage.IsEnabled);
             Assert.IsTrue(RowControl<Button>(packages, selectedIndex, "SetActivePackageButton").IsEnabled);
-            Assert.IsFalse(RowControl<Button>(packages, firstIndex, "SetActivePackageButton").IsEnabled);
+            Assert.IsTrue(RowControl<Button>(packages, firstIndex, "SetActivePackageButton").IsEnabled);
             Assert.AreEqual("Gérer les cartes du paquet", manage.ToolTip);
             Assert.AreEqual("Cartes", manage.Content);
             var actions = RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions");
@@ -146,8 +180,62 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             packages.SelectedItem = packages.Items.Cast<object>().First(item => item != packages.Items[renamedIndex]);
             RowControl<Button>(packages, renamedIndex, "SetActivePackageButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.AreEqual(second.Package.Id, Store.GetSettings().ActivePackageId);
+            CollectionAssert.AreEqual(
+                new[] { first.Package.Id, second.Package.Id },
+                Store.GetSettings().ReviewPackageIds!.ToArray());
             main.UpdateLayout();
-            Assert.IsFalse(RowControl<Button>(packages, renamedIndex, "SetActivePackageButton").IsEnabled);
+            Assert.IsTrue(RowControl<Button>(packages, renamedIndex, "SetActivePackageButton").IsEnabled);
+
+            var tags = Control<ItemsControl>(main, "SelectedReviewPackageTags");
+            Assert.AreEqual(2, tags.Items.Count);
+            CollectionAssert.AreEquivalent(
+                new[] { first.Package.Name, "Renamed package" },
+                VisualDescendants(tags).OfType<Button>()
+                    .Select(button => System.Windows.Automation.AutomationProperties.GetName(button))
+                    .ToArray());
+            var search = Control<TextBox>(main, "PackagesSearchTextBox");
+            search.Text = first.Package.Name;
+            main.UpdateLayout();
+            Assert.AreEqual(1, packages.Items.Count);
+            Assert.AreEqual(2, tags.Items.Count, "Search must not hide selected package tags.");
+            var removeSecond = VisualDescendants(tags).OfType<Button>().Single(button =>
+                System.Windows.Automation.AutomationProperties.GetName(button) == "Renamed package");
+            removeSecond.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            main.UpdateLayout();
+            Assert.AreEqual(first.Package.Id, Store.GetSettings().ActivePackageId);
+            Assert.IsNull(Store.GetSettings().ReviewPackageIds);
+            Assert.AreEqual(1, tags.Items.Count);
+            Assert.AreEqual(first.Package.Name,
+                System.Windows.Automation.AutomationProperties.GetName(
+                    VisualDescendants(tags).OfType<Button>().Single()));
+            Assert.HasCount(3, Store.GetCards(second.Package.Id),
+                "Removing a tag must not delete its package or cards.");
+            removeSecond.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsNull(Store.GetSettings().ReviewPackageIds,
+                "A stale removal action must not select the package again.");
+            main.UpdateLayout();
+
+            packageFilter.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            main.UpdateLayout();
+            VisualDescendants(tags).OfType<Button>().Single()
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            main.UpdateLayout();
+            Assert.AreEqual(0, tags.Items.Count);
+            Assert.AreEqual(Visibility.Collapsed, tags.Visibility);
+            Assert.AreEqual(0, packages.Items.Count);
+            Assert.IsNull(Store.GetSettings().ActivePackageId);
+            Assert.AreEqual(UiText.Get("NoReviewPackagesSelected", "fr"),
+                Control<TextBlock>(main, "PackageListStatusText").Text);
+            Assert.HasCount(1, Store.GetCards(first.Package.Id));
+
+            packageFilter.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            main.UpdateLayout();
+            RowControl<Button>(packages, 0, "SetActivePackageButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            search.Clear();
+            main.UpdateLayout();
+            Assert.AreEqual(1, tags.Items.Count);
+            Assert.AreEqual(first.Package.Id, Store.GetSettings().ActivePackageId);
 
             var empty = CreatePackageData(1);
             Store.CreatePackage(empty.Package, empty.Cards, empty.Package.CreatedAt);

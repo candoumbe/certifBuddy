@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 7;
+    public const int CurrentSchemaVersion = 8;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -152,6 +152,10 @@ public sealed class LocalDatabase
                     case 6:
                         ApplyReviewSnoozeMigration(connection, transaction);
                         version = 7;
+                        break;
+                    case 7:
+                        ApplyReviewPackagesMigration(connection, transaction);
+                        version = 8;
                         break;
                     default:
                         throw new InvalidOperationException(
@@ -326,6 +330,25 @@ public sealed class LocalDatabase
             ALTER TABLE app_settings
             ADD COLUMN review_snooze_minutes INTEGER NOT NULL DEFAULT 5
                 CHECK (review_snooze_minutes BETWEEN 1 AND 120);
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyReviewPackagesMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE app_settings
+            ADD COLUMN review_package_ids TEXT;
+
+            UPDATE app_settings
+            SET review_package_ids = CASE
+                WHEN active_package_id IS NULL THEN NULL
+                ELSE '["' || active_package_id || '"]'
+            END;
             """;
         command.ExecuteNonQuery();
     }
