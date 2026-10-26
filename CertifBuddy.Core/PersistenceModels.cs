@@ -65,6 +65,11 @@ public sealed record ReviewStatistics(
     DateTimeOffset? NextDueAt,
     decimal? AverageReviewLevel);
 
+public sealed record PackageCardReviewDistribution(int Unseen, int Due, int Learned)
+{
+    public int Total => Unseen + Due + Learned;
+}
+
 public sealed record AppSettings(
     string? ActivePackageId,
     int IntervalSeconds,
@@ -75,7 +80,11 @@ public sealed record AppSettings(
     double? PositionY,
     long QuestionsPerSeries = 1,
     string AvatarPresetId = AvatarStoryboard.OwlPresetId,
-    bool CompanionWanderingEnabled = true)
+    bool CompanionWanderingEnabled = false,
+    bool UseFixedSchedule = false,
+    IReadOnlyList<DailyReviewSlot>? DailyReviewSlots = null,
+    bool PauseDuringTeamsMeetings = true,
+    int ReviewSnoozeMinutes = 5)
 {
     public static AppSettings Default { get; } =
         new(
@@ -87,5 +96,5 @@ public sealed record AppSettings(
             null,
             null,
             AvatarPresetId: AvatarStoryboard.OwlPresetId,
-            CompanionWanderingEnabled: true);
+            CompanionWanderingEnabled: false);
 }

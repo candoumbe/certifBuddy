@@ -65,7 +65,7 @@ public sealed class CompanionDisplayStateMachineTests
     }
 
     [TestMethod]
-    public void ActiveQuestionCannotBeHiddenAndFinishesNormally()
+    public void ActiveQuestionCanBeHiddenAndStaysHiddenWhenItFinishes()
     {
         var display = new CompanionDisplayStateMachine();
         display.TryHide();
@@ -74,12 +74,45 @@ public sealed class CompanionDisplayStateMachineTests
 
         Assert.AreEqual(CompanionDisplayState.Question, display.State);
         Assert.IsFalse(display.IsHidden);
-        Assert.IsFalse(display.TryHide());
-        Assert.AreEqual(CompanionDisplayState.Question, display.State);
+        Assert.IsTrue(display.TryHide());
+        Assert.IsTrue(display.IsHidden);
+        Assert.AreEqual(CompanionDisplayState.Hidden, display.State);
 
         display.CompleteQuestion();
 
-        Assert.AreEqual(CompanionDisplayState.Visible, display.State);
+        Assert.AreEqual(CompanionDisplayState.Hidden, display.State);
+        Assert.IsFalse(display.IsQuestionDisplayed);
+    }
+
+    [TestMethod]
+    public void HidingAnAlreadyHiddenCompanionDoesNotChangeState()
+    {
+        var display = new CompanionDisplayStateMachine();
+        Assert.IsTrue(display.TryHide());
+        var changes = 0;
+        display.StateChanged += _ => changes++;
+
+        Assert.IsFalse(display.TryHide());
+        Assert.IsTrue(display.IsHidden);
+        Assert.AreEqual(0, changes);
+    }
+
+    [TestMethod]
+    public void CountdownUsesSessionClockAndNeverBecomesNegative()
+    {
+        var clock = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            initiallyActive: true,
+            interval: TimeSpan.FromMinutes(5),
+            timeProvider: clock);
+
+        Assert.AreEqual(TimeSpan.FromMinutes(5), session.TimeUntilNextPresentation);
+        clock.Advance(TimeSpan.FromSeconds(299));
+        Assert.AreEqual(TimeSpan.FromSeconds(1), session.TimeUntilNextPresentation);
+        clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.AreEqual(TimeSpan.Zero, session.TimeUntilNextPresentation);
+        clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.AreEqual(TimeSpan.Zero, session.TimeUntilNextPresentation);
     }
 
     [TestMethod]

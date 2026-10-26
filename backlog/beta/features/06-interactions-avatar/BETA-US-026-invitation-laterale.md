@@ -8,15 +8,19 @@
 
 ## User Story
 
-En tant qu’utilisateur ayant masqué l’avatar, je veux une invitation au bord de l’écran quand une série est due afin de reprendre volontairement.
+En tant qu’utilisateur ayant masqué l’avatar, je veux une invitation au bord de l’écran quand une série est due afin de
+reprendre volontairement.
 
 ## Critères d’acceptation
 
-- [x] Au créneau planifié avec carte admissible, une invitation localisée apparaît dans la zone de travail visible de l’écran actif.
+- [x] Au créneau planifié avec carte admissible, une invitation localisée apparaît dans la zone de travail visible de
+  l’écran actif.
 - [x] La question reste cachée avant le clic ; l’invitation seule ne crée aucun événement de présentation ou résultat.
-- [x] Cliquer restaure le compagnon et commence une seule série planifiée de jusqu’à X cartes, pas une demande manuelle unique.
+- [x] Cliquer restaure le compagnon et commence une seule série planifiée de jusqu’à X cartes, pas une demande manuelle
+  unique.
 - [x] Une invitation ignorée ne crée ni résultats, ni rappels empilés, ni rattrapage.
-- [x] Pause, interruption, verrouillage ou disparition du paquet ne laissent pas une invitation ouvrant une série devenue invalide.
+- [x] Pause, interruption, verrouillage ou disparition du paquet ne laissent pas une invitation ouvrant une série
+  devenue invalide.
 - [x] La restauration ne vole pas le focus à une autre application.
 
 ## Checklist de réalisation et vérification

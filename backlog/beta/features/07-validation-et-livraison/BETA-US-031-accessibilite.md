@@ -8,11 +8,13 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux des contrôles accessibles au clavier et des états lisibles afin d’utiliser l’application sans dépendre d’un code couleur.
+En tant qu’utilisateur, je veux des contrôles accessibles au clavier et des états lisibles afin d’utiliser l’application
+sans dépendre d’un code couleur.
 
 ## Critères d’acceptation
 
-- [ ] Les quatre pages et les contrôles de révision sont parcourables et actionnables au clavier, avec focus visible et ordre cohérent.
+- [ ] Les quatre pages et les contrôles de révision sont parcourables et actionnables au clavier, avec focus visible et
+  ordre cohérent.
 - [ ] Le focus est géré lors d’une validation de formulaire, confirmation ou fermeture, sans piège clavier.
 - [ ] Texte courant : au moins 4,5:1 ; grand texte et composants graphiques : au moins 3:1.
 - [ ] États actif/erreur/sélection et légendes restent compréhensibles sans la couleur seule.

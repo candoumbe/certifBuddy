@@ -1,0 +1,221 @@
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using CertifBuddy.Core;
+using CertifBuddy.Desktop;
+
+namespace CertifBuddy.Tests;
+
+public sealed partial class PackageQuestionsWindowTests
+{
+    // WPF allows only one Application per test process; reuse the existing STA UI test host.
+    private void VerifyOptionsAndTeamsBehavior()
+    {
+        var synchronizationContext = SynchronizationContext.Current;
+        SynchronizationContext.SetSynchronizationContext(
+            new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
+        var originalSettings = Store.GetSettings();
+        Store.SaveSettings(originalSettings with
+        {
+            AssistantEnabled = true,
+            PauseDuringTeamsMeetings = true,
+            UseFixedSchedule = false,
+            UiLanguage = "fr"
+        });
+        var clock = new TeamsTestClock();
+        var session = new AssistantSession(initiallyActive: true, timeProvider: clock);
+        var meetingActive = false;
+        var detectorCalls = 0;
+        var failDetection = false;
+        var companions = Application.Current.Windows.OfType<CompanionWindow>().ToHashSet();
+        var window = new MainWindow(session, Store, () =>
+        {
+            Interlocked.Increment(ref detectorCalls);
+            if (failDetection)
+            {
+                throw new InvalidOperationException("Teams accessibility unavailable");
+            }
+
+            return meetingActive;
+        });
+        try
+        {
+            var companion = Application.Current.Windows.OfType<CompanionWindow>()
+                .Single(candidate => !companions.Contains(candidate));
+            companion.SetCompanionVisible(true);
+            DetectMeeting();
+
+            var countdown = Control<MenuItem>(companion, "NextQuestionCountdown");
+            var menu = Control<ContextMenu>(companion, "CompanionContextMenu");
+            Assert.Contains(countdown, menu.Items.Cast<object>());
+            Assert.IsFalse(countdown.IsEnabled);
+            Assert.IsNull(companion.FindName("CountdownPanel"));
+            Assert.AreEqual(128d, companion.Height);
+            Assert.AreEqual(Visibility.Visible, countdown.Visibility);
+            Assert.AreEqual("Prochaine question dans 00:10:00.", countdown.Header);
+            menu.PlacementTarget = Control<Grid>(companion, "CompanionSurface");
+            menu.IsOpen = true;
+            clock.Now += TimeSpan.FromSeconds(1);
+            DetectMeeting();
+            Assert.IsTrue(menu.IsOpen);
+            Assert.AreEqual("Prochaine question dans 00:09:59.", countdown.Header);
+            Assert.AreEqual(countdown.Header, Control<TextBlock>(window, "NextSeriesStatus").Text);
+            menu.IsOpen = false;
+
+            var options = Control<Border>(window, "OptionsPageContent");
+            var home = Control<Border>(window, "HomePageContent");
+            var language = Control<ComboBox>(window, "UiLanguageComboBox");
+            Assert.AreEqual(Visibility.Visible, home.Visibility);
+            Assert.AreEqual(Visibility.Collapsed, options.Visibility);
+            Assert.IsTrue(IsDescendantOf(language, options));
+            Assert.IsFalse(IsDescendantOf(language, home));
+            Control<Button>(window, "NavigationOptionsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(Visibility.Visible, options.Visibility);
+            Assert.AreEqual(Visibility.Collapsed, home.Visibility);
+            language.SelectedValue = "en";
+            Assert.AreEqual("en", Store.GetSettings().UiLanguage);
+            Assert.AreEqual("Next question in 00:09:59.", countdown.Header);
+            Assert.AreEqual("Interface language", language.GetValue(System.Windows.Automation.AutomationProperties.NameProperty));
+            Assert.AreEqual(Visibility.Visible, options.Visibility);
+            language.SelectedValue = "fr";
+            Assert.AreEqual("fr", Store.GetSettings().UiLanguage);
+            Assert.AreEqual("Prochaine question dans 00:09:59.", countdown.Header);
+
+            var checkbox = Control<CheckBox>(window, "PauseDuringTeamsMeetingsCheckBox");
+            Assert.IsTrue(checkbox.IsChecked);
+            checkbox.IsChecked = false;
+            Assert.IsFalse(Store.GetSettings().PauseDuringTeamsMeetings);
+            meetingActive = true;
+            var callsBefore = detectorCalls;
+            DetectMeeting();
+            Assert.AreEqual(callsBefore, detectorCalls, "Opting out must stop Teams inspection.");
+            Assert.IsTrue(session.IsActive);
+            Assert.IsTrue(companion.IsVisible);
+
+            checkbox.IsChecked = true;
+            PumpUntil(() => !session.IsActive && !companion.IsVisible);
+            Assert.IsTrue(Store.GetSettings().PauseDuringTeamsMeetings);
+            Assert.IsTrue(Store.GetSettings().AssistantEnabled, "Automatic pause must not overwrite user intent.");
+            Assert.IsFalse(session.CanPresentManually);
+            Assert.IsFalse(Control<Button>(window, "StartButton").IsEnabled);
+            Assert.IsFalse(Control<Button>(window, "PresentReviewButton").IsEnabled);
+            Assert.IsTrue(Control<Button>(window, "CompanionVisibilityButton").IsEnabled);
+            Assert.AreEqual(Visibility.Collapsed, countdown.Visibility);
+            Assert.IsFalse(companion.IsWandering);
+            Assert.AreEqual(UiText.Get("AssistantPausedForTeams", "fr"),
+                Control<TextBlock>(window, "AssistantStatus").Text);
+
+            clock.Now += TimeSpan.FromHours(1);
+            DetectMeeting();
+            Assert.IsFalse(session.IsActive);
+            meetingActive = false;
+            DetectMeeting();
+            Assert.IsTrue(session.IsActive);
+            Assert.AreEqual(clock.Now + TimeSpan.FromMinutes(10), session.NextPresentationAt);
+            Assert.IsFalse(session.CanPresent, "Missed questions must not be replayed.");
+            Assert.IsTrue(companion.IsVisible);
+
+            Control<Button>(window, "CompanionVisibilityButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            PumpUntil(() => !companion.IsVisible);
+            meetingActive = true;
+            DetectMeeting();
+            meetingActive = false;
+            DetectMeeting();
+            Assert.IsFalse(companion.IsVisible, "A manually hidden companion must stay hidden after the meeting.");
+            Control<Button>(window, "CompanionVisibilityButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+            Control<Button>(window, "PresentReviewButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsTrue(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
+            Assert.AreEqual(Visibility.Collapsed, countdown.Visibility);
+            var hide = Control<MenuItem>(companion, "HideCompanionMenuItem");
+            Assert.IsTrue(hide.IsEnabled);
+            hide.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            PumpUntil(() => !companion.IsVisible);
+            Assert.IsFalse(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
+            Assert.IsTrue(session.IsActive);
+            Assert.IsFalse(companion.IsQuestionDisplayed);
+            Assert.AreEqual(Visibility.Visible, countdown.Visibility);
+            Control<Button>(window, "CompanionVisibilityButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<Button>(window, "PresentReviewButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsTrue(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
+            meetingActive = true;
+            DetectMeeting();
+            PumpUntil(() => !companion.IsVisible);
+            Assert.IsFalse(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
+            Assert.IsFalse(session.IsSeriesActive);
+
+            failDetection = true;
+            DetectMeeting();
+            Assert.IsFalse(session.IsActive, "Detection failure must retain the last known meeting state.");
+            Assert.IsFalse(companion.IsVisible);
+            Assert.AreEqual(Visibility.Visible, Control<TextBlock>(window, "TeamsDetectionStatus").Visibility);
+            failDetection = false;
+            DetectMeeting();
+            Assert.AreEqual(Visibility.Collapsed, Control<TextBlock>(window, "TeamsDetectionStatus").Visibility);
+
+            Control<Button>(window, "PauseButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsFalse(Store.GetSettings().AssistantEnabled);
+            meetingActive = false;
+            DetectMeeting();
+            Assert.IsFalse(session.IsActive, "A manual pause during a meeting must survive meeting exit.");
+
+            meetingActive = true;
+            DetectMeeting();
+            checkbox.IsChecked = false;
+            Assert.IsFalse(session.IsActive, "Opting out must not activate an already paused assistant.");
+            Assert.IsTrue(companion.IsVisible);
+            Assert.IsTrue(Control<Button>(window, "StartButton").IsEnabled);
+            Assert.AreEqual(Visibility.Collapsed, countdown.Visibility);
+            hide.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            PumpUntil(() => !companion.IsVisible);
+            Assert.IsFalse(session.IsActive);
+        }
+        finally
+        {
+            window.Close();
+            Store.SaveSettings(originalSettings);
+            UiResources.SetLanguage(originalSettings.UiLanguage);
+            SynchronizationContext.SetSynchronizationContext(synchronizationContext);
+        }
+
+        void DetectMeeting()
+        {
+            var task = window.RefreshTeamsMeetingAsync();
+            PumpUntil(() => task.IsCompleted);
+            task.GetAwaiter().GetResult();
+        }
+    }
+
+    private static bool IsDescendantOf(DependencyObject child, DependencyObject parent)
+    {
+        for (var current = child; current is not null; current = LogicalTreeHelper.GetParent(current))
+        {
+            if (ReferenceEquals(current, parent))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static void PumpUntil(Func<bool> condition)
+    {
+        var timeout = Stopwatch.StartNew();
+        while (!condition() && timeout.Elapsed < TimeSpan.FromSeconds(10))
+        {
+            var frame = new DispatcherFrame();
+            Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => frame.Continue = false));
+            Dispatcher.PushFrame(frame);
+        }
+
+        Assert.IsTrue(condition(), "The WPF operation did not complete within ten seconds.");
+    }
+
+    private sealed class TeamsTestClock : TimeProvider
+    {
+        internal DateTimeOffset Now { get; set; } = new(2026, 10, 23, 12, 0, 0, TimeSpan.Zero);
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+}

@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -15,6 +14,16 @@ public partial class MainWindow
 
     private void StartAssistant_Click(object sender, RoutedEventArgs e)
     {
+        StartAssistant();
+    }
+
+    private void StartAssistant()
+    {
+        if (_isTeamsMeetingActive || (_pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting))
+        {
+            return;
+        }
+
         UpdateAssistantState(isActive: true);
         if (_assistantSession.IsActive)
         {
@@ -75,6 +84,11 @@ public partial class MainWindow
 
     private void ReviewTimer_Tick(object? sender, EventArgs e)
     {
+        if (_pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting)
+        {
+            return;
+        }
+
         RefreshAssistantControls();
         if (!_companionDisplayStateMachine.IsHidden)
         {
@@ -157,7 +171,7 @@ public partial class MainWindow
 
     private void UpdateSystemAvailability()
     {
-        if (_isSystemLocked || _isSystemSuspended)
+        if (_isSystemLocked || _isSystemSuspended || _isTeamsMeetingActive)
         {
             _assistantSession.Suspend();
             _presentedCardIds.Clear();
@@ -173,25 +187,43 @@ public partial class MainWindow
 
     private void RefreshAssistantControls()
     {
-        var hasUsablePackage = SelectedPackage is { CardCount: > 0 };
-        ActivePackageStatus.Text = SelectedPackage is { } selectedPackage
-            ? UiText.Format("ActivePackageStatus", _uiLanguage, selectedPackage.Package.Name)
+        var activePackage = ActivePackage;
+        var hasUsablePackage = activePackage is { CardCount: > 0 };
+        AssistantStatus.Text = Text(_isTeamsMeetingActive
+            ? "AssistantPausedForTeams"
+            : _assistantSession.IsActive ? "AssistantRunning" : "AssistantStopped");
+        ActivePackageStatus.Text = activePackage is { } package
+            ? UiText.Format("ActivePackageStatus", _uiLanguage, package.Package.Name)
             : Text("NoActivePackageStatus");
+        NextSeriesStatus.Text = GetNextSeriesStatus(hasUsablePackage);
+        _companionWindow.SetNextQuestionCountdown(
+            hasUsablePackage && _assistantSession.IsActive
+                && _activePromptWindow is not { IsClosing: false }
+                ? _assistantSession.CanPresent
+                    ? Text("NextSeriesQuestionAvailable")
+                    : GetNextQuestionCountdown()
+                : null);
+        HomePackageHint.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
+        HomePackagesButton.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
         _companionWindow.IsAssistantActive = _assistantSession.IsActive;
         _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
-        AssistantStatus.Text = _assistantSession.IsActive
-            ? Text("AssistantStarted")
-            : Text("AssistantStopped");
-        NextSeriesStatus.Text = GetNextSeriesStatus(hasUsablePackage);
-        StartButton.IsEnabled = !_assistantSession.IsActive && hasUsablePackage;
-        PauseButton.IsEnabled = _assistantSession.IsActive;
-        PresentReviewButton.IsEnabled = hasUsablePackage && _assistantSession.CanPresentManually;
+        var isDetectingAtStartup = _pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting;
+        StartButton.IsEnabled = !_isTeamsMeetingActive && !isDetectingAtStartup
+            && !_assistantSession.IsActive && hasUsablePackage;
+        PauseButton.IsEnabled = _assistantSession.IsActive || _isTeamsMeetingActive;
+        PresentReviewButton.IsEnabled = !isDetectingAtStartup
+            && hasUsablePackage && _assistantSession.CanPresentManually;
         RefreshCompanionVisibilityButton();
         RefreshCompanionWanderingButton();
     }
 
     private string GetNextSeriesStatus(bool hasUsablePackage)
     {
+        if (_isTeamsMeetingActive)
+        {
+            return Text("AssistantPausedForTeams");
+        }
+
         if (!hasUsablePackage)
         {
             return Text("SelectPackageForReview");
@@ -199,7 +231,7 @@ public partial class MainWindow
 
         if (!_assistantSession.IsActive)
         {
-            return Text("NextSeriesWhenStopped");
+            return Text("AssistantStopped");
         }
 
         if (_activePromptWindow is { IsClosing: false })
@@ -220,11 +252,17 @@ public partial class MainWindow
 
         return _assistantSession.CanPresent
             ? Text("NextSeriesAvailable")
-            : UiText.Format(
-                "NextSeriesScheduled",
-                _uiLanguage,
-                _assistantSession.NextPresentationAt.ToLocalTime().ToString(
-                    "g",
-                    CultureInfo.CurrentCulture));
+            : GetNextQuestionCountdown();
+    }
+
+    private string GetNextQuestionCountdown()
+    {
+        var remaining = _assistantSession.TimeUntilNextPresentation;
+        var totalSeconds = Math.Max(0L, (long)Math.Ceiling(remaining.TotalSeconds));
+        var hours = totalSeconds / 3600;
+        var minutes = totalSeconds / 60 % 60;
+        var seconds = totalSeconds % 60;
+        var countdown = $"{hours:00}:{minutes:00}:{seconds:00}";
+        return UiText.Format("NextQuestionScheduled", _uiLanguage, countdown);
     }
 }

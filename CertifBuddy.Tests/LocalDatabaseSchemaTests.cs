@@ -49,7 +49,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -103,6 +103,10 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
+            ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
+            ALTER TABLE app_settings DROP COLUMN daily_review_slots;
+            ALTER TABLE app_settings DROP COLUMN use_fixed_schedule;
             ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
             ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
             ALTER TABLE app_settings DROP COLUMN questions_per_series;
@@ -130,6 +134,10 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
+            ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
+            ALTER TABLE app_settings DROP COLUMN daily_review_slots;
+            ALTER TABLE app_settings DROP COLUMN use_fixed_schedule;
             ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
             ALTER TABLE app_settings DROP COLUMN avatar_preset_id;
             PRAGMA user_version = 2;
@@ -146,17 +154,21 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
     }
 
     [TestMethod]
-    public void Initialize_MigratesVersionThreeSettingsAndDefaultsCompanionWanderingToEnabled()
+    public void Initialize_MigratesVersionThreeSettingsAndDefaultsCompanionWanderingToDisabled()
     {
         var settings = AppSettings.Default with
         {
             UiLanguage = "en",
             IntervalSeconds = 1200,
             QuestionsPerSeries = 5,
-            CompanionWanderingEnabled = false
+            CompanionWanderingEnabled = true
         };
         Store.SaveSettings(settings);
         ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
+            ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
+            ALTER TABLE app_settings DROP COLUMN daily_review_slots;
+            ALTER TABLE app_settings DROP COLUMN use_fixed_schedule;
             ALTER TABLE app_settings DROP COLUMN companion_wandering_enabled;
             PRAGMA user_version = 3;
             """);
@@ -165,8 +177,77 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         migratedDatabase.Initialize();
         var migratedSettings = new LocalStore(migratedDatabase).GetSettings();
 
-        Assert.AreEqual(settings with { CompanionWanderingEnabled = true }, migratedSettings);
-        Assert.AreEqual(4, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual(settings with { CompanionWanderingEnabled = false }, migratedSettings);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionFourWithoutChangingIntervalSettings()
+    {
+        var settings = AppSettings.Default with { IntervalSeconds = 1200, QuestionsPerSeries = 7 };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
+            ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
+            ALTER TABLE app_settings DROP COLUMN daily_review_slots;
+            ALTER TABLE app_settings DROP COLUMN use_fixed_schedule;
+            PRAGMA user_version = 4;
+            """);
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+
+        Assert.AreEqual(settings, new LocalStore(database).GetSettings());
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionFiveAndEnablesTeamsPauseWithoutChangingPreferences()
+    {
+        var settings = AppSettings.Default with { UiLanguage = "en", IntervalSeconds = 1200 };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
+            ALTER TABLE app_settings DROP COLUMN pause_during_teams_meetings;
+            PRAGMA user_version = 5;
+            """);
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        database.Initialize();
+
+        var migrated = new LocalStore(database).GetSettings();
+        Assert.IsTrue(migrated.PauseDuringTeamsMeetings);
+        Assert.AreEqual(settings, migrated);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET pause_during_teams_meetings = 2;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionSixWithDefaultReviewSnoozeAndPreservesOtherPreferences()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            PauseDuringTeamsMeetings = false
+        };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_snooze_minutes;
+            PRAGMA user_version = 6;
+            """);
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+
+        var migrated = new LocalStore(database).GetSettings();
+        Assert.AreEqual(settings, migrated);
+        Assert.AreEqual(5, migrated.ReviewSnoozeMinutes);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET review_snooze_minutes = 0;"));
     }
 
     [TestMethod]

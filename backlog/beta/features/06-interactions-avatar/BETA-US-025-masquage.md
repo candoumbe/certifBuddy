@@ -8,11 +8,13 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux cacher l’avatar entre les questions afin de libérer mon écran sans interrompre le rythme de révision.
+En tant qu’utilisateur, je veux cacher l’avatar entre les questions afin de libérer mon écran sans interrompre le rythme
+de révision.
 
 ## Description
 
-Introduire les états visible, masqué, invitation, question et pause en réutilisant l’hôte alpha ; le nouveau lecteur et les assets finaux ne sont pas requis pour tester ces états.
+Introduire les états visible, masqué, invitation, question et pause en réutilisant l’hôte alpha ; le nouveau lecteur et
+les assets finaux ne sont pas requis pour tester ces états.
 
 ## Critères d’acceptation
 

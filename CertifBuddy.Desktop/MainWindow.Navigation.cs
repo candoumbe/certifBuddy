@@ -19,6 +19,9 @@ public partial class MainWindow
     private void NavigateAvatar_Click(object sender, RoutedEventArgs e) =>
         NavigateTo(MainPage.Avatar);
 
+    private void NavigateOptions_Click(object sender, RoutedEventArgs e) =>
+        NavigateTo(MainPage.Options);
+
     private void NavigateTo(MainPage page)
     {
         _currentPage = page;
@@ -37,23 +40,23 @@ public partial class MainWindow
             (
                 Page: MainPage.Home,
                 Button: NavigationHomeButton,
-                Indicator: NavigationHomeActiveIndicator,
                 LabelKey: "NavigationHome"),
             (
                 Page: MainPage.Packages,
                 Button: NavigationPackagesButton,
-                Indicator: NavigationPackagesActiveIndicator,
                 LabelKey: "NavigationPackages"),
             (
                 Page: MainPage.Statistics,
                 Button: NavigationStatisticsButton,
-                Indicator: NavigationStatisticsActiveIndicator,
                 LabelKey: "NavigationStatistics"),
             (
                 Page: MainPage.Avatar,
                 Button: NavigationAvatarButton,
-                Indicator: NavigationAvatarActiveIndicator,
-                LabelKey: "NavigationAvatar")
+                LabelKey: "NavigationAvatar"),
+            (
+                Page: MainPage.Options,
+                Button: NavigationOptionsButton,
+                LabelKey: "NavigationOptions")
         };
 
         foreach (var item in navigationItems)
@@ -69,7 +72,6 @@ public partial class MainWindow
 
             item.Button.Style = (Style)FindResource(
                 isActive ? "ActiveNavigationButtonStyle" : "NavigationButtonStyle");
-            item.Indicator.Visibility = isActive ? Visibility.Visible : Visibility.Collapsed;
             AutomationProperties.SetName(
                 item.Button,
                 label.Replace("_", string.Empty, StringComparison.Ordinal));
@@ -81,20 +83,6 @@ public partial class MainWindow
                 isActive ? Text("NavigationCurrentPageStatus") : string.Empty);
         }
 
-        var (titleKey, descriptionKey) = page switch
-        {
-            MainPage.Home => ("PageHomeTitle", "HomeSubtitle"),
-            MainPage.Packages => ("PagePackagesTitle", "PagePackagesDescription"),
-            MainPage.Statistics => ("PageStatisticsTitle", "PageStatisticsDescription"),
-            MainPage.Avatar => ("PageAvatarTitle", "PageAvatarDescription"),
-            _ => throw new ArgumentOutOfRangeException(nameof(page))
-        };
-
-        CurrentPageTitle.Text = Text(titleKey);
-        CurrentPageDescription.Text = Text(descriptionKey);
-        CurrentPageDescription.Visibility = page == MainPage.Home
-            ? Visibility.Visible
-            : Visibility.Collapsed;
         HomePageContent.Visibility = page == MainPage.Home
             ? Visibility.Visible
             : Visibility.Collapsed;
@@ -107,6 +95,9 @@ public partial class MainWindow
         AvatarPageContent.Visibility = page == MainPage.Avatar
             ? Visibility.Visible
             : Visibility.Collapsed;
+        OptionsPageContent.Visibility = page == MainPage.Options
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     private enum MainPage
@@ -114,6 +105,7 @@ public partial class MainWindow
         Home,
         Packages,
         Statistics,
-        Avatar
+        Avatar,
+        Options
     }
 }

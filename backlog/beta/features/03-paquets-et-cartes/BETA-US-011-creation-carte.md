@@ -4,7 +4,8 @@
 - **Priorité :** 2 — Medium
 - **État :** [x] Terminé
 - **Dépendances :** BETA-US-010
-- **Références :** [UI/UX beta, AC-5](../../../../specifications/08-beta-ui-ux.md), [Contrat des cartes](../../../../specifications/01-import-paquets.md)
+-
+**Références :** [UI/UX beta, AC-5](../../../../specifications/08-beta-ui-ux.md), [Contrat des cartes](../../../../specifications/01-import-paquets.md)
 
 ## User Story
 
@@ -12,7 +13,8 @@ En tant qu’utilisateur, je veux ajouter une question sans réimporter un fichi
 
 ## Description
 
-Créer le formulaire et la validation partagés avec l’édition : question/réponse obligatoires, explication/langue/tags facultatifs, contraintes identiques au contrat de cartes existant.
+Créer le formulaire et la validation partagés avec l’édition : question/réponse obligatoires, explication/langue/tags
+facultatifs, contraintes identiques au contrat de cartes existant.
 
 ## Critères d’acceptation
 

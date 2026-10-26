@@ -4,18 +4,42 @@ using CertifBuddy.Infrastructure;
 
 namespace CertifBuddy.Desktop;
 
-public partial class MainWindow
+/// <summary>Manages the questions belonging to one package without changing the active review package.</summary>
+public partial class PackageQuestionsWindow : Window
 {
+    private readonly LocalStore _localStore;
+    private readonly PackageRecord _package;
+    private readonly string _uiLanguage;
+
+    /// <summary>Creates the question manager for the specified package.</summary>
+    /// <param name="localStore">The local package and card store.</param>
+    /// <param name="package">The package to manage.</param>
+    /// <param name="uiLanguage">The interface language.</param>
+    public PackageQuestionsWindow(LocalStore localStore, PackageRecord package, string uiLanguage)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(uiLanguage);
+        _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
+        _package = package ?? throw new ArgumentNullException(nameof(package));
+        _uiLanguage = uiLanguage;
+        InitializeComponent();
+        PackageCardsHeading.Text = _package.Name;
+        RefreshPackageCards();
+    }
+
+    /// <summary>Raised after cards are successfully saved or deleted.</summary>
+    public event EventHandler? CardsChanged;
+
+    /// <summary>Raised with the identifier of a successfully deleted card.</summary>
+    public event Action<string>? CardDeleted;
+
     private void PackageCardsList_SelectionChanged(object sender, RoutedEventArgs e)
     {
-        UpdatePackageCardActions();
         UpdateCardActions();
     }
 
     private void AddCard_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedPackage is not { } selectedPackage
-            || selectedPackage.CardCount >= PackageImportParser.MaximumCards)
+        if (PackageCardsList.Items.Count >= PackageImportParser.MaximumCards)
         {
             return;
         }
@@ -32,15 +56,16 @@ public partial class MainWindow
         try
         {
             var card = _localStore.CreateCard(
-                selectedPackage.Package.Id,
+                _package.Id,
                 content,
                 DateTimeOffset.UtcNow);
-            RefreshPackageList(selectedPackage.Package.Id, card.Id);
+            RefreshPackageCards(card.Id);
+            CardsChanged?.Invoke(this, EventArgs.Empty);
         }
         catch (LocalStorageException exception)
         {
             ShowPackageStorageError("CardNotSaved", exception);
-            RefreshPackageList(selectedPackage.Package.Id);
+            RefreshPackageCards();
         }
         catch (ArgumentOutOfRangeException)
         {
@@ -50,14 +75,13 @@ public partial class MainWindow
                 Text("CardEditorInvalidTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
-            RefreshPackageList(selectedPackage.Package.Id);
+            RefreshPackageCards();
         }
     }
 
     private void EditCard_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedPackage is not { } selectedPackage
-            || PackageCardsList.SelectedItem is not PackageCardItem selectedCard)
+        if (SelectedPackageCard is not { } selectedCard)
         {
             return;
         }
@@ -81,23 +105,23 @@ public partial class MainWindow
                     Text("CardEditorInvalidTitle"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
-                RefreshPackageList(selectedPackage.Package.Id);
+                RefreshPackageCards();
                 return;
             }
 
-            RefreshPackageList(selectedPackage.Package.Id, selectedCard.Card.Id);
+            RefreshPackageCards(selectedCard.Card.Id);
+            CardsChanged?.Invoke(this, EventArgs.Empty);
         }
         catch (LocalStorageException exception)
         {
             ShowPackageStorageError("CardNotSaved", exception);
-            RefreshPackageList(selectedPackage.Package.Id, selectedCard.Card.Id);
+            RefreshPackageCards(selectedCard.Card.Id);
         }
     }
 
     private void DeleteCard_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedPackage is not { } selectedPackage
-            || SelectedPackageCard is not { } selectedCard)
+        if (SelectedPackageCard is not { } selectedCard)
         {
             return;
         }
@@ -118,23 +142,21 @@ public partial class MainWindow
 
         try
         {
-            if (!_localStore.DeleteCard(selectedPackage.Package.Id, selectedCard.Card.Id))
+            if (!_localStore.DeleteCard(_package.Id, selectedCard.Card.Id))
             {
                 MessageBox.Show(
+                    this,
                     Text("CardMissing"),
                     Text("DeleteFailed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
-                RefreshPackageList(selectedPackage.Package.Id);
+                RefreshPackageCards();
                 return;
             }
 
-            if (_activePromptWindow?.CardId == selectedCard.Card.Id)
-            {
-                _activePromptWindow.CloseAfterCardDeletion();
-            }
-
-            RefreshPackageList(selectedPackage.Package.Id);
+            CardDeleted?.Invoke(selectedCard.Card.Id);
+            RefreshPackageCards();
+            CardsChanged?.Invoke(this, EventArgs.Empty);
         }
         catch (LocalStorageException exception)
         {
@@ -142,34 +164,20 @@ public partial class MainWindow
         }
     }
 
-    private void UpdateCardActions() =>
-        DeleteCardButton.IsEnabled = SelectedPackage is not null
-            && SelectedPackageCard is not null;
-
-    private void UpdatePackageCardActions() =>
-        EditCardButton.IsEnabled = SelectedPackage is not null
-            && PackageCardsList.SelectedItem is PackageCardItem;
-
-    private void RefreshPackageCards(
-        PackageSummary? selectedPackage,
-        string? preferredCardId = null)
+    private void UpdateCardActions()
     {
-        PackageCardsHeading.Text = selectedPackage?.Package.Name ?? Text("PackageCardsHeading");
+        EditCardButton.IsEnabled = SelectedPackageCard is not null;
+        DeleteCardButton.IsEnabled = SelectedPackageCard is not null;
+    }
+
+    private void RefreshPackageCards(string? preferredCardId = null)
+    {
         PackageCardsList.ItemsSource = Array.Empty<PackageCardItem>();
         PackageCardsList.SelectedItem = null;
-        if (selectedPackage is null)
-        {
-            PackageCardsStatusText.Text = PackagesList.Items.Count == 0
-                ? Text("NoPackagesAvailable")
-                : Text("SelectPackageToViewCards");
-            UpdatePackageCardActions();
-            UpdateCardActions();
-            return;
-        }
-
+        AddCardButton.IsEnabled = false;
         try
         {
-            var cards = _localStore.GetCards(selectedPackage.Package.Id)
+            var cards = _localStore.GetCards(_package.Id)
                 .Select(card => new PackageCardItem(card))
                 .ToArray();
             PackageCardsList.ItemsSource = cards;
@@ -178,15 +186,20 @@ public partial class MainWindow
             PackageCardsStatusText.Text = cards.Length == 0
                 ? Text("PackageHasNoCards")
                 : string.Empty;
+            AddCardButton.IsEnabled = cards.Length < PackageImportParser.MaximumCards;
         }
         catch (LocalStorageException exception)
         {
             PackageCardsStatusText.Text = Text("PackageCardsNotLoaded");
             ShowPackageStorageError("PackageCardsNotLoaded", exception);
         }
-        UpdatePackageCardActions();
         UpdateCardActions();
     }
+
+    private void ShowPackageStorageError(string operationKey, LocalStorageException exception) =>
+        StorageErrorDialog.Show(this, operationKey, exception);
+
+    private string Text(string key) => UiText.Get(key, _uiLanguage);
 
     private PackageCardItem? SelectedPackageCard =>
         PackageCardsList.SelectedItem as PackageCardItem;

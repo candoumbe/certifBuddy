@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text;
 using System.Windows;
+using System.Windows.Controls;
 using Microsoft.Win32;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
@@ -10,6 +11,7 @@ namespace CertifBuddy.Desktop;
 public partial class MainWindow
 {
     private readonly PackageImportFileReader _packageImportFileReader = new();
+    private PackageListItem[] _packageItems = [];
     private bool _isRefreshingPackages;
     private string? _activePackageId;
 
@@ -81,15 +83,37 @@ public partial class MainWindow
             return;
         }
 
-        PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
-        UpdatePackageActions();
-        RefreshPackageCards(SelectedPackage);
         RefreshStatistics();
+    }
+
+    private void PackagesSearchTextBox_TextChanged(object sender, TextChangedEventArgs e) =>
+        RefreshVisiblePackageItems();
+
+    private void ManageQuestions_Click(object sender, RoutedEventArgs e)
+    {
+        if (PackageFromAction(sender) is not { } selectedPackage)
+        {
+            return;
+        }
+
+        var window = new PackageQuestionsWindow(_localStore, selectedPackage.Package, _uiLanguage)
+        {
+            Owner = this
+        };
+        window.CardsChanged += (_, _) => RefreshPackageList(selectedPackage.Package.Id);
+        window.CardDeleted += cardId =>
+        {
+            if (_activePromptWindow?.CardId == cardId)
+            {
+                _activePromptWindow.CloseAfterCardDeletion();
+            }
+        };
+        window.ShowDialog();
     }
 
     private void SetActivePackage_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedPackage is not { } selectedPackage
+        if (PackageFromAction(sender) is not { } selectedPackage
             || selectedPackage.Package.Id == _activePackageId)
         {
             return;
@@ -115,25 +139,31 @@ public partial class MainWindow
 
     private void RenamePackage_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedPackage is not { } selectedPackage)
+        if (PackageFromAction(sender) is not { } selectedPackage)
+        {
+            return;
+        }
+
+        var editor = new PackageRenameWindow(selectedPackage.Package.Name, _uiLanguage) { Owner = this };
+        if (editor.ShowDialog() != true)
         {
             return;
         }
 
         try
         {
-            if (!_localStore.RenamePackage(selectedPackage.Package.Id, PackageNameTextBox.Text))
+            if (!_localStore.RenamePackage(selectedPackage.Package.Id, editor.PackageName))
             {
                 MessageBox.Show(
                     Text("PackageMissing"),
                     Text("RenameFailed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
-                RefreshPackageList();
+                RefreshPackageList(selectedPackage.Package.Id);
                 return;
             }
 
-            RefreshPackageList();
+            RefreshPackageList(selectedPackage.Package.Id);
         }
         catch (ArgumentException exception)
         {
@@ -151,7 +181,7 @@ public partial class MainWindow
 
     private void DeletePackage_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedPackage is not { } selectedPackage)
+        if (PackageFromAction(sender) is not { } selectedPackage)
         {
             return;
         }
@@ -259,9 +289,7 @@ public partial class MainWindow
             MessageBoxImage.Error);
     }
 
-    private void RefreshPackageList(
-        string? preferredPackageId = null,
-        string? preferredCardId = null)
+    private void RefreshPackageList(string? preferredPackageId = null)
     {
         try
         {
@@ -273,44 +301,22 @@ public partial class MainWindow
             var packageItems = summaries
                 .Select(summary => new PackageListItem(
                     summary,
-                    summary.Package.Id == activePackageId ? Text("ActivePackageBadge") : string.Empty))
+                    summary.Package.Id == activePackageId ? Text("ActivePackageBadge") : string.Empty,
+                    summary.Package.Id != activePackageId))
                 .ToArray();
-            PackagesList.ItemsSource = packageItems;
-            PackagesList.SelectedItem = packageItems.FirstOrDefault(
-                item => item.Summary.Package.Id
-                    == (preferredPackageId ?? previouslyBrowsedPackageId))
-                ?? packageItems.FirstOrDefault(
-                    item => item.Summary.Package.Id == activePackageId)
-                ?? packageItems.FirstOrDefault();
-            PackageListStatusText.Text = packageItems.Length == 0
-                ? Text("NoPackagesAvailable")
-                : string.Empty;
-            PackageActiveStatusText.Text = packageItems
-                .FirstOrDefault(item => item.Summary.Package.Id == activePackageId) is { } activePackage
-                ? UiText.Format(
-                    "ActivePackageStatus",
-                    _uiLanguage,
-                    activePackage.Summary.Package.Name)
-                : Text("NoActivePackageStatus");
-            PackageNameTextBox.Text = SelectedPackage?.Package.Name ?? string.Empty;
-            UpdatePackageActions();
-            RefreshPackageCards(SelectedPackage, preferredCardId);
+            _packageItems = packageItems;
+            RefreshVisiblePackageItems(preferredPackageId ?? previouslyBrowsedPackageId);
             RefreshStatisticsPackageOptions(summaries);
             RefreshStatistics();
         }
         catch (LocalStorageException exception)
         {
             ShowPackageStorageError("PackageListNotLoaded", exception);
+            _packageItems = [];
             PackagesList.ItemsSource = Array.Empty<PackageListItem>();
             PackagesList.SelectedItem = null;
             _activePackageId = null;
             PackageListStatusText.Text = Text("PackageListNotLoaded");
-            PackageActiveStatusText.Text = Text("NoActivePackageStatus");
-            PackageNameTextBox.Clear();
-            UpdatePackageActions();
-            RefreshPackageCards(null);
-            PackageStatisticsText.Text = Text("StatisticsNotLoaded");
-            GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
             ClearStatisticsSummary();
             StatisticsSummaryErrorState.Visibility = Visibility.Visible;
             ClearStatisticsTimeline();
@@ -324,17 +330,31 @@ public partial class MainWindow
         RefreshAssistantControls();
     }
 
-    private void UpdatePackageActions()
+    private void RefreshVisiblePackageItems(string? preferredPackageId = null)
     {
-        var selectedPackage = SelectedPackage;
-        RenamePackageButton.IsEnabled = selectedPackage is not null;
-        DeletePackageButton.IsEnabled = selectedPackage is not null;
-        SetActivePackageButton.IsEnabled = selectedPackage is not null
-            && selectedPackage.Package.Id != _activePackageId;
-        AddCardButton.IsEnabled = selectedPackage is not null
-            && selectedPackage.CardCount < PackageImportParser.MaximumCards;
-        UpdatePackageCardActions();
+        var selectedPackageId = preferredPackageId ?? SelectedPackage?.Package.Id;
+        var query = PackagesSearchTextBox.Text.Trim();
+        var visibleItems = _packageItems
+            .Where(item => item.Summary.Package.Name.Contains(
+                query,
+                StringComparison.CurrentCultureIgnoreCase))
+            .ToArray();
+
+        PackagesList.ItemsSource = visibleItems;
+        PackagesList.SelectedItem = visibleItems.FirstOrDefault(
+            item => item.Summary.Package.Id == selectedPackageId)
+            ?? visibleItems.FirstOrDefault(
+                item => item.Summary.Package.Id == _activePackageId)
+            ?? visibleItems.FirstOrDefault();
+        PackageListStatusText.Text = _packageItems.Length == 0
+            ? Text("NoPackagesAvailable")
+            : visibleItems.Length == 0
+                ? Text("NoPackagesMatchSearch")
+                : string.Empty;
     }
+
+    private static PackageSummary? PackageFromAction(object sender) =>
+        ((sender as FrameworkElement)?.DataContext as PackageListItem)?.Summary;
 
     private void ShowPackageStorageError(string operationKey, LocalStorageException exception)
     {
@@ -349,5 +369,9 @@ public partial class MainWindow
     private PackageSummary? SelectedPackage =>
         (PackagesList.SelectedItem as PackageListItem)?.Summary;
 
-    private sealed record PackageListItem(PackageSummary Summary, string ActiveLabel);
+    private PackageSummary? ActivePackage =>
+        _packageItems
+            .FirstOrDefault(item => item.Summary.Package.Id == _activePackageId)?.Summary;
+
+    private sealed record PackageListItem(PackageSummary Summary, string ActiveLabel, bool CanActivate);
 }

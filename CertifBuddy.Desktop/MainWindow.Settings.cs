@@ -1,5 +1,8 @@
 using System.Globalization;
+using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
+using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 
 namespace CertifBuddy.Desktop;
@@ -7,14 +10,43 @@ namespace CertifBuddy.Desktop;
 public partial class MainWindow
 {
     private bool _isRefreshingPreferences;
+    private readonly ObservableCollection<DailyReviewSlotInput> _dailyReviewSlotInputs = [];
 
     private void SaveInterval_Click(object sender, RoutedEventArgs e)
     {
-        if (!ReviewSettingsInput.TryParse(
-                QuestionsPerSeriesTextBox.Text,
-                IntervalMinutesTextBox.Text,
-                out var questionsPerSeries,
-                out var intervalMinutes))
+        var useFixedSchedule = FixedScheduleRadioButton.IsChecked == true;
+        var slots = new List<DailyReviewSlot>();
+        if (useFixedSchedule)
+        {
+            foreach (var input in _dailyReviewSlotInputs)
+            {
+                if (!ReviewSettingsInput.TryParseSlot(input.TimeText, input.QuestionsText, out var slot)
+                    || slot is null || slots.Any(existing => existing.Time == slot.Time))
+                {
+                    ShowInvalidSchedule();
+                    return;
+                }
+
+                slots.Add(slot);
+            }
+
+            if (slots.Count == 0)
+            {
+                ShowInvalidSchedule();
+                return;
+            }
+        }
+
+        var questionsPerSeries = 0L;
+        var intervalMinutes = 0;
+        if (!ReviewSettingsInput.TryParseSnoozeMinutes(
+                ReviewSnoozeMinutesTextBox.Text,
+                out var snoozeMinutes)
+            || (!useFixedSchedule && !ReviewSettingsInput.TryParse(
+                    QuestionsPerSeriesTextBox.Text,
+                    IntervalMinutesTextBox.Text,
+                    out questionsPerSeries,
+                    out intervalMinutes)))
         {
             MessageBox.Show(
                 Text("InvalidReviewSettingsMessage"),
@@ -28,19 +60,58 @@ public partial class MainWindow
         try
         {
             var settings = _localStore.GetSettings();
-            _localStore.SaveSettings(settings with
+            var updated = settings with
             {
-                IntervalSeconds = intervalMinutes * 60,
-                QuestionsPerSeries = questionsPerSeries
-            });
-            _assistantSession.SetInterval(TimeSpan.FromMinutes(intervalMinutes));
-            _assistantSession.SetQuestionsPerSeries(questionsPerSeries);
+                IntervalSeconds = useFixedSchedule ? settings.IntervalSeconds : intervalMinutes * 60,
+                QuestionsPerSeries = useFixedSchedule ? settings.QuestionsPerSeries : questionsPerSeries,
+                ReviewSnoozeMinutes = snoozeMinutes,
+                UseFixedSchedule = useFixedSchedule,
+                DailyReviewSlots = useFixedSchedule
+                    ? slots.OrderBy(slot => slot.Time).ToArray()
+                    : settings.DailyReviewSlots
+            };
+            _localStore.SaveSettings(updated);
+            _assistantSession.SetInterval(TimeSpan.FromSeconds(updated.IntervalSeconds));
+            _assistantSession.SetQuestionsPerSeries(updated.QuestionsPerSeries);
+            _assistantSession.SetSchedule(updated.UseFixedSchedule, updated.DailyReviewSlots ?? []);
+            RefreshAssistantPreferences();
             RefreshAssistantControls();
         }
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
             RefreshAssistantPreferences();
+        }
+    }
+
+    private void ShowInvalidSchedule()
+    {
+        MessageBox.Show(this, Text("InvalidDailySchedule"), Text("InvalidIntervalTitle"),
+            MessageBoxButton.OK, MessageBoxImage.Warning);
+    }
+
+    private void ScheduleMode_Changed(object sender, RoutedEventArgs e)
+    {
+        if (IntervalSettingsPanel is null || FixedSchedulePanel is null)
+        {
+            return;
+        }
+
+        var fixedSchedule = FixedScheduleRadioButton.IsChecked == true;
+        IntervalSettingsPanel.Visibility = fixedSchedule ? Visibility.Collapsed : Visibility.Visible;
+        FixedSchedulePanel.Visibility = fixedSchedule ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void AddScheduleSlot_Click(object sender, RoutedEventArgs e)
+    {
+        _dailyReviewSlotInputs.Add(new DailyReviewSlotInput());
+    }
+
+    private void RemoveScheduleSlot_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: DailyReviewSlotInput slot })
+        {
+            _dailyReviewSlotInputs.Remove(slot);
         }
     }
 
@@ -81,11 +152,29 @@ public partial class MainWindow
         {
             _isRefreshingPreferences = true;
             var settings = _localStore.GetSettings();
+            _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
             QuestionsPerSeriesTextBox.Text = settings.QuestionsPerSeries
                 .ToString(CultureInfo.InvariantCulture);
             IntervalMinutesTextBox.Text = (settings.IntervalSeconds / 60)
                 .ToString(CultureInfo.InvariantCulture);
+            ReviewSnoozeMinutesTextBox.Text = settings.ReviewSnoozeMinutes
+                .ToString(CultureInfo.InvariantCulture);
+            DailyScheduleItems.ItemsSource = _dailyReviewSlotInputs;
+            _dailyReviewSlotInputs.Clear();
+            foreach (var slot in settings.DailyReviewSlots ?? [])
+            {
+                _dailyReviewSlotInputs.Add(new DailyReviewSlotInput
+                {
+                    TimeText = slot.Time.ToString("HH:mm", CultureInfo.InvariantCulture),
+                    QuestionsText = slot.Questions.ToString(CultureInfo.InvariantCulture)
+                });
+            }
+
+            FixedScheduleRadioButton.IsChecked = settings.UseFixedSchedule;
+            IntervalRadioButton.IsChecked = !settings.UseFixedSchedule;
+            ScheduleMode_Changed(this, new RoutedEventArgs());
             UiLanguageComboBox.SelectedValue = settings.UiLanguage;
+            PauseDuringTeamsMeetingsCheckBox.IsChecked = settings.PauseDuringTeamsMeetings;
         }
         catch (LocalStorageException exception)
         {
@@ -100,5 +189,35 @@ public partial class MainWindow
     private void ShowSettingsStorageError(LocalStorageException exception)
     {
         StorageErrorDialog.Show(this, "PreferencesFailure", exception);
+    }
+
+    private async void PauseDuringTeamsMeetings_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences)
+        {
+            return;
+        }
+
+        var enabled = PauseDuringTeamsMeetingsCheckBox.IsChecked == true;
+        try
+        {
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with { PauseDuringTeamsMeetings = enabled });
+            _pauseDuringTeamsMeetings = enabled;
+            if (enabled)
+            {
+                await RefreshTeamsMeetingAsync();
+            }
+            else
+            {
+                TeamsDetectionStatus.Visibility = Visibility.Collapsed;
+                ApplyTeamsMeetingState(false);
+            }
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+            RefreshAssistantPreferences();
+        }
     }
 }

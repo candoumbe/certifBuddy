@@ -8,11 +8,13 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux retrouver des parcours cohérents et une interface moderne afin de réviser sans chercher les actions essentielles.
+En tant qu’utilisateur, je veux retrouver des parcours cohérents et une interface moderne afin de réviser sans chercher
+les actions essentielles.
 
 ## Description
 
-Préparer les maquettes Accueil, Paquets & questions, Statistiques et Avatar, avec un compagnon pixel art mais sans transformer toute l’interface en pixel art. Faire valider les choix visuels par le porteur avant les styles finaux.
+Préparer les maquettes Accueil, Paquets & questions, Statistiques et Avatar, avec un compagnon pixel art mais sans
+transformer toute l’interface en pixel art. Faire valider les choix visuels par le porteur avant les styles finaux.
 
 ## Critères d’acceptation
 
@@ -20,7 +22,8 @@ Préparer les maquettes Accueil, Paquets & questions, Statistiques et Avatar, av
 - [ ] L’accueil distingue X questions par série et Y minutes après sa fin.
 - [ ] Les formulaires, confirmations destructives, erreurs et filtres statistiques sont représentés.
 - [ ] Les propositions prévoient textes FR/EN, focus clavier et contrastes 4,5:1 / 3:1.
-- [ ] La validation du porteur et les corrections demandées sont consignées ; aucune maquette n’est annoncée approuvée sans accord.
+- [ ] La validation du porteur et les corrections demandées sont consignées ; aucune maquette n’est annoncée approuvée
+  sans accord.
 
 ## Checklist de réalisation et vérification
 

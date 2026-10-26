@@ -16,6 +16,17 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void ManageQuestions_IsLocalizedInBothLanguages()
+    {
+        Assert.AreEqual("Gérer les cartes du paquet", UiText.Get("ManageQuestions", "fr"));
+        Assert.AreEqual("Manage package cards", UiText.Get("ManageQuestions", "en"));
+        Assert.AreEqual("Cartes", UiText.Get("PackageCardsAction", "fr"));
+        Assert.AreEqual("Cards", UiText.Get("PackageCardsAction", "en"));
+        Assert.AreEqual("Apprendre avec ce paquet", UiText.Get("SetActivePackage", "fr"));
+        Assert.AreEqual("Learn with this package", UiText.Get("SetActivePackage", "en"));
+    }
+
+    [TestMethod]
     public void ReviewIntervalStartHelp_ExplainsWhenTheDelayBeginsInBothLanguages()
     {
         StringAssert.Contains(UiText.Get("ReviewIntervalStartHelp", "fr"), "après la fin de la série");
@@ -32,10 +43,37 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void CompanionContextMenuActions_AreLocalizedInBothLanguages()
+    {
+        Assert.AreEqual("Afficher l’application", UiText.Get("ShowApplication", "fr"));
+        Assert.AreEqual("Show application", UiText.Get("ShowApplication", "en"));
+        Assert.AreEqual("Reprendre l’assistant", UiText.Get("ResumeAssistant", "fr"));
+        Assert.AreEqual("Resume assistant", UiText.Get("ResumeAssistant", "en"));
+        Assert.AreEqual(
+            "Interdire le déplacement du compagnon",
+            UiText.Get("DisableCompanionMovement", "fr"));
+        Assert.AreEqual(
+            "Autoriser le déplacement du compagnon",
+            UiText.Get("EnableCompanionMovement", "fr"));
+        Assert.AreEqual(
+            "Disable companion movement",
+            UiText.Get("DisableCompanionMovement", "en"));
+        Assert.AreEqual(
+            "Allow companion movement",
+            UiText.Get("EnableCompanionMovement", "en"));
+        Assert.AreEqual(
+            "Prochaine question dans 00:00:05.",
+            UiText.Format("NextQuestionScheduled", "fr", "00:00:05"));
+        Assert.AreEqual(
+            "Next question in 00:00:05.",
+            UiText.Format("NextQuestionScheduled", "en", "00:00:05"));
+    }
+
+    [TestMethod]
     public void Get_RejectsUnsupportedLanguages()
     {
         var exception = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-            () => UiText.Get("Brand", "de"));
+            () => UiText.Get("ApplicationTitle", "de"));
 
         Assert.AreEqual("language", exception.ParamName);
     }
@@ -57,7 +95,8 @@ public sealed class UiTextTests
             "NavigationHome",
             "NavigationPackages",
             "NavigationStatistics",
-            "NavigationAvatar"
+            "NavigationAvatar",
+            "NavigationOptions"
         };
 
         foreach (var language in new[] { "fr", "en" })
@@ -113,13 +152,13 @@ public sealed class UiTextTests
             "toutes les dates");
         StringAssert.Contains(
             UiText.Get("StatisticsCurrentSummaryDescription", "fr"),
-            "uniquement les graphiques");
+            "graphiques de présentations et d’autoévaluations");
         StringAssert.Contains(
             UiText.Get("StatisticsCurrentSummaryDescription", "en"),
             "all dates");
         StringAssert.Contains(
             UiText.Get("StatisticsCurrentSummaryDescription", "en"),
-            "only the charts");
+            "presentation and self-assessment charts");
     }
 
     [TestMethod]

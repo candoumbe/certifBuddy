@@ -8,11 +8,13 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux corriger question, réponse et métadonnées afin de garder un contenu juste sans remettre mes révisions à zéro.
+En tant qu’utilisateur, je veux corriger question, réponse et métadonnées afin de garder un contenu juste sans remettre
+mes révisions à zéro.
 
 ## Description
 
-Réutiliser le formulaire et la validation introduits par BETA-US-011 ; cette réutilisation est le prérequis, pas la création préalable d’une carte par l’utilisateur.
+Réutiliser le formulaire et la validation introduits par BETA-US-011 ; cette réutilisation est le prérequis, pas la
+création préalable d’une carte par l’utilisateur.
 
 ## Critères d’acceptation
 

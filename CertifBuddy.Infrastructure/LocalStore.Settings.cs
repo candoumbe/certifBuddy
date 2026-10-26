@@ -1,3 +1,4 @@
+using System.Text.Json;
 using CertifBuddy.Core;
 
 namespace CertifBuddy.Infrastructure;
@@ -12,7 +13,9 @@ public sealed partial class LocalStore
             command.CommandText = """
                 SELECT active_package_id, interval_seconds, assistant_enabled,
                        ui_language, monitor_device_id, position_x, position_y,
-                       questions_per_series, avatar_preset_id, companion_wandering_enabled
+                       questions_per_series, avatar_preset_id, companion_wandering_enabled,
+                       use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
+                       review_snooze_minutes
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -22,6 +25,24 @@ public sealed partial class LocalStore
                 throw new LocalStorageException(
                     "La ligne de configuration locale est absente.",
                     new InvalidOperationException("La ligne app_settings id = 1 est absente."),
+                    LocalStorageErrorKind.Corrupted);
+            }
+
+            var useFixedSchedule = reader.GetInt32(10) == 1;
+            DailyReviewSlot[]? slots;
+            try
+            {
+                slots = reader.IsDBNull(11)
+                    ? null
+                    : JsonSerializer.Deserialize<DailyReviewSlot[]>(reader.GetString(11))
+                        ?? throw new JsonException("La liste des horaires est nulle.");
+                DailyReviewSchedule.Validate(slots ?? [], useFixedSchedule);
+            }
+            catch (Exception exception) when (exception is JsonException or ArgumentException)
+            {
+                throw new LocalStorageException(
+                    "Les horaires de révision enregistrés sont invalides.",
+                    exception,
                     LocalStorageErrorKind.Corrupted);
             }
 
@@ -35,13 +56,26 @@ public sealed partial class LocalStore
                 reader.IsDBNull(6) ? null : reader.GetDouble(6),
                 reader.GetInt64(7),
                 reader.GetString(8),
-                reader.GetInt32(9) == 1);
+                reader.GetInt32(9) == 1,
+                useFixedSchedule,
+                slots,
+                reader.GetInt32(12) == 1,
+                reader.GetInt32(13));
         });
     }
 
     public void SaveSettings(AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        try
+        {
+            DailyReviewSchedule.Validate(settings.DailyReviewSlots ?? [], settings.UseFixedSchedule);
+        }
+        catch (ArgumentException exception)
+        {
+            throw new LocalStorageException("Les horaires de révision sont invalides.", exception);
+        }
+
         if (settings.IntervalSeconds is < MinimumAssistantIntervalSeconds
             or > MaximumAssistantIntervalSeconds
             || settings.IntervalSeconds % 60 != 0)
@@ -58,6 +92,16 @@ public sealed partial class LocalStore
                 new ArgumentOutOfRangeException(
                     nameof(settings),
                     settings.QuestionsPerSeries,
+                    null));
+        }
+
+        if (settings.ReviewSnoozeMinutes is < 1 or > 120)
+        {
+            throw new LocalStorageException(
+                "Le délai de rappel doit être un nombre entier de minutes compris entre 1 et 120.",
+                new ArgumentOutOfRangeException(
+                    nameof(settings),
+                    settings.ReviewSnoozeMinutes,
                     null));
         }
 
@@ -96,11 +140,15 @@ public sealed partial class LocalStore
                 INSERT INTO app_settings (
                     id, active_package_id, interval_seconds, assistant_enabled,
                     ui_language, monitor_device_id, position_x, position_y,
-                    questions_per_series, avatar_preset_id, companion_wandering_enabled
+                    questions_per_series, avatar_preset_id, companion_wandering_enabled,
+                    use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
+                    review_snooze_minutes
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
-                    $questions_per_series, $avatar_preset_id, $companion_wandering_enabled
+                    $questions_per_series, $avatar_preset_id, $companion_wandering_enabled,
+                    $use_fixed_schedule, $daily_review_slots, $pause_during_teams_meetings,
+                    $review_snooze_minutes
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -112,7 +160,11 @@ public sealed partial class LocalStore
                     position_y = excluded.position_y,
                     questions_per_series = excluded.questions_per_series,
                     avatar_preset_id = excluded.avatar_preset_id,
-                    companion_wandering_enabled = excluded.companion_wandering_enabled;
+                    companion_wandering_enabled = excluded.companion_wandering_enabled,
+                    use_fixed_schedule = excluded.use_fixed_schedule,
+                    daily_review_slots = excluded.daily_review_slots,
+                    pause_during_teams_meetings = excluded.pause_during_teams_meetings,
+                    review_snooze_minutes = excluded.review_snooze_minutes;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -123,7 +175,12 @@ public sealed partial class LocalStore
                 ("$position_y", settings.PositionY),
                 ("$questions_per_series", settings.QuestionsPerSeries),
                 ("$avatar_preset_id", settings.AvatarPresetId),
-                ("$companion_wandering_enabled", settings.CompanionWanderingEnabled ? 1 : 0));
+                ("$companion_wandering_enabled", settings.CompanionWanderingEnabled ? 1 : 0),
+                ("$use_fixed_schedule", settings.UseFixedSchedule ? 1 : 0),
+                ("$pause_during_teams_meetings", settings.PauseDuringTeamsMeetings ? 1 : 0),
+                ("$review_snooze_minutes", settings.ReviewSnoozeMinutes),
+                ("$daily_review_slots", settings.DailyReviewSlots is null
+                    ? null : JsonSerializer.Serialize(settings.DailyReviewSlots)));
             return true;
         });
     }

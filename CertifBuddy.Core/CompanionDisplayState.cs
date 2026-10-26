@@ -27,7 +27,7 @@ public sealed class CompanionDisplayStateMachine
 
     public bool TryHide()
     {
-        if (IsQuestionDisplayed)
+        if (IsHidden)
         {
             return false;
         }
@@ -110,7 +110,9 @@ public sealed class CompanionDisplayStateMachine
 
     private void UpdateState()
     {
-        var newState = IsQuestionDisplayed
+        var newState = IsHidden && !_isInvitationDisplayed
+            ? CompanionDisplayState.Hidden
+            : IsQuestionDisplayed
             ? CompanionDisplayState.Question
             : _isInvitationDisplayed
                 ? CompanionDisplayState.Invitation

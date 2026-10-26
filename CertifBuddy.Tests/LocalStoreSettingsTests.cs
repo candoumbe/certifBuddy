@@ -8,6 +8,113 @@ namespace CertifBuddy.Tests;
 public sealed class LocalStoreSettingsTests : LocalStoreTestBase
 {
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void SaveSettings_PersistsTeamsPauseAcrossRestartAndOtherPreferenceChanges(bool enabled)
+    {
+        Assert.IsTrue(Store.GetSettings().PauseDuringTeamsMeetings);
+        Store.SaveSettings(Store.GetSettings() with { PauseDuringTeamsMeetings = enabled });
+        Store.SaveSettings(Store.GetSettings() with { UiLanguage = "en", IntervalSeconds = 1200 });
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var settings = new LocalStore(database).GetSettings();
+        Assert.AreEqual(enabled, settings.PauseDuringTeamsMeetings);
+        Assert.AreEqual("en", settings.UiLanguage);
+        Assert.AreEqual(1200, settings.IntervalSeconds);
+    }
+
+    [TestMethod]
+    public void SaveSettings_PersistsReviewSnoozeMinutesAcrossRestartAndOtherPreferenceChanges()
+    {
+        Assert.AreEqual(5, Store.GetSettings().ReviewSnoozeMinutes);
+        Store.SaveSettings(Store.GetSettings() with { ReviewSnoozeMinutes = 20 });
+        Store.SaveSettings(Store.GetSettings() with { UiLanguage = "en", IntervalSeconds = 1200 });
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var settings = new LocalStore(database).GetSettings();
+        Assert.AreEqual(20, settings.ReviewSnoozeMinutes);
+        Assert.AreEqual("en", settings.UiLanguage);
+        Assert.AreEqual(1200, settings.IntervalSeconds);
+    }
+
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(121)]
+    public void SaveSettings_RejectsReviewSnoozeOutsideSupportedRange(int snoozeMinutes)
+    {
+        Assert.ThrowsExactly<LocalStorageException>(() => Store.SaveSettings(
+            AppSettings.Default with { ReviewSnoozeMinutes = snoozeMinutes }));
+        Assert.AreEqual(5, Store.GetSettings().ReviewSnoozeMinutes);
+    }
+
+    [TestMethod]
+    public void SaveSettings_PersistsDailySlotsAndPreservesBothCadencesAcrossRestart()
+    {
+        DailyReviewSlot[] slots = [new(new TimeOnly(9, 0), 3), new(new TimeOnly(14, 30), long.MaxValue)];
+        Store.SaveSettings(AppSettings.Default with
+        {
+            UseFixedSchedule = true,
+            DailyReviewSlots = slots,
+            IntervalSeconds = 1200,
+            QuestionsPerSeries = 7
+        });
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var reopenedStore = new LocalStore(database);
+        var settings = reopenedStore.GetSettings();
+        Assert.IsTrue(settings.UseFixedSchedule);
+        CollectionAssert.AreEqual(slots, settings.DailyReviewSlots!.ToArray());
+        Assert.AreEqual(1200, settings.IntervalSeconds);
+        Assert.AreEqual(7L, settings.QuestionsPerSeries);
+
+        reopenedStore.SaveSettings(settings with { UseFixedSchedule = false });
+
+        var intervalSettings = reopenedStore.GetSettings();
+        Assert.IsFalse(intervalSettings.UseFixedSchedule);
+        CollectionAssert.AreEqual(slots, intervalSettings.DailyReviewSlots!.ToArray());
+        Assert.AreEqual(1200, intervalSettings.IntervalSeconds);
+        Assert.AreEqual(7L, intervalSettings.QuestionsPerSeries);
+    }
+
+    [TestMethod]
+    public void SaveSettings_RejectsInvalidDailySchedulesWithoutChangingPreferences()
+    {
+        DailyReviewSlot[][] invalidSchedules =
+        [
+            [],
+            [new(new TimeOnly(9, 0), 0)],
+            [new(new TimeOnly(9, 0), 1), new(new TimeOnly(9, 0), 5)],
+            [new(new TimeOnly(9, 0, 1), 2)]
+        ];
+        foreach (var slots in invalidSchedules)
+        {
+            Assert.ThrowsExactly<LocalStorageException>(() => Store.SaveSettings(
+                AppSettings.Default with { UseFixedSchedule = true, DailyReviewSlots = slots }));
+            Assert.AreEqual(AppSettings.Default, Store.GetSettings());
+        }
+    }
+
+    [TestMethod]
+    [DataRow("not-json")]
+    [DataRow("null")]
+    [DataRow("[null]")]
+    [DataRow("[]")]
+    [DataRow("[{\"Time\":\"09:00:00\",\"Questions\":0}]")]
+    public void GetSettings_ReportsCorruptedDailySchedule(string json)
+    {
+        using var connection = Database.OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE app_settings SET use_fixed_schedule = 1, daily_review_slots = $json;";
+        command.Parameters.AddWithValue("$json", json);
+        command.ExecuteNonQuery();
+
+        var exception = Assert.ThrowsExactly<LocalStorageException>(() => Store.GetSettings());
+        Assert.AreEqual(LocalStorageErrorKind.Corrupted, exception.Kind);
+    }
+
+    [TestMethod]
     public void SaveSettings_SelectsOnePackageAndPersistsSelectionWithoutChangingOthers()
     {
         var (selectedPackage, selectedCards) = CreatePackageData(cardCount: 1);

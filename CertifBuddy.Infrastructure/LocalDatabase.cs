@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 4;
+    public const int CurrentSchemaVersion = 7;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -141,6 +141,18 @@ public sealed class LocalDatabase
                         ApplyCompanionWanderingMigration(connection, transaction);
                         version = 4;
                         break;
+                    case 4:
+                        ApplyDailyScheduleMigration(connection, transaction);
+                        version = 5;
+                        break;
+                    case 5:
+                        ApplyTeamsMeetingMigration(connection, transaction);
+                        version = 6;
+                        break;
+                    case 6:
+                        ApplyReviewSnoozeMigration(connection, transaction);
+                        version = 7;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -268,8 +280,52 @@ public sealed class LocalDatabase
         command.Transaction = transaction;
         command.CommandText = """
             ALTER TABLE app_settings
-            ADD COLUMN companion_wandering_enabled INTEGER NOT NULL DEFAULT 1
+            ADD COLUMN companion_wandering_enabled INTEGER NOT NULL DEFAULT 0
                 CHECK (companion_wandering_enabled IN (0, 1));
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyDailyScheduleMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE app_settings
+            ADD COLUMN use_fixed_schedule INTEGER NOT NULL DEFAULT 0
+                CHECK (use_fixed_schedule IN (0, 1));
+            ALTER TABLE app_settings
+            ADD COLUMN daily_review_slots TEXT;
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyTeamsMeetingMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE app_settings
+            ADD COLUMN pause_during_teams_meetings INTEGER NOT NULL DEFAULT 1
+                CHECK (pause_during_teams_meetings IN (0, 1));
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyReviewSnoozeMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE app_settings
+            ADD COLUMN review_snooze_minutes INTEGER NOT NULL DEFAULT 5
+                CHECK (review_snooze_minutes BETWEEN 1 AND 120);
             """;
         command.ExecuteNonQuery();
     }

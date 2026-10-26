@@ -107,6 +107,7 @@ public partial class ReviewPromptWindow : Window
         try
         {
             _reviewEvent = _localStore.StartReview(_card.Id, DateTimeOffset.UtcNow);
+            UpdateReviewDelayLabels(_reviewEvent.LevelBefore);
         }
         catch (LocalStorageException exception)
         {
@@ -120,6 +121,35 @@ public partial class ReviewPromptWindow : Window
         AnswerPanel.Visibility = Visibility.Visible;
         ReviewActionsPanel.Visibility = Visibility.Visible;
         RevealAnswerButton.IsEnabled = false;
+    }
+
+    private void UpdateReviewDelayLabels(int currentLevel)
+    {
+        AgainDelayTextBlock.Text = FormatReviewDelay(
+            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Again));
+        HardDelayTextBlock.Text = FormatReviewDelay(
+            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Hard));
+        GoodDelayTextBlock.Text = FormatReviewDelay(
+            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Good));
+        EasyDelayTextBlock.Text = FormatReviewDelay(
+            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Easy));
+    }
+
+    private string FormatReviewDelay(TimeSpan delay)
+    {
+        var language = UiResources.CurrentLanguage;
+        if (delay.TotalMinutes < 60)
+        {
+            return UiText.Format("ReviewDelayMinutes", language, (int)delay.TotalMinutes);
+        }
+
+        if (delay.TotalHours < 24)
+        {
+            return UiText.Format("ReviewDelayHours", language, (int)delay.TotalHours);
+        }
+
+        var days = (int)delay.TotalDays;
+        return UiText.Format(days == 1 ? "ReviewDelayDay" : "ReviewDelayDays", language, days);
     }
 
     private void Again_Click(object sender, RoutedEventArgs e)

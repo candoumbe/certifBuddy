@@ -4,17 +4,21 @@
 - **Priorité :** 1 — High
 - **État :** [x] Terminé
 - **Dépendances :** BETA-US-025, BETA-US-009
-- **Références :** [Avatar beta, AC-3, AC-4 et AMB-1](../../../../specifications/09-beta-avatar.md), [Règles des séries](../../../../specifications/08-beta-ui-ux.md)
+-
+**Références :** [Avatar beta, AC-3, AC-4 et AMB-1](../../../../specifications/09-beta-avatar.md), [Règles des séries](../../../../specifications/08-beta-ui-ux.md)
 
 ## User Story
 
-En tant qu’utilisateur, je veux cliquer pour une question immédiate et glisser pour déplacer l’avatar afin de conserver les deux usages.
+En tant qu’utilisateur, je veux cliquer pour une question immédiate et glisser pour déplacer l’avatar afin de conserver
+les deux usages.
 
 ## Critères d’acceptation
 
-- [x] Un clic bref hors invitation et hors question ouvre une seule carte admissible prioritaire, même si X est supérieur à 1.
+- [x] Un clic bref hors invitation et hors question ouvre une seule carte admissible prioritaire, même si X est
+  supérieur à 1.
 - [x] Le clic contourne uniquement Y ; aucune carte future n’est rendue admissible artificiellement.
-- [x] Le mouvement dépassant le seuil Windows déclenche uniquement le déplacement ; le relâchement ne demande pas de question.
+- [x] Le mouvement dépassant le seuil Windows déclenche uniquement le déplacement ; le relâchement ne demande pas de
+  question.
 - [x] Une question déjà ouverte empêche une seconde présentation, y compris après clics rapides.
 - [x] Sans carte admissible, un message explique l’indisponibilité sans événement fictif ni changement de compteur.
 - [x] Une question manuelle finalisée redémarre le délai global selon la règle spécifiée.

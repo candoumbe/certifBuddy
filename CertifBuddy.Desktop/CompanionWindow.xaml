@@ -1,5 +1,5 @@
 <Window x:Class="CertifBuddy.Desktop.CompanionWindow"
-        Icon="pack://application:,,,/Assets/app.ico"
+        Icon="pack://application:,,,/CertifBuddy.Desktop;component/Assets/app.ico"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:CertifBuddy.Desktop"
@@ -24,10 +24,31 @@
           Background="Transparent"
           Cursor="SizeAll"
           ToolTip="{DynamicResource CompanionDragHint}"
+          ContextMenuOpening="CompanionSurface_ContextMenuOpening"
           MouseLeftButtonDown="CompanionSurface_MouseLeftButtonDown"
           MouseMove="CompanionSurface_MouseMove"
           MouseLeftButtonUp="CompanionSurface_MouseLeftButtonUp"
           LostMouseCapture="CompanionSurface_LostMouseCapture">
+        <Grid.ContextMenu>
+            <ContextMenu x:Name="CompanionContextMenu">
+                <MenuItem x:Name="NextQuestionCountdown"
+                          IsEnabled="False"
+                          Visibility="Collapsed" />
+                <MenuItem x:Name="HideCompanionMenuItem"
+                          Header="{DynamicResource HideCompanion}"
+                          Click="HideCompanionMenuItem_Click" />
+                <Separator />
+                <MenuItem x:Name="AssistantMenuItem"
+                          Header="{DynamicResource StartAssistant}"
+                          Click="AssistantMenuItem_Click" />
+                <MenuItem Header="{DynamicResource ShowApplication}"
+                          Click="ShowApplicationMenuItem_Click" />
+                <Separator />
+                <MenuItem x:Name="CompanionMovementMenuItem"
+                          Header="{DynamicResource DisableCompanionMovement}"
+                          Click="CompanionMovementMenuItem_Click" />
+            </ContextMenu>
+        </Grid.ContextMenu>
         <controls:PixelArtCharacterControl x:Name="Character"
                                            Width="128"
                                            Height="128" />

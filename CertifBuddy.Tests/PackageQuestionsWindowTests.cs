@@ -1,0 +1,326 @@
+using System.Runtime.ExceptionServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Media;
+using System.Windows.Threading;
+using CertifBuddy.Core;
+using CertifBuddy.Desktop;
+
+namespace CertifBuddy.Tests;
+
+[TestClass]
+public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
+{
+    [STATestMethod]
+    public void ManageQuestions_OpensSelectedPackageAndPersistsEditsWithoutChangingActivePackage()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MainWindow? main = null;
+        try
+        {
+            var first = CreatePackageData(1);
+            var second = CreatePackageData(2);
+            Store.CreatePackage(first.Package, first.Cards, first.Package.CreatedAt);
+            Store.CreatePackage(second.Package, second.Cards, second.Package.CreatedAt);
+            Store.SaveSettings(Store.GetSettings() with { ActivePackageId = first.Package.Id });
+            main = new MainWindow(new AssistantSession(), Store, () => false);
+            main.Show();
+            VerifyReviewInvitationActions();
+            VerifyDailyScheduleSettings(main);
+
+            Assert.IsNull(main.FindName("PackageCardsList"), "The package page must not contain the questions.");
+            Assert.IsNull(main.FindName("PackageNameTextBox"), "Package actions must not occupy space below the list.");
+            Control<Button>(main, "NavigationPackagesButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            main.UpdateLayout();
+            var packages = Control<ListBox>(main, "PackagesList");
+
+            var selectedIndex = Store.GetPackageSummaries()
+                .Select((summary, index) => (summary, index))
+                .Single(item => item.summary.Package.Id == second.Package.Id).index;
+            var firstIndex = Store.GetPackageSummaries()
+                .Select((summary, index) => (summary, index))
+                .Single(item => item.summary.Package.Id == first.Package.Id).index;
+            var manage = RowControl<Button>(packages, selectedIndex, "ManageQuestionsButton");
+            Assert.IsTrue(manage.IsEnabled);
+            Assert.IsTrue(RowControl<Button>(packages, selectedIndex, "SetActivePackageButton").IsEnabled);
+            Assert.IsFalse(RowControl<Button>(packages, firstIndex, "SetActivePackageButton").IsEnabled);
+            Assert.AreEqual("Gérer les cartes du paquet", manage.ToolTip);
+            Assert.AreEqual("Cartes", manage.Content);
+            var actions = RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions");
+            CollectionAssert.AreEqual(
+                new[] { "SetActivePackageButton", "ManageQuestionsButton", "RenamePackageButton", "DeletePackageButton" },
+                actions.Children.OfType<Button>().Select(button => button.Name).ToArray());
+            Control<Button>(main, "NavigationHomeButton").Focus();
+            Assert.AreEqual(Visibility.Hidden, RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions").Visibility);
+            var row = (ListBoxItem)packages.ItemContainerGenerator.ContainerFromIndex(selectedIndex);
+            row.Focus();
+            Assert.AreEqual(Visibility.Visible, RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions").Visibility);
+            Assert.AreEqual(Visibility.Hidden, RowControl<StackPanel>(packages, firstIndex, "PackageRowActions").Visibility);
+            Assert.IsTrue(manage.Focus(), "Row actions must be reachable with keyboard focus.");
+            Assert.AreEqual(Visibility.Visible, RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions").Visibility);
+            packages.SelectedIndex = firstIndex;
+            Assert.AreEqual(firstIndex, packages.SelectedIndex);
+
+            RunModal(main, () => manage.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)), child =>
+            {
+                Assert.IsInstanceOfType<PackageQuestionsWindow>(child);
+                Assert.AreSame(main, child.Owner);
+                Assert.AreEqual(second.Package.Name, Control<TextBlock>(child, "PackageCardsHeading").Text);
+                var cards = Control<ListBox>(child, "PackageCardsList");
+                Assert.AreEqual(2, cards.Items.Count);
+                Assert.IsTrue(Control<Button>(child, "AddCardButton").IsEnabled);
+                Assert.IsFalse(Control<Button>(child, "EditCardButton").IsEnabled);
+                Assert.IsFalse(Control<Button>(child, "DeleteCardButton").IsEnabled);
+                Assert.AreEqual(string.Empty, Control<TextBlock>(child, "PackageCardsStatusText").Text);
+
+                RunModal(child,
+                    () => Control<Button>(child, "AddCardButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                    editor =>
+                    {
+                        Assert.IsInstanceOfType<CardEditorWindow>(editor);
+                        Control<TextBox>(editor, "QuestionTextBox").Text = "New question";
+                        Control<TextBox>(editor, "AnswerTextBox").Text = "New answer";
+                        Control<Button>(editor, "SaveCardButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    });
+
+                Assert.AreEqual(3, cards.Items.Count);
+                Assert.AreEqual(2, cards.SelectedIndex);
+                Assert.IsTrue(Control<Button>(child, "EditCardButton").IsEnabled);
+                Assert.IsTrue(Control<Button>(child, "DeleteCardButton").IsEnabled);
+                var created = Store.GetCards(second.Package.Id).Single(card => card.Question == "New question");
+                Assert.AreEqual("New answer", created.Answer);
+                Assert.AreEqual(3, Store.GetPackageSummaries().Single(
+                    summary => summary.Package.Id == second.Package.Id).CardCount);
+
+                RunModal(child,
+                    () => Control<Button>(child, "EditCardButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                    editor =>
+                    {
+                        Assert.AreEqual("New question", Control<TextBox>(editor, "QuestionTextBox").Text);
+                        Control<TextBox>(editor, "AnswerTextBox").Text = "Updated answer";
+                        Control<Button>(editor, "SaveCardButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    });
+
+                Assert.AreEqual("Updated answer", Store.GetCards(second.Package.Id).Single(
+                    card => card.Id == created.Id).Answer);
+                Assert.AreEqual(3, cards.Items.Count);
+                cards.SelectedItem = null;
+                Assert.IsFalse(Control<Button>(child, "EditCardButton").IsEnabled);
+                Assert.IsFalse(Control<Button>(child, "DeleteCardButton").IsEnabled);
+            });
+
+            Assert.AreEqual(first.Package.Id, Store.GetSettings().ActivePackageId);
+            Assert.HasCount(1, Store.GetCards(first.Package.Id));
+            Assert.AreEqual(first.Cards[0].Answer, Store.GetCards(first.Package.Id)[0].Answer);
+            Assert.AreEqual(selectedIndex, packages.SelectedIndex);
+            var displayedCount = new TextBlock { DataContext = packages.SelectedItem };
+            displayedCount.SetBinding(TextBlock.TextProperty, new Binding("Summary.CardCount"));
+            Assert.AreEqual("3", displayedCount.Text);
+
+            main.UpdateLayout();
+            RunModal(main,
+                () => RowControl<Button>(packages, selectedIndex, "RenamePackageButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                editor =>
+                {
+                    Assert.IsInstanceOfType<PackageRenameWindow>(editor);
+                    Assert.AreEqual(second.Package.Name, Control<TextBox>(editor, "PackageNameTextBox").Text);
+                    Control<TextBox>(editor, "PackageNameTextBox").Text = " ";
+                    Control<Button>(editor, "SavePackageNameButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.IsTrue(editor.IsVisible);
+                    Assert.AreEqual(Visibility.Visible, Control<TextBlock>(editor, "ValidationMessage").Visibility);
+                    Control<TextBox>(editor, "PackageNameTextBox").Text = "  Renamed package  ";
+                    Control<Button>(editor, "SavePackageNameButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                });
+            Assert.AreEqual("Renamed package", Store.GetPackageSummaries().Single(
+                summary => summary.Package.Id == second.Package.Id).Package.Name);
+            Assert.AreEqual(first.Package.Name, Store.GetPackageSummaries().Single(
+                summary => summary.Package.Id == first.Package.Id).Package.Name);
+            main.UpdateLayout();
+            var renamedIndex = Store.GetPackageSummaries().Select((summary, index) => (summary, index))
+                .Single(item => item.summary.Package.Id == second.Package.Id).index;
+            packages.SelectedItem = packages.Items.Cast<object>().First(item => item != packages.Items[renamedIndex]);
+            RowControl<Button>(packages, renamedIndex, "SetActivePackageButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(second.Package.Id, Store.GetSettings().ActivePackageId);
+            main.UpdateLayout();
+            Assert.IsFalse(RowControl<Button>(packages, renamedIndex, "SetActivePackageButton").IsEnabled);
+
+            var empty = CreatePackageData(1);
+            Store.CreatePackage(empty.Package, empty.Cards, empty.Package.CreatedAt);
+            Assert.IsTrue(Store.DeleteCard(empty.Package.Id, empty.Cards[0].Id));
+            var emptyWindow = new PackageQuestionsWindow(Store, empty.Package, "fr");
+            try
+            {
+                Assert.AreEqual(0, Control<ListBox>(emptyWindow, "PackageCardsList").Items.Count);
+                Assert.AreEqual(UiText.Get("PackageHasNoCards", "fr"),
+                    Control<TextBlock>(emptyWindow, "PackageCardsStatusText").Text);
+                Assert.IsTrue(Control<Button>(emptyWindow, "AddCardButton").IsEnabled);
+                Assert.IsFalse(Control<Button>(emptyWindow, "EditCardButton").IsEnabled);
+                Assert.IsFalse(Control<Button>(emptyWindow, "DeleteCardButton").IsEnabled);
+            }
+            finally
+            {
+                emptyWindow.Close();
+            }
+
+            VerifyOptionsAndTeamsBehavior();
+        }
+        finally
+        {
+            main?.Close();
+            application.Shutdown();
+        }
+    }
+
+    private static void VerifyReviewInvitationActions()
+    {
+        var invitation = new ReviewInvitationWindow(5, "Reporter 5 min");
+        try
+        {
+            invitation.Show();
+            invitation.UpdateLayout();
+            var buttons = VisualDescendants(invitation).OfType<Button>().ToArray();
+            Assert.HasCount(3, buttons);
+            CollectionAssert.AreEqual(
+                new[] { "ShowButton", "SnoozeButton", "PauseButton" },
+                buttons.Select(button => button.Name).ToArray());
+            Assert.AreSame(buttons[0].Style, buttons[1].Style);
+            Assert.AreSame(buttons[1].Style, buttons[2].Style);
+            Assert.IsFalse(
+                VisualDescendants(invitation).OfType<TextBlock>()
+                    .Any(textBlock => textBlock.Text is "Choisissez une action." or "Choose an action."),
+                "The invitation should not show the removed action prompt.");
+            Assert.AreEqual(UiText.Get("ShowReviewInvitation", "fr"),
+                Control<Button>(invitation, "ShowButton").Content);
+            Assert.AreEqual("Reporter 5 min", Control<Button>(invitation, "SnoozeButton").Content);
+            Assert.AreEqual(UiText.Get("PauseAssistant", "fr"),
+                Control<Button>(invitation, "PauseButton").Content);
+
+            var showRequested = false;
+            var snoozed = false;
+            var pauseRequested = false;
+            invitation.ShowRequested += (_, _) => showRequested = true;
+            invitation.Snoozed += (_, _) => snoozed = true;
+            invitation.PauseRequested += (_, _) => pauseRequested = true;
+            foreach (var button in buttons)
+            {
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            }
+
+            Assert.IsTrue(showRequested);
+            Assert.IsTrue(snoozed);
+            Assert.IsTrue(pauseRequested);
+            Assert.AreEqual(5, invitation.SnoozeMinutes);
+        }
+        finally
+        {
+            invitation.Close();
+        }
+    }
+
+    private void VerifyDailyScheduleSettings(MainWindow main)
+    {
+        Assert.IsTrue(Control<RadioButton>(main, "IntervalRadioButton").IsChecked);
+        Control<TextBox>(main, "QuestionsPerSeriesTextBox").Text = "7";
+        Control<TextBox>(main, "IntervalMinutesTextBox").Text = "20";
+        var save = Control<Button>(main, "SaveReviewSettingsButton");
+        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var fixedMode = Control<RadioButton>(main, "FixedScheduleRadioButton");
+        fixedMode.IsChecked = true;
+        Assert.AreEqual(Visibility.Collapsed, Control<StackPanel>(main, "IntervalSettingsPanel").Visibility);
+        Assert.AreEqual(Visibility.Visible, Control<StackPanel>(main, "FixedSchedulePanel").Visibility);
+        var add = Control<Button>(main, "AddScheduleSlotButton");
+        var items = Control<ItemsControl>(main, "DailyScheduleItems");
+        add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        main.UpdateLayout();
+        Assert.HasCount(2, items.Items);
+        var textBoxes = VisualDescendants(items).OfType<TextBox>().ToArray();
+        Assert.HasCount(4, textBoxes);
+        textBoxes[0].Text = "14:30";
+        textBoxes[1].Text = "5";
+        textBoxes[2].Text = "09:00";
+        textBoxes[3].Text = "3";
+        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var settings = Store.GetSettings();
+        Assert.IsTrue(settings.UseFixedSchedule);
+        CollectionAssert.AreEqual(
+            new[] { new DailyReviewSlot(new TimeOnly(9, 0), 3), new DailyReviewSlot(new TimeOnly(14, 30), 5) },
+            settings.DailyReviewSlots!.ToArray());
+        Assert.AreEqual(1200, settings.IntervalSeconds);
+        Assert.AreEqual(7L, settings.QuestionsPerSeries);
+
+        Control<RadioButton>(main, "IntervalRadioButton").IsChecked = true;
+        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.IsFalse(Store.GetSettings().UseFixedSchedule);
+        Assert.AreEqual("7", Control<TextBox>(main, "QuestionsPerSeriesTextBox").Text);
+        Assert.AreEqual("20", Control<TextBox>(main, "IntervalMinutesTextBox").Text);
+        fixedMode.IsChecked = true;
+        main.UpdateLayout();
+        var remove = VisualDescendants(items).OfType<Button>()
+            .First(button => button.Name == "RemoveScheduleSlotButton");
+        remove.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        CollectionAssert.AreEqual(
+            new[] { new DailyReviewSlot(new TimeOnly(14, 30), 5) },
+            Store.GetSettings().DailyReviewSlots!.ToArray());
+        Control<RadioButton>(main, "IntervalRadioButton").IsChecked = true;
+        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    }
+
+    private static T Control<T>(Window window, string name) where T : FrameworkElement =>
+        window.FindName(name) as T
+        ?? throw new AssertFailedException($"Missing {typeof(T).Name}: {name}.");
+
+    private static T RowControl<T>(ListBox list, int index, string name) where T : FrameworkElement
+    {
+        list.UpdateLayout();
+        var item = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(index);
+        var presenter = VisualDescendants(item).OfType<ContentPresenter>().First();
+        return presenter.ContentTemplate.FindName(name, presenter) as T
+            ?? throw new AssertFailedException($"Missing row control: {name}.");
+    }
+
+    private static IEnumerable<DependencyObject> VisualDescendants(DependencyObject parent)
+    {
+        for (var index = 0; index < VisualTreeHelper.GetChildrenCount(parent); index++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, index);
+            yield return child;
+            foreach (var descendant in VisualDescendants(child))
+            {
+                yield return descendant;
+            }
+        }
+    }
+
+    private static void RunModal(Window owner, Action open, Action<Window> interact)
+    {
+        ExceptionDispatchInfo? failure = null;
+        owner.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
+        {
+            var child = owner.OwnedWindows.Cast<Window>().Single();
+            try
+            {
+                interact(child);
+            }
+            catch (Exception exception)
+            {
+                failure = ExceptionDispatchInfo.Capture(exception);
+            }
+            finally
+            {
+                if (child.IsVisible)
+                {
+                    child.Close();
+                }
+            }
+        }));
+        open();
+        failure?.Throw();
+    }
+}

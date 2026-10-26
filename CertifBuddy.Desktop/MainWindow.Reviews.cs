@@ -8,12 +8,15 @@ public partial class MainWindow
 {
     private ReviewPromptWindow? _activePromptWindow;
     private ReviewInvitationWindow? _reviewInvitationWindow;
+    private DateTimeOffset? _reviewInvitationSnoozedUntil;
+    private int _reviewSnoozeMinutes = 5;
     private string? _lastReviewCardId;
     private readonly HashSet<string> _presentedCardIds = new(StringComparer.Ordinal);
 
     private void PresentNextReviewCard(bool showNoCardMessage = true, bool manual = false)
     {
         if (_isClosed
+            || (_pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting)
             || !_assistantSession.IsActive
             || (manual ? !_assistantSession.CanPresentManually : !_assistantSession.CanPresent))
         {
@@ -105,6 +108,16 @@ public partial class MainWindow
 
     private void RefreshScheduledReviewInvitation()
     {
+        if (_reviewInvitationSnoozedUntil is { } snoozedUntil)
+        {
+            if (DateTimeOffset.UtcNow < snoozedUntil)
+            {
+                return;
+            }
+
+            _reviewInvitationSnoozedUntil = null;
+        }
+
         if (_companionDisplayStateMachine.IsHidden && HasEligibleScheduledReviewCard())
         {
             _companionDisplayStateMachine.TryShowInvitation();
@@ -158,15 +171,44 @@ public partial class MainWindow
             return;
         }
 
-        var invitation = new ReviewInvitationWindow();
-        invitation.Accepted += ReviewInvitation_Accepted;
+        var snoozeMinutes = _reviewSnoozeMinutes;
+        var invitation = new ReviewInvitationWindow(
+            snoozeMinutes,
+            UiText.Format("SnoozeReview", _uiLanguage, snoozeMinutes));
+        invitation.ShowRequested += ReviewInvitation_ShowRequested;
+        invitation.Snoozed += ReviewInvitation_Snoozed;
+        invitation.PauseRequested += ReviewInvitation_PauseRequested;
         invitation.Closed += (_, _) => ReviewInvitation_Closed(invitation);
         invitation.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
         _reviewInvitationWindow = invitation;
         invitation.Show();
     }
 
-    private void ReviewInvitation_Accepted(object? sender, EventArgs e)
+    private void ReviewInvitation_Snoozed(object? sender, EventArgs e)
+    {
+        if (sender is not ReviewInvitationWindow invitation
+            || !ReferenceEquals(_reviewInvitationWindow, invitation))
+        {
+            return;
+        }
+
+        _reviewInvitationSnoozedUntil = DateTimeOffset.UtcNow.AddMinutes(invitation.SnoozeMinutes);
+        DismissScheduledReviewInvitation();
+    }
+
+    private void ReviewInvitation_PauseRequested(object? sender, EventArgs e)
+    {
+        if (sender is not ReviewInvitationWindow invitation
+            || !ReferenceEquals(_reviewInvitationWindow, invitation))
+        {
+            return;
+        }
+
+        DismissScheduledReviewInvitation();
+        UpdateAssistantState(isActive: false);
+    }
+
+    private void ReviewInvitation_ShowRequested(object? sender, EventArgs e)
     {
         if (sender is not ReviewInvitationWindow invitation
             || !ReferenceEquals(_reviewInvitationWindow, invitation))
@@ -189,7 +231,9 @@ public partial class MainWindow
         }
 
         _reviewInvitationWindow = null;
-        invitation.Accepted -= ReviewInvitation_Accepted;
+        invitation.ShowRequested -= ReviewInvitation_ShowRequested;
+        invitation.Snoozed -= ReviewInvitation_Snoozed;
+        invitation.PauseRequested -= ReviewInvitation_PauseRequested;
         _companionDisplayStateMachine.DismissInvitation();
     }
 
@@ -208,7 +252,9 @@ public partial class MainWindow
             return;
         }
 
-        invitation.Accepted -= ReviewInvitation_Accepted;
+        invitation.ShowRequested -= ReviewInvitation_ShowRequested;
+        invitation.Snoozed -= ReviewInvitation_Snoozed;
+        invitation.PauseRequested -= ReviewInvitation_PauseRequested;
         invitation.Close();
     }
 
@@ -230,6 +276,7 @@ public partial class MainWindow
 
             promptWindow.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
             promptWindow.Show();
+            RefreshAssistantControls();
         }
         catch
         {
@@ -250,6 +297,7 @@ public partial class MainWindow
         }
 
         _activePromptWindow = null;
+        _companionWindow.IsQuestionDisplayed = false;
         var hasMoreEligibleCards = false;
         if (!_isClosed
             && !promptWindow.HasStorageFailure

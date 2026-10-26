@@ -8,11 +8,13 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux voir mon paquet actif, l’état des révisions et les commandes Démarrer/Interrompre afin de maîtriser ma session.
+En tant qu’utilisateur, je veux voir mon paquet actif, l’état des révisions et les commandes Démarrer/Interrompre afin
+de maîtriser ma session.
 
 ## Description
 
-Raccorder l’accueil au moteur de séries et à l’état réel de l’assistant. L’interruption est une désactivation, pas une pause temporaire.
+Raccorder l’accueil au moteur de séries et à l’état réel de l’assistant. L’interruption est une désactivation, pas une
+pause temporaire.
 
 ## Critères d’acceptation
 

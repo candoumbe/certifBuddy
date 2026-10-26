@@ -4,15 +4,20 @@
 - **Priorité :** 1 — High
 - **État :** [x] Terminé
 - **Dépendances :** US-002, US-006, US-008
-- **Références :** [Assistant de révision](../../../specifications/02-assistant-revision.md), [Statistiques et données locales](../../../specifications/03-statistiques-et-donnees-locales.md)
+-
+**Références :** [Assistant de révision](../../../specifications/02-assistant-revision.md), [Statistiques et données locales](../../../specifications/03-statistiques-et-donnees-locales.md)
 
 ## User Story
 
-En tant qu’utilisateur, je veux voir une question, révéler sa réponse et m’autoévaluer ou passer afin d’enregistrer mon résultat sans le confondre avec une réponse incorrecte.
+En tant qu’utilisateur, je veux voir une question, révéler sa réponse et m’autoévaluer ou passer afin d’enregistrer mon
+résultat sans le confondre avec une réponse incorrecte.
 
 ## Description
 
-Afficher une seule carte à la fois. La réponse reste masquée jusqu’à « Révéler la réponse ». Les actions terminales sont « À revoir », « Difficile », « Correct », « Facile », « Passer » et la fermeture de la bulle (sans résultat). Chaque affichage effectif crée une sollicitation ; son résultat ne peut être enregistré qu’une fois. Une fermeture ou récupération après arrêt termine la sollicitation `no_result` sans modifier l’échéance.
+Afficher une seule carte à la fois. La réponse reste masquée jusqu’à « Révéler la réponse ». Les actions terminales
+sont « À revoir », « Difficile », « Correct », « Facile », « Passer » et la fermeture de la bulle (sans résultat).
+Chaque affichage effectif crée une sollicitation ; son résultat ne peut être enregistré qu’une fois. Une fermeture ou
+récupération après arrêt termine la sollicitation `no_result` sans modifier l’échéance.
 
 ## Critères d’acceptation
 

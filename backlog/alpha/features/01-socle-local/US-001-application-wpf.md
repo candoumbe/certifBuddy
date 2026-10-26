@@ -4,15 +4,20 @@
 - **Priorité :** 1 — High
 - **État :** [x] Terminé
 - **Dépendances :** aucune
-- **Références :** [Architecture locale](../../../specifications/04-architecture-locale.md), [PRD](../../../specifications/tasks/prd-certif-buddy.md)
+-
+**Références :** [Architecture locale](../../../specifications/04-architecture-locale.md), [PRD](../../../specifications/tasks/prd-certif-buddy.md)
 
 ## User Story
 
-En tant qu’utilisateur Windows, je veux lancer Certif Buddy comme application de bureau WPF afin d’utiliser ses fonctions localement, sans compte ni service distant.
+En tant qu’utilisateur Windows, je veux lancer Certif Buddy comme application de bureau WPF afin d’utiliser ses
+fonctions localement, sans compte ni service distant.
 
 ## Description
 
-Créer le socle applicatif C#/.NET WPF du dépôt, avec un démarrage explicite par l’utilisateur et une séparation permettant de tester la logique métier sans interface ni horloge réelle. Le premier lancement ne doit pas activer l’assistant automatiquement ni installer de démarrage Windows. La gestion d’instance unique est à inclure : une seconde ouverture réactive l’instance existante au lieu de créer un second minuteur.
+Créer le socle applicatif C#/.NET WPF du dépôt, avec un démarrage explicite par l’utilisateur et une séparation
+permettant de tester la logique métier sans interface ni horloge réelle. Le premier lancement ne doit pas activer
+l’assistant automatiquement ni installer de démarrage Windows. La gestion d’instance unique est à inclure : une seconde
+ouverture réactive l’instance existante au lieu de créer un second minuteur.
 
 ## Critères d’acceptation
 

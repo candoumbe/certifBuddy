@@ -8,11 +8,13 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux accéder à Accueil, Paquets & questions, Statistiques et Avatar depuis la fenêtre principale afin de retrouver chaque fonctionnalité au même endroit.
+En tant qu’utilisateur, je veux accéder à Accueil, Paquets & questions, Statistiques et Avatar depuis la fenêtre
+principale afin de retrouver chaque fonctionnalité au même endroit.
 
 ## Description
 
-Mettre en place le cadre de navigation dans l’application WPF existante. Les contenus seront raccordés par leurs US respectives ; cette US ne réécrit pas les services métier.
+Mettre en place le cadre de navigation dans l’application WPF existante. Les contenus seront raccordés par leurs US
+respectives ; cette US ne réécrit pas les services métier.
 
 ## Critères d’acceptation
 
@@ -27,4 +29,6 @@ Mettre en place le cadre de navigation dans l’application WPF existante. Les c
 - [x] Parcourir les quatre destinations au clavier et vérifier leur état actif avec UI Automation.
 - [x] Vérifier que la navigation ne modifie que l’affichage et ne déclenche aucun comportement métier.
 
-La vérification WPF a parcouru les quatre destinations avec leurs raccourcis `Alt+...`, contrôlé les titres et l’annonce UI Automation de l’espace actif, puis est revenue à l’Accueil. Les commandes alpha restent regroupées dans le contenu existant de l’Accueil jusqu’au raccord de leurs nouveaux écrans.
+La vérification WPF a parcouru les quatre destinations avec leurs raccourcis `Alt+...`, contrôlé les titres et l’annonce
+UI Automation de l’espace actif, puis est revenue à l’Accueil. Les commandes alpha restent regroupées dans le contenu
+existant de l’Accueil jusqu’au raccord de leurs nouveaux écrans.

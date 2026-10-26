@@ -8,11 +8,13 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux des contrôles et des états visuels uniformes afin de comprendre les interactions dans toute l’application.
+En tant qu’utilisateur, je veux des contrôles et des états visuels uniformes afin de comprendre les interactions dans
+toute l’application.
 
 ## Description
 
-Décliner les maquettes validées en ressources WPF partagées : typographie, espacements, couleurs, boutons, champs, cartes de synthèse et messages. Ne pas introduire un système de thèmes configurables.
+Décliner les maquettes validées en ressources WPF partagées : typographie, espacements, couleurs, boutons, champs,
+cartes de synthèse et messages. Ne pas introduire un système de thèmes configurables.
 
 ## Critères d’acceptation
 

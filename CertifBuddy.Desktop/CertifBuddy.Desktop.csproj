@@ -1,28 +1,28 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <ProjectReference Include="..\CertifBuddy.Core\CertifBuddy.Core.csproj" />
-    <ProjectReference Include="..\CertifBuddy.Infrastructure\CertifBuddy.Infrastructure.csproj" />
-  </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\CertifBuddy.Core\CertifBuddy.Core.csproj"/>
+        <ProjectReference Include="..\CertifBuddy.Infrastructure\CertifBuddy.Infrastructure.csproj"/>
+    </ItemGroup>
 
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
-    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-  </PropertyGroup>
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UseWPF>true</UseWPF>
+        <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    </PropertyGroup>
 
-  <ItemGroup>
-    <Resource Include="Assets\app.ico" />
-  </ItemGroup>
+    <ItemGroup>
+        <Resource Include="Assets\app.ico"/>
+    </ItemGroup>
 
-  <ItemGroup>
-    <!-- Presets avatar livrés avec l’application (BETA-US-021/022/023) : seuls PNG et manifestes, aucun outil d’auteur. -->
-    <Content Include="..\assets\avatars\**\*.png;..\assets\avatars\**\manifest.json"
-             Link="Assets\Avatars\%(RecursiveDir)%(Filename)%(Extension)"
-             CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
+    <ItemGroup>
+        <!-- Presets avatar livrés avec l’application (BETA-US-021/022/023) : seuls PNG et manifestes, aucun outil d’auteur. -->
+        <Content Include="..\assets\avatars\**\*.png;..\assets\avatars\**\manifest.json"
+                 Link="Assets\Avatars\%(RecursiveDir)%(Filename)%(Extension)"
+                 CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
 
 </Project>

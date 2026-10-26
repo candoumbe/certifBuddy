@@ -34,18 +34,41 @@ public static class ReviewScheduler
             ReviewOutcome.Easy => Math.Min(currentState.Level + 2, 5),
             _ => throw new ArgumentOutOfRangeException(nameof(outcome))
         };
-        var delay = outcome switch
-        {
-            ReviewOutcome.Again => AgainDelay,
-            ReviewOutcome.Hard => HardDelay,
-            _ => IntervalForLevel(level)
-        };
 
         return currentState with
         {
             Level = level,
-            DueAt = finalizedAt + delay,
+            DueAt = finalizedAt + GetNextReviewDelay(currentState.Level, outcome),
             LastReviewedAt = finalizedAt
+        };
+    }
+
+    public static TimeSpan GetNextReviewDelay(int currentLevel, ReviewOutcome outcome)
+    {
+        if (currentLevel is < 0 or > 5)
+        {
+            throw new ArgumentOutOfRangeException(nameof(currentLevel));
+        }
+
+        if (!Enum.IsDefined(outcome))
+        {
+            throw new ArgumentOutOfRangeException(nameof(outcome));
+        }
+
+        var nextLevel = outcome switch
+        {
+            ReviewOutcome.Again => 0,
+            ReviewOutcome.Hard => currentLevel,
+            ReviewOutcome.Good => Math.Min(currentLevel + 1, 5),
+            ReviewOutcome.Easy => Math.Min(currentLevel + 2, 5),
+            _ => throw new ArgumentOutOfRangeException(nameof(outcome))
+        };
+
+        return outcome switch
+        {
+            ReviewOutcome.Again => AgainDelay,
+            ReviewOutcome.Hard => HardDelay,
+            _ => IntervalForLevel(nextLevel)
         };
     }
 

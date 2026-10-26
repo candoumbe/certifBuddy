@@ -4,6 +4,50 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed partial class LocalStore
 {
+    public PackageCardReviewDistribution GetPackageCardReviewDistribution(
+        string? packageId,
+        DateTimeOffset now)
+    {
+        if (packageId is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        }
+
+        return InConnection(connection =>
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = """
+                SELECT
+                    COALESCE(SUM(CASE WHEN state.last_reviewed_at IS NULL THEN 1 ELSE 0 END), 0),
+                    COALESCE(SUM(CASE
+                        WHEN state.last_reviewed_at IS NOT NULL AND state.due_at <= $now
+                        THEN 1 ELSE 0 END), 0),
+                    COALESCE(SUM(CASE
+                        WHEN state.last_reviewed_at IS NOT NULL AND state.due_at > $now
+                        THEN 1 ELSE 0 END), 0)
+                FROM cards
+                INNER JOIN card_review_state AS state ON state.card_id = cards.id
+                WHERE ($package_id IS NULL OR cards.package_id = $package_id);
+                """;
+            command.Parameters.AddWithValue(
+                "$package_id",
+                packageId is null ? DBNull.Value : packageId);
+            command.Parameters.AddWithValue("$now", FormatDate(now));
+
+            using var reader = command.ExecuteReader();
+            if (!reader.Read())
+            {
+                throw new InvalidOperationException(
+                    "La répartition des cartes n’a pas pu être calculée.");
+            }
+
+            return new PackageCardReviewDistribution(
+                reader.GetInt32(0),
+                reader.GetInt32(1),
+                reader.GetInt32(2));
+        });
+    }
+
     public ReviewTimelineStatistics GetReviewTimelineStatistics(
         string? packageId,
         DateOnly startDate,

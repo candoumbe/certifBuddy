@@ -27,7 +27,9 @@ En tant qu’utilisateur, je veux comparer mes quatre autoévaluations afin de c
 
 ## Fichiers pertinents
 
-- `CertifBuddy.Core/ReviewOutcomeDistribution.cs` — agrégation des quatre autoévaluations sans inclure les passages ou événements sans résultat.
+- `CertifBuddy.Core/ReviewOutcomeDistribution.cs` — agrégation des quatre autoévaluations sans inclure les passages ou
+  événements sans résultat.
 - `CertifBuddy.Core/UiText.cs` — libellés et états vides localisés en français et en anglais.
-- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.Statistics.cs` — graphique et raccordement aux filtres de période et de paquet.
+- `CertifBuddy.Desktop/MainWindow.xaml` et `MainWindow.Statistics.cs` — graphique et raccordement aux filtres de période
+  et de paquet.
 - `CertifBuddy.Tests/ReviewOutcomeDistributionTests.cs` — vérification des décomptes et des états sans autoévaluation.

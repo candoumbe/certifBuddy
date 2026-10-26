@@ -44,7 +44,9 @@ public partial class App : Application
             var assistantSession = new AssistantSession(
                 settings.AssistantEnabled,
                 TimeSpan.FromSeconds(settings.IntervalSeconds),
-                questionsPerSeries: settings.QuestionsPerSeries);
+                questionsPerSeries: settings.QuestionsPerSeries,
+                useFixedSchedule: settings.UseFixedSchedule,
+                dailyReviewSlots: settings.DailyReviewSlots);
             AvatarWindowIcon.Initialize();
             var mainWindow = new MainWindow(assistantSession, localStore);
             MainWindow = mainWindow;

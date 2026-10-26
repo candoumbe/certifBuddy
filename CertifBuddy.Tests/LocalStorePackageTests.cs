@@ -24,6 +24,26 @@ public sealed class LocalStorePackageTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    public void GetPackagesAndSummaries_ReturnPackagesInAlphabeticalOrder()
+    {
+        var packageNames = new[] { "Zulu", "beta", "Alpha" };
+        foreach (var name in packageNames)
+        {
+            var (package, cards) = CreatePackageData(cardCount: 1);
+            Store.CreatePackage(package with { Name = name }, cards, Utc(2026, 10, 19, 9));
+        }
+
+        var expectedNames = new[] { "Alpha", "beta", "Zulu" };
+
+        CollectionAssert.AreEqual(
+            expectedNames,
+            Store.GetPackages().Select(package => package.Name).ToArray());
+        CollectionAssert.AreEqual(
+            expectedNames,
+            Store.GetPackageSummaries().Select(summary => summary.Package.Name).ToArray());
+    }
+
+    [TestMethod]
     public void RenamePackage_TrimsValidNamesAndRejectsNamesOutsideOneToOneHundredCharacters()
     {
         var (package, cards) = CreatePackageData(cardCount: 1);

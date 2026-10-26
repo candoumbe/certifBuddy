@@ -4,11 +4,13 @@
 - **Priorité :** 1 — High
 - **État :** [ ] À faire
 - **Dépendances :** BETA-US-005
-- **Références :** [UI/UX beta, AC-10](../../../../specifications/08-beta-ui-ux.md), [Sélection alpha](../../../../specifications/02-assistant-revision.md)
+-
+**Références :** [UI/UX beta, AC-10](../../../../specifications/08-beta-ui-ux.md), [Sélection alpha](../../../../specifications/02-assistant-revision.md)
 
 ## User Story
 
-En tant qu’utilisateur, je veux réviser jusqu’à X questions différentes par série afin de travailler plusieurs cartes sans répétition immédiate.
+En tant qu’utilisateur, je veux réviser jusqu’à X questions différentes par série afin de travailler plusieurs cartes
+sans répétition immédiate.
 
 ## Critères d’acceptation
 

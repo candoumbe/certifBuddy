@@ -119,7 +119,10 @@ public sealed partial class LocalStore
                     ParseDate(reader.GetString(3))));
             }
 
-            return (IReadOnlyList<PackageRecord>)packages;
+            return packages
+                .OrderBy(package => package.Name, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(package => package.Id, StringComparer.Ordinal)
+                .ToArray();
         });
     }
 
@@ -149,7 +152,10 @@ public sealed partial class LocalStore
                     reader.GetInt32(4)));
             }
 
-            return (IReadOnlyList<PackageSummary>)summaries;
+            return summaries
+                .OrderBy(summary => summary.Package.Name, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(summary => summary.Package.Id, StringComparer.Ordinal)
+                .ToArray();
         });
     }
 

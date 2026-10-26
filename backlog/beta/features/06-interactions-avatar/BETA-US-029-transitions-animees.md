@@ -8,15 +8,18 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux voir le compagnon réagir à ma révision afin de comprendre son état sans perturber les questions.
+En tant qu’utilisateur, je veux voir le compagnon réagir à ma révision afin de comprendre son état sans perturber les
+questions.
 
 ## Critères d’acceptation
 
 - [x] Les sept familles sont raccordées aux déclencheurs, durées et priorités du storyboard validé.
 - [x] Une question active suspend le déplacement autonome et garde la bulle utilisable.
-- [x] Les réactions d’autoévaluation correspondent à un résultat réellement enregistré, jamais à un double-clic ou à une erreur de stockage.
+- [x] Les réactions d’autoévaluation correspondent à un résultat réellement enregistré, jamais à un double-clic ou à une
+  erreur de stockage.
 - [x] « Passer » et « sans résultat » n’affichent pas une fausse évaluation.
-- [x] Pause, masquage, restauration et questions successives ne laissent pas une animation bloquée ou un mouvement résiduel.
+- [x] Pause, masquage, restauration et questions successives ne laissent pas une animation bloquée ou un mouvement
+  résiduel.
 - [x] Changer de preset conserve l’état métier ; animations et transitions ne changent aucun résultat, niveau ou délai.
 
 ## Checklist de réalisation et vérification

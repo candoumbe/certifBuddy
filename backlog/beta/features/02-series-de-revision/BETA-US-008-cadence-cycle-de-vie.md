@@ -8,7 +8,8 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux une vraie pause après une série afin de ne pas recevoir de questions planifiées pendant ou juste après celle-ci.
+En tant qu’utilisateur, je veux une vraie pause après une série afin de ne pas recevoir de questions planifiées pendant
+ou juste après celle-ci.
 
 ## Critères d’acceptation
 
@@ -17,7 +18,8 @@ En tant qu’utilisateur, je veux une vraie pause après une série afin de ne p
 - [ ] À l’expiration de Y sans carte admissible, attendre la prochaine admissibilité sans série vide ni faux événement.
 - [ ] Fermer la bulle termine la série ; le délai repart de cette fermeture.
 - [ ] Interruption, pause, veille, verrouillage et fermeture annulent le reliquat ; il n’est jamais rattrapé.
-- [ ] Redémarrage/reprise attendent l’intervalle complet ; activation manuelle et demande immédiate gardent leurs exceptions définies.
+- [ ] Redémarrage/reprise attendent l’intervalle complet ; activation manuelle et demande immédiate gardent leurs
+  exceptions définies.
 
 ## Checklist de réalisation et vérification
 

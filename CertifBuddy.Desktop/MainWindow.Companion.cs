@@ -10,18 +10,16 @@ public partial class MainWindow
 
     private void CompanionVisibility_Click(object sender, RoutedEventArgs e)
     {
-        if (_companionDisplayStateMachine.IsQuestionDisplayed)
-        {
-            return;
-        }
-
         if (_companionDisplayStateMachine.IsHidden)
         {
-            _companionDisplayStateMachine.Show();
+            if (!_isTeamsMeetingActive)
+            {
+                _companionDisplayStateMachine.Show();
+            }
         }
         else
         {
-            _companionDisplayStateMachine.TryHide();
+            CompanionWindow_HideRequested();
         }
     }
 
@@ -46,7 +44,7 @@ public partial class MainWindow
     private void CompanionDisplayStateMachine_StateChanged(CompanionDisplayState state)
     {
         _companionWindow.IsInvitationDisplayed = _companionDisplayStateMachine.IsInvitationDisplayed;
-        _companionWindow.SetCompanionVisible(!_companionDisplayStateMachine.IsHidden);
+        _companionWindow.SetCompanionVisible(ShouldShowCompanion);
         if (state == CompanionDisplayState.Invitation)
         {
             ShowReviewInvitationWindow();
@@ -88,11 +86,50 @@ public partial class MainWindow
         PresentNextReviewCard(manual: true);
     }
 
+    private void CompanionWindow_HideRequested()
+    {
+        if (_companionDisplayStateMachine.IsHidden)
+        {
+            return;
+        }
+
+        _activePromptWindow?.CloseIfOpen();
+        _companionDisplayStateMachine.TryHide();
+        RefreshAssistantControls();
+    }
+
+    private void CompanionWindow_AssistantToggleRequested()
+    {
+        if (_assistantSession.IsActive)
+        {
+            UpdateAssistantState(isActive: false);
+            return;
+        }
+
+        StartAssistant();
+    }
+
+    private void CompanionWindow_ShowApplicationRequested()
+    {
+        if (WindowState == WindowState.Minimized)
+        {
+            WindowState = WindowState.Normal;
+        }
+
+        if (!IsVisible)
+        {
+            Show();
+        }
+
+        Activate();
+    }
+
     private void RefreshCompanionVisibilityButton()
     {
         CompanionVisibilityButton.Content = Text(
             _companionDisplayStateMachine.IsHidden ? "ShowCompanion" : "HideCompanion");
-        CompanionVisibilityButton.IsEnabled = !_companionDisplayStateMachine.IsQuestionDisplayed;
+        CompanionVisibilityButton.IsEnabled = !_isTeamsMeetingActive
+            || !_companionDisplayStateMachine.IsHidden;
     }
 
     private void RefreshCompanionWanderingButton() =>

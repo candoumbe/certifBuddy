@@ -298,4 +298,59 @@ public sealed class LocalStoreStatisticsTests : LocalStoreTestBase
         Assert.ThrowsExactly<ArgumentException>(
             () => Store.GetReviewStatistics("  ", Utc(2026, 10, 19, 10)));
     }
+
+    [TestMethod]
+    public void GetPackageCardReviewDistribution_ClassifiesCardsAndHonorsPackageScope()
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (firstPackage, firstCards) = CreatePackageData(cardCount: 4);
+        var (secondPackage, secondCards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(firstPackage, firstCards, now.AddDays(-2));
+        Store.CreatePackage(secondPackage, secondCards, now.AddDays(-2));
+        ExecuteSql(
+            """
+            UPDATE card_review_state
+            SET last_reviewed_at = $reviewed_at, due_at = $due_at
+            WHERE card_id = $card_id;
+            """,
+            ("$reviewed_at", SqlDate(now.AddDays(-1))),
+            ("$due_at", SqlDate(now)),
+            ("$card_id", firstCards[1].Id));
+        ExecuteSql(
+            """
+            UPDATE card_review_state
+            SET last_reviewed_at = $reviewed_at, due_at = $due_at
+            WHERE card_id = $card_id;
+            """,
+            ("$reviewed_at", SqlDate(now.AddDays(-1))),
+            ("$due_at", SqlDate(now.AddDays(1))),
+            ("$card_id", firstCards[2].Id));
+        ExecuteSql(
+            """
+            UPDATE card_review_state
+            SET last_reviewed_at = $reviewed_at, due_at = $due_at
+            WHERE card_id = $card_id;
+            """,
+            ("$reviewed_at", SqlDate(now.AddDays(-1))),
+            ("$due_at", SqlDate(now.AddHours(-1))),
+            ("$card_id", secondCards[0].Id));
+
+        var packageDistribution = Store.GetPackageCardReviewDistribution(firstPackage.Id, now);
+        var globalDistribution = Store.GetPackageCardReviewDistribution(null, now);
+
+        Assert.AreEqual(new PackageCardReviewDistribution(2, 1, 1), packageDistribution);
+        Assert.AreEqual(new PackageCardReviewDistribution(2, 2, 1), globalDistribution);
+        Assert.AreEqual(4, packageDistribution.Total);
+    }
+
+    [TestMethod]
+    public void GetPackageCardReviewDistribution_EmptyStoreReturnsZeroCounts()
+    {
+        var distribution = Store.GetPackageCardReviewDistribution(
+            null,
+            Utc(2026, 10, 19, 10));
+
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 0, 0), distribution);
+        Assert.AreEqual(0, distribution.Total);
+    }
 }

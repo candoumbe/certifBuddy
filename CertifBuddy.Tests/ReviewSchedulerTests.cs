@@ -78,6 +78,23 @@ public sealed class ReviewSchedulerTests
     }
 
     [TestMethod]
+    [DataRow(0, ReviewOutcome.Again, 2)]
+    [DataRow(5, ReviewOutcome.Hard, 8)]
+    [DataRow(0, ReviewOutcome.Good, 60)]
+    [DataRow(0, ReviewOutcome.Easy, 240)]
+    [DataRow(4, ReviewOutcome.Good, 10080)]
+    [DataRow(4, ReviewOutcome.Easy, 10080)]
+    public void GetNextReviewDelay_ReturnsIntervalForCurrentLevelAndOutcome(
+        int currentLevel,
+        ReviewOutcome outcome,
+        int expectedMinutes)
+    {
+        var delay = ReviewScheduler.GetNextReviewDelay(currentLevel, outcome);
+
+        Assert.AreEqual(TimeSpan.FromMinutes(expectedMinutes), delay);
+    }
+
+    [TestMethod]
     [DataRow(ReviewOutcome.Passed)]
     [DataRow(ReviewOutcome.NoResult)]
     public void CalculateNextState_PassAndNoResultPreserveState(ReviewOutcome outcome)

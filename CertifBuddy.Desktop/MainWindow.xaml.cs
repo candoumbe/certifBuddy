@@ -17,14 +17,25 @@ public partial class MainWindow : Window
     private string _uiLanguage;
 
     public MainWindow(AssistantSession assistantSession, LocalStore localStore)
+        : this(assistantSession, localStore, new TeamsMeetingDetector().IsMeetingActive)
     {
+    }
+
+    internal MainWindow(
+        AssistantSession assistantSession,
+        LocalStore localStore,
+        Func<bool> detectTeamsMeeting)
+    {
+        _detectTeamsMeeting = detectTeamsMeeting ?? throw new ArgumentNullException(nameof(detectTeamsMeeting));
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
         var settings = _localStore.GetSettings();
         _activeAvatarPresetId = settings.AvatarPresetId;
         _pendingAvatarPresetId = settings.AvatarPresetId;
         _uiLanguage = settings.UiLanguage;
+        _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
         _companionWanderingEnabled = settings.CompanionWanderingEnabled;
+        _pauseDuringTeamsMeetings = settings.PauseDuringTeamsMeetings;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
         InitializeStatisticsFilters();
@@ -38,29 +49,30 @@ public partial class MainWindow : Window
         _companionWindow.PositionCommitted += CompanionWindow_PositionCommitted;
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
         _companionWindow.ClickRequested += CompanionWindow_ClickRequested;
+        _companionWindow.HideRequested += CompanionWindow_HideRequested;
+        _companionWindow.AssistantToggleRequested += CompanionWindow_AssistantToggleRequested;
+        _companionWindow.ShowApplicationRequested += CompanionWindow_ShowApplicationRequested;
         _characterStateMachine.StateChanged += _companionWindow.SetCharacterState;
         _avatarLoadError = LoadCompanionAvatar(_activeAvatarPresetId);
         InitializeAvatarPresetOptions();
         _companionDisplayStateMachine.StateChanged += CompanionDisplayStateMachine_StateChanged;
         ContentRendered += MainWindow_ContentRendered;
         _reviewTimer.Tick += ReviewTimer_Tick;
+        _teamsTimer.Tick += TeamsTimer_Tick;
         SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
         SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
         RefreshAssistantControls();
         RefreshAssistantPreferences();
         RefreshPackageList();
         _reviewTimer.Start();
-    }
-
-    private void Quit_Click(object sender, RoutedEventArgs e)
-    {
-        Close();
+        _teamsTimer.Start();
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
         _isClosed = true;
         _reviewTimer.Stop();
+        _teamsTimer.Stop();
         SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
         SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
         _assistantSession.Close();
@@ -70,12 +82,13 @@ public partial class MainWindow : Window
         _companionWindow.CloseForShutdown();
     }
 
-    private void MainWindow_ContentRendered(object? sender, EventArgs e)
+    private async void MainWindow_ContentRendered(object? sender, EventArgs e)
     {
         ContentRendered -= MainWindow_ContentRendered;
+        await RefreshTeamsMeetingAsync();
         if (!_isClosed)
         {
-            _companionWindow.SetCompanionVisible(!_companionDisplayStateMachine.IsHidden);
+            _companionWindow.SetCompanionVisible(ShouldShowCompanion);
         }
 
         if (_avatarLoadError is { } diagnostic)

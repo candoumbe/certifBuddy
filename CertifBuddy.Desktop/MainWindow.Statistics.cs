@@ -52,25 +52,6 @@ public partial class MainWindow
 
     private void RefreshStatistics()
     {
-        try
-        {
-            var now = DateTimeOffset.UtcNow;
-            var packageId = SelectedPackage?.Package.Id;
-            PackageStatisticsText.Text = packageId is null
-                ? Text("NoPackageSelectedForStatistics")
-                : FormatStatistics(_localStore.GetReviewStatistics(
-                    packageId,
-                    now));
-            GlobalStatisticsText.Text = FormatStatistics(
-                _localStore.GetReviewStatistics(null, now));
-        }
-        catch (LocalStorageException exception)
-        {
-            PackageStatisticsText.Text = Text("StatisticsNotLoaded");
-            GlobalStatisticsText.Text = Text("StatisticsNotLoaded");
-            ShowPackageStorageError("StatisticsNotLoaded", exception);
-        }
-
         RefreshStatisticsSummary();
         RefreshStatisticsTimeline();
     }
@@ -106,10 +87,6 @@ public partial class MainWindow
             return;
         }
 
-        StatisticsCurrentScopeText.Text = selectedScope.PackageId is null
-            ? Text("StatisticsGlobalScope")
-            : UiText.Format("StatisticsPackageScope", _uiLanguage, selectedScope.DisplayName);
-
         if (StatisticsStartDatePicker.SelectedDate is not DateTime startDateTime
             || StatisticsEndDatePicker.SelectedDate is not DateTime endDateTime)
         {
@@ -143,17 +120,11 @@ public partial class MainWindow
             {
                 var chart = StatisticsTimelineChartData.Create(timeline, _uiLanguage);
                 StatisticsTimelineGranularityText.Text = chart.GranularityLabel;
-                StatisticsTimelineAxisMidpointText.Text = chart.AxisMidpoint.ToString(
-                    "N0",
-                    CultureInfo.CurrentCulture);
-                StatisticsTimelineAxisMaximumText.Text = chart.AxisMaximum.ToString(
-                    "N0",
-                    CultureInfo.CurrentCulture);
-                StatisticsTimelinePeriodsView.ItemsSource = chart.Periods;
+                StatisticsTimelineLineChart.Periods = chart.Periods;
             }
             else
             {
-                StatisticsTimelinePeriodsView.ItemsSource = null;
+                StatisticsTimelineLineChart.Periods = null;
             }
 
             StatisticsTimelineChart.Visibility = hasEvents
@@ -241,62 +212,60 @@ public partial class MainWindow
         {
             ClearStatisticsSummary();
             StatisticsSummaryErrorState.Visibility = Visibility.Visible;
+            StatisticsActivityWeeksView.ItemsSource = null;
+            StatisticsActivityErrorState.Visibility = Visibility.Visible;
             return;
         }
 
-        var scopeName = selectedScope.PackageId is null
-            ? Text("StatisticsGlobalScope")
-            : UiText.Format("StatisticsPackageScope", _uiLanguage, selectedScope.DisplayName);
-        StatisticsSummaryScopeText.Text = UiText.Format(
-            "StatisticsCurrentSummaryScope",
-            _uiLanguage,
-            scopeName);
-
         try
         {
+            var now = DateTimeOffset.UtcNow;
             var statistics = _localStore.GetReviewStatistics(
                 selectedScope.PackageId,
-                DateTimeOffset.UtcNow);
-            StatisticsSummaryText.Text = FormatStatistics(statistics);
+                now);
+            var cardDistribution = _localStore.GetPackageCardReviewDistribution(
+                selectedScope.PackageId,
+                now);
+            StatisticsSummaryRows.ItemsSource = CreateStatisticsSummaryRows(statistics);
+            RefreshStatisticsCardDistribution(cardDistribution);
             StatisticsSummaryEmptyState.Visibility = statistics.Presented == 0
                 ? Visibility.Visible
                 : Visibility.Collapsed;
             StatisticsSummaryErrorState.Visibility = Visibility.Collapsed;
+
+            var activity = StatisticsActivityHeatmapData.Create(
+                _localStore.GetReviewEvents(selectedScope.PackageId),
+                DateOnly.FromDateTime(DateTime.Now),
+                TimeZoneInfo.Local,
+                _uiLanguage);
+            StatisticsActivityWeeksView.ItemsSource = activity.Weeks;
+            StatisticsActivityErrorState.Visibility = Visibility.Collapsed;
         }
         catch (LocalStorageException exception)
         {
             ClearStatisticsSummary();
             StatisticsSummaryErrorState.Visibility = Visibility.Visible;
+            StatisticsActivityWeeksView.ItemsSource = null;
+            StatisticsActivityErrorState.Visibility = Visibility.Visible;
             ShowPackageStorageError("StatisticsNotLoaded", exception);
         }
     }
 
-    private void ClearStatisticsSummary()
+    private void RefreshStatisticsCardDistribution(
+        PackageCardReviewDistribution distribution)
     {
-        StatisticsSummaryScopeText.Text = string.Empty;
-        StatisticsSummaryText.Text = string.Empty;
-        StatisticsSummaryEmptyState.Visibility = Visibility.Collapsed;
-        StatisticsSummaryErrorState.Visibility = Visibility.Collapsed;
+        var chart = StatisticsPieChartData.Create(distribution, _uiLanguage);
+        StatisticsCardDistributionView.ItemsSource = chart.Slices;
+        StatisticsCardDistributionChart.Visibility = chart.Total > 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        StatisticsCardDistributionEmptyState.Visibility = chart.Total > 0
+            ? Visibility.Collapsed
+            : Visibility.Visible;
     }
 
-    private void ShowStatisticsDateRangeError()
-    {
-        StatisticsFilterErrorText.Visibility = Visibility.Visible;
-        ClearStatisticsTimeline();
-    }
-
-    private void ClearStatisticsTimeline()
-    {
-        StatisticsTimelinePeriodsView.ItemsSource = null;
-        StatisticsTimelineChart.Visibility = Visibility.Collapsed;
-        StatisticsTimelineEmptyState.Visibility = Visibility.Collapsed;
-        StatisticsTimelineErrorState.Visibility = Visibility.Collapsed;
-        StatisticsOutcomeDistributionView.ItemsSource = null;
-        StatisticsOutcomeDistributionView.Visibility = Visibility.Collapsed;
-        StatisticsOutcomeEmptyState.Visibility = Visibility.Collapsed;
-    }
-
-    private string FormatStatistics(ReviewStatistics statistics)
+    private IReadOnlyList<StatisticsSummaryRow> CreateStatisticsSummaryRows(
+        ReviewStatistics statistics)
     {
         var nextDueAt = statistics.NextDueAt?.ToLocalTime().ToString(
             "g",
@@ -307,24 +276,66 @@ public partial class MainWindow
             CultureInfo.CurrentCulture)
             ?? "—";
 
-        return string.Join(
-            Environment.NewLine,
-            $"{Text("PromptsShown")}: {statistics.Presented}",
-            $"{Text("ReviewAgainCount")}: {statistics.Again}",
-            $"{Text("ReviewHardCount")}: {statistics.Hard}",
-            $"{Text("ReviewGoodCount")}: {statistics.Good}",
-            $"{Text("ReviewEasyCount")}: {statistics.Easy}",
-            $"{Text("ReviewPassedCount")}: {statistics.Passed}",
-            $"{Text("ReviewNoResultCount")}: {statistics.NoResult}",
-            $"{Text("CardsDue")}: {statistics.CardsDue}",
-            $"{Text("NextDueDate")}: {nextDueAt}",
-            $"{Text("AverageReviewLevel")}: {averageReviewLevel}/5");
+        return
+        [
+            CreateStatisticsSummaryRow("PromptsShown", statistics.Presented),
+            CreateStatisticsSummaryRow("ReviewAgainCount", statistics.Again, Brushes.Firebrick),
+            CreateStatisticsSummaryRow("ReviewHardCount", statistics.Hard, Brushes.SaddleBrown),
+            CreateStatisticsSummaryRow("ReviewGoodCount", statistics.Good, Brushes.RoyalBlue),
+            CreateStatisticsSummaryRow("ReviewEasyCount", statistics.Easy, Brushes.DarkGreen),
+            CreateStatisticsSummaryRow("ReviewPassedCount", statistics.Passed),
+            CreateStatisticsSummaryRow("ReviewNoResultCount", statistics.NoResult),
+            CreateStatisticsSummaryRow("CardsDue", statistics.CardsDue),
+            new StatisticsSummaryRow(Text("NextDueDate"), nextDueAt, Brushes.DimGray),
+            new StatisticsSummaryRow(
+                Text("AverageReviewLevel"),
+                $"{averageReviewLevel}/5",
+                Brushes.DimGray)
+        ];
+    }
+
+    private StatisticsSummaryRow CreateStatisticsSummaryRow(
+        string labelKey,
+        int value,
+        Brush? valueBrush = null) =>
+        new(
+            Text(labelKey),
+            value.ToString("N0", CultureInfo.CurrentCulture),
+            valueBrush ?? Brushes.DimGray);
+
+    private void ClearStatisticsSummary()
+    {
+        StatisticsSummaryRows.ItemsSource = null;
+        StatisticsSummaryEmptyState.Visibility = Visibility.Collapsed;
+        StatisticsSummaryErrorState.Visibility = Visibility.Collapsed;
+        StatisticsCardDistributionView.ItemsSource = null;
+        StatisticsCardDistributionChart.Visibility = Visibility.Collapsed;
+        StatisticsCardDistributionEmptyState.Visibility = Visibility.Collapsed;
+    }
+
+    private void ShowStatisticsDateRangeError()
+    {
+        StatisticsFilterErrorText.Visibility = Visibility.Visible;
+        ClearStatisticsTimeline();
+    }
+
+    private void ClearStatisticsTimeline()
+    {
+        StatisticsTimelineLineChart.Periods = null;
+        StatisticsTimelineChart.Visibility = Visibility.Collapsed;
+        StatisticsTimelineEmptyState.Visibility = Visibility.Collapsed;
+        StatisticsTimelineErrorState.Visibility = Visibility.Collapsed;
+        StatisticsOutcomeDistributionView.ItemsSource = null;
+        StatisticsOutcomeDistributionView.Visibility = Visibility.Collapsed;
+        StatisticsOutcomeEmptyState.Visibility = Visibility.Collapsed;
     }
 
     private StatisticsPackageOption? SelectedStatisticsPackage =>
         StatisticsPackageComboBox.SelectedItem as StatisticsPackageOption;
 
     private sealed record StatisticsPackageOption(string? PackageId, string DisplayName);
+
+    private sealed record StatisticsSummaryRow(string Label, string Value, Brush ValueBrush);
 
     private sealed record StatisticsOutcomeRow(
         string Label,

@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
@@ -29,6 +30,7 @@ public partial class CompanionWindow : Window
     private DateTimeOffset _lastMotionTick;
     private bool _isAssistantActive;
     private bool _isWanderingEnabled = true;
+    private bool _isMovementEnabled = true;
     private bool _isQuestionDisplayed;
     private bool _isPointerPressed;
     private bool _isDragging;
@@ -58,6 +60,12 @@ public partial class CompanionWindow : Window
 
     /// <summary>Raised when the user clicks the companion without starting a drag.</summary>
     public event Action? ClickRequested;
+
+    public event Action? HideRequested;
+
+    public event Action? AssistantToggleRequested;
+
+    public event Action? ShowApplicationRequested;
 
     public PixelArtCharacterControl CharacterControl => Character;
 
@@ -99,6 +107,18 @@ public partial class CompanionWindow : Window
         }
     }
 
+    public bool IsMovementEnabled
+    {
+        get => _isMovementEnabled;
+        set
+        {
+            _isMovementEnabled = value;
+            CompanionSurface.Cursor = value ? Cursors.SizeAll : Cursors.Arrow;
+            CompanionSurface.ToolTip = FindResource(
+                value ? "CompanionDragHint" : "CompanionMoveDisabledHint");
+        }
+    }
+
     public bool IsInvitationDisplayed
     {
         set => _animationStateMachine.SetInvitationDisplayed(value);
@@ -132,6 +152,12 @@ public partial class CompanionWindow : Window
     {
         Character.UpdateStateWithoutPlayback(state);
         _animationStateMachine.SetReviewState(state);
+    }
+
+    public void SetNextQuestionCountdown(string? text)
+    {
+        NextQuestionCountdown.Header = text ?? string.Empty;
+        NextQuestionCountdown.Visibility = text is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>Gets whether the companion is currently moving on its own.</summary>
@@ -187,6 +213,7 @@ public partial class CompanionWindow : Window
     private void CompanionSurface_MouseMove(object sender, MouseEventArgs e)
     {
         if (!_isPointerPressed
+            || !_isMovementEnabled
             || e.LeftButton != MouseButtonState.Pressed)
         {
             return;
@@ -226,6 +253,27 @@ public partial class CompanionWindow : Window
             }
         }
     }
+
+    private void CompanionSurface_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        HideCompanionMenuItem.IsEnabled = IsVisible;
+        AssistantMenuItem.Header = FindResource(
+            _isAssistantActive ? "PauseAssistant" : "ResumeAssistant");
+        CompanionMovementMenuItem.Header = FindResource(
+            _isMovementEnabled ? "DisableCompanionMovement" : "EnableCompanionMovement");
+    }
+
+    private void HideCompanionMenuItem_Click(object sender, RoutedEventArgs e) =>
+        HideRequested?.Invoke();
+
+    private void AssistantMenuItem_Click(object sender, RoutedEventArgs e) =>
+        AssistantToggleRequested?.Invoke();
+
+    private void ShowApplicationMenuItem_Click(object sender, RoutedEventArgs e) =>
+        ShowApplicationRequested?.Invoke();
+
+    private void CompanionMovementMenuItem_Click(object sender, RoutedEventArgs e) =>
+        IsMovementEnabled = !IsMovementEnabled;
 
     private void CompanionSurface_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
     {
