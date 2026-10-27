@@ -1,0 +1,149 @@
+trigger: none
+pr: none
+
+parameters:
+  - name: applicationVersion
+    displayName: 'Version ClickOnce (exemple : 1.0.0.5)'
+    type: string
+    default: '1.0.0.5'
+
+variables:
+  azureServiceConnection: certifbuddy-azure
+  storageAccount: certifbuddy
+  storageContainer: certifbuddy
+  signingSecureFile: certifbuddy-clickonce.pfx
+  publishDirectory: '$(Build.ArtifactStagingDirectory)\clickonce'
+
+pool:
+  vmImage: windows-2025-vs2026
+
+lockBehavior: sequential
+
+stages:
+  - stage: Release
+    displayName: Build, test and deploy ClickOnce
+    jobs:
+      - deployment: PublishClickOnce
+        displayName: Publish CertifBuddy
+        environment: certifbuddy-production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  clean: true
+
+                - download: none
+
+                - task: UseDotNet@2
+                  displayName: Install stable .NET 10 SDK
+                  inputs:
+                    packageType: sdk
+                    version: 10.0.x
+                    includePreviewVersions: false
+
+                - task: PowerShell@2
+                  displayName: Validate release version
+                  inputs:
+                    pwsh: true
+                    targetType: inline
+                    script: |
+                      if ($env:RELEASE_VERSION -notmatch '^\d+\.\d+\.\d+\.\d+$') {
+                          throw 'Use an explicit four-part ClickOnce version, without a wildcard.'
+                      }
+                      $parts = $env:RELEASE_VERSION.Split('.')
+                      foreach ($part in $parts) {
+                          if ([long]$part -gt 65535) { throw 'Each version part must be between 0 and 65535.' }
+                      }
+                      Write-Host "##vso[task.setvariable variable=ClickOnceVersion]$([version]$env:RELEASE_VERSION)"
+                  env:
+                    RELEASE_VERSION: ${{ parameters.applicationVersion }}
+
+                - task: PowerShell@2
+                  displayName: Test deployment safeguards (no Azure writes)
+                  inputs:
+                    pwsh: true
+                    filePath: tools\deployment\Test-DeployClickOnce.ps1
+
+                - task: PowerShell@2
+                  displayName: Run application tests
+                  inputs:
+                    pwsh: true
+                    targetType: inline
+                    script: |
+                      dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --configuration Release --logger trx --results-directory "$(Agent.TempDirectory)\test-results"
+                      if ($LASTEXITCODE -ne 0) { throw 'Application tests failed.' }
+
+                - task: PublishTestResults@2
+                  displayName: Publish test results
+                  condition: succeededOrFailed()
+                  inputs:
+                    testResultsFormat: VSTest
+                    testResultsFiles: '$(Agent.TempDirectory)\test-results\*.trx'
+                    failTaskOnFailedTests: true
+
+                - task: DownloadSecureFile@1
+                  name: signingCertificate
+                  displayName: Download existing ClickOnce certificate
+                  inputs:
+                    secureFile: $(signingSecureFile)
+
+                - task: PowerShell@2
+                  displayName: Build and sign ClickOnce with Visual Studio MSBuild
+                  inputs:
+                    targetType: inline
+                    script: |
+                      $ErrorActionPreference = 'Stop'
+                      if ([string]::IsNullOrWhiteSpace($env:PFX_PASSWORD) -or $env:PFX_PASSWORD -eq ('$' + '(ClickOnceCertificatePassword)')) {
+                          throw 'Configure the secret pipeline variable ClickOnceCertificatePassword.'
+                      }
+                      $password = ConvertTo-SecureString $env:PFX_PASSWORD -AsPlainText -Force
+                      $certificate = @(Import-PfxCertificate -FilePath $env:PFX_PATH -CertStoreLocation Cert:\CurrentUser\My -Password $password |
+                          Where-Object HasPrivateKey)
+                      if ($certificate.Count -ne 1) { throw 'The PFX must contain exactly one signing certificate with its private key.' }
+                      try {
+                          if ($certificate[0].NotAfter -le (Get-Date) -or $certificate[0].NotBefore -gt (Get-Date)) {
+                              throw 'The ClickOnce signing certificate is not currently valid.'
+                          }
+                          if ($certificate[0].NotAfter -lt (Get-Date).AddDays(30)) {
+                              Write-Warning "ClickOnce certificate expires on $($certificate[0].NotAfter.ToString('yyyy-MM-dd'))."
+                          }
+                          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+                          $msbuild = & $vswhere -latest -products * -version '[18.0,19.0)' -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe'
+                          if ($LASTEXITCODE -ne 0 -or -not $msbuild) { throw 'Visual Studio 2026 MSBuild was not found.' }
+                          & ($msbuild | Select-Object -First 1) .\CertifBuddy.Desktop\CertifBuddy.Desktop.csproj /restore /t:Publish `
+                              /p:PublishProfile=ClickOnce.CI.pubxml /p:Configuration=Release `
+                              "/p:ApplicationVersion=$env:RELEASE_VERSION" /p:ApplicationRevision=0 `
+                              "/p:PublishDir=$env:PUBLISH_DIRECTORY\" `
+                              "/p:ManifestCertificateThumbprint=$($certificate[0].Thumbprint)"
+                          if ($LASTEXITCODE -ne 0) { throw 'ClickOnce publication failed.' }
+                      }
+                      finally {
+                          foreach ($item in $certificate) {
+                              Remove-Item -LiteralPath "Cert:\CurrentUser\My\$($item.Thumbprint)" -Force
+                          }
+                      }
+                  env:
+                    PFX_PATH: $(signingCertificate.secureFilePath)
+                    PFX_PASSWORD: $(ClickOnceCertificatePassword)
+                    RELEASE_VERSION: $(ClickOnceVersion)
+                    PUBLISH_DIRECTORY: $(publishDirectory)
+
+                - task: PublishPipelineArtifact@1
+                  displayName: Retain signed ClickOnce publication
+                  inputs:
+                    targetPath: $(publishDirectory)
+                    artifact: clickonce-$(ClickOnceVersion)
+
+                - task: AzureCLI@2
+                  displayName: Deploy payload, then deployment manifest
+                  inputs:
+                    azureSubscription: $(azureServiceConnection)
+                    scriptType: pscore
+                    scriptLocation: scriptPath
+                    scriptPath: tools\deployment\Deploy-ClickOnce.ps1
+                    arguments: >-
+                      -PublishDirectory "$(publishDirectory)"
+                      -ApplicationVersion "$(ClickOnceVersion)"
+                      -StorageAccount "$(storageAccount)"
+                      -Container "$(storageContainer)"
