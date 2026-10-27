@@ -199,7 +199,7 @@ public partial class MainWindow
         invitation.Snoozed += ReviewInvitation_Snoozed;
         invitation.PauseRequested += ReviewInvitation_PauseRequested;
         invitation.Closed += (_, _) => ReviewInvitation_Closed(invitation);
-        invitation.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+        invitation.PlaceNearNotificationArea();
         _reviewInvitationWindow = invitation;
         invitation.Show();
     }

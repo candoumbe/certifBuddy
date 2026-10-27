@@ -49,7 +49,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -254,6 +254,128 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
         Assert.ThrowsExactly<SqliteException>(() =>
             ExecuteSql("UPDATE app_settings SET review_snooze_minutes = 0;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionEightToIntervalWithoutBusinessMaximum()
+    {
+        ExecuteSql("""
+            DROP TRIGGER prevent_app_settings_deletion;
+            DROP TABLE app_settings;
+            CREATE TABLE app_settings (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                active_package_id TEXT REFERENCES packages(id) ON DELETE SET NULL,
+                interval_seconds INTEGER NOT NULL DEFAULT 600
+                    CHECK (interval_seconds BETWEEN 60 AND 7200),
+                assistant_enabled INTEGER NOT NULL DEFAULT 0 CHECK (assistant_enabled IN (0, 1)),
+                ui_language TEXT NOT NULL DEFAULT 'fr' CHECK (ui_language IN ('fr', 'en')),
+                monitor_device_id TEXT,
+                position_x REAL,
+                position_y REAL,
+                questions_per_series INTEGER NOT NULL DEFAULT 1,
+                avatar_preset_id TEXT NOT NULL DEFAULT 'preset-owl',
+                companion_wandering_enabled INTEGER NOT NULL DEFAULT 0,
+                use_fixed_schedule INTEGER NOT NULL DEFAULT 0,
+                daily_review_slots TEXT,
+                pause_during_teams_meetings INTEGER NOT NULL DEFAULT 1,
+                review_snooze_minutes INTEGER NOT NULL DEFAULT 5,
+                review_package_ids TEXT
+            );
+            INSERT INTO app_settings (
+                id, interval_seconds, ui_language, monitor_device_id, position_x, position_y,
+                questions_per_series, avatar_preset_id, companion_wandering_enabled,
+                pause_during_teams_meetings, review_snooze_minutes
+            ) VALUES (1, 7200, 'en', 'monitor-1', 0.25, 0.75, 9, 'preset-fox', 1, 0, 15);
+            CREATE TRIGGER prevent_app_settings_deletion
+            BEFORE DELETE ON app_settings
+            BEGIN
+                SELECT RAISE(ABORT, 'app_settings is a required singleton row');
+            END;
+            PRAGMA user_version = 8;
+            """);
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET interval_seconds = 7260;"));
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var store = new LocalStore(database);
+
+        var expected = AppSettings.Default with
+        {
+            IntervalSeconds = 7200,
+            UiLanguage = "en",
+            MonitorDeviceId = "monitor-1",
+            PositionX = 0.25,
+            PositionY = 0.75,
+            QuestionsPerSeries = 9,
+            AvatarPresetId = AvatarStoryboard.FoxPresetId,
+            CompanionWanderingEnabled = true,
+            PauseDuringTeamsMeetings = false,
+            ReviewSnoozeMinutes = 15
+        };
+        Assert.AreEqual(expected, store.GetSettings());
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+
+        store.SaveSettings(expected with { IntervalSeconds = 600 * 60 });
+        Assert.AreEqual(36_000, store.GetSettings().IntervalSeconds);
+        Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("DELETE FROM app_settings;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET interval_seconds = 59;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionNineAndEnablesLaunchAtStartupWithoutChangingPreferences()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            PauseDuringTeamsMeetings = false,
+            ReviewSnoozeMinutes = 15
+        };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN ui_theme;
+            ALTER TABLE app_settings DROP COLUMN launch_at_startup;
+            PRAGMA user_version = 9;
+            """);
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+
+        var migrated = new LocalStore(database).GetSettings();
+        Assert.IsTrue(migrated.LaunchAtStartup);
+        Assert.AreEqual(settings, migrated);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET launch_at_startup = 2;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionTenAndFollowsTheSystemThemeWithoutChangingPreferences()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            LaunchAtStartup = false,
+            ReviewSnoozeMinutes = 15
+        };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN ui_theme;
+            PRAGMA user_version = 10;
+            """);
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+
+        var migrated = new LocalStore(database).GetSettings();
+        Assert.AreEqual(ThemePreference.System, migrated.UiTheme);
+        Assert.AreEqual(settings, migrated);
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET ui_theme = 'blue';"));
     }
 
     [TestMethod]

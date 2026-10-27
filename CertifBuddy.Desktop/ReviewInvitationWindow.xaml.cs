@@ -5,7 +5,7 @@ namespace CertifBuddy.Desktop;
 
 public partial class ReviewInvitationWindow : Window
 {
-    private const double InvitationGap = 8;
+    private const double NotificationMargin = 12;
 
     public ReviewInvitationWindow(int snoozeMinutes, string snoozeButtonText)
     {
@@ -20,15 +20,19 @@ public partial class ReviewInvitationWindow : Window
     public event EventHandler? PauseRequested;
     public int SnoozeMinutes { get; }
 
-    public void PlaceNextTo(ScreenRect companionBounds, ScreenRect workArea)
+    /// <summary>
+    /// Places the invitation in the bottom-right corner of the primary work area, at the level of
+    /// the notification area icon, like Windows notifications: the companion is hidden at that time.
+    /// </summary>
+    public void PlaceNearNotificationArea()
     {
-        var placement = CompanionLayout.PlaceBubble(
-            workArea,
-            companionBounds,
+        var workArea = SystemParameters.WorkArea;
+        var topLeft = CompanionLayout.PlaceNotification(
+            new ScreenRect(workArea.Left, workArea.Top, workArea.Width, workArea.Height),
             new ScreenSize(Width, Height),
-            InvitationGap);
-        Left = placement.Bounds.Left;
-        Top = placement.Bounds.Top;
+            NotificationMargin);
+        Left = topLeft.X;
+        Top = topLeft.Y;
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e)

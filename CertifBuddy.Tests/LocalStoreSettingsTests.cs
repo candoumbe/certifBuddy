@@ -25,6 +25,52 @@ public sealed class LocalStoreSettingsTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void SaveSettings_PersistsLaunchAtStartupAcrossRestart(bool enabled)
+    {
+        Assert.IsTrue(Store.GetSettings().LaunchAtStartup, "Launch at startup is enabled by default.");
+        Store.SaveSettings(Store.GetSettings() with { LaunchAtStartup = enabled });
+        Store.SaveSettings(Store.GetSettings() with { UiLanguage = "en" });
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var settings = new LocalStore(database).GetSettings();
+        Assert.AreEqual(enabled, settings.LaunchAtStartup);
+        Assert.AreEqual("en", settings.UiLanguage);
+    }
+
+    [TestMethod]
+    [DataRow(ThemePreference.Light)]
+    [DataRow(ThemePreference.Dark)]
+    [DataRow(ThemePreference.System)]
+    public void SaveSettings_PersistsUiThemeAcrossRestart(string theme)
+    {
+        Assert.AreEqual(ThemePreference.System, Store.GetSettings().UiTheme, "The theme follows Windows by default.");
+        Store.SaveSettings(Store.GetSettings() with { UiTheme = theme });
+        Store.SaveSettings(Store.GetSettings() with { UiLanguage = "en" });
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var settings = new LocalStore(database).GetSettings();
+        Assert.AreEqual(theme, settings.UiTheme);
+        Assert.AreEqual("en", settings.UiLanguage);
+    }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("Dark")]
+    [DataRow("high-contrast")]
+    public void SaveSettings_RejectsUnknownUiThemeWithoutChangingSettings(string theme)
+    {
+        var before = Store.GetSettings();
+
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => Store.SaveSettings(before with { UiTheme = theme }));
+        Assert.AreEqual(before, Store.GetSettings());
+    }
+
+    [TestMethod]
     public void SaveSettings_PersistsReviewSnoozeMinutesAcrossRestartAndOtherPreferenceChanges()
     {
         Assert.AreEqual(5, Store.GetSettings().ReviewSnoozeMinutes);
@@ -217,6 +263,10 @@ public sealed class LocalStoreSettingsTests : LocalStoreTestBase
         Assert.AreEqual(60, Store.GetSettings().IntervalSeconds);
         Store.SaveSettings(settings with { IntervalSeconds = 600 });
         Assert.AreEqual(600, Store.GetSettings().IntervalSeconds);
+        Store.SaveSettings(settings with { IntervalSeconds = 7260 });
+        Assert.AreEqual(7260, Store.GetSettings().IntervalSeconds);
+        Store.SaveSettings(settings with { IntervalSeconds = 2_147_483_640 });
+        Assert.AreEqual(2_147_483_640, Store.GetSettings().IntervalSeconds);
         Store.SaveSettings(settings);
         Assert.ThrowsExactly<LocalStorageException>(
             () => Store.SaveSettings(settings with { IntervalSeconds = 59 }));
@@ -226,6 +276,8 @@ public sealed class LocalStoreSettingsTests : LocalStoreTestBase
             () => Store.SaveSettings(settings with { IntervalSeconds = 7199 }));
         Assert.ThrowsExactly<LocalStorageException>(
             () => Store.SaveSettings(settings with { IntervalSeconds = 7201 }));
+        Assert.ThrowsExactly<LocalStorageException>(
+            () => Store.SaveSettings(settings with { IntervalSeconds = int.MaxValue }));
         Assert.ThrowsExactly<LocalStorageException>(
             () => Store.SaveSettings(settings with { QuestionsPerSeries = 0 }));
         Assert.ThrowsExactly<LocalStorageException>(

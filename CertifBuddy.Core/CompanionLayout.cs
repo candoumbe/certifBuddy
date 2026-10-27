@@ -84,6 +84,18 @@ public static class CompanionLayout
         return new BubblePlacement(side, new ScreenRect(topLeft.X, topLeft.Y, bubble.Width, bubble.Height));
     }
 
+    /// <summary>
+    /// Places a notification in the bottom-right corner of the work area, next to the notification
+    /// area of the taskbar, where Windows displays its own notifications.
+    /// </summary>
+    public static ScreenPoint PlaceNotification(ScreenRect workArea, ScreenSize notification, double margin)
+    {
+        var desired = new ScreenPoint(
+            workArea.Right - margin - notification.Width,
+            workArea.Bottom - margin - notification.Height);
+        return ClampToWorkArea(workArea, notification, desired);
+    }
+
     private static double NormalizeAxis(double offset, double freeSpace) =>
         freeSpace <= 0 ? 0 : Math.Clamp(offset / freeSpace, 0, 1);
 

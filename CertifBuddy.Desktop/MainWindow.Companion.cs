@@ -8,7 +8,10 @@ public partial class MainWindow
 {
     private bool _companionWanderingEnabled;
 
-    private void CompanionVisibility_Click(object sender, RoutedEventArgs e)
+    private void CompanionVisibility_Click(object sender, RoutedEventArgs e) =>
+        ToggleCompanionVisibility();
+
+    private void ToggleCompanionVisibility()
     {
         if (_companionDisplayStateMachine.IsHidden)
         {
@@ -23,7 +26,12 @@ public partial class MainWindow
         }
     }
 
-    private void CompanionWandering_Click(object sender, RoutedEventArgs e)
+    private void CompanionWandering_Click(object sender, RoutedEventArgs e) =>
+        ToggleCompanionWandering();
+
+    private void CompanionWindow_WanderingToggleRequested() => ToggleCompanionWandering();
+
+    private void ToggleCompanionWandering()
     {
         var enabled = !_companionWanderingEnabled;
         try
@@ -72,7 +80,6 @@ public partial class MainWindow
     private void CompanionWindow_BoundsChanged()
     {
         _activePromptWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
-        _reviewInvitationWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
     }
 
     private void CompanionWindow_ClickRequested()
@@ -124,15 +131,21 @@ public partial class MainWindow
         Activate();
     }
 
+    private bool CanToggleCompanionVisibility =>
+        !_isTeamsMeetingActive || !_companionDisplayStateMachine.IsHidden;
+
     private void RefreshCompanionVisibilityButton()
     {
         CompanionVisibilityButton.Content = Text(
             _companionDisplayStateMachine.IsHidden ? "ShowCompanion" : "HideCompanion");
-        CompanionVisibilityButton.IsEnabled = !_isTeamsMeetingActive
-            || !_companionDisplayStateMachine.IsHidden;
+        CompanionVisibilityButton.IsEnabled = CanToggleCompanionVisibility;
+        RefreshTrayMenu();
     }
 
-    private void RefreshCompanionWanderingButton() =>
+    private void RefreshCompanionWanderingButton()
+    {
         CompanionWanderingButton.Content = Text(
             _companionWanderingEnabled ? "DisableCompanionWandering" : "EnableCompanionWandering");
+        RefreshTrayMenu();
+    }
 }

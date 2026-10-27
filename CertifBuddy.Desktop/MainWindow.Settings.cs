@@ -146,6 +146,44 @@ public partial class MainWindow
         }
     }
 
+    private void UiThemeOption_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences
+            || sender is not RadioButton { Tag: string theme }
+            || !ThemePreference.IsValid(theme))
+        {
+            return;
+        }
+
+        try
+        {
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with { UiTheme = theme });
+            MagellanTheme.SetPreference(theme);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+            RefreshAssistantPreferences();
+        }
+    }
+
+    private void SelectUiThemeOption(string theme)
+    {
+        UiThemeSystemOption.IsChecked = theme == ThemePreference.System;
+        UiThemeLightOption.IsChecked = theme == ThemePreference.Light;
+        UiThemeDarkOption.IsChecked = theme == ThemePreference.Dark;
+    }
+
+    // Chart colours are computed in code, so they are rebuilt when the colour scheme changes.
+    private void MagellanTheme_Changed(object? sender, EventArgs e)
+    {
+        if (_currentPage == MainPage.Statistics)
+        {
+            RefreshStatistics();
+        }
+    }
+
     private void RefreshAssistantPreferences()
     {
         try
@@ -174,7 +212,9 @@ public partial class MainWindow
             IntervalRadioButton.IsChecked = !settings.UseFixedSchedule;
             ScheduleMode_Changed(this, new RoutedEventArgs());
             UiLanguageComboBox.SelectedValue = settings.UiLanguage;
+            SelectUiThemeOption(settings.UiTheme);
             PauseDuringTeamsMeetingsCheckBox.IsChecked = settings.PauseDuringTeamsMeetings;
+            LaunchAtStartupCheckBox.IsChecked = settings.LaunchAtStartup;
         }
         catch (LocalStorageException exception)
         {
@@ -189,6 +229,47 @@ public partial class MainWindow
     private void ShowSettingsStorageError(LocalStorageException exception)
     {
         StorageErrorDialog.Show(this, "PreferencesFailure", exception);
+    }
+
+    private void LaunchAtStartup_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences)
+        {
+            return;
+        }
+
+        var enabled = LaunchAtStartupCheckBox.IsChecked == true;
+        AppSettings? previous = null;
+        try
+        {
+            previous = _localStore.GetSettings();
+            _localStore.SaveSettings(previous with { LaunchAtStartup = enabled });
+            _startupRegistration?.Apply(enabled);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+            RefreshAssistantPreferences();
+        }
+        catch (StartupRegistrationException exception)
+        {
+            try
+            {
+                _localStore.SaveSettings(previous!);
+            }
+            catch (LocalStorageException storageException)
+            {
+                ShowSettingsStorageError(storageException);
+            }
+
+            MessageBox.Show(
+                $"{Text("StartupRegistrationFailure")}{Environment.NewLine}"
+                + UiText.Format("StorageDiagnostic", _uiLanguage, exception.Message),
+                Text("ApplicationTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            RefreshAssistantPreferences();
+        }
     }
 
     private async void PauseDuringTeamsMeetings_Changed(object sender, RoutedEventArgs e)

@@ -477,13 +477,17 @@ public sealed class AssistantSessionTests
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(
             () => new AssistantSession(interval: TimeSpan.FromSeconds(59), timeProvider: timeProvider));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-            () => new AssistantSession(interval: TimeSpan.FromMinutes(121), timeProvider: timeProvider));
+            () => new AssistantSession(
+                interval: TimeSpan.FromMinutes(AssistantSession.MaximumIntervalMinutes + 1L),
+                timeProvider: timeProvider));
     }
 
     [TestMethod]
     [DataRow(1)]
     [DataRow(120)]
-    public void Constructor_AcceptsBothSupportedIntervalBoundaries(int intervalMinutes)
+    [DataRow(121)]
+    [DataRow(AssistantSession.MaximumIntervalMinutes)]
+    public void Constructor_AcceptsIntervalsWithoutBusinessMaximum(int intervalMinutes)
     {
         var session = new AssistantSession(
             interval: TimeSpan.FromMinutes(intervalMinutes),

@@ -23,21 +23,21 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
             nameof(LineBrush),
             typeof(Brush),
             typeof(StatisticsTimelineLineChart),
-            new FrameworkPropertyMetadata(Brushes.RoyalBlue, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(MagellanColorScheme.Light.InfoBrush, FrameworkPropertyMetadataOptions.AffectsRender));
 
     public static readonly DependencyProperty GridBrushProperty =
         DependencyProperty.Register(
             nameof(GridBrush),
             typeof(Brush),
             typeof(StatisticsTimelineLineChart),
-            new FrameworkPropertyMetadata(Brushes.LightGray, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(MagellanColorScheme.Light.ResourceBrushes["MagellanBorderHairlineBrush"], FrameworkPropertyMetadataOptions.AffectsRender));
 
     public static readonly DependencyProperty LabelBrushProperty =
         DependencyProperty.Register(
             nameof(LabelBrush),
             typeof(Brush),
             typeof(StatisticsTimelineLineChart),
-            new FrameworkPropertyMetadata(Brushes.DimGray, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(MagellanColorScheme.Light.SecondaryTextBrush, FrameworkPropertyMetadataOptions.AffectsRender));
 
     public IReadOnlyList<StatisticsTimelineChartPeriod>? Periods
     {
@@ -86,7 +86,7 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
         var maximum = Math.Max(1, periods.Max(period => period.AxisMaximum));
         var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         var labelTypeface = new Typeface(
-            new FontFamily("Segoe UI"),
+            new FontFamily("pack://application:,,,/CertifBuddy.Desktop;component/Assets/Fonts/#Inter"),
             FontStyles.Normal,
             FontWeights.Normal,
             FontStretches.Normal);
@@ -158,7 +158,7 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
         drawingContext.DrawGeometry(null, linePen, lineGeometry);
         foreach (var point in points)
         {
-            drawingContext.DrawEllipse(Brushes.White, null, point, 4.5, 4.5);
+            drawingContext.DrawEllipse(MagellanTheme.Current.SurfaceBrush, null, point, 4.5, 4.5);
             drawingContext.DrawEllipse(LineBrush, null, point, 3, 3);
         }
 

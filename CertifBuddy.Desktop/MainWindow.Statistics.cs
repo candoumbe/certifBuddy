@@ -161,43 +161,46 @@ public partial class MainWindow
     private IReadOnlyList<StatisticsOutcomeRow> CreateStatisticsOutcomeRows(
         ReviewOutcomeDistribution distribution)
     {
-        var total = (double)distribution.Total;
+        // Bars are scaled relative to the most frequent outcome so the largest one fills the gauge.
+        var maximum = (double)Math.Max(
+            Math.Max(distribution.Again, distribution.Hard),
+            Math.Max(distribution.Good, distribution.Easy));
         return
         [
             CreateStatisticsOutcomeRow(
                 "ReviewAgainCount",
                 distribution.Again,
-                total,
-                Brushes.Firebrick),
+                maximum,
+                MagellanTheme.Current.ErrorBrush),
             CreateStatisticsOutcomeRow(
                 "ReviewHardCount",
                 distribution.Hard,
-                total,
-                Brushes.SaddleBrown),
+                maximum,
+                MagellanTheme.Current.WarningBrush),
             CreateStatisticsOutcomeRow(
                 "ReviewGoodCount",
                 distribution.Good,
-                total,
-                Brushes.RoyalBlue),
+                maximum,
+                MagellanTheme.Current.SuccessBrush),
             CreateStatisticsOutcomeRow(
                 "ReviewEasyCount",
                 distribution.Easy,
-                total,
-                Brushes.DarkGreen)
+                maximum,
+                MagellanTheme.Current.InfoBrush)
         ];
     }
 
     private StatisticsOutcomeRow CreateStatisticsOutcomeRow(
         string labelKey,
         int count,
-        double total,
+        double maximum,
         Brush barBrush)
     {
         var label = Text(labelKey);
         return new StatisticsOutcomeRow(
             label,
             count,
-            count / total,
+            maximum > 0 ? count / maximum : 0,
             barBrush,
             UiText.Format(
                 "StatisticsOutcomeAccessibleValue",
@@ -279,18 +282,18 @@ public partial class MainWindow
         return
         [
             CreateStatisticsSummaryRow("PromptsShown", statistics.Presented),
-            CreateStatisticsSummaryRow("ReviewAgainCount", statistics.Again, Brushes.Firebrick),
-            CreateStatisticsSummaryRow("ReviewHardCount", statistics.Hard, Brushes.SaddleBrown),
-            CreateStatisticsSummaryRow("ReviewGoodCount", statistics.Good, Brushes.RoyalBlue),
-            CreateStatisticsSummaryRow("ReviewEasyCount", statistics.Easy, Brushes.DarkGreen),
+            CreateStatisticsSummaryRow("ReviewAgainCount", statistics.Again, MagellanTheme.Current.ErrorBrush),
+            CreateStatisticsSummaryRow("ReviewHardCount", statistics.Hard, MagellanTheme.Current.WarningBrush),
+            CreateStatisticsSummaryRow("ReviewGoodCount", statistics.Good, MagellanTheme.Current.SuccessBrush),
+            CreateStatisticsSummaryRow("ReviewEasyCount", statistics.Easy, MagellanTheme.Current.InfoBrush),
             CreateStatisticsSummaryRow("ReviewPassedCount", statistics.Passed),
             CreateStatisticsSummaryRow("ReviewNoResultCount", statistics.NoResult),
             CreateStatisticsSummaryRow("CardsDue", statistics.CardsDue),
-            new StatisticsSummaryRow(Text("NextDueDate"), nextDueAt, Brushes.DimGray),
+            new StatisticsSummaryRow(Text("NextDueDate"), nextDueAt, MagellanTheme.Current.SecondaryTextBrush),
             new StatisticsSummaryRow(
                 Text("AverageReviewLevel"),
                 $"{averageReviewLevel}/5",
-                Brushes.DimGray)
+                MagellanTheme.Current.SecondaryTextBrush)
         ];
     }
 
@@ -301,7 +304,7 @@ public partial class MainWindow
         new(
             Text(labelKey),
             value.ToString("N0", CultureInfo.CurrentCulture),
-            valueBrush ?? Brushes.DimGray);
+            valueBrush ?? MagellanTheme.Current.SecondaryTextBrush);
 
     private void ClearStatisticsSummary()
     {

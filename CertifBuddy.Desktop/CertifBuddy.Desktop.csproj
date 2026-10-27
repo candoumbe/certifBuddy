@@ -1,8 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
 
     <ItemGroup>
-        <ProjectReference Include="..\CertifBuddy.Core\CertifBuddy.Core.csproj"/>
-        <ProjectReference Include="..\CertifBuddy.Infrastructure\CertifBuddy.Infrastructure.csproj"/>
+        <ProjectReference Include="..\CertifBuddy.Core\CertifBuddy.Core.csproj" />
+        <ProjectReference Include="..\CertifBuddy.Infrastructure\CertifBuddy.Infrastructure.csproj" />
     </ItemGroup>
 
     <PropertyGroup>
@@ -11,18 +11,24 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <UseWPF>true</UseWPF>
+        <!-- WinForms is only used for the notification area icon (NotifyIcon), which WPF does not provide. -->
+        <UseWindowsForms>true</UseWindowsForms>
         <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     </PropertyGroup>
 
     <ItemGroup>
-        <Resource Include="Assets\app.ico"/>
+        <Using Remove="System.Windows.Forms" />
+        <Using Remove="System.Drawing" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Include="Assets\app.ico" />
+        <Resource Include="Assets\Fonts\Inter-Variable.ttf;Assets\Fonts\JosefinSans-Variable.ttf" />
     </ItemGroup>
 
     <ItemGroup>
         <!-- Presets avatar livrés avec l’application (BETA-US-021/022/023) : seuls PNG et manifestes, aucun outil d’auteur. -->
-        <Content Include="..\assets\avatars\**\*.png;..\assets\avatars\**\manifest.json"
-                 Link="Assets\Avatars\%(RecursiveDir)%(Filename)%(Extension)"
-                 CopyToOutputDirectory="PreserveNewest"/>
+        <Content Include="..\assets\avatars\**\*.png;..\assets\avatars\**\manifest.json" Link="Assets\Avatars\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
 </Project>

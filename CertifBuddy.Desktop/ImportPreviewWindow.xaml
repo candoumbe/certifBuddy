@@ -1,4 +1,5 @@
 <Window x:Class="CertifBuddy.Desktop.ImportPreviewWindow"
+        Style="{StaticResource MagellanWindowStyle}"
         Icon="pack://application:,,,/Assets/app.ico"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -50,11 +51,12 @@
                   BorderThickness="0"
                   Background="Transparent"
                   ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  Padding="0,0,6,0"
+                  ItemContainerStyle="{StaticResource CardListItemStyle}"
                   AutomationProperties.Name="{DynamicResource PreviewCards}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border Margin="0,0,0,10"
-                            Style="{StaticResource CardSurfaceStyle}">
+                    <Border>
                         <StackPanel>
                             <TextBlock Style="{StaticResource BodyTextStyle}"
                                        FontWeight="SemiBold"

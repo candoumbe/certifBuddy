@@ -30,6 +30,14 @@ public sealed class PrivacyGuardTests
         ("global monitoring", new Regex(@"\b(SetWindowsHookEx|GetAsyncKeyState|GetKeyboardState|RegisterHotKey|RegisterRawInputDevices|CopyFromScreen|BitBlt|PrintWindow)\b", RegexOptions.CultureInvariant))
     ];
 
+    // Launch at Windows startup is an explicit, opt-out user option: only its dedicated class may
+    // write the current user's Run entry. Following the Windows theme only reads the app-mode value.
+    private static readonly (string Concern, string RelativePath)[] AllowedSources =
+    [
+        ("auto-start", Path.Combine("CertifBuddy.Desktop", "StartupRegistration.cs")),
+        ("auto-start", Path.Combine("CertifBuddy.Desktop", "SystemThemeReader.cs"))
+    ];
+
     private static readonly Regex ForbiddenPackages = new(
         @"ApplicationInsights|OpenTelemetry|Sentry|Serilog|NLog|log4net|Microsoft\.Extensions\.Logging|AppCenter|Mixpanel|Segment|Azure\.|Refit|RestSharp|Flurl|Grpc|System\.Net\.Http",
         RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
@@ -56,13 +64,15 @@ public sealed class PrivacyGuardTests
             foreach (var file in EnumerateSourceFiles(projectDirectory))
             {
                 var lines = File.ReadAllLines(file);
+                var relativePath = Path.GetRelativePath(FindRepositoryRoot(), file);
                 for (var index = 0; index < lines.Length; index++)
                 {
                     foreach (var (concern, pattern) in ForbiddenSourcePatterns)
                     {
-                        if (pattern.IsMatch(lines[index]))
+                        if (pattern.IsMatch(lines[index])
+                            && !AllowedSources.Contains((concern, relativePath)))
                         {
-                            violations.Add($"{Path.GetRelativePath(FindRepositoryRoot(), file)}:{index + 1} ({concern}): {lines[index].Trim()}");
+                            violations.Add($"{relativePath}:{index + 1} ({concern}): {lines[index].Trim()}");
                         }
                     }
                 }

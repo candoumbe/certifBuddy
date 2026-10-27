@@ -50,18 +50,6 @@ public sealed class UiTextTests
         Assert.AreEqual("Reprendre l’assistant", UiText.Get("ResumeAssistant", "fr"));
         Assert.AreEqual("Resume assistant", UiText.Get("ResumeAssistant", "en"));
         Assert.AreEqual(
-            "Interdire le déplacement du compagnon",
-            UiText.Get("DisableCompanionMovement", "fr"));
-        Assert.AreEqual(
-            "Autoriser le déplacement du compagnon",
-            UiText.Get("EnableCompanionMovement", "fr"));
-        Assert.AreEqual(
-            "Disable companion movement",
-            UiText.Get("DisableCompanionMovement", "en"));
-        Assert.AreEqual(
-            "Allow companion movement",
-            UiText.Get("EnableCompanionMovement", "en"));
-        Assert.AreEqual(
             "Prochaine question dans 00:00:05.",
             UiText.Format("NextQuestionScheduled", "fr", "00:00:05"));
         Assert.AreEqual(

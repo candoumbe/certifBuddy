@@ -21,7 +21,8 @@ public sealed class StatisticsActivityHeatmapDataTests
             ],
             today,
             TimeZoneInfo.Utc,
-            "en");
+            "en",
+            MagellanColorScheme.Light);
         var days = data.Weeks.SelectMany(week => week.Days).ToArray();
 
         Assert.HasCount(52, data.Weeks);
@@ -33,15 +34,33 @@ public sealed class StatisticsActivityHeatmapDataTests
         Assert.AreEqual(1, days[0].Reviews);
         Assert.AreEqual(2, days.Single(day => day.Date == today).Reviews);
         Assert.AreEqual(
-            Color.FromRgb(64, 196, 99),
+            Color.FromRgb(74, 133, 246),
             ((SolidColorBrush)days[0].Fill).Color);
         Assert.AreEqual(
-            Color.FromRgb(235, 237, 240),
+            Color.FromRgb(238, 243, 248),
             ((SolidColorBrush)days[1].Fill).Color);
         Assert.AreEqual(
-            Color.FromRgb(33, 110, 57),
+            Color.FromRgb(0, 0, 130),
             ((SolidColorBrush)days.Single(day => day.Date == today).Fill).Color);
         Assert.AreEqual("10/21/2026: 2 reviews", days.Single(day => day.Date == today).AccessibleDescription);
+    }
+
+    [TestMethod]
+    public void Create_UsesTheDarkActivityScaleForTheDarkScheme()
+    {
+        var today = new DateOnly(2026, 10, 21);
+        var data = StatisticsActivityHeatmapData.Create(
+            [CreateEvent("today", today)],
+            today,
+            TimeZoneInfo.Utc,
+            "en",
+            MagellanColorScheme.Dark);
+        var days = data.Weeks.SelectMany(week => week.Days).ToArray();
+
+        Assert.AreEqual(Color.FromRgb(0x1A, 0x1A, 0x2E), ((SolidColorBrush)days[0].Fill).Color);
+        Assert.AreEqual(
+            MagellanPalette.IndigoLight,
+            ((SolidColorBrush)days.Single(day => day.Date == today).Fill).Color);
     }
 
     private static ReviewEvent CreateEvent(string id, DateOnly date)

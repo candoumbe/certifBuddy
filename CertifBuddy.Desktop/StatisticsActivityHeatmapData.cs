@@ -8,20 +8,12 @@ internal sealed record StatisticsActivityHeatmapData(
     IReadOnlyList<StatisticsActivityWeek> Weeks)
 {
     private const int WeekCount = 52;
-    private static readonly Brush[] ActivityBrushes =
-    [
-        new SolidColorBrush(Color.FromRgb(235, 237, 240)),
-        new SolidColorBrush(Color.FromRgb(155, 233, 168)),
-        new SolidColorBrush(Color.FromRgb(64, 196, 99)),
-        new SolidColorBrush(Color.FromRgb(48, 161, 78)),
-        new SolidColorBrush(Color.FromRgb(33, 110, 57))
-    ];
-
     public static StatisticsActivityHeatmapData Create(
         IEnumerable<ReviewEvent> events,
         DateOnly today,
         TimeZoneInfo localTimeZone,
-        string language)
+        string language,
+        MagellanColorScheme? scheme = null)
     {
         ArgumentNullException.ThrowIfNull(events);
         ArgumentNullException.ThrowIfNull(localTimeZone);
@@ -42,11 +34,12 @@ internal sealed record StatisticsActivityHeatmapData(
             endDate,
             localTimeZone);
         var maximumReviews = days.Max(day => day.Reviews);
+        var activityBrushes = (scheme ?? MagellanTheme.Current).ActivityScaleBrushes;
         var weeks = Enumerable.Range(0, WeekCount)
             .Select(weekIndex =>
             {
                 var weekDays = days.Skip(weekIndex * 7).Take(7)
-                    .Select(day => CreateDay(day, maximumReviews, culture, language))
+                    .Select(day => CreateDay(day, maximumReviews, activityBrushes, culture, language))
                     .ToArray();
                 return new StatisticsActivityWeek(weekDays);
             })
@@ -57,6 +50,7 @@ internal sealed record StatisticsActivityHeatmapData(
     private static StatisticsActivityDay CreateDay(
         DailyReviewActivity day,
         int maximumReviews,
+        IReadOnlyList<SolidColorBrush> activityBrushes,
         CultureInfo culture,
         string language)
     {
@@ -68,7 +62,7 @@ internal sealed record StatisticsActivityHeatmapData(
         return new StatisticsActivityDay(
             day.Date,
             day.Reviews,
-            ActivityBrushes[level],
+            activityBrushes[level],
             UiText.Format("StatisticsActivityDayTooltip", language, date, count));
     }
 

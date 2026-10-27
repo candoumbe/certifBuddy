@@ -1,0 +1,86 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:theme="clr-namespace:CertifBuddy.Desktop">
+<!-- WPF transcription of @magellan/design-tokens. Names mirror the mgl-* CSS custom properties.
+         Scheme-dependent colours (light / dark) are published at runtime by MagellanTheme
+         from MagellanColorScheme; only scheme-independent brand values live here. -->
+
+    <!-- color.brand -->
+    <SolidColorBrush x:Key="MagellanNavyBrush" Color="{x:Static theme:MagellanPalette.Navy}" />
+    <SolidColorBrush x:Key="MagellanMidnightBrush" Color="{x:Static theme:MagellanPalette.Midnight}" />
+    <SolidColorBrush x:Key="MagellanCobaltBrush" Color="{x:Static theme:MagellanPalette.Cobalt}" />
+    <SolidColorBrush x:Key="MagellanAzureBrush" Color="{x:Static theme:MagellanPalette.Azure}" />
+    <SolidColorBrush x:Key="MagellanIndigoBrush" Color="{x:Static theme:MagellanPalette.Indigo}" />
+    <SolidColorBrush x:Key="MagellanIndigoLightBrush" Color="{x:Static theme:MagellanPalette.IndigoLight}" />
+    <SolidColorBrush x:Key="MagellanSaffronBrush" Color="{x:Static theme:MagellanPalette.Saffron}" />
+    <SolidColorBrush x:Key="MagellanSaffronLightBrush" Color="{x:Static theme:MagellanPalette.SaffronLight}" />
+    <SolidColorBrush x:Key="MagellanGarnetBrush" Color="{x:Static theme:MagellanPalette.Garnet}" />
+    <SolidColorBrush x:Key="MagellanGarnetLightBrush" Color="{x:Static theme:MagellanPalette.GarnetLight}" />
+    <SolidColorBrush x:Key="MagellanOchreBrush" Color="{x:Static theme:MagellanPalette.Ochre}" />
+    <SolidColorBrush x:Key="MagellanBrickBrush" Color="{x:Static theme:MagellanPalette.Brick}" />
+
+    <!-- gradient.azure (Navy → Cobalt → Azure, 90deg); the brand gradient is identical in both schemes. -->
+    <LinearGradientBrush x:Key="MagellanAzureGradientBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+        <GradientStop Offset="0" Color="{x:Static theme:MagellanPalette.Navy}" />
+        <GradientStop Offset="0.5" Color="{x:Static theme:MagellanPalette.Cobalt}" />
+        <GradientStop Offset="1" Color="{x:Static theme:MagellanPalette.Azure}" />
+    </LinearGradientBrush>
+
+    <!-- font.family -->
+    <FontFamily x:Key="MagellanBodyFontFamily">pack://application:,,,/CertifBuddy.Desktop;component/Assets/Fonts/#Inter</FontFamily>
+    <FontFamily x:Key="MagellanDisplayFontFamily">pack://application:,,,/CertifBuddy.Desktop;component/Assets/Fonts/#Josefin Sans</FontFamily>
+    <FontFamily x:Key="MagellanIconFontFamily">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <!-- font.size -->
+    <sys:Double x:Key="MagellanFontSizeHeading3">32</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeHeading4">24</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeHeading5">20</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeHeading6">18</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodyLarge">18</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodyMedium">16</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodyLead">15</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodyControl">15</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodySmall">14</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodyTrend">13</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodyXSmall">12</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeBodyLabel">11</sys:Double>
+    <sys:Double x:Key="MagellanFontSizeFigure">44</sys:Double>
+
+    <!-- spacing -->
+    <Thickness x:Key="MagellanSpacing1">4</Thickness>
+    <Thickness x:Key="MagellanSpacing2">8</Thickness>
+    <Thickness x:Key="MagellanSpacing3">12</Thickness>
+    <Thickness x:Key="MagellanSpacing4">16</Thickness>
+    <Thickness x:Key="MagellanSpacing5">20</Thickness>
+    <Thickness x:Key="MagellanSpacing6">24</Thickness>
+    <Thickness x:Key="MagellanSpacing7">32</Thickness>
+    <Thickness x:Key="MagellanSpacing8">40</Thickness>
+
+    <!-- size.button / size.form / size.surface -->
+    <sys:Double x:Key="MagellanButtonSmallHeight">36</sys:Double>
+    <sys:Double x:Key="MagellanButtonMediumHeight">44</sys:Double>
+    <sys:Double x:Key="MagellanControlHeight">44</sys:Double>
+    <Thickness x:Key="MagellanButtonPadding">20,0</Thickness>
+    <Thickness x:Key="MagellanButtonSmallPadding">16,0</Thickness>
+    <Thickness x:Key="MagellanControlPadding">12,0</Thickness>
+    <Thickness x:Key="MagellanCardPadding">20,18</Thickness>
+    <Thickness x:Key="MagellanPagePadding">32,28,32,32</Thickness>
+    <sys:Double x:Key="MagellanSideNavWidth">264</sys:Double>
+    <sys:Double x:Key="MagellanNavigationHeaderHeight">64</sys:Double>
+
+    <!-- radius -->
+    <CornerRadius x:Key="MagellanRadiusSmall">4</CornerRadius>
+    <CornerRadius x:Key="MagellanRadiusMedium">8</CornerRadius>
+    <CornerRadius x:Key="MagellanRadiusLarge">12</CornerRadius>
+    <CornerRadius x:Key="MagellanRadiusXLarge">20</CornerRadius>
+    <CornerRadius x:Key="MagellanRadiusFull">999</CornerRadius>
+
+    <!-- shadow (approximations of the CSS box-shadows) -->
+    <DropShadowEffect x:Key="MagellanShadowSmall" BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.10"
+                      Color="{x:Static theme:MagellanPalette.ShadowInk}" />
+    <DropShadowEffect x:Key="MagellanShadowMedium" BlurRadius="12" ShadowDepth="3" Direction="270" Opacity="0.12"
+                      Color="{x:Static theme:MagellanPalette.ShadowInk}" />
+    <DropShadowEffect x:Key="MagellanShadowToast" BlurRadius="18" ShadowDepth="6" Direction="270" Opacity="0.20"
+                      Color="{x:Static theme:MagellanPalette.Midnight}" />
+</ResourceDictionary>

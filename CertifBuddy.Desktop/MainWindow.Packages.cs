@@ -409,6 +409,7 @@ public partial class MainWindow
             PackagesList.ItemsSource = Array.Empty<PackageListItem>();
             PackagesList.SelectedItem = null;
             _activePackageId = null;
+            UpdateSavedPackagesHeading();
             PackageListStatusText.Text = Text("PackageListNotLoaded");
             UpdateSelectedPackagesFilterButton();
             ClearStatisticsSummary();
@@ -426,6 +427,7 @@ public partial class MainWindow
 
     private void RefreshVisiblePackageItems(string? preferredPackageId = null)
     {
+        UpdateSavedPackagesHeading();
         var selectedPackageId = preferredPackageId ?? SelectedPackage?.Package.Id;
         var query = PackagesSearchTextBox.Text.Trim();
         var visibleItems = _packageItems
@@ -451,6 +453,9 @@ public partial class MainWindow
                 : string.Empty;
         UpdateSelectedPackagesFilterButton();
     }
+
+    private void UpdateSavedPackagesHeading() =>
+        SavedPackagesHeading.Text = $"{Text("SavedPackages")} ({_packageItems.Length})";
 
     private void UpdateSelectedPackagesFilterButton()
     {

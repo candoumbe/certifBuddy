@@ -2,6 +2,14 @@ namespace CertifBuddy.Core;
 
 public sealed class AssistantSession
 {
+    public const int MinimumIntervalMinutes = 1;
+
+    /// <summary>
+    /// No business maximum applies to the pause after a series; this is only the technical
+    /// limit imposed by persisting the interval as a 32-bit number of seconds.
+    /// </summary>
+    public const int MaximumIntervalMinutes = int.MaxValue / 60;
+
     private readonly TimeProvider _timeProvider;
     private TimeSpan _interval;
     private long _questionsPerSeries;
@@ -312,12 +320,12 @@ public sealed class AssistantSession
 
     private static void ValidateInterval(TimeSpan interval)
     {
-        if (interval < TimeSpan.FromMinutes(1)
-            || interval > TimeSpan.FromMinutes(120))
+        if (interval < TimeSpan.FromMinutes(MinimumIntervalMinutes)
+            || interval > TimeSpan.FromMinutes(MaximumIntervalMinutes))
         {
             throw new ArgumentOutOfRangeException(
                 nameof(interval),
-                "L’intervalle doit être compris entre 1 et 120 minutes.");
+                "L’intervalle doit être d’au moins 1 minute.");
         }
     }
 

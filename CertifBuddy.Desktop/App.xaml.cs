@@ -41,6 +41,7 @@ public partial class App : Application
             localStore.RecoverOpenReviews(DateTimeOffset.UtcNow);
             var settings = localStore.GetSettings();
             UiResources.SetLanguage(settings.UiLanguage);
+            MagellanTheme.Initialize(settings.UiTheme);
             var assistantSession = new AssistantSession(
                 settings.AssistantEnabled,
                 TimeSpan.FromSeconds(settings.IntervalSeconds),
@@ -48,12 +49,21 @@ public partial class App : Application
                 useFixedSchedule: settings.UseFixedSchedule,
                 dailyReviewSlots: settings.DailyReviewSlots);
             AvatarWindowIcon.Initialize();
-            var mainWindow = new MainWindow(assistantSession, localStore);
+            var startupRegistration = new StartupRegistration();
+            SynchronizeStartupRegistration(startupRegistration, settings.LaunchAtStartup);
+            var mainWindow = new MainWindow(assistantSession, localStore, startupRegistration);
             MainWindow = mainWindow;
             var listenerTask = _singleInstanceCoordinator.StartActivationListener(
                 () => Dispatcher.BeginInvoke(ActivateMainWindow));
             _ = ObserveActivationListenerAsync(listenerTask);
-            mainWindow.Show();
+            if (StartupRegistration.IsBackgroundStart(e.Args))
+            {
+                mainWindow.StartInBackground();
+            }
+            else
+            {
+                mainWindow.Show();
+            }
         }
         catch (LocalStorageException exception)
         {
@@ -83,8 +93,22 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        MagellanTheme.Shutdown();
         _singleInstanceCoordinator?.Dispose();
         base.OnExit(e);
+    }
+
+    // The startup entry is rewritten on every launch so that it follows the executable location;
+    // a registry failure must not prevent the application from starting.
+    private static void SynchronizeStartupRegistration(StartupRegistration registration, bool enabled)
+    {
+        try
+        {
+            registration.Apply(enabled);
+        }
+        catch (StartupRegistrationException)
+        {
+        }
     }
 
     // Handling UI-thread exceptions here keeps the runtime from writing their details,

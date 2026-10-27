@@ -163,4 +163,24 @@ public sealed class CompanionLayoutTests
         Assert.IsGreaterThanOrEqualTo(secondary.Left, placement.Bounds.Left);
         Assert.IsLessThanOrEqualTo(secondary.Right, placement.Bounds.Right);
     }
+
+    [TestMethod]
+    public void PlaceNotification_AnchorsInBottomRightCornerNextToNotificationArea()
+    {
+        var workArea = new ScreenRect(0, 0, 1920, 1032);
+
+        var topLeft = CompanionLayout.PlaceNotification(workArea, new ScreenSize(440, 112), margin: 12);
+
+        Assert.AreEqual(new ScreenPoint(1468, 908), topLeft);
+    }
+
+    [TestMethod]
+    public void PlaceNotification_StaysInsideWorkAreaWhenNotificationIsLarger()
+    {
+        var tiny = new ScreenRect(-1280, 40, 300, 100);
+
+        var topLeft = CompanionLayout.PlaceNotification(tiny, new ScreenSize(440, 112), margin: 12);
+
+        Assert.AreEqual(new ScreenPoint(-1280, 40), topLeft);
+    }
 }

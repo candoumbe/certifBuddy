@@ -1,4 +1,5 @@
 <Window x:Class="CertifBuddy.Desktop.PackageQuestionsWindow"
+        Style="{StaticResource MagellanWindowStyle}"
         Icon="pack://application:,,,/CertifBuddy.Desktop;component/Assets/app.ico"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -53,10 +54,11 @@
                  AutomationProperties.Name="{DynamicResource PackageCardsHeading}"
                  SelectionMode="Single"
                  SelectionChanged="PackageCardsList_SelectionChanged"
-                 ItemContainerStyle="{StaticResource SelectableListItemStyle}">
+                 Padding="0,0,6,0"
+                 ItemContainerStyle="{StaticResource CardListItemStyle}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border Margin="0,0,0,10" Style="{StaticResource CardSurfaceStyle}">
+                    <Border>
                         <StackPanel>
                             <TextBlock Text="{DynamicResource Question}"
                                        Style="{StaticResource FieldLabelTextStyle}"

@@ -41,7 +41,8 @@ internal static class ReviewSettingsInput
                 NumberStyles.None,
                 CultureInfo.InvariantCulture,
                 out var parsedInterval)
-            || parsedInterval is < 1 or > 120)
+            || parsedInterval is < AssistantSession.MinimumIntervalMinutes
+                or > AssistantSession.MaximumIntervalMinutes)
         {
             return false;
         }

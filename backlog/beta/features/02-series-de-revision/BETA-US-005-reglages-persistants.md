@@ -20,7 +20,7 @@ une représentation qui ne crée pas de plafond arbitraire ni de conversion sile
 
 - [ ] Une installation neuve utilise X = 1 et Y = 10 minutes.
 - [ ] Une base alpha sans X est compatible et reçoit X = 1 sans perte des autres données.
-- [ ] X entier positif et Y entier de 1 à 120 sont conservés exactement.
+- [ ] X entier positif et Y entier d’au moins 1 minute (sans maximum métier) sont conservés exactement.
 - [ ] Une valeur invalide ou une erreur de stockage n’écrase pas la dernière configuration valide et produit une erreur
   explicite.
 - [ ] Une valeur X supérieure aux bornes d’un entier 32 bits n’est ni tronquée ni plafonnée.

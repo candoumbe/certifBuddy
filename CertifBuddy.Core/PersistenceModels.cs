@@ -85,7 +85,9 @@ public sealed record AppSettings(
     IReadOnlyList<DailyReviewSlot>? DailyReviewSlots = null,
     bool PauseDuringTeamsMeetings = true,
     int ReviewSnoozeMinutes = 5,
-    IReadOnlyList<string>? ReviewPackageIds = null)
+    IReadOnlyList<string>? ReviewPackageIds = null,
+    bool LaunchAtStartup = true,
+    string UiTheme = ThemePreference.System)
 {
     public static AppSettings Default { get; } =
         new(

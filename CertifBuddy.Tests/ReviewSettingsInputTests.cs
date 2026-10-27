@@ -36,7 +36,7 @@ public sealed class ReviewSettingsInputTests
     }
 
     [TestMethod]
-    public void TryParse_AcceptsLargeQuestionCountsAndIntervalBoundaries()
+    public void TryParse_AcceptsLargeQuestionCountsAndIntervalsWithoutBusinessMaximum()
     {
         Assert.IsTrue(ReviewSettingsInput.TryParse(
             "2147483648",
@@ -48,11 +48,18 @@ public sealed class ReviewSettingsInputTests
 
         Assert.IsTrue(ReviewSettingsInput.TryParse(
             long.MaxValue.ToString(CultureInfo.InvariantCulture),
-            "120",
+            "121",
             out questionsPerSeries,
             out intervalMinutes));
         Assert.AreEqual(long.MaxValue, questionsPerSeries);
-        Assert.AreEqual(120, intervalMinutes);
+        Assert.AreEqual(121, intervalMinutes);
+
+        Assert.IsTrue(ReviewSettingsInput.TryParse(
+            "1",
+            "35791394",
+            out _,
+            out intervalMinutes));
+        Assert.AreEqual(35_791_394, intervalMinutes);
     }
 
     [TestMethod]
@@ -67,7 +74,8 @@ public sealed class ReviewSettingsInputTests
     [DataRow("1", "-1")]
     [DataRow("1", "1.5")]
     [DataRow("1", "text")]
-    [DataRow("1", "121")]
+    [DataRow("1", "35791395")]
+    [DataRow("1", "2147483648")]
     public void TryParse_RejectsInvalidSettingsWithoutReturningPartialValues(
         string questionsText,
         string intervalMinutesText)

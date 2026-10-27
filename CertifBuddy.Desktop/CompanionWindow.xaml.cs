@@ -30,7 +30,6 @@ public partial class CompanionWindow : Window
     private DateTimeOffset _lastMotionTick;
     private bool _isAssistantActive;
     private bool _isWanderingEnabled = true;
-    private bool _isMovementEnabled = true;
     private bool _isQuestionDisplayed;
     private bool _isPointerPressed;
     private bool _isDragging;
@@ -66,6 +65,9 @@ public partial class CompanionWindow : Window
     public event Action? AssistantToggleRequested;
 
     public event Action? ShowApplicationRequested;
+
+    /// <summary>Raised when the user asks, from the context menu, to start or stop walking.</summary>
+    public event Action? WanderingToggleRequested;
 
     public PixelArtCharacterControl CharacterControl => Character;
 
@@ -104,18 +106,6 @@ public partial class CompanionWindow : Window
         {
             _isWanderingEnabled = value;
             UpdateMotion();
-        }
-    }
-
-    public bool IsMovementEnabled
-    {
-        get => _isMovementEnabled;
-        set
-        {
-            _isMovementEnabled = value;
-            CompanionSurface.Cursor = value ? Cursors.SizeAll : Cursors.Arrow;
-            CompanionSurface.ToolTip = FindResource(
-                value ? "CompanionDragHint" : "CompanionMoveDisabledHint");
         }
     }
 
@@ -213,7 +203,6 @@ public partial class CompanionWindow : Window
     private void CompanionSurface_MouseMove(object sender, MouseEventArgs e)
     {
         if (!_isPointerPressed
-            || !_isMovementEnabled
             || e.LeftButton != MouseButtonState.Pressed)
         {
             return;
@@ -259,8 +248,8 @@ public partial class CompanionWindow : Window
         HideCompanionMenuItem.IsEnabled = IsVisible;
         AssistantMenuItem.Header = FindResource(
             _isAssistantActive ? "PauseAssistant" : "ResumeAssistant");
-        CompanionMovementMenuItem.Header = FindResource(
-            _isMovementEnabled ? "DisableCompanionMovement" : "EnableCompanionMovement");
+        CompanionWanderingMenuItem.Header = FindResource(
+            _isWanderingEnabled ? "DisableCompanionWandering" : "EnableCompanionWandering");
     }
 
     private void HideCompanionMenuItem_Click(object sender, RoutedEventArgs e) =>
@@ -272,8 +261,8 @@ public partial class CompanionWindow : Window
     private void ShowApplicationMenuItem_Click(object sender, RoutedEventArgs e) =>
         ShowApplicationRequested?.Invoke();
 
-    private void CompanionMovementMenuItem_Click(object sender, RoutedEventArgs e) =>
-        IsMovementEnabled = !IsMovementEnabled;
+    private void CompanionWanderingMenuItem_Click(object sender, RoutedEventArgs e) =>
+        WanderingToggleRequested?.Invoke();
 
     private void CompanionSurface_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
     {

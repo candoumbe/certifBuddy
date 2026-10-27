@@ -6,8 +6,10 @@ namespace CertifBuddy.Infrastructure;
 public sealed partial class LocalStore
 {
     private const int MaximumCardsPerPackage = 5000;
-    private const int MinimumAssistantIntervalSeconds = 60;
-    private const int MaximumAssistantIntervalSeconds = 7200;
+    private const int MinimumAssistantIntervalSeconds =
+        CertifBuddy.Core.AssistantSession.MinimumIntervalMinutes * 60;
+    private const int MaximumAssistantIntervalSeconds =
+        CertifBuddy.Core.AssistantSession.MaximumIntervalMinutes * 60;
     private const long MinimumQuestionsPerSeries = 1;
     private readonly LocalDatabase _database;
 

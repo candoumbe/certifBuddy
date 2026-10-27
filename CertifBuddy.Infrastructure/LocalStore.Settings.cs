@@ -15,7 +15,7 @@ public sealed partial class LocalStore
                        ui_language, monitor_device_id, position_x, position_y,
                        questions_per_series, avatar_preset_id, companion_wandering_enabled,
                        use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
-                       review_snooze_minutes, review_package_ids
+                       review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -91,7 +91,9 @@ public sealed partial class LocalStore
                 slots,
                 reader.GetInt32(12) == 1,
                 reader.GetInt32(13),
-                reviewPackageIds);
+                reviewPackageIds,
+                reader.GetInt32(15) == 1,
+                reader.GetString(16));
         });
     }
 
@@ -112,7 +114,7 @@ public sealed partial class LocalStore
             || settings.IntervalSeconds % 60 != 0)
         {
             throw new LocalStorageException(
-                "L’intervalle de sollicitation doit être un nombre entier de minutes compris entre 1 et 120.",
+                "L’intervalle de sollicitation doit être un nombre entier de minutes supérieur ou égal à 1.",
                 new ArgumentOutOfRangeException(nameof(settings), settings.IntervalSeconds, null));
         }
 
@@ -141,6 +143,13 @@ public sealed partial class LocalStore
             throw new LocalStorageException(
                 $"Le preset avatar « {settings.AvatarPresetId} » n’est pas approuvé.",
                 new ArgumentOutOfRangeException(nameof(settings), settings.AvatarPresetId, null));
+        }
+
+        if (!ThemePreference.IsValid(settings.UiTheme))
+        {
+            throw new LocalStorageException(
+                $"Le thème « {settings.UiTheme} » n’est pas pris en charge.",
+                new ArgumentOutOfRangeException(nameof(settings), settings.UiTheme, null));
         }
 
         var reviewPackageIds = settings.ReviewPackageIds
@@ -197,13 +206,13 @@ public sealed partial class LocalStore
                     ui_language, monitor_device_id, position_x, position_y,
                     questions_per_series, avatar_preset_id, companion_wandering_enabled,
                     use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
-                    review_snooze_minutes, review_package_ids
+                    review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
                     $questions_per_series, $avatar_preset_id, $companion_wandering_enabled,
                     $use_fixed_schedule, $daily_review_slots, $pause_during_teams_meetings,
-                    $review_snooze_minutes, $review_package_ids
+                    $review_snooze_minutes, $review_package_ids, $launch_at_startup, $ui_theme
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -220,7 +229,9 @@ public sealed partial class LocalStore
                     daily_review_slots = excluded.daily_review_slots,
                     pause_during_teams_meetings = excluded.pause_during_teams_meetings,
                     review_snooze_minutes = excluded.review_snooze_minutes,
-                    review_package_ids = excluded.review_package_ids;
+                    review_package_ids = excluded.review_package_ids,
+                    launch_at_startup = excluded.launch_at_startup,
+                    ui_theme = excluded.ui_theme;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -237,7 +248,9 @@ public sealed partial class LocalStore
                 ("$review_snooze_minutes", settings.ReviewSnoozeMinutes),
                 ("$daily_review_slots", settings.DailyReviewSlots is null
                     ? null : JsonSerializer.Serialize(settings.DailyReviewSlots)),
-                ("$review_package_ids", serializedReviewPackageIds));
+                ("$review_package_ids", serializedReviewPackageIds),
+                ("$launch_at_startup", settings.LaunchAtStartup ? 1 : 0),
+                ("$ui_theme", settings.UiTheme));
             return true;
         });
     }

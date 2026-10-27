@@ -36,12 +36,13 @@ fonctionnelle ou transfert de données vers une infrastructure distante.
   `[Validated — choix accepté par le porteur]`
 - Fichier SQLite : `%LOCALAPPDATA%\CertifBuddy\certif-buddy.db`. La base n’est pas chiffrée dans le MVP. Les fichiers
   JSON sources sont lus depuis le poste et ne sont pas conservés après import.
-- Pas de mise à jour automatique ni démarrage système au MVP, sauf opt-in distinct.
+- Pas de mise à jour automatique. Le lancement au démarrage de Windows est une option utilisateur (voir « Zone de
+  notification et démarrage Windows »).
 - Une seule instance de l’application à la fois. Un mutex local à l’utilisateur et à la session, associé à un canal
   nommé limité à l’utilisateur courant, transmet la demande d’activation à la fenêtre principale existante.
   `[Validated — test d’intégration Windows]`
-- L’assistant démarre uniquement après action explicite ; aucune entrée de démarrage automatique Windows n’est
-  installée. La cadence et la programmation des sollicitations seront ajoutées dans les US dédiées.
+- L’assistant démarre uniquement après action explicite ; seule l’option « Lancer Certif Buddy au démarrage de
+  Windows » installe une entrée de démarrage, limitée à l’utilisateur courant. La cadence et la programmation des sollicitations seront ajoutées dans les US dédiées.
 
 Avant l’US-001, le dépôt contenait les spécifications et fichiers de configuration IDE, mais aucun projet applicatif.
 WPF/.NET constitue le nouveau socle de ce MVP, et non une reprise du code React/API/Azure précédent.
@@ -76,7 +77,28 @@ démarrage exécute `PRAGMA quick_check` avant migration, puis vérifie la prés
 réglages ; un échec bloque l’ouverture sans modifier le fichier. Aucun journal applicatif n’est écrit, les exceptions
 inattendues de l’interface sont interceptées pour ne pas être consignées par le runtime, et la fenêtre principale
 affiche les limites de protection locale. Des tests statiques interdisent les API réseau, de journalisation, de
-démarrage automatique et de surveillance globale ainsi que les paquets de télémétrie.
+démarrage automatique (hors de la seule classe `StartupRegistration`) et de surveillance globale ainsi que les paquets
+de télémétrie.
+
+### Zone de notification et démarrage Windows
+
+- Certif Buddy s’exécute comme un processus résident signalé par une icône (l’avatar actif) dans la zone de notification.
+  Fermer la fenêtre principale (bouton de fermeture, Alt+F4, barre des tâches) la masque seulement : le compagnon
+  continue à se promener et à poser des questions. Seule la commande « Quitter Certif Buddy » de l’icône arrête
+  l’application.
+- Un clic gauche sur l’icône ouvre le menu : prochaine question, Masquer/Afficher le compagnon, Mettre en
+  pause/Reprendre l’assistant, Afficher l’application, marche du compagnon et Quitter. Le clic droit n’ouvre pas de
+  menu.
+- Quand le compagnon est masqué, l’invitation de révision s’affiche dans le coin inférieur droit de la zone de travail
+  principale, au niveau de la zone de notification.
+- L’option « Lancer Certif Buddy au démarrage de Windows » (activée par défaut, colonne `launch_at_startup`, schéma
+  version 10) écrit la valeur `CertifBuddy` de `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` avec l’argument
+  `--startup`, réécrite à chaque lancement pour suivre l’emplacement de l’exécutable. Avec cet argument, seuls le
+  compagnon et l’icône apparaissent ; décocher l’option supprime l’entrée.
+- Le thème de l’interface (colonne `ui_theme`, schéma version 11) vaut `system` par défaut, `light` ou `dark`. En mode
+  `system`, l’application lit sans l’écrire la valeur `AppsUseLightTheme` de
+  `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` et suit ses changements en direct. Les couleurs
+  claires et sombres transcrivent les tokens du Magellan Design System ; la barre de titre suit le même mode.
 
 ### Schéma des données
 
@@ -91,7 +113,7 @@ transactionnelles et ne suppriment jamais silencieusement les données. Une rép
 répétition sont écrites dans une transaction SQLite unique. La fermeture ou récupération après arrêt marque toute
 sollicitation sans issue `no_result` et ne modifie pas l’échéance de la carte. L’activation initiale manuelle peut
 afficher immédiatement la première carte admissible ; au lancement de l’application avec le réglage activé restauré, le
-minuteur attend un intervalle global complet. Aucun démarrage automatique de Windows n’est installé.
+minuteur attend un intervalle global complet, y compris lors d’un lancement au démarrage de Windows.
 
 ## 3. Confidentialité et limites
 
@@ -144,7 +166,7 @@ fort ou protection contre tous les utilisateurs du même poste.
 
 | ID      | Hypothèse                                                                                                                          | Confiance | Invalidation                                                                                |
 |---------|------------------------------------------------------------------------------------------------------------------------------------|:---------:|---------------------------------------------------------------------------------------------|
-| A-LOC-1 | L’application doit être lancée manuellement et active pour afficher les questions ; elle ne s’exécute pas au démarrage de Windows. |     H     | Le porteur demande le démarrage automatique ou les sollicitations application fermée.       |
+| A-LOC-1 | ~~L’application doit être lancée manuellement et active pour afficher les questions ; elle ne s’exécute pas au démarrage de Windows.~~ Invalidée : le porteur a demandé le lancement au démarrage (désactivable) et la poursuite des sollicitations fenêtre fermée. |     H     | Le porteur demande le démarrage automatique ou les sollicitations application fermée.       |
 | A-LOC-2 | WPF peut réaliser le compagnon transparent/animé avec les comportements de focus et de souris exigés.                              |     M     | Le prototype d’overlay échoue aux critères LOC-07/08 ou n’est pas fluide sur Windows cible. |
 | A-LOC-3 | SQLite répond aux besoins de données personnelles hors ligne sans chiffrement spécifique.                                          |     H     | Besoin explicite de chiffrement, de synchronisation ou de stockage multi-appareils.         |
 

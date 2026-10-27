@@ -202,13 +202,13 @@ public partial class MainWindow
                 string.Join(", ", reviewPackages.Select(package => package.Package.Name)))
         };
         NextSeriesStatus.Text = GetNextSeriesStatus(hasUsablePackage);
-        _companionWindow.SetNextQuestionCountdown(
-            hasUsablePackage && _assistantSession.IsActive
+        _nextQuestionCountdown = hasUsablePackage && _assistantSession.IsActive
                 && _activePromptWindow is not { IsClosing: false }
                 ? _assistantSession.CanPresent
                     ? Text("NextSeriesQuestionAvailable")
                     : GetNextQuestionCountdown()
-                : null);
+                : null;
+        _companionWindow.SetNextQuestionCountdown(_nextQuestionCountdown);
         HomePackageHint.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
         HomePackagesButton.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
         _companionWindow.IsAssistantActive = _assistantSession.IsActive;

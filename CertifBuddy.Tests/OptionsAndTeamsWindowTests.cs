@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
@@ -81,6 +82,18 @@ public sealed partial class PackageQuestionsWindowTests
             language.SelectedValue = "fr";
             Assert.AreEqual("fr", Store.GetSettings().UiLanguage);
             Assert.AreEqual("Prochaine question dans 00:09:59.", countdown.Header);
+
+            var systemTheme = Control<RadioButton>(window, "UiThemeSystemOption");
+            Assert.IsTrue(IsDescendantOf(systemTheme, options));
+            Assert.IsTrue(systemTheme.IsChecked, "The theme follows Windows by default.");
+            Control<RadioButton>(window, "UiThemeDarkOption").IsChecked = true;
+            Assert.AreEqual(ThemePreference.Dark, Store.GetSettings().UiTheme);
+            Assert.AreSame(MagellanColorScheme.Dark, MagellanTheme.Current);
+            Assert.AreEqual(MagellanColorScheme.Dark.Canvas, ((SolidColorBrush)window.Background).Color);
+            Control<RadioButton>(window, "UiThemeLightOption").IsChecked = true;
+            Assert.AreEqual(ThemePreference.Light, Store.GetSettings().UiTheme);
+            Assert.AreSame(MagellanColorScheme.Light, MagellanTheme.Current);
+            Assert.AreEqual(MagellanColorScheme.Light.Canvas, ((SolidColorBrush)window.Background).Color);
 
             var checkbox = Control<CheckBox>(window, "PauseDuringTeamsMeetingsCheckBox");
             Assert.IsTrue(checkbox.IsChecked);
@@ -176,6 +189,7 @@ public sealed partial class PackageQuestionsWindowTests
             window.Close();
             Store.SaveSettings(originalSettings);
             UiResources.SetLanguage(originalSettings.UiLanguage);
+            MagellanTheme.SetPreference(ThemePreference.Light);
             SynchronizationContext.SetSynchronizationContext(synchronizationContext);
         }
 

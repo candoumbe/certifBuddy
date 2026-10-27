@@ -18,8 +18,14 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
         });
+        // Colours are published by the theme; the light scheme keeps the assertions independent of Windows.
+        MagellanTheme.SetPreference(ThemePreference.Light);
         MainWindow? main = null;
         try
         {
@@ -66,7 +72,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Assert.AreEqual("Tous les paquets", packageFilter.Content);
             var highlightedPackage = RowControl<Border>(packages, 0, "ReviewPackageHighlight");
             Assert.AreEqual(
-                Color.FromRgb(228, 242, 232),
+                MagellanColorScheme.Light.SuccessSurface,
                 ((SolidColorBrush)highlightedPackage.Background).Color);
             packageFilter.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             main.UpdateLayout();
@@ -256,6 +262,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             }
 
             VerifyOptionsAndTeamsBehavior();
+            VerifyTrayIconBehavior();
         }
         finally
         {
@@ -269,8 +276,13 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         var invitation = new ReviewInvitationWindow(5, "Reporter 5 min");
         try
         {
+            invitation.PlaceNearNotificationArea();
             invitation.Show();
             invitation.UpdateLayout();
+            var workArea = SystemParameters.WorkArea;
+            Assert.AreEqual(workArea.Right - 12 - invitation.Width, invitation.Left, 0.5,
+                "The invitation must appear at the level of the notification area.");
+            Assert.AreEqual(workArea.Bottom - 12 - invitation.Height, invitation.Top, 0.5);
             var buttons = VisualDescendants(invitation).OfType<Button>().ToArray();
             Assert.HasCount(3, buttons);
             CollectionAssert.AreEqual(

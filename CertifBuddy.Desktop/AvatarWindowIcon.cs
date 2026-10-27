@@ -10,6 +10,11 @@ internal static class AvatarWindowIcon
     private const int IconSize = 256;
     private static ImageSource? _current;
 
+    /// <summary>Raised when the avatar icon shared by the windows and the notification area changes.</summary>
+    public static event Action<ImageSource>? Changed;
+
+    public static ImageSource? Current => _current;
+
     public static void Initialize()
     {
         EventManager.RegisterClassHandler(
@@ -41,6 +46,8 @@ internal static class AvatarWindowIcon
         {
             window.Icon = icon;
         }
+
+        Changed?.Invoke(icon);
     }
 
     private static void ApplyCurrentIconToWindow(object sender, RoutedEventArgs e)

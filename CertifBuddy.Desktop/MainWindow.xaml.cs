@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Interop;
 using Microsoft.Win32;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
@@ -13,22 +14,34 @@ public partial class MainWindow : Window
     private readonly CompanionCharacterStateMachine _characterStateMachine = new();
     private readonly CompanionDisplayStateMachine _companionDisplayStateMachine = new();
     private readonly CompanionWindow _companionWindow;
+    private readonly StartupRegistration? _startupRegistration;
     private bool _isClosed;
+    private bool _isCompanionStarted;
     private string _uiLanguage;
 
-    public MainWindow(AssistantSession assistantSession, LocalStore localStore)
-        : this(assistantSession, localStore, new TeamsMeetingDetector().IsMeetingActive)
+    internal MainWindow(AssistantSession assistantSession, LocalStore localStore, StartupRegistration startupRegistration)
+        : this(
+            assistantSession,
+            localStore,
+            new TeamsMeetingDetector().IsMeetingActive,
+            startupRegistration,
+            createTrayIcon: true)
     {
     }
 
+    /// <param name="startupRegistration">Windows startup entry; <see langword="null"/> leaves the registry untouched.</param>
+    /// <param name="createTrayIcon">Whether to add the notification area icon.</param>
     internal MainWindow(
         AssistantSession assistantSession,
         LocalStore localStore,
-        Func<bool> detectTeamsMeeting)
+        Func<bool> detectTeamsMeeting,
+        StartupRegistration? startupRegistration = null,
+        bool createTrayIcon = false)
     {
         _detectTeamsMeeting = detectTeamsMeeting ?? throw new ArgumentNullException(nameof(detectTeamsMeeting));
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
+        _startupRegistration = startupRegistration;
         var settings = _localStore.GetSettings();
         _activeAvatarPresetId = settings.AvatarPresetId;
         _pendingAvatarPresetId = settings.AvatarPresetId;
@@ -52,15 +65,22 @@ public partial class MainWindow : Window
         _companionWindow.HideRequested += CompanionWindow_HideRequested;
         _companionWindow.AssistantToggleRequested += CompanionWindow_AssistantToggleRequested;
         _companionWindow.ShowApplicationRequested += CompanionWindow_ShowApplicationRequested;
+        _companionWindow.WanderingToggleRequested += CompanionWindow_WanderingToggleRequested;
         _characterStateMachine.StateChanged += _companionWindow.SetCharacterState;
         _avatarLoadError = LoadCompanionAvatar(_activeAvatarPresetId);
         InitializeAvatarPresetOptions();
+        if (createTrayIcon)
+        {
+            InitializeTrayIcon();
+        }
+
         _companionDisplayStateMachine.StateChanged += CompanionDisplayStateMachine_StateChanged;
         ContentRendered += MainWindow_ContentRendered;
         _reviewTimer.Tick += ReviewTimer_Tick;
         _teamsTimer.Tick += TeamsTimer_Tick;
         SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
         SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
+        MagellanTheme.Changed += MagellanTheme_Changed;
         RefreshAssistantControls();
         RefreshAssistantPreferences();
         RefreshPackageList();
@@ -75,16 +95,58 @@ public partial class MainWindow : Window
         _teamsTimer.Stop();
         SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
         SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
+        MagellanTheme.Changed -= MagellanTheme_Changed;
         _assistantSession.Close();
         _presentedCardIds.Clear();
         _activePromptWindow?.CloseIfOpen();
         DismissScheduledReviewInvitation();
         _companionWindow.CloseForShutdown();
+        DisposeTrayIcon();
+    }
+
+    /// <summary>Starts the companion and the assistant without showing the main window.</summary>
+    internal async void StartInBackground() => await StartCompanionAsync();
+
+    /// <summary>Closes the main window, the companion and the notification icon, ending the application.</summary>
+    internal void ExitApplication() => Close();
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(CloseToTrayHook);
+    }
+
+    // The title-bar close button, Alt+F4 and the taskbar "Close window" command all go through
+    // SC_CLOSE: they only hide the window so that the companion keeps running. A programmatic Close()
+    // (Exit command, session end) does not, and still shuts the application down.
+    private IntPtr CloseToTrayHook(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (message == NativeMethods.WM_SYSCOMMAND
+            && (wParam.ToInt64() & 0xFFF0) == NativeMethods.SC_CLOSE
+            && _trayIcon is not null
+            && !_isClosed)
+        {
+            handled = true;
+            HideToTray();
+        }
+
+        return IntPtr.Zero;
     }
 
     private async void MainWindow_ContentRendered(object? sender, EventArgs e)
     {
         ContentRendered -= MainWindow_ContentRendered;
+        await StartCompanionAsync();
+    }
+
+    private async Task StartCompanionAsync()
+    {
+        if (_isCompanionStarted)
+        {
+            return;
+        }
+
+        _isCompanionStarted = true;
         await RefreshTeamsMeetingAsync();
         if (!_isClosed)
         {
@@ -93,12 +155,15 @@ public partial class MainWindow : Window
 
         if (_avatarLoadError is { } diagnostic)
         {
-            MessageBox.Show(
-                this,
-                $"{Text("AvatarLoadFailure")}{Environment.NewLine}{UiText.Format("StorageDiagnostic", _uiLanguage, diagnostic)}",
-                Text("ApplicationTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
+            var message = $"{Text("AvatarLoadFailure")}{Environment.NewLine}{UiText.Format("StorageDiagnostic", _uiLanguage, diagnostic)}";
+            if (IsVisible)
+            {
+                MessageBox.Show(this, message, Text("ApplicationTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                MessageBox.Show(message, Text("ApplicationTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 

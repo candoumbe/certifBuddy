@@ -10,18 +10,14 @@ internal sealed record StatisticsPieChartData(
     IReadOnlyList<StatisticsPieSlice> Slices,
     int Total)
 {
-    private static readonly Brush[] SliceBrushes =
-    [
-        new SolidColorBrush(Color.FromRgb(124, 92, 246)),
-        new SolidColorBrush(Color.FromRgb(232, 143, 36)),
-        new SolidColorBrush(Color.FromRgb(46, 160, 111))
-    ];
-
     public static StatisticsPieChartData Create(
         PackageCardReviewDistribution distribution,
-        string language)
+        string language,
+        MagellanColorScheme? scheme = null)
     {
         ArgumentNullException.ThrowIfNull(distribution);
+        scheme ??= MagellanTheme.Current;
+        Brush[] sliceBrushes = [scheme.ChartUnseenBrush, scheme.WarningBrush, scheme.SuccessBrush];
         if (distribution.Unseen < 0 || distribution.Due < 0 || distribution.Learned < 0)
         {
             throw new InvalidDataException("Un nombre de cartes ne peut pas être négatif.");
@@ -55,7 +51,7 @@ internal sealed record StatisticsPieChartData(
             slices.Add(new StatisticsPieSlice(
                 label,
                 category.Count,
-                SliceBrushes[index],
+                sliceBrushes[index],
                 geometry,
                 $"{label}: {count}"));
             startAngle += sweepAngle;

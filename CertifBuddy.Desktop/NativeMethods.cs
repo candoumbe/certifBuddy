@@ -9,9 +9,12 @@ internal static class NativeMethods
     internal const long WS_EX_NOACTIVATE = 0x08000000L;
     internal const int WM_MOUSEACTIVATE = 0x0021;
     internal const int WM_MOVING = 0x0216;
+    internal const int WM_SYSCOMMAND = 0x0112;
+    internal const int SC_CLOSE = 0xF060;
     internal const int MA_NOACTIVATE = 3;
     internal const uint MONITOR_DEFAULTTONEAREST = 2;
     internal const uint MONITORINFOF_PRIMARY = 1;
+    internal const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
 
     internal delegate bool MonitorEnumProc(IntPtr monitor, IntPtr hdc, ref RECT rect, IntPtr data);
 
@@ -59,8 +62,23 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetCursorPos(out POINT point);
 
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool DestroyIcon(IntPtr icon);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetForegroundWindow(IntPtr window);
+
     [DllImport("user32.dll")]
     internal static extern IntPtr MonitorFromPoint(POINT point, uint flags);
+
+    [DllImport("dwmapi.dll")]
+    internal static extern int DwmSetWindowAttribute(
+        IntPtr window,
+        int attribute,
+        ref int value,
+        int valueSize);
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     [return: MarshalAs(UnmanagedType.Bool)]
