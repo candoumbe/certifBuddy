@@ -20,13 +20,14 @@ bilan et les cartes créées avec le contenu affiché avant confirmation.
 - Paquets nommés conservés localement ; liste, sélection du paquet actif, renommage et suppression.
 - Contenu de carte limité au MVP à une question et une réponse textuelles.
 - Erreurs d’import explicites et associées à un enregistrement ou emplacement équivalent du format retenu.
+- Export local d’un paquet au même format JSON v1, réimportable.
 
 ### Exclu
 
 - Génération de questions/réponses par IA, OCR, interprétation libre de documents et exécution de contenu actif.
 - Import de progression, de comptes, de droits, de partage ou de métadonnées distantes.
 - Formats propriétaires de flashcards, dont Anki/APKG, jusqu’à décision distincte.
-- Export/synchronisation de paquet hors de l’appareil au MVP.
+- Synchronisation automatique ou partage distant de paquets.
 
 ### Contrat JSON d’import — version 1
 
@@ -101,9 +102,36 @@ Exemple minimal valide :
 ```
 
 Le contrat JSON v1 est retenu et le parseur décrit par ce contrat est implémenté. Vérifier qu’il représente un fichier
-réel autorisé avant de finaliser le contrat ; cette vérification ne remet pas en cause JSON comme format d’import. Aucun
-corpus réel n’était présent dans les fichiers fournis pour cette implémentation.
-`[À valider — adéquation du corpus réel]`
+réel autorisé avant de finaliser le contrat ; cette vérification ne remet pas en cause JSON comme format d’import.
+Le corpus initial livré avec l’application comprend les paquets actuellement enregistrés dans
+[`assets/default-packages/`](../assets/default-packages/). `[À valider — adéquation du corpus réel]`
+
+### Paquets intégrés à l’application
+
+Les fichiers JSON de `assets/default-packages/` sont inclus dans la publication ClickOnce. Au premier démarrage, si
+la base locale ne contient encore aucun paquet, l’application valide ces fichiers puis importe tous les paquets et
+questions dans une transaction unique. Les identifiants locaux et états de révision sont créés sur l’appareil.
+Une base contenant déjà au moins un paquet n’est pas modifiée par cette initialisation ; le corpus livré n’écrase donc
+pas les paquets existants.
+
+### Export JSON
+
+La liste affiche aussi la date et l’heure de dernière modification de chaque paquet, dans le fuseau horaire local
+et selon la langue de l’interface. Cette date est actualisée au renommage et à l’ajout, la modification ou la suppression
+d’une carte ; une révision ou un export ne la modifie pas.
+
+Chaque ligne de paquet propose une action « Exporter le paquet JSON », accessible au survol ou au clavier comme les
+autres actions. L’utilisateur choisit le fichier `.json` de destination et confirme tout remplacement de fichier existant.
+L’annulation ne crée aucun fichier.
+
+L’export contient le nom actuel du paquet dans `title` et les cartes dans leur ordre actuel, avec leurs questions,
+réponses, explications, langues et tags. Une langue absente est omise ; les cartes identiques sont conservées.
+Les identifiants locaux, dates, statistiques et données de progression ne sont pas exportés.
+
+Le fichier est du JSON indenté UTF-8 sans BOM, validé par le parseur d’import avant toute écriture. Un paquet vide ou un
+export dépassant les limites du contrat (5 000 cartes, 10 Mio) est refusé avec un message explicite. Les erreurs de lecture
+locale ou d’écriture du fichier sont signalées ; une confirmation avec le chemin du fichier apparaît après l’enregistrement.
+La réimportation crée un nouveau paquet sans modifier le paquet d’origine.
 
 ### Implémentation US-003
 

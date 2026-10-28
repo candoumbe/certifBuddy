@@ -1,0 +1,503 @@
+{
+  // Preset 7 — Panda (ajouté à la demande du porteur le 2026-10-28).
+  // Panda aux joues roses, effets en feuilles de bambou ; pixels dessinés pour Certif Buddy, aucune image tierce.
+  // Compilé en recette Atelier par « CertifBuddy.AvatarAssets compile ».
+  // Couches : [partie|@groupe, x, y, options…] ; options : flip, d50, d25, o:<couleur de contour>.
+  "presetId": "preset-panda",
+  "documentId": "5f1e0a19-0b19-4c6e-9a7e-027000000001",
+  "palette": {
+    "K": "#1a1a1f",
+    "B": "#2c2c34",
+    "P": "#f7f7f2",
+    "p": "#d6d6cf",
+    "C": "#f2a6b4",
+    "L": "#6cbf4a",
+    "l": "#4a8f33",
+    "W": "#ffffff",
+    "S": "#1a1a1f55"
+  },
+  "parts": {
+    "head": [
+      ".KKK............KKK.",
+      "KBBBKKKKKKKKKKKKBBBK",
+      "KBBKPPPPPPPPPPPPKBBK",
+      ".KKPPPPPPPPPPPPPPKK.",
+      "KPPPPPPPPPPPPPPPPPPK",
+      "KPPPPPPPPPPPPPPPPPPK",
+      "KPPPBBBPPPPPPBBBPPPK",
+      "KPPBBBBPPPPPPBBBBPPK",
+      "KPPBBBBPPPPPPBBBBPPK",
+      "KPPPBBPPPKKPPPBBPPPK",
+      "KpPPCPPPPPPPPPPCPPpK",
+      ".KpPPPPKPPPPKPPPPpK.",
+      "..KppPPPKKKKPPPppK..",
+      "...KKKKKKKKKKKKKK..."
+    ],
+    "body": [
+      ".KBBBBBBBBBBK.",
+      "KBBBBBBBBBBBBK",
+      "KBBPPPPPPPPBBK",
+      "KBBPPPPPPPPBBK",
+      "KBpPPPPPPPPpBK",
+      "KBpPPPPPPPPpBK",
+      ".KpPPPPPPPPpK.",
+      "..KKKKKKKKKK.."
+    ],
+    "foot": [
+      "KBBK",
+      "KKKK"
+    ],
+    "tail": [
+      ".KK.",
+      "KBBK",
+      ".KK."
+    ],
+    "tailB": [
+      "....",
+      ".KK.",
+      "KBBK",
+      ".KK."
+    ],
+    "armUp": [
+      ".K.",
+      "KBK",
+      "KBK",
+      "KBK",
+      "KBK",
+      ".K."
+    ],
+    "leafS": [
+      "..L",
+      "LLl",
+      "L.."
+    ],
+    "leafL": [
+      "...LL",
+      "..LLl",
+      ".LLl.",
+      "LLl..",
+      "l...."
+    ],
+    "shadow": [
+      ".SSSSSSSSSSSS.",
+      "...SSSSSSSS..."
+    ],
+    "shadowSmall": [
+      "SSSSSSSSSS",
+      "..SSSSSS.."
+    ],
+    "bubbleDot": [
+      ".K.",
+      "KWK",
+      ".K."
+    ],
+    "bubble": [
+      ".KKKKK.",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      ".KKKKK."
+    ],
+    "question": [
+      "LL.",
+      "..L",
+      ".L.",
+      "...",
+      ".L."
+    ],
+    "dot1": [
+      "WW",
+      "WW"
+    ],
+    "dot2": [
+      ".W.",
+      "WWW",
+      ".W."
+    ],
+    "cloud": [
+      ".WWWW.",
+      "WWWWWW",
+      "WWWWWW",
+      ".WWWW."
+    ],
+    "zS": [
+      "LLLL",
+      "..L.",
+      ".L..",
+      "LLLL"
+    ],
+    "zL": [
+      "LLLLL",
+      "...L.",
+      "..L..",
+      ".L...",
+      "LLLLL"
+    ],
+    "eyesOpen": [
+      ".KW........KW.",
+      ".KK........KK."
+    ],
+    "eyesClosed": [
+      "..............",
+      "ppp........ppp"
+    ],
+    "eyesHappy": [
+      ".p..........p.",
+      "p.p........p.p"
+    ],
+    "eyesUp": [
+      ".WW........WW.",
+      ".KK........KK."
+    ]
+  },
+  "groups": {},
+  "animations": {
+    "idle": [
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesOpen", 9, 11]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 5],
+        ["eyesOpen", 9, 12]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesOpen", 9, 11]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesClosed", 9, 11]
+      ]
+    ],
+    "move": [
+      [
+        ["shadow", 9, 27],
+        ["tailB", 21, 20],
+        ["foot", 11, 23],
+        ["foot", 17, 25],
+        ["body", 9, 16],
+        ["head", 6, 3],
+        ["eyesOpen", 9, 10]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesOpen", 9, 11]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tailB", 21, 20],
+        ["foot", 11, 25],
+        ["foot", 17, 23],
+        ["body", 9, 16],
+        ["head", 6, 3],
+        ["eyesOpen", 9, 10]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesOpen", 9, 11]
+      ]
+    ],
+    "appear": [
+      [
+        ["shadowSmall", 11, 28],
+        ["leafL", 13, 14]
+      ],
+      [
+        ["shadow", 9, 27, "d25"],
+        ["tail", 21, 21, "d25"],
+        ["foot", 11, 25, "d25"],
+        ["foot", 17, 25, "d25"],
+        ["body", 9, 17, "d25"],
+        ["head", 6, 4, "d25"],
+        ["eyesOpen", 9, 11, "d25"],
+        ["leafS", 2, 8],
+        ["leafS", 27, 18]
+      ],
+      [
+        ["shadow", 9, 27, "d50"],
+        ["tail", 21, 21, "d50"],
+        ["foot", 11, 25, "d50"],
+        ["foot", 17, 25, "d50"],
+        ["body", 9, 17, "d50"],
+        ["head", 6, 4, "d50"],
+        ["eyesOpen", 9, 11, "d50"],
+        ["leafS", 0, 14],
+        ["leafS", 28, 10]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesOpen", 9, 11],
+        ["leafS", 1, 20],
+        ["leafS", 28, 4]
+      ]
+    ],
+    "disappear": [
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesClosed", 9, 11]
+      ],
+      [
+        ["shadow", 9, 27, "d50"],
+        ["tail", 21, 21, "d50"],
+        ["foot", 11, 25, "d50"],
+        ["foot", 17, 25, "d50"],
+        ["body", 9, 17, "d50"],
+        ["head", 6, 4, "d50"],
+        ["eyesClosed", 9, 11, "d50"],
+        ["leafS", 0, 14],
+        ["leafS", 28, 10]
+      ],
+      [
+        ["shadow", 9, 27, "d25"],
+        ["tail", 21, 21, "d25"],
+        ["foot", 11, 25, "d25"],
+        ["foot", 17, 25, "d25"],
+        ["body", 9, 17, "d25"],
+        ["head", 6, 4, "d25"],
+        ["eyesClosed", 9, 11, "d25"],
+        ["leafS", 2, 8],
+        ["leafS", 27, 18]
+      ],
+      [
+        ["shadowSmall", 11, 28],
+        ["leafL", 13, 14]
+      ]
+    ],
+    "request": [
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesUp", 9, 11]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesOpen", 9, 11],
+        ["armUp", 25, 12],
+        ["leafS", 28, 7]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesOpen", 9, 11],
+        ["armUp", 25, 12],
+        ["bubbleDot", 1, 2, "o:K"]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesUp", 9, 11],
+        ["armUp", 25, 12],
+        ["bubble", 0, 0],
+        ["question", 2, 2]
+      ]
+    ],
+    "think": [
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 7, 4],
+        ["eyesUp", 10, 11]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 7, 4],
+        ["eyesUp", 10, 11],
+        ["dot1", 1, 12, "o:K"]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 7, 4],
+        ["eyesClosed", 10, 11],
+        ["dot1", 1, 12, "o:K"],
+        ["dot2", 1, 7, "o:K"]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 7, 4],
+        ["eyesUp", 10, 11],
+        ["dot1", 1, 12, "o:K"],
+        ["dot2", 1, 7, "o:K"],
+        ["cloud", 0, 0, "o:K"]
+      ]
+    ],
+    "celebrate": [
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 22],
+        ["foot", 11, 26],
+        ["foot", 17, 26],
+        ["body", 9, 18],
+        ["head", 6, 5],
+        ["eyesHappy", 9, 12]
+      ],
+      [
+        ["shadowSmall", 11, 28],
+        ["tail", 21, 19],
+        ["foot", 11, 23],
+        ["foot", 17, 23],
+        ["body", 9, 15],
+        ["head", 6, 2],
+        ["eyesHappy", 9, 9],
+        ["armUp", 4, 10, "flip"],
+        ["armUp", 25, 10]
+      ],
+      [
+        ["shadowSmall", 11, 28],
+        ["tail", 21, 18],
+        ["foot", 11, 22],
+        ["foot", 17, 22],
+        ["body", 9, 14],
+        ["head", 6, 1],
+        ["eyesHappy", 9, 8],
+        ["armUp", 4, 9, "flip"],
+        ["armUp", 25, 9],
+        ["leafS", 0, 2],
+        ["leafS", 28, 1]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 20],
+        ["foot", 11, 24],
+        ["foot", 17, 24],
+        ["body", 9, 16],
+        ["head", 6, 3],
+        ["eyesHappy", 9, 10],
+        ["armUp", 4, 11, "flip"],
+        ["armUp", 25, 11],
+        ["leafL", 0, 0],
+        ["leafS", 28, 6]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 4],
+        ["eyesHappy", 9, 11],
+        ["leafS", 1, 6],
+        ["leafL", 27, 1]
+      ]
+    ],
+    "sleep": [
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 5],
+        ["eyesClosed", 9, 12],
+        ["zS", 1, 8, "o:K"]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 5],
+        ["eyesClosed", 9, 12],
+        ["zS", 1, 4, "o:K"]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 6],
+        ["eyesClosed", 9, 13],
+        ["zL", 0, 0, "o:K"],
+        ["zS", 1, 9, "o:K"]
+      ],
+      [
+        ["shadow", 9, 27],
+        ["tail", 21, 21],
+        ["foot", 11, 25],
+        ["foot", 17, 25],
+        ["body", 9, 17],
+        ["head", 6, 5],
+        ["eyesClosed", 9, 12],
+        ["zL", 0, 0, "o:K"]
+      ]
+    ]
+  }
+}

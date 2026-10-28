@@ -1,0 +1,414 @@
+{
+  // Preset 4 — Soleil (ajouté à la demande du porteur le 2026-10-28, d'après soleil_32x32_v6.png).
+  // Pixels du soleil repris de l'image fournie (fond #2b2b2b rendu transparent) ; aucune partie ni couleur partagée
+  // avec les autres presets. Compilé en recette Atelier par « CertifBuddy.AvatarAssets compile ».
+  // Couches : [partie|@groupe, x, y, options…] ; options : flip, d50, d25, o:<couleur de contour>.
+  // idle/move : flottement vertical ; appear/disappear : pétales rouges et blancs ; think : « Wooo » ; celebrate : « Weee ».
+  "presetId": "preset-sun",
+  "documentId": "5f1e0a19-0b19-4c6e-9a7e-024000000001",
+  "palette": {
+    "O": "#121212",
+    "Y": "#c4a854",
+    "F": "#f0f0f0",
+    "E": "#375f8c",
+    "R": "#d7263d",
+    "r": "#8f1626",
+    "P": "#fff8f8",
+    "p": "#c9b0b8"
+  },
+  "parts": {
+    "sun": [
+      "...............YY...............",
+      "...............YY...............",
+      "...............YY...............",
+      "...........Y.Y.YY.Y.Y...........",
+      "..........YY.Y.YY.Y.YY..........",
+      "......Y.YY.YYOOOOOOYY.YY.Y......",
+      ".....YYY.YOOOFFFFFFOOOY.YYY.....",
+      "......YYYOOFFFFFFFFFFOOYYY......",
+      ".....Y.YOOFFFFFFFFFFFOOOY.Y.....",
+      ".....YYOOFFFFFFFFFFFFFFOOYY.....",
+      "....Y..OFFFFFFFFFFFFFFFFO..Y....",
+      "...YYYOFFOOOOOFFFFOOOOOFFOYYY...",
+      ".....YOFOOFFFOOFFOOFFFOOFOY.....",
+      "...YYOFOOFFFFFOOOOFFFFFOOFOYY...",
+      ".....OFOFFFFFFFOOFFFFFFFOFO.....",
+      "YYYYYOFOFOOOOFFOOFFOOOOFOFOYYYYY",
+      "YYYYYOOOFFFFFFFOOFFFFFFFOOOYYYYY",
+      ".....OOOFFEEFFFFFFFFEEFFOOO.....",
+      "...YYOOOFFEEFFOOOOFFEEFFOOOYY...",
+      ".....YOOOFEEFFFOOFFFEEFOOOY.....",
+      "...YYYOOOFEEFFFFFFFFEEFOOOYYY...",
+      "....Y..OOFFFFFFOOFFFFFFOO..Y....",
+      ".....YYOOOOFFFFOOFFFFOOOOYY.....",
+      ".....Y.YOOOOOOOOOOOOOOOOY.Y.....",
+      "......YYYOOOOOOOOOOOOOOYYY......",
+      ".....YYY.YOOOOOOOOOOOOY.YYY.....",
+      "......Y.YY.YYOOOOOOYY.YY.Y......",
+      "..........YY.Y.YY.Y.YY..........",
+      "...........Y.Y.YY.Y.Y...........",
+      "...............YY...............",
+      "...............YY...............",
+      "...............YY..............."
+    ],
+    "eyesUp": [
+      "EE",
+      "EE",
+      "FF",
+      "FF"
+    ],
+    "eyesClosed": [
+      "FFFF",
+      "FFFF",
+      "EEEE",
+      "FFFF"
+    ],
+    "eyesHappy": [
+      "FFFF",
+      "FEEF",
+      "EFFE",
+      "FFFF"
+    ],
+    "bubbleWide": [
+      ".OOOOOOOOOOOOOOOOOOO.",
+      "OPPPPPPPPPPPPPPPPPPPO",
+      "OPPPPPPPPPPPPPPPPPPPO",
+      "OPPPPPPPPPPPPPPPPPPPO",
+      "OPPPPPPPPPPPPPPPPPPPO",
+      "OPPPPPPPPPPPPPPPPPPPO",
+      "OPPPPPPPPPPPPPPPPPPPO",
+      "OPPPPPPPPPPPPPPPPPPPO",
+      ".OOOOOOOOOOOOOOOOOOO."
+    ],
+    "bubble": [
+      ".OOOOO.",
+      "OPPPPPO",
+      "OPPPPPO",
+      "OPPPPPO",
+      "OPPPPPO",
+      "OPPPPPO",
+      "OPPPPPO",
+      "OPPPPPO",
+      ".OOOOO."
+    ],
+    "bubbleDot": [
+      ".O.",
+      "OPO",
+      ".O."
+    ],
+    "textWeee": [
+      "R...R............",
+      "R...R..R...R...R.",
+      "R.R.R.RRR.RRR.RRR",
+      "R.R.R.R...R...R..",
+      ".R.R...RR..RR..RR"
+    ],
+    "textWooo": [
+      "R...R............",
+      "R...R.RRR.RRR.RRR",
+      "R.R.R.R.R.R.R.R.R",
+      "R.R.R.R.R.R.R.R.R",
+      ".R.R..RRR.RRR.RRR"
+    ],
+    "question": [
+      "RR.",
+      "..R",
+      ".R.",
+      "...",
+      ".R."
+    ],
+    "petalRed": [
+      ".RR",
+      "RRr",
+      "Rr."
+    ],
+    "petalRedLong": [
+      "RRR.",
+      ".rRR"
+    ],
+    "petalWhite": [
+      ".PP",
+      "PPp",
+      "Pp."
+    ],
+    "petalWhiteLong": [
+      "PPP.",
+      ".pPP"
+    ],
+    "zS": [
+      "PPPP",
+      "..P.",
+      ".P..",
+      "PPPP"
+    ],
+    "zL": [
+      "PPPPP",
+      "...P.",
+      "..P..",
+      ".P...",
+      "PPPPP"
+    ]
+  },
+  "groups": {},
+  "animations": {
+    "idle": [
+      [
+        ["sun", 0, 1]
+      ],
+      [
+        ["sun", 0, 0]
+      ],
+      [
+        ["sun", 0, -1]
+      ],
+      [
+        ["sun", 0, 0]
+      ]
+    ],
+    "move": [
+      [
+        ["sun", 0, 1]
+      ],
+      [
+        ["sun", 0, 0]
+      ],
+      [
+        ["sun", 0, -1]
+      ],
+      [
+        ["sun", 0, 0]
+      ]
+    ],
+    "appear": [
+      [
+        ["petalRed", 2, 3],
+        ["petalWhite", 27, 0, "flip"],
+        ["petalWhiteLong", 13, 4],
+        ["petalRedLong", 21, 8, "flip"],
+        ["petalWhite", 5, 12],
+        ["petalRed", 28, 13, "flip"],
+        ["petalRedLong", 11, 18],
+        ["petalWhiteLong", 23, 20, "flip"],
+        ["petalWhite", 3, 26],
+        ["petalRed", 16, 28],
+        ["petalRedLong", 26, 29]
+      ],
+      [
+        ["sun", 0, 0, "d25"],
+        ["eyesClosed", 9, 17, "d25"],
+        ["eyesClosed", 19, 17, "d25"],
+        ["petalRed", 1, 0],
+        ["petalWhite", 29, 1, "flip"],
+        ["petalRedLong", 10, 5],
+        ["petalWhiteLong", 19, 9, "flip"],
+        ["petalRed", 6, 15],
+        ["petalWhite", 24, 14],
+        ["petalRedLong", 13, 22],
+        ["petalWhite", 20, 27],
+        ["petalWhiteLong", 2, 29],
+        ["petalRed", 15, 13, "flip"]
+      ],
+      [
+        ["sun", 0, 0, "d50"],
+        ["eyesClosed", 9, 17, "d50"],
+        ["eyesClosed", 19, 17, "d50"],
+        ["petalRed", 3, 2],
+        ["petalWhite", 27, 3, "flip"],
+        ["petalRedLong", 12, 8],
+        ["petalWhite", 18, 20],
+        ["petalRed", 8, 15],
+        ["petalWhiteLong", 21, 13, "flip"],
+        ["petalWhiteLong", 1, 27],
+        ["petalRedLong", 26, 28, "flip"]
+      ],
+      [
+        ["sun", 0, 0],
+        ["petalRed", 5, 5],
+        ["petalWhite", 25, 6, "flip"],
+        ["petalWhiteLong", 4, 25],
+        ["petalRedLong", 24, 25, "flip"]
+      ]
+    ],
+    "disappear": [
+      [
+        ["sun", 0, 0],
+        ["eyesClosed", 9, 17],
+        ["eyesClosed", 19, 17],
+        ["petalRed", 5, 5],
+        ["petalWhite", 25, 6, "flip"],
+        ["petalWhiteLong", 4, 25],
+        ["petalRedLong", 24, 25, "flip"]
+      ],
+      [
+        ["sun", 0, 0, "d50"],
+        ["eyesClosed", 9, 17, "d50"],
+        ["eyesClosed", 19, 17, "d50"],
+        ["petalRed", 3, 2],
+        ["petalWhite", 27, 3, "flip"],
+        ["petalRedLong", 12, 8],
+        ["petalWhite", 18, 20],
+        ["petalRed", 8, 15],
+        ["petalWhiteLong", 21, 13, "flip"],
+        ["petalWhiteLong", 1, 27],
+        ["petalRedLong", 26, 28, "flip"]
+      ],
+      [
+        ["sun", 0, 0, "d25"],
+        ["eyesClosed", 9, 17, "d25"],
+        ["eyesClosed", 19, 17, "d25"],
+        ["petalRed", 1, 0],
+        ["petalWhite", 29, 1, "flip"],
+        ["petalRedLong", 10, 5],
+        ["petalWhiteLong", 19, 9, "flip"],
+        ["petalRed", 6, 15],
+        ["petalWhite", 24, 14],
+        ["petalRedLong", 13, 22],
+        ["petalWhite", 20, 27],
+        ["petalWhiteLong", 2, 29],
+        ["petalRed", 15, 13, "flip"]
+      ],
+      [
+        ["petalRed", 2, 3],
+        ["petalWhite", 27, 0, "flip"],
+        ["petalWhiteLong", 13, 4],
+        ["petalRedLong", 21, 8, "flip"],
+        ["petalWhite", 5, 12],
+        ["petalRed", 28, 13, "flip"],
+        ["petalRedLong", 11, 18],
+        ["petalWhiteLong", 23, 20, "flip"],
+        ["petalWhite", 3, 26],
+        ["petalRed", 16, 28],
+        ["petalRedLong", 26, 29]
+      ]
+    ],
+    "request": [
+      [
+        ["sun", 0, 1]
+      ],
+      [
+        ["sun", 0, -1],
+        ["eyesUp", 10, 16],
+        ["eyesUp", 20, 16]
+      ],
+      [
+        ["sun", 0, 0],
+        ["eyesUp", 10, 17],
+        ["eyesUp", 20, 17],
+        ["bubbleDot", 27, 5]
+      ],
+      [
+        ["sun", 0, 0],
+        ["eyesUp", 10, 17],
+        ["eyesUp", 20, 17],
+        ["bubble", 25, 0],
+        ["question", 27, 2]
+      ]
+    ],
+    "think": [
+      [
+        ["sun", 0, 2],
+        ["bubbleWide", 5, 0],
+        ["textWooo", 7, 2]
+      ],
+      [
+        ["sun", 0, 2],
+        ["eyesUp", 10, 19],
+        ["eyesUp", 20, 19],
+        ["bubbleWide", 5, 0],
+        ["textWooo", 7, 2]
+      ],
+      [
+        ["sun", 0, 2],
+        ["eyesClosed", 9, 19],
+        ["eyesClosed", 19, 19],
+        ["bubbleWide", 5, 0],
+        ["textWooo", 7, 2]
+      ],
+      [
+        ["sun", 0, 2],
+        ["eyesUp", 10, 19],
+        ["eyesUp", 20, 19],
+        ["bubbleWide", 5, 0],
+        ["textWooo", 7, 2]
+      ]
+    ],
+    "celebrate": [
+      [
+        ["sun", 0, 3],
+        ["eyesHappy", 9, 20],
+        ["eyesHappy", 19, 20],
+        ["bubbleWide", 5, 0],
+        ["textWeee", 7, 2]
+      ],
+      [
+        ["sun", 0, 1],
+        ["eyesHappy", 9, 18],
+        ["eyesHappy", 19, 18],
+        ["bubbleWide", 5, 0],
+        ["textWeee", 7, 2],
+        ["petalRed", 2, 26],
+        ["petalWhite", 28, 25, "flip"]
+      ],
+      [
+        ["sun", 0, 0],
+        ["eyesHappy", 9, 17],
+        ["eyesHappy", 19, 17],
+        ["bubbleWide", 5, 0],
+        ["textWeee", 7, 2],
+        ["petalWhite", 1, 21],
+        ["petalRedLong", 27, 20, "flip"],
+        ["petalRed", 5, 29],
+        ["petalWhiteLong", 24, 29]
+      ],
+      [
+        ["sun", 0, 1],
+        ["eyesHappy", 9, 18],
+        ["eyesHappy", 19, 18],
+        ["bubbleWide", 5, 0],
+        ["textWeee", 7, 2],
+        ["petalRedLong", 0, 17],
+        ["petalWhite", 29, 16, "flip"],
+        ["petalWhite", 4, 25],
+        ["petalRed", 26, 26, "flip"]
+      ],
+      [
+        ["sun", 0, 2],
+        ["eyesHappy", 9, 19],
+        ["eyesHappy", 19, 19],
+        ["bubbleWide", 5, 0],
+        ["textWeee", 7, 2],
+        ["petalRed", 1, 22],
+        ["petalWhiteLong", 27, 21, "flip"],
+        ["petalWhite", 7, 30],
+        ["petalRedLong", 22, 30]
+      ]
+    ],
+    "sleep": [
+      [
+        ["sun", 0, 0],
+        ["eyesClosed", 9, 17],
+        ["eyesClosed", 19, 17],
+        ["zS", 1, 4, "o:O"]
+      ],
+      [
+        ["sun", 0, 0],
+        ["eyesClosed", 9, 17],
+        ["eyesClosed", 19, 17],
+        ["zS", 2, 1, "o:O"]
+      ],
+      [
+        ["sun", 0, 1],
+        ["eyesClosed", 9, 18],
+        ["eyesClosed", 19, 18],
+        ["zL", 1, 0, "o:O"],
+        ["zS", 1, 7, "o:O"]
+      ],
+      [
+        ["sun", 0, 1],
+        ["eyesClosed", 9, 18],
+        ["eyesClosed", 19, 18],
+        ["zL", 1, 0, "o:O"]
+      ]
+    ]
+  }
+}

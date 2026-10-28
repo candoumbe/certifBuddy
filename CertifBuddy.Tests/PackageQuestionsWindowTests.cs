@@ -34,8 +34,25 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Store.CreatePackage(first.Package, first.Cards, first.Package.CreatedAt);
             Store.CreatePackage(second.Package, second.Cards, second.Package.CreatedAt);
             Store.SaveSettings(Store.GetSettings() with { ActivePackageId = first.Package.Id });
-            main = new MainWindow(new AssistantSession(), Store, () => false);
+            Uri? openedExternalLink = null;
+            main = new MainWindow(new AssistantSession(), Store, () => false,
+                openExternalLink: uri => openedExternalLink = uri);
             main.Show();
+            var resources = Control<Button>(main, "NavigationOtherResourcesButton");
+            var navigation = Assert.IsInstanceOfType<StackPanel>(resources.Parent);
+            var avatarIndex = navigation.Children.IndexOf(Control<Button>(main, "NavigationAvatarButton"));
+            Assert.AreSame(resources, navigation.Children[avatarIndex + 1]);
+            Assert.AreEqual("Autres ressources — redirection externe",
+                System.Windows.Automation.AutomationProperties.GetName(resources));
+            Assert.AreEqual("\uE8A7", Control<TextBlock>(main, "OtherResourcesExternalLinkIcon").Text);
+            Assert.AreEqual("Ouvre le wiki Certifications Azure DevOps dans votre navigateur par défaut.",
+                resources.ToolTip);
+            Control<Button>(main, "NavigationAvatarButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            resources.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(
+                "https://dev.azure.com/exakis-lyn-log-net/Exakis%20-%20Collectif%20Industrialisation%20et%20Amelioration/_wiki/wikis/Exakis%20-%20CIA%20Wiki/53/Certifications",
+                openedExternalLink?.AbsoluteUri);
+            Assert.AreEqual(Visibility.Visible, Control<FrameworkElement>(main, "AvatarPageContent").Visibility);
             var multiPackagePrompt = new ReviewPromptWindow(second.Cards[0], Store, second.Package.Name);
             var singlePackagePrompt = new ReviewPromptWindow(first.Cards[0], Store);
             try
@@ -91,9 +108,17 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Assert.IsTrue(RowControl<Button>(packages, firstIndex, "SetActivePackageButton").IsEnabled);
             Assert.AreEqual("Gérer les cartes du paquet", manage.ToolTip);
             Assert.AreEqual("Cartes", manage.Content);
+            Assert.AreEqual(
+                $"Dernière modification : {second.Package.UpdatedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))}",
+                RowControl<TextBlock>(packages, selectedIndex, "PackageLastModifiedText").Text);
+            var export = RowControl<Button>(packages, selectedIndex, "ExportPackageButton");
+            Assert.IsTrue(export.IsEnabled);
+            Assert.AreEqual("Exporter le paquet JSON", export.ToolTip);
+            Assert.AreEqual("Exporter le paquet JSON",
+                System.Windows.Automation.AutomationProperties.GetName(export));
             var actions = RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions");
             CollectionAssert.AreEqual(
-                new[] { "SetActivePackageButton", "ManageQuestionsButton", "RenamePackageButton", "DeletePackageButton" },
+                new[] { "SetActivePackageButton", "ManageQuestionsButton", "ExportPackageButton", "RenamePackageButton", "DeletePackageButton" },
                 actions.Children.OfType<Button>().Select(button => button.Name).ToArray());
             Control<Button>(main, "NavigationHomeButton").Focus();
             Assert.AreEqual(Visibility.Hidden, RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions").Visibility);

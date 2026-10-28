@@ -22,4 +22,8 @@
         <ProjectReference Include="..\CertifBuddy.Desktop\CertifBuddy.Desktop.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <Content Include="..\assets\default-packages\*.json" Link="Assets\DefaultPackages\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
 </Project>

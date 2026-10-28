@@ -21,7 +21,7 @@ recette Atelier (.recipe, JSONL versionné)
 | Normalisation, vérification, comparaison et rendu WPF | [CertifBuddy.AvatarAssets/](CertifBuddy.AvatarAssets/)                     |
 | Régénération complète hors réseau                     | [regenerate-spike.ps1](regenerate-spike.ps1)                               |
 | Exports versionnés du démonstrateur                   | [../../assets/avatar-spike/owl-demo/](../../assets/avatar-spike/owl-demo/) |
-| Kits de poses des trois presets livrés                | [presets/](presets/)                                                       |
+| Kits de poses des presets livrés                      | [presets/](presets/)                                                       |
 | Recettes Atelier compilées des presets                | [atelier/preset-*.recipe](atelier/)                                        |
 | Régénération des presets livrés                       | [regenerate-presets.ps1](regenerate-presets.ps1)                           |
 | Exports livrés et inventaire                          | [../../assets/avatars/](../../assets/avatars/README.md)                    |

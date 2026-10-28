@@ -1,5 +1,6 @@
 using System.Text.Json;
 using CertifBuddy.Core;
+using Microsoft.Data.Sqlite;
 
 namespace CertifBuddy.Infrastructure;
 
@@ -12,79 +13,69 @@ public sealed partial class LocalStore
     {
         ArgumentNullException.ThrowIfNull(package);
         ArgumentNullException.ThrowIfNull(cards);
-        ValidateUuidV4(package.Id, nameof(package));
+        var records = new PackageImportRecords(package, cards.ToArray(), importedAt);
+        ValidatePackage(package, records.Cards, nameof(package), nameof(cards));
+        CreatePackagesCore([records]);
+    }
+
+    public void CreatePackages(IReadOnlyCollection<PackageImportRecords> packages)
+    {
+        ArgumentNullException.ThrowIfNull(packages);
+        if (packages.Count == 0)
+        {
+            throw new ArgumentException("Au moins un paquet est requis.", nameof(packages));
+        }
+
+        foreach (var records in packages)
+        {
+            ArgumentNullException.ThrowIfNull(records);
+            ArgumentNullException.ThrowIfNull(records.Package);
+            ArgumentNullException.ThrowIfNull(records.Cards);
+            ValidatePackage(records.Package, records.Cards, nameof(packages), nameof(packages));
+        }
+
+        CreatePackagesCore(packages);
+    }
+
+    private static void ValidatePackage(
+        PackageRecord package,
+        IReadOnlyCollection<CardRecord> cards,
+        string packageParameterName,
+        string cardsParameterName)
+    {
+        ValidateUuidV4(package.Id, packageParameterName);
         if (cards.Count is < 1 or > MaximumCardsPerPackage)
         {
             throw new ArgumentOutOfRangeException(
-                nameof(cards),
+                cardsParameterName,
                 $"Un paquet doit contenir entre 1 et {MaximumCardsPerPackage} cartes.");
         }
 
         foreach (var card in cards)
         {
             ArgumentNullException.ThrowIfNull(card);
-            ValidateUuidV4(card.Id, nameof(cards));
+            ValidateUuidV4(card.Id, cardsParameterName);
             if (!string.Equals(card.PackageId, package.Id, StringComparison.Ordinal))
             {
                 throw new ArgumentException(
                     "Toutes les cartes doivent appartenir au paquet créé.",
-                    nameof(cards));
+                    cardsParameterName);
             }
 
             ArgumentNullException.ThrowIfNull(card.Tags);
         }
+    }
 
-        InConnection((connection) =>
+    private void CreatePackagesCore(IReadOnlyCollection<PackageImportRecords> packages)
+    {
+        InConnection(connection =>
         {
             using var transaction = connection.BeginTransaction();
             try
             {
-                Execute(connection, transaction, """
-                    INSERT INTO packages (id, name, created_at, updated_at)
-                    VALUES ($id, $name, $created_at, $updated_at);
-                    """,
-                    ("$id", package.Id),
-                    ("$name", package.Name),
-                    ("$created_at", FormatDate(package.CreatedAt)),
-                    ("$updated_at", FormatDate(package.UpdatedAt)));
-
-                foreach (var card in cards)
+                foreach (var records in packages)
                 {
-                    Execute(connection, transaction, """
-                        INSERT INTO cards (
-                            id, package_id, position, question, answer,
-                            explanation, language, created_at
-                        ) VALUES (
-                            $id, $package_id, $position, $question, $answer,
-                            $explanation, $language, $created_at
-                        );
-                        """,
-                        ("$id", card.Id),
-                        ("$package_id", card.PackageId),
-                        ("$position", card.Position),
-                        ("$question", card.Question),
-                        ("$answer", card.Answer),
-                        ("$explanation", card.Explanation),
-                        ("$language", card.Language),
-                        ("$created_at", FormatDate(card.CreatedAt)));
-
-                    Execute(connection, transaction, """
-                        INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
-                        VALUES ($card_id, 0, $due_at, NULL);
-                        """,
-                        ("$card_id", card.Id),
-                        ("$due_at", FormatDate(importedAt)));
-
-                    for (var position = 0; position < card.Tags.Count; position++)
-                    {
-                        Execute(connection, transaction, """
-                            INSERT INTO card_tags (card_id, tag, position)
-                            VALUES ($card_id, $tag, $position);
-                            """,
-                            ("$card_id", card.Id),
-                            ("$tag", card.Tags[position]),
-                            ("$position", position));
-                    }
+                    InsertPackage(connection, transaction, records);
                 }
 
                 transaction.Commit();
@@ -97,6 +88,61 @@ public sealed partial class LocalStore
 
             return true;
         });
+    }
+
+    private static void InsertPackage(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        PackageImportRecords records)
+    {
+        var package = records.Package;
+        Execute(connection, transaction, """
+            INSERT INTO packages (id, name, created_at, updated_at)
+            VALUES ($id, $name, $created_at, $updated_at);
+            """,
+            ("$id", package.Id),
+            ("$name", package.Name),
+            ("$created_at", FormatDate(package.CreatedAt)),
+            ("$updated_at", FormatDate(package.UpdatedAt)));
+
+        foreach (var card in records.Cards)
+        {
+            Execute(connection, transaction, """
+                INSERT INTO cards (
+                    id, package_id, position, question, answer,
+                    explanation, language, created_at
+                ) VALUES (
+                    $id, $package_id, $position, $question, $answer,
+                    $explanation, $language, $created_at
+                );
+                """,
+                ("$id", card.Id),
+                ("$package_id", card.PackageId),
+                ("$position", card.Position),
+                ("$question", card.Question),
+                ("$answer", card.Answer),
+                ("$explanation", card.Explanation),
+                ("$language", card.Language),
+                ("$created_at", FormatDate(card.CreatedAt)));
+
+            Execute(connection, transaction, """
+                INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
+                VALUES ($card_id, 0, $due_at, NULL);
+                """,
+                ("$card_id", card.Id),
+                ("$due_at", FormatDate(records.ImportedAt)));
+
+            for (var position = 0; position < card.Tags.Count; position++)
+            {
+                Execute(connection, transaction, """
+                    INSERT INTO card_tags (card_id, tag, position)
+                    VALUES ($card_id, $tag, $position);
+                    """,
+                    ("$card_id", card.Id),
+                    ("$tag", card.Tags[position]),
+                    ("$position", position));
+            }
+        }
     }
 
     public IReadOnlyList<PackageRecord> GetPackages()

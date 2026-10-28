@@ -132,6 +132,11 @@ public sealed partial class LocalStore
                     ("$card_id", cardId),
                     ("$due_at", FormatDate(createdAt)));
                 InsertCardTags(connection, transaction, cardId, normalizedContent.Tags);
+                Execute(connection, transaction, """
+                    UPDATE packages SET updated_at = $updated_at WHERE id = $package_id;
+                    """,
+                    ("$updated_at", FormatDate(createdAt)),
+                    ("$package_id", packageId));
                 transaction.Commit();
 
                 return new CardRecord(
@@ -188,6 +193,12 @@ public sealed partial class LocalStore
                     "DELETE FROM card_tags WHERE card_id = $card_id;",
                     ("$card_id", cardId));
                 InsertCardTags(connection, transaction, cardId, normalizedContent.Tags);
+                Execute(connection, transaction, """
+                    UPDATE packages SET updated_at = $updated_at
+                    WHERE id = (SELECT package_id FROM cards WHERE id = $card_id);
+                    """,
+                    ("$updated_at", FormatDate(DateTimeOffset.UtcNow)),
+                    ("$card_id", cardId));
                 transaction.Commit();
                 return true;
             }
@@ -214,6 +225,14 @@ public sealed partial class LocalStore
                     "DELETE FROM cards WHERE id = $card_id AND package_id = $package_id;",
                     ("$card_id", cardId),
                     ("$package_id", packageId)) > 0;
+                if (deleted)
+                {
+                    Execute(connection, transaction, """
+                        UPDATE packages SET updated_at = $updated_at WHERE id = $package_id;
+                        """,
+                        ("$updated_at", FormatDate(DateTimeOffset.UtcNow)),
+                        ("$package_id", packageId));
+                }
                 transaction.Commit();
                 return deleted;
             }

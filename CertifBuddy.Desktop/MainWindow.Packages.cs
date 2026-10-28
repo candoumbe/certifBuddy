@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -195,6 +196,83 @@ public partial class MainWindow
         }
     }
 
+    private async void ExportPackage_Click(object sender, RoutedEventArgs e)
+    {
+        if (PackageFromAction(sender) is not { } selectedPackage)
+        {
+            return;
+        }
+
+        var fileDialog = new SaveFileDialog
+        {
+            Title = Text("PackageExportSaveTitle"),
+            Filter = Text("ImportFileFilter"),
+            DefaultExt = ".json",
+            FileName = $"certif-buddy-{string.Join("_", selectedPackage.Package.Name.Split(Path.GetInvalidFileNameChars()))}.json",
+            AddExtension = true,
+            OverwritePrompt = true,
+            ValidateNames = true
+        };
+        if (fileDialog.ShowDialog(this) != true)
+        {
+            return;
+        }
+
+        var button = sender as Button;
+        try
+        {
+            if (button is not null)
+            {
+                button.IsEnabled = false;
+            }
+
+            var package = _localStore.GetPackage(selectedPackage.Package.Id);
+            if (package is null)
+            {
+                MessageBox.Show(this, Text("PackageMissing"), Text("PackageExportFailedTitle"),
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                RefreshPackageList();
+                return;
+            }
+
+            var json = PackageExportSerializer.Serialize(package, _localStore.GetCards(package.Id));
+            await File.WriteAllBytesAsync(fileDialog.FileName, json);
+            MessageBox.Show(
+                this,
+                UiText.Format("PackageExportSavedMessage", _uiLanguage, Environment.NewLine, fileDialog.FileName),
+                Text("PackageExportSavedTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("PackageNotExported", exception);
+        }
+        catch (Exception exception) when (exception is IOException
+            or UnauthorizedAccessException
+            or ArgumentException
+            or System.Security.SecurityException
+            or PackageImportException)
+        {
+            var detail = exception is PackageImportException
+                ? UiText.TranslateImportError(exception.Message, _uiLanguage)
+                : exception.Message;
+            MessageBox.Show(
+                this,
+                UiText.Format("PackageExportFailedMessage", _uiLanguage, detail),
+                Text("PackageExportFailedTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+        finally
+        {
+            if (button is not null)
+            {
+                button.IsEnabled = true;
+            }
+        }
+    }
+
     private void RenamePackage_Click(object sender, RoutedEventArgs e)
     {
         if (PackageFromAction(sender) is not { } selectedPackage)
@@ -383,6 +461,8 @@ public partial class MainWindow
                     var isSelectedForReview = _reviewPackageIds.Contains(summary.Package.Id);
                     return new PackageListItem(
                         summary,
+                        UiText.Format("PackageLastModified", _uiLanguage,
+                            summary.Package.UpdatedAt.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)),
                         isSelectedForReview ? Text("ReviewPackageSelected") : string.Empty,
                         isSelectedForReview ? "\uE73E" : "\uE710",
                         Text(isSelectedForReview
@@ -500,6 +580,7 @@ public partial class MainWindow
 
     private sealed record PackageListItem(
         PackageSummary Summary,
+        string LastModifiedLabel,
         string ReviewPackageLabel,
         string ReviewPackageGlyph,
         string ReviewActionLabel,

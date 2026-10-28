@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 11;
+    public const int CurrentSchemaVersion = 13;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -168,6 +168,14 @@ public sealed class LocalDatabase
                     case 10:
                         ApplyUiThemeMigration(connection, transaction);
                         version = 11;
+                        break;
+                    case 11:
+                        ApplySunAvatarPresetMigration(connection, transaction);
+                        version = 12;
+                        break;
+                    case 12:
+                        ApplyAnimalAvatarPresetsMigration(connection, transaction);
+                        version = 13;
                         break;
                     default:
                         throw new InvalidOperationException(
@@ -389,6 +397,92 @@ public sealed class LocalDatabase
             ALTER TABLE app_settings
             ADD COLUMN ui_theme TEXT NOT NULL DEFAULT 'system'
                 CHECK (ui_theme IN ('system', 'light', 'dark'));
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    // SQLite cannot alter a CHECK constraint, so the singleton settings table is rebuilt
+    // to accept new avatar presets without changing any stored value.
+    private static void ApplySunAvatarPresetMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction) =>
+        RebuildSettingsForAvatarPresets(
+            connection,
+            transaction,
+            "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun'");
+
+    private static void ApplyAnimalAvatarPresetsMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction) =>
+        RebuildSettingsForAvatarPresets(
+            connection,
+            transaction,
+            "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda'");
+
+    private static void RebuildSettingsForAvatarPresets(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string allowedPresetIds)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = $$"""
+            CREATE TABLE app_settings_rebuilt (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                active_package_id TEXT REFERENCES packages(id) ON DELETE SET NULL,
+                interval_seconds INTEGER NOT NULL DEFAULT 600
+                    CHECK (interval_seconds BETWEEN 60 AND 2147483640),
+                assistant_enabled INTEGER NOT NULL DEFAULT 0
+                    CHECK (assistant_enabled IN (0, 1)),
+                ui_language TEXT NOT NULL DEFAULT 'fr'
+                    CHECK (ui_language IN ('fr', 'en')),
+                monitor_device_id TEXT,
+                position_x REAL CHECK (position_x IS NULL OR position_x BETWEEN 0 AND 1),
+                position_y REAL CHECK (position_y IS NULL OR position_y BETWEEN 0 AND 1),
+                questions_per_series INTEGER NOT NULL DEFAULT 1
+                    CHECK (questions_per_series >= 1),
+                avatar_preset_id TEXT NOT NULL DEFAULT 'preset-owl'
+                    CHECK (avatar_preset_id IN ({{allowedPresetIds}})),
+                companion_wandering_enabled INTEGER NOT NULL DEFAULT 0
+                    CHECK (companion_wandering_enabled IN (0, 1)),
+                use_fixed_schedule INTEGER NOT NULL DEFAULT 0
+                    CHECK (use_fixed_schedule IN (0, 1)),
+                daily_review_slots TEXT,
+                pause_during_teams_meetings INTEGER NOT NULL DEFAULT 1
+                    CHECK (pause_during_teams_meetings IN (0, 1)),
+                review_snooze_minutes INTEGER NOT NULL DEFAULT 5
+                    CHECK (review_snooze_minutes BETWEEN 1 AND 120),
+                review_package_ids TEXT,
+                launch_at_startup INTEGER NOT NULL DEFAULT 1
+                    CHECK (launch_at_startup IN (0, 1)),
+                ui_theme TEXT NOT NULL DEFAULT 'system'
+                    CHECK (ui_theme IN ('system', 'light', 'dark'))
+            );
+
+            INSERT INTO app_settings_rebuilt (
+                id, active_package_id, interval_seconds, assistant_enabled, ui_language,
+                monitor_device_id, position_x, position_y, questions_per_series,
+                avatar_preset_id, companion_wandering_enabled, use_fixed_schedule,
+                daily_review_slots, pause_during_teams_meetings, review_snooze_minutes,
+                review_package_ids, launch_at_startup, ui_theme
+            )
+            SELECT
+                id, active_package_id, interval_seconds, assistant_enabled, ui_language,
+                monitor_device_id, position_x, position_y, questions_per_series,
+                avatar_preset_id, companion_wandering_enabled, use_fixed_schedule,
+                daily_review_slots, pause_during_teams_meetings, review_snooze_minutes,
+                review_package_ids, launch_at_startup, ui_theme
+            FROM app_settings;
+
+            DROP TRIGGER prevent_app_settings_deletion;
+            DROP TABLE app_settings;
+            ALTER TABLE app_settings_rebuilt RENAME TO app_settings;
+
+            CREATE TRIGGER prevent_app_settings_deletion
+            BEFORE DELETE ON app_settings
+            BEGIN
+                SELECT RAISE(ABORT, 'app_settings is a required singleton row');
+            END;
             """;
         command.ExecuteNonQuery();
     }

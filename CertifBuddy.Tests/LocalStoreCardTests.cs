@@ -45,6 +45,7 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
         var reopenedStore = new LocalStore(new LocalDatabase(DatabaseFilePath));
         var persisted = reopenedStore.GetCards(package.Id).Single(card => card.Id == created.Id);
         Assert.AreEqual(created.Id, persisted.Id);
+        Assert.AreEqual(createdAt, reopenedStore.GetPackage(package.Id)!.UpdatedAt);
         Assert.AreEqual(created.PackageId, persisted.PackageId);
         Assert.AreEqual(created.Position, persisted.Position);
         Assert.AreEqual(created.Question, persisted.Question);
@@ -76,6 +77,7 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
             Utc(2026, 10, 20, 10)));
 
         Assert.HasCount(1, Store.GetCards(package.Id));
+        Assert.AreEqual(package.UpdatedAt, Store.GetPackage(package.Id)!.UpdatedAt);
         Assert.AreEqual(0, QueryInt32(
             "SELECT COUNT(*) FROM cards WHERE question = 'New question';"));
         Assert.AreEqual(0, QueryInt32(
@@ -94,6 +96,7 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
         var originalCard = Store.GetCards(package.Id).Single();
         var originalState = Store.GetReviewState(originalCard.Id);
         var originalEvents = Store.GetReviewEvents(package.Id);
+        var beforeUpdate = DateTimeOffset.UtcNow;
 
         Assert.IsTrue(Store.UpdateCard(
             originalCard.Id,
@@ -105,6 +108,8 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
                 ["updated", "new"])));
 
         var reopenedStore = new LocalStore(new LocalDatabase(DatabaseFilePath));
+        Assert.IsInRange(beforeUpdate, DateTimeOffset.UtcNow,
+            reopenedStore.GetPackage(package.Id)!.UpdatedAt);
         var updated = reopenedStore.GetCards(package.Id).Single();
         Assert.AreEqual(originalCard.Id, updated.Id);
         Assert.AreEqual(originalCard.PackageId, updated.PackageId);
@@ -145,6 +150,7 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
             new CardContent("Unsaved question", "Unsaved answer", null, null, ["rejected"])));
 
         var unchanged = Store.GetCards(package.Id).Single();
+        Assert.AreEqual(package.UpdatedAt, Store.GetPackage(package.Id)!.UpdatedAt);
         Assert.AreEqual(originalCard.Id, unchanged.Id);
         Assert.AreEqual(originalCard.Question, unchanged.Question);
         Assert.AreEqual(originalCard.Answer, unchanged.Answer);
@@ -214,9 +220,12 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
         var otherReview = Store.StartReview(otherCards[0].Id, Utc(2026, 10, 19, 12));
         Store.CompleteReview(otherReview.Id, Utc(2026, 10, 19, 12, 1), ReviewOutcome.Easy);
 
+        var beforeDeletion = DateTimeOffset.UtcNow;
         Assert.IsTrue(Store.DeleteCard(package.Id, cards[0].Id));
 
-        Assert.AreEqual(package, Store.GetPackage(package.Id));
+        var modifiedPackage = Store.GetPackage(package.Id)!;
+        Assert.IsInRange(beforeDeletion, DateTimeOffset.UtcNow, modifiedPackage.UpdatedAt);
+        Assert.AreEqual(package with { UpdatedAt = modifiedPackage.UpdatedAt }, modifiedPackage);
         Assert.AreEqual(otherPackage, Store.GetPackage(otherPackage.Id));
         Assert.HasCount(1, Store.GetCards(package.Id));
         Assert.AreEqual(cards[1].Id, Store.GetCards(package.Id).Single().Id);
@@ -254,7 +263,9 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
 
         Assert.IsTrue(Store.DeleteCard(package.Id, cards[0].Id));
 
-        Assert.AreEqual(package, Store.GetPackage(package.Id));
+        var modifiedPackage = Store.GetPackage(package.Id)!;
+        Assert.IsGreaterThan(package.UpdatedAt, modifiedPackage.UpdatedAt);
+        Assert.AreEqual(package with { UpdatedAt = modifiedPackage.UpdatedAt }, modifiedPackage);
         Assert.IsEmpty(Store.GetCards(package.Id));
         Assert.IsEmpty(Store.GetReviewEvents(package.Id));
         Assert.IsNull(Store.GetReviewState(cards[0].Id));

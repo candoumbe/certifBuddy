@@ -379,6 +379,79 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    [DataRow(11, "'preset-owl', 'preset-fox', 'preset-axolotl'", "preset-sun")]
+    [DataRow(12, "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun'", "preset-panda")]
+    public void Initialize_MigratesAvatarPresetConstraintToAcceptNewPresetsWithoutChangingPreferences(
+        int fromVersion,
+        string formerlyAllowedPresets,
+        string newPresetId)
+    {
+        ExecuteSql($$"""
+            DROP TRIGGER prevent_app_settings_deletion;
+            DROP TABLE app_settings;
+            CREATE TABLE app_settings (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                active_package_id TEXT REFERENCES packages(id) ON DELETE SET NULL,
+                interval_seconds INTEGER NOT NULL DEFAULT 600,
+                assistant_enabled INTEGER NOT NULL DEFAULT 0,
+                ui_language TEXT NOT NULL DEFAULT 'fr',
+                monitor_device_id TEXT,
+                position_x REAL,
+                position_y REAL,
+                questions_per_series INTEGER NOT NULL DEFAULT 1,
+                avatar_preset_id TEXT NOT NULL DEFAULT 'preset-owl'
+                    CHECK (avatar_preset_id IN ({{formerlyAllowedPresets}})),
+                companion_wandering_enabled INTEGER NOT NULL DEFAULT 0,
+                use_fixed_schedule INTEGER NOT NULL DEFAULT 0,
+                daily_review_slots TEXT,
+                pause_during_teams_meetings INTEGER NOT NULL DEFAULT 1,
+                review_snooze_minutes INTEGER NOT NULL DEFAULT 5,
+                review_package_ids TEXT,
+                launch_at_startup INTEGER NOT NULL DEFAULT 1,
+                ui_theme TEXT NOT NULL DEFAULT 'system'
+            );
+            INSERT INTO app_settings (
+                id, interval_seconds, ui_language, avatar_preset_id, review_snooze_minutes,
+                launch_at_startup, ui_theme
+            ) VALUES (1, 1200, 'en', 'preset-axolotl', 15, 0, 'dark');
+            CREATE TRIGGER prevent_app_settings_deletion
+            BEFORE DELETE ON app_settings
+            BEGIN
+                SELECT RAISE(ABORT, 'app_settings is a required singleton row');
+            END;
+            PRAGMA user_version = {{fromVersion}};
+            """);
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql($"UPDATE app_settings SET avatar_preset_id = '{newPresetId}';"));
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var store = new LocalStore(database);
+
+        var expected = AppSettings.Default with
+        {
+            IntervalSeconds = 1200,
+            UiLanguage = "en",
+            AvatarPresetId = AvatarStoryboard.AxolotlPresetId,
+            ReviewSnoozeMinutes = 15,
+            LaunchAtStartup = false,
+            UiTheme = ThemePreference.Dark
+        };
+        Assert.AreEqual(expected, store.GetSettings());
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+
+        foreach (var presetId in AvatarStoryboard.PresetIds)
+        {
+            store.SaveSettings(expected with { AvatarPresetId = presetId });
+            Assert.AreEqual(presetId, store.GetSettings().AvatarPresetId);
+        }
+
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET avatar_preset_id = 'preset-unknown';"));
+        Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("DELETE FROM app_settings;"));
+    }
+
+    [TestMethod]
     public void LocalDataPath_UsesTheCurrentUsersLocalApplicationDataFolder()
     {
         var expected = Path.Combine(

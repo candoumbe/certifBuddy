@@ -6,6 +6,15 @@ namespace CertifBuddy.Tests;
 public sealed class UiTextTests
 {
     [TestMethod]
+    public void PackageLastModified_IsLocalizedInBothLanguages()
+    {
+        Assert.AreEqual("Dernière modification : 27/10/2026 17:20",
+            UiText.Format("PackageLastModified", "fr", "27/10/2026 17:20"));
+        Assert.AreEqual("Last modified: 10/27/2026 5:20 PM",
+            UiText.Format("PackageLastModified", "en", "10/27/2026 5:20 PM"));
+    }
+
+    [TestMethod]
     public void Get_EveryCatalogEntryHasFrenchAndEnglishText()
     {
         foreach (var key in UiText.Keys)
@@ -58,6 +67,36 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void Get_WithEsquieApplied_UsesEsquieWordingForReviewAndPauseActions()
+    {
+        var esquie = AvatarStoryboard.SunPresetId;
+        Assert.AreEqual("Esquie", UiText.Get("AvatarSunName", "fr"));
+        Assert.AreEqual("Esquie", UiText.Get("AvatarSunName", "en"));
+        Assert.AreEqual("Wooo", UiText.Get("ReviewAgain", "fr", esquie));
+        Assert.AreEqual("Whooo-Wheee", UiText.Get("ReviewHard", "fr", esquie));
+        Assert.AreEqual("Wheee-Whooo", UiText.Get("ReviewGood", "fr", esquie));
+        Assert.AreEqual("Wheee", UiText.Get("ReviewEasy", "fr", esquie));
+        Assert.AreEqual("Perfectionner l’art de la sieste", UiText.Get("PauseAssistant", "fr", esquie));
+        Assert.AreEqual("Réveiller Esquie", UiText.Get("ResumeAssistant", "fr", esquie));
+        Assert.AreEqual("Wake Esquie", UiText.Get("ResumeAssistant", "en", esquie));
+        Assert.AreEqual("Gérer les paquets", UiText.Get("HomeManagePackages", "fr", esquie));
+    }
+
+    [TestMethod]
+    [DataRow(null)]
+    [DataRow("preset-owl")]
+    [DataRow("preset-cat")]
+    public void Get_WithOtherAvatar_KeepsDefaultWording(string? presetId)
+    {
+        Assert.AreEqual("À revoir", UiText.Get("ReviewAgain", "fr", presetId));
+        Assert.AreEqual("Difficile", UiText.Get("ReviewHard", "fr", presetId));
+        Assert.AreEqual("Correct", UiText.Get("ReviewGood", "fr", presetId));
+        Assert.AreEqual("Facile", UiText.Get("ReviewEasy", "fr", presetId));
+        Assert.AreEqual("Mettre en pause", UiText.Get("PauseAssistant", "fr", presetId));
+        Assert.AreEqual("Reprendre l’assistant", UiText.Get("ResumeAssistant", "fr", presetId));
+    }
+
+    [TestMethod]
     public void Get_RejectsUnsupportedLanguages()
     {
         var exception = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
@@ -84,6 +123,7 @@ public sealed class UiTextTests
             "NavigationPackages",
             "NavigationStatistics",
             "NavigationAvatar",
+            "NavigationOtherResources",
             "NavigationOptions"
         };
 

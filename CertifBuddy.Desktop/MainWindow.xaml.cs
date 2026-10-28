@@ -31,13 +31,16 @@ public partial class MainWindow : Window
 
     /// <param name="startupRegistration">Windows startup entry; <see langword="null"/> leaves the registry untouched.</param>
     /// <param name="createTrayIcon">Whether to add the notification area icon.</param>
+    /// <param name="openExternalLink">Optional browser launcher for external navigation.</param>
     internal MainWindow(
         AssistantSession assistantSession,
         LocalStore localStore,
         Func<bool> detectTeamsMeeting,
         StartupRegistration? startupRegistration = null,
-        bool createTrayIcon = false)
+        bool createTrayIcon = false,
+        Action<Uri>? openExternalLink = null)
     {
+        _openExternalLink = openExternalLink ?? OpenExternalLink;
         _detectTeamsMeeting = detectTeamsMeeting ?? throw new ArgumentNullException(nameof(detectTeamsMeeting));
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
@@ -68,6 +71,7 @@ public partial class MainWindow : Window
         _companionWindow.WanderingToggleRequested += CompanionWindow_WanderingToggleRequested;
         _characterStateMachine.StateChanged += _companionWindow.SetCharacterState;
         _avatarLoadError = LoadCompanionAvatar(_activeAvatarPresetId);
+        UiResources.SetAvatarPreset(_avatarLoadError is null ? _activeAvatarPresetId : null);
         InitializeAvatarPresetOptions();
         if (createTrayIcon)
         {
@@ -167,5 +171,5 @@ public partial class MainWindow : Window
         }
     }
 
-    private string Text(string key) => UiText.Get(key, _uiLanguage);
+    private string Text(string key) => UiText.Get(key, _uiLanguage, UiResources.CurrentAvatarPresetId);
 }

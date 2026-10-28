@@ -3,7 +3,7 @@ using CertifBuddy.Core;
 
 namespace CertifBuddy.Tests;
 
-/// <summary>Production checks of the three delivered presets (BETA-US-021, BETA-US-022, BETA-US-023).</summary>
+/// <summary>Production checks of the delivered presets (BETA-US-021, BETA-US-022, BETA-US-023 and preset-sun).</summary>
 [TestClass]
 public sealed class AvatarPresetAssetsTests
 {
@@ -50,7 +50,7 @@ public sealed class AvatarPresetAssetsTests
     }
 
     [TestMethod]
-    public void ThreePresets_AreDistinctAndNeverShareAFrame()
+    public void DeliveredPresets_AreDistinctAndNeverShareAFrame()
     {
         var owners = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var presetId in AvatarStoryboard.PresetIds)
@@ -84,6 +84,10 @@ public sealed class AvatarPresetAssetsTests
             ["preset-owl"] = ["#283657", "#eab45e", "#f4e7c9"],
             ["preset-fox"] = ["#c85b35", "#f2c35d", "#fff0d7"],
             ["preset-axolotl"] = ["#4d9f98", "#e77991", "#e9f4f2"],
+            ["preset-sun"] = ["#c4a854", "#f0f0f0", "#375f8c", "#d7263d", "#fff8f8"],
+            ["preset-cat"] = ["#a3a8c0", "#f8f3fa", "#ef8fb0"],
+            ["preset-dog"] = ["#b98154", "#3f7fd1", "#f6e3c6"],
+            ["preset-panda"] = ["#f7f7f2", "#2c2c34", "#6cbf4a"],
         };
 
         foreach (var color in approved[presetId])

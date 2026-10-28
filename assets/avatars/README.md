@@ -1,7 +1,7 @@
 # Presets avatar livrés — inventaire
 
-Exports finaux de BETA-US-021, BETA-US-022 et BETA-US-023,
-au [contrat commun v1.0.0](../../specifications/avatars/BETA-US-020-storyboard.md) : un dossier par preset,
+Exports finaux de BETA-US-021, BETA-US-022, BETA-US-023 et des presets Esquie (ex-Soleil), Chat, Chien et Panda (ajoutés le
+2026-10-28), au [contrat commun v1.0.0](../../specifications/avatars/BETA-US-020-storyboard.md) : un dossier par preset,
 `manifest.json` et 33 frames PNG RGBA 32 × 32 (huit animations, sept familles). Ils sont copiés à côté de l’application
 (`Assets/Avatars/<preset>/`) et lus par le lecteur WPF (BETA-US-024) sans Atelier, script, WSL ni réseau. Ce README
 n’est pas livré.
@@ -11,6 +11,10 @@ n’est pas livré.
 | `preset-owl`     | Chouette mentor    | [preset-owl.kit.json](../../tools/avatar-assets/presets/preset-owl.kit.json)         | [preset-owl.recipe](../../tools/avatar-assets/atelier/preset-owl.recipe)         | [preset-owl/](preset-owl/)         | [planche](../../specifications/avatars/preset-owl-planche.png)     |
 | `preset-fox`     | Renard explorateur | [preset-fox.kit.json](../../tools/avatar-assets/presets/preset-fox.kit.json)         | [preset-fox.recipe](../../tools/avatar-assets/atelier/preset-fox.recipe)         | [preset-fox/](preset-fox/)         | [planche](../../specifications/avatars/preset-fox-planche.png)     |
 | `preset-axolotl` | Axolotl botaniste  | [preset-axolotl.kit.json](../../tools/avatar-assets/presets/preset-axolotl.kit.json) | [preset-axolotl.recipe](../../tools/avatar-assets/atelier/preset-axolotl.recipe) | [preset-axolotl/](preset-axolotl/) | [planche](../../specifications/avatars/preset-axolotl-planche.png) |
+| `preset-sun`     | Esquie             | [preset-sun.kit.json](../../tools/avatar-assets/presets/preset-sun.kit.json)         | [preset-sun.recipe](../../tools/avatar-assets/atelier/preset-sun.recipe)         | [preset-sun/](preset-sun/)         | [planche](../../specifications/avatars/preset-sun-planche.png)     |
+| `preset-cat`     | Chaton gris        | [preset-cat.kit.json](../../tools/avatar-assets/presets/preset-cat.kit.json)         | [preset-cat.recipe](../../tools/avatar-assets/atelier/preset-cat.recipe)         | [preset-cat/](preset-cat/)         | [planche](../../specifications/avatars/preset-cat-planche.png)     |
+| `preset-dog`     | Chiot brun         | [preset-dog.kit.json](../../tools/avatar-assets/presets/preset-dog.kit.json)         | [preset-dog.recipe](../../tools/avatar-assets/atelier/preset-dog.recipe)         | [preset-dog/](preset-dog/)         | [planche](../../specifications/avatars/preset-dog-planche.png)     |
+| `preset-panda`   | Panda              | [preset-panda.kit.json](../../tools/avatar-assets/presets/preset-panda.kit.json)     | [preset-panda.recipe](../../tools/avatar-assets/atelier/preset-panda.recipe)     | [preset-panda/](preset-panda/)     | [planche](../../specifications/avatars/preset-panda-planche.png)   |
 
 ## Provenance et droits
 
@@ -21,6 +25,10 @@ n’est pas livré.
   reste sur le poste d’auteur et n’est ni redistribué ni lié.
 - Le porteur a autorisé le 2026-10-21 la distribution avec l’application des assets créés pour le projet (BETA-US-020)
   et validé les trois planches à la taille cible le 2026-10-21.
+- `preset-sun` reprend pixel pour pixel l’image `soleil_32x32_v6.png` fournie par le porteur le 2026-10-28 (fond
+  `#2b2b2b` rendu transparent) ; pétales, bulles « Weee »/« Wooo » et poses ont été ajoutés dans son kit.
+- `preset-cat`, `preset-dog` et `preset-panda` ont été dessinés pour Certif Buddy le 2026-10-28 dans leurs kits, à la
+  demande du porteur (aucune image tierce).
 
 ## Régénération
 

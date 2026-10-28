@@ -47,6 +47,14 @@ vérifiables.
 
 ## 2. Scope: Une interface de bureau cohérente, sans étendre le produit local
 
+### Lien Autres ressources
+
+La navigation propose « Autres ressources » immédiatement sous « Avatar », avant « Options ».
+Une icône de lien externe et une infobulle annoncent l’ouverture du
+[wiki Certifications](https://dev.azure.com/exakis-lyn-log-net/Exakis%20-%20Collectif%20Industrialisation%20et%20Amelioration/_wiki/wikis/Exakis%20-%20CIA%20Wiki/53/Certifications)
+dans le navigateur par défaut. Ce lien ne change pas la page active dans l’application.
+Il est accessible au clavier (Alt+R), localisé FR/EN et signale explicitement tout échec d’ouverture.
+
 ### IN Scope
 
 | #   | Capability                      | Description                                                                                                                                                              | Acceptance Criteria     |

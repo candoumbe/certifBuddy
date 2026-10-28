@@ -48,6 +48,8 @@ public partial class MainWindow
             AvatarWindowIcon.Apply(icon);
             _activeAvatarPresetId = _pendingAvatarPresetId;
             _avatarLoadError = null;
+            UiResources.SetAvatarPreset(_activeAvatarPresetId);
+            RefreshTrayMenu();
             AvatarSelectionStatus.Text = UiText.Format(
                 "AvatarSelectionApplied",
                 _uiLanguage,
@@ -172,6 +174,10 @@ public partial class MainWindow
         AvatarStoryboard.OwlPresetId => "AvatarOwlName",
         AvatarStoryboard.FoxPresetId => "AvatarFoxName",
         AvatarStoryboard.AxolotlPresetId => "AvatarAxolotlName",
+        AvatarStoryboard.SunPresetId => "AvatarSunName",
+        AvatarStoryboard.CatPresetId => "AvatarCatName",
+        AvatarStoryboard.DogPresetId => "AvatarDogName",
+        AvatarStoryboard.PandaPresetId => "AvatarPandaName",
         _ => throw new ArgumentOutOfRangeException(nameof(presetId), presetId, null)
     };
 
@@ -184,6 +190,10 @@ public partial class MainWindow
     [
         (AvatarStoryboard.OwlPresetId, AvatarOwlOption, AvatarOwlPreview, AvatarOwlCurrentIndicator, AvatarOwlErrorText),
         (AvatarStoryboard.FoxPresetId, AvatarFoxOption, AvatarFoxPreview, AvatarFoxCurrentIndicator, AvatarFoxErrorText),
-        (AvatarStoryboard.AxolotlPresetId, AvatarAxolotlOption, AvatarAxolotlPreview, AvatarAxolotlCurrentIndicator, AvatarAxolotlErrorText)
+        (AvatarStoryboard.AxolotlPresetId, AvatarAxolotlOption, AvatarAxolotlPreview, AvatarAxolotlCurrentIndicator, AvatarAxolotlErrorText),
+        (AvatarStoryboard.SunPresetId, AvatarSunOption, AvatarSunPreview, AvatarSunCurrentIndicator, AvatarSunErrorText),
+        (AvatarStoryboard.CatPresetId, AvatarCatOption, AvatarCatPreview, AvatarCatCurrentIndicator, AvatarCatErrorText),
+        (AvatarStoryboard.DogPresetId, AvatarDogOption, AvatarDogPreview, AvatarDogCurrentIndicator, AvatarDogErrorText),
+        (AvatarStoryboard.PandaPresetId, AvatarPandaOption, AvatarPandaPreview, AvatarPandaCurrentIndicator, AvatarPandaErrorText)
     ];
 }

@@ -52,7 +52,7 @@ public sealed class AvatarPresetPlaybackTests
         }
 
         var installed = Directory.GetFiles(AvatarPresetLoader.InstalledRoot, "*", SearchOption.AllDirectories);
-        Assert.HasCount(3 * 34, installed);
+        Assert.HasCount(AvatarStoryboard.PresetIds.Count * 34, installed);
         Assert.IsTrue(installed.All(path => path.EndsWith(".png", StringComparison.Ordinal) || path.EndsWith("manifest.json", StringComparison.Ordinal)));
     }
 

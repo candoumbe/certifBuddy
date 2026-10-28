@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.IO;
+using System.Windows;
 using System.Windows.Threading;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
@@ -38,6 +39,9 @@ public partial class App : Application
             _localDatabase = new LocalDatabase();
             _localDatabase.Initialize();
             var localStore = new LocalStore(_localDatabase);
+            new DefaultPackageSeeder().SeedIfEmpty(
+                localStore,
+                Path.Combine(AppContext.BaseDirectory, "Assets", "DefaultPackages"));
             localStore.RecoverOpenReviews(DateTimeOffset.UtcNow);
             var settings = localStore.GetSettings();
             UiResources.SetLanguage(settings.UiLanguage);

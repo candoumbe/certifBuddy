@@ -11,6 +11,11 @@ public static class UiText
             ["NavigationStatistics"] = ("_Statistiques", "_Statistics"),
             ["NavigationAvatar"] = ("A_vatar", "_Avatar"),
             ["NavigationOptions"] = ("_Options", "_Options"),
+            ["NavigationOtherResources"] = ("Autres _ressources", "Other _resources"),
+            ["OtherResourcesAccessibleName"] = ("Autres ressources — redirection externe", "Other resources — external redirect"),
+            ["OtherResourcesRedirectHint"] = ("Ouvre le wiki Certifications Azure DevOps dans votre navigateur par défaut.", "Opens the Azure DevOps Certifications wiki in your default browser."),
+            ["OtherResourcesOpenFailedTitle"] = ("Redirection impossible", "Unable to open external link"),
+            ["OtherResourcesOpenFailedMessage"] = ("Le navigateur n’a pas pu être ouvert : {0}", "The browser could not be opened: {0}"),
             ["OptionsTitle"] = ("Options", "Options"),
             ["OptionsSubtitle"] = ("Réglez la langue et l’apparence de l’interface, ainsi que le comportement de l’assistant.", "Set the interface language and appearance, and how the assistant behaves."),
             ["AvatarTitle"] = ("Avatar", "Avatar"),
@@ -23,10 +28,14 @@ public static class UiText
             ["NavigationReturnHome"] = ("Retour à l’accueil", "Return to Home"),
             ["NavigationCurrentPageStatus"] = ("Espace actuel", "Current space"),
             ["AvatarPresetsHeading"] = ("Choisissez l’apparence de votre compagnon", "Choose your companion’s appearance"),
-            ["AvatarPresetsDescription"] = ("Comparez les trois animations de prévisualisation. Votre compagnon ne change qu’après confirmation.", "Compare the three animated previews. Your companion changes only after you confirm."),
+            ["AvatarPresetsDescription"] = ("Comparez les animations de prévisualisation. Votre compagnon ne change qu’après confirmation.", "Compare the animated previews. Your companion changes only after you confirm."),
             ["AvatarOwlName"] = ("Chouette", "Owl"),
             ["AvatarFoxName"] = ("Renard", "Fox"),
             ["AvatarAxolotlName"] = ("Axolotl", "Axolotl"),
+            ["AvatarSunName"] = ("Esquie", "Esquie"),
+            ["AvatarCatName"] = ("Chat", "Cat"),
+            ["AvatarDogName"] = ("Chien", "Dog"),
+            ["AvatarPandaName"] = ("Panda", "Panda"),
             ["AvatarCurrentPreset"] = ("Actuellement appliqué", "Currently applied"),
             ["AvatarApplySelection"] = ("Appliquer ce choix au compagnon", "Apply this choice to the companion"),
             ["AvatarCurrentSelection"] = ("Apparence actuelle : {0}.", "Current appearance: {0}."),
@@ -141,7 +150,15 @@ public static class UiText
             ["ImportDescription"] = ("Importez un paquet de questions au format JSON Certif Buddy v1.", "Import a question package in Certif Buddy v1 JSON format."),
             ["ImportPackage"] = ("Importer un paquet JSON", "Import JSON package"),
             ["DownloadTemplate"] = ("Télécharger un modèle JSON", "Download JSON template"),
+            ["ExportPackage"] = ("Exporter le paquet JSON", "Export JSON package"),
+            ["PackageExportSaveTitle"] = ("Exporter un paquet JSON", "Export a JSON package"),
+            ["PackageExportSavedTitle"] = ("Paquet exporté", "Package exported"),
+            ["PackageExportSavedMessage"] = ("Le paquet JSON a été enregistré dans :{0}{1}", "The JSON package was saved to:{0}{1}"),
+            ["PackageExportFailedTitle"] = ("Export impossible", "Export failed"),
+            ["PackageExportFailedMessage"] = ("Le paquet n’a pas pu être exporté : {0}", "The package could not be exported: {0}"),
+            ["PackageNotExported"] = ("Le paquet n’a pas été exporté.", "The package could not be exported."),
             ["SavedPackages"] = ("Paquets enregistrés", "Saved packages"),
+            ["PackageLastModified"] = ("Dernière modification : {0}", "Last modified: {0}"),
             ["SearchPackages"] = ("Rechercher un paquet", "Search packages"),
             ["ShowSelectedPackagesOnly"] = ("Paquets sélectionnés", "Selected packages"),
             ["ShowAllPackages"] = ("Tous les paquets", "All packages"),
@@ -321,7 +338,36 @@ public static class UiText
             ["ActivationServiceFailure"] = ("Le service d’activation de Certif Buddy a échoué.", "The Certif Buddy activation service failed.")
         };
 
+    /// <summary>Texts that replace the default wording only while a given avatar preset is applied.</summary>
+    private static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, (string French, string English)>> AvatarTexts =
+        new Dictionary<string, IReadOnlyDictionary<string, (string French, string English)>>(StringComparer.Ordinal)
+        {
+            [AvatarStoryboard.SunPresetId] = new Dictionary<string, (string French, string English)>(StringComparer.Ordinal)
+            {
+                ["ReviewAgain"] = ("Wooo", "Wooo"),
+                ["ReviewHard"] = ("Whooo-Wheee", "Whooo-Wheee"),
+                ["ReviewGood"] = ("Wheee-Whooo", "Wheee-Whooo"),
+                ["ReviewEasy"] = ("Wheee", "Wheee"),
+                ["PauseAssistant"] = ("Perfectionner l’art de la sieste", "Perfect the art of napping"),
+                ["ResumeAssistant"] = ("Réveiller Esquie", "Wake Esquie")
+            }
+        };
+
     public static IReadOnlyCollection<string> Keys => Texts.Keys.ToArray();
+
+    /// <summary>Gets a UI text, using the wording specific to <paramref name="avatarPresetId"/> when one exists.</summary>
+    public static string Get(string key, string language, string? avatarPresetId)
+    {
+        var text = Get(key, language);
+        if (avatarPresetId is null
+            || !AvatarTexts.TryGetValue(avatarPresetId, out var overrides)
+            || !overrides.TryGetValue(key, out var avatarText))
+        {
+            return text;
+        }
+
+        return language == "en" ? avatarText.English : avatarText.French;
+    }
 
     public static string Get(string key, string language = "fr")
     {

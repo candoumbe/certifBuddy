@@ -35,7 +35,10 @@ public sealed class PrivacyGuardTests
     private static readonly (string Concern, string RelativePath)[] AllowedSources =
     [
         ("auto-start", Path.Combine("CertifBuddy.Desktop", "StartupRegistration.cs")),
-        ("auto-start", Path.Combine("CertifBuddy.Desktop", "SystemThemeReader.cs"))
+        ("auto-start", Path.Combine("CertifBuddy.Desktop", "SystemThemeReader.cs")),
+        // Explicit external navigation opens only the fixed resources wiki in the user's browser.
+        ("network", Path.Combine("CertifBuddy.Desktop", "MainWindow.Navigation.cs")),
+        ("external process", Path.Combine("CertifBuddy.Desktop", "MainWindow.Navigation.cs"))
     ];
 
     private static readonly Regex ForbiddenPackages = new(

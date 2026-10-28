@@ -65,6 +65,24 @@
                             Style="{StaticResource NavigationButtonStyle}"
                             Content="{DynamicResource NavigationAvatar}"
                             Click="NavigateAvatar_Click" />
+                    <Button x:Name="NavigationOtherResourcesButton"
+                            Margin="0,4,0,0"
+                            Style="{StaticResource NavigationButtonStyle}"
+                            ToolTip="{DynamicResource OtherResourcesRedirectHint}"
+                            AutomationProperties.Name="{DynamicResource OtherResourcesAccessibleName}"
+                            AutomationProperties.HelpText="{DynamicResource OtherResourcesRedirectHint}"
+                            AutomationProperties.AcceleratorKey="Alt+R"
+                            Click="OpenOtherResources_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <AccessText VerticalAlignment="Center"
+                                        Text="{DynamicResource NavigationOtherResources}" />
+                            <TextBlock x:Name="OtherResourcesExternalLinkIcon"
+                                       Margin="8,0,0,0"
+                                       VerticalAlignment="Center"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       Text="&#xE8A7;" />
+                        </StackPanel>
+                    </Button>
                     <Button x:Name="NavigationOptionsButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
@@ -574,6 +592,13 @@
                                                        TextTrimming="CharacterEllipsis"
                                                        ToolTip="{Binding Summary.Package.Name}"
                                                        Text="{Binding Summary.Package.Name}" />
+                                            <TextBlock x:Name="PackageLastModifiedText"
+                                                       Margin="0,2,0,0"
+                                                       Style="{StaticResource CaptionTextStyle}"
+                                                       TextWrapping="NoWrap"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding LastModifiedLabel}"
+                                                       Text="{Binding LastModifiedLabel}" />
                                             <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
                                                 <TextBlock Style="{StaticResource CaptionTextStyle}"
                                                            Text="{Binding Summary.CardCount, Converter={StaticResource PackageCardCountConverter}}" />
@@ -616,6 +641,13 @@
                                                     ToolTip="{DynamicResource ManageQuestions}"
                                                     AutomationProperties.Name="{DynamicResource ManageQuestions}"
                                                     Click="ManageQuestions_Click" />
+                                            <Button x:Name="ExportPackageButton"
+                                                    Margin="6,0,0,0"
+                                                    Style="{StaticResource SecondaryIconButtonStyle}"
+                                                    Content="&#xE74E;"
+                                                    ToolTip="{DynamicResource ExportPackage}"
+                                                    AutomationProperties.Name="{DynamicResource ExportPackage}"
+                                                    Click="ExportPackage_Click" />
                                             <Button x:Name="RenamePackageButton"
                                                     Margin="6,0,0,0"
                                                     Style="{StaticResource SecondaryIconButtonStyle}"
@@ -971,10 +1003,10 @@
                                Style="{StaticResource SecondaryTextStyle}"
                                AutomationProperties.LiveSetting="Polite"
                                TextWrapping="Wrap" />
-                    <UniformGrid Margin="0,20,0,0"
+                    <UniformGrid Margin="-6,14,-6,-6"
                                  Columns="3">
                         <RadioButton x:Name="AvatarOwlOption"
-                                     Margin="0,0,8,0"
+                                     Margin="6"
                                      Padding="16,24,16,18"
                                      Style="{StaticResource SelectableCardRadioStyle}"
                                      VerticalContentAlignment="Top"
@@ -1007,7 +1039,7 @@
                             </StackPanel>
                         </RadioButton>
                         <RadioButton x:Name="AvatarFoxOption"
-                                     Margin="4,0"
+                                     Margin="6"
                                      Padding="16,24,16,18"
                                      Style="{StaticResource SelectableCardRadioStyle}"
                                      VerticalContentAlignment="Top"
@@ -1040,7 +1072,7 @@
                             </StackPanel>
                         </RadioButton>
                         <RadioButton x:Name="AvatarAxolotlOption"
-                                     Margin="8,0,0,0"
+                                     Margin="6"
                                      Padding="16,24,16,18"
                                      Style="{StaticResource SelectableCardRadioStyle}"
                                      VerticalContentAlignment="Top"
@@ -1072,7 +1104,140 @@
                                            Visibility="Collapsed" />
                             </StackPanel>
                         </RadioButton>
-                    </UniformGrid>
+                        <RadioButton x:Name="AvatarCatOption"
+                                     Margin="6"
+                                     Padding="16,24,16,18"
+                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-cat"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarCatName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarCatPreview"
+                                                                   Width="128"
+                                                                   Height="128" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCatName}"
+                                           Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock x:Name="AvatarCatCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Foreground="{DynamicResource MagellanSuccessBrush}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarCatErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Style="{StaticResource ValidationTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="AvatarDogOption"
+                                     Margin="6"
+                                     Padding="16,24,16,18"
+                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-dog"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarDogName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarDogPreview"
+                                                                   Width="128"
+                                                                   Height="128" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarDogName}"
+                                           Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock x:Name="AvatarDogCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Foreground="{DynamicResource MagellanSuccessBrush}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarDogErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Style="{StaticResource ValidationTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="AvatarPandaOption"
+                                     Margin="6"
+                                     Padding="16,24,16,18"
+                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-panda"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarPandaName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarPandaPreview"
+                                                                   Width="128"
+                                                                   Height="128" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarPandaName}"
+                                           Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock x:Name="AvatarPandaCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Foreground="{DynamicResource MagellanSuccessBrush}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarPandaErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Style="{StaticResource ValidationTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
+                                <RadioButton x:Name="AvatarSunOption"
+                                             Margin="6"
+                                             Padding="16,24,16,18"
+                                             Style="{StaticResource SelectableCardRadioStyle}"
+                                             VerticalContentAlignment="Top"
+                                             GroupName="AvatarPresets"
+                                             Tag="preset-sun"
+                                             Checked="AvatarPreset_SelectionChanged"
+                                             AutomationProperties.Name="{DynamicResource AvatarSunName}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <controls:PixelArtCharacterControl x:Name="AvatarSunPreview"
+                                                                           Width="128"
+                                                                           Height="128"/>
+                                        <TextBlock Margin="0,8,0,0"
+                                                   HorizontalAlignment="Center"
+                                                   Text="{DynamicResource AvatarSunName}"
+                                                   Style="{StaticResource BodyTextStyle}"
+                                                FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="AvatarSunCurrentIndicator"
+                                                   Margin="0,6,0,0"
+                                                   HorizontalAlignment="Center"
+                                                   Text="{DynamicResource AvatarCurrentPreset}"
+                                                   Style="{StaticResource CaptionTextStyle}"
+                                                   Foreground="{DynamicResource MagellanSuccessBrush}"
+                                                   FontWeight="SemiBold"
+                                                   Visibility="Collapsed"/>
+                                        <TextBlock x:Name="AvatarSunErrorText"
+                                                   Margin="0,6,0,0"
+                                                   MaxWidth="210"
+                                                   Style="{StaticResource ValidationTextStyle}"
+                                                   TextWrapping="Wrap"
+                                                   Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </RadioButton>
+                            </UniformGrid>
                     <Button x:Name="ApplyAvatarPresetButton"
                             Margin="0,20,0,0"
                             HorizontalAlignment="Left"

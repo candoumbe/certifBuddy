@@ -7,7 +7,7 @@ namespace CertifBuddy.Core;
 public sealed record AvatarAnimationSpec(string Id, bool Loop, IReadOnlyList<int> FrameDurationsMs);
 
 /// <summary>
-/// Storyboard and asset contract v1.0.0 approved on 2026-10-21 (BETA-US-020): three presets, eight animation
+/// Storyboard and asset contract v1.0.0 approved on 2026-10-21 (BETA-US-020): approved presets, eight animation
 /// identifiers covering the seven families, 32 × 32 logical pixels displayed at 4 DIP per pixel.
 /// </summary>
 public static class AvatarStoryboard
@@ -29,9 +29,14 @@ public static class AvatarStoryboard
     public const string OwlPresetId = "preset-owl";
     public const string FoxPresetId = "preset-fox";
     public const string AxolotlPresetId = "preset-axolotl";
+    public const string SunPresetId = "preset-sun";
+    public const string CatPresetId = "preset-cat";
+    public const string DogPresetId = "preset-dog";
+    public const string PandaPresetId = "preset-panda";
 
-    /// <summary>Gets the approved presets in catalogue order.</summary>
-    public static IReadOnlyList<string> PresetIds { get; } = [OwlPresetId, FoxPresetId, AxolotlPresetId];
+    /// <summary>Gets the approved presets in catalogue order (sun, cat, dog and panda were added on 2026-10-28).</summary>
+    public static IReadOnlyList<string> PresetIds { get; } =
+        [OwlPresetId, FoxPresetId, AxolotlPresetId, SunPresetId, CatPresetId, DogPresetId, PandaPresetId];
 
     /// <summary>Gets the eight approved animations in export order.</summary>
     public static IReadOnlyList<AvatarAnimationSpec> Animations { get; } =
