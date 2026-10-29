@@ -211,5 +211,7 @@ public partial class PackageQuestionsWindow : Window
         public string? Explanation => Card.Explanation;
         public string? Language => Card.Language;
         public string TagsDisplay => string.Join(", ", Card.Tags);
+        public bool IsQcm => Card.Type == CardType.Qcm;
+        public string ChoicesDisplay => CardChoices.FormatDisplay(Card.Choices);
     }
 }

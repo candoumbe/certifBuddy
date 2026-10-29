@@ -39,8 +39,9 @@ public sealed class PackageExportSerializerTests : LocalStoreTestBase
             root.EnumerateObject().Select(property => property.Name).ToArray());
         Assert.AreEqual("certif-buddy", root.GetProperty("format").GetString());
         Assert.AreEqual(1, root.GetProperty("schemaVersion").GetInt32());
-        CollectionAssert.AreEqual(new[] { "question", "answer", "explanation", "language", "tags" },
+        CollectionAssert.AreEqual(new[] { "type", "question", "answer", "explanation", "language", "tags" },
             root.GetProperty("cards")[0].EnumerateObject().Select(property => property.Name).ToArray());
+        Assert.AreEqual("Card", root.GetProperty("cards")[0].GetProperty("type").GetString());
         Assert.HasCount(1, Store.GetPackages());
         Assert.AreEqual(data.Cards[0].Id, Store.GetCards(package.Id)[0].Id);
     }

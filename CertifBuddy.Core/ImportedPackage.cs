@@ -9,7 +9,16 @@ public sealed record ImportedCard(
     string? Language,
     IReadOnlyList<string> Tags)
 {
+    public CardType Type { get; init; } = CardType.Card;
+
+    /// <summary>Gets the QCM choices, in display order; empty for a <see cref="CardType.Card"/>.</summary>
+    public IReadOnlyList<CardChoice> Choices { get; init; } = Array.Empty<CardChoice>();
+
     public string TagsDisplay => string.Join(", ", Tags);
+
+    public bool IsQcm => Type == CardType.Qcm;
+
+    public string ChoicesDisplay => CardChoices.FormatDisplay(Choices);
 }
 
 public sealed record PackageImportRecords(
@@ -76,7 +85,11 @@ public sealed record ImportedPackage(
                 card.Explanation,
                 card.Language,
                 importedAt,
-                card.Tags))
+                card.Tags)
+            {
+                Type = card.Type,
+                Choices = card.Choices
+            })
             .ToArray();
 
         return new PackageImportRecords(package, cardRecords, importedAt);

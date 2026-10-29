@@ -65,12 +65,20 @@ erDiagram
         text explanation
         text language
         text created_at
+        text type
     }
 
     CARD_TAGS {
         text card_id PK, FK
         text tag PK
         integer position
+    }
+
+    CARD_CHOICES {
+        text card_id PK, FK
+        integer position PK
+        text text
+        integer is_correct
     }
 
     CARD_REVIEW_STATE {
@@ -105,6 +113,7 @@ erDiagram
 
     PACKAGES ||--|{ CARDS : contains
     CARDS ||--o{ CARD_TAGS : has
+    CARDS ||--o{ CARD_CHOICES : offers
     CARDS ||--|| CARD_REVIEW_STATE : tracks
     CARDS ||--o{ REVIEW_EVENTS : records
     PACKAGES o|--o| APP_SETTINGS : selected_by
@@ -120,11 +129,15 @@ Le schéma v6 ajoute `app_settings.pause_during_teams_meetings` : entier non nul
 valant 1 par défaut pour les nouvelles installations et les migrations. Ce réglage utilisateur est distinct
 de `assistant_enabled` : une réunion suspend temporairement la session sans désactiver durablement l’assistant.
 
+Le schéma v15 ajoute `cards.type` (`card` par défaut, ou `qcm`) et la table `card_choices` ; les cartes existantes
+deviennent des cartes `card` sans choix.
+
 | Table               | Rôle et colonnes                                                                                                                   | Contraintes principales                                                                                                                                                                                                          |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `packages`          | `id`, `name`, `created_at`, `updated_at`                                                                                           | `id` clé primaire ; `name` obligatoire, 1 à 100 caractères après trim.                                                                                                                                                           |
-| `cards`             | `id`, `package_id`, `position`, `question`, `answer`, `explanation`, `language`, `created_at`                                      | FK vers `packages` avec `ON DELETE CASCADE` ; `UNIQUE(package_id, position)` ; position ≥ 0 ; question et réponse obligatoires et non blanches après trim.                                                                       |
+| `cards`             | `id`, `package_id`, `position`, `question`, `answer`, `explanation`, `language`, `created_at`, `type`                              | FK vers `packages` avec `ON DELETE CASCADE` ; `UNIQUE(package_id, position)` ; position ≥ 0 ; question et réponse obligatoires et non blanches après trim (pour un QCM sans réponse, les bonnes réponses sont stockées) ; `type` parmi `card`, `qcm`. |
 | `card_tags`         | `card_id`, `tag`, `position`                                                                                                       | FK vers `cards` avec cascade ; clé primaire `(card_id, tag)` ; position ≥ 0 ; l’ordre d’import est conservé. Le parseur supprime les espaces de bord et élimine les doublons de tags sans distinction de casse avant l’écriture. |
+| `card_choices`      | `card_id`, `position`, `text`, `is_correct`                                                                                        | FK vers `cards` avec cascade ; clé primaire `(card_id, position)` ; texte non blanc ; `is_correct` limité à 0/1. Présent uniquement pour les cartes `qcm` (2 à 10 lignes, au moins une correcte, contrôlé par l’application).     |
 | `card_review_state` | `card_id`, `level`, `due_at`, `last_reviewed_at`                                                                                   | Une ligne par carte ; niveau entre 0 et 5 ; état supprimé en cascade avec la carte.                                                                                                                                              |
 | `review_events`     | `id`, `card_id`, `shown_at`, `answered_at`, `outcome`, `level_before`, `level_after`, `due_at_before`, `due_at_after`              | Une ligne par affichage effectif ; FK vers `cards` avec cascade ; issue parmi `again`, `hard`, `good`, `easy`, `passed`, `no_result` ou `NULL` tant que la sollicitation est en cours.                                           |
 | `app_settings`      | `id`, `active_package_id`, `interval_seconds`, `assistant_enabled`, `ui_language`, `monitor_device_id`, `position_x`, `position_y` | Ligne singleton `id=1` ; paquet actif nullable, FK `ON DELETE SET NULL` ; intervalle 60–7200 secondes (600 par défaut) ; booléen stocké en 0/1 ; langue `fr` ou `en` ; coordonnées nulles ou normalisées entre 0 et 1.           |
@@ -157,15 +170,20 @@ mindmap
   title
   cards
     card
+      type
       question
       answer
+      choices
+        text
+        correct
       explanation
       language
       tags
 ```
 
 `format` vaut `certif-buddy`, `schemaVersion` vaut `1`, `title` est une chaîne de 1 à 100 caractères et `cards` contient
-de 1 à 5 000 cartes. `question` et `answer` sont requis ; les autres champs de carte sont optionnels.
+de 1 à 5 000 cartes. `question` est requis ; `answer` est requis pour une carte `Card` et facultatif pour un `QCM`, qui
+exige `choices`. Les autres champs de carte sont optionnels.
 
 ### Exemple valide
 
@@ -187,6 +205,15 @@ de 1 à 5 000 cartes. `question` et `answer` sont requis ; les autres champs de 
       "answer": "Automatic configuration of network parameters.",
       "language": "en",
       "tags": ["network"]
+    },
+    {
+      "type": "QCM",
+      "question": "Quels enregistrements DNS associent un nom à une adresse IP ?",
+      "choices": [
+        { "text": "A", "correct": true },
+        { "text": "AAAA", "correct": true },
+        { "text": "MX" }
+      ]
     }
   ]
 }
@@ -194,17 +221,21 @@ de 1 à 5 000 cartes. `question` et `answer` sont requis ; les autres champs de 
 
 ### Champs et validation
 
-| Chemin                | Requis | Règles                                                                                                             |
-|-----------------------|:------:|--------------------------------------------------------------------------------------------------------------------|
-| `format`              |  Oui   | Valeur exacte `certif-buddy`.                                                                                      |
-| `schemaVersion`       |  Oui   | Entier `1`.                                                                                                        |
-| `title`               |  Oui   | Chaîne non blanche, maximum 100 caractères après trim. Nom proposé pour le paquet ; modifiable avant confirmation. |
-| `cards`               |  Oui   | Tableau de 1 à 5 000 cartes ; ordre du tableau conservé.                                                           |
-| `cards[].question`    |  Oui   | Texte non blanc.                                                                                                   |
-| `cards[].answer`      |  Oui   | Texte non blanc.                                                                                                   |
-| `cards[].explanation` |  Non   | Texte ou `null` ; `null` équivaut à l’absence.                                                                     |
-| `cards[].language`    |  Non   | Balise BCP 47, par exemple `fr`, `en` ou `fr-CA` ; le parseur valide le format ; aucune traduction automatique.    |
-| `cards[].tags`        |  Non   | 0 à 20 chaînes non blanches de 1 à 64 caractères après trim.                                                       |
+| Chemin                      | Requis      | Règles                                                                                                             |
+|-----------------------------|:-----------:|--------------------------------------------------------------------------------------------------------------------|
+| `format`                    |  Oui        | Valeur exacte `certif-buddy`.                                                                                      |
+| `schemaVersion`             |  Oui        | Entier `1`.                                                                                                        |
+| `title`                     |  Oui        | Chaîne non blanche, maximum 100 caractères après trim. Nom proposé pour le paquet ; modifiable avant confirmation. |
+| `cards`                     |  Oui        | Tableau de 1 à 5 000 cartes ; ordre du tableau conservé.                                                           |
+| `cards[].type`              |  Non        | `Card` (défaut) ou `QCM`, sans distinction de casse.                                                               |
+| `cards[].question`          |  Oui        | Texte non blanc.                                                                                                   |
+| `cards[].answer`            | `Card` seul | Texte non blanc ; pour un `QCM`, absente ou blanche, elle reprend les bonnes réponses (une par ligne).             |
+| `cards[].choices`           | `QCM` seul  | Interdit pour `Card` ; 2 à 10 choix distincts (trim, sans casse), au moins un correct.                             |
+| `cards[].choices[].text`    |  Oui        | 1 à 500 caractères après trim.                                                                                     |
+| `cards[].choices[].correct` |  Non        | Booléen, `false` par défaut. Une seule bonne réponse : boutons radio ; plusieurs : cases à cocher.                 |
+| `cards[].explanation`       |  Non        | Texte ou `null` ; `null` équivaut à l’absence.                                                                     |
+| `cards[].language`          |  Non        | Balise BCP 47, par exemple `fr`, `en` ou `fr-CA` ; le parseur valide le format ; aucune traduction automatique.    |
+| `cards[].tags`              |  Non        | 0 à 20 chaînes non blanches de 1 à 64 caractères après trim.                                                       |
 
 Seuls les champs décrits sont autorisés. Le fichier est UTF-8, limité à 10 Mio et ne transporte aucun identifiant local,
 état de révision, historique ou échéance. Les questions, réponses, explications et tags sont du texte inerte. Le JSON
@@ -223,7 +254,9 @@ flowchart TD
     ANSWER["cards[i].answer"] --> CARD
     EXPLANATION["cards[i].explanation"] --> CARD
     LANGUAGE["cards[i].language"] --> CARD
+    TYPE["cards[i].type"] -->|"card ou qcm"| CARD
     TAGARRAY["cards[i].tags[j]"] -->|"une ligne par tag, ordre j"| TAGS["card_tags"]
+    CHOICEARRAY["cards[i].choices[k]"] -->|"une ligne par choix, ordre k"| CHOICES["card_choices"]
     CARD -->|"création initiale"| STATE["card_review_state<br/>level=0, due_at=instant import"]
     FORMAT["format"] -. "contrôle du parseur" .-> VALIDATE["Validation d'import"]
     VERSION["schemaVersion"] -. "contrôle du parseur" .-> VALIDATE
@@ -235,6 +268,8 @@ flowchart TD
 | Position de `cards[i]`                          | `cards.position = i`, conservée dans l’ordre d’import.                                                                                   |
 | `question`, `answer`, `explanation`, `language` | Colonnes correspondantes dans `cards` ; `explanation` et `language` peuvent être `NULL`.                                                 |
 | Chaque élément de `tags`                        | Ligne `card_tags` associée à la carte, avec son index de position.                                                                       |
+| `type`                                          | `cards.type` : `card` (défaut) ou `qcm`.                                                                                                 |
+| Chaque élément de `choices`                     | Ligne `card_choices` (texte après trim, `is_correct` 0/1) avec son index de position.                                                    |
 | Aucune propriété du JSON                        | `card_review_state` est initialisé localement ; `review_events` est vide jusqu’au premier affichage ; aucune statistique n’est importée. |
 
 ## 5. Références et limites

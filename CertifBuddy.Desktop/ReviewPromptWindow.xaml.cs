@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 
@@ -11,6 +13,7 @@ public partial class ReviewPromptWindow : Window
 
     private readonly CardRecord _card;
     private readonly LocalStore _localStore;
+    private readonly List<QcmChoiceView> _qcmChoices = [];
     private ReviewEvent? _reviewEvent;
     private bool _isFinalizing;
     private bool _isFinalized;
@@ -37,6 +40,109 @@ public partial class ReviewPromptWindow : Window
         {
             ExplanationTextBlock.Text = _card.Explanation;
             ExplanationTextBlock.Visibility = Visibility.Visible;
+        }
+
+        if (_card.Type == CardType.Qcm)
+        {
+            BuildQcmChoices();
+        }
+    }
+
+    private sealed record QcmChoiceView(
+        CardChoice Choice,
+        Border Surface,
+        System.Windows.Controls.Primitives.ToggleButton Selector,
+        TextBlock StatusText);
+
+    private void BuildQcmChoices()
+    {
+        var language = UiResources.CurrentLanguage;
+        var isMultiple = CardChoices.HasMultipleCorrectAnswers(_card.Choices);
+        QcmModeTextBlock.Text = UiText.Get(
+            isMultiple ? "QcmMultipleAnswersHint" : "QcmSingleAnswerHint",
+            language);
+        var groupName = $"QcmChoices_{_card.Id}";
+        foreach (var choice in _card.Choices)
+        {
+            var label = new TextBlock
+            {
+                Text = choice.Text,
+                TextWrapping = TextWrapping.Wrap,
+                FontSize = 14
+            };
+            System.Windows.Controls.Primitives.ToggleButton selector = isMultiple
+                ? new CheckBox { Content = label }
+                : new RadioButton { Content = label, GroupName = groupName };
+            selector.VerticalContentAlignment = VerticalAlignment.Center;
+            AutomationProperties.SetName(selector, choice.Text);
+
+            var status = new TextBlock
+            {
+                Margin = new Thickness(30, 4, 0, 0),
+                FontSize = 12,
+                FontWeight = FontWeights.SemiBold,
+                TextWrapping = TextWrapping.Wrap,
+                Visibility = Visibility.Collapsed
+            };
+            var content = new StackPanel();
+            content.Children.Add(selector);
+            content.Children.Add(status);
+            var surface = new Border
+            {
+                Style = (Style)FindResource("QcmChoiceSurfaceStyle"),
+                Child = content
+            };
+            QcmChoicesPanel.Children.Add(surface);
+            _qcmChoices.Add(new QcmChoiceView(choice, surface, selector, status));
+        }
+
+        QcmPanel.Visibility = Visibility.Visible;
+        var hasCustomAnswer = CardChoices.HasCustomAnswer(_card.Type, _card.Answer, _card.Choices);
+        AnswerCaptionTextBlock.Visibility = hasCustomAnswer ? Visibility.Visible : Visibility.Collapsed;
+        AnswerTextBlock.Visibility = hasCustomAnswer ? Visibility.Visible : Visibility.Collapsed;
+        if (!hasCustomAnswer)
+        {
+            ExplanationTextBlock.Margin = new Thickness(0);
+        }
+    }
+
+    /// <summary>Colors each choice; the self-assessment buttons remain the only recorded result.</summary>
+    private void RevealQcmChoices()
+    {
+        var language = UiResources.CurrentLanguage;
+        foreach (var view in _qcmChoices)
+        {
+            // Freeze the selection without the grayed-out disabled look.
+            view.Selector.IsHitTestVisible = false;
+            view.Selector.Focusable = false;
+            var outcome = CardChoices.Evaluate(view.Choice, view.Selector.IsChecked == true);
+            var (styleKey, textKey, brushKey) = outcome switch
+            {
+                QcmChoiceOutcome.CorrectSelected =>
+                    ("QcmChoiceCorrectSelectedStyle", "QcmCorrectSelected", "ReviewGoodTextBrush"),
+                QcmChoiceOutcome.IncorrectSelected =>
+                    ("QcmChoiceIncorrectSelectedStyle", "QcmIncorrectSelected", "ErrorBrush"),
+                QcmChoiceOutcome.CorrectMissed =>
+                    ("QcmChoiceCorrectMissedStyle", "QcmCorrectMissed", "ReviewHardTextBrush"),
+                _ => ((string?)null, (string?)null, (string?)null)
+            };
+            if (styleKey is null || textKey is null || brushKey is null)
+            {
+                continue;
+            }
+
+            view.Surface.Style = (Style)FindResource(styleKey);
+            view.StatusText.Text = UiText.Get(textKey, language);
+            view.StatusText.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+            view.StatusText.Visibility = Visibility.Visible;
+            AutomationProperties.SetHelpText(view.Selector, view.StatusText.Text);
+        }
+
+        QcmSelfAssessmentTextBlock.Visibility = Visibility.Visible;
+        if (AnswerTextBlock.Visibility != Visibility.Visible
+            && ExplanationTextBlock.Visibility != Visibility.Visible)
+        {
+            AnswerPanel.Visibility = Visibility.Collapsed;
         }
     }
 
@@ -130,6 +236,10 @@ public partial class ReviewPromptWindow : Window
         AnswerPanel.Visibility = Visibility.Visible;
         ReviewActionsPanel.Visibility = Visibility.Visible;
         RevealAnswerButton.Visibility = Visibility.Collapsed;
+        if (_card.Type == CardType.Qcm)
+        {
+            RevealQcmChoices();
+        }
     }
 
     private void UpdateReviewDelayLabels(int currentLevel)

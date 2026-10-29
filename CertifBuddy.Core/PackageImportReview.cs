@@ -91,7 +91,7 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
             : string.Empty;
 
     public string AnswerDiagnostic =>
-        string.IsNullOrWhiteSpace(Answer)
+        string.IsNullOrWhiteSpace(Answer) && OriginalCard.Type != CardType.Qcm
             ? $"$.cards[{Index}].answer: {UiText.Get("AnswerRequired", _uiLanguage)}"
             : string.Empty;
 
@@ -116,7 +116,13 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
                 : UiText.Get("CardValid", _uiLanguage);
 
     internal ImportedCard ToImportedCard() =>
-        OriginalCard with { Question = Question, Answer = Answer };
+        OriginalCard with
+        {
+            Question = Question,
+            Answer = OriginalCard.Type == CardType.Qcm && string.IsNullOrWhiteSpace(Answer)
+                ? CardChoices.DeriveAnswer(OriginalCard.Choices)
+                : Answer
+        };
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

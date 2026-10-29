@@ -21,6 +21,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             new[]
             {
                 "app_settings",
+                "card_choices",
                 "card_review_state",
                 "card_tags",
                 "cards",
@@ -45,8 +46,9 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var expectedColumns = new Dictionary<string, string[]>
         {
             ["packages"] = ["id", "name", "created_at", "updated_at"],
-            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at"],
+            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type"],
             ["card_tags"] = ["card_id", "tag", "position"],
+            ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
             ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme"]
@@ -78,7 +80,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             LocalDatabase.CurrentSchemaVersion,
             ExecuteScalarInt32(migratedConnection, "PRAGMA user_version;"));
         Assert.AreEqual(
-            6,
+            7,
             ExecuteScalarInt32(
                 migratedConnection,
                 "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"));

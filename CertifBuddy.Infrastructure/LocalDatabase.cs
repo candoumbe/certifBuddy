@@ -4,13 +4,14 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 14;
+    public const int CurrentSchemaVersion = 15;
 
     private const int MaximumDiagnosticLength = 200;
 
     private static readonly string[] RequiredTables =
     [
         "app_settings",
+        "card_choices",
         "card_review_state",
         "card_tags",
         "cards",
@@ -181,6 +182,10 @@ public sealed class LocalDatabase
                         ApplyGibbonAvatarPresetMigration(connection, transaction);
                         version = 14;
                         break;
+                    case 14:
+                        ApplyQcmCardsMigration(connection, transaction);
+                        version = 15;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -270,6 +275,31 @@ public sealed class LocalDatabase
         using var command = connection.CreateCommand();
         command.CommandText = "PRAGMA user_version;";
         return Convert.ToInt32(command.ExecuteScalar());
+    }
+
+    private static void ApplyQcmCardsMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "SELECT COUNT(*) FROM pragma_table_info('cards') WHERE name = 'type';";
+        var hasTypeColumn = Convert.ToInt32(command.ExecuteScalar()) > 0;
+        command.CommandText = (hasTypeColumn ? string.Empty : """
+            ALTER TABLE cards
+            ADD COLUMN type TEXT NOT NULL DEFAULT 'card'
+                CHECK (type IN ('card', 'qcm'));
+            """) + """
+
+            CREATE TABLE IF NOT EXISTS card_choices (
+                card_id TEXT NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                position INTEGER NOT NULL CHECK (position >= 0),
+                text TEXT NOT NULL CHECK (length(trim(text)) > 0),
+                is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
+                PRIMARY KEY (card_id, position)
+            );
+            """;
+        command.ExecuteNonQuery();
     }
 
     private static void ApplySeriesSettingsMigration(

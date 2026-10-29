@@ -44,27 +44,42 @@ dans `title` est proposé comme nom initial du paquet et reste modifiable dans l
   "title": "Exemple de paquet",
   "cards": [
     {
+      "type": "Card",
       "question": "Que signifie ... ?",
       "answer": "La réponse attendue.",
       "explanation": "Contexte ou moyen mnémotechnique facultatif.",
       "language": "fr",
       "tags": ["réseau", "fondamentaux"]
+    },
+    {
+      "type": "QCM",
+      "question": "Quels protocoles fonctionnent au-dessus de TCP ?",
+      "choices": [
+        { "text": "HTTP", "correct": true },
+        { "text": "DNS sur UDP", "correct": false },
+        { "text": "SMTP", "correct": true }
+      ],
+      "explanation": "Réponse facultative pour un QCM : elle reprend alors les bonnes réponses."
     }
   ]
 }
 ```
 
-| Chemin                | Type               | Présence    | Règles de validation                                                                                                                                                                                            |
-|-----------------------|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `format`              | chaîne             | obligatoire | Valeur exacte `certif-buddy`.                                                                                                                                                                                   |
-| `schemaVersion`       | entier             | obligatoire | Valeur exacte `1`.                                                                                                                                                                                              |
-| `title`               | chaîne             | obligatoire | Après suppression des espaces de bord, 1 à 100 caractères ; devient le nom proposé du paquet.                                                                                                                   |
-| `cards`               | tableau            | obligatoire | De 1 à 5 000 cartes ; l’ordre du tableau définit l’ordre initial des cartes.                                                                                                                                    |
-| `cards[].question`    | chaîne             | obligatoire | Au moins un caractère non blanc ; conservée comme texte brut.                                                                                                                                                   |
-| `cards[].answer`      | chaîne             | obligatoire | Au moins un caractère non blanc ; conservée comme texte brut.                                                                                                                                                   |
-| `cards[].explanation` | chaîne ou `null`   | facultatif  | Texte brut facultatif ; `null` équivaut à l’absence.                                                                                                                                                            |
-| `cards[].language`    | chaîne             | facultatif  | Balise de langue BCP 47 (par exemple `fr`, `en`, `fr-CA`) ; aucune traduction n’est effectuée.                                                                                                                  |
-| `cards[].tags`        | tableau de chaînes | facultatif  | Valeur par défaut `[]` ; au plus 20 tags, chacun de 1 à 64 caractères après trim. Deux tags identiques après trim et comparaison sans distinction de casse sont signalés en doublon et importés une seule fois. |
+| Chemin                         | Type               | Présence                   | Règles de validation                                                                                                                                                                                            |
+|--------------------------------|--------------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `format`                       | chaîne             | obligatoire                | Valeur exacte `certif-buddy`.                                                                                                                                                                                   |
+| `schemaVersion`                | entier             | obligatoire                | Valeur exacte `1`.                                                                                                                                                                                              |
+| `title`                        | chaîne             | obligatoire                | Après suppression des espaces de bord, 1 à 100 caractères ; devient le nom proposé du paquet.                                                                                                                   |
+| `cards`                        | tableau            | obligatoire                | De 1 à 5 000 cartes ; l’ordre du tableau définit l’ordre initial des cartes.                                                                                                                                    |
+| `cards[].type`                 | chaîne             | facultatif                 | `Card` (question / réponse libre, valeur par défaut) ou `QCM` (choix de réponses) ; comparaison sans distinction de casse.                                                                                     |
+| `cards[].question`             | chaîne             | obligatoire                | Au moins un caractère non blanc ; conservée comme texte brut.                                                                                                                                                   |
+| `cards[].answer`               | chaîne             | obligatoire pour `Card`    | Au moins un caractère non blanc ; conservée comme texte brut. Facultative pour un `QCM` : absente ou blanche, elle reprend le texte des bonnes réponses, une par ligne.                                         |
+| `cards[].choices`              | tableau d’objets   | obligatoire pour `QCM`     | Interdit pour `Card`. De 2 à 10 choix dans l’ordre d’affichage ; textes distincts après trim et sans distinction de casse ; au moins un choix correct.                                                          |
+| `cards[].choices[].text`       | chaîne             | obligatoire                | 1 à 500 caractères après trim ; texte brut.                                                                                                                                                                     |
+| `cards[].choices[].correct`    | booléen            | facultatif                 | `true` pour une bonne réponse ; `false` par défaut.                                                                                                                                                             |
+| `cards[].explanation`          | chaîne ou `null`   | facultatif                 | Texte brut facultatif ; `null` équivaut à l’absence.                                                                                                                                                            |
+| `cards[].language`             | chaîne             | facultatif                 | Balise de langue BCP 47 (par exemple `fr`, `en`, `fr-CA`) ; aucune traduction n’est effectuée.                                                                                                                  |
+| `cards[].tags`                 | tableau de chaînes | facultatif                 | Valeur par défaut `[]` ; au plus 20 tags, chacun de 1 à 64 caractères après trim. Deux tags identiques après trim et comparaison sans distinction de casse sont signalés en doublon et importés une seule fois. |
 
 Règles complémentaires :
 
@@ -106,6 +121,24 @@ réel autorisé avant de finaliser le contrat ; cette vérification ne remet pas
 Le corpus initial livré avec l’application comprend les paquets actuellement enregistrés dans
 [`assets/default-packages/`](../assets/default-packages/). `[À valider — adéquation du corpus réel]`
 
+### Questions QCM
+
+Les champs `type` et `choices` sont des ajouts compatibles à la version 1 : un fichier sans `type` reste une liste de
+cartes `Card`. En révision, une question `QCM` affiche ses choix sous la question :
+
+- une seule bonne réponse : boutons radio (un seul choix possible) ;
+- plusieurs bonnes réponses : cases à cocher, avec l’indication que plusieurs réponses sont attendues.
+
+Au clic sur « Révéler la réponse », la sélection est figée et chaque choix est annoté : en vert les bonnes réponses
+cochées, en rouge les mauvaises réponses cochées, en orange « Bonne réponse non cochée » pour une bonne réponse oubliée.
+La réponse libre n’est affichée que si elle apporte une information différente des bonnes réponses ; l’explication
+reste affichée. Cette correction est indicative : aucun résultat n’est déduit des choix, et seule l’autoévaluation
+(À revoir, Difficile, Bien, Facile) ou le passage est enregistré et alimente le planificateur.
+
+Le modèle téléchargeable illustre les trois variantes : une carte `Card`, un `QCM` à réponse unique sans `answer` et un
+`QCM` à réponses multiples avec une `answer` personnalisée. L’éditeur de carte propose le type de question et un champ
+« Choix de réponse » (un choix par ligne, préfixe `[x]` pour une bonne réponse).
+
 ### Paquets intégrés à l’application
 
 Les fichiers JSON de `assets/default-packages/` sont inclus dans la publication ClickOnce. Au premier démarrage, si
@@ -124,8 +157,9 @@ Chaque ligne de paquet propose une action « Exporter le paquet JSON », accessi
 autres actions. L’utilisateur choisit le fichier `.json` de destination et confirme tout remplacement de fichier existant.
 L’annulation ne crée aucun fichier.
 
-L’export contient le nom actuel du paquet dans `title` et les cartes dans leur ordre actuel, avec leurs questions,
-réponses, explications, langues et tags. Une langue absente est omise ; les cartes identiques sont conservées.
+L’export contient le nom actuel du paquet dans `title` et les cartes dans leur ordre actuel, avec leur type, leurs
+questions, réponses, choix (pour un `QCM`), explications, langues et tags. Une langue absente est omise ; les cartes
+identiques sont conservées.
 Les identifiants locaux, dates, statistiques et données de progression ne sont pas exportés.
 
 Le fichier est du JSON indenté UTF-8 sans BOM, validé par le parseur d’import avant toute écriture. Un paquet vide ou un
@@ -197,7 +231,7 @@ Un paquet partiellement valide exige que l’utilisateur voie le bilan et confir
 |--------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
 | JSON est-il le format retenu ?                         | Oui, décision du porteur du 19/10/2026.                                                                                                         |
 | Le schéma JSON v1 représente-t-il les fichiers réels ? | Vérifier l’adéquation avec un exemple de corpus réel avant de figer le parseur ; JSON v1 reste le format confirmé.                              |
-| Quels champs additionnels sont nécessaires ?           | Question et réponse sont obligatoires ; explication, langue BCP 47 et tags (20 maximum, 64 caractères chacun) sont optionnels.                  |
+| Quels champs additionnels sont nécessaires ?           | Question et réponse sont obligatoires pour une `Card` ; un `QCM` exige 2 à 10 choix dont au moins un correct, sa réponse devient facultative. Explication, langue BCP 47 et tags (20 maximum, 64 caractères chacun) sont optionnels. |
 | Doublons ?                                             | Conserver les cartes identiques dans l’ordre source et les signaler ; dédupliquer les tags après trim et comparaison sans distinction de casse. |
 | Limites taille/nombre ?                                | 10 Mio et 5 000 cartes sont les limites proposées du MVP ; les valider sur les corpus réels.                                                    |
 
@@ -212,7 +246,7 @@ Un paquet partiellement valide exige que l’utilisateur voie le bilan et confir
 ## Déclencheurs de révision
 
 1. Les exemples réels nécessitent des champs incompatibles avec le schéma — revoir et versionner le contrat JSON.
-2. Des questions à choix multiples ou médias sont requis — définir un nouveau modèle de carte et un format d’échange
-   avant développement.
+2. Des médias sont requis — définir un nouveau modèle de carte et un format d’échange avant développement (les QCM
+   textuels sont couverts par le type `QCM`).
 3. Des besoins de sauvegarde/export apparaissent — spécifier explicitement le cycle de vie des fichiers exportés et leur
    confidentialité.

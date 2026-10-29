@@ -72,6 +72,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 singlePackagePrompt.Close();
             }
 
+            VerifyQcmReviewPrompts(first.Package.Id);
             VerifyReviewInvitationActions();
             VerifyDailyScheduleSettings(main);
 

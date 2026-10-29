@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://certif-buddy.local/schemas/certif-buddy-package-v1.schema.json",
   "title": "Certif Buddy package import v1",
-  "description": "One local study package containing text question-and-answer cards.",
+  "description": "One local study package containing free-answer (Card) and multiple-choice (QCM) text cards.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -38,10 +38,14 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "question",
-        "answer"
+        "question"
       ],
       "properties": {
+        "type": {
+          "description": "Card (free answer, default) or QCM (multiple choice); case-insensitive.",
+          "type": "string",
+          "pattern": "^([Cc][Aa][Rr][Dd]|[Qq][Cc][Mm])$"
+        },
         "question": {
           "type": "string",
           "minLength": 1,
@@ -51,6 +55,26 @@
           "type": "string",
           "minLength": 1,
           "pattern": ".*\\S.*"
+        },
+        "choices": {
+          "description": "QCM choices in display order. One correct choice shows radio buttons, several show checkboxes. Texts must be distinct after trimming, ignoring case.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/choice"
+          },
+          "contains": {
+            "type": "object",
+            "required": [
+              "correct"
+            ],
+            "properties": {
+              "correct": {
+                "const": true
+              }
+            }
+          }
         },
         "explanation": {
           "type": [
@@ -74,6 +98,56 @@
             "maxLength": 64,
             "pattern": ".*\\S.*"
           }
+        }
+      },
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "pattern": "^[Qq][Cc][Mm]$"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "choices"
+        ],
+        "properties": {
+          "answer": {
+            "description": "Optional for a QCM: when absent, the correct choices are used.",
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "answer"
+        ],
+        "not": {
+          "required": [
+            "choices"
+          ]
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": ".*\\S.*"
+        },
+        "correct": {
+          "type": "boolean",
+          "default": false
         }
       }
     }

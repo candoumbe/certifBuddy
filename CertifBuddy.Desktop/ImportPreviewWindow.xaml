@@ -10,6 +10,9 @@
         MinHeight="500"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource PageBackgroundBrush}">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Window.Resources>
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -92,6 +95,14 @@
                                        Style="{StaticResource ValidationTextStyle}"
                                        Text="{Binding AnswerDiagnostic}"
                                        TextWrapping="Wrap" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Visibility="{Binding OriginalCard.IsQcm, Converter={StaticResource BoolToVisibility}}">
+                                <Run Text="{DynamicResource QcmTypePrefix}" FontWeight="SemiBold" />
+                                <LineBreak />
+                                <Run Text="{Binding OriginalCard.ChoicesDisplay, Mode=OneWay}" />
+                            </TextBlock>
                             <TextBlock Margin="0,6,0,0"
                                        Style="{StaticResource SecondaryTextStyle}"
                                        TextWrapping="Wrap">

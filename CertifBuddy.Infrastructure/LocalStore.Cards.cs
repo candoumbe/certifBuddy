@@ -13,7 +13,7 @@ public sealed partial class LocalStore
             using (var command = connection.CreateCommand())
             {
                 command.CommandText = """
-                    SELECT id, package_id, position, question, answer, explanation, language, created_at
+                    SELECT id, package_id, position, question, answer, explanation, language, created_at, type
                     FROM cards
                     WHERE package_id = $package_id
                     ORDER BY position;
@@ -31,7 +31,10 @@ public sealed partial class LocalStore
                         reader.IsDBNull(5) ? null : reader.GetString(5),
                         reader.IsDBNull(6) ? null : reader.GetString(6),
                         ParseDate(reader.GetString(7)),
-                        Array.Empty<string>()));
+                        Array.Empty<string>())
+                    {
+                        Type = ParseCardType(reader.GetString(8))
+                    });
                 }
             }
 
@@ -65,12 +68,40 @@ public sealed partial class LocalStore
                 }
             }
 
+            var choicesByCard = new Dictionary<string, List<CardChoice>>(StringComparer.Ordinal);
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = """
+                    SELECT choices.card_id, choices.text, choices.is_correct
+                    FROM card_choices AS choices
+                    INNER JOIN cards ON cards.id = choices.card_id
+                    WHERE cards.package_id = $package_id
+                    ORDER BY cards.position, choices.position;
+                    """;
+                command.Parameters.AddWithValue("$package_id", packageId);
+                using var reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    var cardId = reader.GetString(0);
+                    if (!choicesByCard.TryGetValue(cardId, out var choices))
+                    {
+                        choices = [];
+                        choicesByCard.Add(cardId, choices);
+                    }
+
+                    choices.Add(new CardChoice(reader.GetString(1), reader.GetInt64(2) == 1));
+                }
+            }
+
             return cards
                 .Select(card => card with
                 {
                     Tags = tagsByCard.TryGetValue(card.Id, out var tags)
                         ? tags
-                        : Array.Empty<string>()
+                        : Array.Empty<string>(),
+                    Choices = choicesByCard.TryGetValue(card.Id, out var choices)
+                        ? choices
+                        : Array.Empty<CardChoice>()
                 })
                 .ToArray();
         });
@@ -110,10 +141,10 @@ public sealed partial class LocalStore
                 Execute(connection, transaction, """
                     INSERT INTO cards (
                         id, package_id, position, question, answer,
-                        explanation, language, created_at
+                        explanation, language, created_at, type
                     ) VALUES (
                         $id, $package_id, $position, $question, $answer,
-                        $explanation, $language, $created_at
+                        $explanation, $language, $created_at, $type
                     );
                     """,
                     ("$id", cardId),
@@ -123,7 +154,8 @@ public sealed partial class LocalStore
                     ("$answer", normalizedContent.Answer),
                     ("$explanation", normalizedContent.Explanation),
                     ("$language", normalizedContent.Language),
-                    ("$created_at", FormatDate(createdAt)));
+                    ("$created_at", FormatDate(createdAt)),
+                    ("$type", FormatCardType(normalizedContent.Type)));
 
                 Execute(connection, transaction, """
                     INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
@@ -132,6 +164,7 @@ public sealed partial class LocalStore
                     ("$card_id", cardId),
                     ("$due_at", FormatDate(createdAt)));
                 InsertCardTags(connection, transaction, cardId, normalizedContent.Tags);
+                InsertCardChoices(connection, transaction, cardId, normalizedContent.Choices);
                 Execute(connection, transaction, """
                     UPDATE packages SET updated_at = $updated_at WHERE id = $package_id;
                     """,
@@ -148,7 +181,11 @@ public sealed partial class LocalStore
                     normalizedContent.Explanation,
                     normalizedContent.Language,
                     createdAt,
-                    normalizedContent.Tags);
+                    normalizedContent.Tags)
+                {
+                    Type = normalizedContent.Type,
+                    Choices = normalizedContent.Choices
+                };
             }
             catch
             {
@@ -173,13 +210,15 @@ public sealed partial class LocalStore
                     SET question = $question,
                         answer = $answer,
                         explanation = $explanation,
-                        language = $language
+                        language = $language,
+                        type = $type
                     WHERE id = $id;
                     """,
                     ("$question", normalizedContent.Question),
                     ("$answer", normalizedContent.Answer),
                     ("$explanation", normalizedContent.Explanation),
                     ("$language", normalizedContent.Language),
+                    ("$type", FormatCardType(normalizedContent.Type)),
                     ("$id", cardId));
                 if (updated == 0)
                 {
@@ -193,6 +232,12 @@ public sealed partial class LocalStore
                     "DELETE FROM card_tags WHERE card_id = $card_id;",
                     ("$card_id", cardId));
                 InsertCardTags(connection, transaction, cardId, normalizedContent.Tags);
+                Execute(
+                    connection,
+                    transaction,
+                    "DELETE FROM card_choices WHERE card_id = $card_id;",
+                    ("$card_id", cardId));
+                InsertCardChoices(connection, transaction, cardId, normalizedContent.Choices);
                 Execute(connection, transaction, """
                     UPDATE packages SET updated_at = $updated_at
                     WHERE id = (SELECT package_id FROM cards WHERE id = $card_id);
@@ -264,4 +309,32 @@ public sealed partial class LocalStore
                 ("$position", position));
         }
     }
+
+    private static void InsertCardChoices(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string cardId,
+        IReadOnlyList<CardChoice> choices)
+    {
+        for (var position = 0; position < choices.Count; position++)
+        {
+            Execute(
+                connection,
+                transaction,
+                """
+                INSERT INTO card_choices (card_id, position, text, is_correct)
+                VALUES ($card_id, $position, $text, $is_correct);
+                """,
+                ("$card_id", cardId),
+                ("$position", position),
+                ("$text", choices[position].Text),
+                ("$is_correct", choices[position].IsCorrect ? 1 : 0));
+        }
+    }
+
+    private static string FormatCardType(CardType type) =>
+        type == CardType.Qcm ? "qcm" : "card";
+
+    private static CardType ParseCardType(string value) =>
+        value == "qcm" ? CardType.Qcm : CardType.Card;
 }

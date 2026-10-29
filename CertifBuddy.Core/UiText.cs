@@ -111,6 +111,12 @@ public static class UiText
             ["ReviewPromptNotSaved"] = ("La sollicitation n’a pas pu être enregistrée.", "The prompt could not be saved."),
             ["ReviewWindowTitle"] = ("Révision", "Review"),
             ["RevealAnswerButton"] = ("Révéler la réponse", "Reveal answer"),
+            ["QcmSingleAnswerHint"] = ("Une seule bonne réponse", "Select one answer"),
+            ["QcmMultipleAnswersHint"] = ("Plusieurs bonnes réponses : cochez-les toutes", "Several correct answers: select all of them"),
+            ["QcmCorrectSelected"] = ("✓ Bonne réponse", "✓ Correct"),
+            ["QcmIncorrectSelected"] = ("✗ Mauvaise réponse", "✗ Incorrect"),
+            ["QcmCorrectMissed"] = ("! Bonne réponse non cochée", "! Correct answer not selected"),
+            ["QcmSelfAssessmentHint"] = ("Cette correction est indicative : seule votre autoévaluation ci-dessous est enregistrée.", "This check is a guide only: only your self-assessment below is recorded."),
             ["CloseWithoutResultHint"] = ("Fermer la bulle (✕) termine la sollicitation sans résultat.", "Closing the bubble (✕) ends the prompt without a result."),
             ["ReviewResultNotSaved"] = ("Le résultat n’a pas pu être enregistré.", "The result could not be saved."),
             ["PackagesHeading"] = ("Paquets de révision", "Revision packages"),
@@ -128,6 +134,14 @@ public static class UiText
             ["CardEditorLanguageInvalid"] = ("Saisissez une balise de langue BCP 47 valide.", "Enter a valid BCP 47 language tag."),
             ["CardEditorTagsInvalid"] = ("Chaque tag doit contenir de 1 à 64 caractères ; 20 tags maximum sont autorisés.", "Each tag must contain 1 to 64 characters; at most 20 tags are allowed."),
             ["CardEditorInvalid"] = ("Vérifiez les champs de la carte.", "Check the card fields."),
+            ["CardTypeLabel"] = ("Type de question", "Question type"),
+            ["CardTypeCard"] = ("Card : question / réponse libre", "Card: question / free answer"),
+            ["CardTypeQcm"] = ("QCM : choix de réponses", "QCM: multiple choice"),
+            ["CardChoicesLabel"] = ("Choix de réponse", "Answer choices"),
+            ["CardChoicesHint"] = ("Un choix par ligne, de 2 à 10. Préfixez chaque bonne réponse par [x] : une seule bonne réponse affiche des boutons radio, plusieurs affichent des cases à cocher.", "One choice per line, 2 to 10. Prefix each correct answer with [x]: one correct answer shows radio buttons, several show checkboxes."),
+            ["CardQcmAnswerHint"] = ("Pour un QCM, la réponse est facultative : laissée vide, elle reprend les bonnes réponses.", "For a QCM the answer is optional: when left empty, it repeats the correct choices."),
+            ["CardEditorChoicesInvalid"] = ("Saisissez de 2 à 10 choix distincts (500 caractères maximum chacun) et marquez au moins une bonne réponse avec [x].", "Enter 2 to 10 distinct choices (up to 500 characters each) and mark at least one correct answer with [x]."),
+            ["QcmTypePrefix"] = ("QCM · choix : ", "QCM · choices: "),
             ["CardEditorInvalidTitle"] = ("Carte invalide", "Invalid card"),
             ["CardLimitReached"] = ("Ce paquet a atteint sa limite de cartes.", "This package has reached its card limit."),
             ["CardMissing"] = ("Cette carte n’existe plus dans le stockage local.", "This card no longer exists in local storage."),
@@ -334,6 +348,14 @@ public static class UiText
             ["ParserTagLength"] = ("un tag doit contenir entre 1 et 64 caractères après trim", "a tag must contain 1 to 64 characters after trimming"),
             ["ParserUnknownProperty"] = ("propriété inconnue", "unknown property"),
             ["ParserDuplicateProperty"] = ("propriété JSON dupliquée", "duplicate JSON property"),
+            ["ParserCardType"] = ("le type doit être « Card » ou « QCM »", "the type must be “Card” or “QCM”"),
+            ["ParserChoicesOnlyForQcm"] = ("les choix ne sont autorisés que pour le type « QCM »", "choices are only allowed for the “QCM” type"),
+            ["ParserChoiceCount"] = ("un QCM doit proposer entre {0} et {1} choix", "a QCM must offer {0} to {1} choices"),
+            ["ParserChoiceLength"] = ("un choix doit contenir entre 1 et {0} caractères après trim", "a choice must contain 1 to {0} characters after trimming"),
+            ["ParserChoiceDuplicate"] = ("deux choix ont le même texte", "two choices have the same text"),
+            ["ParserChoiceNoCorrect"] = ("au moins un choix doit être correct", "at least one choice must be correct"),
+            ["ParserChoiceObject"] = ("un choix doit être un objet", "a choice must be an object"),
+            ["ParserExpectedBoolean"] = ("un booléen est attendu", "a boolean is required"),
             ["StartupInstanceUnresponsive"] = ("L’instance déjà ouverte n’a pas répondu. Réessayez dans quelques instants.", "The existing instance did not respond. Try again in a few moments."),
             ["StartupFailure"] = ("Certif Buddy n’a pas pu démarrer.", "Certif Buddy could not start."),
             ["ActivationServiceFailure"] = ("Le service d’activation de Certif Buddy a échoué.", "The Certif Buddy activation service failed.")
@@ -426,13 +448,25 @@ public static class UiText
             return Format("ParserMaxTags", language, dynamicMatch.Groups["count"].Value);
         }
 
+        if (detail == Format("ParserChoiceCount", "fr", CardChoices.MinimumChoices, CardChoices.MaximumChoices))
+        {
+            return Format("ParserChoiceCount", language, CardChoices.MinimumChoices, CardChoices.MaximumChoices);
+        }
+
+        if (detail == Format("ParserChoiceLength", "fr", CardChoices.MaximumChoiceLength))
+        {
+            return Format("ParserChoiceLength", language, CardChoices.MaximumChoiceLength);
+        }
+
         var keys = new[]
         {
             "ParserRootObject", "ParserExpectedFormat", "ParserRequiredField",
             "ParserExpectedInteger", "ParserExpectedString", "ParserTitleLength", "ParserExpectedArray",
             "ParserCardObject", "ParserExpectedStringOrNull", "ParserExpectedLanguageTag",
             "ParserInvalidLanguageTag", "ParserExpectedStringArray", "ParserTagString",
-            "ParserTagLength", "ParserUnknownProperty", "ParserDuplicateProperty"
+            "ParserTagLength", "ParserUnknownProperty", "ParserDuplicateProperty",
+            "ParserCardType", "ParserChoicesOnlyForQcm", "ParserChoiceDuplicate",
+            "ParserChoiceNoCorrect", "ParserChoiceObject", "ParserExpectedBoolean"
         };
         foreach (var key in keys)
         {

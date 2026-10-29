@@ -20,7 +20,23 @@ public static class CardContentValidator
             throw new ArgumentException("A question is required.", "question");
         }
 
-        if (string.IsNullOrWhiteSpace(content.Answer))
+        ArgumentNullException.ThrowIfNull(content.Choices);
+        if (!Enum.IsDefined(content.Type))
+        {
+            throw new ArgumentException("The card type is invalid.", "type");
+        }
+
+        var choicesError = CardChoices.GetValidationError(content.Type, content.Choices);
+        if (choicesError is not null)
+        {
+            throw new ArgumentException(choicesError, "choices");
+        }
+
+        var choices = CardChoices.Normalize(content.Choices);
+        var answer = content.Type == CardType.Qcm && string.IsNullOrWhiteSpace(content.Answer)
+            ? CardChoices.DeriveAnswer(choices)
+            : content.Answer;
+        if (string.IsNullOrWhiteSpace(answer))
         {
             throw new ArgumentException("An answer is required.", "answer");
         }
@@ -63,11 +79,13 @@ public static class CardContentValidator
 
         return content with
         {
+            Answer = answer,
             Explanation = string.IsNullOrWhiteSpace(content.Explanation)
                 ? null
                 : content.Explanation,
             Language = string.IsNullOrWhiteSpace(language) ? null : language,
-            Tags = tags
+            Tags = tags,
+            Choices = choices
         };
     }
 

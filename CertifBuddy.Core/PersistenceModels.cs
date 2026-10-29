@@ -17,14 +17,26 @@ public sealed record CardRecord(
     string? Explanation,
     string? Language,
     DateTimeOffset CreatedAt,
-    IReadOnlyList<string> Tags);
+    IReadOnlyList<string> Tags)
+{
+    public CardType Type { get; init; } = CardType.Card;
+
+    /// <summary>Gets the QCM choices, in display order; empty for a <see cref="CardType.Card"/>.</summary>
+    public IReadOnlyList<CardChoice> Choices { get; init; } = Array.Empty<CardChoice>();
+}
 
 public sealed record CardContent(
     string Question,
     string Answer,
     string? Explanation,
     string? Language,
-    IReadOnlyList<string> Tags);
+    IReadOnlyList<string> Tags)
+{
+    public CardType Type { get; init; } = CardType.Card;
+
+    /// <summary>Gets the QCM choices, in display order; empty for a <see cref="CardType.Card"/>.</summary>
+    public IReadOnlyList<CardChoice> Choices { get; init; } = Array.Empty<CardChoice>();
+}
 
 public sealed record CardReviewState(
     string CardId,

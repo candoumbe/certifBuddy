@@ -32,8 +32,41 @@
                          VerticalScrollBarVisibility="Auto"
                          Style="{StaticResource FormFieldStyle}" />
                 <TextBlock Margin="0,14,0,6"
+                           Text="{DynamicResource CardTypeLabel}"
+                           Style="{StaticResource FieldLabelTextStyle}" />
+                <ComboBox x:Name="CardTypeComboBox"
+                          MinHeight="38"
+                          AutomationProperties.Name="{DynamicResource CardTypeLabel}"
+                          SelectionChanged="CardTypeComboBox_SelectionChanged">
+                    <ComboBoxItem Content="{DynamicResource CardTypeCard}" />
+                    <ComboBoxItem Content="{DynamicResource CardTypeQcm}" />
+                </ComboBox>
+                <StackPanel x:Name="ChoicesPanel" Visibility="Collapsed">
+                    <TextBlock Margin="0,14,0,6"
+                               Text="{DynamicResource CardChoicesLabel}"
+                               Style="{StaticResource FieldLabelTextStyle}" />
+                    <TextBlock Margin="0,0,0,6"
+                               Text="{DynamicResource CardChoicesHint}"
+                               Style="{StaticResource CaptionTextStyle}"
+                               TextWrapping="Wrap" />
+                    <TextBox x:Name="ChoicesTextBox"
+                             MinHeight="110"
+                             Padding="10"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             AutomationProperties.Name="{DynamicResource CardChoicesLabel}"
+                             Style="{StaticResource FormFieldStyle}" />
+                </StackPanel>
+                <TextBlock Margin="0,14,0,6"
                            Text="{DynamicResource Answer}"
                            Style="{StaticResource FieldLabelTextStyle}" />
+                <TextBlock x:Name="QcmAnswerHintTextBlock"
+                           Margin="0,0,0,6"
+                           Text="{DynamicResource CardQcmAnswerHint}"
+                           Style="{StaticResource CaptionTextStyle}"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed" />
                 <TextBox x:Name="AnswerTextBox"
                          MinHeight="96"
                          Padding="10"

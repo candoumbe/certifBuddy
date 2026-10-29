@@ -110,10 +110,10 @@ public sealed partial class LocalStore
             Execute(connection, transaction, """
                 INSERT INTO cards (
                     id, package_id, position, question, answer,
-                    explanation, language, created_at
+                    explanation, language, created_at, type
                 ) VALUES (
                     $id, $package_id, $position, $question, $answer,
-                    $explanation, $language, $created_at
+                    $explanation, $language, $created_at, $type
                 );
                 """,
                 ("$id", card.Id),
@@ -123,7 +123,9 @@ public sealed partial class LocalStore
                 ("$answer", card.Answer),
                 ("$explanation", card.Explanation),
                 ("$language", card.Language),
-                ("$created_at", FormatDate(card.CreatedAt)));
+                ("$created_at", FormatDate(card.CreatedAt)),
+                ("$type", FormatCardType(card.Type)));
+            InsertCardChoices(connection, transaction, card.Id, card.Choices);
 
             Execute(connection, transaction, """
                 INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)

@@ -35,11 +35,15 @@ public static class PackageExportSerializer
             title = package.Name,
             cards = cards.OrderBy(card => card.Position).Select(card => new
             {
+                type = CardChoices.ToTypeName(card.Type),
                 question = card.Question,
                 answer = card.Answer,
                 explanation = card.Explanation,
                 language = card.Language,
-                tags = card.Tags
+                tags = card.Tags,
+                choices = card.Type == CardType.Qcm
+                    ? card.Choices.Select(choice => new { text = choice.Text, correct = choice.IsCorrect })
+                    : null
             })
         }, Options);
 

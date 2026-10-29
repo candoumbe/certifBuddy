@@ -72,12 +72,29 @@ public sealed class PackageImportParserTests
         var package = _parser.Parse(Encoding.UTF8.GetBytes(PackageImportTemplate.CreateJson()));
 
         Assert.AreEqual("Mon paquet de révision", package.Title);
-        Assert.HasCount(1, package.Cards);
+        Assert.HasCount(3, package.Cards);
+        Assert.AreEqual(CardType.Card, package.Cards[0].Type);
         Assert.AreEqual("Remplacez cette question", package.Cards[0].Question);
         Assert.AreEqual("Remplacez cette réponse", package.Cards[0].Answer);
         Assert.AreEqual("Explication facultative", package.Cards[0].Explanation);
         Assert.AreEqual("fr", package.Cards[0].Language);
         CollectionAssert.AreEqual(new[] { "exemple" }, package.Cards[0].Tags.ToArray());
+        Assert.IsEmpty(package.Cards[0].Choices);
+    }
+
+    [TestMethod]
+    public void PackageImportTemplate_ShowsSingleAndMultipleAnswerQcm()
+    {
+        var package = _parser.Parse(Encoding.UTF8.GetBytes(PackageImportTemplate.CreateJson()));
+        var single = package.Cards[1];
+        var multiple = package.Cards[2];
+
+        Assert.AreEqual(CardType.Qcm, single.Type);
+        Assert.IsFalse(CardChoices.HasMultipleCorrectAnswers(single.Choices));
+        Assert.AreEqual(CardChoices.DeriveAnswer(single.Choices), single.Answer);
+        Assert.AreEqual(CardType.Qcm, multiple.Type);
+        Assert.IsTrue(CardChoices.HasMultipleCorrectAnswers(multiple.Choices));
+        Assert.IsTrue(CardChoices.HasCustomAnswer(multiple.Type, multiple.Answer, multiple.Choices));
     }
 
     [TestMethod]

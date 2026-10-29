@@ -24,11 +24,20 @@ public sealed class PackageImportParser
     private static readonly HashSet<string> CardProperties =
         new(StringComparer.Ordinal)
         {
+            "type",
             "question",
             "answer",
             "explanation",
             "language",
-            "tags"
+            "tags",
+            "choices"
+        };
+
+    private static readonly HashSet<string> ChoiceProperties =
+        new(StringComparer.Ordinal)
+        {
+            "text",
+            "correct"
         };
 
     private static readonly HashSet<string> GrandfatheredLanguageTags =
@@ -204,8 +213,16 @@ public sealed class PackageImportParser
         }
 
         ValidateKnownProperties(element, CardProperties, path);
+        var type = ReadCardType(element, path);
         var question = ReadRequiredString(element, "question", path);
-        var answer = ReadRequiredString(element, "answer", path);
+        var choices = ReadChoices(element, type, path);
+        var answer = type == CardType.Qcm
+            ? ReadOptionalString(element, "answer", path)
+            : ReadRequiredString(element, "answer", path);
+        if (type == CardType.Qcm && string.IsNullOrWhiteSpace(answer))
+        {
+            answer = CardChoices.DeriveAnswer(choices);
+        }
 
         string? explanation = null;
         if (element.TryGetProperty("explanation", out var explanationElement)
@@ -237,7 +254,108 @@ public sealed class PackageImportParser
         }
 
         var tags = ReadTags(element, path);
-        return new ImportedCard(question, answer, explanation, language, tags);
+        return new ImportedCard(question, answer!, explanation, language, tags)
+        {
+            Type = type,
+            Choices = choices
+        };
+    }
+
+    private static CardType ReadCardType(JsonElement card, string path)
+    {
+        if (!card.TryGetProperty("type", out var typeElement))
+        {
+            return CardType.Card;
+        }
+
+        if (typeElement.ValueKind != JsonValueKind.String
+            || !CardChoices.TryParseType(typeElement.GetString(), out var type))
+        {
+            throw Invalid($"{path}.type", UiText.Get("ParserCardType"));
+        }
+
+        return type;
+    }
+
+    private static IReadOnlyList<CardChoice> ReadChoices(
+        JsonElement card,
+        CardType type,
+        string path)
+    {
+        var choicesPath = $"{path}.choices";
+        if (!card.TryGetProperty("choices", out var choicesElement))
+        {
+            if (type == CardType.Qcm)
+            {
+                throw Invalid(choicesPath, "champ obligatoire absent");
+            }
+
+            return Array.Empty<CardChoice>();
+        }
+
+        if (type == CardType.Card)
+        {
+            throw Invalid(choicesPath, UiText.Get("ParserChoicesOnlyForQcm"));
+        }
+
+        if (choicesElement.ValueKind != JsonValueKind.Array)
+        {
+            throw Invalid(choicesPath, "un tableau est attendu");
+        }
+
+        var choices = new List<CardChoice>(choicesElement.GetArrayLength());
+        var position = 0;
+        foreach (var choiceElement in choicesElement.EnumerateArray())
+        {
+            var choicePath = $"{choicesPath}[{position}]";
+            if (choiceElement.ValueKind != JsonValueKind.Object)
+            {
+                throw Invalid(choicePath, UiText.Get("ParserChoiceObject"));
+            }
+
+            ValidateKnownProperties(choiceElement, ChoiceProperties, choicePath);
+            var text = ReadRequiredString(choiceElement, "text", choicePath);
+            var isCorrect = false;
+            if (choiceElement.TryGetProperty("correct", out var correctElement))
+            {
+                if (correctElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+                {
+                    throw Invalid($"{choicePath}.correct", UiText.Get("ParserExpectedBoolean"));
+                }
+
+                isCorrect = correctElement.GetBoolean();
+            }
+
+            choices.Add(new CardChoice(text, isCorrect));
+            position++;
+        }
+
+        var error = CardChoices.GetValidationError(type, choices);
+        if (error is not null)
+        {
+            throw Invalid(choicesPath, error);
+        }
+
+        return CardChoices.Normalize(choices);
+    }
+
+    private static string? ReadOptionalString(
+        JsonElement element,
+        string propertyName,
+        string parentPath)
+    {
+        if (!element.TryGetProperty(propertyName, out var property)
+            || property.ValueKind == JsonValueKind.Null)
+        {
+            return null;
+        }
+
+        if (property.ValueKind != JsonValueKind.String)
+        {
+            throw Invalid($"{parentPath}.{propertyName}", "une chaîne ou null est attendu");
+        }
+
+        return property.GetString();
     }
 
     private static IReadOnlyList<string> ReadTags(JsonElement card, string path)
