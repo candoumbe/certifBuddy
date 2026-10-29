@@ -185,7 +185,7 @@ public sealed class LocalStorePackageTests : LocalStoreTestBase
     {
         var (package, cards) = CreatePackageData(cardCount: 2);
         var invalidCards = cards
-            .Select(card => card.Position == 1 ? card with { Question = " " } : card)
+            .Select(card => card.Position == 1 ? card with { Position = 0 } : card)
             .ToArray();
 
         Assert.ThrowsExactly<LocalStorageException>(

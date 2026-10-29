@@ -23,6 +23,9 @@ public sealed record CardRecord(
 
     /// <summary>Gets the QCM choices, in display order; empty for a <see cref="CardType.Card"/>.</summary>
     public IReadOnlyList<CardChoice> Choices { get; init; } = Array.Empty<CardChoice>();
+
+    /// <summary>Gets the optional PNG or JPEG image shown with the question.</summary>
+    public byte[]? ImageData { get; init; }
 }
 
 public sealed record CardContent(
@@ -36,6 +39,9 @@ public sealed record CardContent(
 
     /// <summary>Gets the QCM choices, in display order; empty for a <see cref="CardType.Card"/>.</summary>
     public IReadOnlyList<CardChoice> Choices { get; init; } = Array.Empty<CardChoice>();
+
+    /// <summary>Gets the optional PNG or JPEG image shown with the question.</summary>
+    public byte[]? ImageData { get; init; }
 }
 
 public sealed record CardReviewState(

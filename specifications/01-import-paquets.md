@@ -18,7 +18,7 @@ bilan et les cartes créées avec le contenu affiché avant confirmation.
 
 - Sélection d’un fichier local, aperçu, validation et confirmation de création.
 - Paquets nommés conservés localement ; liste, sélection du paquet actif, renommage et suppression.
-- Contenu de carte limité au MVP à une question et une réponse textuelles.
+- Question au format texte et/ou image ; une carte peut être uniquement illustrée.
 - Erreurs d’import explicites et associées à un enregistrement ou emplacement équivalent du format retenu.
 - Export local d’un paquet au même format JSON v1, réimportable.
 
@@ -72,7 +72,8 @@ dans `title` est proposé comme nom initial du paquet et reste modifiable dans l
 | `title`                        | chaîne             | obligatoire                | Après suppression des espaces de bord, 1 à 100 caractères ; devient le nom proposé du paquet.                                                                                                                   |
 | `cards`                        | tableau            | obligatoire                | De 1 à 5 000 cartes ; l’ordre du tableau définit l’ordre initial des cartes.                                                                                                                                    |
 | `cards[].type`                 | chaîne             | facultatif                 | `Card` (question / réponse libre, valeur par défaut) ou `QCM` (choix de réponses) ; comparaison sans distinction de casse.                                                                                     |
-| `cards[].question`             | chaîne             | obligatoire                | Au moins un caractère non blanc ; conservée comme texte brut.                                                                                                                                                   |
+| `cards[].question`             | chaîne             | conditionnelle              | Au moins un caractère non blanc, sauf si une image est fournie ; conservée comme texte brut. |
+| `cards[].image`                | chaîne base64      | facultatif                  | Image PNG ou JPEG encodée en base64, 4 Mio maximum décodée. Elle peut constituer à elle seule la question. |
 | `cards[].answer`               | chaîne             | obligatoire pour `Card`    | Au moins un caractère non blanc ; conservée comme texte brut. Facultative pour un `QCM` : absente ou blanche, elle reprend le texte des bonnes réponses, une par ligne.                                         |
 | `cards[].choices`              | tableau d’objets   | obligatoire pour `QCM`     | Interdit pour `Card`. De 2 à 10 choix dans l’ordre d’affichage ; textes distincts après trim et sans distinction de casse ; au moins un choix correct.                                                          |
 | `cards[].choices[].text`       | chaîne             | obligatoire                | 1 à 500 caractères après trim ; texte brut.                                                                                                                                                                     |
@@ -178,8 +179,8 @@ tags et états initiaux via l’écriture transactionnelle de l’US-002. Le che
 stockage.
 
 Les questions, réponses, explications et tags sont affichés comme texte simple. Les cartes identiques restent présentes
-et ordonnées. Une entrée structurellement invalide est refusée avec son chemin JSON. Les chaînes question/réponse vides
-ou blanches restent disponibles dans l’aperçu pour correction ou exclusion (US-004).
+et ordonnées. Une entrée structurellement invalide est refusée avec son chemin JSON. Une question sans texte ni image, ainsi qu’une réponse vide
+ou blanche, restent disponibles dans l’aperçu pour correction ou exclusion (US-004).
 
 ### Implémentation US-004
 
@@ -196,7 +197,7 @@ structurelles et propriétés inconnues restent bloquantes au parseur.
 | ID     | Type        | Critère                                                                                                                                                                                      | Score | Annotation                                                                                 |
 |--------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----:|--------------------------------------------------------------------------------------------|
 | IMP-01 | Fonctionnel | Un fichier JSON conforme au contrat ci-dessus contenant N cartes permet de prévisualiser N cartes ; confirmer crée exactement les cartes retenues dans l’ordre source.                       |   3   | `[Implémenté — parser et persistance testés ; aperçu WPF compilé ; corpus réel à valider]` |
-| IMP-02 | Cas limite  | Une carte avec `question` ou `answer` vide/blanc est identifiée par son index/chemin JSON et ne devient pas une carte tant qu’elle n’est pas corrigée dans l’aperçu ou exclue explicitement. |   3   | `[Implémenté — aperçu, correction et exclusion testés]`                                    |
+| IMP-02 | Cas limite  | Une carte sans texte de question ni image, ou avec une réponse vide/blanche, est identifiée par son index/chemin JSON et ne devient pas une carte tant qu’elle n’est pas corrigée dans l’aperçu ou exclue explicitement. |   3   | `[Implémenté — aperçu, correction et exclusion testés]` |
 | IMP-03 | Fonctionnel | Format, titre, nombre de cartes et contenu sont visibles avant confirmation ; JSON invalide, version inconnue ou champs requis absents produisent un diagnostic compréhensible.              |   3   | `[Implémenté — parseur testé, aperçu WPF compilé]`                                         |
 | IMP-04 | Limite      | Un fichier de plus de 10 Mio ou contenant plus de 5 000 cartes est refusé intégralement avec indication de la limite dépassée.                                                               |   3   | `[Implémenté — limites exactes testées]`                                                   |
 | IMP-05 | Négatif     | Le contenu importé est traité comme texte ; l’application n’exécute pas de contenu du fichier et n’envoie pas le fichier à un service distant.                                               |   3   | `[Implémenté — texte simple et import local ; tests de contenu inerte]`                    |
@@ -209,8 +210,8 @@ structurelles et propriétés inconnues restent bloquantes au parseur.
 - Le nom du paquet est saisi avant ou au moment de la confirmation ; il doit contenir au moins un caractère non blanc.
   Proposition de longueur maximale : 100 caractères.
 - Le paquet est créé seulement après confirmation explicite ; l’aperçu n’est pas une création implicite.
-- JSON est le format d’import initial. Une carte est au minimum un couple question/réponse, sans réponse générée ni
-  interprétation pédagogique.
+- JSON est le format d’import initial. Une carte contient une question textuelle ou une image, et une réponse, sans
+  réponse générée ni interprétation pédagogique.
 - Supprimer un paquet supprime également son contenu et son historique local associés après confirmation. Une fonction
   de corbeille/restauration n’est pas incluse.
 - Le choix « supprimer un paquet actif » désactive ce paquet et arrête ses sollicitations.

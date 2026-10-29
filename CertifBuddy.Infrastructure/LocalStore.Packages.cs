@@ -63,6 +63,18 @@ public sealed partial class LocalStore
             }
 
             ArgumentNullException.ThrowIfNull(card.Tags);
+            if (string.IsNullOrWhiteSpace(card.Question) && card.ImageData is null)
+            {
+                throw new ArgumentException(
+                    "A card requires question text or an image.",
+                    cardsParameterName);
+            }
+
+            if (card.ImageData is not null
+                && CardImageValidator.GetValidationError(card.ImageData) is not null)
+            {
+                throw new ArgumentException("The card image is invalid.", cardsParameterName);
+            }
         }
     }
 
@@ -110,10 +122,10 @@ public sealed partial class LocalStore
             Execute(connection, transaction, """
                 INSERT INTO cards (
                     id, package_id, position, question, answer,
-                    explanation, language, created_at, type
+                    explanation, language, created_at, type, image_data
                 ) VALUES (
                     $id, $package_id, $position, $question, $answer,
-                    $explanation, $language, $created_at, $type
+                    $explanation, $language, $created_at, $type, $image_data
                 );
                 """,
                 ("$id", card.Id),
@@ -124,7 +136,8 @@ public sealed partial class LocalStore
                 ("$explanation", card.Explanation),
                 ("$language", card.Language),
                 ("$created_at", FormatDate(card.CreatedAt)),
-                ("$type", FormatCardType(card.Type)));
+                ("$type", FormatCardType(card.Type)),
+                ("$image_data", card.ImageData));
             InsertCardChoices(connection, transaction, card.Id, card.Choices);
 
             Execute(connection, transaction, """

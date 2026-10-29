@@ -98,6 +98,24 @@ public sealed class PackageImportReviewTests
     }
 
     [TestMethod]
+    public void Review_ImageOnlyQuestionIsValidAndPreservesImageOnConfirmation()
+    {
+        var image = CardImageTestData.Png;
+        var package = Parse(
+            $$"""{"image":"{{Convert.ToBase64String(image)}}","answer":"Réponse"}""");
+        var review = new PackageImportReview(package);
+
+        Assert.IsTrue(review.Cards[0].HasImage);
+        Assert.AreEqual(string.Empty, review.Cards[0].QuestionDiagnostic);
+        Assert.IsTrue(review.CanConfirm);
+
+        var records = review.CreateRecords("Paquet illustré", DateTimeOffset.UtcNow);
+
+        Assert.AreEqual(string.Empty, records.Cards[0].Question);
+        CollectionAssert.AreEqual(image, records.Cards[0].ImageData);
+    }
+
+    [TestMethod]
     public void Review_CannotConfirmWhenCardsAreInvalidOrAllExcluded()
     {
         var review = CreateReview("""{"question":"","answer":"A"}""");
@@ -157,7 +175,7 @@ public sealed class PackageImportReviewTests
         Assert.AreEqual("Card 1", review.Cards[0].DisplayLabel);
         Assert.AreEqual("Invalid — correct the question and answer, or exclude this card.", review.Cards[0].Status);
         Assert.AreEqual(
-            "$.cards[0].question: the question cannot be empty or whitespace.",
+            "$.cards[0].question: the question must contain text or an image.",
             review.Cards[0].QuestionDiagnostic);
         Assert.AreEqual(
             "1 accepted (1 valid, 0 corrected), 0 excluded, 1 invalid out of 2 cards.",

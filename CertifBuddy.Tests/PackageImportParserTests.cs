@@ -67,6 +67,47 @@ public sealed class PackageImportParserTests
     }
 
     [TestMethod]
+    public void Parse_ImageOnlyQuestion_AcceptsBase64Png()
+    {
+        var image = CardImageTestData.Png;
+        var json = $$"""
+            {"format":"certif-buddy","schemaVersion":1,"title":"Illustrée","cards":[
+              {"image":"{{Convert.ToBase64String(image)}}","answer":"Réponse"}
+            ]}
+            """;
+
+        var card = Parse(json).Cards[0];
+
+        Assert.AreEqual(string.Empty, card.Question);
+        CollectionAssert.AreEqual(image, card.ImageData);
+        Assert.AreEqual("Réponse", card.Answer);
+    }
+
+    [TestMethod]
+    public void Parse_InvalidQuestionImage_ReportsItsJsonPath()
+    {
+        var exception = Assert.ThrowsExactly<PackageImportException>(() => Parse("""
+            {"format":"certif-buddy","schemaVersion":1,"title":"Illustrée","cards":[
+              {"question":"","image":"bm90IGFuIGltYWdl","answer":"Réponse"}
+            ]}
+            """));
+
+        StringAssert.Contains(exception.Message, "$.cards[0].image");
+    }
+
+    [TestMethod]
+    public void Parse_NullQuestionWithImage_RejectsWrongQuestionType()
+    {
+        var exception = Assert.ThrowsExactly<PackageImportException>(() => Parse($$"""
+            {"format":"certif-buddy","schemaVersion":1,"title":"Illustrée","cards":[
+              {"question":null,"image":"{{Convert.ToBase64String(CardImageTestData.Png)}}","answer":"Réponse"}
+            ]}
+            """));
+
+        StringAssert.Contains(exception.Message, "$.cards[0].question");
+    }
+
+    [TestMethod]
     public void PackageImportTemplate_IsValidV1AndContainsEditableExamples()
     {
         var package = _parser.Parse(Encoding.UTF8.GetBytes(PackageImportTemplate.CreateJson()));

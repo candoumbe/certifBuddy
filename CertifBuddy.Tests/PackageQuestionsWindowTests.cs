@@ -2,8 +2,9 @@ using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Media;
 using System.Windows.Threading;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
 
@@ -55,6 +56,9 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Assert.AreEqual(Visibility.Visible, Control<FrameworkElement>(main, "AvatarPageContent").Visibility);
             var multiPackagePrompt = new ReviewPromptWindow(second.Cards[0], Store, second.Package.Name);
             var singlePackagePrompt = new ReviewPromptWindow(first.Cards[0], Store);
+            var imageOnlyPrompt = new ReviewPromptWindow(
+                first.Cards[0] with { Question = string.Empty, ImageData = CreatePngImage() },
+                Store);
             try
             {
                 var origin = Control<TextBlock>(multiPackagePrompt, "PackageOriginTextBlock");
@@ -65,9 +69,18 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 Assert.AreEqual(
                     Visibility.Collapsed,
                     Control<TextBlock>(singlePackagePrompt, "PackageOriginTextBlock").Visibility);
+                Assert.AreEqual(
+                    Visibility.Collapsed,
+                    Control<TextBlock>(imageOnlyPrompt, "QuestionTextBlock").Visibility);
+                Assert.AreEqual(
+                    Visibility.Visible,
+                    Control<Image>(imageOnlyPrompt, "QuestionImage").Visibility);
+                Assert.IsInstanceOfType<BitmapSource>(
+                    Control<Image>(imageOnlyPrompt, "QuestionImage").Source);
             }
             finally
             {
+                imageOnlyPrompt.Close();
                 multiPackagePrompt.Close();
                 singlePackagePrompt.Close();
             }
@@ -401,6 +414,24 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
     private static T Control<T>(Window window, string name) where T : FrameworkElement =>
         window.FindName(name) as T
         ?? throw new AssertFailedException($"Missing {typeof(T).Name}: {name}.");
+
+    private static byte[] CreatePngImage()
+    {
+        var bitmap = BitmapSource.Create(
+            1,
+            1,
+            96,
+            96,
+            PixelFormats.Bgra32,
+            null,
+            new byte[] { 0x20, 0x40, 0x60, 0xFF },
+            4);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        using var stream = new MemoryStream();
+        encoder.Save(stream);
+        return stream.ToArray();
+    }
 
     private static T RowControl<T>(ListBox list, int index, string name) where T : FrameworkElement
     {

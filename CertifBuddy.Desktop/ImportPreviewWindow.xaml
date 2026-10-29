@@ -81,6 +81,10 @@
                                        Style="{StaticResource ValidationTextStyle}"
                                        Text="{Binding QuestionDiagnostic}"
                                        TextWrapping="Wrap" />
+                            <TextBlock Margin="0,5,0,0"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       Text="{DynamicResource CardImageAttached}"
+                                       Visibility="{Binding HasImage, Converter={StaticResource BoolToVisibility}}" />
                             <TextBlock Margin="0,8,0,3"
                                        Style="{StaticResource BodyTextStyle}"
                                        FontWeight="SemiBold"

@@ -26,6 +26,7 @@ public sealed class PackageImportParser
         {
             "type",
             "question",
+            "image",
             "answer",
             "explanation",
             "language",
@@ -214,7 +215,26 @@ public sealed class PackageImportParser
 
         ValidateKnownProperties(element, CardProperties, path);
         var type = ReadCardType(element, path);
-        var question = ReadRequiredString(element, "question", path);
+        var imageData = ReadImageData(element, path);
+        string question;
+        if (!element.TryGetProperty("question", out var questionElement))
+        {
+            if (imageData is null)
+            {
+                throw Invalid($"{path}.question", "champ obligatoire absent");
+            }
+
+            question = string.Empty;
+        }
+        else if (questionElement.ValueKind != JsonValueKind.String)
+        {
+            throw Invalid($"{path}.question", "une chaîne est attendue");
+        }
+        else
+        {
+            question = questionElement.GetString() ?? string.Empty;
+        }
+
         var choices = ReadChoices(element, type, path);
         var answer = type == CardType.Qcm
             ? ReadOptionalString(element, "answer", path)
@@ -257,7 +277,8 @@ public sealed class PackageImportParser
         return new ImportedCard(question, answer!, explanation, language, tags)
         {
             Type = type,
-            Choices = choices
+            Choices = choices,
+            ImageData = imageData
         };
     }
 
@@ -356,6 +377,48 @@ public sealed class PackageImportParser
         }
 
         return property.GetString();
+    }
+
+    private static byte[]? ReadImageData(JsonElement card, string path)
+    {
+        if (!card.TryGetProperty("image", out var imageElement)
+            || imageElement.ValueKind == JsonValueKind.Null)
+        {
+            return null;
+        }
+
+        var imagePath = $"{path}.image";
+        if (imageElement.ValueKind != JsonValueKind.String)
+        {
+            throw Invalid(imagePath, "une chaîne base64 ou null est attendue");
+        }
+
+        var encoded = imageElement.GetString()
+            ?? throw Invalid(imagePath, "une chaîne base64 est attendue");
+        var maximumEncodedLength =
+            ((CardImageValidator.MaximumImageSizeBytes + 2) / 3) * 4;
+        if (encoded.Length > maximumEncodedLength)
+        {
+            throw Invalid(imagePath, UiText.Get("ParserImageSize"));
+        }
+
+        byte[] imageData;
+        try
+        {
+            imageData = Convert.FromBase64String(encoded);
+        }
+        catch (FormatException)
+        {
+            throw Invalid(imagePath, "une chaîne base64 valide est attendue");
+        }
+
+        var validationError = CardImageValidator.GetValidationError(imageData);
+        if (validationError is not null)
+        {
+            throw Invalid(imagePath, validationError);
+        }
+
+        return imageData;
     }
 
     private static IReadOnlyList<string> ReadTags(JsonElement card, string path)

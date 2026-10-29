@@ -58,6 +58,34 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    public void CreateAndUpdateCard_ImageOnlyQuestionPersistsAndCanBeRemoved()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        Store.DeleteCard(package.Id, cards[0].Id);
+        var image = CardImageTestData.Png;
+
+        var created = Store.CreateCard(
+            package.Id,
+            new CardContent("", "Answer", null, null, []) { ImageData = image },
+            Utc(2026, 10, 20, 10));
+        var reopenedStore = new LocalStore(new LocalDatabase(DatabaseFilePath));
+        var persisted = reopenedStore.GetCards(package.Id).Single();
+
+        Assert.AreEqual(string.Empty, persisted.Question);
+        CollectionAssert.AreEqual(image, persisted.ImageData);
+
+        Assert.IsTrue(reopenedStore.UpdateCard(
+            created.Id,
+            new CardContent("Text question", "Updated answer", null, null, [])));
+        persisted = reopenedStore.GetCards(package.Id).Single();
+
+        Assert.AreEqual("Text question", persisted.Question);
+        Assert.IsNull(persisted.ImageData);
+        Assert.AreEqual("Updated answer", persisted.Answer);
+    }
+
+    [TestMethod]
     public void CreateCard_StorageFailureRollsBackCardAndReviewState()
     {
         var (package, cards) = CreatePackageData(cardCount: 1);

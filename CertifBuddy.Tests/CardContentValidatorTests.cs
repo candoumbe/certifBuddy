@@ -56,4 +56,75 @@ public sealed class CardContentValidatorTests
         Assert.HasCount(CardContentValidator.MaximumTagsPerCard, normalized.Tags);
         Assert.IsTrue(normalized.Tags.All(tag => tag.Length == 64));
     }
+
+    [TestMethod]
+    public void ValidateAndNormalize_AcceptsImageOnlyQuestionAndCopiesImageData()
+    {
+        var image = CardImageTestData.Png;
+        var normalized = CardContentValidator.ValidateAndNormalize(
+            new CardContent("", "Answer", null, null, []) { ImageData = image });
+
+        Assert.AreEqual(string.Empty, normalized.Question);
+        Assert.AreEqual("Answer", normalized.Answer);
+        CollectionAssert.AreEqual(image, normalized.ImageData);
+        Assert.AreNotSame(image, normalized.ImageData);
+
+        var qcm = CardContentValidator.ValidateAndNormalize(
+            new CardContent("", "", null, null, [])
+            {
+                Type = CardType.Qcm,
+                Choices = [new CardChoice("Correct", true), new CardChoice("Incorrect", false)],
+                ImageData = image
+            });
+        Assert.AreEqual(string.Empty, qcm.Question);
+        Assert.AreEqual("Correct", qcm.Answer);
+    }
+
+    [TestMethod]
+    public void ValidateAndNormalize_RejectsImageWithoutQuestionTextOrInvalidImageBytes()
+    {
+        var missingQuestion = Assert.ThrowsExactly<ArgumentException>(() =>
+            CardContentValidator.ValidateAndNormalize(
+                new CardContent(" ", "Answer", null, null, [])));
+        Assert.AreEqual("question", missingQuestion.ParamName);
+
+        var invalidImage = Assert.ThrowsExactly<ArgumentException>(() =>
+            CardContentValidator.ValidateAndNormalize(
+                new CardContent("Question", "Answer", null, null, [])
+                {
+                    ImageData = [0x00, 0x01]
+                }));
+        Assert.AreEqual("image", invalidImage.ParamName);
+    }
+
+    [TestMethod]
+    public void ValidateAndNormalize_EnforcesQuestionImageSizeLimit()
+    {
+        var image = new byte[CardImageValidator.MaximumImageSizeBytes + 1];
+        CardImageTestData.Png.AsSpan(0, 8).CopyTo(image);
+
+        var exception = Assert.ThrowsExactly<ArgumentException>(() =>
+            CardContentValidator.ValidateAndNormalize(
+                new CardContent("Question", "Answer", null, null, [])
+                {
+                    ImageData = image
+                }));
+
+        Assert.AreEqual("image", exception.ParamName);
+    }
+
+    [TestMethod]
+    public void ValidateAndNormalize_AcceptsImageAtMaximumSize()
+    {
+        var image = new byte[CardImageValidator.MaximumImageSizeBytes];
+        CardImageTestData.Png.AsSpan(0, 8).CopyTo(image);
+
+        var normalized = CardContentValidator.ValidateAndNormalize(
+            new CardContent("Question", "Answer", null, null, [])
+            {
+                ImageData = image
+            });
+
+        Assert.HasCount(CardImageValidator.MaximumImageSizeBytes, normalized.ImageData!);
+    }
 }

@@ -13,7 +13,7 @@ public sealed partial class LocalStore
             using (var command = connection.CreateCommand())
             {
                 command.CommandText = """
-                    SELECT id, package_id, position, question, answer, explanation, language, created_at, type
+                    SELECT id, package_id, position, question, answer, explanation, language, created_at, type, image_data
                     FROM cards
                     WHERE package_id = $package_id
                     ORDER BY position;
@@ -33,7 +33,8 @@ public sealed partial class LocalStore
                         ParseDate(reader.GetString(7)),
                         Array.Empty<string>())
                     {
-                        Type = ParseCardType(reader.GetString(8))
+                        Type = ParseCardType(reader.GetString(8)),
+                        ImageData = reader.IsDBNull(9) ? null : (byte[])reader[9]
                     });
                 }
             }
@@ -141,10 +142,10 @@ public sealed partial class LocalStore
                 Execute(connection, transaction, """
                     INSERT INTO cards (
                         id, package_id, position, question, answer,
-                        explanation, language, created_at, type
+                        explanation, language, created_at, type, image_data
                     ) VALUES (
                         $id, $package_id, $position, $question, $answer,
-                        $explanation, $language, $created_at, $type
+                        $explanation, $language, $created_at, $type, $image_data
                     );
                     """,
                     ("$id", cardId),
@@ -155,7 +156,8 @@ public sealed partial class LocalStore
                     ("$explanation", normalizedContent.Explanation),
                     ("$language", normalizedContent.Language),
                     ("$created_at", FormatDate(createdAt)),
-                    ("$type", FormatCardType(normalizedContent.Type)));
+                    ("$type", FormatCardType(normalizedContent.Type)),
+                    ("$image_data", normalizedContent.ImageData));
 
                 Execute(connection, transaction, """
                     INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
@@ -184,7 +186,8 @@ public sealed partial class LocalStore
                     normalizedContent.Tags)
                 {
                     Type = normalizedContent.Type,
-                    Choices = normalizedContent.Choices
+                    Choices = normalizedContent.Choices,
+                    ImageData = normalizedContent.ImageData?.ToArray()
                 };
             }
             catch
@@ -211,7 +214,8 @@ public sealed partial class LocalStore
                         answer = $answer,
                         explanation = $explanation,
                         language = $language,
-                        type = $type
+                        type = $type,
+                        image_data = $image_data
                     WHERE id = $id;
                     """,
                     ("$question", normalizedContent.Question),
@@ -219,6 +223,7 @@ public sealed partial class LocalStore
                     ("$explanation", normalizedContent.Explanation),
                     ("$language", normalizedContent.Language),
                     ("$type", FormatCardType(normalizedContent.Type)),
+                    ("$image_data", normalizedContent.ImageData),
                     ("$id", cardId));
                 if (updated == 0)
                 {

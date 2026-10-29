@@ -14,6 +14,9 @@ public sealed record ImportedCard(
     /// <summary>Gets the QCM choices, in display order; empty for a <see cref="CardType.Card"/>.</summary>
     public IReadOnlyList<CardChoice> Choices { get; init; } = Array.Empty<CardChoice>();
 
+    /// <summary>Gets the optional PNG or JPEG image shown with the question.</summary>
+    public byte[]? ImageData { get; init; }
+
     public string TagsDisplay => string.Join(", ", Tags);
 
     public bool IsQcm => Type == CardType.Qcm;
@@ -52,11 +55,19 @@ public sealed record ImportedPackage(
         }
 
         if (cards.Any(card =>
-                string.IsNullOrWhiteSpace(card.Question)
+                (string.IsNullOrWhiteSpace(card.Question) && card.ImageData is null)
                 || string.IsNullOrWhiteSpace(card.Answer)))
         {
             throw new ArgumentException(
                 "Toutes les cartes acceptées doivent avoir une question et une réponse non blanches.",
+                nameof(cards));
+        }
+
+        if (cards.Any(card => card.ImageData is not null
+            && CardImageValidator.GetValidationError(card.ImageData) is not null))
+        {
+            throw new ArgumentException(
+                "Every question image must be a valid PNG or JPEG up to 4 MiB.",
                 nameof(cards));
         }
 
@@ -88,7 +99,8 @@ public sealed record ImportedPackage(
                 card.Tags)
             {
                 Type = card.Type,
-                Choices = card.Choices
+                Choices = card.Choices,
+                ImageData = card.ImageData?.ToArray()
             })
             .ToArray();
 

@@ -27,6 +27,8 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
 
     public ImportedCard OriginalCard { get; }
 
+    public bool HasImage => OriginalCard.ImageData is not null;
+
     public string Question
     {
         get => _question;
@@ -86,7 +88,7 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
     }
 
     public string QuestionDiagnostic =>
-        string.IsNullOrWhiteSpace(Question)
+        string.IsNullOrWhiteSpace(Question) && OriginalCard.ImageData is null
             ? $"$.cards[{Index}].question: {UiText.Get("QuestionRequired", _uiLanguage)}"
             : string.Empty;
 

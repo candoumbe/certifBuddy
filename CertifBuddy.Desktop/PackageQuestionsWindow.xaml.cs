@@ -1,4 +1,6 @@
 using System.Windows;
+using System.IO;
+using System.Windows.Media.Imaging;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 
@@ -178,7 +180,7 @@ public partial class PackageQuestionsWindow : Window
         try
         {
             var cards = _localStore.GetCards(_package.Id)
-                .Select(card => new PackageCardItem(card))
+                .Select(PackageCardItem.Create)
                 .ToArray();
             PackageCardsList.ItemsSource = cards;
             PackageCardsList.SelectedItem = cards.FirstOrDefault(
@@ -206,7 +208,34 @@ public partial class PackageQuestionsWindow : Window
 
     private sealed record PackageCardItem(CardRecord Card)
     {
+        public static PackageCardItem Create(CardRecord card)
+        {
+            if (card.ImageData is null)
+            {
+                return new PackageCardItem(card);
+            }
+
+            try
+            {
+                return new PackageCardItem(card)
+                {
+                    QuestionImage = CardImageSource.Load(card.ImageData)
+                };
+            }
+            catch (InvalidDataException)
+            {
+                return new PackageCardItem(card)
+                {
+                    QuestionImageError = UiText.Get(
+                        "QuestionImageCouldNotBeLoaded",
+                        UiResources.CurrentLanguage)
+                };
+            }
+        }
+
         public string Question => Card.Question;
+        public BitmapImage? QuestionImage { get; private init; }
+        public string? QuestionImageError { get; private init; }
         public string Answer => Card.Answer;
         public string? Explanation => Card.Explanation;
         public string? Language => Card.Language;

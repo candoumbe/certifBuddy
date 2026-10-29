@@ -15,9 +15,15 @@ public static class CardContentValidator
         ArgumentNullException.ThrowIfNull(content.Answer);
         ArgumentNullException.ThrowIfNull(content.Tags);
 
-        if (string.IsNullOrWhiteSpace(content.Question))
+        if (string.IsNullOrWhiteSpace(content.Question) && content.ImageData is null)
         {
             throw new ArgumentException("A question is required.", "question");
+        }
+
+        if (content.ImageData is not null
+            && CardImageValidator.GetValidationError(content.ImageData) is not null)
+        {
+            throw new ArgumentException("The question image is invalid.", "image");
         }
 
         ArgumentNullException.ThrowIfNull(content.Choices);
@@ -85,7 +91,8 @@ public static class CardContentValidator
                 : content.Explanation,
             Language = string.IsNullOrWhiteSpace(language) ? null : language,
             Tags = tags,
-            Choices = choices
+            Choices = choices,
+            ImageData = content.ImageData?.ToArray()
         };
     }
 

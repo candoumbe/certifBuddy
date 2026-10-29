@@ -46,7 +46,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var expectedColumns = new Dictionary<string, string[]>
         {
             ["packages"] = ["id", "name", "created_at", "updated_at"],
-            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type"],
+            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data"],
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
@@ -85,6 +85,54 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
                 migratedConnection,
                 "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"));
         Assert.AreEqual(AppSettings.Default, new LocalStore(database).GetSettings());
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionFifteenPreservingCardRelationsAndReviewHistory()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        var card = Store.GetCards(package.Id).Single();
+        Store.UpdateCard(
+            card.Id,
+            new CardContent("Question", "", null, null, ["migration", "kept"])
+            {
+                Type = CardType.Qcm,
+                Choices =
+                [
+                    new CardChoice("Correct", true),
+                    new CardChoice("Incorrect", false)
+                ]
+            });
+        var shownAt = Utc(2026, 10, 20, 10);
+        var review = Store.StartReview(card.Id, shownAt);
+        Store.CompleteReview(review.Id, shownAt.AddMinutes(1), ReviewOutcome.Good);
+        var originalState = Store.GetReviewState(card.Id);
+        var originalEvents = Store.GetReviewEvents(package.Id);
+        ExecuteSql("PRAGMA user_version = 15;");
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedStore = new LocalStore(migratedDatabase);
+        var migratedCard = migratedStore.GetCards(package.Id).Single();
+
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual("Question", migratedCard.Question);
+        Assert.AreEqual(CardType.Qcm, migratedCard.Type);
+        CollectionAssert.AreEqual(
+            new[] { new CardChoice("Correct", true), new CardChoice("Incorrect", false) },
+            migratedCard.Choices.ToArray());
+        CollectionAssert.AreEqual(new[] { "migration", "kept" }, migratedCard.Tags.ToArray());
+        Assert.AreEqual(originalState, migratedStore.GetReviewState(card.Id));
+        CollectionAssert.AreEqual(originalEvents.ToArray(),
+            migratedStore.GetReviewEvents(package.Id).ToArray());
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM pragma_foreign_key_check;"));
+
+        var imageOnly = migratedStore.CreateCard(
+            package.Id,
+            new CardContent("", "Answer", null, null, []) { ImageData = CardImageTestData.Png },
+            Utc(2026, 10, 21, 10));
+        Assert.AreEqual(string.Empty, imageOnly.Question);
     }
 
     [TestMethod]

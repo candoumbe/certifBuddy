@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 15;
+    public const int CurrentSchemaVersion = 16;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -121,6 +121,12 @@ public sealed class LocalDatabase
         while (version < CurrentSchemaVersion)
         {
             var migratingFromVersion = version;
+            var migrateCardImages = version == 15;
+            if (migrateCardImages)
+            {
+                SetForeignKeyEnforcement(connection, enabled: false);
+            }
+
             using var transaction = connection.BeginTransaction();
             try
             {
@@ -186,6 +192,10 @@ public sealed class LocalDatabase
                         ApplyQcmCardsMigration(connection, transaction);
                         version = 15;
                         break;
+                    case 15:
+                        ApplyCardImagesMigration(connection, transaction);
+                        version = 16;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -210,6 +220,35 @@ public sealed class LocalDatabase
                     $"La migration de la base locale depuis la version {migratingFromVersion} a échoué.",
                     exception);
             }
+            finally
+            {
+                if (migrateCardImages)
+                {
+                    SetForeignKeyEnforcement(connection, enabled: true);
+                    VerifyForeignKeys(connection);
+                }
+            }
+        }
+    }
+
+    private static void SetForeignKeyEnforcement(SqliteConnection connection, bool enabled)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = $"PRAGMA foreign_keys = {(enabled ? "ON" : "OFF")};";
+        command.ExecuteNonQuery();
+    }
+
+    private static void VerifyForeignKeys(SqliteConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA foreign_key_check;";
+        using var reader = command.ExecuteReader();
+        if (reader.Read())
+        {
+            throw new LocalStorageException(
+                "La migration de la base locale a créé une référence invalide.",
+                new InvalidOperationException("La vérification des clés étrangères a échoué."),
+                LocalStorageErrorKind.Corrupted);
         }
     }
 
@@ -298,6 +337,47 @@ public sealed class LocalDatabase
                 is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
                 PRIMARY KEY (card_id, position)
             );
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyCardImagesMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            CREATE TABLE cards_with_images (
+                id TEXT PRIMARY KEY NOT NULL,
+                package_id TEXT NOT NULL REFERENCES packages(id) ON DELETE CASCADE,
+                position INTEGER NOT NULL CHECK (position >= 0),
+                question TEXT NOT NULL,
+                answer TEXT NOT NULL CHECK (length(trim(answer)) > 0),
+                explanation TEXT,
+                language TEXT,
+                created_at TEXT NOT NULL,
+                type TEXT NOT NULL DEFAULT 'card'
+                    CHECK (type IN ('card', 'qcm')),
+                image_data BLOB,
+                CHECK (length(trim(question)) > 0 OR image_data IS NOT NULL),
+                UNIQUE (package_id, position)
+            );
+
+            INSERT INTO cards_with_images (
+                id, package_id, position, question, answer,
+                explanation, language, created_at, type, image_data
+            )
+            SELECT
+                id, package_id, position, question, answer,
+                explanation, language, created_at, type, NULL
+            FROM cards;
+
+            DROP TABLE cards;
+            ALTER TABLE cards_with_images RENAME TO cards;
+
+            CREATE INDEX ix_cards_package_position
+                ON cards(package_id, position);
             """;
         command.ExecuteNonQuery();
     }

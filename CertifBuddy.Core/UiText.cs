@@ -139,6 +139,13 @@ public static class UiText
             ["CardTypeQcm"] = ("QCM : choix de réponses", "QCM: multiple choice"),
             ["CardChoicesLabel"] = ("Choix de réponse", "Answer choices"),
             ["CardChoicesHint"] = ("Un choix par ligne, de 2 à 10. Préfixez chaque bonne réponse par [x] : une seule bonne réponse affiche des boutons radio, plusieurs affichent des cases à cocher.", "One choice per line, 2 to 10. Prefix each correct answer with [x]: one correct answer shows radio buttons, several show checkboxes."),
+            ["CardImageLabel"] = ("Image de la question (facultative)", "Question image (optional)"),
+            ["CardImageHint"] = ("PNG ou JPEG, 4 Mio maximum. Une image peut remplacer le texte de la question.", "PNG or JPEG, up to 4 MiB. An image can replace the question text."),
+            ["CardImageChoose"] = ("Choisir une image…", "Choose an image…"),
+            ["CardImageRemove"] = ("Supprimer l’image", "Remove image"),
+            ["CardImageInvalid"] = ("Choisissez une image PNG ou JPEG valide de 4 Mio maximum.", "Choose a valid PNG or JPEG image up to 4 MiB."),
+            ["CardImageAttached"] = ("Image jointe", "Image attached"),
+            ["QuestionImageCouldNotBeLoaded"] = ("L’image de la question n’a pas pu être affichée.", "The question image could not be displayed."),
             ["CardQcmAnswerHint"] = ("Pour un QCM, la réponse est facultative : laissée vide, elle reprend les bonnes réponses.", "For a QCM the answer is optional: when left empty, it repeats the correct choices."),
             ["CardEditorChoicesInvalid"] = ("Saisissez de 2 à 10 choix distincts (500 caractères maximum chacun) et marquez au moins une bonne réponse avec [x].", "Enter 2 to 10 distinct choices (up to 500 characters each) and mark at least one correct answer with [x]."),
             ["QcmTypePrefix"] = ("QCM · choix : ", "QCM · choices: "),
@@ -316,7 +323,7 @@ public static class UiText
             ["StatisticsNoOutcomes"] = ("Aucune autoévaluation sur cette période.", "No self-assessments in this period."),
             ["StatisticsOutcomeAccessibleValue"] = ("{0} : {1} autoévaluations", "{0}: {1} self-assessments"),
             ["NoStatistics"] = ("Aucune statistique disponible.", "No statistics available."),
-            ["QuestionRequired"] = ("la question ne peut pas être vide ou blanche.", "the question cannot be empty or whitespace."),
+            ["QuestionRequired"] = ("la question doit contenir du texte ou une image.", "the question must contain text or an image."),
             ["AnswerRequired"] = ("la réponse ne peut pas être vide ou blanche.", "the answer cannot be empty or whitespace."),
             ["ImportSummary"] = ("{0} acceptée{1} ({2} valide{3}, {4} corrigée{5}), {6} exclue{7}, {8} invalide{9} sur {10} carte{11}.", "{0} accepted ({2} valid, {4} corrected), {6} excluded, {8} invalid out of {10} cards."),
             ["NoImportConfirmed"] = ("Aucun import n’a été confirmé.", "No import has been confirmed."),
@@ -356,6 +363,8 @@ public static class UiText
             ["ParserChoiceNoCorrect"] = ("au moins un choix doit être correct", "at least one choice must be correct"),
             ["ParserChoiceObject"] = ("un choix doit être un objet", "a choice must be an object"),
             ["ParserExpectedBoolean"] = ("un booléen est attendu", "a boolean is required"),
+            ["ParserImageFormat"] = ("l’image doit être au format PNG ou JPEG", "the image must be in PNG or JPEG format"),
+            ["ParserImageSize"] = ("l’image doit contenir entre 1 octet et 4 Mio", "the image must contain between 1 byte and 4 MiB"),
             ["StartupInstanceUnresponsive"] = ("L’instance déjà ouverte n’a pas répondu. Réessayez dans quelques instants.", "The existing instance did not respond. Try again in a few moments."),
             ["StartupFailure"] = ("Certif Buddy n’a pas pu démarrer.", "Certif Buddy could not start."),
             ["ActivationServiceFailure"] = ("Le service d’activation de Certif Buddy a échoué.", "The Certif Buddy activation service failed.")
@@ -466,7 +475,8 @@ public static class UiText
             "ParserInvalidLanguageTag", "ParserExpectedStringArray", "ParserTagString",
             "ParserTagLength", "ParserUnknownProperty", "ParserDuplicateProperty",
             "ParserCardType", "ParserChoicesOnlyForQcm", "ParserChoiceDuplicate",
-            "ParserChoiceNoCorrect", "ParserChoiceObject", "ParserExpectedBoolean"
+            "ParserChoiceNoCorrect", "ParserChoiceObject", "ParserExpectedBoolean",
+            "ParserImageFormat", "ParserImageSize"
         };
         foreach (var key in keys)
         {

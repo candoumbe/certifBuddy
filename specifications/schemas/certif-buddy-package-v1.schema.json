@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://certif-buddy.local/schemas/certif-buddy-package-v1.schema.json",
   "title": "Certif Buddy package import v1",
-  "description": "One local study package containing free-answer (Card) and multiple-choice (QCM) text cards.",
+  "description": "One local study package containing free-answer (Card) and multiple-choice (QCM) cards with optional images.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -37,9 +37,6 @@
     "card": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "question"
-      ],
       "properties": {
         "type": {
           "description": "Card (free answer, default) or QCM (multiple choice); case-insensitive.",
@@ -47,9 +44,15 @@
           "pattern": "^([Cc][Aa][Rr][Dd]|[Qq][Cc][Mm])$"
         },
         "question": {
+          "description": "Question text; may be empty when an image is supplied.",
+          "type": "string"
+        },
+        "image": {
+          "description": "Optional base64-encoded PNG or JPEG image, up to 4 MiB decoded.",
           "type": "string",
-          "minLength": 1,
-          "pattern": ".*\\S.*"
+          "contentEncoding": "base64",
+          "maxLength": 5592408,
+          "pattern": "^(iVBORw0KGgo|/9j/)"
         },
         "answer": {
           "type": "string",
@@ -100,6 +103,23 @@
           }
         }
       },
+      "anyOf": [
+        {
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "pattern": ".*\\S.*"
+            }
+          }
+        },
+        {
+          "required": [
+            "image"
+          ]
+        }
+      ],
       "if": {
         "required": [
           "type"

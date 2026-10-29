@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -26,6 +27,22 @@ public partial class ReviewPromptWindow : Window
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
         InitializeComponent();
         QuestionTextBlock.Text = _card.Question;
+        QuestionTextBlock.Visibility = string.IsNullOrWhiteSpace(_card.Question)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+        if (_card.ImageData is not null)
+        {
+            try
+            {
+                QuestionImage.Source = CardImageSource.Load(_card.ImageData);
+                QuestionImage.Visibility = Visibility.Visible;
+            }
+            catch (InvalidDataException)
+            {
+                QuestionImageErrorTextBlock.Visibility = Visibility.Visible;
+            }
+        }
+
         AnswerTextBlock.Text = _card.Answer;
         if (!string.IsNullOrWhiteSpace(packageName))
         {
