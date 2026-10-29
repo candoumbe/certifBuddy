@@ -129,7 +129,7 @@ public partial class ReviewPromptWindow : Window
     {
         AnswerPanel.Visibility = Visibility.Visible;
         ReviewActionsPanel.Visibility = Visibility.Visible;
-        RevealAnswerButton.IsEnabled = false;
+        RevealAnswerButton.Visibility = Visibility.Collapsed;
     }
 
     private void UpdateReviewDelayLabels(int currentLevel)

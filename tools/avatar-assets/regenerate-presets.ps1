@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Régénère hors réseau les presets avatar (BETA-US-021/022/023, soleil, chat, chien et panda) depuis leurs sources versionnées.
+    Régénère hors réseau les presets avatar (BETA-US-021/022/023, soleil, chat, chien, panda et gibbon) depuis leurs sources versionnées.
 
 .DESCRIPTION
     Pour chaque preset :
@@ -22,8 +22,8 @@
 [CmdletBinding()]
 param(
     [switch] $Verify,
-    [ValidateSet('preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda')]
-    [string[]] $Preset = @('preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda'),
+    [ValidateSet('preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda', 'preset-gibbon')]
+    [string[]] $Preset = @('preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda', 'preset-gibbon'),
     [string] $Distribution = 'Ubuntu'
 )
 

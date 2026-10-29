@@ -1,6 +1,6 @@
 # Presets avatar livrés — inventaire
 
-Exports finaux de BETA-US-021, BETA-US-022, BETA-US-023 et des presets Esquie (ex-Soleil), Chat, Chien et Panda (ajoutés le
+Exports finaux de BETA-US-021, BETA-US-022, BETA-US-023 et des presets Esquie (ex-Soleil), Chat, Chien, Panda et Gibbon (ajoutés le
 2026-10-28), au [contrat commun v1.0.0](../../specifications/avatars/BETA-US-020-storyboard.md) : un dossier par preset,
 `manifest.json` et 33 frames PNG RGBA 32 × 32 (huit animations, sept familles). Ils sont copiés à côté de l’application
 (`Assets/Avatars/<preset>/`) et lus par le lecteur WPF (BETA-US-024) sans Atelier, script, WSL ni réseau. Ce README
@@ -15,6 +15,7 @@ n’est pas livré.
 | `preset-cat`     | Chaton gris        | [preset-cat.kit.json](../../tools/avatar-assets/presets/preset-cat.kit.json)         | [preset-cat.recipe](../../tools/avatar-assets/atelier/preset-cat.recipe)         | [preset-cat/](preset-cat/)         | [planche](../../specifications/avatars/preset-cat-planche.png)     |
 | `preset-dog`     | Chiot brun         | [preset-dog.kit.json](../../tools/avatar-assets/presets/preset-dog.kit.json)         | [preset-dog.recipe](../../tools/avatar-assets/atelier/preset-dog.recipe)         | [preset-dog/](preset-dog/)         | [planche](../../specifications/avatars/preset-dog-planche.png)     |
 | `preset-panda`   | Panda              | [preset-panda.kit.json](../../tools/avatar-assets/presets/preset-panda.kit.json)     | [preset-panda.recipe](../../tools/avatar-assets/atelier/preset-panda.recipe)     | [preset-panda/](preset-panda/)     | [planche](../../specifications/avatars/preset-panda-planche.png)   |
+| `preset-gibbon`  | Gibbon             | [preset-gibbon.kit.json](../../tools/avatar-assets/presets/preset-gibbon.kit.json)   | [preset-gibbon.recipe](../../tools/avatar-assets/atelier/preset-gibbon.recipe)   | [preset-gibbon/](preset-gibbon/)   | [planche](../../specifications/avatars/preset-gibbon-planche.png)  |
 
 ## Provenance et droits
 
@@ -27,8 +28,8 @@ n’est pas livré.
   et validé les trois planches à la taille cible le 2026-10-21.
 - `preset-sun` reprend pixel pour pixel l’image `soleil_32x32_v6.png` fournie par le porteur le 2026-10-28 (fond
   `#2b2b2b` rendu transparent) ; pétales, bulles « Weee »/« Wooo » et poses ont été ajoutés dans son kit.
-- `preset-cat`, `preset-dog` et `preset-panda` ont été dessinés pour Certif Buddy le 2026-10-28 dans leurs kits, à la
-  demande du porteur (aucune image tierce).
+- `preset-cat`, `preset-dog`, `preset-panda` et `preset-gibbon` ont été dessinés pour Certif Buddy le 2026-10-28 dans
+  leurs kits, à la demande du porteur (aucune image tierce).
 
 ## Régénération
 

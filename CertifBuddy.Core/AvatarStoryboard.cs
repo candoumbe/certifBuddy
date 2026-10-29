@@ -33,10 +33,11 @@ public static class AvatarStoryboard
     public const string CatPresetId = "preset-cat";
     public const string DogPresetId = "preset-dog";
     public const string PandaPresetId = "preset-panda";
+    public const string GibbonPresetId = "preset-gibbon";
 
-    /// <summary>Gets the approved presets in catalogue order (sun, cat, dog and panda were added on 2026-10-28).</summary>
+    /// <summary>Gets the approved presets in catalogue order (sun, cat, dog, panda and gibbon were added on 2026-10-28).</summary>
     public static IReadOnlyList<string> PresetIds { get; } =
-        [OwlPresetId, FoxPresetId, AxolotlPresetId, SunPresetId, CatPresetId, DogPresetId, PandaPresetId];
+        [OwlPresetId, FoxPresetId, AxolotlPresetId, SunPresetId, CatPresetId, DogPresetId, PandaPresetId, GibbonPresetId];
 
     /// <summary>Gets the eight approved animations in export order.</summary>
     public static IReadOnlyList<AvatarAnimationSpec> Animations { get; } =

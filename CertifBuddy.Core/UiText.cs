@@ -36,6 +36,7 @@ public static class UiText
             ["AvatarCatName"] = ("Chat", "Cat"),
             ["AvatarDogName"] = ("Chien", "Dog"),
             ["AvatarPandaName"] = ("Panda", "Panda"),
+            ["AvatarGibbonName"] = ("Gibbon", "Gibbon"),
             ["AvatarCurrentPreset"] = ("Actuellement appliqué", "Currently applied"),
             ["AvatarApplySelection"] = ("Appliquer ce choix au compagnon", "Apply this choice to the companion"),
             ["AvatarCurrentSelection"] = ("Apparence actuelle : {0}.", "Current appearance: {0}."),

@@ -1203,6 +1203,39 @@
                                            Visibility="Collapsed" />
                             </StackPanel>
                         </RadioButton>
+                        <RadioButton x:Name="AvatarGibbonOption"
+                                     Margin="6"
+                                     Padding="16,24,16,18"
+                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-gibbon"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarGibbonName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarGibbonPreview"
+                                                                   Width="128"
+                                                                   Height="128" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarGibbonName}"
+                                           Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock x:Name="AvatarGibbonCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Foreground="{DynamicResource MagellanSuccessBrush}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarGibbonErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Style="{StaticResource ValidationTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
                                 <RadioButton x:Name="AvatarSunOption"
                                              Margin="6"
                                              Padding="16,24,16,18"

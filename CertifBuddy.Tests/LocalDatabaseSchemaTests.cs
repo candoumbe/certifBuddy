@@ -381,6 +381,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
     [TestMethod]
     [DataRow(11, "'preset-owl', 'preset-fox', 'preset-axolotl'", "preset-sun")]
     [DataRow(12, "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun'", "preset-panda")]
+    [DataRow(13, "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda'", "preset-gibbon")]
     public void Initialize_MigratesAvatarPresetConstraintToAcceptNewPresetsWithoutChangingPreferences(
         int fromVersion,
         string formerlyAllowedPresets,

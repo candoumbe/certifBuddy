@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 13;
+    public const int CurrentSchemaVersion = 14;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -176,6 +176,10 @@ public sealed class LocalDatabase
                     case 12:
                         ApplyAnimalAvatarPresetsMigration(connection, transaction);
                         version = 13;
+                        break;
+                    case 13:
+                        ApplyGibbonAvatarPresetMigration(connection, transaction);
+                        version = 14;
                         break;
                     default:
                         throw new InvalidOperationException(
@@ -418,6 +422,14 @@ public sealed class LocalDatabase
             connection,
             transaction,
             "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda'");
+
+    private static void ApplyGibbonAvatarPresetMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction) =>
+        RebuildSettingsForAvatarPresets(
+            connection,
+            transaction,
+            "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda', 'preset-gibbon'");
 
     private static void RebuildSettingsForAvatarPresets(
         SqliteConnection connection,
