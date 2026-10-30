@@ -1,0 +1,43 @@
+<Window x:Class="CertifBuddy.Desktop.ImagePreviewWindow"
+        Style="{StaticResource MagellanWindowStyle}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource ImagePreviewTitle}"
+        SizeToContent="Manual"
+        ResizeMode="CanResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="CenterOwner"
+        KeyDown="Window_KeyDown">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="4,0,4,8">
+            <Button x:Name="ClosePreviewButton"
+                    DockPanel.Dock="Right"
+                    Width="32"
+                    Height="32"
+                    Style="{StaticResource ReviewPromptCloseButtonStyle}"
+                    FontFamily="{StaticResource MagellanIconFontFamily}"
+                    Content="&#xE711;"
+                    ToolTip="{DynamicResource CloseImagePreview}"
+                    AutomationProperties.Name="{DynamicResource CloseImagePreview}"
+                    Click="ClosePreview_Click" />
+            <TextBlock VerticalAlignment="Center"
+                       Text="{DynamicResource ImagePreviewTitle}"
+                       Style="{StaticResource SectionHeadingTextStyle}" />
+        </DockPanel>
+
+        <Border x:Name="PreviewImageViewport"
+                Grid.Row="1"
+                Background="{DynamicResource NeutralSurfaceBrush}"
+                CornerRadius="{StaticResource MagellanRadiusSmall}">
+            <Image x:Name="PreviewImage"
+                   Margin="12"
+                   Stretch="Uniform" />
+        </Border>
+    </Grid>
+</Window>

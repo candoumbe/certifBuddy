@@ -36,6 +36,8 @@ public partial class ReviewPromptWindow : Window
             {
                 QuestionImage.Source = CardImageSource.Load(_card.ImageData);
                 QuestionImage.Visibility = Visibility.Visible;
+                QuestionImageEnlargeButton.Visibility = Visibility.Visible;
+                QuestionImageContainer.Visibility = Visibility.Visible;
             }
             catch (InvalidDataException)
             {
@@ -50,6 +52,8 @@ public partial class ReviewPromptWindow : Window
             {
                 AnswerImage.Source = CardImageSource.Load(_card.AnswerImageData);
                 AnswerImage.Visibility = Visibility.Visible;
+                AnswerImageEnlargeButton.Visibility = Visibility.Visible;
+                AnswerImageContainer.Visibility = Visibility.Visible;
             }
             catch (InvalidDataException)
             {
@@ -334,6 +338,24 @@ public partial class ReviewPromptWindow : Window
     private void CloseBubble_Click(object sender, RoutedEventArgs e)
     {
         CloseIfOpen();
+    }
+
+    private void QuestionImageEnlarge_Click(object sender, RoutedEventArgs e)
+    {
+        ShowImageLarger(QuestionImage);
+    }
+
+    private void AnswerImageEnlarge_Click(object sender, RoutedEventArgs e)
+    {
+        ShowImageLarger(AnswerImage);
+    }
+
+    private void ShowImageLarger(Image image)
+    {
+        var source = image.Source
+            ?? throw new InvalidOperationException("The image preview button is only available for a loaded image.");
+        var preview = new ImagePreviewWindow(source) { Owner = this };
+        preview.ShowDialog();
     }
 
     private void Pause_Click(object sender, RoutedEventArgs e)

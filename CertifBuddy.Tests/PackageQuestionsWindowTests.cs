@@ -1,4 +1,5 @@
 using System.Runtime.ExceptionServices;
+using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -57,7 +58,12 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             var multiPackagePrompt = new ReviewPromptWindow(second.Cards[0], Store, second.Package.Name);
             var singlePackagePrompt = new ReviewPromptWindow(first.Cards[0], Store);
             var imageOnlyPrompt = new ReviewPromptWindow(
-                first.Cards[0] with { Question = string.Empty, ImageData = CreatePngImage() },
+                first.Cards[0] with
+                {
+                    Question = string.Empty,
+                    ImageData = CreatePngImage(1200, 800),
+                    AnswerImageData = CreatePngImage()
+                },
                 Store);
             try
             {
@@ -77,10 +83,61 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                     Control<Image>(imageOnlyPrompt, "QuestionImage").Visibility);
                 Assert.IsInstanceOfType<BitmapSource>(
                     Control<Image>(imageOnlyPrompt, "QuestionImage").Source);
+                var questionImageButton = Control<Button>(imageOnlyPrompt, "QuestionImageEnlargeButton");
+                Assert.AreEqual(Visibility.Visible, questionImageButton.Visibility);
+                Assert.AreEqual(
+                    UiText.Get("OpenImageLarger", UiResources.CurrentLanguage),
+                    AutomationProperties.GetName(questionImageButton));
+                var answerImageButton = Control<Button>(imageOnlyPrompt, "AnswerImageEnlargeButton");
+                Assert.AreEqual(Visibility.Visible, answerImageButton.Visibility);
+                Assert.IsFalse(answerImageButton.IsVisible);
+
+                imageOnlyPrompt.Show();
+                ImagePreviewWindow? openedPreview = null;
+                RunModal(
+                    imageOnlyPrompt,
+                    () => questionImageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                    child =>
+                    {
+                        openedPreview = Assert.IsInstanceOfType<ImagePreviewWindow>(child);
+                        var previewImage = Control<Image>(openedPreview, "PreviewImage");
+                        Assert.AreEqual(Stretch.Uniform, previewImage.Stretch);
+                        var previewSource = Assert.IsInstanceOfType<BitmapSource>(previewImage.Source);
+                        Assert.AreEqual(1000, previewSource.PixelWidth);
+                        Assert.AreEqual(666, previewSource.PixelHeight);
+                        var previewViewport = Control<Border>(openedPreview, "PreviewImageViewport");
+                        Assert.IsLessThanOrEqualTo(previewViewport.ActualWidth, previewImage.ActualWidth);
+                        Assert.IsLessThanOrEqualTo(previewViewport.ActualHeight, previewImage.ActualHeight);
+                        var closePreviewButton = Control<Button>(openedPreview, "ClosePreviewButton");
+                        Assert.AreEqual(
+                            UiText.Get("CloseImagePreview", UiResources.CurrentLanguage),
+                            AutomationProperties.GetName(closePreviewButton));
+                        closePreviewButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Assert.IsFalse(openedPreview.IsVisible);
+                    });
+                Assert.IsNotNull(openedPreview);
+                Assert.IsFalse(openedPreview.IsVisible);
+
+                Control<Button>(imageOnlyPrompt, "RevealAnswerButton")
+                    .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.IsTrue(answerImageButton.IsVisible);
+                RunModal(
+                    imageOnlyPrompt,
+                    () => answerImageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                    child => openedPreview = Assert.IsInstanceOfType<ImagePreviewWindow>(child));
+                Assert.IsNotNull(openedPreview);
+                Assert.IsFalse(openedPreview.IsVisible);
+
+                Assert.AreEqual(
+                    Visibility.Collapsed,
+                    Control<Button>(singlePackagePrompt, "QuestionImageEnlargeButton").Visibility);
             }
             finally
             {
-                imageOnlyPrompt.Close();
+                if (imageOnlyPrompt.IsVisible)
+                {
+                    imageOnlyPrompt.Close();
+                }
                 multiPackagePrompt.Close();
                 singlePackagePrompt.Close();
             }
@@ -311,6 +368,93 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
     }
 
     [STATestMethod]
+    public void ImageEnlargement_DisplaysEntireImageAndClosesFromButton()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        UiResources.SetLanguage(UiResources.CurrentLanguage);
+
+        var packageData = CreatePackageData(1);
+        var card = packageData.Cards[0] with
+        {
+            ImageData = CreatePngImage(1200, 800),
+            AnswerImageData = CreatePngImage(800, 1200)
+        };
+        Store.CreatePackage(packageData.Package, [card], packageData.Package.CreatedAt);
+        var prompt = new ReviewPromptWindow(card, Store);
+        try
+        {
+            prompt.Show();
+            var questionImageButton = Control<Button>(prompt, "QuestionImageEnlargeButton");
+            RunModal(
+                prompt,
+                () => questionImageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                child =>
+                {
+                    var preview = Assert.IsInstanceOfType<ImagePreviewWindow>(child);
+                    var image = Control<Image>(preview, "PreviewImage");
+                    Assert.AreEqual(Stretch.Uniform, image.Stretch);
+                    var source = Assert.IsInstanceOfType<BitmapSource>(image.Source);
+                    Assert.AreEqual(1000, source.PixelWidth);
+                    Assert.AreEqual(666, source.PixelHeight);
+                    var viewport = Control<Border>(preview, "PreviewImageViewport");
+                    Assert.AreEqual(source.PixelWidth / (double)source.PixelHeight,
+                        (viewport.ActualWidth - 24) / (viewport.ActualHeight - 24),
+                        0.01);
+                    Assert.IsLessThanOrEqualTo(viewport.ActualWidth, image.ActualWidth);
+                    Assert.IsLessThanOrEqualTo(viewport.ActualHeight, image.ActualHeight);
+
+                    var closeButton = Control<Button>(preview, "ClosePreviewButton");
+                    Assert.AreEqual(
+                        UiText.Get("CloseImagePreview", UiResources.CurrentLanguage),
+                        AutomationProperties.GetName(closeButton));
+                    closeButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.IsFalse(preview.IsVisible);
+                });
+
+            Control<Button>(prompt, "RevealAnswerButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var answerImageButton = Control<Button>(prompt, "AnswerImageEnlargeButton");
+            Assert.IsTrue(answerImageButton.IsVisible);
+            RunModal(
+                prompt,
+                () => answerImageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                child =>
+                {
+                    var preview = Assert.IsInstanceOfType<ImagePreviewWindow>(child);
+                    var image = Control<Image>(preview, "PreviewImage");
+                    Assert.AreEqual(Stretch.Uniform, image.Stretch);
+                    var source = Assert.IsInstanceOfType<BitmapSource>(image.Source);
+                    Assert.AreEqual(1000, source.PixelWidth);
+                    Assert.AreEqual(1500, source.PixelHeight);
+                    var viewport = Control<Border>(preview, "PreviewImageViewport");
+                    Assert.AreEqual(source.PixelWidth / (double)source.PixelHeight,
+                        (viewport.ActualWidth - 24) / (viewport.ActualHeight - 24),
+                        0.01);
+
+                    Control<Button>(preview, "ClosePreviewButton")
+                        .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.IsFalse(preview.IsVisible);
+                });
+        }
+        finally
+        {
+            if (prompt.IsVisible)
+            {
+                prompt.Close();
+            }
+        }
+    }
+
+    [STATestMethod]
     public void PackageQuestionsWindow_Search_FiltersCardContentAndHandlesNoMatches()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -474,17 +618,23 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         window.FindName(name) as T
         ?? throw new AssertFailedException($"Missing {typeof(T).Name}: {name}.");
 
-    private static byte[] CreatePngImage()
+    private static byte[] CreatePngImage(int width = 1, int height = 1)
     {
+        var pixels = new byte[width * height * 4];
+        for (var index = 3; index < pixels.Length; index += 4)
+        {
+            pixels[index] = 0xFF;
+        }
+
         var bitmap = BitmapSource.Create(
-            1,
-            1,
+            width,
+            height,
             96,
             96,
             PixelFormats.Bgra32,
             null,
-            new byte[] { 0x20, 0x40, 0x60, 0xFF },
-            4);
+            pixels,
+            width * 4);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
         using var stream = new MemoryStream();
