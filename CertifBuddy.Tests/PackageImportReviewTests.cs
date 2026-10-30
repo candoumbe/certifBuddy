@@ -116,6 +116,20 @@ public sealed class PackageImportReviewTests
     }
 
     [TestMethod]
+    public void Review_PreservesAnswerImageOnConfirmation()
+    {
+        var image = CardImageTestData.Png;
+        var package = Parse(
+            $$"""{"question":"Question","answer":"Réponse","answerImage":"{{Convert.ToBase64String(image)}}"}""");
+        var review = new PackageImportReview(package);
+
+        Assert.IsTrue(review.Cards[0].HasAnswerImage);
+        var records = review.CreateRecords("Paquet illustré", DateTimeOffset.UtcNow);
+
+        CollectionAssert.AreEqual(image, records.Cards[0].AnswerImageData);
+    }
+
+    [TestMethod]
     public void Review_CannotConfirmWhenCardsAreInvalidOrAllExcluded()
     {
         var review = CreateReview("""{"question":"","answer":"A"}""");

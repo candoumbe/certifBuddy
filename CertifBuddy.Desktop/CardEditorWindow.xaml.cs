@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using Microsoft.Win32;
 using CertifBuddy.Core;
 
@@ -9,6 +10,7 @@ public partial class CardEditorWindow : Window
 {
     private readonly string _uiLanguage;
     private byte[]? _imageData;
+    private byte[]? _answerImageData;
 
     public CardEditorWindow(CardRecord? card, string uiLanguage)
     {
@@ -18,7 +20,9 @@ public partial class CardEditorWindow : Window
         EditorHeading.Text = Text(card is null ? "CreateCardTitle" : "EditCardTitle");
         QuestionTextBox.Text = card?.Question ?? string.Empty;
         _imageData = card?.ImageData?.ToArray();
-        SetImagePreview(_imageData);
+        _answerImageData = card?.AnswerImageData?.ToArray();
+        SetImagePreview(QuestionImagePreview, RemoveImageButton, _imageData);
+        SetImagePreview(AnswerImagePreview, RemoveAnswerImageButton, _answerImageData);
         var isQcm = card?.Type == CardType.Qcm;
         CardTypeComboBox.SelectedIndex = isQcm ? 1 : 0;
         ChoicesTextBox.Text = isQcm ? CardChoices.FormatEditorText(card!.Choices) : string.Empty;
@@ -55,7 +59,8 @@ public partial class CardEditorWindow : Window
                 Choices = type == CardType.Qcm
                     ? CardChoices.ParseEditorText(ChoicesTextBox.Text)
                     : Array.Empty<CardChoice>(),
-                ImageData = _imageData
+                ImageData = _imageData,
+                AnswerImageData = _answerImageData
             });
             DialogResult = true;
         }
@@ -65,6 +70,7 @@ public partial class CardEditorWindow : Window
             {
                 "question" => "QuestionRequired",
                 "answer" => "AnswerRequired",
+                "answerImage" => "CardImageInvalid",
                 "language" => "CardEditorLanguageInvalid",
                 "tags" => "CardEditorTagsInvalid",
                 "choices" => "CardEditorChoicesInvalid",
@@ -76,6 +82,22 @@ public partial class CardEditorWindow : Window
     }
 
     private void ChooseImage_Click(object sender, RoutedEventArgs e)
+    {
+        ChooseImageFile(
+            imageData => _imageData = imageData,
+            SetQuestionImagePreview);
+    }
+
+    private void ChooseAnswerImage_Click(object sender, RoutedEventArgs e)
+    {
+        ChooseImageFile(
+            imageData => _answerImageData = imageData,
+            SetAnswerImagePreview);
+    }
+
+    private void ChooseImageFile(
+        Action<byte[]> setImageData,
+        Action<byte[]?> setPreview)
     {
         var dialog = new OpenFileDialog
         {
@@ -106,8 +128,8 @@ public partial class CardEditorWindow : Window
             }
 
             _ = CardImageSource.Load(imageData);
-            _imageData = imageData;
-            SetImagePreview(_imageData);
+            setImageData(imageData);
+            setPreview(imageData);
             ValidationMessage.Visibility = Visibility.Collapsed;
         }
         catch (Exception exception) when (
@@ -123,31 +145,44 @@ public partial class CardEditorWindow : Window
     private void RemoveImage_Click(object sender, RoutedEventArgs e)
     {
         _imageData = null;
-        SetImagePreview(null);
+        SetQuestionImagePreview(null);
         ValidationMessage.Visibility = Visibility.Collapsed;
     }
 
-    private void SetImagePreview(byte[]? imageData)
+    private void RemoveAnswerImage_Click(object sender, RoutedEventArgs e)
+    {
+        _answerImageData = null;
+        SetAnswerImagePreview(null);
+        ValidationMessage.Visibility = Visibility.Collapsed;
+    }
+
+    private void SetQuestionImagePreview(byte[]? imageData) =>
+        SetImagePreview(QuestionImagePreview, RemoveImageButton, imageData);
+
+    private void SetAnswerImagePreview(byte[]? imageData) =>
+        SetImagePreview(AnswerImagePreview, RemoveAnswerImageButton, imageData);
+
+    private void SetImagePreview(Image preview, Button removeButton, byte[]? imageData)
     {
         if (imageData is null)
         {
-            QuestionImagePreview.Source = null;
-            QuestionImagePreview.Visibility = Visibility.Collapsed;
-            RemoveImageButton.IsEnabled = false;
+            preview.Source = null;
+            preview.Visibility = Visibility.Collapsed;
+            removeButton.IsEnabled = false;
             return;
         }
 
         try
         {
-            QuestionImagePreview.Source = CardImageSource.Load(imageData);
-            QuestionImagePreview.Visibility = Visibility.Visible;
-            RemoveImageButton.IsEnabled = true;
+            preview.Source = CardImageSource.Load(imageData);
+            preview.Visibility = Visibility.Visible;
+            removeButton.IsEnabled = true;
         }
         catch (InvalidDataException)
         {
-            QuestionImagePreview.Source = null;
-            QuestionImagePreview.Visibility = Visibility.Collapsed;
-            RemoveImageButton.IsEnabled = true;
+            preview.Source = null;
+            preview.Visibility = Visibility.Collapsed;
+            removeButton.IsEnabled = true;
             ShowImageError();
         }
     }

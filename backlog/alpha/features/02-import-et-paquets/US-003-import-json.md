@@ -15,7 +15,7 @@ avec les mêmes cartes et le même ordre.
 ## Description
 
 Permettre la sélection d’un fichier local UTF-8 conforme au contrat `certif-buddy` version 1. Vérifier format, version,
-titre, cartes, champs facultatifs, tags et propriétés inconnues. Respecter les limites de 10 Mio et 5 000 cartes avec
+titre, cartes, champs facultatifs, tags et propriétés inconnues. Respecter les limites de 50 Mio et 5 000 cartes avec
 refus intégral en cas de dépassement. Les chaînes importées sont du texte inerte ; aucune donnée de progression n’est
 importée et le fichier source n’est pas conservé. Avant de figer le parseur, vérifier le schéma avec un exemple réel
 autorisé fourni par le porteur.
@@ -27,7 +27,7 @@ autorisé fourni par le porteur.
   contrat v1.
 - [x] `explanation`, `language` et `tags` sont traités conformément au contrat ; les tags sont nettoyés et dédupliqués
   sans distinction de casse.
-- [x] Un fichier de plus de 10 Mio ou de plus de 5 000 cartes est refusé entièrement, sans import partiel ou troncature
+- [x] Un fichier de plus de 50 Mio ou de plus de 5 000 cartes est refusé entièrement, sans import partiel ou troncature
   silencieuse.
 - [x] Une racine invalide, un JSON mal formé, un encodage non UTF-8, des propriétés JSON dupliquées ou une version
   inconnue produisent un diagnostic explicite.

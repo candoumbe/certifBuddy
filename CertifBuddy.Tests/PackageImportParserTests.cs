@@ -84,6 +84,33 @@ public sealed class PackageImportParserTests
     }
 
     [TestMethod]
+    public void Parse_AnswerImage_AcceptsBase64Png()
+    {
+        var image = CardImageTestData.Png;
+        var json = $$"""
+            {"format":"certif-buddy","schemaVersion":1,"title":"Illustrée","cards":[
+              {"question":"Question","answer":"Réponse","answerImage":"{{Convert.ToBase64String(image)}}"}
+            ]}
+            """;
+
+        var card = Parse(json).Cards[0];
+
+        CollectionAssert.AreEqual(image, card.AnswerImageData);
+    }
+
+    [TestMethod]
+    public void Parse_InvalidAnswerImage_ReportsItsJsonPath()
+    {
+        var exception = Assert.ThrowsExactly<PackageImportException>(() => Parse("""
+            {"format":"certif-buddy","schemaVersion":1,"title":"Illustrée","cards":[
+              {"question":"Question","answer":"Réponse","answerImage":"bm90IGFuIGltYWdl"}
+            ]}
+            """));
+
+        StringAssert.Contains(exception.Message, "$.cards[0].answerImage");
+    }
+
+    [TestMethod]
     public void Parse_InvalidQuestionImage_ReportsItsJsonPath()
     {
         var exception = Assert.ThrowsExactly<PackageImportException>(() => Parse("""
@@ -501,7 +528,7 @@ public sealed class PackageImportParserTests
         var exception = Assert.ThrowsExactly<PackageImportException>(
             () => _parser.Parse(new byte[PackageImportParser.MaximumFileSizeBytes + 1]));
 
-        StringAssert.Contains(exception.Message, "10 Mio");
+        StringAssert.Contains(exception.Message, "50 Mio");
     }
 
     [TestMethod]

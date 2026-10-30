@@ -26,6 +26,12 @@ public static class CardContentValidator
             throw new ArgumentException("The question image is invalid.", "image");
         }
 
+        if (content.AnswerImageData is not null
+            && CardImageValidator.GetValidationError(content.AnswerImageData) is not null)
+        {
+            throw new ArgumentException("The answer image is invalid.", "answerImage");
+        }
+
         ArgumentNullException.ThrowIfNull(content.Choices);
         if (!Enum.IsDefined(content.Type))
         {
@@ -92,7 +98,8 @@ public static class CardContentValidator
             Language = string.IsNullOrWhiteSpace(language) ? null : language,
             Tags = tags,
             Choices = choices,
-            ImageData = content.ImageData?.ToArray()
+            ImageData = content.ImageData?.ToArray(),
+            AnswerImageData = content.AnswerImageData?.ToArray()
         };
     }
 

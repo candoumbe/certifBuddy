@@ -44,6 +44,19 @@ public partial class ReviewPromptWindow : Window
         }
 
         AnswerTextBlock.Text = _card.Answer;
+        if (_card.AnswerImageData is not null)
+        {
+            try
+            {
+                AnswerImage.Source = CardImageSource.Load(_card.AnswerImageData);
+                AnswerImage.Visibility = Visibility.Visible;
+            }
+            catch (InvalidDataException)
+            {
+                AnswerImageErrorTextBlock.Visibility = Visibility.Visible;
+            }
+        }
+
         if (!string.IsNullOrWhiteSpace(packageName))
         {
             PackageOriginTextBlock.Text = UiText.Format(
@@ -115,9 +128,12 @@ public partial class ReviewPromptWindow : Window
 
         QcmPanel.Visibility = Visibility.Visible;
         var hasCustomAnswer = CardChoices.HasCustomAnswer(_card.Type, _card.Answer, _card.Choices);
-        AnswerCaptionTextBlock.Visibility = hasCustomAnswer ? Visibility.Visible : Visibility.Collapsed;
+        var hasAnswerImage = _card.AnswerImageData is not null;
+        AnswerCaptionTextBlock.Visibility = hasCustomAnswer || hasAnswerImage
+            ? Visibility.Visible
+            : Visibility.Collapsed;
         AnswerTextBlock.Visibility = hasCustomAnswer ? Visibility.Visible : Visibility.Collapsed;
-        if (!hasCustomAnswer)
+        if (!hasCustomAnswer && !hasAnswerImage)
         {
             ExplanationTextBlock.Margin = new Thickness(0);
         }
@@ -157,6 +173,8 @@ public partial class ReviewPromptWindow : Window
 
         QcmSelfAssessmentTextBlock.Visibility = Visibility.Visible;
         if (AnswerTextBlock.Visibility != Visibility.Visible
+            && AnswerImage.Visibility != Visibility.Visible
+            && AnswerImageErrorTextBlock.Visibility != Visibility.Visible
             && ExplanationTextBlock.Visibility != Visibility.Visible)
         {
             AnswerPanel.Visibility = Visibility.Collapsed;

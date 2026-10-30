@@ -54,6 +54,13 @@
           "maxLength": 5592408,
           "pattern": "^(iVBORw0KGgo|/9j/)"
         },
+        "answerImage": {
+          "description": "Optional base64-encoded PNG or JPEG image shown with the answer, up to 4 MiB decoded.",
+          "type": "string",
+          "contentEncoding": "base64",
+          "maxLength": 5592408,
+          "pattern": "^(iVBORw0KGgo|/9j/)"
+        },
         "answer": {
           "type": "string",
           "minLength": 1,

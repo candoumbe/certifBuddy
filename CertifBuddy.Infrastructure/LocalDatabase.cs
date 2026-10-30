@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 16;
+    public const int CurrentSchemaVersion = 17;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -196,6 +196,10 @@ public sealed class LocalDatabase
                         ApplyCardImagesMigration(connection, transaction);
                         version = 16;
                         break;
+                    case 16:
+                        ApplyAnswerImagesMigration(connection, transaction);
+                        version = 17;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -379,6 +383,16 @@ public sealed class LocalDatabase
             CREATE INDEX ix_cards_package_position
                 ON cards(package_id, position);
             """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyAnswerImagesMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "ALTER TABLE cards ADD COLUMN answer_image_data BLOB;";
         command.ExecuteNonQuery();
     }
 

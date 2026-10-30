@@ -26,6 +26,9 @@ public sealed record CardRecord(
 
     /// <summary>Gets the optional PNG or JPEG image shown with the question.</summary>
     public byte[]? ImageData { get; init; }
+
+    /// <summary>Gets the optional PNG or JPEG image shown with the answer.</summary>
+    public byte[]? AnswerImageData { get; init; }
 }
 
 public sealed record CardContent(
@@ -42,6 +45,9 @@ public sealed record CardContent(
 
     /// <summary>Gets the optional PNG or JPEG image shown with the question.</summary>
     public byte[]? ImageData { get; init; }
+
+    /// <summary>Gets the optional PNG or JPEG image shown with the answer.</summary>
+    public byte[]? AnswerImageData { get; init; }
 }
 
 public sealed record CardReviewState(

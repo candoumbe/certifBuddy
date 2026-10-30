@@ -310,6 +310,65 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         }
     }
 
+    [STATestMethod]
+    public void PackageQuestionsWindow_Search_FiltersCardContentAndHandlesNoMatches()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var previousLanguage = UiResources.CurrentLanguage;
+        UiResources.SetLanguage("fr");
+        PackageQuestionsWindow? window = null;
+        try
+        {
+            var data = CreatePackageData(2);
+            Store.CreatePackage(data.Package, data.Cards, data.Package.CreatedAt);
+            window = new PackageQuestionsWindow(Store, data.Package, "fr");
+
+            var cards = Control<ListBox>(window, "PackageCardsList");
+            var search = Control<TextBox>(window, "PackageCardsSearchTextBox");
+            Assert.AreEqual("Rechercher dans les cartes",
+                System.Windows.Automation.AutomationProperties.GetName(search));
+            Assert.AreEqual(2, cards.Items.Count);
+
+            search.Text = "question 1";
+            Assert.AreEqual(1, cards.Items.Count);
+
+            search.Text = "aNsWeR 1";
+            Assert.AreEqual(1, cards.Items.Count);
+
+            search.Text = "AN EXPLANATION";
+            Assert.AreEqual(1, cards.Items.Count);
+
+            search.Text = "last";
+            Assert.AreEqual(1, cards.Items.Count);
+
+            search.Text = "no matching card";
+            Assert.AreEqual(0, cards.Items.Count);
+            Assert.AreEqual(UiText.Get("NoCardsMatchSearch", "fr"),
+                Control<TextBlock>(window, "PackageCardsStatusText").Text);
+            Assert.IsTrue(Control<Button>(window, "AddCardButton").IsEnabled,
+                "Searching must not make the add-card limit depend on filtered results.");
+
+            search.Clear();
+            Assert.AreEqual(2, cards.Items.Count);
+            Assert.AreEqual(string.Empty, Control<TextBlock>(window, "PackageCardsStatusText").Text);
+        }
+        finally
+        {
+            window?.Close();
+            UiResources.SetLanguage(previousLanguage);
+            application.Shutdown();
+        }
+    }
+
     private static void VerifyReviewInvitationActions()
     {
         var invitation = new ReviewInvitationWindow(5, "Reporter 5 min");

@@ -1,5 +1,6 @@
-using System.Windows;
 using System.IO;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
@@ -12,6 +13,7 @@ public partial class PackageQuestionsWindow : Window
     private readonly LocalStore _localStore;
     private readonly PackageRecord _package;
     private readonly string _uiLanguage;
+    private PackageCardItem[] _packageCards = [];
 
     /// <summary>Creates the question manager for the specified package.</summary>
     /// <param name="localStore">The local package and card store.</param>
@@ -39,9 +41,14 @@ public partial class PackageQuestionsWindow : Window
         UpdateCardActions();
     }
 
+    private void PackageCardsSearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        RefreshVisiblePackageCards();
+    }
+
     private void AddCard_Click(object sender, RoutedEventArgs e)
     {
-        if (PackageCardsList.Items.Count >= PackageImportParser.MaximumCards)
+        if (_packageCards.Length >= PackageImportParser.MaximumCards)
         {
             return;
         }
@@ -176,25 +183,42 @@ public partial class PackageQuestionsWindow : Window
     {
         PackageCardsList.ItemsSource = Array.Empty<PackageCardItem>();
         PackageCardsList.SelectedItem = null;
+        _packageCards = [];
         AddCardButton.IsEnabled = false;
         try
         {
-            var cards = _localStore.GetCards(_package.Id)
+            _packageCards = _localStore.GetCards(_package.Id)
                 .Select(PackageCardItem.Create)
                 .ToArray();
-            PackageCardsList.ItemsSource = cards;
-            PackageCardsList.SelectedItem = cards.FirstOrDefault(
-                card => card.Card.Id == preferredCardId);
-            PackageCardsStatusText.Text = cards.Length == 0
-                ? Text("PackageHasNoCards")
-                : string.Empty;
-            AddCardButton.IsEnabled = cards.Length < PackageImportParser.MaximumCards;
+            RefreshVisiblePackageCards(preferredCardId);
+            AddCardButton.IsEnabled = _packageCards.Length < PackageImportParser.MaximumCards;
         }
         catch (LocalStorageException exception)
         {
             PackageCardsStatusText.Text = Text("PackageCardsNotLoaded");
             ShowPackageStorageError("PackageCardsNotLoaded", exception);
         }
+        UpdateCardActions();
+    }
+
+    private void RefreshVisiblePackageCards(string? preferredCardId = null)
+    {
+        var selectedCardId = preferredCardId ?? SelectedPackageCard?.Card.Id;
+        var query = PackageCardsSearchTextBox.Text.Trim();
+        var visibleCards = _packageCards
+            .Where(card => card.SearchText.Contains(
+                query,
+                StringComparison.CurrentCultureIgnoreCase))
+            .ToArray();
+
+        PackageCardsList.ItemsSource = visibleCards;
+        PackageCardsList.SelectedItem = visibleCards.FirstOrDefault(
+            card => card.Card.Id == selectedCardId);
+        PackageCardsStatusText.Text = _packageCards.Length == 0
+            ? Text("PackageHasNoCards")
+            : visibleCards.Length == 0
+                ? Text("NoCardsMatchSearch")
+                : string.Empty;
         UpdateCardActions();
     }
 
@@ -242,5 +266,7 @@ public partial class PackageQuestionsWindow : Window
         public string TagsDisplay => string.Join(", ", Card.Tags);
         public bool IsQcm => Card.Type == CardType.Qcm;
         public string ChoicesDisplay => CardChoices.FormatDisplay(Card.Choices);
+        public string SearchText =>
+            $"{Question} {Answer} {Explanation} {Language} {TagsDisplay} {ChoicesDisplay}";
     }
 }

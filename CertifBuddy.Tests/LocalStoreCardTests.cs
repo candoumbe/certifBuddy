@@ -67,13 +67,18 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
 
         var created = Store.CreateCard(
             package.Id,
-            new CardContent("", "Answer", null, null, []) { ImageData = image },
+            new CardContent("", "Answer", null, null, [])
+            {
+                ImageData = image,
+                AnswerImageData = image
+            },
             Utc(2026, 10, 20, 10));
         var reopenedStore = new LocalStore(new LocalDatabase(DatabaseFilePath));
         var persisted = reopenedStore.GetCards(package.Id).Single();
 
         Assert.AreEqual(string.Empty, persisted.Question);
         CollectionAssert.AreEqual(image, persisted.ImageData);
+        CollectionAssert.AreEqual(image, persisted.AnswerImageData);
 
         Assert.IsTrue(reopenedStore.UpdateCard(
             created.Id,
@@ -82,6 +87,7 @@ public sealed class LocalStoreCardTests : LocalStoreTestBase
 
         Assert.AreEqual("Text question", persisted.Question);
         Assert.IsNull(persisted.ImageData);
+        Assert.IsNull(persisted.AnswerImageData);
         Assert.AreEqual("Updated answer", persisted.Answer);
     }
 

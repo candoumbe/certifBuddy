@@ -132,12 +132,13 @@ de `assistant_enabled` : une réunion suspend temporairement la session sans dé
 
 Le schéma v15 ajoute `cards.type` (`card` par défaut, ou `qcm`) et la table `card_choices` ; les cartes existantes
 deviennent des cartes `card` sans choix. Le schéma v16 ajoute `cards.image_data` et autorise une question textuelle
-vide lorsqu’une image est présente.
+vide lorsqu’une image est présente. Le schéma v17 ajoute `cards.answer_image_data` pour l’image facultative associée
+à la réponse ; le texte de réponse reste obligatoire.
 
 | Table               | Rôle et colonnes                                                                                                                   | Contraintes principales                                                                                                                                                                                                          |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `packages`          | `id`, `name`, `created_at`, `updated_at`                                                                                           | `id` clé primaire ; `name` obligatoire, 1 à 100 caractères après trim.                                                                                                                                                           |
-| `cards`             | `id`, `package_id`, `position`, `question`, `image_data`, `answer`, `explanation`, `language`, `created_at`, `type`                  | FK vers `packages` avec `ON DELETE CASCADE` ; `UNIQUE(package_id, position)` ; position ≥ 0 ; question non blanche ou image PNG/JPEG (4 Mio maximum), réponse non blanche (pour un QCM sans réponse, les bonnes réponses sont stockées) ; `type` parmi `card`, `qcm`. |
+| `cards`             | `id`, `package_id`, `position`, `question`, `image_data`, `answer`, `answer_image_data`, `explanation`, `language`, `created_at`, `type` | FK vers `packages` avec `ON DELETE CASCADE` ; `UNIQUE(package_id, position)` ; position ≥ 0 ; question non blanche ou image PNG/JPEG (4 Mio maximum), réponse non blanche (pour un QCM sans réponse, les bonnes réponses sont stockées), image de réponse PNG/JPEG facultative (4 Mio maximum) ; `type` parmi `card`, `qcm`. |
 | `card_tags`         | `card_id`, `tag`, `position`                                                                                                       | FK vers `cards` avec cascade ; clé primaire `(card_id, tag)` ; position ≥ 0 ; l’ordre d’import est conservé. Le parseur supprime les espaces de bord et élimine les doublons de tags sans distinction de casse avant l’écriture. |
 | `card_choices`      | `card_id`, `position`, `text`, `is_correct`                                                                                        | FK vers `cards` avec cascade ; clé primaire `(card_id, position)` ; texte non blanc ; `is_correct` limité à 0/1. Présent uniquement pour les cartes `qcm` (2 à 10 lignes, au moins une correcte, contrôlé par l’application).     |
 | `card_review_state` | `card_id`, `level`, `due_at`, `last_reviewed_at`                                                                                   | Une ligne par carte ; niveau entre 0 et 5 ; état supprimé en cascade avec la carte.                                                                                                                                              |
@@ -233,6 +234,7 @@ exige `choices`. Les autres champs de carte sont optionnels.
 | `cards[].question`          | Conditionnel | Texte non blanc, sauf si une image est fournie.                                                                     |
 | `cards[].image`             |  Non        | Image PNG/JPEG encodée en base64 ; 4 Mio maximum après décodage. Peut être la seule question.                        |
 | `cards[].answer`            | `Card` seul | Texte non blanc ; pour un `QCM`, absente ou blanche, elle reprend les bonnes réponses (une par ligne).             |
+| `cards[].answerImage`        |  Non        | Image PNG/JPEG encodée en base64 ; 4 Mio maximum après décodage. Affichée avec la réponse révélée ; ne remplace pas le texte de réponse. |
 | `cards[].choices`           | `QCM` seul  | Interdit pour `Card` ; 2 à 10 choix distincts (trim, sans casse), au moins un correct.                             |
 | `cards[].choices[].text`    |  Oui        | 1 à 500 caractères après trim.                                                                                     |
 | `cards[].choices[].correct` |  Non        | Booléen, `false` par défaut. Une seule bonne réponse : boutons radio ; plusieurs : cases à cocher.                 |
@@ -240,9 +242,9 @@ exige `choices`. Les autres champs de carte sont optionnels.
 | `cards[].language`          |  Non        | Balise BCP 47, par exemple `fr`, `en` ou `fr-CA` ; le parseur valide le format ; aucune traduction automatique.    |
 | `cards[].tags`              |  Non        | 0 à 20 chaînes non blanches de 1 à 64 caractères après trim.                                                       |
 
-Seuls les champs décrits sont autorisés. Le fichier est UTF-8, limité à 10 Mio et ne transporte aucun identifiant local,
+Seuls les champs décrits sont autorisés. Le fichier est UTF-8, limité à 50 Mio et ne transporte aucun identifiant local,
 état de révision, historique ou échéance. Les questions, réponses, explications et tags sont du texte inerte ; les
-images de question sont stockées comme PNG/JPEG base64 dans le JSON puis en BLOB. Le JSON
+images de question et de réponse sont stockées comme PNG/JPEG base64 dans le JSON puis en BLOB. Le JSON
 Schema décrit un paquet final conforme ; l’import peut aussi présenter des erreurs par carte dans son aperçu afin que
 l’utilisateur corrige ou exclue une carte avant confirmation. La validation applicative normalise les tags par trim et
 comparaison sans distinction de casse, au-delà du contrôle `uniqueItems` du JSON Schema qui ne repère que les doublons

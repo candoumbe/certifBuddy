@@ -17,6 +17,9 @@ public sealed record ImportedCard(
     /// <summary>Gets the optional PNG or JPEG image shown with the question.</summary>
     public byte[]? ImageData { get; init; }
 
+    /// <summary>Gets the optional PNG or JPEG image shown with the answer.</summary>
+    public byte[]? AnswerImageData { get; init; }
+
     public string TagsDisplay => string.Join(", ", Tags);
 
     public bool IsQcm => Type == CardType.Qcm;
@@ -71,6 +74,14 @@ public sealed record ImportedPackage(
                 nameof(cards));
         }
 
+        if (cards.Any(card => card.AnswerImageData is not null
+            && CardImageValidator.GetValidationError(card.AnswerImageData) is not null))
+        {
+            throw new ArgumentException(
+                "Every answer image must be a valid PNG or JPEG up to 4 MiB.",
+                nameof(cards));
+        }
+
         var normalizedName = packageName.Trim();
         var characterCount = CountCharacters(normalizedName);
         if (characterCount is < 1 or > 100)
@@ -100,7 +111,8 @@ public sealed record ImportedPackage(
             {
                 Type = card.Type,
                 Choices = card.Choices,
-                ImageData = card.ImageData?.ToArray()
+                ImageData = card.ImageData?.ToArray(),
+                AnswerImageData = card.AnswerImageData?.ToArray()
             })
             .ToArray();
 

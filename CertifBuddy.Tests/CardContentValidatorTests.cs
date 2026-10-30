@@ -62,12 +62,18 @@ public sealed class CardContentValidatorTests
     {
         var image = CardImageTestData.Png;
         var normalized = CardContentValidator.ValidateAndNormalize(
-            new CardContent("", "Answer", null, null, []) { ImageData = image });
+            new CardContent("", "Answer", null, null, [])
+            {
+                ImageData = image,
+                AnswerImageData = image
+            });
 
         Assert.AreEqual(string.Empty, normalized.Question);
         Assert.AreEqual("Answer", normalized.Answer);
         CollectionAssert.AreEqual(image, normalized.ImageData);
         Assert.AreNotSame(image, normalized.ImageData);
+        CollectionAssert.AreEqual(image, normalized.AnswerImageData);
+        Assert.AreNotSame(image, normalized.AnswerImageData);
 
         var qcm = CardContentValidator.ValidateAndNormalize(
             new CardContent("", "", null, null, [])
@@ -95,6 +101,14 @@ public sealed class CardContentValidatorTests
                     ImageData = [0x00, 0x01]
                 }));
         Assert.AreEqual("image", invalidImage.ParamName);
+
+        var invalidAnswerImage = Assert.ThrowsExactly<ArgumentException>(() =>
+            CardContentValidator.ValidateAndNormalize(
+                new CardContent("Question", "Answer", null, null, [])
+                {
+                    AnswerImageData = [0x00, 0x01]
+                }));
+        Assert.AreEqual("answerImage", invalidAnswerImage.ParamName);
     }
 
     [TestMethod]

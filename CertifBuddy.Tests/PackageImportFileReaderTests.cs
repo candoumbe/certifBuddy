@@ -61,7 +61,7 @@ public sealed class PackageImportFileReaderTests
         var exception = Assert.ThrowsExactly<PackageImportException>(
             () => _reader.Read(_filePath));
 
-        StringAssert.Contains(exception.Message, "10 Mio");
+        StringAssert.Contains(exception.Message, "50 Mio");
         Assert.AreEqual(PackageImportParser.MaximumFileSizeBytes + 1, new FileInfo(_filePath).Length);
     }
 

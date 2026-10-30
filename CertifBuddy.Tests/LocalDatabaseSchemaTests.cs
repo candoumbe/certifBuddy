@@ -46,7 +46,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var expectedColumns = new Dictionary<string, string[]>
         {
             ["packages"] = ["id", "name", "created_at", "updated_at"],
-            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data"],
+            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data", "answer_image_data"],
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
@@ -130,9 +130,14 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
 
         var imageOnly = migratedStore.CreateCard(
             package.Id,
-            new CardContent("", "Answer", null, null, []) { ImageData = CardImageTestData.Png },
+            new CardContent("", "Answer", null, null, [])
+            {
+                ImageData = CardImageTestData.Png,
+                AnswerImageData = CardImageTestData.Png
+            },
             Utc(2026, 10, 21, 10));
         Assert.AreEqual(string.Empty, imageOnly.Question);
+        CollectionAssert.AreEqual(CardImageTestData.Png, imageOnly.AnswerImageData);
     }
 
     [TestMethod]

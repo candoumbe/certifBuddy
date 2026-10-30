@@ -29,6 +29,8 @@ public sealed class ReviewedImportCard : INotifyPropertyChanged
 
     public bool HasImage => OriginalCard.ImageData is not null;
 
+    public bool HasAnswerImage => OriginalCard.AnswerImageData is not null;
+
     public string Question
     {
         get => _question;

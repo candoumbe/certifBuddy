@@ -18,6 +18,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
@@ -43,13 +44,45 @@
                     IsEnabled="False"
                     Click="DeleteCard_Click" />
         </WrapPanel>
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <TextBox x:Name="PackageCardsSearchTextBox"
+                     Padding="38,0,12,0"
+                     Style="{StaticResource FormFieldStyle}"
+                     AutomationProperties.Name="{DynamicResource SearchCards}"
+                     TextChanged="PackageCardsSearchTextBox_TextChanged" />
+            <TextBlock Margin="14,0,0,0"
+                       VerticalAlignment="Center"
+                       IsHitTestVisible="False"
+                       FontFamily="{StaticResource MagellanIconFontFamily}"
+                       FontSize="14"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       Text="&#xE721;" />
+            <TextBlock Margin="41,0,0,0"
+                       VerticalAlignment="Center"
+                       IsHitTestVisible="False"
+                       FontSize="{StaticResource MagellanFontSizeBodyControl}"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       Text="{DynamicResource SearchCards}">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Text, ElementName=PackageCardsSearchTextBox}"
+                                         Value="">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Grid>
         <TextBlock x:Name="PackageCardsStatusText"
-                   Grid.Row="2"
-                   Margin="0,14,0,8"
+                   Grid.Row="3"
+                   Margin="0,0,0,8"
                    Style="{StaticResource SecondaryTextStyle}"
                    TextWrapping="Wrap" />
         <ListBox x:Name="PackageCardsList"
-                 Grid.Row="3"
+                 Grid.Row="4"
                  Background="Transparent"
                  BorderThickness="0"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -114,7 +147,7 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <Button Grid.Row="4"
+        <Button Grid.Row="5"
                 Margin="0,12,0,0"
                 HorizontalAlignment="Right"
                 Style="{StaticResource SecondaryButtonStyle}"

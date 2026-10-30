@@ -18,7 +18,7 @@ bilan et les cartes créées avec le contenu affiché avant confirmation.
 
 - Sélection d’un fichier local, aperçu, validation et confirmation de création.
 - Paquets nommés conservés localement ; liste, sélection du paquet actif, renommage et suppression.
-- Question au format texte et/ou image ; une carte peut être uniquement illustrée.
+- Question au format texte et/ou image ; une carte peut être uniquement illustrée. Une réponse peut aussi comporter une image facultative.
 - Erreurs d’import explicites et associées à un enregistrement ou emplacement équivalent du format retenu.
 - Export local d’un paquet au même format JSON v1, réimportable.
 
@@ -75,6 +75,7 @@ dans `title` est proposé comme nom initial du paquet et reste modifiable dans l
 | `cards[].question`             | chaîne             | conditionnelle              | Au moins un caractère non blanc, sauf si une image est fournie ; conservée comme texte brut. |
 | `cards[].image`                | chaîne base64      | facultatif                  | Image PNG ou JPEG encodée en base64, 4 Mio maximum décodée. Elle peut constituer à elle seule la question. |
 | `cards[].answer`               | chaîne             | obligatoire pour `Card`    | Au moins un caractère non blanc ; conservée comme texte brut. Facultative pour un `QCM` : absente ou blanche, elle reprend le texte des bonnes réponses, une par ligne.                                         |
+| `cards[].answerImage`          | chaîne base64      | facultatif                  | Image PNG ou JPEG encodée en base64, 4 Mio maximum décodée ; affichée avec la réponse révélée et ne la remplace pas. |
 | `cards[].choices`              | tableau d’objets   | obligatoire pour `QCM`     | Interdit pour `Card`. De 2 à 10 choix dans l’ordre d’affichage ; textes distincts après trim et sans distinction de casse ; au moins un choix correct.                                                          |
 | `cards[].choices[].text`       | chaîne             | obligatoire                | 1 à 500 caractères après trim ; texte brut.                                                                                                                                                                     |
 | `cards[].choices[].correct`    | booléen            | facultatif                 | `true` pour une bonne réponse ; `false` par défaut.                                                                                                                                                             |
@@ -92,7 +93,7 @@ Règles complémentaires :
   identifiant de carte n’est importé.
 - Les cartes identiques ne sont ni fusionnées ni supprimées ; elles sont conservées dans l’ordre source. L’aperçu peut
   avertir l’utilisateur des doublons.
-- Limites d’entrée : 10 Mio par fichier, 5 000 cartes maximum, refus intégral au-delà de l’une ou l’autre limite.
+- Limites d’entrée : 50 Mio par fichier, 5 000 cartes maximum, refus intégral au-delà de l’une ou l’autre limite.
 - Les champs `question` et `answer` invalides sont affichés comme erreurs par carte. L’utilisateur peut corriger ces
   champs dans l’aperçu ou exclure la carte ; la création exige ensuite une confirmation explicite du nombre et du
   contenu des cartes retenues. Les corrections sont enregistrées dans le paquet local seulement ; le fichier source
@@ -164,7 +165,7 @@ identiques sont conservées.
 Les identifiants locaux, dates, statistiques et données de progression ne sont pas exportés.
 
 Le fichier est du JSON indenté UTF-8 sans BOM, validé par le parseur d’import avant toute écriture. Un paquet vide ou un
-export dépassant les limites du contrat (5 000 cartes, 10 Mio) est refusé avec un message explicite. Les erreurs de lecture
+export dépassant les limites du contrat (5 000 cartes, 50 Mio) est refusé avec un message explicite. Les erreurs de lecture
 locale ou d’écriture du fichier sont signalées ; une confirmation avec le chemin du fichier apparaît après l’enregistrement.
 La réimportation crée un nouveau paquet sans modifier le paquet d’origine.
 
@@ -172,7 +173,7 @@ La réimportation crée un nouveau paquet sans modifier le paquet d’origine.
 
 La fenêtre principale propose un sélecteur de fichier JSON local et un bouton d’enregistrement du modèle JSON v1 dans un
 emplacement choisi par l’utilisateur. Le modèle généré par l’application est validé par le même parseur que les imports.
-Le lecteur refuse les fichiers de plus de 10 Mio et le parseur vérifie l’UTF-8 strict, le contrat v1, les doublons de
+Le lecteur refuse les fichiers de plus de 50 Mio et le parseur vérifie l’UTF-8 strict, le contrat v1, les doublons de
 propriétés, les champs inconnus et les limites avant de présenter les cartes et le titre dans un aperçu. Le titre peut
 être ajusté ; Annuler ne modifie pas la base. La confirmation génère des UUID locaux puis crée le paquet, ses cartes,
 tags et états initiaux via l’écriture transactionnelle de l’US-002. Le chemin du fichier source n’est pas transmis au
@@ -199,7 +200,7 @@ structurelles et propriétés inconnues restent bloquantes au parseur.
 | IMP-01 | Fonctionnel | Un fichier JSON conforme au contrat ci-dessus contenant N cartes permet de prévisualiser N cartes ; confirmer crée exactement les cartes retenues dans l’ordre source.                       |   3   | `[Implémenté — parser et persistance testés ; aperçu WPF compilé ; corpus réel à valider]` |
 | IMP-02 | Cas limite  | Une carte sans texte de question ni image, ou avec une réponse vide/blanche, est identifiée par son index/chemin JSON et ne devient pas une carte tant qu’elle n’est pas corrigée dans l’aperçu ou exclue explicitement. |   3   | `[Implémenté — aperçu, correction et exclusion testés]` |
 | IMP-03 | Fonctionnel | Format, titre, nombre de cartes et contenu sont visibles avant confirmation ; JSON invalide, version inconnue ou champs requis absents produisent un diagnostic compréhensible.              |   3   | `[Implémenté — parseur testé, aperçu WPF compilé]`                                         |
-| IMP-04 | Limite      | Un fichier de plus de 10 Mio ou contenant plus de 5 000 cartes est refusé intégralement avec indication de la limite dépassée.                                                               |   3   | `[Implémenté — limites exactes testées]`                                                   |
+| IMP-04 | Limite      | Un fichier de plus de 50 Mio ou contenant plus de 5 000 cartes est refusé intégralement avec indication de la limite dépassée.                                                               |   3   | `[Implémenté — limites exactes testées]`                                                   |
 | IMP-05 | Négatif     | Le contenu importé est traité comme texte ; l’application n’exécute pas de contenu du fichier et n’envoie pas le fichier à un service distant.                                               |   3   | `[Implémenté — texte simple et import local ; tests de contenu inerte]`                    |
 | IMP-06 | Fonctionnel | Créer, renommer, choisir comme actif et supprimer un paquet modifie uniquement ce paquet et sa sélection locale ; suppression du paquet demande confirmation.                                |   3   | `[Assumed: verify]`                                                                        |
 | IMP-07 | Cas limite  | Annuler l’import avant confirmation ne crée pas de paquet ni de carte ; le bilan indique le nombre accepté, corrigé, exclu et invalide.                                                      |   3   | `[Implémenté — annulation sans écriture ; bilan et contenu confirmé testés]`               |
@@ -234,7 +235,7 @@ Un paquet partiellement valide exige que l’utilisateur voie le bilan et confir
 | Le schéma JSON v1 représente-t-il les fichiers réels ? | Vérifier l’adéquation avec un exemple de corpus réel avant de figer le parseur ; JSON v1 reste le format confirmé.                              |
 | Quels champs additionnels sont nécessaires ?           | Question et réponse sont obligatoires pour une `Card` ; un `QCM` exige 2 à 10 choix dont au moins un correct, sa réponse devient facultative. Explication, langue BCP 47 et tags (20 maximum, 64 caractères chacun) sont optionnels. |
 | Doublons ?                                             | Conserver les cartes identiques dans l’ordre source et les signaler ; dédupliquer les tags après trim et comparaison sans distinction de casse. |
-| Limites taille/nombre ?                                | 10 Mio et 5 000 cartes sont les limites proposées du MVP ; les valider sur les corpus réels.                                                    |
+| Limites taille/nombre ?                                | 50 Mio et 5 000 cartes sont les limites du MVP ; les valider sur les corpus réels.                                                             |
 
 ## Registre d’hypothèses
 

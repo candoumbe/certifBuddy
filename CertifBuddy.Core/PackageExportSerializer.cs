@@ -39,6 +39,7 @@ public static class PackageExportSerializer
                 question = card.Question,
                 image = card.ImageData,
                 answer = card.Answer,
+                answerImage = card.AnswerImageData,
                 explanation = card.Explanation,
                 language = card.Language,
                 tags = card.Tags,

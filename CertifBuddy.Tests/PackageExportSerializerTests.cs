@@ -88,6 +88,23 @@ public sealed class PackageExportSerializerTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    public void Serialize_AnswerImage_RoundTripsImageBytes()
+    {
+        var data = CreatePackageData(1);
+        var image = CardImageTestData.Png;
+        var card = data.Cards[0] with { AnswerImageData = image };
+
+        var json = PackageExportSerializer.Serialize(data.Package, [card]);
+        var imported = new PackageImportParser().Parse(json);
+        using var document = JsonDocument.Parse(json);
+
+        Assert.AreEqual(
+            Convert.ToBase64String(image),
+            document.RootElement.GetProperty("cards")[0].GetProperty("answerImage").GetString());
+        CollectionAssert.AreEqual(image, imported.Cards[0].AnswerImageData);
+    }
+
+    [TestMethod]
     public void Serialize_UnsortedAndDuplicateCards_PreservesPositionOrderAndDuplicates()
     {
         var data = CreatePackageData(3);

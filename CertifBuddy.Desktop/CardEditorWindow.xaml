@@ -101,6 +101,32 @@
                          VerticalScrollBarVisibility="Auto"
                          Style="{StaticResource FormFieldStyle}" />
                 <TextBlock Margin="0,14,0,6"
+                           Text="{DynamicResource AnswerImageLabel}"
+                           Style="{StaticResource FieldLabelTextStyle}" />
+                <TextBlock Margin="0,0,0,8"
+                           Text="{DynamicResource AnswerImageHint}"
+                           Style="{StaticResource CaptionTextStyle}"
+                           TextWrapping="Wrap" />
+                <Image x:Name="AnswerImagePreview"
+                       MaxHeight="220"
+                       Margin="0,0,0,8"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Left"
+                       Visibility="Collapsed" />
+                <WrapPanel>
+                    <Button MinWidth="130"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource CardImageChoose}"
+                            Click="ChooseAnswerImage_Click" />
+                    <Button x:Name="RemoveAnswerImageButton"
+                            MinWidth="130"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource CardImageRemove}"
+                            IsEnabled="False"
+                            Click="RemoveAnswerImage_Click" />
+                </WrapPanel>
+                <TextBlock Margin="0,14,0,6"
                            Text="{DynamicResource CardExplanationLabel}"
                            Style="{StaticResource FieldLabelTextStyle}" />
                 <TextBox x:Name="ExplanationTextBox"

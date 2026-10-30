@@ -5,7 +5,7 @@ namespace CertifBuddy.Core;
 
 public sealed class PackageImportParser
 {
-    public const int MaximumFileSizeBytes = 10 * 1024 * 1024;
+    public const int MaximumFileSizeBytes = 50 * 1024 * 1024;
     public const int MaximumCards = 5000;
     private const int MaximumTagsPerCard = CardContentValidator.MaximumTagsPerCard;
     private const int MaximumJsonDepth = 64;
@@ -28,6 +28,7 @@ public sealed class PackageImportParser
             "question",
             "image",
             "answer",
+            "answerImage",
             "explanation",
             "language",
             "tags",
@@ -216,6 +217,7 @@ public sealed class PackageImportParser
         ValidateKnownProperties(element, CardProperties, path);
         var type = ReadCardType(element, path);
         var imageData = ReadImageData(element, path);
+        var answerImageData = ReadImageData(element, path, "answerImage");
         string question;
         if (!element.TryGetProperty("question", out var questionElement))
         {
@@ -278,7 +280,8 @@ public sealed class PackageImportParser
         {
             Type = type,
             Choices = choices,
-            ImageData = imageData
+            ImageData = imageData,
+            AnswerImageData = answerImageData
         };
     }
 
@@ -379,15 +382,18 @@ public sealed class PackageImportParser
         return property.GetString();
     }
 
-    private static byte[]? ReadImageData(JsonElement card, string path)
+    private static byte[]? ReadImageData(
+        JsonElement card,
+        string path,
+        string propertyName = "image")
     {
-        if (!card.TryGetProperty("image", out var imageElement)
+        if (!card.TryGetProperty(propertyName, out var imageElement)
             || imageElement.ValueKind == JsonValueKind.Null)
         {
             return null;
         }
 
-        var imagePath = $"{path}.image";
+        var imagePath = $"{path}.{propertyName}";
         if (imageElement.ValueKind != JsonValueKind.String)
         {
             throw Invalid(imagePath, "une chaîne base64 ou null est attendue");
