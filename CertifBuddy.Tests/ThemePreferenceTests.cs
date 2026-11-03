@@ -56,5 +56,10 @@ public sealed class ThemePreferenceTests
         Assert.AreEqual(Color.FromRgb(0x6F, 0x8C, 0xFF), dark.ResourceBrushes["AccentBrush"].Color);
         Assert.AreEqual(MagellanPalette.Midnight, dark.ResourceBrushes["AccentContrastBrush"].Color);
         Assert.AreEqual(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF), dark.ResourceBrushes["ControlBorderBrush"].Color);
+        Assert.AreEqual(Color.FromRgb(0x87, 0x92, 0xA6), light.ResourceBrushes["MagellanFieldBorderBrush"].Color);
+        Assert.AreEqual(Color.FromRgb(0x6B, 0x74, 0x87), dark.ResourceBrushes["MagellanFieldBorderBrush"].Color);
+        Assert.AreEqual(Color.FromRgb(0xE2, 0xF1, 0xEB), light.ResourceBrushes["MagellanSuccessSurfaceBrush"].Color);
+        Assert.AreEqual(Color.FromRgb(0x2F, 0x11, 0x19), dark.ResourceBrushes["MagellanErrorSurfaceBrush"].Color);
+        Assert.AreEqual(Color.FromRgb(0xE8, 0xEC, 0xFB), light.ResourceBrushes["MagellanSelectionSubtleBrush"].Color);
     }
 }

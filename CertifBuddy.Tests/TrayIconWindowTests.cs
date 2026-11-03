@@ -46,7 +46,7 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(UiText.Get("ShowApplication", "fr"), TrayItem(tray, "ShowApplication").Text);
             Assert.AreEqual(UiText.Get("ExitApplication", "fr"), TrayItem(tray, "ExitApplication").Text);
             Assert.IsFalse(TrayItem(tray, "NextQuestionCountdown").Available);
-            Assert.IsFalse(tray.HasRightClickMenu, "The tray menu opens on left click, not right click.");
+            Assert.IsTrue(tray.HasRightClickMenu, "Right click must expose the same controls as left click.");
             tray.ShowMenu(new System.Drawing.Point(200, 200));
             Assert.IsTrue(tray.Menu.Visible);
             tray.Menu.Close();

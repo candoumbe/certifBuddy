@@ -24,11 +24,17 @@ internal sealed class MagellanColorScheme
     public required Color InverseSurface { get; init; }
     public required Color InverseText { get; init; }
 
-    // color.action / color.focus / color.border
+    // color.action / color.focus / color.border / color.navigation
     public required Color ActionPrimary { get; init; }
     public required Color ActionPrimaryHover { get; init; }
     public required Color ActionPrimaryContrast { get; init; }
+    public required Color ActionSecondary { get; init; }
     public required Color Focus { get; init; }
+    public required Color FocusHalo { get; init; }
+    public required Color ErrorHalo { get; init; }
+    public required Color FieldBorder { get; init; }
+    public required Color NavigationHoverSurface { get; init; }
+    public required Color NavigationPressedSurface { get; init; }
     public required Color ControlBorder { get; init; }
     public required Color ControlBorderSubtle { get; init; }
     public required Color ControlBorderStrong { get; init; }
@@ -39,9 +45,10 @@ internal sealed class MagellanColorScheme
     public required Color DisabledOptionBorder { get; init; }
     public required Color GhostDisabledText { get; init; }
     public required Color BorderSubtle { get; init; }
+    public required Color BorderMuted { get; init; }
     public required Color BorderHairline { get; init; }
 
-    // color.error / success / info / warning and color.feedback
+    // color.error / success / info / warning (main, surface, border) and color.feedback
     public required Color Error { get; init; }
     public required Color ErrorContrast { get; init; }
     public required Color ErrorSurface { get; init; }
@@ -60,14 +67,20 @@ internal sealed class MagellanColorScheme
     public required Color WarningBorder { get; init; }
     public required Color WarningText { get; init; }
 
-    // color.selection, Tag "selected" and data visualisation
+    // color.selection, Tag "selected" and data visualisation (color.chart)
     public required Color Selection { get; init; }
+    public required Color SelectionSubtle { get; init; }
     public required Color TagSelectedSurface { get; init; }
     public required Color TagSelectedHoverSurface { get; init; }
     public required Color TagSelectedText { get; init; }
     public required Color ChartUnseen { get; init; }
+    public required Color ChartSeries1 { get; init; }
+    public required Color ChartGrid { get; init; }
 
-    /// <summary>Activity heatmap scale, from "no review" to "most reviews".</summary>
+    /// <summary>
+    /// Activity heatmap scale, from "no review" to "most reviews" (CalendarHeatmap levels:
+    /// background.gray, chart.5, chart.3, chart.2, chart.1).
+    /// </summary>
     public required IReadOnlyList<Color> ActivityScale { get; init; }
 
     public static MagellanColorScheme Light { get; } = new()
@@ -85,7 +98,13 @@ internal sealed class MagellanColorScheme
         ActionPrimary = MagellanPalette.Navy,
         ActionPrimaryHover = MagellanPalette.Midnight,
         ActionPrimaryContrast = Rgb(0xFFFFFF),
+        ActionSecondary = MagellanPalette.Cobalt,
         Focus = MagellanPalette.Azure,
+        FocusHalo = Rgba(74, 133, 246, 0.28),
+        ErrorHalo = Rgba(173, 26, 72, 0.18),
+        FieldBorder = Rgb(0x8792A6),
+        NavigationHoverSurface = Midnight(0.08),
+        NavigationPressedSurface = Midnight(0.14),
         ControlBorder = Midnight(0.20),
         ControlBorderSubtle = Midnight(0.32),
         ControlBorderStrong = Midnight(0.38),
@@ -95,30 +114,34 @@ internal sealed class MagellanColorScheme
         DisabledBorder = Midnight(0.06),
         DisabledOptionBorder = Midnight(0.12),
         GhostDisabledText = Midnight(0.32),
-        BorderSubtle = Midnight(0.10),
+        BorderSubtle = Rgb(0xEEF3F8),
+        BorderMuted = Midnight(0.11),
         BorderHairline = Midnight(0.12),
         Error = MagellanPalette.Garnet,
         ErrorContrast = Rgb(0xFFFFFF),
-        ErrorSurface = Rgba(173, 26, 72, 0.05),
-        ErrorBorder = Rgba(173, 26, 72, 0.26),
+        ErrorSurface = Rgb(0xF8E5EB),
+        ErrorBorder = Rgb(0xE9B6C6),
         ErrorDisabledSurface = Rgb(0xF5E7EC),
         ErrorDisabledBorder = Rgba(173, 26, 72, 0.10),
         ErrorDisabledText = Rgba(173, 26, 72, 0.42),
         Success = Rgb(0x0F7355),
-        SuccessSurface = Rgba(15, 115, 85, 0.05),
-        SuccessBorder = Rgba(15, 115, 85, 0.24),
+        SuccessSurface = Rgb(0xE2F1EB),
+        SuccessBorder = Rgb(0xB3D9CA),
         Info = MagellanPalette.Cobalt,
-        InfoSurface = Rgba(37, 67, 185, 0.05),
-        InfoBorder = Rgba(37, 67, 185, 0.22),
+        InfoSurface = Rgb(0xE8ECFB),
+        InfoBorder = Rgb(0xC3CDF1),
         Warning = MagellanPalette.Ochre,
-        WarningSurface = Rgba(206, 137, 59, 0.08),
-        WarningBorder = Rgba(206, 137, 59, 0.32),
+        WarningSurface = Rgb(0xFDF1E3),
+        WarningBorder = Rgb(0xF2CFA6),
         WarningText = Rgb(0x8A551F),
         Selection = MagellanPalette.SaffronLight,
+        SelectionSubtle = Rgb(0xE8ECFB),
         TagSelectedSurface = MagellanPalette.Midnight,
         TagSelectedHoverSurface = MagellanPalette.Navy,
         TagSelectedText = Rgb(0xFFFFFF),
         ChartUnseen = MagellanPalette.Indigo,
+        ChartSeries1 = MagellanPalette.Navy,
+        ChartGrid = Rgb(0xEEF3F8),
         ActivityScale =
         [
             Rgb(0xEEF3F8),
@@ -144,7 +167,13 @@ internal sealed class MagellanColorScheme
         ActionPrimary = Rgb(0x6F8CFF),
         ActionPrimaryHover = Rgb(0x8FA5FF),
         ActionPrimaryContrast = MagellanPalette.Midnight,
+        ActionSecondary = Rgb(0xA8B6FF),
         Focus = Rgb(0x9BB4FF),
+        FocusHalo = Rgba(155, 180, 255, 0.28),
+        ErrorHalo = Rgba(234, 170, 190, 0.18),
+        FieldBorder = Rgb(0x6B7487),
+        NavigationHoverSurface = Rgba(240, 240, 240, 0.08),
+        NavigationPressedSurface = Rgba(240, 240, 240, 0.14),
         ControlBorder = White(0.20),
         ControlBorderSubtle = White(0.32),
         ControlBorderStrong = White(0.38),
@@ -154,37 +183,41 @@ internal sealed class MagellanColorScheme
         DisabledBorder = White(0.06),
         DisabledOptionBorder = White(0.12),
         GhostDisabledText = White(0.32),
-        BorderSubtle = White(0.10),
+        BorderSubtle = Rgb(0x1A1A2E),
+        BorderMuted = White(0.10),
         BorderHairline = White(0.12),
         Error = MagellanPalette.GarnetLight,
         ErrorContrast = MagellanPalette.Midnight,
-        ErrorSurface = Rgba(234, 170, 190, 0.14),
-        ErrorBorder = Rgba(234, 170, 190, 0.42),
+        ErrorSurface = Rgb(0x2F1119),
+        ErrorBorder = Rgb(0x5E2234),
         ErrorDisabledSurface = Rgba(234, 170, 190, 0.14),
         ErrorDisabledBorder = Rgba(234, 170, 190, 0.18),
         ErrorDisabledText = Rgba(234, 170, 190, 0.42),
         Success = Rgb(0x55C7A0),
-        SuccessSurface = Rgba(85, 199, 160, 0.14),
-        SuccessBorder = Rgba(85, 199, 160, 0.42),
+        SuccessSurface = Rgb(0x11291F),
+        SuccessBorder = Rgb(0x22513F),
         Info = MagellanPalette.Azure,
-        InfoSurface = Rgba(111, 140, 255, 0.14),
-        InfoBorder = Rgba(111, 140, 255, 0.42),
+        InfoSurface = Rgb(0x1C2448),
+        InfoBorder = Rgb(0x34407A),
         Warning = MagellanPalette.OchreLight,
-        WarningSurface = Rgba(252, 196, 144, 0.14),
-        WarningBorder = Rgba(252, 196, 144, 0.42),
+        WarningSurface = Rgb(0x2E2210),
+        WarningBorder = Rgb(0x5C4220),
         WarningText = MagellanPalette.OchreLight,
         Selection = MagellanPalette.Saffron,
+        SelectionSubtle = Rgb(0x1F2547),
         TagSelectedSurface = Rgb(0x6F8CFF),
         TagSelectedHoverSurface = Rgb(0x8FA5FF),
         TagSelectedText = MagellanPalette.Midnight,
         ChartUnseen = MagellanPalette.IndigoLight,
+        ChartSeries1 = Rgb(0xA8B6FF),
+        ChartGrid = Rgb(0x24262C),
         ActivityScale =
         [
             Rgb(0x1A1A2E),
-            MagellanPalette.Cobalt,
+            Rgb(0x7D6BE0),
             MagellanPalette.Azure,
             Rgb(0x6F8CFF),
-            MagellanPalette.IndigoLight
+            Rgb(0xA8B6FF)
         ]
     };
 
@@ -228,7 +261,13 @@ internal sealed class MagellanColorScheme
             ["AccentHoverBrush"] = ActionPrimaryHover,
             ["AccentPressedBrush"] = ActionPrimaryHover,
             ["AccentContrastBrush"] = ActionPrimaryContrast,
+            ["MagellanActionSecondaryBrush"] = ActionSecondary,
             ["MagellanFocusBrush"] = Focus,
+            ["MagellanFocusHaloBrush"] = FocusHalo,
+            ["MagellanErrorHaloBrush"] = ErrorHalo,
+            ["MagellanFieldBorderBrush"] = FieldBorder,
+            ["MagellanNavigationHoverSurfaceBrush"] = NavigationHoverSurface,
+            ["MagellanNavigationPressedSurfaceBrush"] = NavigationPressedSurface,
             ["ControlBorderBrush"] = ControlBorder,
             ["MagellanControlBorderBrush"] = ControlBorder,
             ["MagellanControlBorderSubtleBrush"] = ControlBorderSubtle,
@@ -240,6 +279,7 @@ internal sealed class MagellanColorScheme
             ["MagellanDisabledOptionBorderBrush"] = DisabledOptionBorder,
             ["MagellanGhostDisabledTextBrush"] = GhostDisabledText,
             ["MagellanBorderSubtleBrush"] = BorderSubtle,
+            ["MagellanBorderMutedBrush"] = BorderMuted,
             ["MagellanBorderHairlineBrush"] = BorderHairline,
             ["ErrorBrush"] = Error,
             ["MagellanErrorBrush"] = Error,
@@ -261,10 +301,13 @@ internal sealed class MagellanColorScheme
             ["MagellanWarningBorderBrush"] = WarningBorder,
             ["MagellanWarningTextBrush"] = WarningText,
             ["MagellanSelectionBrush"] = Selection,
+            ["MagellanSelectionSubtleBrush"] = SelectionSubtle,
             ["MagellanTagSelectedSurfaceBrush"] = TagSelectedSurface,
             ["MagellanTagSelectedHoverSurfaceBrush"] = TagSelectedHoverSurface,
             ["MagellanTagSelectedTextBrush"] = TagSelectedText,
             ["MagellanChartUnseenBrush"] = ChartUnseen,
+            ["MagellanChartSeries1Brush"] = ChartSeries1,
+            ["MagellanChartGridBrush"] = ChartGrid,
             ["ReviewPackageSelectedBrush"] = SuccessSurface,
             ["ReviewHardSurfaceBrush"] = WarningSurface,
             ["ReviewHardTextBrush"] = WarningText,

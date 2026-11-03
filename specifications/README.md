@@ -1,19 +1,22 @@
 # Certif Buddy — spécifications
 
-Version 2.0 — cadrage de la beta UI/UX et avatar en cours.
+Version 3 — évolution vers un catalogue communautaire en ligne.
 
 ## Vision
 
-Certif Buddy est une application personnelle de révision. L’utilisateur importe un fichier de questions-réponses, crée
-et choisit un paquet, règle la fréquence des sollicitations, répond aux questions présentées par un assistant à l’écran
-et consulte ses statistiques. Les données restent locales sur son appareil.
-
-Le produit n’est ni un réseau de partage ni un service de génération de questions.
+Certif Buddy est une application Windows de révision qui conserve localement les paquets installés, la progression et
+les statistiques personnelles, et ajoute un catalogue en ligne gratuit. Les utilisateurs peuvent parcourir et
+télécharger anonymement des paquets JSON v1, créer un compte pour en publier ou les aimer, et les installer localement.
+Les paquets, comptes et likes du catalogue sont hébergés dans Azure ; la progression personnelle reste dans SQLite.
 
 ## Documents
 
 | Document                                                                      | Contenu                                                                                             |
 |-------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| [Nouvelle version — catalogue et Azure](10-spec-architecture-online-package-shop.md) | Exigences du Shop, contrats, Keycloak, architecture Azure, sécurité, recette et pipeline Azure DevOps |
+| [Brouillon droits et confidentialité](11-brouillon-droits-confidentialite-shop.md) | Conditions de dépôt, notice de confidentialité et contrat minimal de preuve — à faire relire et approuver avant ouverture publique |
+| [Backlog V3 — Shop et Azure](../tasks/task-list-online-package-shop.md) | 30 US, critères d'acceptation, tâches, priorités et couverture des exigences |
+| [Graphe des dépendances V3](../tasks/graph-online-package-shop.md) | Dépendances directes des US, vagues parallélisables et prérequis de lancement |
 | [Backlog alpha](../backlog/alpha/README.md)                                   | User Stories du MVP par feature, priorités et état d’avancement                                     |
 | [Backlog beta](../backlog/beta/README.md)                                     | 34 nouvelles US séparées de l’alpha, couverture des exigences et graphe de dépendances              |
 | [PRD](tasks/prd-certif-buddy.md)                                              | Résultat attendu, parcours, périmètre et critères de réussite                                       |
@@ -65,9 +68,9 @@ Les décisions beta confirmées et les points encore ouverts sont consignés
 dans [06 — Décisions et questions](06-decisions-et-questions.md) et détaillés dans les
 spécifications [08](08-beta-ui-ux.md) et [09](09-beta-avatar.md).
 
-## Rupture avec les anciennes spécifications
+## Portée des décisions historiques
 
-Les anciennes spécifications de partage, de conversion assistée par IA, d’API/Azure, de Clerk, de stockage Blob, de
-likes, d’audiences et de révocation sont retirées de l’ensemble actif. Elles ne constituent ni des exigences ni des
-dépendances du produit local. La beta décrit une évolution de l’application WPF/.NET et du stockage SQLite déjà présents
-dans la solution.
+Les spécifications alpha et beta décrivent la version locale antérieure. Toute ancienne décision indiquant l’absence
+de comptes, de partage, d’API, d’Azure ou de likes est remplacée pour la nouvelle version par la
+[spécification du catalogue en ligne](10-spec-architecture-online-package-shop.md). Les règles de révision locale,
+de WPF et de SQLite restent applicables lorsqu’elles ne sont pas contredites par cette nouvelle spécification.

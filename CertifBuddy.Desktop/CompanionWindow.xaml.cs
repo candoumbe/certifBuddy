@@ -380,6 +380,7 @@ public partial class CompanionWindow : Window
 
     private void Window_LocationChanged(object? sender, EventArgs e)
     {
+        _currentMonitor = FindMonitorOfCompanion();
         BoundsChanged?.Invoke();
     }
 

@@ -54,8 +54,9 @@
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyXSmall}" />
     </Style>
 
+    <!-- Text variant="eyebrow": label size, semibold, muted (uppercase tracking has no WPF equivalent). -->
     <Style x:Key="EyebrowTextStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource SecondaryTextStyle}">
-        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyXSmall}" />
+        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyLabel}" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
 
@@ -70,32 +71,46 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!-- SideNav appearance="soft": surface card outlined with border.subtle, radius.medium. -->
     <Style x:Key="SideNavSurfaceStyle" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
-        <Setter Property="BorderThickness" Value="0,0,1,0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource MagellanRadiusMedium}" />
     </Style>
 
+    <!-- Soft SideNav brand title: 22px display semibold in action.primary. -->
     <Style x:Key="SideNavBrandTextStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanDisplayFontFamily}" />
-        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontSize" Value="22" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
+    <!-- Soft SideNav brand beam: 48×2 azure gradient under the title. -->
+    <Style x:Key="SideNavBrandBeamStyle" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="2" />
+        <Setter Property="Margin" Value="0,8,0,0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="CornerRadius" Value="1" />
+        <Setter Property="Background" Value="{StaticResource MagellanAzureGradientBrush}" />
+    </Style>
+
+    <!-- Card: 1px border.subtle, radius.medium; header and footer rules use border.muted. -->
     <Style x:Key="CardSurfaceStyle" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="{StaticResource MagellanRadiusSmall}" />
+        <Setter Property="CornerRadius" Value="{StaticResource MagellanRadiusMedium}" />
         <Setter Property="Padding" Value="{StaticResource MagellanCardPadding}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
 
     <Style x:Key="CardDividerStyle" TargetType="{x:Type Border}">
         <Setter Property="Height" Value="1" />
-        <Setter Property="Background" Value="{DynamicResource MagellanBorderSubtleBrush}" />
+        <Setter Property="Background" Value="{DynamicResource MagellanBorderMutedBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
 
@@ -142,12 +157,13 @@
         <Setter Property="BorderThickness" Value="2" />
     </Style>
 
+    <!-- InlineMessage tone="error": pastel error surface and border. -->
     <Style x:Key="ErrorBannerStyle" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource ErrorSurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MagellanErrorBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{StaticResource MagellanRadiusSmall}" />
-        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="Padding" Value="14,12" />
     </Style>
 
     <!-- Focus: 3px Azure outline offset by 3px (size.button.focusOutline*). -->
@@ -180,7 +196,8 @@
         </Setter>
     </Style>
 
-    <!-- Button (variants: primary / secondary / ghost / danger; sizes: small 36 / medium 44) -->
+    <!-- Button (variants: primary / secondary / ghost / destructive; sizes: small 32 / medium 36 / large 44).
+         Pressing scales the button to motion.button.pressScale (0.96). -->
     <Style x:Key="BaseButtonStyle" TargetType="{x:Type Button}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyMedium}" />
@@ -190,9 +207,9 @@
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource MagellanActionSecondaryBrush}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
         <Setter Property="Template">
@@ -203,6 +220,7 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{StaticResource MagellanRadiusSmall}"
+                            RenderTransformOrigin="0.5,0.5"
                             SnapsToDevicePixels="True">
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -214,7 +232,7 @@
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Chrome" Property="RenderTransform">
                                 <Setter.Value>
-                                    <TranslateTransform Y="1" />
+                                    <ScaleTransform ScaleX="0.96" ScaleY="0.96" />
                                 </Setter.Value>
                             </Setter>
                         </Trigger>
@@ -245,13 +263,15 @@
     </Style>
 
     <Style x:Key="SecondaryButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource MagellanActionSecondaryBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource MagellanControlBorderStrongBrush}" />
+                <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MagellanPressedBackgroundBrush}" />
+                <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background" Value="{DynamicResource MagellanDisabledSurfaceBrush}" />
@@ -264,14 +284,13 @@
     <Style x:Key="GhostButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource MagellanActionSecondaryBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+                <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MagellanPressedBackgroundBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Foreground" Value="{DynamicResource MagellanGhostDisabledTextBrush}" />
@@ -279,11 +298,18 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Destructive: outlined in error.main; hover and press fill with error.surface. -->
     <Style x:Key="DestructiveButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource BaseButtonStyle}">
-        <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource ErrorContrastBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
         <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource ErrorSurfaceBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource ErrorSurfaceBrush}" />
+            </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background" Value="{DynamicResource MagellanErrorDisabledSurfaceBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource MagellanErrorDisabledBorderBrush}" />
@@ -306,11 +332,11 @@
 
     <Style x:Key="GhostSmallButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource GhostButtonStyle}">
         <Setter Property="MinHeight" Value="{StaticResource MagellanButtonSmallHeight}" />
-        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Padding" Value="{StaticResource MagellanButtonSmallPadding}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
     </Style>
 
-    <!-- IconButton (small: 36×36, glyph from the system icon font) -->
+    <!-- IconButton (small: 32×32, glyph from the system icon font) -->
     <Style x:Key="PrimaryIconButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource PrimaryButtonStyle}">
         <Setter Property="Width" Value="{StaticResource MagellanButtonSmallHeight}" />
         <Setter Property="Height" Value="{StaticResource MagellanButtonSmallHeight}" />
@@ -341,6 +367,7 @@
         <Setter Property="FontWeight" Value="Normal" />
     </Style>
 
+    <!-- Utility icon button (dialog close, calendar trigger): muted glyph, gray hover with strong glyph. -->
     <Style x:Key="GhostIconButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource GhostButtonStyle}">
         <Setter Property="Width" Value="{StaticResource MagellanButtonSmallHeight}" />
         <Setter Property="Height" Value="{StaticResource MagellanButtonSmallHeight}" />
@@ -350,57 +377,6 @@
         <Setter Property="FontFamily" Value="{StaticResource MagellanIconFontFamily}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="Normal" />
-    </Style>
-
-    <!-- Tag "selected" (removable chip): inverse Midnight surface; Primary-tinted in the dark scheme. -->
-    <Style x:Key="SelectedTagButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource BaseButtonStyle}">
-        <Setter Property="MinHeight" Value="32" />
-        <Setter Property="Padding" Value="12,0,10,0" />
-        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyTrend}" />
-        <Setter Property="Background" Value="{DynamicResource MagellanTagSelectedSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource MagellanTagSelectedSurfaceBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource MagellanTagSelectedTextBrush}" />
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MagellanTagSelectedHoverSurfaceBrush}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource MagellanTagSelectedHoverSurfaceBrush}" />
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-
-    <!-- SideNav item: muted text, gray hover, active = gray + semibold + 3px Navy inset rule. -->
-    <Style x:Key="NavigationButtonStyle" TargetType="{x:Type Button}">
-        <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
-        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyLead}" />
-        <Setter Property="FontWeight" Value="Normal" />
-        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="MinHeight" Value="44" />
-        <Setter Property="Padding" Value="12,8" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource InsetFocusStyle}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Button}">
-                    <Grid>
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="{StaticResource MagellanRadiusSmall}" />
-                        <Border Width="3"
-                                HorizontalAlignment="Left"
-                                Background="{TemplateBinding BorderBrush}"
-                                CornerRadius="4,0,0,4" />
-                        <ContentPresenter Margin="{TemplateBinding Padding}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          RecognizesAccessKey="True" />
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
@@ -409,11 +385,104 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="ActiveNavigationButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource NavigationButtonStyle}">
-        <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <!-- Tag "selected" (removable chip): inverse Midnight surface; Primary-tinted in the dark scheme. -->
+    <Style x:Key="SelectedTagButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,0,10,0" />
+        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyTrend}" />
+        <Setter Property="Background" Value="{DynamicResource MagellanTagSelectedSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource MagellanTagSelectedTextBrush}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MagellanTagSelectedHoverSurfaceBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- SideNav item (appearance="soft"): 40px row, radius.small, 20px icon + 14px medium strong text, 8%
+         strong-content hover; active = selection.subtle fill with action.primary semibold text and icon.
+         Set theme:MagellanIcon.Geometry on the button to show its icon. -->
+    <Style x:Key="NavigationButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinHeight" Value="{StaticResource MagellanSidebarItemHeight}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource InsetFocusStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Chrome"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{StaticResource MagellanRadiusSmall}"
+                            SnapsToDevicePixels="True">
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Viewbox x:Name="Icon"
+                                     Width="{StaticResource MagellanSidebarIconSize}"
+                                     Height="{StaticResource MagellanSidebarIconSize}"
+                                     Margin="0,0,12,0"
+                                     VerticalAlignment="Center">
+                                <Path Width="24"
+                                      Height="24"
+                                      Data="{Binding Path=(theme:MagellanIcon.Geometry), RelativeSource={RelativeSource TemplatedParent}}"
+                                      Stroke="{TemplateBinding Foreground}"
+                                      StrokeThickness="1.5"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Stretch="None" />
+                            </Viewbox>
+                            <ContentPresenter Grid.Column="1"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="theme:MagellanIcon.Geometry" Value="{x:Null}">
+                            <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Chrome" Property="Opacity" Value="0.55" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MagellanNavigationHoverSurfaceBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MagellanNavigationPressedSurfaceBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="ActiveNavigationButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource NavigationButtonStyle}">
+        <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <!-- Review bubble: self-assessment actions use the feedback tones (background + border + text). -->
@@ -485,16 +554,17 @@
 
     <Style x:Key="ReviewNeutralButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource GhostSmallButtonStyle}" />
 
-    <!-- Input -->
+    <!-- Input (field control): 36px, border.control; hover = action.secondary; focus = action.primary border
+         + 3px focus halo (error halo when invalid); read-only = dashed border on the canvas surface. -->
     <Style x:Key="FormFieldStyle" TargetType="{x:Type TextBox}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyControl}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MagellanFieldBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="{StaticResource MagellanControlPadding}" />
-        <Setter Property="MinHeight" Value="{StaticResource MagellanControlHeight}" />
+        <Setter Property="MinHeight" Value="{StaticResource MagellanInputHeight}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="SelectionBrush" Value="{DynamicResource MagellanSelectionBrush}" />
@@ -505,8 +575,8 @@
                 <ControlTemplate TargetType="{x:Type TextBox}">
                     <Grid>
                         <Border x:Name="FocusRing"
-                                Margin="-6"
-                                BorderBrush="{DynamicResource MagellanFocusBrush}"
+                                Margin="-3"
+                                BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
                                 BorderThickness="3"
                                 CornerRadius="7"
                                 IsHitTestVisible="False"
@@ -524,10 +594,19 @@
                                           HorizontalScrollBarVisibility="Hidden"
                                           VerticalScrollBarVisibility="Hidden" />
                         </Border>
+                        <Rectangle x:Name="ReadOnlyBorder"
+                                   RadiusX="4"
+                                   RadiusY="4"
+                                   Stroke="{DynamicResource MagellanFieldBorderBrush}"
+                                   StrokeThickness="1"
+                                   StrokeDashArray="4 3"
+                                   IsHitTestVisible="False"
+                                   SnapsToDevicePixels="True"
+                                   Visibility="Collapsed" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanControlBorderStrongBrush}" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
@@ -535,15 +614,19 @@
                         </Trigger>
                         <Trigger Property="Validation.HasError" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
-                            <Setter TargetName="Chrome" Property="BorderThickness" Value="1.5" />
+                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="{DynamicResource MagellanErrorHaloBrush}" />
                         </Trigger>
                         <Trigger Property="IsReadOnly" Value="True">
-                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MagellanCanvasBrush}" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="ReadOnlyBorder" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MagellanDisabledSurfaceBrush}" />
-                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanDisabledBorderBrush}" />
-                            <Setter Property="Foreground" Value="{DynamicResource MagellanDisabledTextBrush}" />
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
+                            <Setter TargetName="ReadOnlyBorder" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Collapsed" />
+                            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -557,28 +640,50 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Select -->
+    <!-- Select: 36px options; the active and selected options take background.gray, the selected one a check. -->
     <Style x:Key="FormComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="12,8" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBoxItem}">
                     <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
-                        <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter VerticalAlignment="Center" />
+                            <Path x:Name="CheckMark"
+                                  Grid.Column="1"
+                                  Margin="10,0,0,0"
+                                  VerticalAlignment="Center"
+                                  Data="M 1,6 L 5,10 L 13,2"
+                                  Stroke="{TemplateBinding Foreground}"
+                                  StrokeThickness="1.75"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Visibility="Collapsed" />
+                        </Grid>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsSelected" Value="True">
                 <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
-                <Setter Property="FontWeight" Value="SemiBold" />
             </Trigger>
             <Trigger Property="IsHighlighted" Value="True">
                 <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
@@ -624,23 +729,32 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
+    <!-- Select trigger (field control, 44px): same border/hover/focus rules as Input; the listbox is an
+         overlay surface (radius.medium, border.subtle, shadow) opened 6px below the trigger. -->
     <Style x:Key="FormComboBoxStyle" TargetType="{x:Type ComboBox}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyControl}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MagellanFieldBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="12,0,36,0" />
         <Setter Property="MinHeight" Value="{StaticResource MagellanControlHeight}" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="MaxDropDownHeight" Value="320" />
+        <Setter Property="MaxDropDownHeight" Value="288" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource FormComboBoxItemStyle}" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
                     <Grid x:Name="Root" SnapsToDevicePixels="True">
+                        <Border x:Name="FocusRing"
+                                Margin="-3"
+                                BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
+                                BorderThickness="3"
+                                CornerRadius="7"
+                                IsHitTestVisible="False"
+                                Visibility="Collapsed" />
                         <ToggleButton x:Name="Trigger"
                                       Focusable="False"
                                       ClickMode="Press"
@@ -661,17 +775,18 @@
                                AllowsTransparency="True"
                                Focusable="False"
                                HorizontalOffset="-12"
-                               VerticalOffset="-1"
+                               VerticalOffset="6"
                                Placement="Bottom"
                                PopupAnimation="Fade"
                                IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
-                            <Border Margin="12,0,12,16"
+                            <Border Margin="12,0,12,20"
                                     MinWidth="{Binding ActualWidth, ElementName=Root}"
+                                    Padding="0,4"
                                     Background="{DynamicResource SurfaceBrush}"
                                     BorderBrush="{DynamicResource MagellanBorderSubtleBrush}"
-                                    BorderThickness="1,0,1,1"
-                                    CornerRadius="0,0,4,4"
-                                    Effect="{StaticResource MagellanShadowMedium}">
+                                    BorderThickness="1"
+                                    CornerRadius="{StaticResource MagellanRadiusMedium}"
+                                    Effect="{StaticResource MagellanShadowOverlay}">
                                 <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                               VerticalScrollBarVisibility="Auto">
                                     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
@@ -681,12 +796,17 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource MagellanControlBorderStrongBrush}" />
+                            <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Trigger" Property="Background" Value="{DynamicResource MagellanDisabledSurfaceBrush}" />
-                            <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource MagellanDisabledBorderBrush}" />
-                            <Setter Property="Foreground" Value="{DynamicResource MagellanDisabledTextBrush}" />
+                            <Setter TargetName="Trigger" Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+                            <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Collapsed" />
+                            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -694,13 +814,55 @@
         </Setter>
     </Style>
 
-    <!-- Checkbox: 20px box, 1.5px subtle border; checked = Navy fill + white check. -->
+    <!-- Keyboard focus halos of the checkbox box and radio circle (box-shadow 0 0 0 4px focus.halo). -->
+    <Style x:Key="CheckBoxFocusStyle" TargetType="{x:Type Control}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Control}">
+                    <Border Width="26"
+                            Height="26"
+                            Margin="-4,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
+                            BorderThickness="4"
+                            CornerRadius="7"
+                            IsHitTestVisible="False"
+                            SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RadioButtonFocusStyle" TargetType="{x:Type Control}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Control}">
+                    <Border Width="26"
+                            Height="26"
+                            Margin="-4,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
+                            BorderThickness="4"
+                            CornerRadius="13"
+                            IsHitTestVisible="False"
+                            SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Checkbox: 18px box, 1.5px subtle border, 40px row; checked = primary fill + contrast check;
+         disabled = 55% opacity. -->
     <Style x:Key="SharedCheckBoxStyle" TargetType="{x:Type CheckBox}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource CheckBoxFocusStyle}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CheckBox}">
@@ -709,16 +871,19 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Grid Width="20" Height="20" VerticalAlignment="Center">
+                        <Grid x:Name="BoxHost"
+                              Width="{StaticResource MagellanCheckboxSize}"
+                              Height="{StaticResource MagellanCheckboxSize}"
+                              VerticalAlignment="Center">
                             <Border x:Name="Box"
                                     Background="{DynamicResource SurfaceBrush}"
                                     BorderBrush="{DynamicResource MagellanControlBorderSubtleBrush}"
                                     BorderThickness="1.5"
                                     CornerRadius="3" />
                             <Path x:Name="CheckMark"
-                                  Data="M 5,10.5 L 8.5,14 L 15,6.5"
+                                  Data="M 4.5,9.5 L 7.5,12.5 L 13.5,5.5"
                                   Stroke="{DynamicResource AccentContrastBrush}"
-                                  StrokeThickness="2.2"
+                                  StrokeThickness="2"
                                   StrokeStartLineCap="Round"
                                   StrokeEndLineCap="Round"
                                   StrokeLineJoin="Round"
@@ -730,15 +895,13 @@
                                     CornerRadius="1"
                                     Visibility="Collapsed" />
                         </Grid>
-                        <ContentPresenter Grid.Column="1"
+                        <ContentPresenter x:Name="Label"
+                                          Grid.Column="1"
                                           Margin="10,0,0,0"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                           RecognizesAccessKey="True" />
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource MagellanControlBorderStrongBrush}" />
-                        </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Box" Property="Background" Value="{DynamicResource AccentBrush}" />
                             <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
@@ -749,10 +912,16 @@
                             <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
                             <Setter TargetName="MixedMark" Property="Visibility" Value="Visible" />
                         </Trigger>
+                        <Trigger Property="Validation.HasError" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Box" Property="Background" Value="{DynamicResource MagellanDisabledSurfaceBrush}" />
                             <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource MagellanDisabledOptionBorderBrush}" />
                             <Setter TargetName="CheckMark" Property="Stroke" Value="{DynamicResource MagellanDisabledTextBrush}" />
+                            <Setter TargetName="MixedMark" Property="Background" Value="{DynamicResource MagellanDisabledTextBrush}" />
+                            <Setter TargetName="BoxHost" Property="Opacity" Value="0.55" />
+                            <Setter TargetName="Label" Property="Opacity" Value="0.55" />
                             <Setter Property="Foreground" Value="{DynamicResource MagellanDisabledTextBrush}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
@@ -762,14 +931,14 @@
         </Setter>
     </Style>
 
-    <!-- Radio: 20px circle; checked = 5px Navy ring. -->
+    <!-- Radio: 18px circle; checked = primary fill with an 8px contrast dot; disabled = 55% opacity. -->
     <Style x:Key="SharedRadioButtonStyle" TargetType="{x:Type RadioButton}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource RadioButtonFocusStyle}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RadioButton}">
@@ -778,30 +947,39 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Border x:Name="Circle"
-                                Width="20"
-                                Height="20"
-                                VerticalAlignment="Center"
-                                Background="{DynamicResource SurfaceBrush}"
-                                BorderBrush="{DynamicResource MagellanControlBorderSubtleBrush}"
-                                BorderThickness="1.5"
-                                CornerRadius="10" />
-                        <ContentPresenter Grid.Column="1"
+                        <Grid x:Name="CircleHost"
+                              Width="{StaticResource MagellanCheckboxSize}"
+                              Height="{StaticResource MagellanCheckboxSize}"
+                              VerticalAlignment="Center">
+                            <Border x:Name="Circle"
+                                    Background="{DynamicResource SurfaceBrush}"
+                                    BorderBrush="{DynamicResource MagellanControlBorderSubtleBrush}"
+                                    BorderThickness="1.5"
+                                    CornerRadius="9" />
+                            <Ellipse x:Name="Dot"
+                                     Width="8"
+                                     Height="8"
+                                     Fill="{DynamicResource AccentContrastBrush}"
+                                     Visibility="Collapsed" />
+                        </Grid>
+                        <ContentPresenter x:Name="Label"
+                                          Grid.Column="1"
                                           Margin="10,0,0,0"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                           RecognizesAccessKey="True" />
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource MagellanControlBorderStrongBrush}" />
-                        </Trigger>
                         <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Circle" Property="Background" Value="{DynamicResource AccentBrush}" />
                             <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                            <Setter TargetName="Circle" Property="BorderThickness" Value="5" />
+                            <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Circle" Property="Background" Value="{DynamicResource MagellanDisabledSurfaceBrush}" />
                             <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource MagellanDisabledOptionBorderBrush}" />
+                            <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource MagellanDisabledTextBrush}" />
+                            <Setter TargetName="CircleHost" Property="Opacity" Value="0.55" />
+                            <Setter TargetName="Label" Property="Opacity" Value="0.55" />
                             <Setter Property="Foreground" Value="{DynamicResource MagellanDisabledTextBrush}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
@@ -811,12 +989,13 @@
         </Setter>
     </Style>
 
-    <!-- Selectable Card (Card[data-selected]): Navy border + 3px inset rule, radio indicator in the corner. -->
+    <!-- Selectable option card (OptionCard, stack layout): action.controlBorder outline, action.secondary hover;
+         checked = 2px primary border on selection.subtle with a 16px radio indicator (8px dot). -->
     <Style x:Key="SelectableCardRadioStyle" TargetType="{x:Type RadioButton}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
         <Setter Property="Padding" Value="16" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -831,38 +1010,40 @@
                                 BorderThickness="1"
                                 CornerRadius="{StaticResource MagellanRadiusSmall}"
                                 SnapsToDevicePixels="True" />
-                        <Border x:Name="Rule"
-                                Width="3"
-                                HorizontalAlignment="Left"
-                                Background="{DynamicResource AccentBrush}"
-                                CornerRadius="4,0,0,4"
-                                Visibility="Collapsed" />
-                        <Border x:Name="Indicator"
-                                Width="18"
-                                Height="18"
-                                Margin="12"
-                                HorizontalAlignment="Left"
-                                VerticalAlignment="Top"
-                                Background="{DynamicResource SurfaceBrush}"
-                                BorderBrush="{DynamicResource MagellanControlBorderSubtleBrush}"
-                                BorderThickness="1.5"
-                                CornerRadius="9" />
+                        <Grid x:Name="Indicator"
+                              Width="16"
+                              Height="16"
+                              Margin="12"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Top">
+                            <Border x:Name="IndicatorRing"
+                                    Background="{DynamicResource SurfaceBrush}"
+                                    BorderBrush="{DynamicResource ControlBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8" />
+                            <Ellipse x:Name="IndicatorDot"
+                                     Width="8"
+                                     Height="8"
+                                     Fill="{DynamicResource AccentBrush}"
+                                     Visibility="Collapsed" />
+                        </Grid>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource MagellanBorderBrush}" />
+                            <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                            <Setter TargetName="Rule" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="Indicator" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                            <Setter TargetName="Indicator" Property="BorderThickness" Value="5" />
+                            <Setter TargetName="Card" Property="BorderThickness" Value="2" />
+                            <Setter TargetName="Card" Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
+                            <Setter TargetName="IndicatorRing" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="IndicatorDot" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Card" Property="Background" Value="{DynamicResource MagellanDisabledSurfaceBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource MagellanDisabledTextBrush}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -937,7 +1118,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- List items rendered as Cards (hover = default border, selected = Navy border + inset rule). -->
+    <!-- List items rendered as Cards (radius.medium; hover = default border, selected = primary border + inset rule). -->
     <Style x:Key="CardListItemStyle" TargetType="{x:Type ListBoxItem}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -955,12 +1136,12 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="{StaticResource MagellanRadiusSmall}" />
+                                CornerRadius="{StaticResource MagellanRadiusMedium}" />
                         <Border x:Name="Rule"
                                 Width="3"
                                 HorizontalAlignment="Left"
                                 Background="{DynamicResource AccentBrush}"
-                                CornerRadius="4,0,0,4"
+                                CornerRadius="8,0,0,8"
                                 Visibility="Collapsed" />
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -1066,10 +1247,10 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Progress: 8px track (background.track), rounded fill. -->
+    <!-- Progress: 8px track (background.gray), rounded fill. -->
     <Style TargetType="{x:Type ProgressBar}">
         <Setter Property="Height" Value="8" />
-        <Setter Property="Background" Value="{DynamicResource MagellanTrackBrush}" />
+        <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
@@ -1134,7 +1315,7 @@
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyControl}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MagellanFieldBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="MinHeight" Value="{StaticResource MagellanControlHeight}" />
         <Setter Property="IsTodayHighlighted" Value="True" />
@@ -1144,8 +1325,8 @@
                 <ControlTemplate TargetType="{x:Type DatePicker}">
                     <Grid x:Name="PART_Root">
                         <Border x:Name="FocusRing"
-                                Margin="-6"
-                                BorderBrush="{DynamicResource MagellanFocusBrush}"
+                                Margin="-3"
+                                BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
                                 BorderThickness="3"
                                 CornerRadius="7"
                                 IsHitTestVisible="False"
@@ -1170,6 +1351,7 @@
                                         Height="32"
                                         Margin="0,0,5,0"
                                         Focusable="False"
+                                        BorderBrush="{DynamicResource MagellanBorderSubtleBrush}"
                                         Content="&#xE787;"
                                         Style="{StaticResource GhostIconButtonStyle}" />
                             </Grid>
@@ -1183,15 +1365,15 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanControlBorderStrongBrush}" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
                             <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MagellanDisabledSurfaceBrush}" />
-                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanDisabledBorderBrush}" />
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
                             <Setter Property="Foreground" Value="{DynamicResource MagellanDisabledTextBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -1210,21 +1392,23 @@
         </Style.Resources>
     </Style>
 
-    <!-- Tooltip: inverse Midnight bubble, 12px text. -->
+    <!-- Tooltip: inverse Midnight bubble (max 240px), 12px text, shadow.medium. -->
     <Style TargetType="{x:Type ToolTip}">
         <Setter Property="Background" Value="{DynamicResource MagellanInverseSurfaceBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource MagellanInverseTextBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyXSmall}" />
         <Setter Property="Padding" Value="10,6" />
-        <Setter Property="MaxWidth" Value="320" />
+        <Setter Property="MaxWidth" Value="248" />
         <Setter Property="HasDropShadow" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToolTip}">
-                    <Border Padding="{TemplateBinding Padding}"
+                    <Border Margin="4,0,4,6"
+                            Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource MagellanRadiusSmall}">
+                            CornerRadius="{StaticResource MagellanRadiusSmall}"
+                            Effect="{StaticResource MagellanShadowMedium}">
                         <ContentPresenter>
                             <ContentPresenter.Resources>
                                 <Style TargetType="{x:Type TextBlock}">
@@ -1238,7 +1422,7 @@
         </Setter>
     </Style>
 
-    <!-- Menu (companion context menu) -->
+    <!-- Menu (companion context menu): overlay surface with 6px padding; 39px items, gray active row. -->
     <Style TargetType="{x:Type ContextMenu}">
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
@@ -1246,15 +1430,18 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
         <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
-        <Setter Property="Padding" Value="4" />
+        <Setter Property="Padding" Value="6" />
+        <Setter Property="HasDropShadow" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ContextMenu}">
-                    <Border Padding="{TemplateBinding Padding}"
+                    <Border Margin="0,0,12,16"
+                            Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource MagellanRadiusSmall}">
+                            CornerRadius="{StaticResource MagellanRadiusMedium}"
+                            Effect="{StaticResource MagellanShadowOverlay}">
                         <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
                     </Border>
                 </ControlTemplate>
@@ -1265,16 +1452,17 @@
     <Style TargetType="{x:Type MenuItem}">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Padding" Value="12,9" />
-        <Setter Property="MinWidth" Value="220" />
+        <Setter Property="Padding" Value="10,9" />
+        <Setter Property="MinHeight" Value="39" />
+        <Setter Property="MinWidth" Value="192" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type MenuItem}">
                     <Border Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource MagellanRadiusSmall}">
-                        <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" />
+                            CornerRadius="3">
+                        <ContentPresenter VerticalAlignment="Center" ContentSource="Header" RecognizesAccessKey="True" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -1294,15 +1482,16 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Separator}">
-                    <Border Height="1" Margin="4,4" Background="{DynamicResource MagellanBorderHairlineBrush}" />
+                    <Border Height="1" Margin="4,6" Background="{DynamicResource MagellanBorderHairlineBrush}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <!-- SegmentedControl: options in a 44px group; the checked option takes the Primary action colours. -->
+    <!-- SegmentedControl: 2px-padded group outlined with action.controlBorder; 30px options in 13px medium text;
+         hover = selection.subtle, checked = inverse surface. -->
     <Style x:Key="SegmentedControlStyle" TargetType="{x:Type Border}">
-        <Setter Property="Padding" Value="3" />
+        <Setter Property="Padding" Value="2" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -1312,19 +1501,19 @@
 
     <Style x:Key="SegmentedOptionStyle" TargetType="{x:Type RadioButton}">
         <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
-        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
+        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodyTrend}" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="MinHeight" Value="36" />
-        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="MinHeight" Value="{StaticResource MagellanSegmentHeight}" />
+        <Setter Property="Padding" Value="12,0" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource InsetFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RadioButton}">
                     <Border Background="{TemplateBinding Background}"
-                            CornerRadius="3"
+                            CornerRadius="{StaticResource MagellanRadiusSmall}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="Center"
@@ -1336,12 +1525,16 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+                <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-                <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource AccentContrastBrush}" />
+                <Setter Property="Background" Value="{DynamicResource MagellanInverseSurfaceBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource MagellanInverseTextBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.55" />
+                <Setter Property="Cursor" Value="Arrow" />
             </Trigger>
         </Style.Triggers>
     </Style>

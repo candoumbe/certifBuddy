@@ -357,6 +357,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 emptyWindow.Close();
             }
 
+            VerifyCompanionMovement_RefreshesMonitorBeforePlacingQuestion(first.Cards[0]);
             VerifyOptionsAndTeamsBehavior();
             VerifyTrayIconBehavior();
         }
@@ -510,6 +511,56 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             window?.Close();
             UiResources.SetLanguage(previousLanguage);
             application.Shutdown();
+        }
+    }
+
+    private void VerifyCompanionMovement_RefreshesMonitorBeforePlacingQuestion(CardRecord card)
+    {
+        var companion = new CompanionWindow(null, null, null);
+        var prompt = new ReviewPromptWindow(card, Store);
+        try
+        {
+            companion.Show();
+            var monitor = ScreenMonitors.FromPoint(
+                companion,
+                new ScreenPoint(companion.Bounds.Left + companion.Width / 2,
+                    companion.Bounds.Top + companion.Height / 2));
+            var workArea = monitor.WorkArea;
+            companion.Left = workArea.Left + 100;
+            companion.Top = workArea.Top + 100;
+            var monitorField = typeof(CompanionWindow).GetField(
+                "_currentMonitor",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(monitorField);
+            ScreenRect? notifiedWorkArea = null;
+            companion.BoundsChanged += () =>
+            {
+                notifiedWorkArea = companion.WorkArea;
+                prompt.PlaceNextTo(companion.Bounds, companion.WorkArea);
+            };
+
+            // Simulate a cached previous screen on either side, without requiring two physical monitors.
+            foreach (var offset in new[] { -workArea.Width * 2, workArea.Width * 2 })
+            {
+                monitorField.SetValue(companion, new MonitorWorkArea(
+                    "PreviousMonitor",
+                    workArea with { Left = workArea.Left + offset },
+                    IsPrimary: false));
+                notifiedWorkArea = null;
+
+                companion.Left += 10;
+
+                Assert.AreEqual<ScreenRect?>(workArea, notifiedWorkArea,
+                    "Movement must publish the destination work area before the question is placed.");
+                Assert.IsGreaterThanOrEqualTo(workArea.Left, prompt.Left);
+                Assert.IsLessThanOrEqualTo(workArea.Right, prompt.Left + prompt.Width);
+                Assert.IsGreaterThanOrEqualTo(workArea.Top, prompt.Top);
+            }
+        }
+        finally
+        {
+            prompt.Close();
+            companion.CloseForShutdown();
         }
     }
 

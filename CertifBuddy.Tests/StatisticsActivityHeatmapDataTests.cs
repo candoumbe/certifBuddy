@@ -59,7 +59,7 @@ public sealed class StatisticsActivityHeatmapDataTests
 
         Assert.AreEqual(Color.FromRgb(0x1A, 0x1A, 0x2E), ((SolidColorBrush)days[0].Fill).Color);
         Assert.AreEqual(
-            MagellanPalette.IndigoLight,
+            Color.FromRgb(0xA8, 0xB6, 0xFF),
             ((SolidColorBrush)days.Single(day => day.Date == today).Fill).Color);
     }
 

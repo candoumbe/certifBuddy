@@ -308,7 +308,7 @@ public static class UiText
             ["StatisticsCurrentSummaryDescription"] = ("Ces indicateurs couvrent toutes les dates ; la période sélectionnée filtre les graphiques de présentations et d’autoévaluations.", "These indicators cover all dates; the selected period filters the presentation and self-assessment charts."),
             ["StatisticsSummaryNoEvents"] = ("Aucune présentation enregistrée pour ce périmètre ; l’historique de présentation est vide. Les indicateurs de répétition reflètent les cartes disponibles.", "No presentations are recorded for this scope; the presentation history is empty. Repetition indicators reflect the available cards."),
             ["StatisticsCardDistributionHeading"] = ("État des cartes", "Card status"),
-            ["StatisticsCardDistributionDescription"] = ("Cartes non vues, à réviser ou déjà apprises.", "Cards not yet seen, due for review, or already learned."),
+            ["StatisticsCardDistributionDescription"] = ("Une carte est apprise après 4 validations « Correct » ou « Facile » sans perte de niveau, y compris au niveau maximal. Cet état reste acquis. Les autres cartes déjà vues restent à réviser.", "A card is learned after 4 Good or Easy validations without a level loss, including at the maximum level. This status remains acquired. Other previously seen cards still need review."),
             ["StatisticsCardDistributionNoCards"] = ("Aucune carte dans ce périmètre.", "There are no cards in this scope."),
             ["StatisticsUnseenCards"] = ("Non vues", "Unseen"),
             ["StatisticsDueCards"] = ("À réviser", "Due for review"),

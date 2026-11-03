@@ -17,57 +17,62 @@
     </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="264" />
+            <ColumnDefinition Width="{StaticResource MagellanSoftSideNavWidth}" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- SideNav: brand header + navigation list -->
+        <!-- SideNav (appearance="soft"): brand title + beam, then the navigation list. -->
         <Border Grid.Column="0"
                 Style="{StaticResource SideNavSurfaceStyle}"
                 AutomationProperties.Name="{DynamicResource NavigationHeading}">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Top"
-                            Height="{StaticResource MagellanNavigationHeaderHeight}"
-                            Margin="20,0"
-                            Orientation="Horizontal">
-                    <Border Width="32"
-                            Height="32"
-                            VerticalAlignment="Center"
-                            Background="{DynamicResource NeutralSurfaceBrush}"
-                            CornerRadius="{StaticResource MagellanRadiusSmall}">
-                        <Image Width="26"
-                               Height="26"
-                               RenderOptions.BitmapScalingMode="NearestNeighbor"
-                               Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}"
-                               AutomationProperties.Name="{DynamicResource ApplicationTitle}" />
-                    </Border>
-                    <TextBlock Margin="10,2,0,0"
-                               Text="{DynamicResource ApplicationTitle}"
-                               Style="{StaticResource SideNavBrandTextStyle}" />
+                <StackPanel DockPanel.Dock="Top" Margin="20,20,20,16">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="32"
+                                Height="32"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource NeutralSurfaceBrush}"
+                                CornerRadius="{StaticResource MagellanRadiusSmall}">
+                            <Image Width="26"
+                                   Height="26"
+                                   RenderOptions.BitmapScalingMode="NearestNeighbor"
+                                   Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}"
+                                   AutomationProperties.Name="{DynamicResource ApplicationTitle}" />
+                        </Border>
+                        <TextBlock Margin="8,2,0,0"
+                                   Text="{DynamicResource ApplicationTitle}"
+                                   Style="{StaticResource SideNavBrandTextStyle}" />
+                    </StackPanel>
+                    <Border Style="{StaticResource SideNavBrandBeamStyle}" />
                 </StackPanel>
-                <StackPanel Margin="12,8,12,12" KeyboardNavigation.TabNavigation="Continue">
+                <StackPanel Margin="12,0,12,12" KeyboardNavigation.TabNavigation="Continue">
                     <Button x:Name="NavigationHomeButton"
                             Style="{StaticResource NavigationButtonStyle}"
+                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconHome}"
                             Content="{DynamicResource NavigationHome}"
                             Click="NavigateHome_Click" />
                     <Button x:Name="NavigationPackagesButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
+                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconLayers}"
                             Content="{DynamicResource NavigationPackages}"
                             Click="NavigatePackages_Click" />
                     <Button x:Name="NavigationStatisticsButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
+                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconChart}"
                             Content="{DynamicResource NavigationStatistics}"
                             Click="NavigateStatistics_Click" />
                     <Button x:Name="NavigationAvatarButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
+                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconUser}"
                             Content="{DynamicResource NavigationAvatar}"
                             Click="NavigateAvatar_Click" />
                     <Button x:Name="NavigationOtherResourcesButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
+                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconBook}"
                             ToolTip="{DynamicResource OtherResourcesRedirectHint}"
                             AutomationProperties.Name="{DynamicResource OtherResourcesAccessibleName}"
                             AutomationProperties.HelpText="{DynamicResource OtherResourcesRedirectHint}"
@@ -86,6 +91,7 @@
                     <Button x:Name="NavigationOptionsButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
+                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconSettings}"
                             Content="{DynamicResource NavigationOptions}"
                             Click="NavigateOptions_Click" />
                 </StackPanel>
@@ -109,7 +115,7 @@
                         <StackPanel>
                         <Border Height="4"
                                 Background="{StaticResource MagellanAzureGradientBrush}"
-                                CornerRadius="3,3,0,0" />
+                                CornerRadius="7,7,0,0" />
                         <StackPanel Margin="{StaticResource MagellanCardPadding}">
                             <TextBlock Text="{DynamicResource HomeStatusHeading}"
                                        Style="{StaticResource SectionHeadingTextStyle}" />
@@ -340,14 +346,14 @@
                                                      Content="{DynamicResource ThemeSystem}"
                                                      Checked="UiThemeOption_Checked" />
                                         <RadioButton x:Name="UiThemeLightOption"
-                                                     Margin="4,0,0,0"
+                                                     Margin="2,0,0,0"
                                                      GroupName="UiTheme"
                                                      Tag="light"
                                                      Style="{StaticResource SegmentedOptionStyle}"
                                                      Content="{DynamicResource ThemeLight}"
                                                      Checked="UiThemeOption_Checked" />
                                         <RadioButton x:Name="UiThemeDarkOption"
-                                                     Margin="4,0,0,0"
+                                                     Margin="2,0,0,0"
                                                      GroupName="UiTheme"
                                                      Tag="dark"
                                                      Style="{StaticResource SegmentedOptionStyle}"
@@ -973,8 +979,8 @@
                                     x:Name="StatisticsTimelineLineChart"
                                     Margin="0,10,0,0"
                                     HorizontalAlignment="Stretch"
-                                    LineBrush="{DynamicResource AccentBrush}"
-                                    GridBrush="{DynamicResource MagellanBorderHairlineBrush}"
+                                    LineBrush="{DynamicResource MagellanChartSeries1Brush}"
+                                    GridBrush="{DynamicResource MagellanChartGridBrush}"
                                     LabelBrush="{DynamicResource SecondaryTextBrush}"
                                     AutomationProperties.Name="{DynamicResource StatisticsTimelineHeading}" />
                             </StackPanel>

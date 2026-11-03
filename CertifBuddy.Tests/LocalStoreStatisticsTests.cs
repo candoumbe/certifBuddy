@@ -316,15 +316,7 @@ public sealed class LocalStoreStatisticsTests : LocalStoreTestBase
             ("$reviewed_at", SqlDate(now.AddDays(-1))),
             ("$due_at", SqlDate(now)),
             ("$card_id", firstCards[1].Id));
-        ExecuteSql(
-            """
-            UPDATE card_review_state
-            SET last_reviewed_at = $reviewed_at, due_at = $due_at
-            WHERE card_id = $card_id;
-            """,
-            ("$reviewed_at", SqlDate(now.AddDays(-1))),
-            ("$due_at", SqlDate(now.AddDays(1))),
-            ("$card_id", firstCards[2].Id));
+        CompleteReviews(firstCards[2].Id, now.AddDays(-1), "GGGG");
         ExecuteSql(
             """
             UPDATE card_review_state
@@ -341,6 +333,84 @@ public sealed class LocalStoreStatisticsTests : LocalStoreTestBase
         Assert.AreEqual(new PackageCardReviewDistribution(2, 1, 1), packageDistribution);
         Assert.AreEqual(new PackageCardReviewDistribution(2, 2, 1), globalDistribution);
         Assert.AreEqual(4, packageDistribution.Total);
+    }
+
+    [TestMethod]
+    [DataRow("", 1, 0, 0)]
+    [DataRow("G", 0, 1, 0)]
+    [DataRow("GGG", 0, 1, 0)]
+    [DataRow("GGGG", 0, 0, 1)]
+    [DataRow("GGGGG", 0, 0, 1)]
+    [DataRow("EEE", 0, 1, 0)]
+    [DataRow("EEEE", 0, 0, 1)]
+    [DataRow("H", 0, 1, 0)]
+    [DataRow("A", 0, 1, 0)]
+    [DataRow("P", 0, 1, 0)]
+    [DataRow("N", 0, 1, 0)]
+    [DataRow("GHHH", 0, 1, 0)]
+    [DataRow("GGGHPN", 0, 1, 0)]
+    [DataRow("GHGPGNG", 0, 0, 1)]
+    [DataRow("GGGAG", 0, 1, 0)]
+    [DataRow("GGGAGGGG", 0, 0, 1)]
+    [DataRow("GGGGAG", 0, 0, 1)]
+    [DataRow("GGGGAGGGG", 0, 0, 1)]
+    public void GetPackageCardReviewDistribution_RequiresFourValidationsWithoutLevelLoss(
+        string outcomes,
+        int unseen,
+        int due,
+        int learned)
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, now.AddDays(-1));
+        CompleteReviews(cards[0].Id, now, outcomes);
+        var expected = new PackageCardReviewDistribution(unseen, due, learned);
+
+        Assert.AreEqual(expected, Store.GetPackageCardReviewDistribution(package.Id, now.AddHours(1)));
+        Assert.AreEqual(expected, Store.GetPackageCardReviewDistribution(package.Id, now.AddYears(1)),
+            "The learning status must not depend on the next review deadline.");
+
+        var reopenedDatabase = new LocalDatabase(DatabaseFilePath);
+        reopenedDatabase.Initialize();
+        var reopenedStore = new LocalStore(reopenedDatabase);
+        Assert.AreEqual(expected, reopenedStore.GetPackageCardReviewDistribution(package.Id, now.AddYears(1)));
+    }
+
+    [TestMethod]
+    public void GetPackageCardReviewDistribution_IgnoresUnansweredReviews()
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, now);
+        Store.StartReview(cards[0].Id, now);
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 1, 0),
+            Store.GetPackageCardReviewDistribution(package.Id, now),
+            "A displayed card is seen, but an unanswered review is not a validation.");
+        CompleteReviews(cards[0].Id, now, "GGG");
+        Store.StartReview(cards[0].Id, now.AddHours(1));
+
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 1, 0),
+            Store.GetPackageCardReviewDistribution(package.Id, now.AddHours(2)));
+    }
+
+    private void CompleteReviews(string cardId, DateTimeOffset start, string outcomes)
+    {
+        for (var index = 0; index < outcomes.Length; index++)
+        {
+            var outcome = outcomes[index] switch
+            {
+                'G' => ReviewOutcome.Good,
+                'E' => ReviewOutcome.Easy,
+                'H' => ReviewOutcome.Hard,
+                'A' => ReviewOutcome.Again,
+                'P' => ReviewOutcome.Passed,
+                'N' => ReviewOutcome.NoResult,
+                _ => throw new ArgumentOutOfRangeException(nameof(outcomes))
+            };
+            var shownAt = start.AddMinutes(index * 2);
+            var review = Store.StartReview(cardId, shownAt);
+            Store.CompleteReview(review.Id, shownAt.AddMinutes(1), outcome);
+        }
     }
 
     [TestMethod]

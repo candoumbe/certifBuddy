@@ -57,17 +57,41 @@
     <Thickness x:Key="MagellanSpacing7">32</Thickness>
     <Thickness x:Key="MagellanSpacing8">40</Thickness>
 
-    <!-- size.button / size.form / size.surface -->
-    <sys:Double x:Key="MagellanButtonSmallHeight">36</sys:Double>
-    <sys:Double x:Key="MagellanButtonMediumHeight">44</sys:Double>
+    <!-- size.button / size.form / size.surface / size.navigation -->
+    <sys:Double x:Key="MagellanButtonSmallHeight">32</sys:Double>
+    <sys:Double x:Key="MagellanButtonMediumHeight">36</sys:Double>
+    <sys:Double x:Key="MagellanButtonLargeHeight">44</sys:Double>
+    <sys:Double x:Key="MagellanButtonIconSize">18</sys:Double>
+    <sys:Double x:Key="MagellanInputHeight">36</sys:Double>
     <sys:Double x:Key="MagellanControlHeight">44</sys:Double>
-    <Thickness x:Key="MagellanButtonPadding">20,0</Thickness>
-    <Thickness x:Key="MagellanButtonSmallPadding">16,0</Thickness>
+    <sys:Double x:Key="MagellanCheckboxSize">18</sys:Double>
+    <sys:Double x:Key="MagellanSegmentHeight">30</sys:Double>
+    <Thickness x:Key="MagellanButtonPadding">14,0</Thickness>
+    <Thickness x:Key="MagellanButtonSmallPadding">10,0</Thickness>
+    <Thickness x:Key="MagellanButtonLargePadding">18,0</Thickness>
     <Thickness x:Key="MagellanControlPadding">12,0</Thickness>
     <Thickness x:Key="MagellanCardPadding">20,18</Thickness>
     <Thickness x:Key="MagellanPagePadding">32,28,32,32</Thickness>
     <sys:Double x:Key="MagellanSideNavWidth">264</sys:Double>
+    <!-- SideNav appearance="soft" (size.navigation.referenceSideNavWidth) -->
+    <GridLength x:Key="MagellanSoftSideNavWidth">248</GridLength>
     <sys:Double x:Key="MagellanNavigationHeaderHeight">64</sys:Double>
+    <sys:Double x:Key="MagellanSidebarItemHeight">40</sys:Double>
+    <sys:Double x:Key="MagellanSidebarIconSize">20</sys:Double>
+
+    <!-- @magellan/icons outlines (24×24 viewBox, 1.5 stroke, round caps and joins) -->
+    <!-- essential-19 -->
+    <Geometry x:Key="MagellanIconHome">M2.213 10.538 L12.338 2.438 L22.463 10.538 M10.313 21.338 L10.313 15.938 L14.363 15.938 L14.363 21.338 M4.913 11.888 L4.913 21.338 L19.763 21.338 L19.763 11.888</Geometry>
+    <!-- essential-35 -->
+    <Geometry x:Key="MagellanIconLayers">M20.496 11.1 L21.675 11.775 L12.225 17.175 L2.775 11.775 L3.954 11.1 M20.496 15.15 L21.675 15.825 L12.225 21.225 L2.775 15.825 L3.954 15.15 M2.775 7.725 L12.225 2.325 L21.675 7.725 L12.225 13.125 Z</Geometry>
+    <!-- business-27 -->
+    <Geometry x:Key="MagellanIconChart">M10.65 21.788 L14.7 21.788 L14.7 13.013 L10.65 13.013 Z M2.55 21.788 L6.6 21.788 L6.6 17.063 L2.55 17.063 Z M18.75 21.788 L22.8 21.788 L22.8 8.963 L18.75 8.963 Z M5.925 8.288 L9.3 4.913 L12.675 8.288 L19.425 1.537 M15.375 1.537 L19.425 1.537 L19.425 5.587</Geometry>
+    <!-- essential-41 -->
+    <Geometry x:Key="MagellanIconUser">M19.146 17.27 L15.654 16.576 C14.706 16.388 14.025 15.55 14.025 14.588 L14.025 13.634 C15.618 12.679 16.725 10.709 16.725 8.818 L16.725 6.172 C16.725 4.877 15.663 3.814 14.362 3.814 L14.067 3.814 L13.447 2.572 C13.298 2.266 12.938 2.14 12.636 2.258 L8.921 3.742 C8.01 4.103 7.275 5.191 7.275 6.172 L7.275 8.818 C7.275 10.709 8.38 12.679 9.975 13.634 L9.975 14.588 C9.975 15.55 9.294 16.388 8.347 16.576 L4.852 17.27 C3.906 17.459 3.225 18.296 3.225 19.259 L3.225 22.318 L20.775 22.318 L20.775 19.259 C20.775 18.296 20.091 17.459 19.146 17.27 Z</Geometry>
+    <!-- essential-39 -->
+    <Geometry x:Key="MagellanIconBook">M20.438 17.85 L20.438 1.65 L6.263 1.65 C5.147 1.65 4.238 2.559 4.238 3.675 L4.238 19.875 M20.438 21.9 L20.438 17.85 L6.263 17.85 C5.147 17.85 4.238 18.759 4.238 19.875 C4.238 20.991 5.147 21.9 6.263 21.9 L20.438 21.9 Z M6.938 17.85 L6.938 4.35 M10.313 11.1 L17.063 11.1 L17.063 6.375 L10.313 6.375 Z</Geometry>
+    <!-- essential-24 -->
+    <Geometry x:Key="MagellanIconSettings">M14.7 11.663 C14.7 13.157 13.494 14.363 12 14.363 C10.506 14.363 9.3 13.157 9.3 11.663 C9.3 10.168 10.506 8.963 12 8.963 C13.494 8.963 14.7 10.168 14.7 11.663 Z M22.125 13.013 L22.125 10.313 L19.218 9.953 C19.038 9.178 18.732 8.441 18.318 7.774 L20.118 5.461 L18.201 3.545 L15.888 5.345 C15.222 4.93 14.484 4.624 13.71 4.445 L13.35 1.537 L10.65 1.537 L10.29 4.445 C9.516 4.624 8.778 4.93 8.112 5.345 L5.799 3.545 L3.882 5.461 L5.682 7.774 C5.268 8.441 4.962 9.178 4.782 9.953 L1.875 10.313 L1.875 13.013 L4.782 13.372 C4.962 14.147 5.268 14.884 5.682 15.551 L3.882 17.864 L5.799 19.78 L8.112 17.98 C8.778 18.395 9.516 18.701 10.29 18.88 L10.65 21.788 L13.35 21.788 L13.71 18.88 C14.484 18.701 15.222 18.395 15.888 17.98 L18.201 19.78 L20.118 17.864 L18.318 15.551 C18.732 14.884 19.038 14.147 19.218 13.372 Z</Geometry>
 
     <!-- radius -->
     <CornerRadius x:Key="MagellanRadiusSmall">4</CornerRadius>
@@ -80,6 +104,9 @@
     <DropShadowEffect x:Key="MagellanShadowSmall" BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.10"
                       Color="{x:Static theme:MagellanPalette.ShadowInk}" />
     <DropShadowEffect x:Key="MagellanShadowMedium" BlurRadius="12" ShadowDepth="3" Direction="270" Opacity="0.12"
+                      Color="{x:Static theme:MagellanPalette.ShadowInk}" />
+    <!-- Overlay surfaces (menus, select listbox) combine shadow.large and shadow.medium. -->
+    <DropShadowEffect x:Key="MagellanShadowOverlay" BlurRadius="20" ShadowDepth="8" Direction="270" Opacity="0.14"
                       Color="{x:Static theme:MagellanPalette.ShadowInk}" />
     <DropShadowEffect x:Key="MagellanShadowToast" BlurRadius="18" ShadowDepth="6" Direction="270" Opacity="0.20"
                       Color="{x:Static theme:MagellanPalette.Midnight}" />

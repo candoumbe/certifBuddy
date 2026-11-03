@@ -60,11 +60,10 @@ internal sealed class CompanionTrayIcon : IDisposable
             _exitItem
         ]);
         _menu.Opening += (_, _) => MenuOpening?.Invoke();
-        // The menu is deliberately not attached to the icon: WinForms would open it on right click,
-        // whereas Certif Buddy opens it on left click.
         _notifyIcon = new Forms.NotifyIcon
         {
-            Text = toolTip.Length > 63 ? toolTip[..63] : toolTip
+            Text = toolTip.Length > 63 ? toolTip[..63] : toolTip,
+            ContextMenuStrip = _menu
         };
         _notifyIcon.MouseClick += NotifyIcon_MouseClick;
         SetIcon(AvatarWindowIcon.Current);
@@ -87,8 +86,8 @@ internal sealed class CompanionTrayIcon : IDisposable
 
     internal Forms.ContextMenuStrip Menu => _menu;
 
-    /// <summary>Gets whether a right click on the icon would open a menu (it must not).</summary>
-    internal bool HasRightClickMenu => _notifyIcon.ContextMenuStrip is not null;
+    /// <summary>Gets whether right click exposes the same menu as left click.</summary>
+    internal bool HasRightClickMenu => ReferenceEquals(_notifyIcon.ContextMenuStrip, _menu);
 
     private void NotifyIcon_MouseClick(object? sender, Forms.MouseEventArgs e)
     {

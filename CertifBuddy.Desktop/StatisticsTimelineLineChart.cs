@@ -23,14 +23,14 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
             nameof(LineBrush),
             typeof(Brush),
             typeof(StatisticsTimelineLineChart),
-            new FrameworkPropertyMetadata(MagellanColorScheme.Light.InfoBrush, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(MagellanColorScheme.Light.ResourceBrushes["MagellanChartSeries1Brush"], FrameworkPropertyMetadataOptions.AffectsRender));
 
     public static readonly DependencyProperty GridBrushProperty =
         DependencyProperty.Register(
             nameof(GridBrush),
             typeof(Brush),
             typeof(StatisticsTimelineLineChart),
-            new FrameworkPropertyMetadata(MagellanColorScheme.Light.ResourceBrushes["MagellanBorderHairlineBrush"], FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(MagellanColorScheme.Light.ResourceBrushes["MagellanChartGridBrush"], FrameworkPropertyMetadataOptions.AffectsRender));
 
     public static readonly DependencyProperty LabelBrushProperty =
         DependencyProperty.Register(
