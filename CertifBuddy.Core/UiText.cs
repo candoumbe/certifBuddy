@@ -303,7 +303,7 @@ public static class UiText
             ["ReviewEasyCount"] = ("Facile", "Easy"),
             ["ReviewPassedCount"] = ("Passées", "Passed"),
             ["ReviewNoResultCount"] = ("Sans résultat", "No result"),
-            ["AverageReviewLevel"] = ("Niveau moyen de répétition par carte", "Average repetition level per card"),
+            ["AverageReviewLevel"] = ("Niveau moyen", "Average level"),
             ["SelfAssessmentDisclaimer"] = ("Ces chiffres reflètent vos autoévaluations et ne prédisent pas votre réussite à un examen.", "These figures reflect your self-assessments and do not predict exam success."),
             ["NoPackageSelectedForStatistics"] = ("Sélectionnez un paquet pour afficher ses statistiques.", "Select a package to view its statistics."),
             ["NoUpcomingDeadline"] = ("Aucune échéance future", "No upcoming deadline"),

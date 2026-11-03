@@ -93,16 +93,51 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
     protected override Size MeasureOverride(Size availableSize) =>
         new(double.IsInfinity(availableSize.Width) ? 600 : availableSize.Width, 232);
 
+    private System.Windows.Controls.ToolTip? _hoverToolTip;
+
+    protected override HitTestResult? HitTestCore(PointHitTestParameters hitTestParameters)
+    {
+        // The chart is drawn without a background, so empty areas must still receive mouse events.
+        var point = hitTestParameters.HitPoint;
+        return point.X >= 0 && point.Y >= 0 && point.X <= ActualWidth && point.Y <= ActualHeight
+            ? new PointHitTestResult(this, point)
+            : base.HitTestCore(hitTestParameters);
+    }
+
     protected override void OnMouseMove(MouseEventArgs e)
     {
         base.OnMouseMove(e);
-        ToolTip = GetTooltipText(e.GetPosition(this));
+        var position = e.GetPosition(this);
+        var text = GetTooltipText(position);
+        if (text is null)
+        {
+            CloseHoverToolTip();
+            return;
+        }
+
+        _hoverToolTip ??= new System.Windows.Controls.ToolTip
+        {
+            PlacementTarget = this,
+            Placement = System.Windows.Controls.Primitives.PlacementMode.Relative
+        };
+        _hoverToolTip.Content = text;
+        _hoverToolTip.HorizontalOffset = position.X + 14;
+        _hoverToolTip.VerticalOffset = position.Y + 18;
+        _hoverToolTip.IsOpen = true;
     }
 
     protected override void OnMouseLeave(MouseEventArgs e)
     {
-        ToolTip = null;
+        CloseHoverToolTip();
         base.OnMouseLeave(e);
+    }
+
+    private void CloseHoverToolTip()
+    {
+        if (_hoverToolTip is not null)
+        {
+            _hoverToolTip.IsOpen = false;
+        }
     }
 
     internal string? GetTooltipText(Point position)

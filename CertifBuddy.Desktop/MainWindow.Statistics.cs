@@ -300,10 +300,6 @@ public partial class MainWindow
     private IReadOnlyList<StatisticsSummaryRow> CreateStatisticsSummaryRows(
         ReviewStatistics statistics)
     {
-        var nextDueAt = statistics.NextDueAt?.ToLocalTime().ToString(
-            "g",
-            CultureInfo.CurrentCulture)
-            ?? Text("NoUpcomingDeadline");
         var averageReviewLevel = statistics.AverageReviewLevel?.ToString(
             "0.0",
             CultureInfo.CurrentCulture)
@@ -312,14 +308,6 @@ public partial class MainWindow
         return
         [
             CreateStatisticsSummaryRow("PromptsShown", statistics.Presented),
-            CreateStatisticsSummaryRow("ReviewAgainCount", statistics.Again, MagellanTheme.Current.ErrorBrush),
-            CreateStatisticsSummaryRow("ReviewHardCount", statistics.Hard, MagellanTheme.Current.WarningBrush),
-            CreateStatisticsSummaryRow("ReviewGoodCount", statistics.Good, MagellanTheme.Current.SuccessBrush),
-            CreateStatisticsSummaryRow("ReviewEasyCount", statistics.Easy, MagellanTheme.Current.InfoBrush),
-            CreateStatisticsSummaryRow("ReviewPassedCount", statistics.Passed),
-            CreateStatisticsSummaryRow("ReviewNoResultCount", statistics.NoResult),
-            CreateStatisticsSummaryRow("CardsDue", statistics.CardsDue),
-            new StatisticsSummaryRow(Text("NextDueDate"), nextDueAt, MagellanTheme.Current.SecondaryTextBrush),
             new StatisticsSummaryRow(
                 Text("AverageReviewLevel"),
                 averageReviewLevel,

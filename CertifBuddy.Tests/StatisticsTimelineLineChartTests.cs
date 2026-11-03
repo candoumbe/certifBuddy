@@ -30,6 +30,19 @@ public sealed class StatisticsTimelineLineChartTests
     }
 
     [STATestMethod]
+    public void HitTest_ReceivesMouseOverEmptyChartArea()
+    {
+        var chart = new StatisticsTimelineLineChart
+        {
+            Periods = [new("Day 1", 0, 8, "Day 1, 0 Presentations")]
+        };
+        chart.Measure(new Size(600, 232));
+        chart.Arrange(new Rect(0, 0, 600, 232));
+
+        Assert.AreSame(chart, VisualTreeHelper.HitTest(chart, new Point(300, 30))?.VisualHit);
+    }
+
+    [STATestMethod]
     public void GetTooltipText_ShowsLocalizedLevelDistributionForHoveredPeriod()
     {
         var day = new DateOnly(2026, 11, 1);
