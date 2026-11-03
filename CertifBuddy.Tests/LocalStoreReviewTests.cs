@@ -106,6 +106,47 @@ public sealed class LocalStoreReviewTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    public void GetNextReviewCardId_RotatesSelectedPackagesByLevelIgnoringFutureDeadlines()
+    {
+        var first = CreatePackageData(cardCount: 2);
+        var second = CreatePackageData(cardCount: 2);
+        var now = Utc(2026, 10, 19, 10);
+        Store.CreatePackage(first.Package, first.Cards, now);
+        Store.CreatePackage(second.Package, second.Cards, now);
+        foreach (var card in first.Cards.Concat(second.Cards))
+        {
+            ExecuteSql("""
+                UPDATE card_review_state
+                SET level = $level, due_at = $due_at, last_reviewed_at = $last_reviewed_at
+                WHERE card_id = $card_id;
+                """,
+                ("$level", card == first.Cards[1] || card == second.Cards[1] ? 1 : 0),
+                ("$due_at", SqlDate(now.AddDays(7))),
+                ("$last_reviewed_at", SqlDate(now)),
+                ("$card_id", card.Id));
+        }
+
+        var ids = new[] { first.Package.Id, second.Package.Id };
+        var packages = new[] { first, second }
+            .OrderBy(data => data.Package.Id, StringComparer.Ordinal).ToArray();
+        var excluded = new HashSet<string>(StringComparer.Ordinal);
+        string? last = null;
+        foreach (var expected in new[]
+                 {
+                     packages[0].Cards[0], packages[1].Cards[0],
+                     packages[0].Cards[1], packages[1].Cards[1]
+                 })
+        {
+            var actual = Store.GetNextReviewCardId(ids, now, last, excluded);
+            Assert.AreEqual(expected.Id, actual);
+            excluded.Add(expected.Id);
+            last = expected.Id;
+        }
+
+        Assert.IsNull(Store.GetNextReviewCardId(ids, now, last, excluded));
+    }
+
+    [TestMethod]
     public void GetNextReviewCardId_ExcludesPresentedCardsAndRechecksEligibility()
     {
         var (package, cards) = CreatePackageData(cardCount: 2);

@@ -105,6 +105,7 @@ public partial class MainWindow
         }
 
         StatisticsFilterErrorText.Visibility = Visibility.Collapsed;
+        StatisticsTimelineLineChart.UiLanguage = _uiLanguage;
         try
         {
             filter.Validate();
@@ -113,6 +114,7 @@ public partial class MainWindow
                 filter.StartDate,
                 filter.EndDate,
                 TimeZoneInfo.Local);
+            RefreshStatisticsLevelTimeline(filter, timeline);
             RefreshStatisticsOutcomeDistribution(
                 ReviewOutcomeDistributionAggregator.Aggregate(timeline.Periods));
             var hasEvents = timeline.Periods.Any(period => period.Presented > 0);
@@ -141,6 +143,34 @@ public partial class MainWindow
             StatisticsTimelineErrorState.Visibility = Visibility.Visible;
             ShowPackageStorageError("StatisticsNotLoaded", exception);
         }
+    }
+
+    private void RefreshStatisticsLevelTimeline(
+        ReviewTimelineFilter filter, ReviewTimelineStatistics timeline)
+    {
+        StatisticsLevelTimelineLineChart.UiLanguage = _uiLanguage;
+        var levels = _localStore.GetCardLevelTimeline(
+            filter.PackageId, filter.StartDate, filter.EndDate, TimeZoneInfo.Local, DateTimeOffset.UtcNow);
+        var hasCards = levels.Any(period => period.Distribution.Total > 0);
+        var totalsTimeline = timeline with
+        {
+            Periods = timeline.Periods.Select((period, index) =>
+                period with { Presented = levels[index].Distribution.Total }).ToArray()
+        };
+        var chart = StatisticsTimelineChartData.Create(totalsTimeline, _uiLanguage);
+        StatisticsLevelTimelineLineChart.LevelPeriods = hasCards ? levels : null;
+        StatisticsLevelTimelineLineChart.Periods = hasCards ? chart.Periods : null;
+        StatisticsLevelTimelineChart.Visibility = hasCards ? Visibility.Visible : Visibility.Collapsed;
+        StatisticsLevelTimelineEmptyState.Visibility = hasCards ? Visibility.Collapsed : Visibility.Visible;
+        var brushes = StatisticsPieChartData.CategoryBrushes(MagellanTheme.Current);
+        StatisticsLevelTimelineLegend.ItemsSource = Enumerable.Range(0, 7).Select(index => new
+        {
+            Label = index == 0
+                ? Text("StatisticsUnseenCards")
+                : UiText.Format("StatisticsCardLevel", _uiLanguage,
+                    index == 6 ? "5+" : (index - 1).ToString(CultureInfo.InvariantCulture)),
+            Fill = brushes[index]
+        }).ToArray();
     }
 
     private void RefreshStatisticsOutcomeDistribution(
@@ -292,7 +322,7 @@ public partial class MainWindow
             new StatisticsSummaryRow(Text("NextDueDate"), nextDueAt, MagellanTheme.Current.SecondaryTextBrush),
             new StatisticsSummaryRow(
                 Text("AverageReviewLevel"),
-                $"{averageReviewLevel}/5",
+                averageReviewLevel,
                 MagellanTheme.Current.SecondaryTextBrush)
         ];
     }
@@ -324,6 +354,11 @@ public partial class MainWindow
 
     private void ClearStatisticsTimeline()
     {
+        StatisticsLevelTimelineLineChart.LevelPeriods = null;
+        StatisticsLevelTimelineLineChart.Periods = null;
+        StatisticsLevelTimelineChart.Visibility = Visibility.Collapsed;
+        StatisticsLevelTimelineEmptyState.Visibility = Visibility.Collapsed;
+        StatisticsLevelTimelineLegend.ItemsSource = null;
         StatisticsTimelineLineChart.Periods = null;
         StatisticsTimelineChart.Visibility = Visibility.Collapsed;
         StatisticsTimelineEmptyState.Visibility = Visibility.Collapsed;

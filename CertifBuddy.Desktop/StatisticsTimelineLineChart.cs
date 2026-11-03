@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
+using CertifBuddy.Core;
 
 namespace CertifBuddy.Desktop;
 
@@ -17,6 +19,25 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
             typeof(IReadOnlyList<StatisticsTimelineChartPeriod>),
             typeof(StatisticsTimelineLineChart),
             new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public static readonly DependencyProperty UiLanguageProperty =
+        DependencyProperty.Register(
+            nameof(UiLanguage),
+            typeof(string),
+            typeof(StatisticsTimelineLineChart),
+            new FrameworkPropertyMetadata("fr"));
+
+    public static readonly DependencyProperty LevelPeriodsProperty =
+        DependencyProperty.Register(
+            nameof(LevelPeriods), typeof(IReadOnlyList<CardLevelTimelinePeriod>),
+            typeof(StatisticsTimelineLineChart),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public IReadOnlyList<CardLevelTimelinePeriod>? LevelPeriods
+    {
+        get => (IReadOnlyList<CardLevelTimelinePeriod>?)GetValue(LevelPeriodsProperty);
+        set => SetValue(LevelPeriodsProperty, value);
+    }
 
     public static readonly DependencyProperty LineBrushProperty =
         DependencyProperty.Register(
@@ -45,6 +66,12 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
         set => SetValue(PeriodsProperty, value);
     }
 
+    public string UiLanguage
+    {
+        get => (string)GetValue(UiLanguageProperty);
+        set => SetValue(UiLanguageProperty, value);
+    }
+
     public Brush LineBrush
     {
         get => (Brush)GetValue(LineBrushProperty);
@@ -65,6 +92,77 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
 
     protected override Size MeasureOverride(Size availableSize) =>
         new(double.IsInfinity(availableSize.Width) ? 600 : availableSize.Width, 232);
+
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        base.OnMouseMove(e);
+        ToolTip = GetTooltipText(e.GetPosition(this));
+    }
+
+    protected override void OnMouseLeave(MouseEventArgs e)
+    {
+        ToolTip = null;
+        base.OnMouseLeave(e);
+    }
+
+    internal string? GetTooltipText(Point position)
+    {
+        var periods = Periods;
+        if (periods is not { Count: > 0 })
+        {
+            return null;
+        }
+
+        var width = Math.Max(0, ActualWidth - LeftMargin - RightMargin);
+        var height = Math.Max(0, ActualHeight - TopMargin - BottomMargin);
+        var left = LeftMargin;
+        var top = TopMargin;
+        if (width <= 0 || height <= 0
+            || position.X < left || position.X > left + width
+            || position.Y < top || position.Y > top + height)
+        {
+            return null;
+        }
+
+        var index = periods.Count == 1
+            ? 0
+            : (int)Math.Round((position.X - left) / width * (periods.Count - 1));
+        if (LevelPeriods is not { Count: > 0 } levelPeriods)
+        {
+            return periods[index].AccessibleDescription;
+        }
+
+        var distribution = levelPeriods[index].Distribution;
+        var culture = UiLanguage switch
+        {
+            "fr" => CultureInfo.GetCultureInfo("fr-FR"),
+            "en" => CultureInfo.GetCultureInfo("en-US"),
+            _ => throw new ArgumentOutOfRangeException(nameof(UiLanguage))
+        };
+        int[] counts =
+        [
+            distribution.Unseen,
+            distribution.Level0,
+            distribution.Level1,
+            distribution.Level2,
+            distribution.Level3,
+            distribution.Level4,
+            distribution.Level5OrAbove
+        ];
+        var lines = new List<string> { periods[index].PeriodLabel };
+        for (var category = 0; category < counts.Length; category++)
+        {
+            var label = category == 0
+                ? UiText.Get("StatisticsUnseenCards", UiLanguage)
+                : UiText.Format(
+                    "StatisticsCardLevel",
+                    UiLanguage,
+                    category == counts.Length - 1 ? "5+" : (category - 1).ToString(CultureInfo.InvariantCulture));
+            lines.Add($"{label}: {counts[category].ToString("N0", culture)}");
+        }
+
+        return string.Join(Environment.NewLine, lines);
+    }
 
     protected override void OnRender(DrawingContext drawingContext)
     {
@@ -112,6 +210,14 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
                 labelTypeface,
                 dpi);
             drawingContext.DrawText(label, new Point(left - label.Width - 8, y - label.Height / 2));
+        }
+
+        if (LevelPeriods is { Count: > 0 } levelPeriods)
+        {
+            DrawStackedLevels(drawingContext, levelPeriods, left, bottom, plotWidth, plotHeight, maximum);
+            DrawPeriodLabels(drawingContext, periods, labelTypeface, dpi, left, plotWidth, bottom);
+            drawingContext.Pop();
+            return;
         }
 
         var points = periods.Select((period, index) =>
@@ -164,6 +270,56 @@ internal sealed class StatisticsTimelineLineChart : FrameworkElement
 
         DrawPeriodLabels(drawingContext, periods, labelTypeface, dpi, left, plotWidth, bottom);
         drawingContext.Pop();
+    }
+
+    private static void DrawStackedLevels(
+        DrawingContext drawingContext, IReadOnlyList<CardLevelTimelinePeriod> periods,
+        double left, double bottom, double width, double height, double maximum)
+    {
+        var cumulative = periods.Select(period => period.CumulativeCounts).ToArray();
+        var brushes = StatisticsPieChartData.CategoryBrushes(MagellanTheme.Current);
+        Point Position(int index, int category) => new(
+            periods.Count == 1 ? left + width / 2 : left + width * index / (periods.Count - 1),
+            bottom - height * (category < 0 ? 0 : cumulative[index][category]) / maximum);
+
+        for (var category = 0; category < 7; category++)
+        {
+            var area = new StreamGeometry();
+            using (var context = area.Open())
+            {
+                context.BeginFigure(Position(0, category - 1), true, true);
+                for (var index = 0; index < periods.Count; index++)
+                {
+                    context.LineTo(Position(index, category), true, false);
+                }
+
+                for (var index = periods.Count - 1; index >= 0; index--)
+                {
+                    context.LineTo(Position(index, category - 1), true, false);
+                }
+            }
+
+            area.Freeze();
+            drawingContext.PushOpacity(0.35);
+            drawingContext.DrawGeometry(brushes[category], null, area);
+            drawingContext.Pop();
+            var line = new StreamGeometry();
+            using (var context = line.Open())
+            {
+                context.BeginFigure(Position(0, category), false, false);
+                for (var index = 1; index < periods.Count; index++)
+                {
+                    context.LineTo(Position(index, category), true, false);
+                }
+            }
+
+            line.Freeze();
+            drawingContext.DrawGeometry(null, new Pen(brushes[category], 2), line);
+            if (periods.Count == 1)
+            {
+                drawingContext.DrawEllipse(brushes[category], null, Position(0, category), 3, 3);
+            }
+        }
     }
 
     private void DrawPeriodLabels(

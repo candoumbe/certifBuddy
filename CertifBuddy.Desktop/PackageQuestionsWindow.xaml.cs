@@ -26,6 +26,11 @@ public partial class PackageQuestionsWindow : Window
         _package = package ?? throw new ArgumentNullException(nameof(package));
         _uiLanguage = uiLanguage;
         InitializeComponent();
+        PackageCardsLevelFilter.ItemsSource = new[] { Text("AllCardLevels") }
+            .Concat(Enumerable.Range(0, 5).Select(level => level.ToString()))
+            .Append(Text("CardReviewLevel5Plus"))
+            .ToArray();
+        PackageCardsLevelFilter.SelectedIndex = 0;
         PackageCardsHeading.Text = _package.Name;
         RefreshPackageCards();
     }
@@ -42,6 +47,11 @@ public partial class PackageQuestionsWindow : Window
     }
 
     private void PackageCardsSearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        RefreshVisiblePackageCards();
+    }
+
+    private void PackageCardsLevelFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         RefreshVisiblePackageCards();
     }
@@ -106,7 +116,7 @@ public partial class PackageQuestionsWindow : Window
 
         try
         {
-            if (!_localStore.UpdateCard(selectedCard.Card.Id, content))
+            if (!_localStore.UpdateCard(selectedCard.Card.Id, content, editor.EditedReviewLevel))
             {
                 MessageBox.Show(
                     this,
@@ -205,7 +215,10 @@ public partial class PackageQuestionsWindow : Window
     {
         var selectedCardId = preferredCardId ?? SelectedPackageCard?.Card.Id;
         var query = PackageCardsSearchTextBox.Text.Trim();
+        var level = PackageCardsLevelFilter.SelectedIndex - 1;
         var visibleCards = _packageCards
+            .Where(card => level < 0
+                || (level == 5 ? card.Card.ReviewLevel >= 5 : card.Card.ReviewLevel == level))
             .Where(card => card.SearchText.Contains(
                 query,
                 StringComparison.CurrentCultureIgnoreCase))
@@ -258,6 +271,7 @@ public partial class PackageQuestionsWindow : Window
         }
 
         public string Question => Card.Question;
+        public string ReviewLevelDisplay => Card.ReviewLevel.ToString();
         public BitmapImage? QuestionImage { get; private init; }
         public string? QuestionImageError { get; private init; }
         public string Answer => Card.Answer;

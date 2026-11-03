@@ -30,14 +30,42 @@ Indicateurs de répétition espacée :
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Cartes dues          | Nombre de cartes non vues ou dont l’échéance est atteinte.                                                                                                                                                                                                                                                                                  |
 | Prochaine révision   | Échéance locale la plus proche parmi les cartes du paquet.                                                                                                                                                                                                                                                                                  |
-| Niveau de répétition | Niveau de progression de 0 à 5 conservé pour chaque carte, selon la règle confirmée dans la spécification [02 — Assistant](02-assistant-revision.md). Le résumé global affiche la moyenne arithmétique par carte (niveaux inclusifs de 0 à 5, y compris les cartes non révisées au niveau 0) ; il ne somme jamais les niveaux entre cartes. |
+| Niveau de répétition | Niveau de progression supérieur ou égal à 0 conservé pour chaque carte, selon la règle confirmée dans la spécification [02 — Assistant](02-assistant-revision.md). Le résumé global affiche la moyenne arithmétique par carte, y compris les cartes non révisées au niveau 0 ; il ne somme jamais les niveaux entre cartes. |
 
 L’écran affiche les compteurs et indicateurs de répétition pour le paquet sélectionné et un total global adapté (pas
 d’addition de niveaux entre cartes). La visualisation par période est hors MVP alpha ; son contrat beta est défini au
 §2.1. Les données mesurent des actions déclarées, pas la connaissance objective ni la probabilité de réussir une
 certification.
 
+Depuis le 03/11/2026, le graphique **État des cartes** répartit les cartes entre **Non vues** et les six
+catégories **Niveau 0** à **Niveau 4**, puis **Niveau 5+**, selon le niveau actuel et indépendamment des échéances.
+Une carte est non vue uniquement si elle est encore au niveau 0, sans date de dernière révision ni événement
+de présentation. Une carte affichée, même passée ou fermée sans réponse, appartient à son niveau actuel.
+Un niveau modifié manuellement de 1 à 4 est représenté dans le niveau correspondant ; les niveaux 5 et plus
+sont regroupés dans **Niveau 5+**, même sans historique ;
+un retour manuel au niveau 0 sans historique classe la carte comme non vue. Chaque carte est comptée une seule fois.
+Le graphique, sa légende et les descriptions accessibles utilisent les mêmes catégories et couleurs en FR/EN.
+La légende ajoute après chaque effectif le pourcentage du total du périmètre entre parenthèses,
+arrondi à une décimale au maximum (exemple : « Niveau 2 : 12 (24 %) »).
+Les catégories vides ne produisent pas de secteur ; un périmètre vide conserve le message d'absence de cartes.
+
 ## 2.1 Contrat des agrégats temporels (beta)
+
+### Évolution cumulée des cartes par niveau — 03/11/2026
+
+Sous le graphique des questions présentées, un graphique temporel empilé représente les effectifs de cartes
+en fin de période : non vues en bas, puis niveaux 0 à 4 et 5+. Chaque courbe est le cumul des catégories situées
+en dessous, catégorie incluse ; la courbe supérieure est le total de cartes et non le cumul des révisions.
+Les couleurs sont celles du graphique « État des cartes ». Les filtres de paquet, dates, fuseau local et
+granularité quotidienne/hebdomadaire/mensuelle sont partagés avec les présentations. Les jours sans révision
+conservent le niveau précédent ; une présentation classe une carte comme vue, une réponse change son niveau
+à la date de réponse. Les événements antérieurs à la plage sont pris en compte pour établir le niveau initial.
+
+La reconstruction ne concerne que les cartes encore présentes : les suppressions ne sont pas historisées.
+Les modifications manuelles ne sont pas datées ; avant la première présentation, le niveau initial est celui
+du premier événement disponible (ou zéro sans événement). Si une période inclut aujourd'hui, son effectif
+est réconcilié avec les niveaux actuels. Aucune transition future n'est anticipée. Cette limite est signalée
+sous le titre du graphique. Les périodes futures éventuelles conservent le dernier état connu.
 
 Les agrégats temporels beta sont calculés à partir des événements `review_events` réellement enregistrés, selon
 `ShownAt`. Ils respectent les règles suivantes :
@@ -68,7 +96,8 @@ Minimum fonctionnel proposé :
 - Préférences : paquet actif, intervalle, état de pause/activation.
 - Révision : identifiant local de sollicitation, carte et paquet concernés, instant horodaté, autoévaluation éventuelle,
   niveau avant/après et prochaine échéance calculée. Les échéances calculées respectent la règle confirmée : À revoir +2
-  min, Difficile +8 min, Correct +1 niveau, Facile +2 niveaux, avec niveaux 1 à 5 fixés à 1 h, 4 h, 1 j, 3 j et 7 j.
+  min, Difficile +8 min, Correct +1 niveau, Facile +2 niveaux sans plafond ; les niveaux 1 à 4 valent 1 h, 4 h,
+  1 j et 3 j, et le niveau 5 et les suivants valent 7 j.
 
 Le modèle relationnel et le diagramme des relations sont décrits
 dans [07 — Schéma visuel des données](07-schema-des-donnees.md). Le contenu textuel ne doit pas être copié dans les

@@ -19,6 +19,9 @@ public sealed record CardRecord(
     DateTimeOffset CreatedAt,
     IReadOnlyList<string> Tags)
 {
+    /// <summary>Gets the current review level, which is zero or greater.</summary>
+    public int ReviewLevel { get; init; }
+
     public CardType Type { get; init; } = CardType.Card;
 
     /// <summary>Gets the QCM choices, in display order; empty for a <see cref="CardType.Card"/>.</summary>
@@ -89,9 +92,12 @@ public sealed record ReviewStatistics(
     DateTimeOffset? NextDueAt,
     decimal? AverageReviewLevel);
 
-public sealed record PackageCardReviewDistribution(int Unseen, int Due, int Learned)
+/// <summary>Counts unseen cards separately, with levels five and above grouped together.</summary>
+public sealed record PackageCardReviewDistribution(
+    int Unseen, int Level0, int Level1, int Level2, int Level3, int Level4, int Level5OrAbove)
 {
-    public int Total => Unseen + Due + Learned;
+    /// <summary>Gets the total number of cards, with each card counted once.</summary>
+    public int Total => Unseen + Level0 + Level1 + Level2 + Level3 + Level4 + Level5OrAbove;
 }
 
 public sealed record AppSettings(
@@ -111,7 +117,8 @@ public sealed record AppSettings(
     int ReviewSnoozeMinutes = 5,
     IReadOnlyList<string>? ReviewPackageIds = null,
     bool LaunchAtStartup = true,
-    string UiTheme = ThemePreference.System)
+    string UiTheme = ThemePreference.System,
+    IReadOnlyDictionary<string, int>? ReviewPackagePercentages = null)
 {
     public static AppSettings Default { get; } =
         new(

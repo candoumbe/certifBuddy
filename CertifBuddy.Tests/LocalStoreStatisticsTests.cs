@@ -7,6 +7,49 @@ namespace CertifBuddy.Tests;
 public sealed class LocalStoreStatisticsTests : LocalStoreTestBase
 {
     [TestMethod]
+    public void GetCardLevelTimeline_FiltersPackagesAndMatchesCurrentDistributionIncludingManualLevels()
+    {
+        var now = Utc(2026, 11, 3, 10);
+        var first = CreatePackageData(2);
+        var second = CreatePackageData(1);
+        Store.CreatePackage(first.Package,
+            first.Cards.Select(card => card with { CreatedAt = now.AddDays(-2) }).ToArray(), now.AddDays(-2));
+        Store.CreatePackage(second.Package,
+            second.Cards.Select(card => card with { CreatedAt = now.AddDays(-1) }).ToArray(), now.AddDays(-1));
+        CompleteReviews(first.Cards[0].Id, now.AddDays(-1), "G");
+        ExecuteSql("UPDATE card_review_state SET level = 5 WHERE card_id = $id;",
+            ("$id", first.Cards[1].Id));
+        var periods = Store.GetCardLevelTimeline(first.Package.Id, new(2026, 11, 1), new(2026, 11, 3),
+            TimeZoneInfo.Utc, now);
+        Assert.AreEqual(new PackageCardReviewDistribution(2, 0, 0, 0, 0, 0, 0), periods[0].Distribution);
+        Assert.AreEqual(new PackageCardReviewDistribution(1, 0, 1, 0, 0, 0, 0), periods[1].Distribution);
+        Assert.AreEqual(Store.GetPackageCardReviewDistribution(first.Package.Id, now), periods[^1].Distribution);
+        var global = Store.GetCardLevelTimeline(null, new(2026, 11, 1), new(2026, 11, 3),
+            TimeZoneInfo.Utc, now);
+        Assert.AreEqual(3, global[^1].Distribution.Total);
+        Assert.AreEqual(Store.GetPackageCardReviewDistribution(null, now), global[^1].Distribution);
+        Assert.IsTrue(Store.DeletePackage(first.Package.Id));
+        var afterDeletion = Store.GetCardLevelTimeline(null, new(2026, 11, 1), new(2026, 11, 3),
+            TimeZoneInfo.Utc, now);
+        Assert.AreEqual(0, afterDeletion[0].Distribution.Total);
+        Assert.AreEqual(1, afterDeletion[^1].Distribution.Total);
+    }
+
+    [TestMethod]
+    public void GetPackageCardReviewDistribution_GroupsAllLevelsAtFiveAndAbove()
+    {
+        var (package, cards) = CreatePackageData(2);
+        Store.CreatePackage(package, cards, package.CreatedAt);
+        ExecuteSql("UPDATE card_review_state SET level = 5 WHERE card_id = $id;", ("$id", cards[0].Id));
+        ExecuteSql("UPDATE card_review_state SET level = 9 WHERE card_id = $id;", ("$id", cards[1].Id));
+
+        var distribution = Store.GetPackageCardReviewDistribution(package.Id, package.CreatedAt);
+
+        Assert.AreEqual(2, distribution.Level5OrAbove);
+        Assert.AreEqual(2, distribution.Total);
+    }
+
+    [TestMethod]
     public void GetReviewTimelineStatistics_FiltersByPackageOrGlobalScopeAndLocalDateRange()
     {
         var firstDay = new DateOnly(2026, 10, 5);
@@ -330,45 +373,74 @@ public sealed class LocalStoreStatisticsTests : LocalStoreTestBase
         var packageDistribution = Store.GetPackageCardReviewDistribution(firstPackage.Id, now);
         var globalDistribution = Store.GetPackageCardReviewDistribution(null, now);
 
-        Assert.AreEqual(new PackageCardReviewDistribution(2, 1, 1), packageDistribution);
-        Assert.AreEqual(new PackageCardReviewDistribution(2, 2, 1), globalDistribution);
+        Assert.AreEqual(new PackageCardReviewDistribution(2, 1, 0, 0, 0, 1, 0), packageDistribution);
+        Assert.AreEqual(new PackageCardReviewDistribution(2, 2, 0, 0, 0, 1, 0), globalDistribution);
         Assert.AreEqual(4, packageDistribution.Total);
     }
 
     [TestMethod]
-    [DataRow("", 1, 0, 0)]
-    [DataRow("G", 0, 1, 0)]
-    [DataRow("GGG", 0, 1, 0)]
-    [DataRow("GGGG", 0, 0, 1)]
-    [DataRow("GGGGG", 0, 0, 1)]
-    [DataRow("EEE", 0, 1, 0)]
-    [DataRow("EEEE", 0, 0, 1)]
-    [DataRow("H", 0, 1, 0)]
-    [DataRow("A", 0, 1, 0)]
-    [DataRow("P", 0, 1, 0)]
-    [DataRow("N", 0, 1, 0)]
-    [DataRow("GHHH", 0, 1, 0)]
-    [DataRow("GGGHPN", 0, 1, 0)]
-    [DataRow("GHGPGNG", 0, 0, 1)]
-    [DataRow("GGGAG", 0, 1, 0)]
-    [DataRow("GGGAGGGG", 0, 0, 1)]
-    [DataRow("GGGGAG", 0, 0, 1)]
-    [DataRow("GGGGAGGGG", 0, 0, 1)]
-    public void GetPackageCardReviewDistribution_RequiresFourValidationsWithoutLevelLoss(
+    public void GetPackageCardReviewDistribution_CountsEachCardOnceAcrossAllLevelsAndDeletion()
+    {
+        var now = Utc(2026, 11, 3, 9);
+        var (package, cards) = CreatePackageData(8);
+        Store.CreatePackage(package, cards, now);
+        Store.StartReview(cards[1].Id, now);
+        CompleteReviews(cards[1].Id, now, "PN");
+        for (var level = 1; level <= 5; level++)
+        {
+            ExecuteSql("UPDATE card_review_state SET level = $level WHERE card_id = $id;",
+                ("$level", level), ("$id", cards[level + 1].Id));
+        }
+
+        CompleteReviews(cards[7].Id, now, "GGGA");
+        var distribution = Store.GetPackageCardReviewDistribution(package.Id, now);
+
+        Assert.AreEqual(new PackageCardReviewDistribution(1, 2, 1, 1, 1, 1, 1), distribution);
+        Assert.AreEqual(8, distribution.Total, "Multiple presentations must not count the same card twice.");
+        Assert.IsTrue(Store.DeleteCard(package.Id, cards[1].Id));
+        Assert.AreEqual(new PackageCardReviewDistribution(1, 1, 1, 1, 1, 1, 1),
+            Store.GetPackageCardReviewDistribution(package.Id, now));
+        Assert.IsTrue(Store.DeletePackage(package.Id));
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 0, 0, 0, 0, 0, 0),
+            Store.GetPackageCardReviewDistribution(null, now));
+    }
+
+    [TestMethod]
+    [DataRow("", -1)]
+    [DataRow("G", 1)]
+    [DataRow("GG", 2)]
+    [DataRow("GGG", 3)]
+    [DataRow("GGGG", 4)]
+    [DataRow("GGGGG", 5)]
+    [DataRow("E", 2)]
+    [DataRow("GE", 3)]
+    [DataRow("EE", 4)]
+    [DataRow("EEE", 5)]
+    [DataRow("EEEE", 5)]
+    [DataRow("H", 0)]
+    [DataRow("A", 0)]
+    [DataRow("P", 0)]
+    [DataRow("N", 0)]
+    [DataRow("GHHH", 1)]
+    [DataRow("GGGHPN", 3)]
+    [DataRow("GHGPGNG", 4)]
+    [DataRow("GGGAG", 1)]
+    [DataRow("GGGAGGGG", 4)]
+    [DataRow("GGGGAG", 1)]
+    [DataRow("GGGGAGGGG", 4)]
+    public void GetPackageCardReviewDistribution_UsesExactCurrentLevelRegardlessOfDeadline(
         string outcomes,
-        int unseen,
-        int due,
-        int learned)
+        int expectedLevel)
     {
         var now = Utc(2026, 10, 19, 10);
         var (package, cards) = CreatePackageData(cardCount: 1);
         Store.CreatePackage(package, cards, now.AddDays(-1));
         CompleteReviews(cards[0].Id, now, outcomes);
-        var expected = new PackageCardReviewDistribution(unseen, due, learned);
+        var expected = DistributionForLevel(expectedLevel);
 
         Assert.AreEqual(expected, Store.GetPackageCardReviewDistribution(package.Id, now.AddHours(1)));
         Assert.AreEqual(expected, Store.GetPackageCardReviewDistribution(package.Id, now.AddYears(1)),
-            "The learning status must not depend on the next review deadline.");
+            "The level distribution must not depend on the next review deadline.");
 
         var reopenedDatabase = new LocalDatabase(DatabaseFilePath);
         reopenedDatabase.Initialize();
@@ -383,15 +455,52 @@ public sealed class LocalStoreStatisticsTests : LocalStoreTestBase
         var (package, cards) = CreatePackageData(cardCount: 1);
         Store.CreatePackage(package, cards, now);
         Store.StartReview(cards[0].Id, now);
-        Assert.AreEqual(new PackageCardReviewDistribution(0, 1, 0),
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 1, 0, 0, 0, 0, 0),
             Store.GetPackageCardReviewDistribution(package.Id, now),
             "A displayed card is seen, but an unanswered review is not a validation.");
         CompleteReviews(cards[0].Id, now, "GGG");
         Store.StartReview(cards[0].Id, now.AddHours(1));
 
-        Assert.AreEqual(new PackageCardReviewDistribution(0, 1, 0),
-            Store.GetPackageCardReviewDistribution(package.Id, now.AddHours(2)));
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 0, 0, 0, 1, 0, 0),
+            Store.GetPackageCardReviewDistribution(package.Id, now.AddHours(2)),
+            "An unanswered review must preserve level three.");
     }
+
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(1)]
+    [DataRow(2)]
+    [DataRow(3)]
+    [DataRow(4)]
+    [DataRow(5)]
+    public void GetPackageCardReviewDistribution_ManualLevelChangeUsesCurrentLevel(
+        int level)
+    {
+        var now = Utc(2026, 10, 19, 10);
+        var (package, cards) = CreatePackageData(1);
+        Store.CreatePackage(package, cards, now);
+        var content = new CardContent("Question", "Answer", null, null, []);
+        Assert.IsTrue(Store.UpdateCard(cards[0].Id, content, 5));
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 0, 0, 0, 0, 0, 1),
+            Store.GetPackageCardReviewDistribution(package.Id, now));
+
+        Assert.IsTrue(Store.UpdateCard(cards[0].Id, content, level));
+
+        var expected = DistributionForLevel(level == 0 ? -1 : level);
+        Assert.AreEqual(expected, Store.GetPackageCardReviewDistribution(package.Id, now));
+        Assert.AreEqual(expected, Store.GetPackageCardReviewDistribution(null, now.AddYears(1)));
+        Assert.IsEmpty(Store.GetReviewEvents(package.Id),
+            "Manual levels do not create review history.");
+    }
+
+    private static PackageCardReviewDistribution DistributionForLevel(int level) => new(
+        level == -1 ? 1 : 0,
+        level == 0 ? 1 : 0,
+        level == 1 ? 1 : 0,
+        level == 2 ? 1 : 0,
+        level == 3 ? 1 : 0,
+        level == 4 ? 1 : 0,
+        level == 5 ? 1 : 0);
 
     private void CompleteReviews(string cardId, DateTimeOffset start, string outcomes)
     {
@@ -420,7 +529,7 @@ public sealed class LocalStoreStatisticsTests : LocalStoreTestBase
             null,
             Utc(2026, 10, 19, 10));
 
-        Assert.AreEqual(new PackageCardReviewDistribution(0, 0, 0), distribution);
+        Assert.AreEqual(new PackageCardReviewDistribution(0, 0, 0, 0, 0, 0, 0), distribution);
         Assert.AreEqual(0, distribution.Total);
     }
 }

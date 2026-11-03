@@ -265,6 +265,7 @@ public sealed class QcmCardTests : LocalStoreTestBase
         ExecuteSql("""
             DROP TABLE card_choices;
             ALTER TABLE cards DROP COLUMN type;
+            ALTER TABLE app_settings DROP COLUMN review_package_percentages;
             PRAGMA user_version = 14;
             """);
 

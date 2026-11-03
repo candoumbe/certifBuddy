@@ -51,7 +51,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme", "review_package_percentages"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -109,7 +109,10 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Store.CompleteReview(review.Id, shownAt.AddMinutes(1), ReviewOutcome.Good);
         var originalState = Store.GetReviewState(card.Id);
         var originalEvents = Store.GetReviewEvents(package.Id);
-        ExecuteSql("PRAGMA user_version = 15;");
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN review_package_percentages;
+            PRAGMA user_version = 15;
+            """);
 
         var migratedDatabase = new LocalDatabase(DatabaseFilePath);
         migratedDatabase.Initialize();
@@ -138,6 +141,74 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             Utc(2026, 10, 21, 10));
         Assert.AreEqual(string.Empty, imageOnly.Question);
         CollectionAssert.AreEqual(CardImageTestData.Png, imageOnly.AnswerImageData);
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionEighteenReviewLevelsWithoutAnUpperBound()
+    {
+        var (package, cards) = CreatePackageData(1);
+        Store.CreatePackage(package, cards, package.CreatedAt);
+        Store.UpdateCard(cards[0].Id,
+            new CardContent(cards[0].Question, cards[0].Answer, null, null, []), 4);
+        var review = Store.StartReview(cards[0].Id, Utc(2026, 10, 20, 10));
+        Store.CompleteReview(review.Id, Utc(2026, 10, 20, 10, 1), ReviewOutcome.Good);
+        var originalState = Store.GetReviewState(cards[0].Id);
+        var originalEvents = Store.GetReviewEvents(package.Id).ToArray();
+
+        ExecuteSql("""
+            DROP INDEX ix_card_review_state_due_at;
+            ALTER TABLE card_review_state RENAME TO card_review_state_before_test;
+            CREATE TABLE card_review_state (
+                card_id TEXT PRIMARY KEY NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                level INTEGER NOT NULL CHECK (level BETWEEN 0 AND 5),
+                due_at TEXT NOT NULL,
+                last_reviewed_at TEXT
+            );
+            INSERT INTO card_review_state SELECT * FROM card_review_state_before_test;
+            DROP TABLE card_review_state_before_test;
+            CREATE INDEX ix_card_review_state_due_at ON card_review_state(due_at);
+
+            DROP INDEX ix_review_events_card_shown;
+            ALTER TABLE review_events RENAME TO review_events_before_test;
+            CREATE TABLE review_events (
+                id TEXT PRIMARY KEY NOT NULL,
+                card_id TEXT NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                shown_at TEXT NOT NULL,
+                answered_at TEXT,
+                outcome TEXT CHECK (
+                    outcome IS NULL OR outcome IN (
+                        'again', 'hard', 'good', 'easy', 'passed', 'no_result'
+                    )
+                ),
+                level_before INTEGER NOT NULL CHECK (level_before BETWEEN 0 AND 5),
+                level_after INTEGER CHECK (level_after BETWEEN 0 AND 5),
+                due_at_before TEXT NOT NULL,
+                due_at_after TEXT,
+                CHECK (
+                    (outcome IS NULL AND answered_at IS NULL
+                        AND level_after IS NULL AND due_at_after IS NULL)
+                    OR
+                    (outcome IS NOT NULL AND answered_at IS NOT NULL
+                        AND level_after IS NOT NULL AND due_at_after IS NOT NULL)
+                )
+            );
+            INSERT INTO review_events SELECT * FROM review_events_before_test;
+            DROP TABLE review_events_before_test;
+            CREATE INDEX ix_review_events_card_shown ON review_events(card_id, shown_at);
+            PRAGMA user_version = 18;
+            """);
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedStore = new LocalStore(migratedDatabase);
+
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual(originalState, migratedStore.GetReviewState(cards[0].Id));
+        CollectionAssert.AreEqual(originalEvents, migratedStore.GetReviewEvents(package.Id).ToArray());
+        var nextReview = migratedStore.StartReview(cards[0].Id, Utc(2026, 10, 21, 10));
+        migratedStore.CompleteReview(nextReview.Id, Utc(2026, 10, 21, 10, 1), ReviewOutcome.Good);
+        Assert.AreEqual(6, migratedStore.GetReviewState(cards[0].Id)!.Level);
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM pragma_foreign_key_check;"));
     }
 
     [TestMethod]
@@ -392,6 +463,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         ExecuteSql("""
             ALTER TABLE app_settings DROP COLUMN ui_theme;
             ALTER TABLE app_settings DROP COLUMN launch_at_startup;
+            ALTER TABLE app_settings DROP COLUMN review_package_percentages;
             PRAGMA user_version = 9;
             """);
 
@@ -419,6 +491,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Store.SaveSettings(settings);
         ExecuteSql("""
             ALTER TABLE app_settings DROP COLUMN ui_theme;
+            ALTER TABLE app_settings DROP COLUMN review_package_percentages;
             PRAGMA user_version = 10;
             """);
 
@@ -589,9 +662,9 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
                 VALUES ($id, 0, '2026-10-19T09:00:00.000Z');
                 """,
                 ("$id", Guid.NewGuid().ToString("D"))));
-        Assert.ThrowsExactly<SqliteException>(() =>
-            ExecuteSql("UPDATE card_review_state SET level = 6 WHERE card_id = $id;",
-                ("$id", card.Id)));
+        ExecuteSql("UPDATE card_review_state SET level = 6 WHERE card_id = $id;",
+            ("$id", card.Id));
+        Assert.AreEqual(6, Store.GetReviewState(card.Id)!.Level);
         Assert.ThrowsExactly<SqliteException>(() =>
             ExecuteSql("""
                 INSERT INTO review_events (

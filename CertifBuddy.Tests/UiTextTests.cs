@@ -108,10 +108,10 @@ public sealed class UiTextTests
     [TestMethod]
     public void NoCardDue_ExplainsUnavailableCardsInBothLanguages()
     {
-        StringAssert.Contains(UiText.Get("NoCardDue", "fr"), "Aucune carte");
-        StringAssert.Contains(UiText.Get("NoCardDue", "fr"), "à réviser");
-        StringAssert.Contains(UiText.Get("NoCardDue", "en"), "No cards");
-        StringAssert.Contains(UiText.Get("NoCardDue", "en"), "due for review");
+        Assert.AreEqual("Aucune question disponible dans les paquets sélectionnés.",
+            UiText.Get("NoCardDue", "fr"));
+        Assert.AreEqual("No questions available in the selected packages.",
+            UiText.Get("NoCardDue", "en"));
     }
 
     [TestMethod]

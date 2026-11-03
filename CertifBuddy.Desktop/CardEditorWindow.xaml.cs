@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,6 +18,17 @@ public partial class CardEditorWindow : Window
         ArgumentException.ThrowIfNullOrWhiteSpace(uiLanguage);
         _uiLanguage = uiLanguage;
         InitializeComponent();
+        ReviewLevelPanel.Visibility = card is null ? Visibility.Collapsed : Visibility.Visible;
+        var reviewLevels = Enumerable.Range(0, 6)
+            .Select(level => level.ToString(CultureInfo.InvariantCulture))
+            .ToList();
+        if (card is { ReviewLevel: > 5 })
+        {
+            reviewLevels.Add(card.ReviewLevel.ToString(CultureInfo.InvariantCulture));
+        }
+
+        ReviewLevelComboBox.ItemsSource = reviewLevels;
+        ReviewLevelComboBox.Text = (card?.ReviewLevel ?? 0).ToString(CultureInfo.InvariantCulture);
         EditorHeading.Text = Text(card is null ? "CreateCardTitle" : "EditCardTitle");
         QuestionTextBox.Text = card?.Question ?? string.Empty;
         _imageData = card?.ImageData?.ToArray();
@@ -40,8 +52,26 @@ public partial class CardEditorWindow : Window
 
     public CardContent? EditedContent { get; private set; }
 
+    /// <summary>Gets the non-negative review level entered in the editor.</summary>
+    public int EditedReviewLevel =>
+        int.Parse(ReviewLevelComboBox.Text, NumberStyles.None, CultureInfo.InvariantCulture);
+
     private void SaveCard_Click(object sender, RoutedEventArgs e)
     {
+        if (ReviewLevelPanel.Visibility == Visibility.Visible)
+        {
+            if (!int.TryParse(
+                ReviewLevelComboBox.Text,
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out _))
+            {
+                ValidationMessage.Text = Text("CardEditorLevelInvalid");
+                ValidationMessage.Visibility = Visibility.Visible;
+                return;
+            }
+        }
+
         var tags = TagsTextBox.Text.Split(
             ['\r', '\n'],
             StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);

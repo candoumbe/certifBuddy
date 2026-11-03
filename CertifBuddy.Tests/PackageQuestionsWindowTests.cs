@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Documents;
 using System.Windows.Threading;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -40,6 +41,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             main = new MainWindow(new AssistantSession(), Store, () => false,
                 openExternalLink: uri => openedExternalLink = uri);
             main.Show();
+            VerifyStackedLevelStatistics(main);
             var resources = Control<Button>(main, "NavigationOtherResourcesButton");
             var navigation = Assert.IsInstanceOfType<StackPanel>(resources.Parent);
             var avatarIndex = navigation.Children.IndexOf(Control<Button>(main, "NavigationAvatarButton"));
@@ -142,6 +144,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 singlePackagePrompt.Close();
             }
 
+            VerifyReviewLevelPreviews(first.Package.Id);
             VerifyQcmReviewPrompts(first.Package.Id);
             VerifyReviewInvitationActions();
             VerifyDailyScheduleSettings(main);
@@ -360,6 +363,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             VerifyCompanionMovement_RefreshesMonitorBeforePlacingQuestion(first.Cards[0]);
             VerifyOptionsAndTeamsBehavior();
             VerifyTrayIconBehavior();
+            VerifyPackageFrequencies_ValidatesSavesCancelsAndRebalancesSelection();
         }
         finally
         {
@@ -505,12 +509,199 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             search.Clear();
             Assert.AreEqual(2, cards.Items.Count);
             Assert.AreEqual(string.Empty, Control<TextBlock>(window, "PackageCardsStatusText").Text);
+            VerifyCardLevelsDisplayFilterAndEditPreservingSchedule();
         }
         finally
         {
             window?.Close();
             UiResources.SetLanguage(previousLanguage);
             application.Shutdown();
+        }
+    }
+
+    private void VerifyCardLevelsDisplayFilterAndEditPreservingSchedule()
+    {
+        PackageQuestionsWindow? window = null;
+        try
+        {
+            var data = CreatePackageData(7);
+            Store.CreatePackage(data.Package, data.Cards, data.Package.CreatedAt);
+            for (var level = 0; level <= 6; level++)
+            {
+                var card = data.Cards[level];
+                Store.UpdateCard(card.Id,
+                    new CardContent(card.Question, card.Answer, null, null, []), level);
+            }
+            window = new PackageQuestionsWindow(Store, data.Package, "fr");
+            window.Show();
+            var cards = Control<ListBox>(window, "PackageCardsList");
+            var filter = Control<ComboBox>(window, "PackageCardsLevelFilter");
+            var search = Control<TextBox>(window, "PackageCardsSearchTextBox");
+            Assert.AreEqual(7, cards.Items.Count);
+            Assert.AreEqual("Tous les niveaux", filter.Items[0]);
+            Assert.AreEqual("Filtrer les cartes par niveau", AutomationProperties.GetName(filter));
+            for (var level = 0; level <= 4; level++)
+            {
+                filter.SelectedIndex = level + 1;
+                window.UpdateLayout();
+                window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                Assert.AreEqual(1, cards.Items.Count);
+                var displayedQuestion = new TextBlock { DataContext = cards.Items[0] };
+                displayedQuestion.SetBinding(TextBlock.TextProperty, new Binding("Question"));
+                Assert.AreEqual(data.Cards[level].Question, displayedQuestion.Text);
+                var levelText = RowControl<TextBlock>(cards, 0, "CardReviewLevelText");
+                Assert.AreEqual($"Niveau : {level}",
+                    new TextRange(levelText.ContentStart, levelText.ContentEnd).Text);
+            }
+            filter.SelectedIndex = 6;
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+            Assert.AreEqual(2, cards.Items.Count, "The highest filter includes levels five and above.");
+
+            search.Text = data.Cards[0].Question;
+            Assert.AreEqual(0, cards.Items.Count);
+            Assert.AreEqual(UiText.Get("NoCardsMatchSearch", "fr"),
+                Control<TextBlock>(window, "PackageCardsStatusText").Text);
+            filter.SelectedIndex = 1;
+            Assert.AreEqual(1, cards.Items.Count);
+            search.Clear();
+            filter.SelectedIndex = 0;
+            Assert.AreEqual(7, cards.Items.Count);
+
+            filter.SelectedIndex = 4;
+            cards.SelectedIndex = 0;
+            var originalState = Store.GetReviewState(data.Cards[3].Id);
+            var changes = 0;
+            window.CardsChanged += (_, _) => changes++;
+            RunModal(window,
+                () => Control<Button>(window, "EditCardButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                editor =>
+                {
+                    var levels = Control<ComboBox>(editor, "ReviewLevelComboBox");
+                    Assert.AreEqual(3, levels.SelectedIndex);
+                    CollectionAssert.AreEqual(new[] { "0", "1", "2", "3", "4", "5" },
+                        levels.Items.Cast<string>().ToArray());
+                    levels.Text = "8";
+                    Control<TextBox>(editor, "AnswerTextBox").Text = "Updated with level";
+                    Control<Button>(editor, "SaveCardButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                });
+            Assert.AreEqual(1, changes);
+            Assert.AreEqual(originalState! with { Level = 8 }, Store.GetReviewState(data.Cards[3].Id));
+            Assert.AreEqual("Updated with level",
+                Store.GetCards(data.Package.Id).Single(card => card.Id == data.Cards[3].Id).Answer);
+            Assert.AreEqual(0, cards.Items.Count, "A card moved to another level must leave the active filter.");
+            Assert.IsFalse(Control<Button>(window, "EditCardButton").IsEnabled);
+            filter.SelectedIndex = 6;
+            Assert.AreEqual(3, cards.Items.Count);
+            filter.SelectedIndex = 0;
+            Assert.AreEqual(7, cards.Items.Count);
+
+            cards.SelectedIndex = 0;
+            RunModal(window,
+                () => Control<Button>(window, "EditCardButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                editor =>
+                {
+                    Control<ComboBox>(editor, "ReviewLevelComboBox").SelectedIndex = 4;
+                    editor.Close();
+                });
+            Assert.AreEqual(0, Store.GetReviewState(data.Cards[0].Id)!.Level);
+            Assert.AreEqual(1, changes);
+        }
+        finally
+        {
+            window?.Close();
+        }
+    }
+
+    private static void VerifyStackedLevelStatistics(MainWindow main)
+    {
+        var startPicker = Control<DatePicker>(main, "StatisticsStartDatePicker");
+        var endPicker = Control<DatePicker>(main, "StatisticsEndDatePicker");
+        var previousStart = startPicker.SelectedDate;
+        var previousEnd = endPicker.SelectedDate;
+        try
+        {
+            endPicker.SelectedDate = new DateTime(2026, 11, 3);
+            startPicker.SelectedDate = new DateTime(2026, 10, 19);
+            var chart = Control<StatisticsTimelineLineChart>(main, "StatisticsLevelTimelineLineChart");
+            Assert.IsNotNull(chart.LevelPeriods);
+            Assert.HasCount(16, chart.LevelPeriods);
+            Assert.AreEqual(3, chart.LevelPeriods[^1].Distribution.Total);
+            Assert.AreEqual(3, chart.LevelPeriods[^1].Distribution.Unseen);
+            Assert.AreEqual(Visibility.Visible,
+                Control<FrameworkElement>(main, "StatisticsLevelTimelineChart").Visibility);
+            Assert.HasCount(7, Control<ItemsControl>(main, "StatisticsLevelTimelineLegend").Items);
+            startPicker.SelectedDate = new DateTime(2026, 11, 4);
+            Assert.IsNull(chart.LevelPeriods, "Invalid dates must clear the level chart as well.");
+        }
+        finally
+        {
+            startPicker.SelectedDate = previousStart;
+            endPicker.SelectedDate = previousEnd;
+        }
+    }
+
+    private void VerifyReviewLevelPreviews(string packageId)
+    {
+        var languageBefore = UiResources.CurrentLanguage;
+        var expectedLevels = new[]
+        {
+            new[] { 0, 0, 1, 2 }, new[] { 0, 1, 2, 3 }, new[] { 0, 2, 3, 4 },
+            new[] { 0, 3, 4, 5 }, new[] { 0, 4, 5, 6 }, new[] { 0, 5, 6, 7 },
+            new[] { 0, 6, 7, 8 }
+        };
+        var names = new[] { "Again", "Hard", "Good", "Easy" };
+        var card = Store.CreateCard(packageId, new CardContent("Preview", "Answer", null, null, []),
+            DateTimeOffset.UtcNow);
+        try
+        {
+            foreach (var language in new[] { "fr", "en" })
+            {
+                UiResources.SetLanguage(language);
+                for (var level = 0; level <= 6; level++)
+                {
+                    ExecuteSql("UPDATE card_review_state SET level = $level WHERE card_id = $id;",
+                        ("$level", level), ("$id", card.Id));
+                    var stateBefore = Store.GetReviewState(card.Id);
+                    var prompt = new ReviewPromptWindow(card, Store);
+                    try
+                    {
+                        prompt.Show();
+                        prompt.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                        Assert.IsTrue(prompt.HasReviewEvent);
+                        var panel = Control<FrameworkElement>(prompt, "ReviewActionsPanel");
+                        Assert.AreEqual(Visibility.Collapsed, panel.Visibility);
+                        Control<Button>(prompt, "RevealAnswerButton")
+                            .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        prompt.UpdateLayout();
+                        Assert.IsTrue(panel.IsVisible);
+
+                        for (var index = 0; index < names.Length; index++)
+                        {
+                            var label = Control<TextBlock>(prompt, names[index] + "LevelTextBlock");
+                            var button = Control<Button>(prompt, names[index] + "Button");
+                            var prefix = language == "fr" ? "Niv." : "Lvl.";
+                            Assert.AreEqual($"{prefix} {level} → {expectedLevels[level][index]}", label.Text);
+                            Assert.IsTrue(label.IsVisible);
+                            Assert.IsGreaterThanOrEqualTo(
+                                button.TranslatePoint(new Point(0, button.ActualHeight), prompt).Y,
+                                label.TranslatePoint(new Point(0, 0), prompt).Y);
+                        }
+
+                        Assert.AreEqual(stateBefore, Store.GetReviewState(card.Id),
+                            "Previewing the levels must not change the stored review state.");
+                    }
+                    finally
+                    {
+                        prompt.Close();
+                    }
+                }
+            }
+        }
+        finally
+        {
+            UiResources.SetLanguage(languageBefore);
+            Store.DeleteCard(packageId, card.Id);
         }
     }
 

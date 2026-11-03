@@ -21,6 +21,19 @@
             <StackPanel>
                 <TextBlock x:Name="EditorHeading"
                            Style="{StaticResource PageTitleTextStyle}" />
+                <StackPanel x:Name="ReviewLevelPanel">
+                    <TextBlock Margin="0,14,0,6"
+                               Text="{DynamicResource CardReviewLevelLabel}"
+                               Style="{StaticResource FieldLabelTextStyle}" />
+                    <ComboBox x:Name="ReviewLevelComboBox"
+                              IsEditable="True"
+                              MinHeight="38"
+                              AutomationProperties.Name="{DynamicResource CardReviewLevelLabel}" />
+                    <TextBlock Margin="0,6,0,0"
+                               Text="{DynamicResource CardReviewLevelHint}"
+                               Style="{StaticResource CaptionTextStyle}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
                 <TextBlock Margin="0,18,0,6"
                            Text="{DynamicResource Question}"
                            Style="{StaticResource FieldLabelTextStyle}" />

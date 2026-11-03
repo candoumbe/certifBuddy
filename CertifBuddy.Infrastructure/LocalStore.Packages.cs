@@ -287,13 +287,15 @@ public sealed partial class LocalStore
             {
                 string? activePackageId;
                 bool assistantEnabled;
+                bool hasPercentages;
                 string[]? storedReviewPackageIds;
                 using (var command = connection.CreateCommand())
                 {
                     command.Transaction = transaction;
                     command.CommandText = """
                         SELECT active_package_id, assistant_enabled, review_package_ids,
-                               EXISTS (SELECT 1 FROM packages WHERE id = $id)
+                               EXISTS (SELECT 1 FROM packages WHERE id = $id),
+                               review_package_percentages IS NOT NULL
                         FROM app_settings
                         WHERE id = 1;
                         """;
@@ -307,6 +309,7 @@ public sealed partial class LocalStore
 
                     activePackageId = reader.IsDBNull(0) ? null : reader.GetString(0);
                     assistantEnabled = reader.GetInt32(1) == 1;
+                    hasPercentages = reader.GetInt32(4) == 1;
                     try
                     {
                         storedReviewPackageIds = reader.IsDBNull(2)
@@ -334,8 +337,10 @@ public sealed partial class LocalStore
                     }
                 }
 
-                var reviewPackageIds = (storedReviewPackageIds
-                        ?? (activePackageId is { } id ? [id] : []))
+                var previousReviewPackageIds = storedReviewPackageIds
+                    ?? (activePackageId is { } id ? [id] : []);
+                var wasSelected = previousReviewPackageIds.Contains(packageId, StringComparer.Ordinal);
+                var reviewPackageIds = previousReviewPackageIds
                     .Where(id => id != packageId)
                     .ToArray();
                 if (activePackageId == packageId)
@@ -361,10 +366,17 @@ public sealed partial class LocalStore
                     UPDATE app_settings
                     SET active_package_id = $active_package_id,
                         assistant_enabled = $assistant_enabled,
-                        review_package_ids = $review_package_ids
+                        review_package_ids = $review_package_ids,
+                        review_package_percentages = CASE
+                            WHEN review_package_percentages IS NOT NULL
+                                AND $was_selected = 1 THEN $review_package_percentages
+                            ELSE review_package_percentages END
                     WHERE id = 1;
                     """,
                     ("$active_package_id", activePackageId),
+                    ("$was_selected", wasSelected ? 1 : 0),
+                    ("$review_package_percentages", !hasPercentages || !wasSelected || reviewPackageIds.Length == 0
+                        ? null : JsonSerializer.Serialize(PackageReviewFrequency.CreateEqual(reviewPackageIds))),
                     ("$assistant_enabled", assistantEnabled && hasCardsInReviewPackages ? 1 : 0),
                     ("$review_package_ids", reviewPackageIds.Length == 0
                         ? null

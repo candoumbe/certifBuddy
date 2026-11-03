@@ -140,6 +140,40 @@ public partial class MainWindow
         }
     }
 
+    private void PackageFrequencies_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var settings = _localStore.GetSettings();
+            var selectedIds = GetConfiguredReviewPackageIds(settings).ToArray();
+            var packages = _packageItems
+                .Where(item => selectedIds.Contains(item.Summary.Package.Id, StringComparer.Ordinal))
+                .Select(item => item.Summary.Package)
+                .ToArray();
+            if (packages.Length < 2)
+            {
+                return;
+            }
+
+            var window = new PackageFrequencyWindow(packages, settings.ReviewPackagePercentages)
+            {
+                Owner = this
+            };
+            if (window.ShowDialog() == true)
+            {
+                _localStore.SaveSettings(_localStore.GetSettings() with
+                {
+                    ReviewPackagePercentages = window.Percentages
+                });
+                RefreshPackageList();
+            }
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("PackageSelectionNotSaved", exception);
+        }
+    }
+
     private void UpdateReviewPackageSelection(PackageSummary selectedPackage, bool removeOnly)
     {
         try
@@ -155,6 +189,13 @@ public partial class MainWindow
 
             if (!isAlreadySelected)
             {
+                if (reviewPackageIds.Count >= 100)
+                {
+                    MessageBox.Show(this, Text("PackageFrequencyLimit"), Text("PackageFrequencies"),
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 reviewPackageIds.Add(selectedPackage.Package.Id);
             }
 
@@ -176,7 +217,9 @@ public partial class MainWindow
             {
                 ActivePackageId = activePackageId,
                 AssistantEnabled = assistantEnabled,
-                ReviewPackageIds = reviewPackageIds
+                ReviewPackageIds = reviewPackageIds,
+                ReviewPackagePercentages = settings.ReviewPackagePercentages is null || reviewPackageIds.Count == 0
+                    ? null : PackageReviewFrequency.CreateEqual(reviewPackageIds)
             });
             if (settings.AssistantEnabled && !assistantEnabled)
             {
@@ -476,6 +519,9 @@ public partial class MainWindow
             SelectedReviewPackageTags.ItemsSource = packageItems
                 .Where(item => item.IsSelectedForReview)
                 .ToArray();
+            PackageFrequenciesButton.Visibility = _reviewPackageIds.Count >= 2
+                ? Visibility.Visible : Visibility.Collapsed;
+            PackageFrequenciesButton.IsEnabled = _reviewPackageIds.Count <= 100;
             RefreshVisiblePackageItems(preferredPackageId ?? previouslyBrowsedPackageId);
             RefreshStatisticsPackageOptions(summaries);
             RefreshStatistics();
@@ -485,6 +531,7 @@ public partial class MainWindow
             ShowPackageStorageError("PackageListNotLoaded", exception);
             _packageItems = [];
             _reviewPackageIds.Clear();
+            PackageFrequenciesButton.Visibility = Visibility.Collapsed;
             SelectedReviewPackageTags.ItemsSource = Array.Empty<PackageListItem>();
             PackagesList.ItemsSource = Array.Empty<PackageListItem>();
             PackagesList.SelectedItem = null;

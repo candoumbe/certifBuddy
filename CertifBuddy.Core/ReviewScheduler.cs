@@ -11,29 +11,11 @@ public static class ReviewScheduler
         DateTimeOffset finalizedAt)
     {
         ArgumentNullException.ThrowIfNull(currentState);
-        if (currentState.Level is < 0 or > 5)
-        {
-            throw new ArgumentOutOfRangeException(nameof(currentState));
-        }
-
-        if (!Enum.IsDefined(outcome))
-        {
-            throw new ArgumentOutOfRangeException(nameof(outcome));
-        }
-
+        var level = CalculateNextLevel(currentState.Level, outcome);
         if (outcome is ReviewOutcome.Passed or ReviewOutcome.NoResult)
         {
             return currentState;
         }
-
-        var level = outcome switch
-        {
-            ReviewOutcome.Again => 0,
-            ReviewOutcome.Hard => currentState.Level,
-            ReviewOutcome.Good => Math.Min(currentState.Level + 1, 5),
-            ReviewOutcome.Easy => Math.Min(currentState.Level + 2, 5),
-            _ => throw new ArgumentOutOfRangeException(nameof(outcome))
-        };
 
         return currentState with
         {
@@ -43,9 +25,13 @@ public static class ReviewScheduler
         };
     }
 
-    public static TimeSpan GetNextReviewDelay(int currentLevel, ReviewOutcome outcome)
+    /// <summary>Calculates the review level after an assessment, bounded below by zero.</summary>
+    /// <param name="currentLevel">The level before the assessment.</param>
+    /// <param name="outcome">The assessment result.</param>
+    /// <returns>The resulting level; passing or closing without a result preserves the level.</returns>
+    public static int CalculateNextLevel(int currentLevel, ReviewOutcome outcome)
     {
-        if (currentLevel is < 0 or > 5)
+        if (currentLevel < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(currentLevel));
         }
@@ -55,48 +41,129 @@ public static class ReviewScheduler
             throw new ArgumentOutOfRangeException(nameof(outcome));
         }
 
-        var nextLevel = outcome switch
+        return outcome switch
         {
             ReviewOutcome.Again => 0,
             ReviewOutcome.Hard => currentLevel,
-            ReviewOutcome.Good => Math.Min(currentLevel + 1, 5),
-            ReviewOutcome.Easy => Math.Min(currentLevel + 2, 5),
+            ReviewOutcome.Good => checked(currentLevel + 1),
+            ReviewOutcome.Easy => checked(currentLevel + 2),
+            ReviewOutcome.Passed or ReviewOutcome.NoResult => currentLevel,
             _ => throw new ArgumentOutOfRangeException(nameof(outcome))
         };
+    }
+
+    public static TimeSpan GetNextReviewDelay(int currentLevel, ReviewOutcome outcome)
+    {
+        var nextLevel = CalculateNextLevel(currentLevel, outcome);
 
         return outcome switch
         {
             ReviewOutcome.Again => AgainDelay,
             ReviewOutcome.Hard => HardDelay,
+            ReviewOutcome.Passed or ReviewOutcome.NoResult => throw new ArgumentOutOfRangeException(nameof(outcome)),
             _ => IntervalForLevel(nextLevel)
         };
     }
 
+    /// <summary>Selects the lowest-level card, rotating packages without filtering by review deadline.</summary>
+    /// <param name="reviewStates">The review states in the selected packages.</param>
+    /// <param name="now">The caller's current time, retained for API compatibility; deadlines no longer block selection.</param>
+    /// <param name="lastCardId">The last presented card, used to rotate packages and avoid immediate repetition.</param>
+    /// <param name="excludedCardIds">Cards already presented in the current series.</param>
+    /// <param name="packageIdsByCardId">Optional package identifiers for every supplied card, including excluded cards.</param>
+    /// <returns>The next card, or null when no unexcluded cards remain.</returns>
     public static CardReviewState? SelectNextCard(
         IEnumerable<CardReviewState> reviewStates,
         DateTimeOffset now,
         string? lastCardId = null,
-        IReadOnlySet<string>? excludedCardIds = null)
+        IReadOnlySet<string>? excludedCardIds = null,
+        IReadOnlyDictionary<string, string>? packageIdsByCardId = null)
     {
         ArgumentNullException.ThrowIfNull(reviewStates);
 
         var eligible = reviewStates
-            .Where(state =>
-                (state.LastReviewedAt is null || state.DueAt <= now)
-                && (excludedCardIds is null || !excludedCardIds.Contains(state.CardId)))
-            .OrderBy(state => state.DueAt)
-            .ThenBy(state => state.CardId, StringComparer.Ordinal);
-        CardReviewState? firstEligible = null;
-        foreach (var state in eligible)
+            .Where(state => excludedCardIds is null || !excludedCardIds.Contains(state.CardId))
+            .OrderBy(state => state.Level)
+            .ThenBy(state => state.DueAt)
+            .ThenBy(state => state.CardId, StringComparer.Ordinal)
+            .ToArray();
+        var firstEligible = eligible.FirstOrDefault();
+        if (firstEligible is null)
         {
-            firstEligible ??= state;
-            if (!string.Equals(state.CardId, lastCardId, StringComparison.Ordinal))
+            return null;
+        }
+
+        var lowestLevel = eligible.Where(state => state.Level == firstEligible.Level);
+        if (packageIdsByCardId is not null)
+        {
+            var lastPackageId = lastCardId is not null
+                && packageIdsByCardId.TryGetValue(lastCardId, out var packageId)
+                    ? packageId
+                    : null;
+            var packages = lowestLevel
+                .GroupBy(state => packageIdsByCardId[state.CardId])
+                .OrderBy(group => group.Key, StringComparer.Ordinal)
+                .ToArray();
+            var nextPackage = packages.FirstOrDefault(group =>
+                lastPackageId is null || StringComparer.Ordinal.Compare(group.Key, lastPackageId) > 0)
+                ?? packages[0];
+            lowestLevel = nextPackage;
+        }
+
+        return lowestLevel.FirstOrDefault(state =>
+            !string.Equals(state.CardId, lastCardId, StringComparison.Ordinal))
+            ?? lowestLevel.First();
+    }
+
+    /// <summary>Chooses a package by frequency, then its lowest-level unexcluded card.</summary>
+    /// <param name="reviewStates">States of cards in the selected packages.</param>
+    /// <param name="now">The caller's current time; deadlines do not block selection.</param>
+    /// <param name="packageIdsByCardId">The package of every supplied card.</param>
+    /// <param name="percentages">Positive package percentages totaling 100.</param>
+    /// <param name="sample">A uniformly distributed sample in [0, 1).</param>
+    /// <param name="lastCardId">The last presented card to avoid when possible.</param>
+    /// <param name="excludedCardIds">Cards already shown in this series.</param>
+    /// <returns>The next card, or null if no cards remain.</returns>
+    public static CardReviewState? SelectNextCardByPackageFrequency(
+        IEnumerable<CardReviewState> reviewStates,
+        DateTimeOffset now,
+        IReadOnlyDictionary<string, string> packageIdsByCardId,
+        IReadOnlyDictionary<string, int> percentages,
+        double sample,
+        string? lastCardId = null,
+        IReadOnlySet<string>? excludedCardIds = null)
+    {
+        ArgumentNullException.ThrowIfNull(reviewStates);
+        ArgumentNullException.ThrowIfNull(packageIdsByCardId);
+        ArgumentNullException.ThrowIfNull(percentages);
+        PackageReviewFrequency.Validate(percentages.Keys.ToArray(), percentages);
+        if (!double.IsFinite(sample) || sample is < 0 or >= 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(sample));
+        }
+
+        var packages = reviewStates
+            .Where(state => excludedCardIds is null || !excludedCardIds.Contains(state.CardId))
+            .GroupBy(state => packageIdsByCardId[state.CardId])
+            .OrderBy(group => group.Key, StringComparer.Ordinal)
+            .ToArray();
+        if (packages.Length == 0)
+        {
+            return null;
+        }
+
+        var threshold = sample * packages.Sum(group => percentages[group.Key]);
+        var cumulative = 0;
+        foreach (var package in packages)
+        {
+            cumulative += percentages[package.Key];
+            if (threshold < cumulative)
             {
-                return state;
+                return SelectNextCard(package, now, lastCardId);
             }
         }
 
-        return firstEligible;
+        throw new InvalidOperationException("The frequency sample did not select a package.");
     }
 
     private static TimeSpan IntervalForLevel(int level)
@@ -107,7 +174,7 @@ public static class ReviewScheduler
             2 => TimeSpan.FromHours(4),
             3 => TimeSpan.FromHours(24),
             4 => TimeSpan.FromHours(72),
-            5 => TimeSpan.FromHours(168),
+            >= 5 => TimeSpan.FromHours(168),
             _ => throw new ArgumentOutOfRangeException(nameof(level))
         };
     }

@@ -3,6 +3,7 @@
         Icon="pack://application:,,,/CertifBuddy.Desktop;component/Assets/app.ico"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:CertifBuddy.Desktop"
         Title="{DynamicResource PackageCardsHeading}"
         Width="850"
         Height="680"
@@ -45,6 +46,19 @@
                     Click="DeleteCard_Click" />
         </WrapPanel>
         <Grid Grid.Row="2" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="PackageCardsLevelFilter"
+                      Grid.Column="1"
+                      Margin="12,0,0,0"
+                      MinWidth="160"
+                      MinHeight="38"
+                      VerticalAlignment="Center"
+                      AutomationProperties.Name="{DynamicResource FilterCardsByLevel}"
+                      ToolTip="{DynamicResource FilterCardsByLevel}"
+                      SelectionChanged="PackageCardsLevelFilter_SelectionChanged" />
             <TextBox x:Name="PackageCardsSearchTextBox"
                      Padding="38,0,12,0"
                      Style="{StaticResource FormFieldStyle}"
@@ -97,6 +111,11 @@
                 <DataTemplate>
                     <Border>
                         <StackPanel>
+                            <TextBlock x:Name="CardReviewLevelText"
+                                       Margin="0,0,0,8"
+                                       Style="{StaticResource SecondaryTextStyle}">
+                                <Run Text="{DynamicResource CardReviewLevelPrefix}" /><Run Text="{Binding ReviewLevelDisplay, Mode=OneWay}" />
+                            </TextBlock>
                             <TextBlock Text="{DynamicResource Question}"
                                        Style="{StaticResource FieldLabelTextStyle}"
                                        FontWeight="SemiBold" />
@@ -129,12 +148,11 @@
                                 <LineBreak />
                                 <Run Text="{Binding ChoicesDisplay, Mode=OneWay}" />
                             </TextBlock>
-                            <TextBlock Margin="0,10,0,0"
-                                       Style="{StaticResource SecondaryTextStyle}"
-                                       TextWrapping="Wrap">
-                                <Run Text="{DynamicResource ExplanationPrefix}" />
-                                <Run Text="{Binding Explanation, Mode=OneWay}" />
-                            </TextBlock>
+                            <controls:LinkifiedTextBlock Margin="0,10,0,0"
+                                                         Style="{StaticResource SecondaryTextStyle}"
+                                                         TextWrapping="Wrap"
+                                                         Prefix="{DynamicResource ExplanationPrefix}"
+                                                         LinkifiedText="{Binding Explanation, Mode=OneWay}" />
                             <TextBlock Margin="0,4,0,0"
                                        Style="{StaticResource CaptionTextStyle}"
                                        TextWrapping="Wrap">

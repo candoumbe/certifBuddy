@@ -4,9 +4,43 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed partial class LocalStore
 {
+    /// <summary>Reconstructs historical card levels for the selected package or all packages.</summary>
+    public IReadOnlyList<CardLevelTimelinePeriod> GetCardLevelTimeline(
+        string? packageId, DateOnly startDate, DateOnly endDate, TimeZoneInfo timeZone, DateTimeOffset now)
+    {
+        if (packageId is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
+        }
+
+        var cards = InConnection(connection =>
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = """
+                SELECT cards.id, cards.created_at, state.level,
+                       (state.last_reviewed_at IS NOT NULL OR EXISTS (
+                           SELECT 1 FROM review_events WHERE card_id = cards.id
+                       ))
+                FROM cards
+                INNER JOIN card_review_state AS state ON state.card_id = cards.id
+                WHERE ($package_id IS NULL OR cards.package_id = $package_id);
+                """;
+            command.Parameters.AddWithValue("$package_id", packageId is null ? DBNull.Value : packageId);
+            using var reader = command.ExecuteReader();
+            var result = new List<CardLevelTimelineCard>();
+            while (reader.Read())
+            {
+                result.Add(new CardLevelTimelineCard(reader.GetString(0), ParseDate(reader.GetString(1)),
+                    reader.GetInt32(2), reader.GetInt32(3) != 0));
+            }
+
+            return result;
+        });
+        return CardLevelTimeline.Aggregate(cards, GetReviewEvents(packageId), startDate, endDate, timeZone, now);
+    }
+
     /// <summary>
-    /// Counts a card as learned once four Good/Easy validations occurred without a level loss,
-    /// including validations at the maximum level. Learning remains acquired after later losses.
+    /// Counts unseen level-zero cards separately, then groups all remaining cards by current level.
     /// </summary>
     public PackageCardReviewDistribution GetPackageCardReviewDistribution(
         string? packageId,
@@ -22,44 +56,27 @@ public sealed partial class LocalStore
             using var command = connection.CreateCommand();
             command.CommandText = """
                 WITH selected_cards AS (
-                    SELECT cards.id,
+                    SELECT cards.id, state.level,
                            (state.last_reviewed_at IS NOT NULL OR EXISTS (
                                SELECT 1 FROM review_events WHERE card_id = cards.id
                            )) AS has_been_seen
                     FROM cards
                     INNER JOIN card_review_state AS state ON state.card_id = cards.id
                     WHERE ($package_id IS NULL OR cards.package_id = $package_id)
-                ),
-                review_sequences AS (
-                    SELECT events.card_id, events.outcome, events.level_before, events.level_after,
-                           SUM(CASE WHEN events.level_after < events.level_before THEN 1 ELSE 0 END)
-                           OVER (
-                               PARTITION BY events.card_id
-                               ORDER BY events.answered_at, events.shown_at, events.id
-                               ROWS UNBOUNDED PRECEDING
-                           ) AS sequence_id
-                    FROM review_events AS events
-                    INNER JOIN selected_cards ON selected_cards.id = events.card_id
-                    WHERE events.answered_at IS NOT NULL AND events.outcome IS NOT NULL
-                ),
-                learned_cards AS (
-                    SELECT DISTINCT card_id
-                    FROM review_sequences
-                    GROUP BY card_id, sequence_id
-                    HAVING SUM(CASE
-                        WHEN outcome IN ('good', 'easy') AND level_after >= level_before
-                        THEN 1 ELSE 0 END) >= 4
                 )
                 SELECT
                     COALESCE(SUM(CASE
-                        WHEN learned_cards.card_id IS NULL AND NOT selected_cards.has_been_seen
+                        WHEN level = 0 AND NOT has_been_seen
                         THEN 1 ELSE 0 END), 0),
                     COALESCE(SUM(CASE
-                        WHEN learned_cards.card_id IS NULL AND selected_cards.has_been_seen
+                        WHEN level = 0 AND has_been_seen
                         THEN 1 ELSE 0 END), 0),
-                    COUNT(learned_cards.card_id)
-                FROM selected_cards
-                LEFT JOIN learned_cards ON learned_cards.card_id = selected_cards.id;
+                    COALESCE(SUM(CASE WHEN level = 1 THEN 1 ELSE 0 END), 0),
+                    COALESCE(SUM(CASE WHEN level = 2 THEN 1 ELSE 0 END), 0),
+                    COALESCE(SUM(CASE WHEN level = 3 THEN 1 ELSE 0 END), 0),
+                    COALESCE(SUM(CASE WHEN level = 4 THEN 1 ELSE 0 END), 0),
+                    COALESCE(SUM(CASE WHEN level >= 5 THEN 1 ELSE 0 END), 0)
+                FROM selected_cards;
                 """;
             command.Parameters.AddWithValue(
                 "$package_id",
@@ -74,7 +91,11 @@ public sealed partial class LocalStore
             return new PackageCardReviewDistribution(
                 reader.GetInt32(0),
                 reader.GetInt32(1),
-                reader.GetInt32(2));
+                reader.GetInt32(2),
+                reader.GetInt32(3),
+                reader.GetInt32(4),
+                reader.GetInt32(5),
+                reader.GetInt32(6));
         });
     }
 

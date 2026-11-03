@@ -12,10 +12,11 @@ public partial class ReviewPromptWindow : Window
 {
     private const double BubbleGap = 2;
 
-    private readonly CardRecord _card;
+    private CardRecord _card;
     private readonly LocalStore _localStore;
     private readonly List<QcmChoiceView> _qcmChoices = [];
     private ReviewEvent? _reviewEvent;
+    private bool _isAnswerRevealed;
     private bool _isFinalizing;
     private bool _isFinalized;
     private ScreenRect? _companionBounds;
@@ -26,10 +27,35 @@ public partial class ReviewPromptWindow : Window
         _card = card ?? throw new ArgumentNullException(nameof(card));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
         InitializeComponent();
+        RefreshCardContent();
+        if (!string.IsNullOrWhiteSpace(packageName))
+        {
+            PackageOriginTextBlock.Text = UiText.Format(
+                "ReviewPackageOrigin",
+                UiResources.CurrentLanguage,
+                packageName);
+            PackageOriginTextBlock.Visibility = Visibility.Visible;
+        }
+    }
+
+    private void RefreshCardContent()
+    {
+        var selectedChoices = _qcmChoices
+            .Where(view => view.Selector.IsChecked == true)
+            .Select(view => view.Choice.Text)
+            .ToHashSet(StringComparer.Ordinal);
+        _qcmChoices.Clear();
+        QcmChoicesPanel.Children.Clear();
+
         QuestionTextBlock.Text = _card.Question;
         QuestionTextBlock.Visibility = string.IsNullOrWhiteSpace(_card.Question)
             ? Visibility.Collapsed
             : Visibility.Visible;
+        QuestionImage.Source = null;
+        QuestionImage.Visibility = Visibility.Collapsed;
+        QuestionImageEnlargeButton.Visibility = Visibility.Collapsed;
+        QuestionImageContainer.Visibility = Visibility.Collapsed;
+        QuestionImageErrorTextBlock.Visibility = Visibility.Collapsed;
         if (_card.ImageData is not null)
         {
             try
@@ -46,6 +72,13 @@ public partial class ReviewPromptWindow : Window
         }
 
         AnswerTextBlock.Text = _card.Answer;
+        AnswerTextBlock.Visibility = Visibility.Visible;
+        AnswerCaptionTextBlock.Visibility = Visibility.Visible;
+        AnswerImage.Source = null;
+        AnswerImage.Visibility = Visibility.Collapsed;
+        AnswerImageEnlargeButton.Visibility = Visibility.Collapsed;
+        AnswerImageContainer.Visibility = Visibility.Collapsed;
+        AnswerImageErrorTextBlock.Visibility = Visibility.Collapsed;
         if (_card.AnswerImageData is not null)
         {
             try
@@ -61,24 +94,29 @@ public partial class ReviewPromptWindow : Window
             }
         }
 
-        if (!string.IsNullOrWhiteSpace(packageName))
-        {
-            PackageOriginTextBlock.Text = UiText.Format(
-                "ReviewPackageOrigin",
-                UiResources.CurrentLanguage,
-                packageName);
-            PackageOriginTextBlock.Visibility = Visibility.Visible;
-        }
-
         if (!string.IsNullOrWhiteSpace(_card.Explanation))
         {
-            ExplanationTextBlock.Text = _card.Explanation;
+            ExplanationTextBlock.LinkifiedText = _card.Explanation;
             ExplanationTextBlock.Visibility = Visibility.Visible;
         }
+        else
+        {
+            ExplanationTextBlock.LinkifiedText = string.Empty;
+            ExplanationTextBlock.Visibility = Visibility.Collapsed;
+        }
 
+        ExplanationTextBlock.Margin = new Thickness(0, 8, 0, 0);
+        QcmPanel.Visibility = Visibility.Collapsed;
+        QcmSelfAssessmentTextBlock.Visibility = Visibility.Collapsed;
         if (_card.Type == CardType.Qcm)
         {
-            BuildQcmChoices();
+            BuildQcmChoices(selectedChoices);
+        }
+
+        AnswerPanel.Visibility = _isAnswerRevealed ? Visibility.Visible : Visibility.Collapsed;
+        if (_isAnswerRevealed && _card.Type == CardType.Qcm)
+        {
+            RevealQcmChoices();
         }
     }
 
@@ -88,7 +126,7 @@ public partial class ReviewPromptWindow : Window
         System.Windows.Controls.Primitives.ToggleButton Selector,
         TextBlock StatusText);
 
-    private void BuildQcmChoices()
+    private void BuildQcmChoices(IReadOnlySet<string>? selectedChoices = null)
     {
         var language = UiResources.CurrentLanguage;
         var isMultiple = CardChoices.HasMultipleCorrectAnswers(_card.Choices);
@@ -108,6 +146,7 @@ public partial class ReviewPromptWindow : Window
                 ? new CheckBox { Content = label }
                 : new RadioButton { Content = label, GroupName = groupName };
             selector.VerticalContentAlignment = VerticalAlignment.Center;
+            selector.IsChecked = selectedChoices?.Contains(choice.Text) == true;
             AutomationProperties.SetName(selector, choice.Text);
 
             var status = new TextBlock
@@ -261,7 +300,7 @@ public partial class ReviewPromptWindow : Window
         try
         {
             _reviewEvent = _localStore.StartReview(_card.Id, DateTimeOffset.UtcNow);
-            UpdateReviewDelayLabels(_reviewEvent.LevelBefore);
+            UpdateReviewLevelLabels(_reviewEvent.LevelBefore);
         }
         catch (LocalStorageException exception)
         {
@@ -272,8 +311,10 @@ public partial class ReviewPromptWindow : Window
 
     private void RevealAnswer_Click(object sender, RoutedEventArgs e)
     {
+        _isAnswerRevealed = true;
         AnswerPanel.Visibility = Visibility.Visible;
         ReviewActionsPanel.Visibility = Visibility.Visible;
+        EditCardButton.Visibility = Visibility.Visible;
         RevealAnswerButton.Visibility = Visibility.Collapsed;
         if (_card.Type == CardType.Qcm)
         {
@@ -281,33 +322,65 @@ public partial class ReviewPromptWindow : Window
         }
     }
 
-    private void UpdateReviewDelayLabels(int currentLevel)
+    private void EditCard_Click(object sender, RoutedEventArgs e)
     {
-        AgainDelayTextBlock.Text = FormatReviewDelay(
-            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Again));
-        HardDelayTextBlock.Text = FormatReviewDelay(
-            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Hard));
-        GoodDelayTextBlock.Text = FormatReviewDelay(
-            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Good));
-        EasyDelayTextBlock.Text = FormatReviewDelay(
-            ReviewScheduler.GetNextReviewDelay(currentLevel, ReviewOutcome.Easy));
+        var editor = new CardEditorWindow(_card, UiResources.CurrentLanguage)
+        {
+            Owner = this
+        };
+        if (editor.ShowDialog() != true || editor.EditedContent is not { } content)
+        {
+            return;
+        }
+
+        try
+        {
+            if (!_localStore.UpdateCard(_card.Id, content, editor.EditedReviewLevel))
+            {
+                MessageBox.Show(
+                    this,
+                    UiText.Get("ReviewCardMissing", UiResources.CurrentLanguage),
+                    UiText.Get("CardEditorInvalidTitle", UiResources.CurrentLanguage),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                CloseAfterCardDeletion();
+                return;
+            }
+
+            _card = _card with
+            {
+                Question = content.Question,
+                Answer = content.Answer,
+                Explanation = content.Explanation,
+                Language = content.Language,
+                Tags = content.Tags,
+                Type = content.Type,
+                Choices = content.Choices,
+                ImageData = content.ImageData,
+                AnswerImageData = content.AnswerImageData,
+                ReviewLevel = editor.EditedReviewLevel
+            };
+            RefreshCardContent();
+            UpdateReviewLevelLabels(editor.EditedReviewLevel);
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowStorageError("CardNotSaved", exception);
+        }
     }
 
-    private string FormatReviewDelay(TimeSpan delay)
+    private void UpdateReviewLevelLabels(int currentLevel)
     {
-        var language = UiResources.CurrentLanguage;
-        if (delay.TotalMinutes < 60)
-        {
-            return UiText.Format("ReviewDelayMinutes", language, (int)delay.TotalMinutes);
-        }
+        AgainLevelTextBlock.Text = FormatReviewLevel(currentLevel, ReviewOutcome.Again);
+        HardLevelTextBlock.Text = FormatReviewLevel(currentLevel, ReviewOutcome.Hard);
+        GoodLevelTextBlock.Text = FormatReviewLevel(currentLevel, ReviewOutcome.Good);
+        EasyLevelTextBlock.Text = FormatReviewLevel(currentLevel, ReviewOutcome.Easy);
+    }
 
-        if (delay.TotalHours < 24)
-        {
-            return UiText.Format("ReviewDelayHours", language, (int)delay.TotalHours);
-        }
-
-        var days = (int)delay.TotalDays;
-        return UiText.Format(days == 1 ? "ReviewDelayDay" : "ReviewDelayDays", language, days);
+    private string FormatReviewLevel(int currentLevel, ReviewOutcome outcome)
+    {
+        var nextLevel = ReviewScheduler.CalculateNextLevel(currentLevel, outcome);
+        return UiText.Format("ReviewLevelChange", UiResources.CurrentLanguage, currentLevel, nextLevel);
     }
 
     private void Again_Click(object sender, RoutedEventArgs e)

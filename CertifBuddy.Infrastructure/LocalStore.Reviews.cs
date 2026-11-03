@@ -53,16 +53,19 @@ public sealed partial class LocalStore
             return null;
         }
 
+        var percentages = GetSettings().ReviewPackagePercentages;
+        // Other callers may inspect packages outside the configured review selection.
         return InConnection(connection =>
         {
             var reviewStates = new List<CardReviewState>();
+            var packageIdsByCardId = new Dictionary<string, string>(StringComparer.Ordinal);
             using (var command = connection.CreateCommand())
             {
                 var packageParameters = ids
                     .Select((_, index) => $"$package_id_{index}")
                     .ToArray();
                 command.CommandText = """
-                    SELECT state.card_id, state.level, state.due_at, state.last_reviewed_at
+                    SELECT state.card_id, state.level, state.due_at, state.last_reviewed_at, cards.package_id
                     FROM card_review_state AS state
                     INNER JOIN cards ON cards.id = state.card_id
                     WHERE cards.package_id IN (
@@ -78,14 +81,28 @@ public sealed partial class LocalStore
                 while (reader.Read())
                 {
                     reviewStates.Add(ReadReviewState(reader));
+                    packageIdsByCardId.Add(reader.GetString(0), reader.GetString(4));
                 }
+            }
+
+            if (percentages is not null && ids.All(percentages.ContainsKey))
+            {
+                return ReviewScheduler.SelectNextCardByPackageFrequency(
+                    reviewStates,
+                    now,
+                    packageIdsByCardId,
+                    percentages,
+                    Random.Shared.NextDouble(),
+                    lastCardId,
+                    excludedCardIds)?.CardId;
             }
 
             return ReviewScheduler.SelectNextCard(
                 reviewStates,
                 now,
                 lastCardId,
-                excludedCardIds)?.CardId;
+                excludedCardIds,
+                packageIdsByCardId)?.CardId;
         });
     }
 

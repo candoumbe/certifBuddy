@@ -3,6 +3,7 @@
         Icon="pack://application:,,,/CertifBuddy.Desktop;component/Assets/app.ico"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:CertifBuddy.Desktop"
         Title="{DynamicResource ReviewWindowTitle}"
         Width="412"
         MaxHeight="620"
@@ -167,12 +168,12 @@
                                            Text="{DynamicResource AnswerImageCouldNotBeLoaded}"
                                            TextWrapping="Wrap"
                                            Visibility="Collapsed" />
-                                <TextBlock x:Name="ExplanationTextBlock"
-                                           Margin="0,8,0,0"
-                                           Style="{StaticResource SecondaryTextStyle}"
-                                           FontSize="13"
-                                           TextWrapping="Wrap"
-                                           Visibility="Collapsed" />
+                                <controls:LinkifiedTextBlock x:Name="ExplanationTextBlock"
+                                                             Margin="0,8,0,0"
+                                                             Style="{StaticResource SecondaryTextStyle}"
+                                                             FontSize="13"
+                                                             TextWrapping="Wrap"
+                                                             Visibility="Collapsed" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -184,54 +185,61 @@
                             Style="{StaticResource ReviewRevealButtonStyle}"
                             Content="{DynamicResource RevealAnswerButton}"
                             Click="RevealAnswer_Click" />
+                    <Button x:Name="EditCardButton"
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ReviewNeutralButtonStyle}"
+                            Content="{DynamicResource EditCard}"
+                            Click="EditCard_Click"
+                            Visibility="Collapsed" />
                     <UniformGrid x:Name="ReviewActionsPanel"
                                  Columns="4"
-                               Margin="0,4,0,0"
-                               Visibility="Collapsed">
-                        <Button x:Name="AgainButton"
-                                Margin="0,6,6,0"
-                                Style="{StaticResource ReviewAgainButtonStyle}"
-                                Click="Again_Click">
-                            <StackPanel>
-                                <TextBlock Text="{DynamicResource ReviewAgain}" />
-                                <TextBlock x:Name="AgainDelayTextBlock"
-                                           FontSize="11"
-                                           FontWeight="Normal" />
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="HardButton"
-                                Margin="0,6,6,0"
-                                Style="{StaticResource ReviewHardButtonStyle}"
-                                Click="Hard_Click">
-                            <StackPanel>
-                                <TextBlock Text="{DynamicResource ReviewHard}" />
-                                <TextBlock x:Name="HardDelayTextBlock"
-                                           FontSize="11"
-                                           FontWeight="Normal" />
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="GoodButton"
-                                Margin="0,6,6,0"
-                                Style="{StaticResource ReviewGoodButtonStyle}"
-                                Click="Good_Click">
-                            <StackPanel>
-                                <TextBlock Text="{DynamicResource ReviewGood}" />
-                                <TextBlock x:Name="GoodDelayTextBlock"
-                                           FontSize="11"
-                                           FontWeight="Normal" />
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="EasyButton"
-                                Margin="0,6,0,0"
-                                Style="{StaticResource ReviewEasyButtonStyle}"
-                                Click="Easy_Click">
-                            <StackPanel>
-                                <TextBlock Text="{DynamicResource ReviewEasy}" />
-                                <TextBlock x:Name="EasyDelayTextBlock"
-                                           FontSize="11"
-                                           FontWeight="Normal" />
-                            </StackPanel>
-                        </Button>
+                                 Margin="0,4,0,0"
+                                 Visibility="Collapsed">
+                        <StackPanel>
+                            <Button x:Name="AgainButton"
+                                    Margin="0,6,6,0"
+                                    Style="{StaticResource ReviewAgainButtonStyle}"
+                                    Content="{DynamicResource ReviewAgain}"
+                                    Click="Again_Click" />
+                            <TextBlock x:Name="AgainLevelTextBlock"
+                                       Margin="0,4,6,0"
+                                       HorizontalAlignment="Center"
+                                       Style="{StaticResource CaptionTextStyle}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <Button x:Name="HardButton"
+                                    Margin="0,6,6,0"
+                                    Style="{StaticResource ReviewHardButtonStyle}"
+                                    Content="{DynamicResource ReviewHard}"
+                                    Click="Hard_Click" />
+                            <TextBlock x:Name="HardLevelTextBlock"
+                                       Margin="0,4,6,0"
+                                       HorizontalAlignment="Center"
+                                       Style="{StaticResource CaptionTextStyle}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <Button x:Name="GoodButton"
+                                    Margin="0,6,6,0"
+                                    Style="{StaticResource ReviewGoodButtonStyle}"
+                                    Content="{DynamicResource ReviewGood}"
+                                    Click="Good_Click" />
+                            <TextBlock x:Name="GoodLevelTextBlock"
+                                       Margin="0,4,6,0"
+                                       HorizontalAlignment="Center"
+                                       Style="{StaticResource CaptionTextStyle}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <Button x:Name="EasyButton"
+                                    Margin="0,6,0,0"
+                                    Style="{StaticResource ReviewEasyButtonStyle}"
+                                    Content="{DynamicResource ReviewEasy}"
+                                    Click="Easy_Click" />
+                            <TextBlock x:Name="EasyLevelTextBlock"
+                                       Margin="0,4,0,0"
+                                       HorizontalAlignment="Center"
+                                       Style="{StaticResource CaptionTextStyle}" />
+                        </StackPanel>
                     </UniformGrid>
                 </StackPanel>
 

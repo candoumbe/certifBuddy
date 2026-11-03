@@ -13,6 +13,41 @@
 
 ## 1. Résultat attendu
 
+### Évolution du 03/11/2026 — fréquence des paquets
+
+- Dans la gestion des paquets, dès que plusieurs paquets sont sélectionnés, le bouton **Fréquence des paquets**
+  permet de régler un pourcentage entier par paquet avec un curseur ou un champ numérique synchronisés :
+  minimum 1 %, total automatiquement maintenu à 100 %. Modifier un paquet ajuste d'abord le premier ;
+  modifier le premier ajuste d'abord le deuxième. Si ce paquet atteint sa borne, les suivants absorbent
+  le reste dans l'ordre d'affichage, sans modifier le paquet manipulé. Le maximum par paquet est
+  `101 - nombre de paquets`, afin de réserver au moins 1 % à chacun des autres.
+  La sélection est limitée à 100 paquets. Une saisie invalide ne modifie pas les réglages enregistrés ;
+  annuler ferme l'éditeur sans changement.
+- Après enregistrement, le paquet est tiré au sort selon cette répartition avant de choisir sa question
+  de plus faible niveau. Les règles de départage dans le paquet restent inchangées.
+  La proportion est une cible sur la durée, pas un quota garanti dans chaque série.
+- Les questions déjà présentées dans la série restent exclues ; les paquets sans question restante
+  sont temporairement ignorés et leurs parts redistribuées proportionnellement aux paquets disponibles.
+- La répartition est conservée après redémarrage. Ajouter ou retirer un paquet sélectionné,
+  y compris par suppression, réinitialise une répartition déjà configurée à des parts aussi égales
+  que possible, avec arrondi entier totalisant 100 %. Renommer un paquet ne change pas sa fréquence.
+- Sans répartition enregistrée, le comportement précédent (priorité globale aux niveaux et rotation)
+  est conservé. L'éditeur propose initialement des parts égales sans les enregistrer avant confirmation.
+
+### Évolution du 02/11/2026 — priorité aux niveaux
+
+- Toutes les questions des paquets sélectionnés sont disponibles, même avant leur échéance individuelle.
+- Le niveau le plus bas est prioritaire. À niveau égal, les paquets alternent en rotation dans
+  l'ordre ordinal de leurs identifiants ; les paquets sans question restante à ce niveau sont sautés.
+  La rotation reprend après le paquet de la dernière question présentée, y compris au changement de niveau.
+- Dans un même paquet et niveau, l'échéance la plus ancienne puis l'identifiant ordinal départagent les cartes.
+  La dernière carte est évitée seulement si une autre carte du paquet et du niveau retenus est disponible.
+- Une série ne présente toujours chaque question qu'une fois. La cadence globale et les horaires restent inchangés.
+- Sous chaque bouton d'autoévaluation, afficher le niveau actuel et le niveau obtenu : « Niv. 3 → 0 »,
+  « Niv. 3 → 3 », « Niv. 3 → 4 », « Niv. 3 → 5 ». Le niveau a pour seule borne inférieure 0.
+  Ces indications remplacent les délais sous les notes ; les échéances restent enregistrées pour les statistiques.
+- Ces règles remplacent les anciennes règles d'admissibilité et de priorité par échéance ci-dessous.
+
 Lorsque l’utilisateur active l’assistant pour un paquet et n’est pas en pause, un compagnon animé, flottant et sans
 cadre classique se déplace dans la zone de travail de l’écran et présente les questions admissibles dans une bulle
 attachée au compagnon. L’utilisateur peut révéler la réponse et indiquer le résultat de sa révision.
@@ -108,11 +143,11 @@ calendrier individuel de répétition espacée.
   l’échéance ; « Passer » enregistre uniquement un passage et ne modifie pas l’échéance.
   `[Validated — choix du porteur]`
 - Règle de répétition retenue, simple et transparente, sans revendication de conformité à FSRS ou SM-2 : chaque carte a
-  un niveau de progression 0..5 ; une carte nouvelle commence au niveau 0. « À revoir » remet la carte au niveau 0 et la
-  rend admissible 2 minutes après l’évaluation ; « Difficile » conserve son niveau et la rend admissible 8 minutes après
-  l’évaluation. « Correct » avance d’un niveau et « Facile » de deux niveaux, sans dépasser le niveau 5. Les niveaux 1 à
-  5 correspondent respectivement à 1 heure, 4 heures, 1 jour, 3 jours et 7 jours après l’évaluation. Un jour = 24
-  heures. `[Validated — choix du porteur]`
+  un niveau de progression supérieur ou égal à 0 ; une carte nouvelle commence au niveau 0. « À revoir » remet la carte
+  au niveau 0 et la rend admissible 2 minutes après l’évaluation ; « Difficile » conserve son niveau et la rend
+  admissible 8 minutes après l’évaluation. « Correct » avance d’un niveau et « Facile » de deux niveaux, sans plafond.
+  Les niveaux 1 à 4 correspondent respectivement à 1 heure, 4 heures, 1 jour et 3 jours ; le niveau 5 et les suivants
+  correspondent à 7 jours après l’évaluation. Un jour = 24 heures. `[Validated — choix du porteur]`
 - Une carte passée n’est pas notée comme erreur et sa prochaine échéance demeure inchangée ; elle pourra être choisie de
   nouveau après les autres cartes admissibles.
 - À la première activation manuelle de l’assistant pendant une session active, la première carte admissible est
@@ -135,7 +170,7 @@ calendrier individuel de répétition espacée.
 |--------|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----:|------------------------------------------------------------------|
 | AST-01 | Fonctionnel     | L’utilisateur sélectionne un paquet non vide, règle l’intervalle en minutes entières (au moins 1, sans maximum métier depuis le 2026-10-26 ; 10 par défaut) et active l’assistant ; les réglages persistent après redémarrage.                                                                                                                                                                                       |   3   | `[Validated — choix du porteur]`                                 |
 | AST-02 | Fonctionnel     | Une carte non vue ou arrivée à échéance du paquet actif est affichée si et seulement si elle est admissible et que le délai global depuis la finalisation précédente est écoulé ; une carte future n’est jamais affichée avant son échéance. La première question après activation manuelle est immédiate. La réponse reste cachée jusqu’à action explicite. |   3   | `[Validated — règles du porteur]`                                |
-| AST-03 | Fonctionnel     | « À revoir » remet le niveau à 0 et fixe l’échéance à +2 min ; « Difficile » conserve le niveau et fixe l’échéance à +8 min ; « Correct » avance d’un niveau et « Facile » de deux, selon les intervalles du §3, plafonnés au niveau 5 ; « Passer » ne modifie ni niveau ni échéance. Une seule action finale est enregistrée par sollicitation.             |   3   | `[Validated — choix du porteur]`                                 |
+| AST-03 | Fonctionnel     | « À revoir » remet le niveau à 0 et fixe l’échéance à +2 min ; « Difficile » conserve le niveau et fixe l’échéance à +8 min ; « Correct » avance d’un niveau et « Facile » de deux, sans plafond, selon les intervalles du §3 (7 jours à partir du niveau 5) ; « Passer » ne modifie ni niveau ni échéance. Une seule action finale est enregistrée par sollicitation. |   3   | `[Validated — choix du porteur]`                                 |
 | AST-04 | Négatif         | Pause, assistant désactivé, application fermée, paquet absent ou vide entraînent zéro nouvelle fenêtre de question.                                                                                                                                                                                                                                          |   3   | `[Assumed: verify]`                                              |
 | AST-05 | Négatif         | Après lancement manuel avec préférence activée, veille, verrouillage ou reprise de pause, aucune sollicitation manquée n’est rattrapée ; la prochaine question survient au plus tôt après un intervalle global complet depuis le lancement/reprise.                                                                                                          |   3   | `[Validated — choix du porteur et réponse Q-4]`                  |
 | AST-06 | Non fonctionnel | La fenêtre ne prend pas le focus clavier à une autre application lors de son affichage.                                                                                                                                                                                                                                                                      |   3   | `[Assumed: verify — comportement à vérifier sur le poste cible]` |

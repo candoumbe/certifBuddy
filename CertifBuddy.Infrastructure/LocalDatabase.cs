@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 17;
+    public const int CurrentSchemaVersion = 19;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -200,6 +200,20 @@ public sealed class LocalDatabase
                         ApplyAnswerImagesMigration(connection, transaction);
                         version = 17;
                         break;
+                    case 17:
+                        using (var frequencyCommand = connection.CreateCommand())
+                        {
+                            frequencyCommand.Transaction = transaction;
+                            frequencyCommand.CommandText =
+                                "ALTER TABLE app_settings ADD COLUMN review_package_percentages TEXT;";
+                            frequencyCommand.ExecuteNonQuery();
+                        }
+                        version = 18;
+                        break;
+                    case 18:
+                        ApplyUnboundedReviewLevelsMigration(connection, transaction);
+                        version = 19;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -393,6 +407,63 @@ public sealed class LocalDatabase
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = "ALTER TABLE cards ADD COLUMN answer_image_data BLOB;";
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyUnboundedReviewLevelsMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            ALTER TABLE card_review_state RENAME TO card_review_state_before_unbounded_levels;
+            CREATE TABLE card_review_state (
+                card_id TEXT PRIMARY KEY NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                level INTEGER NOT NULL CHECK (level >= 0),
+                due_at TEXT NOT NULL,
+                last_reviewed_at TEXT
+            );
+            INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
+            SELECT card_id, level, due_at, last_reviewed_at
+            FROM card_review_state_before_unbounded_levels;
+            DROP TABLE card_review_state_before_unbounded_levels;
+            CREATE INDEX ix_card_review_state_due_at ON card_review_state(due_at);
+
+            ALTER TABLE review_events RENAME TO review_events_before_unbounded_levels;
+            CREATE TABLE review_events (
+                id TEXT PRIMARY KEY NOT NULL,
+                card_id TEXT NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+                shown_at TEXT NOT NULL,
+                answered_at TEXT,
+                outcome TEXT CHECK (
+                    outcome IS NULL OR outcome IN (
+                        'again', 'hard', 'good', 'easy', 'passed', 'no_result'
+                    )
+                ),
+                level_before INTEGER NOT NULL CHECK (level_before >= 0),
+                level_after INTEGER CHECK (level_after >= 0),
+                due_at_before TEXT NOT NULL,
+                due_at_after TEXT,
+                CHECK (
+                    (outcome IS NULL AND answered_at IS NULL
+                        AND level_after IS NULL AND due_at_after IS NULL)
+                    OR
+                    (outcome IS NOT NULL AND answered_at IS NOT NULL
+                        AND level_after IS NOT NULL AND due_at_after IS NOT NULL)
+                )
+            );
+            INSERT INTO review_events (
+                id, card_id, shown_at, answered_at, outcome, level_before, level_after,
+                due_at_before, due_at_after
+            )
+            SELECT
+                id, card_id, shown_at, answered_at, outcome, level_before, level_after,
+                due_at_before, due_at_after
+            FROM review_events_before_unbounded_levels;
+            DROP TABLE review_events_before_unbounded_levels;
+            CREATE INDEX ix_review_events_card_shown ON review_events(card_id, shown_at);
+            """;
         command.ExecuteNonQuery();
     }
 

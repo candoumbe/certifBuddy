@@ -500,6 +500,13 @@
                                 Click="SelectedPackagesFilter_Click" />
                     </Grid>
                     <StackPanel Grid.Row="2">
+                        <Button x:Name="PackageFrequenciesButton"
+                                Content="{DynamicResource PackageFrequencies}"
+                                ToolTip="{DynamicResource PackageFrequencyHelp}"
+                                HorizontalAlignment="Left" Margin="0,0,0,12"
+                                Visibility="Collapsed"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="PackageFrequencies_Click" />
                         <ScrollViewer MaxHeight="112"
                                       VerticalScrollBarVisibility="Auto"
                                       HorizontalScrollBarVisibility="Disabled">
@@ -882,6 +889,7 @@
                                                       Fill="{Binding Fill}"
                                                       Stroke="{DynamicResource SurfaceBrush}"
                                                       StrokeThickness="1.5"
+                                                      ToolTip="{Binding AccessibleDescription}"
                                                       AutomationProperties.Name="{Binding AccessibleDescription}" />
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -928,6 +936,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Margin="0,0,0,14"
+                                                    ToolTip="{Binding AccessibleText}"
                                                     AutomationProperties.Name="{Binding AccessibleText}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
@@ -983,6 +992,45 @@
                                     GridBrush="{DynamicResource MagellanChartGridBrush}"
                                     LabelBrush="{DynamicResource SecondaryTextBrush}"
                                     AutomationProperties.Name="{DynamicResource StatisticsTimelineHeading}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource StatisticsLevelTimelineHeading}"
+                                       Style="{StaticResource SectionHeadingTextStyle}" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Text="{DynamicResource StatisticsLevelTimelineDescription}"
+                                       TextWrapping="Wrap"
+                                       Style="{StaticResource CaptionTextStyle}" />
+                            <TextBlock x:Name="StatisticsLevelTimelineEmptyState"
+                                       Margin="0,10,0,0"
+                                       Text="{DynamicResource StatisticsCardDistributionNoCards}"
+                                       Style="{StaticResource SecondaryTextStyle}"
+                                       Visibility="Collapsed" />
+                            <StackPanel x:Name="StatisticsLevelTimelineChart" Visibility="Collapsed">
+                                <controls:StatisticsTimelineLineChart
+                                    x:Name="StatisticsLevelTimelineLineChart"
+                                    Margin="0,10,0,0"
+                                    HorizontalAlignment="Stretch"
+                                    GridBrush="{DynamicResource MagellanChartGridBrush}"
+                                    LabelBrush="{DynamicResource SecondaryTextBrush}"
+                                    AutomationProperties.Name="{DynamicResource StatisticsLevelTimelineHeading}" />
+                                <ItemsControl x:Name="StatisticsLevelTimelineLegend" Margin="0,10,0,0">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                                                <Border Width="12" Height="12" Margin="0,0,6,0"
+                                                        Background="{Binding Fill}" CornerRadius="3" />
+                                                <TextBlock Text="{Binding Label}"
+                                                           Style="{StaticResource CaptionTextStyle}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
                             </StackPanel>
                         </StackPanel>
                     </Border>

@@ -13,8 +13,10 @@ public sealed partial class LocalStore
             using (var command = connection.CreateCommand())
             {
                 command.CommandText = """
-                    SELECT id, package_id, position, question, answer, explanation, language, created_at, type, image_data, answer_image_data
+                    SELECT cards.id, package_id, position, question, answer, explanation, language, created_at, type, image_data, answer_image_data,
+                           state.level
                     FROM cards
+                    INNER JOIN card_review_state AS state ON state.card_id = cards.id
                     WHERE package_id = $package_id
                     ORDER BY position;
                     """;
@@ -35,7 +37,8 @@ public sealed partial class LocalStore
                     {
                         Type = ParseCardType(reader.GetString(8)),
                         ImageData = reader.IsDBNull(9) ? null : (byte[])reader[9],
-                        AnswerImageData = reader.IsDBNull(10) ? null : (byte[])reader[10]
+                        AnswerImageData = reader.IsDBNull(10) ? null : (byte[])reader[10],
+                        ReviewLevel = reader.GetInt32(11)
                     });
                 }
             }
@@ -201,9 +204,18 @@ public sealed partial class LocalStore
         });
     }
 
-    public bool UpdateCard(string cardId, CardContent content)
+    /// <summary>Updates card content and optionally its review level in one transaction.</summary>
+    /// <param name="cardId">The identifier of the card to update.</param>
+    /// <param name="content">The new card content.</param>
+    /// <param name="reviewLevel">A non-negative level, or null to preserve it. Review dates and history are preserved.</param>
+    /// <returns>False if the card no longer exists; otherwise true.</returns>
+    public bool UpdateCard(string cardId, CardContent content, int? reviewLevel = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(cardId);
+        if (reviewLevel < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(reviewLevel));
+        }
         var normalizedContent = CardContentValidator.ValidateAndNormalize(content);
 
         return InConnection(connection =>
@@ -234,6 +246,20 @@ public sealed partial class LocalStore
                 {
                     transaction.Commit();
                     return false;
+                }
+
+                if (reviewLevel is { } level)
+                {
+                    var stateUpdated = Execute(connection, transaction, """
+                        UPDATE card_review_state SET level = $level WHERE card_id = $card_id;
+                        """,
+                        ("$level", level),
+                        ("$card_id", cardId));
+                    if (stateUpdated != 1)
+                    {
+                        throw new InvalidOperationException(
+                            $"La carte « {cardId} » n’a pas d’état de révision.");
+                    }
                 }
 
                 Execute(

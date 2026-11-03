@@ -17,8 +17,13 @@ internal sealed record StatisticsPieChartData(
     {
         ArgumentNullException.ThrowIfNull(distribution);
         scheme ??= MagellanTheme.Current;
-        Brush[] sliceBrushes = [scheme.ChartUnseenBrush, scheme.WarningBrush, scheme.SuccessBrush];
-        if (distribution.Unseen < 0 || distribution.Due < 0 || distribution.Learned < 0)
+        var sliceBrushes = CategoryBrushes(scheme);
+        int[] counts =
+        [
+            distribution.Unseen, distribution.Level0, distribution.Level1, distribution.Level2,
+            distribution.Level3, distribution.Level4, distribution.Level5OrAbove
+        ];
+        if (counts.Any(count => count < 0))
         {
             throw new InvalidDataException("Un nombre de cartes ne peut pas être négatif.");
         }
@@ -29,36 +34,45 @@ internal sealed record StatisticsPieChartData(
             "en" => CultureInfo.GetCultureInfo("en-US"),
             _ => throw new ArgumentOutOfRangeException(nameof(language))
         };
-        var categories = new[]
-        {
-            (LabelKey: "StatisticsUnseenCards", Count: distribution.Unseen),
-            (LabelKey: "StatisticsDueCards", Count: distribution.Due),
-            (LabelKey: "StatisticsLearnedCards", Count: distribution.Learned)
-        };
         var slices = new List<StatisticsPieSlice>();
         var startAngle = -90d;
-        foreach (var (category, index) in categories.Select((value, index) => (value, index)))
+        for (var index = 0; index < counts.Length; index++)
         {
-            if (category.Count == 0)
+            var categoryCount = counts[index];
+            if (categoryCount == 0)
             {
                 continue;
             }
 
-            var sweepAngle = category.Count / (double)distribution.Total * 360;
-            var label = UiText.Get(category.LabelKey, language);
-            var count = category.Count.ToString("N0", culture);
+            var sweepAngle = categoryCount / (double)distribution.Total * 360;
+            var label = index == 0
+                ? UiText.Get("StatisticsUnseenCards", language)
+                : UiText.Format(
+                    "StatisticsCardLevel",
+                    language,
+                    index == counts.Length - 1 ? "5+" : (index - 1).ToString(CultureInfo.InvariantCulture));
+            var count = categoryCount.ToString("N0", culture);
+            var percentage = (categoryCount * 100m / distribution.Total).ToString("0.#", culture)
+                + (language == "fr" ? " %" : "%");
             var geometry = CreateWedge(startAngle, sweepAngle);
             slices.Add(new StatisticsPieSlice(
                 label,
-                category.Count,
+                categoryCount,
                 sliceBrushes[index],
                 geometry,
-                $"{label}: {count}"));
+                $"{label}: {count} ({percentage})"));
             startAngle += sweepAngle;
         }
 
         return new StatisticsPieChartData(slices, distribution.Total);
     }
+
+    internal static IReadOnlyList<Brush> CategoryBrushes(MagellanColorScheme scheme) =>
+    [
+        scheme.ChartUnseenBrush, scheme.ErrorBrush, scheme.WarningBrush,
+        scheme.ResourceBrushes["AccentHoverBrush"], scheme.InfoBrush,
+        scheme.ResourceBrushes["AccentBrush"], scheme.SuccessBrush
+    ];
 
     private static Geometry CreateWedge(double startAngle, double sweepAngle)
     {

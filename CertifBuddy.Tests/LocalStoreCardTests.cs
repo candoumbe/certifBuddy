@@ -7,6 +7,66 @@ namespace CertifBuddy.Tests;
 public sealed class LocalStoreCardTests : LocalStoreTestBase
 {
     [TestMethod]
+    [DataRow(0)]
+    [DataRow(3)]
+    [DataRow(5)]
+    [DataRow(12)]
+    public void UpdateCard_ReviewLevel_PersistsWithoutChangingScheduleOrHistory(int level)
+    {
+        var (package, cards) = CreatePackageData(1);
+        Store.CreatePackage(package, cards, package.CreatedAt);
+        var review = Store.StartReview(cards[0].Id, Utc(2026, 10, 20, 10));
+        Store.CompleteReview(review.Id, Utc(2026, 10, 20, 10, 5), ReviewOutcome.Good);
+        var originalState = Store.GetReviewState(cards[0].Id)!;
+        var originalEvents = Store.GetReviewEvents(package.Id).ToArray();
+
+        Assert.IsTrue(Store.UpdateCard(cards[0].Id,
+            new CardContent("Edited question", "Edited answer", null, null, []), level));
+
+        var reopened = new LocalStore(new LocalDatabase(DatabaseFilePath));
+        Assert.AreEqual(originalState with { Level = level }, reopened.GetReviewState(cards[0].Id));
+        Assert.AreEqual(level, reopened.GetCards(package.Id).Single().ReviewLevel);
+        Assert.AreEqual("Edited answer", reopened.GetCards(package.Id).Single().Answer);
+        CollectionAssert.AreEqual(originalEvents, reopened.GetReviewEvents(package.Id).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow(-1)]
+    public void UpdateCard_InvalidReviewLevel_RejectsWithoutChangingContent(int level)
+    {
+        var (package, cards) = CreatePackageData(1);
+        Store.CreatePackage(package, cards, package.CreatedAt);
+        var exception = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
+            Store.UpdateCard(cards[0].Id,
+                new CardContent("Rejected", "Rejected", null, null, []), level));
+
+        Assert.AreEqual("reviewLevel", exception.ParamName);
+        Assert.AreEqual(cards[0].Question, Store.GetCards(package.Id).Single().Question);
+        Assert.AreEqual(0, Store.GetReviewState(cards[0].Id)!.Level);
+    }
+
+    [TestMethod]
+    public void UpdateCard_ReviewLevelStorageFailure_RollsBackContentAndLevel()
+    {
+        var (package, cards) = CreatePackageData(1);
+        Store.CreatePackage(package, cards, package.CreatedAt);
+        ExecuteSql("""
+            CREATE TRIGGER reject_review_level
+            BEFORE UPDATE OF level ON card_review_state
+            BEGIN
+                SELECT RAISE(ABORT, 'level rejected');
+            END;
+            """);
+
+        Assert.ThrowsExactly<LocalStorageException>(() => Store.UpdateCard(cards[0].Id,
+            new CardContent("Rejected", "Rejected", null, null, []), 5));
+
+        Assert.AreEqual(cards[0].Question, Store.GetCards(package.Id).Single().Question);
+        Assert.AreEqual(0, Store.GetReviewState(cards[0].Id)!.Level);
+        Assert.AreEqual(package.UpdatedAt, Store.GetPackage(package.Id)!.UpdatedAt);
+    }
+
+    [TestMethod]
     public void CreateCard_PersistsCardWithInitialReviewState()
     {
         var (package, cards) = CreatePackageData(cardCount: 1);
