@@ -9,13 +9,19 @@ public sealed partial class LocalStore
     public void CreatePackage(
         PackageRecord package,
         IReadOnlyCollection<CardRecord> cards,
-        DateTimeOffset importedAt)
+        DateTimeOffset importedAt,
+        string? librarySource = null)
     {
         ArgumentNullException.ThrowIfNull(package);
         ArgumentNullException.ThrowIfNull(cards);
+        if (librarySource is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(librarySource);
+        }
+
         var records = new PackageImportRecords(package, cards.ToArray(), importedAt);
         ValidatePackage(package, records.Cards, nameof(package), nameof(cards));
-        CreatePackagesCore([records]);
+        CreatePackagesCore([records], librarySource);
     }
 
     public void CreatePackages(IReadOnlyCollection<PackageImportRecords> packages)
@@ -84,7 +90,9 @@ public sealed partial class LocalStore
         }
     }
 
-    private void CreatePackagesCore(IReadOnlyCollection<PackageImportRecords> packages)
+    private void CreatePackagesCore(
+        IReadOnlyCollection<PackageImportRecords> packages,
+        string? librarySource = null)
     {
         InConnection(connection =>
         {
@@ -93,7 +101,7 @@ public sealed partial class LocalStore
             {
                 foreach (var records in packages)
                 {
-                    InsertPackage(connection, transaction, records);
+                    InsertPackage(connection, transaction, records, librarySource);
                 }
 
                 transaction.Commit();
@@ -111,17 +119,19 @@ public sealed partial class LocalStore
     private static void InsertPackage(
         SqliteConnection connection,
         SqliteTransaction transaction,
-        PackageImportRecords records)
+        PackageImportRecords records,
+        string? librarySource)
     {
         var package = records.Package;
         Execute(connection, transaction, """
-            INSERT INTO packages (id, name, created_at, updated_at)
-            VALUES ($id, $name, $created_at, $updated_at);
+            INSERT INTO packages (id, name, created_at, updated_at, library_source)
+            VALUES ($id, $name, $created_at, $updated_at, $library_source);
             """,
             ("$id", package.Id),
             ("$name", package.Name),
             ("$created_at", FormatDate(package.CreatedAt)),
-            ("$updated_at", FormatDate(package.UpdatedAt)));
+            ("$updated_at", FormatDate(package.UpdatedAt)),
+            ("$library_source", librarySource));
 
         foreach (var card in records.Cards)
         {

@@ -361,9 +361,12 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             }
 
             VerifyCompanionMovement_RefreshesMonitorBeforePlacingQuestion(first.Cards[0]);
+            VerifyReviewPromptTail_TracksCompanionAtScreenEdgesAndAfterResizing(first.Cards[0]);
+            VerifyAvatarSizeSliders_ApplyIndependentlyAndRestoreSavedSizes();
             VerifyOptionsAndTeamsBehavior();
             VerifyTrayIconBehavior();
             VerifyPackageFrequencies_ValidatesSavesCancelsAndRebalancesSelection();
+            VerifyLibrary_ViewsCardsDownloadsPackagesAndTracksDownloadedEntries();
         }
         finally
         {

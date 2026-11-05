@@ -34,6 +34,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             {
                 "ix_card_review_state_due_at",
                 "ix_cards_package_position",
+                "ix_packages_library_source",
                 "ix_review_events_card_shown"
             },
             QueryStrings("""
@@ -45,13 +46,13 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Assert.AreEqual(1L, Store.GetSettings().QuestionsPerSeries);
         var expectedColumns = new Dictionary<string, string[]>
         {
-            ["packages"] = ["id", "name", "created_at", "updated_at"],
+            ["packages"] = ["id", "name", "created_at", "updated_at", "library_source"],
             ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data", "answer_image_data"],
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme", "review_package_percentages"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme", "review_package_percentages", "avatar_size_percent", "bubble_size_percent"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -88,6 +89,28 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    public void Initialize_MigratesVersionTwentyAddingAnUnlinkedLibrarySource()
+    {
+        var (package, cards) = CreatePackageData(cardCount: 1);
+        Store.CreatePackage(package, cards, Utc(2026, 10, 19, 9));
+        ExecuteSql("""
+            DROP INDEX ix_packages_library_source;
+            ALTER TABLE packages DROP COLUMN library_source;
+            PRAGMA user_version = 20;
+            """);
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedStore = new LocalStore(migratedDatabase);
+
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual(package.Name, migratedStore.GetPackage(package.Id)!.Name);
+        Assert.IsEmpty(migratedStore.GetLibraryPackageLinks());
+        Assert.AreEqual(1, QueryInt32(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'ix_packages_library_source';"));
+    }
+
+    [TestMethod]
     public void Initialize_MigratesVersionFifteenPreservingCardRelationsAndReviewHistory()
     {
         var (package, cards) = CreatePackageData(cardCount: 1);
@@ -111,6 +134,8 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var originalEvents = Store.GetReviewEvents(package.Id);
         ExecuteSql("""
             ALTER TABLE app_settings DROP COLUMN review_package_percentages;
+            ALTER TABLE app_settings DROP COLUMN avatar_size_percent;
+            ALTER TABLE app_settings DROP COLUMN bubble_size_percent;
             PRAGMA user_version = 15;
             """);
 
@@ -195,6 +220,8 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             INSERT INTO review_events SELECT * FROM review_events_before_test;
             DROP TABLE review_events_before_test;
             CREATE INDEX ix_review_events_card_shown ON review_events(card_id, shown_at);
+            ALTER TABLE app_settings DROP COLUMN avatar_size_percent;
+            ALTER TABLE app_settings DROP COLUMN bubble_size_percent;
             PRAGMA user_version = 18;
             """);
 
@@ -760,6 +787,28 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         StringAssert.Contains(exception.Message, "base locale n’a pas pu être initialisée");
         Assert.IsNotNull(exception.InnerException);
         Assert.IsFalse(File.Exists(inaccessiblePath));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionNineteenWithOriginalDisplaySizesAndPreservesPreferences()
+    {
+        var settings = Store.GetSettings() with { UiLanguage = "en", IntervalSeconds = 1200 };
+        Store.SaveSettings(settings);
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN avatar_size_percent;
+            ALTER TABLE app_settings DROP COLUMN bubble_size_percent;
+            PRAGMA user_version = 19;
+            """);
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+
+        Assert.AreEqual(settings, new LocalStore(database).GetSettings());
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET avatar_size_percent = 49;"));
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET bubble_size_percent = 201;"));
     }
 
     [TestMethod]

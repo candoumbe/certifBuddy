@@ -5,10 +5,9 @@
              Focusable="False"
              IsHitTestVisible="False"
              Background="Transparent">
-    <!-- 32 × 32 logical pixels at 4 DIP each: pixels stay regular from 100 % to 200 % scaling (BETA-US-019). -->
     <Image x:Name="CharacterImage"
-           Width="128"
-           Height="128"
+           Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=UserControl}}"
+           Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=UserControl}}"
            Stretch="Fill"
            SnapsToDevicePixels="True"
            UseLayoutRounding="True"

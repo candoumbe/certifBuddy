@@ -9,6 +9,14 @@ Le profil [ClickOnce.CI.pubxml](../../CertifBuddy.Desktop/Properties/PublishProf
 est independant du profil local Visual Studio : aucun chemin de votre PC ni cle
 privee n'est necessaire dans Git. Ne modifiez pas les fichiers apres signature.
 
+Les deux profils ClickOnce (local Visual Studio et CI) definissent le nom affiche
+**Certif Buddy** (`ProductName`) et creent un raccourci sur le bureau
+(`CreateDesktopShortcut`), avec l'icone de l'application. Le nom technique
+`CertifBuddy.Desktop` reste inchange pour conserver l'identite des mises a jour.
+Ces parametres prennent effet apres publication et installation de la nouvelle
+version. Verifiez sur une installation Windows le nom affiche et le lancement
+depuis le raccourci du bureau.
+
 ## 1. Retrouver et exporter le certificat existant
 
 Sur le PC et sous le compte Windows ayant realise la derniere publication :

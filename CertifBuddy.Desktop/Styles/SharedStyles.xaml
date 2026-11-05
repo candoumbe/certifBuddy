@@ -1539,6 +1539,96 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Slider (horizontal only): 4px rounded track, filled part in action.primary, 18px round thumb
+         with a focus halo; clicking the track jumps to the pointer instead of stepping. -->
+    <Style x:Key="MagellanSliderTrackButtonStyle" TargetType="{x:Type RepeatButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RepeatButton}">
+                    <Grid Background="Transparent">
+                        <Border Height="4"
+                                VerticalAlignment="Center"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="2"
+                                SnapsToDevicePixels="True" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MagellanSliderThumbStyle" TargetType="{x:Type Thumb}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Grid Background="Transparent">
+                        <Ellipse Stroke="{TemplateBinding BorderBrush}" StrokeThickness="5" />
+                        <Ellipse Width="18"
+                                 Height="18"
+                                 Fill="{TemplateBinding Background}"
+                                 Stroke="{DynamicResource SurfaceBrush}"
+                                 StrokeThickness="2" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MagellanSliderStyle" TargetType="{x:Type Slider}">
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="IsMoveToPointEnabled" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Slider}">
+                    <Grid Background="Transparent">
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.DecreaseLarge}"
+                                              Background="{DynamicResource AccentBrush}"
+                                              Style="{StaticResource MagellanSliderTrackButtonStyle}" />
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.IncreaseLarge}"
+                                              Background="{DynamicResource MagellanTrackBrush}"
+                                              Style="{StaticResource MagellanSliderTrackButtonStyle}" />
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb x:Name="Thumb" Style="{StaticResource MagellanSliderThumbStyle}" />
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Thumb" Property="BorderBrush" Value="{DynamicResource MagellanFocusHaloBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Implicit defaults -->
     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource SecondaryButtonStyle}" />
     <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource FormFieldStyle}" />
@@ -1550,4 +1640,5 @@
     <Style TargetType="{x:Type ListView}" BasedOn="{StaticResource SurfaceListBoxStyle}" />
     <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource SelectableListItemStyle}" />
     <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource MagellanDatePickerStyle}" />
+    <Style TargetType="{x:Type Slider}" BasedOn="{StaticResource MagellanSliderStyle}" />
 </ResourceDictionary>

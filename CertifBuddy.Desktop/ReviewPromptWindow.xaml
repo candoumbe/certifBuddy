@@ -21,7 +21,7 @@
         ContentRendered="Window_ContentRendered"
         Closing="Window_Closing">
     <!-- The window only paints the bubble and its tail: the transparent remainder lets clicks pass through. -->
-    <Grid>
+    <Grid x:Name="BubbleContent">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
@@ -67,7 +67,8 @@
                             ToolTip="{DynamicResource CloseBubble}"
                             AutomationProperties.Name="{DynamicResource CloseBubble}"
                             Click="CloseBubble_Click" />
-                    <TextBlock VerticalAlignment="Center"
+                    <TextBlock x:Name="BubbleTitleTextBlock"
+                               VerticalAlignment="Center"
                                Text="{DynamicResource Question}"
                                Style="{StaticResource SectionHeadingTextStyle}" />
                 </DockPanel>

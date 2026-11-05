@@ -155,6 +155,23 @@ public partial class CompanionWindow : Window
 
     private ScreenSize CompanionSize => new(Width, Height);
 
+    internal void SetSizePercent(int percent)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(percent, AppSettings.MinimumDisplaySizePercent);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(percent, AppSettings.MaximumDisplaySizePercent);
+        var size = 128d * percent / 100;
+        Width = size;
+        Height = size;
+        Character.Width = size;
+        Character.Height = size;
+        _wanderer.Reset();
+        if (_source is not null)
+        {
+            MoveTo(CompanionLayout.ClampToWorkArea(WorkArea, CompanionSize, Bounds.TopLeft));
+            BoundsChanged?.Invoke();
+        }
+    }
+
     private MonitorWorkArea CurrentMonitor => _currentMonitor ??= FindMonitorOfCompanion();
 
     private void Window_SourceInitialized(object? sender, EventArgs e)

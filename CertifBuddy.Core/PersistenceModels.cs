@@ -118,8 +118,16 @@ public sealed record AppSettings(
     IReadOnlyList<string>? ReviewPackageIds = null,
     bool LaunchAtStartup = true,
     string UiTheme = ThemePreference.System,
-    IReadOnlyDictionary<string, int>? ReviewPackagePercentages = null)
+    IReadOnlyDictionary<string, int>? ReviewPackagePercentages = null,
+    int AvatarSizePercent = 100,
+    int BubbleSizePercent = 100)
 {
+    /// <summary>Gets the smallest supported avatar or review bubble size, as a percentage.</summary>
+    public const int MinimumDisplaySizePercent = 50;
+
+    /// <summary>Gets the largest supported avatar or review bubble size, as a percentage.</summary>
+    public const int MaximumDisplaySizePercent = 200;
+
     public static AppSettings Default { get; } =
         new(
             null,

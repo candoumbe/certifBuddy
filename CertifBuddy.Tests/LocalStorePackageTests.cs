@@ -249,4 +249,25 @@ public sealed class LocalStorePackageTests : LocalStoreTestBase
         Assert.IsNull(Store.GetSettings().ActivePackageId);
         Assert.IsFalse(Store.DeletePackage(package.Id));
     }
+
+    [TestMethod]
+    public void CreatePackages_WhenOneInsertFails_RollsBackTheWholeBatch()
+    {
+        var first = CreatePackageData(1);
+        var duplicate = CreatePackageData(1);
+        var duplicatePackage = duplicate.Package with { Id = first.Package.Id };
+        var duplicateCards = duplicate.Cards
+            .Select(card => card with { PackageId = duplicatePackage.Id })
+            .ToArray();
+        var importedAt = first.Package.CreatedAt;
+
+        Assert.ThrowsExactly<LocalStorageException>(() => Store.CreatePackages(
+        [
+            new PackageImportRecords(first.Package, first.Cards, importedAt),
+            new PackageImportRecords(duplicatePackage, duplicateCards, importedAt)
+        ]));
+
+        Assert.IsEmpty(Store.GetPackages());
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM cards;"));
+    }
 }

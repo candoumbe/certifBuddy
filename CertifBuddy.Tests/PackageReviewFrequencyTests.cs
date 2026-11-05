@@ -211,6 +211,8 @@ public sealed class PackageReviewFrequencyTests : LocalStoreTestBase
         Store.SaveSettings(settings);
         ExecuteSql("""
             ALTER TABLE app_settings DROP COLUMN review_package_percentages;
+            ALTER TABLE app_settings DROP COLUMN avatar_size_percent;
+            ALTER TABLE app_settings DROP COLUMN bubble_size_percent;
             PRAGMA user_version = 17;
             """);
         var migrated = new LocalDatabase(DatabaseFilePath);

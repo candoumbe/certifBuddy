@@ -31,6 +31,7 @@ public partial class MainWindow
 
     private void HideToTray()
     {
+        CloseBubblePreview();
         Hide();
         if (_hasShownBackgroundNotice)
         {

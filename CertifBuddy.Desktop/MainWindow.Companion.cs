@@ -80,6 +80,7 @@ public partial class MainWindow
     private void CompanionWindow_BoundsChanged()
     {
         _activePromptWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+        _bubblePreviewWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
     }
 
     private void CompanionWindow_ClickRequested()

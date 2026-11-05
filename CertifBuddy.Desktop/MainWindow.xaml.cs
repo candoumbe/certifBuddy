@@ -61,6 +61,7 @@ public partial class MainWindow : Window
             settings.PositionX,
             settings.PositionY);
         _companionWindow.IsWanderingEnabled = _companionWanderingEnabled;
+        InitializeAvatarSizes(settings);
         _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         _companionWindow.PositionCommitted += CompanionWindow_PositionCommitted;
         _companionWindow.BoundsChanged += CompanionWindow_BoundsChanged;
@@ -103,6 +104,7 @@ public partial class MainWindow : Window
         _assistantSession.Close();
         _presentedCardIds.Clear();
         _activePromptWindow?.CloseIfOpen();
+        CloseBubblePreview();
         DismissScheduledReviewInvitation();
         _companionWindow.CloseForShutdown();
         DisposeTrayIcon();

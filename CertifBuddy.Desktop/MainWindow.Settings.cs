@@ -132,6 +132,7 @@ public partial class MainWindow
             UiResources.SetLanguage(language);
             UpdateNavigation(_currentPage);
             RefreshAvatarSelectionStatus();
+            RefreshAvatarSizeAccessibility();
             RefreshAssistantControls();
             RefreshPackageList();
             if (_currentPage == MainPage.Statistics)

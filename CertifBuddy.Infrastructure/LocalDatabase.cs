@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 19;
+    public const int CurrentSchemaVersion = 21;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -214,6 +214,24 @@ public sealed class LocalDatabase
                         ApplyUnboundedReviewLevelsMigration(connection, transaction);
                         version = 19;
                         break;
+                    case 19:
+                        using (var sizeCommand = connection.CreateCommand())
+                        {
+                            sizeCommand.Transaction = transaction;
+                            sizeCommand.CommandText = """
+                                ALTER TABLE app_settings ADD COLUMN avatar_size_percent INTEGER NOT NULL
+                                    DEFAULT 100 CHECK (avatar_size_percent BETWEEN 50 AND 200);
+                                ALTER TABLE app_settings ADD COLUMN bubble_size_percent INTEGER NOT NULL
+                                    DEFAULT 100 CHECK (bubble_size_percent BETWEEN 50 AND 200);
+                                """;
+                            sizeCommand.ExecuteNonQuery();
+                        }
+                        version = 20;
+                        break;
+                    case 20:
+                        ApplyLibrarySourceMigration(connection, transaction);
+                        version = 21;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -332,6 +350,28 @@ public sealed class LocalDatabase
         using var command = connection.CreateCommand();
         command.CommandText = "PRAGMA user_version;";
         return Convert.ToInt32(command.ExecuteScalar());
+    }
+
+    // Links a package to the library entry it was downloaded from, so the library can tell
+    // which entries are already available even after the package has been renamed.
+    private static void ApplyLibrarySourceMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText =
+            "SELECT COUNT(*) FROM pragma_table_info('packages') WHERE name = 'library_source';";
+        var hasLibrarySourceColumn = Convert.ToInt32(command.ExecuteScalar()) > 0;
+        command.CommandText = (hasLibrarySourceColumn
+            ? string.Empty
+            : "ALTER TABLE packages ADD COLUMN library_source TEXT;") + """
+
+            CREATE UNIQUE INDEX IF NOT EXISTS ix_packages_library_source
+                ON packages(library_source)
+                WHERE library_source IS NOT NULL;
+            """;
+        command.ExecuteNonQuery();
     }
 
     private static void ApplyQcmCardsMigration(

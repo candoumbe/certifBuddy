@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Media;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 
@@ -21,6 +22,8 @@ public partial class ReviewPromptWindow : Window
     private bool _isFinalized;
     private ScreenRect? _companionBounds;
     private ScreenRect? _workArea;
+    private int _sizePercent = 100;
+    private bool _isPreview;
 
     public ReviewPromptWindow(CardRecord card, LocalStore localStore, string? packageName = null)
     {
@@ -37,6 +40,31 @@ public partial class ReviewPromptWindow : Window
             PackageOriginTextBlock.Visibility = Visibility.Visible;
         }
     }
+
+    /// <summary>
+    /// Creates a sample bubble used to judge the bubble size: it looks like a real question
+    /// but never reads or writes review data, and its answer buttons simply close it.
+    /// </summary>
+    internal static ReviewPromptWindow CreatePreview(LocalStore localStore)
+    {
+        var language = UiResources.CurrentLanguage;
+        var card = new CardRecord(
+            "bubble-preview",
+            "bubble-preview",
+            0,
+            UiText.Get("BubblePreviewQuestion", language),
+            UiText.Get("BubblePreviewAnswer", language),
+            UiText.Get("BubblePreviewExplanation", language),
+            language,
+            DateTimeOffset.UtcNow,
+            []);
+        var preview = new ReviewPromptWindow(card, localStore) { _isPreview = true };
+        preview.BubbleTitleTextBlock.SetResourceReference(TextBlock.TextProperty, "BubblePreviewTitle");
+        return preview;
+    }
+
+    /// <summary>Gets whether this bubble is a size preview that records nothing.</summary>
+    public bool IsPreview => _isPreview;
 
     private void RefreshCardContent()
     {
@@ -257,12 +285,35 @@ public partial class ReviewPromptWindow : Window
     /// <summary>Gets the side of the companion where the bubble is displayed.</summary>
     public BubbleSide Side { get; private set; } = BubbleSide.Right;
 
-    /// <summary>Places the bubble beside the companion, entirely inside the work area.</summary>
+    /// <summary>Places the bubble inside the work area with its tail aligned to the companion's center.</summary>
     public void PlaceNextTo(ScreenRect companionBounds, ScreenRect workArea)
     {
         _companionBounds = companionBounds;
         _workArea = workArea;
+        ApplySize();
         UpdatePlacement();
+    }
+
+    internal void SetSizePercent(int percent)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(percent, AppSettings.MinimumDisplaySizePercent);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(percent, AppSettings.MaximumDisplaySizePercent);
+        _sizePercent = percent;
+        ApplySize();
+        UpdatePlacement();
+    }
+
+    private void ApplySize()
+    {
+        var scale = _sizePercent / 100d;
+        if (_workArea is { } workArea)
+        {
+            scale = Math.Min(scale, Math.Min(workArea.Width / 412, workArea.Height / 620));
+        }
+
+        Width = 412 * scale;
+        MaxHeight = 620 * scale;
+        BubbleContent.LayoutTransform = new ScaleTransform(scale, scale);
     }
 
     private void UpdatePlacement()
@@ -283,6 +334,10 @@ public partial class ReviewPromptWindow : Window
         TailRight.Visibility = Side == BubbleSide.Left ? Visibility.Visible : Visibility.Collapsed;
         Left = placement.Bounds.Left;
         Top = placement.Bounds.Top;
+        var scale = ((ScaleTransform)BubbleContent.LayoutTransform).ScaleY;
+        var tailOffset = (companion.Top + companion.Height / 2 - Top - height / 2) / scale;
+        TailLeft.RenderTransform = new TranslateTransform(0, tailOffset);
+        TailRight.RenderTransform = new TranslateTransform(0, tailOffset);
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e)
@@ -297,6 +352,12 @@ public partial class ReviewPromptWindow : Window
 
     private void Window_ContentRendered(object? sender, EventArgs e)
     {
+        if (_isPreview)
+        {
+            UpdateReviewLevelLabels(_card.ReviewLevel);
+            return;
+        }
+
         try
         {
             _reviewEvent = _localStore.StartReview(_card.Id, DateTimeOffset.UtcNow);
@@ -314,7 +375,7 @@ public partial class ReviewPromptWindow : Window
         _isAnswerRevealed = true;
         AnswerPanel.Visibility = Visibility.Visible;
         ReviewActionsPanel.Visibility = Visibility.Visible;
-        EditCardButton.Visibility = Visibility.Visible;
+        EditCardButton.Visibility = _isPreview ? Visibility.Collapsed : Visibility.Visible;
         RevealAnswerButton.Visibility = Visibility.Collapsed;
         if (_card.Type == CardType.Qcm)
         {
@@ -448,7 +509,7 @@ public partial class ReviewPromptWindow : Window
 
     private void FinalizeAndClose(ReviewOutcome outcome)
     {
-        if (TryFinalize(outcome))
+        if (_isPreview || TryFinalize(outcome))
         {
             CloseIfOpen();
         }

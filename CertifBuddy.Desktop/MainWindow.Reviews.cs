@@ -282,8 +282,10 @@ public partial class MainWindow
     {
         var solicitationId = Guid.NewGuid().ToString("N");
         var promptWindow = new ReviewPromptWindow(card, _localStore, packageName);
+        promptWindow.SetSizePercent(_bubbleSizePercent);
         promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, card.Id, solicitationId);
         _activePromptWindow = promptWindow;
+        CloseBubblePreview();
         _characterStateMachine.BeginQuestion(solicitationId);
         _companionDisplayStateMachine.BeginQuestion();
         _companionWindow.IsQuestionDisplayed = true;
@@ -301,6 +303,7 @@ public partial class MainWindow
         catch
         {
             _activePromptWindow = null;
+            RefreshBubblePreviewControls();
             _companionWindow.IsQuestionDisplayed = false;
             _companionDisplayStateMachine.CompleteQuestion();
             _characterStateMachine.CompleteSolicitation(solicitationId, null);
@@ -317,6 +320,7 @@ public partial class MainWindow
         }
 
         _activePromptWindow = null;
+        RefreshBubblePreviewControls();
         _companionWindow.IsQuestionDisplayed = false;
         var hasMoreEligibleCards = false;
         if (!_isClosed

@@ -16,7 +16,7 @@ public sealed partial class LocalStore
                        questions_per_series, avatar_preset_id, companion_wandering_enabled,
                        use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
                        review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme,
-                       review_package_percentages
+                       review_package_percentages, avatar_size_percent, bubble_size_percent
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -114,13 +114,23 @@ public sealed partial class LocalStore
                 reviewPackageIds,
                 reader.GetInt32(15) == 1,
                 reader.GetString(16),
-                percentages);
+                percentages,
+                reader.GetInt32(18),
+                reader.GetInt32(19));
         });
     }
 
     public void SaveSettings(AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        if (settings.AvatarSizePercent is < AppSettings.MinimumDisplaySizePercent or > AppSettings.MaximumDisplaySizePercent
+            || settings.BubbleSizePercent is < AppSettings.MinimumDisplaySizePercent or > AppSettings.MaximumDisplaySizePercent)
+        {
+            throw new LocalStorageException(
+                "La taille de l'avatar et de la bulle doit être comprise entre 50 % et 200 %.",
+                new ArgumentOutOfRangeException(nameof(settings)));
+        }
+
         try
         {
             DailyReviewSchedule.Validate(settings.DailyReviewSlots ?? [], settings.UseFixedSchedule);
@@ -237,14 +247,14 @@ public sealed partial class LocalStore
                     questions_per_series, avatar_preset_id, companion_wandering_enabled,
                     use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
                     review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme,
-                    review_package_percentages
+                    review_package_percentages, avatar_size_percent, bubble_size_percent
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
                     $questions_per_series, $avatar_preset_id, $companion_wandering_enabled,
                     $use_fixed_schedule, $daily_review_slots, $pause_during_teams_meetings,
                     $review_snooze_minutes, $review_package_ids, $launch_at_startup, $ui_theme,
-                    $review_package_percentages
+                    $review_package_percentages, $avatar_size_percent, $bubble_size_percent
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -264,7 +274,9 @@ public sealed partial class LocalStore
                     review_package_ids = excluded.review_package_ids,
                     launch_at_startup = excluded.launch_at_startup,
                     ui_theme = excluded.ui_theme,
-                    review_package_percentages = excluded.review_package_percentages;
+                    review_package_percentages = excluded.review_package_percentages,
+                    avatar_size_percent = excluded.avatar_size_percent,
+                    bubble_size_percent = excluded.bubble_size_percent;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -284,6 +296,8 @@ public sealed partial class LocalStore
                 ("$review_package_ids", serializedReviewPackageIds),
                 ("$launch_at_startup", settings.LaunchAtStartup ? 1 : 0),
                 ("$ui_theme", settings.UiTheme),
+                ("$avatar_size_percent", settings.AvatarSizePercent),
+                ("$bubble_size_percent", settings.BubbleSizePercent),
                 ("$review_package_percentages", settings.ReviewPackagePercentages is null
                     ? null : JsonSerializer.Serialize(settings.ReviewPackagePercentages)));
             return true;

@@ -8,6 +8,45 @@ namespace CertifBuddy.Tests;
 public sealed class LocalStoreSettingsTests : LocalStoreTestBase
 {
     [TestMethod]
+    [DataRow(50, 200)]
+    [DataRow(150, 80)]
+    [DataRow(200, 50)]
+    public void SaveSettings_PersistsIndependentAvatarAndBubbleSizesAcrossRestart(int avatarSize, int bubbleSize)
+    {
+        Assert.AreEqual(100, Store.GetSettings().AvatarSizePercent);
+        Assert.AreEqual(100, Store.GetSettings().BubbleSizePercent);
+        Store.SaveSettings(Store.GetSettings() with
+        {
+            AvatarSizePercent = avatarSize,
+            BubbleSizePercent = bubbleSize
+        });
+        Store.SaveSettings(Store.GetSettings() with { UiLanguage = "en" });
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var settings = new LocalStore(database).GetSettings();
+        Assert.AreEqual(avatarSize, settings.AvatarSizePercent);
+        Assert.AreEqual(bubbleSize, settings.BubbleSizePercent);
+        Assert.AreEqual("en", settings.UiLanguage);
+    }
+
+    [TestMethod]
+    [DataRow(49, 100)]
+    [DataRow(201, 100)]
+    [DataRow(100, 49)]
+    [DataRow(100, 201)]
+    public void SaveSettings_RejectsInvalidDisplaySizesWithoutChangingPreferences(int avatarSize, int bubbleSize)
+    {
+        var before = Store.GetSettings();
+        Assert.ThrowsExactly<LocalStorageException>(() => Store.SaveSettings(before with
+        {
+            AvatarSizePercent = avatarSize,
+            BubbleSizePercent = bubbleSize
+        }));
+        Assert.AreEqual(before, Store.GetSettings());
+    }
+
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public void SaveSettings_PersistsTeamsPauseAcrossRestartAndOtherPreferenceChanges(bool enabled)

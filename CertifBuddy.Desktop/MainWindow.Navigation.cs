@@ -45,6 +45,9 @@ public partial class MainWindow
     private void NavigatePackages_Click(object sender, RoutedEventArgs e) =>
         NavigateTo(MainPage.Packages);
 
+    private void NavigateLibrary_Click(object sender, RoutedEventArgs e) =>
+        NavigateTo(MainPage.Library);
+
     private void NavigateStatistics_Click(object sender, RoutedEventArgs e) =>
         NavigateTo(MainPage.Statistics);
 
@@ -57,7 +60,17 @@ public partial class MainWindow
     private void NavigateTo(MainPage page)
     {
         _currentPage = page;
+        if (page != MainPage.Avatar)
+        {
+            CloseBubblePreview();
+        }
+
         UpdateNavigation(page);
+        if (page == MainPage.Library)
+        {
+            EnsureLibraryLoaded();
+        }
+
         if (page == MainPage.Statistics)
         {
             RefreshStatisticsSummary();
@@ -73,6 +86,10 @@ public partial class MainWindow
                 Page: MainPage.Home,
                 Button: NavigationHomeButton,
                 LabelKey: "NavigationHome"),
+            (
+                Page: MainPage.Library,
+                Button: NavigationLibraryButton,
+                LabelKey: "NavigationLibrary"),
             (
                 Page: MainPage.Packages,
                 Button: NavigationPackagesButton,
@@ -118,6 +135,9 @@ public partial class MainWindow
         HomePageContent.Visibility = page == MainPage.Home
             ? Visibility.Visible
             : Visibility.Collapsed;
+        LibraryPageContent.Visibility = page == MainPage.Library
+            ? Visibility.Visible
+            : Visibility.Collapsed;
         PackagesPageContent.Visibility = page == MainPage.Packages
             ? Visibility.Visible
             : Visibility.Collapsed;
@@ -135,6 +155,7 @@ public partial class MainWindow
     private enum MainPage
     {
         Home,
+        Library,
         Packages,
         Statistics,
         Avatar,

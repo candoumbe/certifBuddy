@@ -120,6 +120,7 @@ public sealed class UiTextTests
         var navigationLabelKeys = new[]
         {
             "NavigationHome",
+            "NavigationLibrary",
             "NavigationPackages",
             "NavigationStatistics",
             "NavigationAvatar",

@@ -141,13 +141,26 @@ Le modèle téléchargeable illustre les trois variantes : une carte `Card`, un 
 `QCM` à réponses multiples avec une `answer` personnalisée. L’éditeur de carte propose le type de question et un champ
 « Choix de réponse » (un choix par ligne, préfixe `[x]` pour une bonne réponse).
 
-### Paquets intégrés à l’application
+### Bibliothèque des paquets intégrés
 
-Les fichiers JSON de `assets/default-packages/` sont inclus dans la publication ClickOnce. Au premier démarrage, si
-la base locale ne contient encore aucun paquet, l’application valide ces fichiers puis importe tous les paquets et
-questions dans une transaction unique. Les identifiants locaux et états de révision sont créés sur l’appareil.
-Une base contenant déjà au moins un paquet n’est pas modifiée par cette initialisation ; le corpus livré n’écrase donc
-pas les paquets existants.
+Les fichiers JSON de `assets/default-packages/` sont inclus dans la publication ClickOnce. Ils ne sont plus importés
+automatiquement au premier démarrage : ils sont proposés dans l’onglet « Bibliothèque », situé juste après l’Accueil.
+Le catalogue est lu et validé en arrière-plan à la première ouverture de l’onglet ; en cas d’échec, l’onglet affiche
+la cause et une nouvelle ouverture relance le chargement.
+
+Chaque certification de la bibliothèque affiche son titre et son nombre de cartes, et propose deux actions :
+
+- « Voir les cartes » ouvre un aperçu en lecture seule de toutes les cartes (question, choix QCM, réponse, explication,
+  langue et tags), sans rien enregistrer ;
+- « Télécharger » copie le paquet et ses cartes dans la base locale, dans une transaction unique : il apparaît alors
+  dans « Paquets & questions », où il peut être révisé, modifié, renommé ou supprimé comme un paquet importé.
+  Les identifiants locaux et états de révision sont créés sur l’appareil.
+
+Un paquet téléchargé reste lié à son entrée de bibliothèque (colonne `packages.library_source`, unique), même après
+un renommage : l’entrée affiche alors « Téléchargé » et ne peut pas être téléchargée une seconde fois. La suppression
+du paquet dans « Paquets & questions » rend l’entrée de nouveau téléchargeable. Les paquets créés par l’ancienne
+initialisation automatique sont rattachés à l’entrée de même titre au premier chargement de la bibliothèque, ce qui
+évite les doublons ; ils ne sont ni supprimés ni modifiés.
 
 ### Export JSON
 

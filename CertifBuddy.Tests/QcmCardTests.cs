@@ -266,6 +266,8 @@ public sealed class QcmCardTests : LocalStoreTestBase
             DROP TABLE card_choices;
             ALTER TABLE cards DROP COLUMN type;
             ALTER TABLE app_settings DROP COLUMN review_package_percentages;
+            ALTER TABLE app_settings DROP COLUMN avatar_size_percent;
+            ALTER TABLE app_settings DROP COLUMN bubble_size_percent;
             PRAGMA user_version = 14;
             """);
 
