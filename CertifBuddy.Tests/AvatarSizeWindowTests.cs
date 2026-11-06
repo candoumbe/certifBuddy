@@ -28,7 +28,7 @@ public sealed partial class PackageQuestionsWindowTests
             var avatar = Control<Slider>(window, "AvatarSizeSlider");
             var bubble = Control<Slider>(window, "BubbleSizeSlider");
             var previewButton = Control<Button>(window, "BubblePreviewButton");
-            var page = Control<Border>(window, "AvatarPageContent");
+            var page = Control<Border>(window, "CompanionSettingsPageContent");
             var pageStack = Assert.IsInstanceOfType<StackPanel>(
                 Assert.IsInstanceOfType<ScrollViewer>(page.Child).Content);
             var sizeCard = pageStack.Children.OfType<Border>().First();
@@ -138,7 +138,9 @@ public sealed partial class PackageQuestionsWindowTests
             window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
             var reviewEventsBefore = QueryInt32("SELECT COUNT(*) FROM review_events;");
             Assert.AreEqual(UiText.Get("BubblePreviewHint", "fr"), previewButton.ToolTip);
-            Control<Button>(window, "NavigationAvatarButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<Button>(window, "NavigationSettingsButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
             Assert.AreEqual("Aperçu de la bulle", previewButton.Content);
             previewButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var preview = Application.Current.Windows.OfType<ReviewPromptWindow>().Single();

@@ -13,9 +13,11 @@ public sealed partial class PackageQuestionsWindowTests
     {
         var companion = new CompanionWindow(null, null, null);
         var actionCount = 0;
+        var companionSettingsRequests = 0;
         companion.HideRequested += () => actionCount++;
         companion.AssistantToggleRequested += () => actionCount++;
         companion.ShowApplicationRequested += () => actionCount++;
+        companion.CompanionSettingsRequested += () => companionSettingsRequests++;
         companion.WanderingToggleRequested += () => actionCount++;
         try
         {
@@ -41,6 +43,11 @@ public sealed partial class PackageQuestionsWindowTests
                 Assert.IsTrue(companion.IsVisible);
                 SendMessage(ownerHandle, 0x001C, new IntPtr(1), IntPtr.Zero);
             }
+
+            Control<MenuItem>(companion, "CompanionSettingsMenuItem")
+                .RaiseEvent(new System.Windows.RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.AreEqual(1, companionSettingsRequests);
+            Assert.AreEqual(0, actionCount);
         }
         finally
         {

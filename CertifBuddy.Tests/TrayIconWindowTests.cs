@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
@@ -75,7 +76,7 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.IsTrue(companion.IsVisible, "The companion keeps running when the main window is closed.");
             Assert.AreSame(tray, window.TrayIcon);
 
-            var launchAtStartup = Control<CheckBox>(window, "LaunchAtStartupCheckBox");
+            var launchAtStartup = Control<ToggleButton>(window, "LaunchAtStartupToggle");
             Assert.IsTrue(launchAtStartup.IsChecked);
             launchAtStartup.IsChecked = false;
             Assert.IsFalse(Store.GetSettings().LaunchAtStartup);
