@@ -123,9 +123,8 @@ public sealed class UiTextTests
             "NavigationLibrary",
             "NavigationPackages",
             "NavigationStatistics",
-            "NavigationAvatar",
             "NavigationOtherResources",
-            "NavigationOptions"
+            "NavigationSettings"
         };
 
         foreach (var language in new[] { "fr", "en" })
@@ -140,6 +139,29 @@ public sealed class UiTextTests
                 accessKeys.Distinct().Count(),
                 $"Navigation access keys must be unique in {language}.");
         }
+    }
+
+    [TestMethod]
+    public void SettingsNavigationAndManualReviewReasons_AreLocalized()
+    {
+        Assert.AreEqual("Ré_glages", UiText.Get("NavigationSettings", "fr"));
+        Assert.AreEqual("Se_ttings", UiText.Get("NavigationSettings", "en"));
+        Assert.AreEqual("Révisions", UiText.Get("SettingsReviewsTab", "fr"));
+        Assert.AreEqual("Reviews", UiText.Get("SettingsReviewsTab", "en"));
+        Assert.AreEqual("Compagnon", UiText.Get("SettingsCompanionTab", "fr"));
+        Assert.AreEqual("Companion", UiText.Get("SettingsCompanionTab", "en"));
+        Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "fr"));
+        Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "en"));
+        Assert.AreEqual("Poser une question maintenant", UiText.Get("PresentReview", "fr"));
+        Assert.AreEqual("Ask a question now", UiText.Get("PresentReview", "en"));
+        Assert.AreEqual(
+            "Délai de report des invitations (minutes)",
+            UiText.Get("ReviewSnoozeMinutes", "fr"));
+        Assert.AreEqual(
+            "Invitation snooze delay (minutes)",
+            UiText.Get("ReviewSnoozeMinutes", "en"));
+        Assert.AreEqual("Réglages du compagnon", UiText.Get("CompanionSettingsShortcut", "fr"));
+        Assert.AreEqual("Companion settings", UiText.Get("CompanionSettingsShortcut", "en"));
     }
 
     [TestMethod]
