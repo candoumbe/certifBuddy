@@ -261,13 +261,14 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
-    public void ManualPresentation_BypassesCooldownButStartsItsOwnFullWait()
+    public void ManualPresentation_DoesNotResetTheExistingCooldown()
     {
         var timeProvider = new FakeTimeProvider(InitialTime);
         var session = new AssistantSession(timeProvider: timeProvider);
         session.Start();
         Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
         session.CompletePresentation(hasMoreEligibleCards: false);
+        var scheduledPresentationAt = session.NextPresentationAt;
         timeProvider.Advance(TimeSpan.FromMinutes(2));
 
         Assert.IsTrue(session.TryBeginManualPresentation(hasEligibleCard: true));
@@ -276,7 +277,9 @@ public sealed class AssistantSessionTests
 
         Assert.IsFalse(session.IsSeriesActive);
         Assert.IsFalse(session.CanPresent);
-        timeProvider.Advance(TimeSpan.FromMinutes(10) - TimeSpan.FromTicks(1));
+        Assert.AreEqual(scheduledPresentationAt, session.NextPresentationAt);
+        Assert.AreEqual(TimeSpan.FromMinutes(8), session.TimeUntilNextPresentation);
+        timeProvider.Advance(TimeSpan.FromMinutes(8) - TimeSpan.FromTicks(1));
         Assert.IsFalse(session.CanPresent);
         timeProvider.Advance(TimeSpan.FromTicks(1));
         Assert.IsTrue(session.CanPresent);
@@ -326,7 +329,7 @@ public sealed class AssistantSessionTests
         session.CompletePresentation(hasMoreEligibleCards: true);
 
         Assert.IsFalse(session.IsManualPresentationInProgress);
-        Assert.IsFalse(session.CanPresent);
+        Assert.IsTrue(session.CanPresent);
     }
 
     [TestMethod]

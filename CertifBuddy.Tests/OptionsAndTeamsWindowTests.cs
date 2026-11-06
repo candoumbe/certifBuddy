@@ -10,6 +10,61 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
+    [STATestMethod]
+    public void LockingTheSession_DoesNotResetCountdownAndDefersReviewUntilUnlock()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+
+        MainWindow? window = null;
+        try
+        {
+            var package = CreatePackageData(1);
+            Store.CreatePackage(package.Package, package.Cards, package.Package.CreatedAt);
+            Store.SaveSettings(Store.GetSettings() with
+            {
+                ActivePackageId = package.Package.Id,
+                AssistantEnabled = true,
+                PauseDuringTeamsMeetings = false,
+                UseFixedSchedule = false
+            });
+
+            var clock = new TeamsTestClock();
+            var session = new AssistantSession(initiallyActive: true, timeProvider: clock);
+            var nextPresentationAt = session.NextPresentationAt;
+            window = new MainWindow(session, Store, () => false);
+
+            SetSystemLocked(window, true);
+            Assert.IsTrue(session.IsActive);
+            Assert.AreEqual(nextPresentationAt, session.NextPresentationAt);
+
+            clock.Now += TimeSpan.FromMinutes(10);
+            Assert.IsTrue(session.CanPresent);
+            InvokeReviewTimerTick(window);
+            Assert.IsFalse(session.IsSeriesActive);
+            Assert.IsFalse(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
+
+            SetSystemLocked(window, false);
+            InvokeReviewTimerTick(window);
+
+            Assert.IsTrue(session.IsSeriesActive);
+            Assert.IsTrue(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
+        }
+        finally
+        {
+            window?.Close();
+            application.Shutdown();
+        }
+    }
+
     // WPF allows only one Application per test process; reuse the existing STA UI test host.
     private void VerifyOptionsAndTeamsBehavior()
     {
@@ -231,5 +286,27 @@ public sealed partial class PackageQuestionsWindowTests
     {
         internal DateTimeOffset Now { get; set; } = new(2026, 10, 23, 12, 0, 0, TimeSpan.Zero);
         public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    private static void SetSystemLocked(MainWindow window, bool isLocked)
+    {
+        const System.Reflection.BindingFlags flags =
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var lockField = typeof(MainWindow).GetField("_isSystemLocked", flags);
+        Assert.IsNotNull(lockField);
+        lockField.SetValue(window, isLocked);
+
+        var updateMethod = typeof(MainWindow).GetMethod("UpdateSystemAvailability", flags);
+        Assert.IsNotNull(updateMethod);
+        updateMethod.Invoke(window, null);
+    }
+
+    private static void InvokeReviewTimerTick(MainWindow window)
+    {
+        const System.Reflection.BindingFlags flags =
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var tickMethod = typeof(MainWindow).GetMethod("ReviewTimer_Tick", flags);
+        Assert.IsNotNull(tickMethod);
+        tickMethod.Invoke(window, [null, EventArgs.Empty]);
     }
 }

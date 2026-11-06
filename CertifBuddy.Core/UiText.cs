@@ -139,6 +139,8 @@ public static class UiText
             ["LaunchAtStartup"] = ("Lancer Certif Buddy au démarrage de Windows", "Launch Certif Buddy when Windows starts"),
             ["LaunchAtStartupHelp"] = ("Au démarrage de la session, Certif Buddy s’ouvre en arrière-plan : seuls le compagnon et l’icône de la zone de notification apparaissent.", "When you sign in, Certif Buddy opens in the background: only the companion and the notification area icon appear."),
             ["StartupRegistrationFailure"] = ("Le lancement au démarrage de Windows n’a pas pu être modifié.", "Launch at Windows startup could not be changed."),
+            ["AutoHideCompanionAfterSeries"] = ("Masquer automatiquement le compagnon à la fin d’une série de questions", "Automatically hide the companion at the end of a question series"),
+            ["AutoHideCompanionAfterSeriesHelp"] = ("Désactivé par défaut. Le compagnon reste visible après chaque série, sauf si vous activez cette option.", "Disabled by default. The companion stays visible after each series unless you enable this option."),
             ["ReviewInvitation"] = ("Une série de révision vous attend.", "A review series is ready."),
             ["ShowReviewInvitation"] = ("Afficher", "Show"),
             ["SnoozeReview"] = ("Reporter {0} min", "Snooze {0} min"),

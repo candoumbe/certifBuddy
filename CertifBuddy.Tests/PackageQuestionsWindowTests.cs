@@ -41,6 +41,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             main = new MainWindow(new AssistantSession(), Store, () => false,
                 openExternalLink: uri => openedExternalLink = uri);
             main.Show();
+            VerifyCompanionContextMenu_ClosesOnApplicationDeactivation();
             VerifyStackedLevelStatistics(main);
             var resources = Control<Button>(main, "NavigationOtherResourcesButton");
             var navigation = Assert.IsInstanceOfType<StackPanel>(resources.Parent);

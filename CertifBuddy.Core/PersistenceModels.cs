@@ -120,7 +120,8 @@ public sealed record AppSettings(
     string UiTheme = ThemePreference.System,
     IReadOnlyDictionary<string, int>? ReviewPackagePercentages = null,
     int AvatarSizePercent = 100,
-    int BubbleSizePercent = 100)
+    int BubbleSizePercent = 100,
+    bool AutoHideCompanionAfterSeries = false)
 {
     /// <summary>Gets the smallest supported avatar or review bubble size, as a percentage.</summary>
     public const int MinimumDisplaySizePercent = 50;

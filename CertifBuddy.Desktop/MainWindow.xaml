@@ -393,6 +393,24 @@
                     </Border>
                     <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
+                            <CheckBox x:Name="AutoHideCompanionAfterSeriesCheckBox"
+                                      VerticalContentAlignment="Center"
+                                      AutomationProperties.Name="{DynamicResource AutoHideCompanionAfterSeries}"
+                                      Checked="AutoHideCompanionAfterSeries_Changed"
+                                      Unchecked="AutoHideCompanionAfterSeries_Changed">
+                                <TextBlock Text="{DynamicResource AutoHideCompanionAfterSeries}"
+                                           Style="{StaticResource BodyTextStyle}"
+                                           FontWeight="Medium"
+                                           TextWrapping="Wrap" />
+                            </CheckBox>
+                            <TextBlock Margin="30,8,0,0"
+                                       Text="{DynamicResource AutoHideCompanionAfterSeriesHelp}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
+                        <StackPanel>
                             <CheckBox x:Name="PauseDuringTeamsMeetingsCheckBox"
                                       VerticalContentAlignment="Center"
                                       AutomationProperties.Name="{DynamicResource PauseDuringTeamsMeetings}"

@@ -123,7 +123,8 @@ minuteur attend un intervalle global complet, y compris lors d’un lancement au
   administrateur local ou d’une personne pouvant ouvrir le même profil.
 - Le chiffrement de base de données, la sauvegarde, la restauration, la synchronisation et l’effacement sécurisé ne sont
   pas promis par ce MVP.
-- Le minuteur d’assistant s’exécute lorsque l’application est disponible. Après fermeture, veille, verrouillage ou autre
+- Le minuteur d’assistant continue pendant le verrouillage de Windows, mais aucune sollicitation ni invitation ne
+  s’affiche alors ; une question devenue due peut apparaître au déverrouillage. Après fermeture, veille ou autre
   indisponibilité, aucun créneau manqué n’est rattrapé ; le prochain créneau est programmé après un intervalle global
   complet à la reprise.
 - Les erreurs d’écriture/lecture locale sont visibles ; ne pas répondre « enregistré » si la persistance a échoué.

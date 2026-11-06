@@ -16,6 +16,7 @@ public partial class MainWindow
     private void PresentNextReviewCard(bool showNoCardMessage = true, bool manual = false)
     {
         if (_isClosed
+            || _isSystemLocked
             || (_pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting)
             || !_assistantSession.IsActive
             || (manual ? !_assistantSession.CanPresentManually : !_assistantSession.CanPresent))
@@ -353,10 +354,12 @@ public partial class MainWindow
             }
         }
 
+        var wasSeriesActive = _assistantSession.IsSeriesActive;
         _assistantSession.CompletePresentation(
             promptWindow.RecordedOutcome ?? ReviewOutcome.NoResult,
             hasMoreEligibleCards);
-        if (!_assistantSession.IsSeriesActive)
+        var seriesEnded = wasSeriesActive && !_assistantSession.IsSeriesActive;
+        if (seriesEnded)
         {
             _presentedCardIds.Clear();
         }
@@ -374,6 +377,14 @@ public partial class MainWindow
 
         _companionDisplayStateMachine.CompleteQuestion();
         _characterStateMachine.CompleteSolicitation(solicitationId, promptWindow.RecordedOutcome);
+        if (seriesEnded
+            && _autoHideCompanionAfterSeries
+            && !promptWindow.HasStorageFailure
+            && !promptWindow.PauseRequested)
+        {
+            CompanionWindow_HideRequested();
+        }
+
         if (promptWindow.HasStorageFailure)
         {
             _reviewTimer.Stop();

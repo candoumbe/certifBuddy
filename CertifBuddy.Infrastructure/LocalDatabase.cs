@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 21;
+    public const int CurrentSchemaVersion = 22;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -232,6 +232,21 @@ public sealed class LocalDatabase
                         ApplyLibrarySourceMigration(connection, transaction);
                         version = 21;
                         break;
+                    case 21:
+                        if (!ColumnExists(connection, "app_settings", "auto_hide_companion_after_series"))
+                        {
+                            using (var autoHideCommand = connection.CreateCommand())
+                            {
+                                autoHideCommand.Transaction = transaction;
+                                autoHideCommand.CommandText = """
+                                    ALTER TABLE app_settings ADD COLUMN auto_hide_companion_after_series INTEGER NOT NULL
+                                        DEFAULT 0 CHECK (auto_hide_companion_after_series IN (0, 1));
+                                    """;
+                                autoHideCommand.ExecuteNonQuery();
+                            }
+                        }
+                        version = 22;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -350,6 +365,16 @@ public sealed class LocalDatabase
         using var command = connection.CreateCommand();
         command.CommandText = "PRAGMA user_version;";
         return Convert.ToInt32(command.ExecuteScalar());
+    }
+
+    private static bool ColumnExists(
+        SqliteConnection connection,
+        string tableName,
+        string columnName)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = $"SELECT COUNT(*) FROM pragma_table_info('{tableName}') WHERE name = '{columnName}';";
+        return Convert.ToInt32(command.ExecuteScalar()) > 0;
     }
 
     // Links a package to the library entry it was downloaded from, so the library can tell

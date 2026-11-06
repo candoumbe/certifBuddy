@@ -70,10 +70,11 @@ calendrier individuel de répétition espacée.
 - Pendant la réunion, le compagnon, ses invitations et la question en cours sont masqués/fermés ; les
   sollicitations et les déplacements sont suspendus. La question interrompue suit la finalisation habituelle
   sans résultat ; aucune autoévaluation n’est inventée.
-- À la fin, la visibilité antérieure est restaurée. L’assistant ne reprend que s’il était activé et qu’aucun
-  verrouillage/veille ne subsiste. Une pause manuelle, y compris pendant la réunion, est conservée.
-  La cadence reprend sans rattrapage (délai complet ou prochain horaire configuré). Décocher l’option
-  lève immédiatement la suspension Teams sans annuler une autre cause de suspension.
+- À la fin, la visibilité antérieure est restaurée. Les sollicitations reprennent si l’assistant était activé et
+  qu’aucune autre cause de suspension (pause manuelle ou veille) ne subsiste. Une pause manuelle, y compris pendant
+  la réunion, est conservée. La cadence reprend sans rattrapage (délai complet ou prochain horaire configuré).
+  Le verrouillage masque les fenêtres mais ne suspend pas le délai. Décocher l’option lève immédiatement la
+  suspension Teams sans annuler une autre cause de suspension.
 - Limites : Teams dans le navigateur, interfaces Teams autres que FR/EN et versions n’exposant pas les
   commandes de réunion ne sont pas garanties. Une erreur d’accessibilité conserve le dernier état connu,
   affiche un avertissement dans l’Accueil et les Options, puis entraîne une nouvelle tentative automatique.
@@ -92,8 +93,8 @@ calendrier individuel de répétition espacée.
   le prochain créneau futur est attendu. À chaque créneau, seules les cartes admissibles
   sont proposées, sans répétition d'une carte dans la même série ; la série peut donc
   contenir moins de questions que demandé.
-- Aucun rattrapage après arrêt, pause, verrouillage ou veille. Un créneau non commencé
-  expire à la fin de sa minute. Les créneaux dépassés pendant une série ou une question
+- Aucun rattrapage après arrêt, pause ou veille. Le délai continue pendant le verrouillage, sans affichage ;
+  un créneau non commencé expire toujours à la fin de sa minute. Les créneaux dépassés pendant une série ou une question
   manuelle ne sont pas mis en file d'attente. Une question manuelle reste une seule
   question et ne décale pas les horaires suivants.
 - Une modification des horaires ne change pas la taille d'une série déjà commencée.
@@ -134,7 +135,8 @@ calendrier individuel de répétition espacée.
 - Une question est présentée seulement s’il existe une carte non vue ou arrivée à échéance et si l’intervalle global
   minimum après finalisation de la sollicitation précédente est écoulé. Si aucune carte n’est admissible à l’expiration
   de cet intervalle, l’assistant attend ; une carte qui devient admissible ensuite peut être affichée dès qu’elle est
-  due.
+  due. Le verrouillage de Windows ne suspend pas ce délai ; aucune question ni invitation ne s’affiche pendant le
+  verrouillage, et une question devenue due peut être présentée au déverrouillage.
 - Une même sollicitation ne présente qu’une seule carte. Après réponse, l’assistant attend le délai global complet avant
   le prochain affichage, même si d’autres cartes sont dues. Ne pas répéter immédiatement la dernière carte s’il existe
   une autre carte admissible.
@@ -154,8 +156,9 @@ calendrier individuel de répétition espacée.
   présentée immédiatement. `[Validated — choix du porteur]`
 - Si l’application est relancée avec l’assistant déjà activé dans les préférences, elle ne démarre pas automatiquement
   avec Windows ; au lancement manuel, elle attend un intervalle global complet avant la première sollicitation. Une
-  pause reprise, un déverrouillage et le retour de veille appliquent la même attente complète. Les questions manquées ne
-  sont jamais rattrapées.
+  pause reprise et le retour de veille appliquent la même attente complète. Le verrouillage ne remet pas le délai à
+  zéro : le décompte continue, sans affichage sur l’écran verrouillé. Les sollicitations manquées pendant la fermeture,
+  la veille ou la pause ne sont jamais rattrapées.
 - Hors affichage d’une question, le compagnon se déplace de façon autonome, lentement, dans la zone de travail du
   moniteur où il se trouve. Le mouvement est suspendu pendant la pause, lorsqu’une question est affichée, pendant le
   verrouillage et lorsque l’application est fermée. Le glisser-déposer par l’utilisateur repositionne le compagnon et
@@ -172,7 +175,7 @@ calendrier individuel de répétition espacée.
 | AST-02 | Fonctionnel     | Une carte non vue ou arrivée à échéance du paquet actif est affichée si et seulement si elle est admissible et que le délai global depuis la finalisation précédente est écoulé ; une carte future n’est jamais affichée avant son échéance. La première question après activation manuelle est immédiate. La réponse reste cachée jusqu’à action explicite. |   3   | `[Validated — règles du porteur]`                                |
 | AST-03 | Fonctionnel     | « À revoir » remet le niveau à 0 et fixe l’échéance à +2 min ; « Difficile » conserve le niveau et fixe l’échéance à +8 min ; « Correct » avance d’un niveau et « Facile » de deux, sans plafond, selon les intervalles du §3 (7 jours à partir du niveau 5) ; « Passer » ne modifie ni niveau ni échéance. Une seule action finale est enregistrée par sollicitation. |   3   | `[Validated — choix du porteur]`                                 |
 | AST-04 | Négatif         | Pause, assistant désactivé, application fermée, paquet absent ou vide entraînent zéro nouvelle fenêtre de question.                                                                                                                                                                                                                                          |   3   | `[Assumed: verify]`                                              |
-| AST-05 | Négatif         | Après lancement manuel avec préférence activée, veille, verrouillage ou reprise de pause, aucune sollicitation manquée n’est rattrapée ; la prochaine question survient au plus tôt après un intervalle global complet depuis le lancement/reprise.                                                                                                          |   3   | `[Validated — choix du porteur et réponse Q-4]`                  |
+| AST-05 | Négatif         | Après lancement manuel avec préférence activée, veille ou reprise de pause, aucune sollicitation manquée n’est rattrapée ; la prochaine question survient au plus tôt après un intervalle global complet depuis le lancement/reprise. Pendant le verrouillage, le délai continue sans afficher de fenêtre ; une question due peut être présentée au déverrouillage. |   3   | `[Validated — choix du porteur et réponse Q-4 ; évolution 2026-11-05]` |
 | AST-06 | Non fonctionnel | La fenêtre ne prend pas le focus clavier à une autre application lors de son affichage.                                                                                                                                                                                                                                                                      |   3   | `[Assumed: verify — comportement à vérifier sur le poste cible]` |
 | AST-07 | Limite          | Une carte dont l’échéance est dans le futur n’est pas présentée avant cette échéance, même si aucune autre carte n’est due ; les nouvelles cartes restent admissibles. Parmi plusieurs cartes admissibles, la plus ancienne échéance est prioritaire, puis l’identifiant stable en ordre ordinal croissant départage les égalités.                           |   3   | `[Validated — sélection et départage Q-6 confirmés]`             |
 | AST-08 | Négatif         | Aucun accès réseau, capture d’écran, frappe globale ou surveillance des autres applications n’a lieu ; le seul démarrage automatique est l’option utilisateur « Lancer Certif Buddy au démarrage de Windows », désactivable dans les options.                                                                                                                                                                                               |   3   | `[Assumed: verify — périmètre local]`                            |

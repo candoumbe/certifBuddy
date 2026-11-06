@@ -86,6 +86,11 @@ public partial class MainWindow
             return;
         }
 
+        if (_isSystemLocked)
+        {
+            return;
+        }
+
         RefreshAssistantControls();
         if (!_companionDisplayStateMachine.IsHidden)
         {
@@ -168,7 +173,7 @@ public partial class MainWindow
 
     private void UpdateSystemAvailability()
     {
-        if (_isSystemLocked || _isSystemSuspended || _isTeamsMeetingActive)
+        if (_isSystemSuspended || _isTeamsMeetingActive)
         {
             _assistantSession.Suspend();
             _presentedCardIds.Clear();
@@ -177,6 +182,11 @@ public partial class MainWindow
         else
         {
             _assistantSession.Resume();
+        }
+
+        if (_isSystemLocked)
+        {
+            DismissScheduledReviewInvitation();
         }
 
         RefreshAssistantControls();

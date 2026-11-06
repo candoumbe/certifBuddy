@@ -8,6 +8,7 @@ internal static class NativeMethods
     internal const long WS_EX_TOOLWINDOW = 0x00000080L;
     internal const long WS_EX_NOACTIVATE = 0x08000000L;
     internal const int WM_MOUSEACTIVATE = 0x0021;
+    internal const int WM_ACTIVATEAPP = 0x001C;
     internal const int WM_MOVING = 0x0216;
     internal const int WM_SYSCOMMAND = 0x0112;
     internal const int SC_CLOSE = 0xF060;

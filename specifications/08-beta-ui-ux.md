@@ -139,8 +139,9 @@ les données d’essai donnent des agrégats exacts.
   alpha de redémarrage du délai global. Le clic sur l’invitation de retour d’une série planifiée, lui, commence cette
   série. `[Validated — demande manuelle unique confirmée par le porteur, 2026-10-21 ; absence de chevauchement alpha]`
 - « Interrompre » annule le reste de la série : la question ouverte est fermée une fois en « sans résultat » ; aucune
-  question restante non présentée ne produit d’historique. Pause, veille, verrouillage et redémarrage ne rejouent pas le
-  reste d’une série ; la reprise attend l’intervalle complet selon les règles alpha.
+  question restante non présentée ne produit d’historique. Pause, veille et redémarrage ne rejouent pas le reste d’une
+  série ; la reprise attend l’intervalle complet selon les règles alpha. Le verrouillage seul ne suspend pas la série ni
+  le délai ; aucune fenêtre n’est affichée avant le déverrouillage.
   `[Validated — D-11, D-30 et application aux séries]`
 - La fermeture de la bulle sans autoévaluation ni « Passer » termine la série et enregistre uniquement la question
   ouverte comme « sans résultat » ; elle ne force pas l’ouverture de la suivante. Le délai Y repart de cette fermeture.

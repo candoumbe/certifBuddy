@@ -198,7 +198,6 @@ public sealed class AssistantSession
         if (_isManualPresentation)
         {
             _isManualPresentation = false;
-            ScheduleNext();
             return;
         }
 

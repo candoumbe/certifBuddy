@@ -262,6 +262,12 @@ public partial class CompanionWindow : Window
 
     private void CompanionSurface_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
+        // Foreground ownership lets Windows dismiss the menu when the user clicks another app.
+        if (_source is not null && !NativeMethods.SetForegroundWindow(_source.Handle))
+        {
+            System.Diagnostics.Trace.TraceWarning("Could not bring the companion context menu owner to the foreground.");
+        }
+
         HideCompanionMenuItem.IsEnabled = IsVisible;
         AssistantMenuItem.Header = FindResource(
             _isAssistantActive ? "PauseAssistant" : "ResumeAssistant");
@@ -441,14 +447,19 @@ public partial class CompanionWindow : Window
         _source?.RemoveHook(ConstrainMoveHook);
     }
 
-    /// <summary>Keeps the window inside the work area of the monitor under the cursor while dragging.</summary>
-    private static IntPtr ConstrainMoveHook(
+    /// <summary>Dismisses the menu on app deactivation and constrains the window while dragging.</summary>
+    private IntPtr ConstrainMoveHook(
         IntPtr hwnd,
         int message,
         IntPtr wParam,
         IntPtr lParam,
         ref bool handled)
     {
+        if (message == NativeMethods.WM_ACTIVATEAPP && wParam == IntPtr.Zero)
+        {
+            CompanionContextMenu.IsOpen = false;
+        }
+
         if (message != NativeMethods.WM_MOVING || lParam == IntPtr.Zero)
         {
             return IntPtr.Zero;

@@ -215,6 +215,7 @@ public partial class MainWindow
             UiLanguageComboBox.SelectedValue = settings.UiLanguage;
             SelectUiThemeOption(settings.UiTheme);
             PauseDuringTeamsMeetingsCheckBox.IsChecked = settings.PauseDuringTeamsMeetings;
+            AutoHideCompanionAfterSeriesCheckBox.IsChecked = settings.AutoHideCompanionAfterSeries;
             LaunchAtStartupCheckBox.IsChecked = settings.LaunchAtStartup;
         }
         catch (LocalStorageException exception)
@@ -295,6 +296,27 @@ public partial class MainWindow
                 TeamsDetectionStatus.Visibility = Visibility.Collapsed;
                 ApplyTeamsMeetingState(false);
             }
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+            RefreshAssistantPreferences();
+        }
+    }
+
+    private void AutoHideCompanionAfterSeries_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences)
+        {
+            return;
+        }
+
+        var enabled = AutoHideCompanionAfterSeriesCheckBox.IsChecked == true;
+        try
+        {
+            var settings = _localStore.GetSettings();
+            _localStore.SaveSettings(settings with { AutoHideCompanionAfterSeries = enabled });
+            _autoHideCompanionAfterSeries = enabled;
         }
         catch (LocalStorageException exception)
         {

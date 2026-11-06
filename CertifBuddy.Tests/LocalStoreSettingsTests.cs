@@ -80,6 +80,22 @@ public sealed class LocalStoreSettingsTests : LocalStoreTestBase
     }
 
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void SaveSettings_PersistsAutoHideCompanionAfterSeriesAcrossRestart(bool enabled)
+    {
+        Assert.IsFalse(Store.GetSettings().AutoHideCompanionAfterSeries);
+        Store.SaveSettings(Store.GetSettings() with { AutoHideCompanionAfterSeries = enabled });
+        Store.SaveSettings(Store.GetSettings() with { UiLanguage = "en" });
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var settings = new LocalStore(database).GetSettings();
+        Assert.AreEqual(enabled, settings.AutoHideCompanionAfterSeries);
+        Assert.AreEqual("en", settings.UiLanguage);
+    }
+
+    [TestMethod]
     [DataRow(ThemePreference.Light)]
     [DataRow(ThemePreference.Dark)]
     [DataRow(ThemePreference.System)]
