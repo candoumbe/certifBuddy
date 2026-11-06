@@ -71,6 +71,7 @@ public partial class MainWindow : Window
         _companionWindow.HideRequested += CompanionWindow_HideRequested;
         _companionWindow.AssistantToggleRequested += CompanionWindow_AssistantToggleRequested;
         _companionWindow.ShowApplicationRequested += CompanionWindow_ShowApplicationRequested;
+        _companionWindow.CompanionSettingsRequested += CompanionWindow_CompanionSettingsRequested;
         _companionWindow.WanderingToggleRequested += CompanionWindow_WanderingToggleRequested;
         _characterStateMachine.StateChanged += _companionWindow.SetCharacterState;
         _avatarLoadError = LoadCompanionAvatar(_activeAvatarPresetId);

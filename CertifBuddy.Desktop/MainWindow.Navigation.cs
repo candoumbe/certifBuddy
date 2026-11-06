@@ -8,6 +8,8 @@ namespace CertifBuddy.Desktop;
 public partial class MainWindow
 {
     private MainPage _currentPage = MainPage.Home;
+    private SettingsSection _currentSettingsSection = SettingsSection.Reviews;
+    private bool _isRefreshingSettingsNavigation;
     private readonly Action<Uri> _openExternalLink;
     private static readonly Uri OtherResourcesUri = new(
         "https://dev.azure.com/exakis-lyn-log-net/Exakis%20-%20Collectif%20Industrialisation%20et%20Amelioration/_wiki/wikis/Exakis%20-%20CIA%20Wiki/53/Certifications");
@@ -51,16 +53,50 @@ public partial class MainWindow
     private void NavigateStatistics_Click(object sender, RoutedEventArgs e) =>
         NavigateTo(MainPage.Statistics);
 
-    private void NavigateAvatar_Click(object sender, RoutedEventArgs e) =>
-        NavigateTo(MainPage.Avatar);
+    private void NavigateSettings_Click(object sender, RoutedEventArgs e) =>
+        NavigateToSettings(SettingsSection.Reviews);
 
-    private void NavigateOptions_Click(object sender, RoutedEventArgs e) =>
-        NavigateTo(MainPage.Options);
+    private void NavigateReviewSettings_Click(object sender, RoutedEventArgs e) =>
+        NavigateToSettings(SettingsSection.Reviews);
+
+    private void NavigateCompanionSettings_Click(object sender, RoutedEventArgs e) =>
+        NavigateToSettings(SettingsSection.Companion);
+
+    private void SettingsSection_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingSettingsNavigation
+            || sender is not System.Windows.Controls.RadioButton
+            {
+                IsChecked: true,
+                Tag: string section
+            })
+        {
+            return;
+        }
+
+        if (Enum.TryParse<SettingsSection>(section, out var selectedSection))
+        {
+            NavigateToSettings(selectedSection);
+        }
+    }
+
+    private void NavigateToSettings(SettingsSection section)
+    {
+        if (_currentPage == MainPage.Settings
+            && _currentSettingsSection == SettingsSection.Companion
+            && section != SettingsSection.Companion)
+        {
+            CloseBubblePreview();
+        }
+
+        _currentSettingsSection = section;
+        NavigateTo(MainPage.Settings);
+    }
 
     private void NavigateTo(MainPage page)
     {
         _currentPage = page;
-        if (page != MainPage.Avatar)
+        if (page != MainPage.Settings || _currentSettingsSection != SettingsSection.Companion)
         {
             CloseBubblePreview();
         }
@@ -99,13 +135,9 @@ public partial class MainWindow
                 Button: NavigationStatisticsButton,
                 LabelKey: "NavigationStatistics"),
             (
-                Page: MainPage.Avatar,
-                Button: NavigationAvatarButton,
-                LabelKey: "NavigationAvatar"),
-            (
-                Page: MainPage.Options,
-                Button: NavigationOptionsButton,
-                LabelKey: "NavigationOptions")
+                Page: MainPage.Settings,
+                Button: NavigationSettingsButton,
+                LabelKey: "NavigationSettings")
         };
 
         foreach (var item in navigationItems)
@@ -144,12 +176,33 @@ public partial class MainWindow
         StatisticsPageContent.Visibility = page == MainPage.Statistics
             ? Visibility.Visible
             : Visibility.Collapsed;
-        AvatarPageContent.Visibility = page == MainPage.Avatar
+        ReviewSettingsPageContent.Visibility = page == MainPage.Settings
+            && _currentSettingsSection == SettingsSection.Reviews
             ? Visibility.Visible
             : Visibility.Collapsed;
-        OptionsPageContent.Visibility = page == MainPage.Options
+        CompanionSettingsPageContent.Visibility = page == MainPage.Settings
+            && _currentSettingsSection == SettingsSection.Companion
             ? Visibility.Visible
             : Visibility.Collapsed;
+        ApplicationSettingsPageContent.Visibility = page == MainPage.Settings
+            && _currentSettingsSection == SettingsSection.Application
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        SettingsSectionNavigation.Visibility = page == MainPage.Settings
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        _isRefreshingSettingsNavigation = true;
+        try
+        {
+            SettingsReviewsTab.IsChecked = _currentSettingsSection == SettingsSection.Reviews;
+            SettingsCompanionTab.IsChecked = _currentSettingsSection == SettingsSection.Companion;
+            SettingsApplicationTab.IsChecked = _currentSettingsSection == SettingsSection.Application;
+        }
+        finally
+        {
+            _isRefreshingSettingsNavigation = false;
+        }
     }
 
     private enum MainPage
@@ -158,7 +211,13 @@ public partial class MainWindow
         Library,
         Packages,
         Statistics,
-        Avatar,
-        Options
+        Settings
+    }
+
+    private enum SettingsSection
+    {
+        Reviews,
+        Companion,
+        Application
     }
 }

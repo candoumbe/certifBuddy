@@ -66,6 +66,8 @@ public partial class CompanionWindow : Window
 
     public event Action? ShowApplicationRequested;
 
+    public event Action? CompanionSettingsRequested;
+
     /// <summary>Raised when the user asks, from the context menu, to start or stop walking.</summary>
     public event Action? WanderingToggleRequested;
 
@@ -283,6 +285,9 @@ public partial class CompanionWindow : Window
 
     private void ShowApplicationMenuItem_Click(object sender, RoutedEventArgs e) =>
         ShowApplicationRequested?.Invoke();
+
+    private void CompanionSettingsMenuItem_Click(object sender, RoutedEventArgs e) =>
+        CompanionSettingsRequested?.Invoke();
 
     private void CompanionWanderingMenuItem_Click(object sender, RoutedEventArgs e) =>
         WanderingToggleRequested?.Invoke();

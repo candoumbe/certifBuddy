@@ -26,25 +26,35 @@ public partial class MainWindow
         }
     }
 
-    private void CompanionWandering_Click(object sender, RoutedEventArgs e) =>
-        ToggleCompanionWandering();
+    private void CompanionWandering_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences)
+        {
+            return;
+        }
+
+        SetCompanionWandering(CompanionWanderingToggle.IsChecked == true);
+    }
 
     private void CompanionWindow_WanderingToggleRequested() => ToggleCompanionWandering();
 
-    private void ToggleCompanionWandering()
+    private void ToggleCompanionWandering() =>
+        SetCompanionWandering(!_companionWanderingEnabled);
+
+    private void SetCompanionWandering(bool enabled)
     {
-        var enabled = !_companionWanderingEnabled;
         try
         {
             var settings = _localStore.GetSettings();
             _localStore.SaveSettings(settings with { CompanionWanderingEnabled = enabled });
             _companionWanderingEnabled = enabled;
             _companionWindow.IsWanderingEnabled = enabled;
-            RefreshCompanionWanderingButton();
+            RefreshCompanionWanderingMenu();
         }
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
+            RefreshCompanionWanderingToggle();
         }
     }
 
@@ -119,6 +129,17 @@ public partial class MainWindow
 
     private void CompanionWindow_ShowApplicationRequested()
     {
+        ShowMainWindow();
+    }
+
+    private void CompanionWindow_CompanionSettingsRequested()
+    {
+        ShowMainWindow();
+        NavigateToSettings(SettingsSection.Companion);
+    }
+
+    private void ShowMainWindow()
+    {
         if (WindowState == WindowState.Minimized)
         {
             WindowState = WindowState.Normal;
@@ -143,10 +164,27 @@ public partial class MainWindow
         RefreshTrayMenu();
     }
 
-    private void RefreshCompanionWanderingButton()
+    private void RefreshCompanionWanderingMenu()
     {
-        CompanionWanderingButton.Content = Text(
-            _companionWanderingEnabled ? "DisableCompanionWandering" : "EnableCompanionWandering");
         RefreshTrayMenu();
+    }
+
+    private void RefreshCompanionWanderingToggle()
+    {
+        if (CompanionWanderingToggle is null)
+        {
+            return;
+        }
+
+        var wasRefreshing = _isRefreshingPreferences;
+        _isRefreshingPreferences = true;
+        try
+        {
+            CompanionWanderingToggle.IsChecked = _companionWanderingEnabled;
+        }
+        finally
+        {
+            _isRefreshingPreferences = wasRefreshing;
+        }
     }
 }

@@ -283,6 +283,13 @@ public partial class MainWindow
         RefreshAvatarPresetSelectionState();
     }
 
+    private void CancelAvatarPreset_Click(object sender, RoutedEventArgs e)
+    {
+        _pendingAvatarPresetId = _activeAvatarPresetId;
+        RefreshAvatarSelectionStatus();
+        RefreshAvatarPresetSelectionState();
+    }
+
     private void ApplyAvatarPreset_Click(object sender, RoutedEventArgs e)
     {
         if (_pendingAvatarPresetId == _activeAvatarPresetId
@@ -383,8 +390,10 @@ public partial class MainWindow
 
     private void RefreshAvatarPresetSelectionState()
     {
-        ApplyAvatarPresetButton.IsEnabled = _pendingAvatarPresetId != _activeAvatarPresetId
+        var hasPendingSelection = _pendingAvatarPresetId != _activeAvatarPresetId
             && _avatarPresets.ContainsKey(_pendingAvatarPresetId);
+        ApplyAvatarPresetButton.IsEnabled = hasPendingSelection;
+        CancelAvatarPresetButton.IsEnabled = hasPendingSelection;
         foreach (var option in GetAvatarOptions())
         {
             option.CurrentIndicator.Visibility = option.PresetId == _activeAvatarPresetId
