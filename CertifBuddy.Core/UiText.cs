@@ -182,7 +182,7 @@ public static class UiText
             ["QcmIncorrectSelected"] = ("✗ Mauvaise réponse", "✗ Incorrect"),
             ["QcmCorrectMissed"] = ("! Bonne réponse non cochée", "! Correct answer not selected"),
             ["QcmSelfAssessmentHint"] = ("Cette correction est indicative : seule votre autoévaluation ci-dessous est enregistrée.", "This check is a guide only: only your self-assessment below is recorded."),
-            ["CloseWithoutResultHint"] = ("Fermer la bulle (✕) termine la sollicitation sans résultat.", "Closing the bubble (✕) ends the prompt without a result."),
+            ["MoreContentBelow"] = ("Du contenu reste à lire plus bas.", "More content below."),
             ["ReviewResultNotSaved"] = ("Le résultat n’a pas pu être enregistré.", "The result could not be saved."),
             ["PackagesHeading"] = ("Paquets de révision", "Revision packages"),
             ["PackageCardsHeading"] = ("Questions du paquet", "Package questions"),

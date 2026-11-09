@@ -79,112 +79,138 @@
                                Style="{StaticResource SectionHeadingTextStyle}" />
                 </DockPanel>
 
-                <ScrollViewer Grid.Row="1"
-                              Margin="0,10,0,12"
-                              MaxHeight="360"
-                              VerticalScrollBarVisibility="Auto">
-                    <StackPanel>
-                        <TextBlock x:Name="QuestionTextBlock"
-                                   Style="{StaticResource BodyTextStyle}"
-                                   FontSize="16"
-                                   TextWrapping="Wrap" />
-                        <Grid x:Name="QuestionImageContainer"
-                              Margin="0,10,0,0"
-                              HorizontalAlignment="Left"
-                              Visibility="Collapsed">
-                            <Image x:Name="QuestionImage"
-                                   MaxHeight="200"
-                                   HorizontalAlignment="Left"
-                                   Stretch="Uniform"
-                                   Visibility="Collapsed" />
-                            <Button x:Name="QuestionImageEnlargeButton"
-                                    Margin="6"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Top"
-                                    Style="{StaticResource SecondaryIconButtonStyle}"
-                                    Visibility="Collapsed"
-                                    Content="&#xE8A3;"
-                                    ToolTip="{DynamicResource OpenImageLarger}"
-                                    AutomationProperties.Name="{DynamicResource OpenImageLarger}"
-                                    Click="QuestionImageEnlarge_Click" />
-                        </Grid>
-                        <TextBlock x:Name="QuestionImageErrorTextBlock"
-                                   Margin="0,8,0,0"
-                                   Style="{StaticResource ValidationTextStyle}"
-                                   Text="{DynamicResource QuestionImageCouldNotBeLoaded}"
-                                   TextWrapping="Wrap"
-                                   Visibility="Collapsed" />
-                        <TextBlock x:Name="PackageOriginTextBlock"
-                                   Margin="0,8,0,0"
-                                   Style="{StaticResource CaptionTextStyle}"
-                                   TextWrapping="Wrap"
-                                   Visibility="Collapsed" />
-                        <StackPanel x:Name="QcmPanel"
-                                    Margin="0,12,0,0"
-                                    Visibility="Collapsed">
-                            <TextBlock x:Name="QcmModeTextBlock"
-                                       Margin="0,0,0,6"
-                                       Style="{StaticResource CaptionTextStyle}"
-                                       FontWeight="Bold"
+                <Grid Grid.Row="1" Margin="0,10,0,12">
+                    <ScrollViewer x:Name="QuestionScrollViewer"
+                                  MaxHeight="360"
+                                  VerticalScrollBarVisibility="Auto"
+                                  ScrollChanged="QuestionScrollViewer_ScrollChanged"
+                                  SizeChanged="QuestionScrollViewer_SizeChanged">
+                        <StackPanel>
+                            <TextBlock x:Name="QuestionTextBlock"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       FontSize="16"
                                        TextWrapping="Wrap" />
-                            <StackPanel x:Name="QcmChoicesPanel" />
-                            <TextBlock x:Name="QcmSelfAssessmentTextBlock"
-                                       Margin="0,2,0,0"
-                                       Style="{StaticResource CaptionTextStyle}"
-                                       Text="{DynamicResource QcmSelfAssessmentHint}"
+                            <Grid x:Name="QuestionImageContainer"
+                                  Margin="0,10,0,0"
+                                  HorizontalAlignment="Left"
+                                  Visibility="Collapsed">
+                                <Image x:Name="QuestionImage"
+                                       MaxHeight="200"
+                                       HorizontalAlignment="Left"
+                                       Stretch="Uniform"
+                                       Visibility="Collapsed" />
+                                <Button x:Name="QuestionImageEnlargeButton"
+                                        Margin="6"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Top"
+                                        Style="{StaticResource SecondaryIconButtonStyle}"
+                                        Visibility="Collapsed"
+                                        Content="&#xE8A3;"
+                                        ToolTip="{DynamicResource OpenImageLarger}"
+                                        AutomationProperties.Name="{DynamicResource OpenImageLarger}"
+                                        Click="QuestionImageEnlarge_Click" />
+                            </Grid>
+                            <TextBlock x:Name="QuestionImageErrorTextBlock"
+                                       Margin="0,8,0,0"
+                                       Style="{StaticResource ValidationTextStyle}"
+                                       Text="{DynamicResource QuestionImageCouldNotBeLoaded}"
                                        TextWrapping="Wrap"
                                        Visibility="Collapsed" />
-                        </StackPanel>
-                        <Border x:Name="AnswerPanel"
-                                Style="{StaticResource ReviewAnswerSurfaceStyle}"
-                                Visibility="Collapsed">
-                            <StackPanel>
-                                <TextBlock x:Name="AnswerCaptionTextBlock"
-                                           Text="{DynamicResource Answer}"
+                            <TextBlock x:Name="PackageOriginTextBlock"
+                                       Margin="0,8,0,0"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed" />
+                            <StackPanel x:Name="QcmPanel"
+                                        Margin="0,12,0,0"
+                                        Visibility="Collapsed">
+                                <TextBlock x:Name="QcmModeTextBlock"
+                                           Margin="0,0,0,6"
                                            Style="{StaticResource CaptionTextStyle}"
-                                           FontWeight="Bold" />
-                                <TextBlock x:Name="AnswerTextBlock"
-                                           Margin="0,6,0,0"
-                                           Style="{StaticResource BodyTextStyle}"
-                                           FontSize="15"
+                                           FontWeight="Bold"
                                            TextWrapping="Wrap" />
-                                <Grid x:Name="AnswerImageContainer"
-                                      Margin="0,10,0,0"
-                                      HorizontalAlignment="Left"
-                                      Visibility="Collapsed">
-                                    <Image x:Name="AnswerImage"
-                                           MaxHeight="200"
-                                           MaxWidth="340"
-                                           HorizontalAlignment="Left"
-                                           Stretch="Uniform"
-                                           Visibility="Collapsed" />
-                                    <Button x:Name="AnswerImageEnlargeButton"
-                                            Margin="6"
-                                            HorizontalAlignment="Right"
-                                            VerticalAlignment="Top"
-                                            Style="{StaticResource SecondaryIconButtonStyle}"
-                                            Visibility="Collapsed"
-                                            Content="&#xE8A3;"
-                                            ToolTip="{DynamicResource OpenImageLarger}"
-                                            AutomationProperties.Name="{DynamicResource OpenImageLarger}"
-                                            Click="AnswerImageEnlarge_Click" />
-                                </Grid>
-                                <TextBlock x:Name="AnswerImageErrorTextBlock"
-                                           Margin="0,8,0,0"
-                                           Style="{StaticResource ValidationTextStyle}"
-                                           Text="{DynamicResource AnswerImageCouldNotBeLoaded}"
+                                <StackPanel x:Name="QcmChoicesPanel" />
+                                <TextBlock x:Name="QcmSelfAssessmentTextBlock"
+                                           Margin="0,2,0,0"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Text="{DynamicResource QcmSelfAssessmentHint}"
                                            TextWrapping="Wrap"
                                            Visibility="Collapsed" />
-                                <controls:LinkifiedTextBlock x:Name="ExplanationTextBlock"
-                                                             Margin="0,8,0,0"
-                                                             Style="{StaticResource SecondaryTextStyle}"
-                                                             FontSize="13"
-                                                             TextWrapping="Wrap"
-                                                             Visibility="Collapsed" />
                             </StackPanel>
-                        </Border>
-                    </StackPanel>
-                </ScrollViewer>
+                            <Border x:Name="AnswerPanel"
+                                    Style="{StaticResource ReviewAnswerSurfaceStyle}"
+                                    Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock x:Name="AnswerCaptionTextBlock"
+                                               Text="{DynamicResource Answer}"
+                                               Style="{StaticResource CaptionTextStyle}"
+                                               FontWeight="Bold" />
+                                    <TextBlock x:Name="AnswerTextBlock"
+                                               Margin="0,6,0,0"
+                                               Style="{StaticResource BodyTextStyle}"
+                                               FontSize="15"
+                                               TextWrapping="Wrap" />
+                                    <Grid x:Name="AnswerImageContainer"
+                                          Margin="0,10,0,0"
+                                          HorizontalAlignment="Left"
+                                          Visibility="Collapsed">
+                                        <Image x:Name="AnswerImage"
+                                               MaxHeight="200"
+                                               MaxWidth="340"
+                                               HorizontalAlignment="Left"
+                                               Stretch="Uniform"
+                                               Visibility="Collapsed" />
+                                        <Button x:Name="AnswerImageEnlargeButton"
+                                                Margin="6"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                Style="{StaticResource SecondaryIconButtonStyle}"
+                                                Visibility="Collapsed"
+                                                Content="&#xE8A3;"
+                                                ToolTip="{DynamicResource OpenImageLarger}"
+                                                AutomationProperties.Name="{DynamicResource OpenImageLarger}"
+                                                Click="AnswerImageEnlarge_Click" />
+                                    </Grid>
+                                    <TextBlock x:Name="AnswerImageErrorTextBlock"
+                                               Margin="0,8,0,0"
+                                               Style="{StaticResource ValidationTextStyle}"
+                                               Text="{DynamicResource AnswerImageCouldNotBeLoaded}"
+                                               TextWrapping="Wrap"
+                                               Visibility="Collapsed" />
+                                    <controls:LinkifiedTextBlock x:Name="ExplanationTextBlock"
+                                                                 Margin="0,8,0,0"
+                                                                 Style="{StaticResource SecondaryTextStyle}"
+                                                                 FontSize="13"
+                                                                 TextWrapping="Wrap"
+                                                                 Visibility="Collapsed" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Grid x:Name="QuestionScrollIndicator"
+                          Height="40"
+                          VerticalAlignment="Bottom"
+                          IsHitTestVisible="False"
+                          AutomationProperties.Name="{DynamicResource MoreContentBelow}"
+                          Visibility="Collapsed">
+                        <Grid.Background>
+                            <DynamicResource ResourceKey="SurfaceBrush" />
+                        </Grid.Background>
+                        <Grid.OpacityMask>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#00000000" Offset="0" />
+                                <GradientStop Color="#FF000000" Offset="1" />
+                            </LinearGradientBrush>
+                        </Grid.OpacityMask>
+                        <TextBlock Margin="0,0,0,3"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Bottom"
+                                   FontFamily="{StaticResource MagellanIconFontFamily}"
+                                   FontSize="14"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Text="&#xE70D;" />
+                    </Grid>
+                </Grid>
 
                 <StackPanel Grid.Row="2">
                     <Button x:Name="RevealAnswerButton"
@@ -261,10 +287,6 @@
                                 Content="{DynamicResource PauseAssistant}"
                                 Click="Pause_Click" />
                     </StackPanel>
-                    <TextBlock Margin="0,8,0,0"
-                               Style="{StaticResource CaptionTextStyle}"
-                               TextWrapping="Wrap"
-                               Text="{DynamicResource CloseWithoutResultHint}" />
                 </StackPanel>
             </Grid>
         </Border>

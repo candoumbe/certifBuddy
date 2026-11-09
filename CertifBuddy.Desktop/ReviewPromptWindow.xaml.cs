@@ -361,6 +361,7 @@ public partial class ReviewPromptWindow : Window
 
     private void Window_ContentRendered(object? sender, EventArgs e)
     {
+        UpdateQuestionScrollIndicator();
         if (_isPreview)
         {
             UpdateReviewLevelLabels(_card.ReviewLevel);
@@ -377,6 +378,25 @@ public partial class ReviewPromptWindow : Window
             ShowStorageError("ReviewPromptNotSaved", exception);
             CloseIfOpen();
         }
+    }
+
+    private void QuestionScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        UpdateQuestionScrollIndicator();
+    }
+
+    private void QuestionScrollViewer_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        UpdateQuestionScrollIndicator();
+    }
+
+    private void UpdateQuestionScrollIndicator()
+    {
+        QuestionScrollIndicator.Visibility =
+            QuestionScrollViewer.ScrollableHeight > 0
+            && QuestionScrollViewer.VerticalOffset < QuestionScrollViewer.ScrollableHeight - 1
+                ? Visibility.Visible
+                : Visibility.Collapsed;
     }
 
     private void RevealAnswer_Click(object sender, RoutedEventArgs e)
