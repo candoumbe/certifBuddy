@@ -539,6 +539,37 @@
         <Setter Property="MinHeight" Value="{StaticResource MagellanButtonSmallHeight}" />
     </Style>
 
+    <Style x:Key="ReviewImageZoomButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource SecondaryIconButtonStyle}">
+        <Setter Property="Opacity" Value="0" />
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Grid}}" Value="False" />
+                    <Condition Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource Self}}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                             To="0"
+                                             Duration="0:0:0.08" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+                <MultiDataTrigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                             To="1"
+                                             Duration="0:0:0.08" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="ReviewAnotherButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource GhostSmallButtonStyle}">
         <Setter Property="BorderBrush" Value="{DynamicResource MagellanInfoBorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource ReviewEasyTextBrush}" />
