@@ -229,6 +229,10 @@
                     <TextBlock Margin="0,6,0,0"
                                Text="{DynamicResource SettingsReviewsSubtitle}"
                                Style="{StaticResource PageSubtitleTextStyle}" />
+                    <TextBlock Margin="0,10,0,0"
+                               Text="{DynamicResource SettingsAutoSaveHelp}"
+                               TextWrapping="Wrap"
+                               Style="{StaticResource PageSubtitleTextStyle}" />
 
                     <Border Margin="0,24,0,0" Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
@@ -257,6 +261,7 @@
                                                    Text="{DynamicResource QuestionsPerSeries}"
                                                    Style="{StaticResource FieldLabelTextStyle}" />
                                         <TextBox x:Name="QuestionsPerSeriesTextBox"
+                                                 LostFocus="ReviewSettings_LostFocus"
                                                  Width="128"
                                                  HorizontalAlignment="Left"
                                                  Style="{StaticResource FormFieldStyle}"
@@ -268,6 +273,7 @@
                                                    Text="{DynamicResource AssistantInterval}"
                                                    Style="{StaticResource FieldLabelTextStyle}" />
                                         <TextBox x:Name="IntervalMinutesTextBox"
+                                                 LostFocus="ReviewSettings_LostFocus"
                                                  Width="72"
                                                  HorizontalAlignment="Left"
                                                  Style="{StaticResource FormFieldStyle}"
@@ -294,6 +300,7 @@
                                                     <TextBlock Text="{DynamicResource ScheduleTime}"
                                                                Style="{StaticResource FieldLabelTextStyle}" />
                                                     <TextBox x:Name="ScheduleTimeTextBox"
+                                                             LostFocus="ReviewSettings_LostFocus"
                                                              Text="{Binding TimeText, UpdateSourceTrigger=PropertyChanged}"
                                                              Width="88"
                                                              Style="{StaticResource FormFieldStyle}"
@@ -304,6 +311,7 @@
                                                     <TextBlock Text="{DynamicResource QuestionsPerSeries}"
                                                                Style="{StaticResource FieldLabelTextStyle}" />
                                                     <TextBox x:Name="ScheduleQuestionsTextBox"
+                                                             LostFocus="ReviewSettings_LostFocus"
                                                              Text="{Binding QuestionsText, UpdateSourceTrigger=PropertyChanged}"
                                                              Width="128"
                                                              Style="{StaticResource FormFieldStyle}"
@@ -331,18 +339,6 @@
                                        TextWrapping="Wrap"
                                        Visibility="Collapsed"
                                        AutomationProperties.LiveSetting="Polite" />
-                            <WrapPanel Margin="0,16,0,0">
-                                <Button x:Name="SaveReviewSettingsButton"
-                                        Margin="0,0,8,0"
-                                        HorizontalAlignment="Left"
-                                        Style="{StaticResource PrimaryButtonStyle}"
-                                        Content="{DynamicResource Save}"
-                                        Click="SaveInterval_Click" />
-                                <Button x:Name="CancelReviewSettingsButton"
-                                        Style="{StaticResource SecondaryButtonStyle}"
-                                        Content="{DynamicResource Cancel}"
-                                        Click="CancelReviewSettings_Click" />
-                            </WrapPanel>
                         </StackPanel>
                     </Border>
 
@@ -359,6 +355,7 @@
                                            Text="{DynamicResource ReviewSnoozeMinutes}"
                                            Style="{StaticResource FieldLabelTextStyle}" />
                                 <TextBox x:Name="ReviewSnoozeMinutesTextBox"
+                                         LostFocus="InvitationSettings_LostFocus"
                                          Width="72"
                                          HorizontalAlignment="Left"
                                          Style="{StaticResource FormFieldStyle}"
@@ -372,17 +369,6 @@
                                        TextWrapping="Wrap"
                                        Visibility="Collapsed"
                                        AutomationProperties.LiveSetting="Polite" />
-                            <WrapPanel Margin="0,16,0,0">
-                                <Button x:Name="SaveInvitationSettingsButton"
-                                        Margin="0,0,8,0"
-                                        Style="{StaticResource PrimaryButtonStyle}"
-                                        Content="{DynamicResource Save}"
-                                        Click="SaveInvitationSettings_Click" />
-                                <Button x:Name="CancelInvitationSettingsButton"
-                                        Style="{StaticResource SecondaryButtonStyle}"
-                                        Content="{DynamicResource Cancel}"
-                                        Click="CancelInvitationSettings_Click" />
-                            </WrapPanel>
                         </StackPanel>
                     </Border>
 
@@ -1548,21 +1534,6 @@
                                     </StackPanel>
                                 </RadioButton>
                             </WrapPanel>
-                    <WrapPanel Margin="0,20,0,0">
-                        <Button x:Name="ApplyAvatarPresetButton"
-                                Margin="0,0,8,8"
-                                HorizontalAlignment="Left"
-                                Style="{StaticResource PrimaryButtonStyle}"
-                                Content="{DynamicResource AvatarApplySelection}"
-                                Click="ApplyAvatarPreset_Click"
-                                IsEnabled="False" />
-                        <Button x:Name="CancelAvatarPresetButton"
-                                Margin="0,0,8,8"
-                                Style="{StaticResource SecondaryButtonStyle}"
-                                Content="{DynamicResource Cancel}"
-                                Click="CancelAvatarPreset_Click"
-                                IsEnabled="False" />
-                    </WrapPanel>
                     </StackPanel>
                     </Border>
                     <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">

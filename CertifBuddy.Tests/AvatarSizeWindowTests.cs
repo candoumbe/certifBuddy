@@ -163,6 +163,22 @@ public sealed partial class PackageQuestionsWindowTests
                     Assert.AreEqual(option.ActualWidth, option.ActualHeight, 0.01);
                 }
             }
+            Assert.IsNull(window.FindName("ApplyAvatarPresetButton"));
+            Assert.IsNull(window.FindName("CancelAvatarPresetButton"));
+            Assert.AreEqual(originalSettings.AvatarPresetId, Store.GetSettings().AvatarPresetId,
+                "Initializing the previews preserves the saved avatar.");
+            var originalAvatar = presetGrid.Children.OfType<RadioButton>()
+                .Single(option => option.IsChecked == true);
+            var alternateAvatar = presetGrid.Children.OfType<RadioButton>()
+                .First(option => option.IsEnabled && option.IsChecked != true);
+            alternateAvatar.IsChecked = true;
+            Assert.AreEqual((string)alternateAvatar.Tag, Store.GetSettings().AvatarPresetId);
+            Assert.AreSame(
+                VisualDescendants(alternateAvatar).OfType<PixelArtCharacterControl>()
+                    .Single().Preset,
+                companion.CharacterControl.Preset, "Selection applies the avatar immediately.");
+            originalAvatar.IsChecked = true;
+            Assert.AreEqual(originalSettings.AvatarPresetId, Store.GetSettings().AvatarPresetId);
             Assert.AreEqual("Aperçu de la bulle", previewButton.Content);
             previewButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var preview = Application.Current.Windows.OfType<ReviewPromptWindow>().Single();

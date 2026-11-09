@@ -48,7 +48,6 @@ public partial class MainWindow : Window
         _startupRegistration = startupRegistration;
         var settings = _localStore.GetSettings();
         _activeAvatarPresetId = settings.AvatarPresetId;
-        _pendingAvatarPresetId = settings.AvatarPresetId;
         _uiLanguage = settings.UiLanguage;
         _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
         _companionWanderingEnabled = settings.CompanionWanderingEnabled;

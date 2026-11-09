@@ -13,7 +13,6 @@ public partial class MainWindow
     private readonly Dictionary<string, LoadedAvatarPreset> _avatarPresets = new(StringComparer.Ordinal);
     private string? _avatarLoadError;
     private string _activeAvatarPresetId = AvatarStoryboard.OwlPresetId;
-    private string _pendingAvatarPresetId = AvatarStoryboard.OwlPresetId;
     private bool _isRefreshingAvatarSelection;
     private bool _isRefreshingAvatarSize = true;
     private bool _isCommittingSizeText;
@@ -275,25 +274,13 @@ public partial class MainWindow
             return;
         }
 
-        _pendingAvatarPresetId = presetId;
-        AvatarSelectionStatus.Text = UiText.Format(
-            "AvatarSelectionPending",
-            _uiLanguage,
-            Text(GetAvatarNameKey(presetId)));
-        RefreshAvatarPresetSelectionState();
+        ApplyAvatarPreset(presetId);
     }
 
-    private void CancelAvatarPreset_Click(object sender, RoutedEventArgs e)
+    private void ApplyAvatarPreset(string presetId)
     {
-        _pendingAvatarPresetId = _activeAvatarPresetId;
-        RefreshAvatarSelectionStatus();
-        RefreshAvatarPresetSelectionState();
-    }
-
-    private void ApplyAvatarPreset_Click(object sender, RoutedEventArgs e)
-    {
-        if (_pendingAvatarPresetId == _activeAvatarPresetId
-            || !_avatarPresets.TryGetValue(_pendingAvatarPresetId, out var preset))
+        if (presetId == _activeAvatarPresetId
+            || !_avatarPresets.TryGetValue(presetId, out var preset))
         {
             return;
         }
@@ -303,10 +290,10 @@ public partial class MainWindow
             _ = preset.GetSequence(_companionWindow.CharacterControl.AnimationId);
             var icon = AvatarWindowIcon.Create(preset);
             var settings = _localStore.GetSettings();
-            _localStore.SaveSettings(settings with { AvatarPresetId = _pendingAvatarPresetId });
+            _localStore.SaveSettings(settings with { AvatarPresetId = presetId });
             _companionWindow.CharacterControl.Preset = preset;
             AvatarWindowIcon.Apply(icon);
-            _activeAvatarPresetId = _pendingAvatarPresetId;
+            _activeAvatarPresetId = presetId;
             _avatarLoadError = null;
             UiResources.SetAvatarPreset(_activeAvatarPresetId);
             RefreshTrayMenu();
@@ -318,15 +305,33 @@ public partial class MainWindow
         }
         catch (LocalStorageException exception)
         {
+            RestoreAvatarSelection();
             AvatarSelectionStatus.Text = Text("AvatarSelectionSaveFailed");
             ShowSettingsStorageError(exception);
         }
         catch (AvatarAssetException exception)
         {
+            RestoreAvatarSelection();
             AvatarSelectionStatus.Text = UiText.Format(
                 "AvatarSelectionLoadFailure",
                 _uiLanguage,
                 exception.Message);
+        }
+    }
+
+    private void RestoreAvatarSelection()
+    {
+        _isRefreshingAvatarSelection = true;
+        try
+        {
+            foreach (var option in GetAvatarOptions())
+            {
+                option.RadioButton.IsChecked = option.PresetId == _activeAvatarPresetId;
+            }
+        }
+        finally
+        {
+            _isRefreshingAvatarSelection = false;
         }
     }
 
@@ -337,7 +342,7 @@ public partial class MainWindow
         {
             foreach (var option in GetAvatarOptions())
             {
-                option.RadioButton.IsChecked = option.PresetId == _pendingAvatarPresetId;
+                option.RadioButton.IsChecked = option.PresetId == _activeAvatarPresetId;
                 option.CurrentIndicator.Visibility = option.PresetId == _activeAvatarPresetId
                     ? Visibility.Visible
                     : Visibility.Collapsed;
@@ -372,13 +377,6 @@ public partial class MainWindow
         {
             AvatarSelectionStatus.Text = Text("AvatarCurrentSelectionUnavailable");
         }
-        else if (_pendingAvatarPresetId != _activeAvatarPresetId)
-        {
-            AvatarSelectionStatus.Text = UiText.Format(
-                "AvatarSelectionPending",
-                _uiLanguage,
-                Text(GetAvatarNameKey(_pendingAvatarPresetId)));
-        }
         else
         {
             AvatarSelectionStatus.Text = UiText.Format(
@@ -390,10 +388,6 @@ public partial class MainWindow
 
     private void RefreshAvatarPresetSelectionState()
     {
-        var hasPendingSelection = _pendingAvatarPresetId != _activeAvatarPresetId
-            && _avatarPresets.ContainsKey(_pendingAvatarPresetId);
-        ApplyAvatarPresetButton.IsEnabled = hasPendingSelection;
-        CancelAvatarPresetButton.IsEnabled = hasPendingSelection;
         foreach (var option in GetAvatarOptions())
         {
             option.CurrentIndicator.Visibility = option.PresetId == _activeAvatarPresetId

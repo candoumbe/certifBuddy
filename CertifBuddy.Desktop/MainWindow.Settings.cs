@@ -9,12 +9,20 @@ namespace CertifBuddy.Desktop;
 
 public partial class MainWindow
 {
-    private bool _isRefreshingPreferences;
+    private bool _isRefreshingPreferences = true;
     private readonly ObservableCollection<DailyReviewSlotInput> _dailyReviewSlotInputs = [];
     private string _reviewScheduleSummary = string.Empty;
 
-    private void SaveInterval_Click(object sender, RoutedEventArgs e)
+    private void ReviewSettings_LostFocus(object sender, RoutedEventArgs e) =>
+        SaveReviewSettings();
+
+    private void SaveReviewSettings()
     {
+        if (_isRefreshingPreferences)
+        {
+            return;
+        }
+
         var useFixedSchedule = FixedScheduleRadioButton.IsChecked == true;
         var slots = new List<DailyReviewSlot>();
         if (useFixedSchedule)
@@ -62,11 +70,19 @@ public partial class MainWindow
                     ? slots.OrderBy(slot => slot.Time).ToArray()
                     : settings.DailyReviewSlots
             };
-            _localStore.SaveSettings(updated);
-            _assistantSession.SetInterval(TimeSpan.FromSeconds(updated.IntervalSeconds));
-            _assistantSession.SetQuestionsPerSeries(updated.QuestionsPerSeries);
-            _assistantSession.SetSchedule(updated.UseFixedSchedule, updated.DailyReviewSlots ?? []);
-            RefreshReviewScheduleForm(updated);
+            if (updated.IntervalSeconds != settings.IntervalSeconds
+                || updated.QuestionsPerSeries != settings.QuestionsPerSeries
+                || updated.UseFixedSchedule != settings.UseFixedSchedule
+                || !(updated.DailyReviewSlots ?? []).SequenceEqual(settings.DailyReviewSlots ?? []))
+            {
+                _localStore.SaveSettings(updated);
+                _assistantSession.SetInterval(TimeSpan.FromSeconds(updated.IntervalSeconds));
+                _assistantSession.SetQuestionsPerSeries(updated.QuestionsPerSeries);
+                _assistantSession.SetSchedule(updated.UseFixedSchedule, updated.DailyReviewSlots ?? []);
+            }
+
+            ReviewScheduleValidationText.Visibility = Visibility.Collapsed;
+            _reviewScheduleSummary = CreateReviewScheduleSummary(updated);
             RefreshAssistantControls();
         }
         catch (LocalStorageException exception)
@@ -81,20 +97,13 @@ public partial class MainWindow
         ReviewScheduleValidationText.Visibility = Visibility.Visible;
     }
 
-    private void CancelReviewSettings_Click(object sender, RoutedEventArgs e)
+    private void InvitationSettings_LostFocus(object sender, RoutedEventArgs e)
     {
-        try
+        if (_isRefreshingPreferences)
         {
-            RefreshReviewScheduleForm(_localStore.GetSettings());
+            return;
         }
-        catch (LocalStorageException exception)
-        {
-            ShowSettingsStorageError(exception);
-        }
-    }
 
-    private void SaveInvitationSettings_Click(object sender, RoutedEventArgs e)
-    {
         if (!ReviewSettingsInput.TryParseSnoozeMinutes(
                 ReviewSnoozeMinutesTextBox.Text,
                 out var snoozeMinutes))
@@ -107,22 +116,11 @@ public partial class MainWindow
         try
         {
             var settings = _localStore.GetSettings();
-            _localStore.SaveSettings(settings with { ReviewSnoozeMinutes = snoozeMinutes });
+            if (settings.ReviewSnoozeMinutes != snoozeMinutes)
+            {
+                _localStore.SaveSettings(settings with { ReviewSnoozeMinutes = snoozeMinutes });
+            }
             _reviewSnoozeMinutes = snoozeMinutes;
-            InvitationSettingsValidationText.Visibility = Visibility.Collapsed;
-        }
-        catch (LocalStorageException exception)
-        {
-            ShowSettingsStorageError(exception);
-        }
-    }
-
-    private void CancelInvitationSettings_Click(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            ReviewSnoozeMinutesTextBox.Text = _localStore.GetSettings().ReviewSnoozeMinutes
-                .ToString(CultureInfo.InvariantCulture);
             InvitationSettingsValidationText.Visibility = Visibility.Collapsed;
         }
         catch (LocalStorageException exception)
@@ -141,11 +139,13 @@ public partial class MainWindow
         var fixedSchedule = FixedScheduleRadioButton.IsChecked == true;
         IntervalSettingsPanel.Visibility = fixedSchedule ? Visibility.Collapsed : Visibility.Visible;
         FixedSchedulePanel.Visibility = fixedSchedule ? Visibility.Visible : Visibility.Collapsed;
+        SaveReviewSettings();
     }
 
     private void AddScheduleSlot_Click(object sender, RoutedEventArgs e)
     {
         _dailyReviewSlotInputs.Add(new DailyReviewSlotInput());
+        SaveReviewSettings();
     }
 
     private void RemoveScheduleSlot_Click(object sender, RoutedEventArgs e)
@@ -153,6 +153,7 @@ public partial class MainWindow
         if (sender is Button { DataContext: DailyReviewSlotInput slot })
         {
             _dailyReviewSlotInputs.Remove(slot);
+            SaveReviewSettings();
         }
     }
 

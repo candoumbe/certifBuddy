@@ -77,6 +77,15 @@ Il est accessible au clavier (Alt+R), localisé FR/EN et signale explicitement t
 
 ### Scope Dependencies
 
+- Dans Réglages, les champs de cadence, d'horaires et de report sont enregistrés
+  automatiquement à la sortie du champ, uniquement si leur formulaire est valide.
+  La frappe seule ne persiste rien. Un changement de mode, un ajout ou une suppression
+  d'horaire est enregistré si la configuration résultante est valide. Les saisies
+  invalides restent visibles avec un message localisé et ne remplacent pas la
+  configuration enregistrée. La liste affichée n'est pas reconstruite après sauvegarde.
+  Le choix d'avatar est enregistré et appliqué dès sa sélection ; un échec conserve
+  l'avatar actif et rétablit sa sélection. Ces réglages n'ont plus de boutons
+  Enregistrer, Appliquer ou Annuler.
 - Les aperçus d'avatars utilisent des cases carrées fixes de 162 × 162 unités WPF,
   avec retour à la ligne automatique selon la largeur disponible (quatre cases
   par ligne à la largeur habituelle). Le panneau global des réglages n'a ni
