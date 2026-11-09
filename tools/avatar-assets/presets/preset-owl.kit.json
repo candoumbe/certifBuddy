@@ -1,6 +1,7 @@
 {
   // Preset 1 — Chouette mentor (concept approuvé en BETA-US-020, 2026-10-21).
   // Pixels dessinés pour Certif Buddy ; compilé en recette Atelier par « CertifBuddy.AvatarAssets compile ».
+  // Corps, tête, ailes et pieds en marron (D contour, M base, m reflet) ; mortier en marine (K/N/n), pour qu'il se détache du corps.
   // Couches : [partie|@groupe, x, y, options…] ; options : flip, d50, d25, o:<couleur de contour>.
   "presetId": "preset-owl",
   "documentId": "5f1e0a19-0b19-4c6e-9a7e-021000000001",
@@ -8,6 +9,9 @@
     "K": "#1b2440",
     "N": "#283657",
     "n": "#3d5080",
+    "D": "#2e1b10",
+    "M": "#644027",
+    "m": "#85603a",
     "A": "#eab45e",
     "a": "#c98f3e",
     "C": "#f4e7c9",
@@ -43,66 +47,66 @@
       ".aAa"
     ],
     "head": [
-      "...KNNNNNNNNNNNNNNNNK...",
-      "..KNNCCCCCNNNNCCCCCNNK..",
-      ".KNCCCCCCCCNNCCCCCCCCNK.",
-      ".KNCCKKKKCCNNCCKKKKCCNK.",
-      ".KNCCKWKKCCNNCCKWKKCCNK.",
-      ".KNCCKKKKCCBBCCKKKKCCNK.",
-      ".KNCCCCCCCCBBCCCCCCCCNK.",
-      "..KNCCCCCCCbbCCCCCCCNK..",
-      "...KNNCCCCCCCCCCCCNNK..."
+      "...DMMMMMMMMMMMMMMMMD...",
+      "..DMMCCCCCMMMMCCCCCMMD..",
+      ".DMCCCCCCCCMMCCCCCCCCMD.",
+      ".DMCCDDDDCCMMCCDDDDCCMD.",
+      ".DMCCDWDDCCMMCCDWDDCCMD.",
+      ".DMCCDDDDCCBBCCDDDDCCMD.",
+      ".DMCCCCCCCCBBCCCCCCCCMD.",
+      "..DMCCCCCCCbbCCCCCCCMD..",
+      "...DMMCCCCCCCCCCCCMMD..."
     ],
     "eyesOpen": [
-      "KKKK......KKKK",
-      "KWKK......KWKK",
-      "KKKK......KKKK"
+      "DDDD......DDDD",
+      "DWDD......DWDD",
+      "DDDD......DDDD"
     ],
     "eyesClosed": [
       "CCCC......CCCC",
-      "KKKK......KKKK",
+      "DDDD......DDDD",
       "CCCC......CCCC"
     ],
     "eyesHappy": [
-      "CKKC......CKKC",
-      "KCCK......KCCK",
+      "CDDC......CDDC",
+      "DCCD......DCCD",
       "CCCC......CCCC"
     ],
     "eyesUp": [
-      "KWKK......KWKK",
-      "KKKK......KKKK",
-      "cKKc......cKKc"
+      "DWDD......DWDD",
+      "DDDD......DDDD",
+      "cDDc......cDDc"
     ],
     "eyesSleepy": [
       "cccc......cccc",
-      "KKKK......KKKK",
-      "CKKC......CKKC"
+      "DDDD......DDDD",
+      "CDDC......CDDC"
     ],
     "body": [
-      "..KNNNNNNNNNNNNNNNNNNK..",
-      ".KnNNNCCCcCCCCcCCCNNNnK.",
-      ".KnNNCCCCCCCCCCCCCCNNnK.",
-      "KnNNNCCcCCCCCCCCcCCNNNnK",
-      "KnNNNCCCCCcCCcCCCCCNNNnK",
-      "KnNNNCCCCCCCCCCCCCCNNNnK",
-      ".KnNNNCCCCCCCCCCCCNNNnK.",
-      "..KNNNNCCCCCCCCCCNNNNK..",
-      "...KKNNNNNNNNNNNNNNKK...",
-      ".....KKKKKKKKKKKKKK....."
+      "..DMMMMMMMMMMMMMMMMMMD..",
+      ".DmMMMCCCcCCCCcCCCMMMmD.",
+      ".DmMMCCCCCCCCCCCCCCMMmD.",
+      "DmMMMCCcCCCCCCCCcCCMMMmD",
+      "DmMMMCCCCCcCCcCCCCCMMMmD",
+      "DmMMMCCCCCCCCCCCCCCMMMmD",
+      ".DmMMMCCCCCCCCCCCCMMMmD.",
+      "..DMMMMCCCCCCCCCCMMMMD..",
+      "...DDMMMMMMMMMMMMMMDD...",
+      ".....DDDDDDDDDDDDDD....."
     ],
     "wingUp": [
-      ".K...",
-      "KnK..",
-      "KnNK.",
-      "KnNNK",
-      "KnNNK",
-      ".KNNK",
-      "..KNK",
-      "...KK"
+      ".D...",
+      "DmD..",
+      "DmMD.",
+      "DmMMD",
+      "DmMMD",
+      ".DMMD",
+      "..DMD",
+      "...DD"
     ],
     "foot": [
-      ".KAAK.",
-      "KAaAaK"
+      ".DAAD.",
+      "DAaAaD"
     ],
     "shadow": [
       ".SSSSSSSSSSSSSSSS.",
