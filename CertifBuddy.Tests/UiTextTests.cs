@@ -43,6 +43,13 @@ public sealed class UiTextTests
     }
 
     [TestMethod]
+    public void AnotherQuestion_IsLocalizedInBothLanguages()
+    {
+        Assert.AreEqual("Une autre", UiText.Get("AnotherQuestion", "fr"));
+        Assert.AreEqual("Another one", UiText.Get("AnotherQuestion", "en"));
+    }
+
+    [TestMethod]
     public void CompanionWanderingActions_AreLocalizedAndDescribeTheNextAction()
     {
         Assert.AreEqual("Arrêter la marche du compagnon", UiText.Get("DisableCompanionWandering", "fr"));

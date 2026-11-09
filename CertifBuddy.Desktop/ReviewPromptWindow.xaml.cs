@@ -66,6 +66,38 @@ public partial class ReviewPromptWindow : Window
     /// <summary>Gets whether this bubble is a size preview that records nothing.</summary>
     public bool IsPreview => _isPreview;
 
+    public event EventHandler? AnotherQuestionRequested;
+
+    internal bool ReplaceCard(CardRecord card, string? packageName)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        if (!TryFinalize(ReviewOutcome.Passed))
+        {
+            return false;
+        }
+
+        _card = card;
+        _reviewEvent = null;
+        _isAnswerRevealed = false;
+        _isFinalized = false;
+        RecordedOutcome = null;
+        IsEnabled = true;
+        _qcmChoices.Clear();
+        RefreshCardContent();
+        PackageOriginTextBlock.Text = string.IsNullOrWhiteSpace(packageName)
+            ? string.Empty
+            : UiText.Format("ReviewPackageOrigin", UiResources.CurrentLanguage, packageName);
+        PackageOriginTextBlock.Visibility = string.IsNullOrWhiteSpace(packageName)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+        RevealAnswerButton.Visibility = Visibility.Visible;
+        ReviewActionsPanel.Visibility = Visibility.Collapsed;
+        EditCardButton.Visibility = Visibility.Collapsed;
+        QuestionScrollViewer.ScrollToTop();
+        StartReview();
+        return !HasStorageFailure;
+    }
+
     private void RefreshCardContent()
     {
         var selectedChoices = _qcmChoices
@@ -279,9 +311,6 @@ public partial class ReviewPromptWindow : Window
     /// <summary>Gets the outcome persisted for this solicitation, if any.</summary>
     public ReviewOutcome? RecordedOutcome { get; private set; }
 
-    /// <summary>Gets whether the user asked to pause the assistant from the bubble.</summary>
-    public bool PauseRequested { get; private set; }
-
     /// <summary>Gets the side of the companion where the bubble is displayed.</summary>
     public BubbleSide Side { get; private set; } = BubbleSide.Right;
 
@@ -361,6 +390,7 @@ public partial class ReviewPromptWindow : Window
 
     private void Window_ContentRendered(object? sender, EventArgs e)
     {
+        UpdateQuestionViewportHeight();
         UpdateQuestionScrollIndicator();
         if (_isPreview)
         {
@@ -368,6 +398,14 @@ public partial class ReviewPromptWindow : Window
             return;
         }
 
+        if (_reviewEvent is null && !HasStorageFailure)
+        {
+            StartReview();
+        }
+    }
+
+    private void StartReview()
+    {
         try
         {
             _reviewEvent = _localStore.StartReview(_card.Id, DateTimeOffset.UtcNow);
@@ -378,6 +416,24 @@ public partial class ReviewPromptWindow : Window
             ShowStorageError("ReviewPromptNotSaved", exception);
             CloseIfOpen();
         }
+    }
+
+    private void QuestionActions_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        UpdateQuestionViewportHeight();
+    }
+
+    private void UpdateQuestionViewportHeight()
+    {
+        var padding = BubbleSurface.Padding;
+        var border = BubbleSurface.BorderThickness;
+        var availableHeight = 620
+            - padding.Top - padding.Bottom - border.Top - border.Bottom
+            - QuestionHeader.ActualHeight
+            - QuestionActions.ActualHeight
+            - QuestionActions.Margin.Top - QuestionActions.Margin.Bottom
+            - QuestionContentArea.Margin.Top - QuestionContentArea.Margin.Bottom;
+        QuestionScrollViewer.MaxHeight = Math.Max(0, Math.Min(360, availableHeight));
     }
 
     private void QuestionScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
@@ -493,9 +549,15 @@ public partial class ReviewPromptWindow : Window
         FinalizeAndClose(ReviewOutcome.Easy);
     }
 
-    private void Pass_Click(object sender, RoutedEventArgs e)
+    private void AnotherQuestion_Click(object sender, RoutedEventArgs e)
     {
-        FinalizeAndClose(ReviewOutcome.Passed);
+        if (_isPreview)
+        {
+            CloseIfOpen();
+            return;
+        }
+
+        AnotherQuestionRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private void CloseBubble_Click(object sender, RoutedEventArgs e)
@@ -519,12 +581,6 @@ public partial class ReviewPromptWindow : Window
             ?? throw new InvalidOperationException("The image preview button is only available for a loaded image.");
         var preview = new ImagePreviewWindow(source) { Owner = this };
         preview.ShowDialog();
-    }
-
-    private void Pause_Click(object sender, RoutedEventArgs e)
-    {
-        PauseRequested = true;
-        CloseIfOpen();
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)

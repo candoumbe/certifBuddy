@@ -46,17 +46,17 @@
               StrokeThickness="1"
               Visibility="Collapsed" />
 
-        <Border Grid.Column="1"
+        <Border x:Name="BubbleSurface"
+                Grid.Column="1"
                 Style="{StaticResource ReviewPromptSurfaceStyle}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <DockPanel>
+                <DockPanel x:Name="QuestionHeader">
                     <Button DockPanel.Dock="Right"
                             Width="28"
                             Height="28"
@@ -79,7 +79,7 @@
                                Style="{StaticResource SectionHeadingTextStyle}" />
                 </DockPanel>
 
-                <Grid Grid.Row="1" Margin="0,10,0,12">
+                <Grid x:Name="QuestionContentArea" Grid.Row="1" Margin="0,10,0,12">
                     <ScrollViewer x:Name="QuestionScrollViewer"
                                   MaxHeight="360"
                                   VerticalScrollBarVisibility="Auto"
@@ -212,81 +212,95 @@
                     </Grid>
                 </Grid>
 
-                <StackPanel Grid.Row="2">
-                    <Button x:Name="RevealAnswerButton"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource ReviewRevealButtonStyle}"
-                            Content="{DynamicResource RevealAnswerButton}"
-                            Click="RevealAnswer_Click" />
-                    <Button x:Name="EditCardButton"
-                            Margin="0,6,0,0"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource ReviewNeutralButtonStyle}"
-                            Content="{DynamicResource EditCard}"
-                            Click="EditCard_Click"
-                            Visibility="Collapsed" />
-                    <UniformGrid x:Name="ReviewActionsPanel"
-                                 Columns="4"
-                                 Margin="0,4,0,0"
-                                 Visibility="Collapsed">
-                        <StackPanel>
-                            <Button x:Name="AgainButton"
-                                    Margin="0,6,6,0"
-                                    Style="{StaticResource ReviewAgainButtonStyle}"
-                                    Content="{DynamicResource ReviewAgain}"
-                                    Click="Again_Click" />
-                            <TextBlock x:Name="AgainLevelTextBlock"
-                                       Margin="0,4,6,0"
-                                       HorizontalAlignment="Center"
-                                       Style="{StaticResource CaptionTextStyle}" />
-                        </StackPanel>
-                        <StackPanel>
-                            <Button x:Name="HardButton"
-                                    Margin="0,6,6,0"
-                                    Style="{StaticResource ReviewHardButtonStyle}"
-                                    Content="{DynamicResource ReviewHard}"
-                                    Click="Hard_Click" />
-                            <TextBlock x:Name="HardLevelTextBlock"
-                                       Margin="0,4,6,0"
-                                       HorizontalAlignment="Center"
-                                       Style="{StaticResource CaptionTextStyle}" />
-                        </StackPanel>
-                        <StackPanel>
-                            <Button x:Name="GoodButton"
-                                    Margin="0,6,6,0"
-                                    Style="{StaticResource ReviewGoodButtonStyle}"
-                                    Content="{DynamicResource ReviewGood}"
-                                    Click="Good_Click" />
-                            <TextBlock x:Name="GoodLevelTextBlock"
-                                       Margin="0,4,6,0"
-                                       HorizontalAlignment="Center"
-                                       Style="{StaticResource CaptionTextStyle}" />
-                        </StackPanel>
-                        <StackPanel>
-                            <Button x:Name="EasyButton"
-                                    Margin="0,6,0,0"
-                                    Style="{StaticResource ReviewEasyButtonStyle}"
-                                    Content="{DynamicResource ReviewEasy}"
-                                    Click="Easy_Click" />
-                            <TextBlock x:Name="EasyLevelTextBlock"
-                                       Margin="0,4,0,0"
-                                       HorizontalAlignment="Center"
-                                       Style="{StaticResource CaptionTextStyle}" />
-                        </StackPanel>
-                    </UniformGrid>
-                </StackPanel>
-
-                <StackPanel Grid.Row="3" Margin="0,12,0,0">
+                <StackPanel x:Name="QuestionActions"
+                            Grid.Row="2"
+                            Margin="0,10,0,0"
+                            SizeChanged="QuestionActions_SizeChanged">
                     <Border Margin="0,0,0,10" Style="{StaticResource CardDividerStyle}" />
-                    <StackPanel Margin="-12,0,0,0" Orientation="Horizontal">
-                        <Button Style="{StaticResource ReviewNeutralButtonStyle}"
-                                Content="{DynamicResource PassCard}"
-                                Click="Pass_Click" />
-                        <Button Margin="8,0,0,0"
-                                Style="{StaticResource ReviewNeutralButtonStyle}"
-                                Content="{DynamicResource PauseAssistant}"
-                                Click="Pause_Click" />
-                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Button x:Name="AnotherQuestionButton"
+                                Grid.Row="0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource ReviewAnotherButtonStyle}"
+                                Content="{DynamicResource AnotherQuestion}"
+                                Click="AnotherQuestion_Click" />
+                        <StackPanel Grid.Column="1"
+                                    HorizontalAlignment="Right">
+                            <Button x:Name="RevealAnswerButton"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource ReviewRevealButtonStyle}"
+                                    Content="{DynamicResource RevealAnswerButton}"
+                                    Click="RevealAnswer_Click" />
+                            <Button x:Name="EditCardButton"
+                                    Margin="0,6,0,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource ReviewNeutralButtonStyle}"
+                                    Content="{DynamicResource EditCard}"
+                                    Click="EditCard_Click"
+                                    Visibility="Collapsed" />
+                        </StackPanel>
+                        <UniformGrid x:Name="ReviewActionsPanel"
+                                     Grid.Row="1"
+                                     Grid.ColumnSpan="2"
+                                     Columns="4"
+                                     Margin="0,4,0,0"
+                                     Visibility="Collapsed">
+                            <StackPanel>
+                                <Button x:Name="AgainButton"
+                                        Margin="0,6,6,0"
+                                        Style="{StaticResource ReviewAgainButtonStyle}"
+                                        Content="{DynamicResource ReviewAgain}"
+                                        Click="Again_Click" />
+                                <TextBlock x:Name="AgainLevelTextBlock"
+                                           Margin="0,4,6,0"
+                                           HorizontalAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <Button x:Name="HardButton"
+                                        Margin="0,6,6,0"
+                                        Style="{StaticResource ReviewHardButtonStyle}"
+                                        Content="{DynamicResource ReviewHard}"
+                                        Click="Hard_Click" />
+                                <TextBlock x:Name="HardLevelTextBlock"
+                                           Margin="0,4,6,0"
+                                           HorizontalAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <Button x:Name="GoodButton"
+                                        Margin="0,6,6,0"
+                                        Style="{StaticResource ReviewGoodButtonStyle}"
+                                        Content="{DynamicResource ReviewGood}"
+                                        Click="Good_Click" />
+                                <TextBlock x:Name="GoodLevelTextBlock"
+                                           Margin="0,4,6,0"
+                                           HorizontalAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <Button x:Name="EasyButton"
+                                        Margin="0,6,0,0"
+                                        Style="{StaticResource ReviewEasyButtonStyle}"
+                                        Content="{DynamicResource ReviewEasy}"
+                                        Click="Easy_Click" />
+                                <TextBlock x:Name="EasyLevelTextBlock"
+                                           Margin="0,4,0,0"
+                                           HorizontalAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" />
+                            </StackPanel>
+                        </UniformGrid>
+                    </Grid>
                 </StackPanel>
             </Grid>
         </Border>

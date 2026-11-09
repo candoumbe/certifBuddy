@@ -144,6 +144,21 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 Assert.AreEqual(
                     Visibility.Collapsed,
                     Control<Button>(singlePackagePrompt, "QuestionImageEnlargeButton").Visibility);
+
+                Assert.IsTrue(imageOnlyPrompt.ReplaceCard(second.Cards[0], second.Package.Name));
+                Assert.IsTrue(imageOnlyPrompt.IsVisible);
+                Assert.IsFalse(imageOnlyPrompt.IsClosing);
+                Assert.IsTrue(imageOnlyPrompt.IsEnabled);
+                Assert.AreEqual(second.Cards[0].Id, imageOnlyPrompt.CardId);
+                Assert.AreEqual(second.Cards[0].Question,
+                    Control<TextBlock>(imageOnlyPrompt, "QuestionTextBlock").Text);
+                Assert.AreEqual(Visibility.Visible,
+                    Control<Button>(imageOnlyPrompt, "RevealAnswerButton").Visibility);
+                Assert.AreEqual(Visibility.Collapsed,
+                    Control<Border>(imageOnlyPrompt, "AnswerPanel").Visibility);
+                Assert.IsNull(imageOnlyPrompt.RecordedOutcome);
+                Assert.IsTrue(Store.GetReviewEvents(first.Package.Id).Any(review =>
+                    review.CardId == first.Cards[0].Id && review.Outcome == ReviewOutcome.Passed));
             }
             finally
             {

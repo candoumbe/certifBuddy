@@ -291,7 +291,8 @@ public partial class MainWindow
         }
 
         promptWindow.SetSizePercent(_bubbleSizePercent);
-        promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, card.Id, solicitationId);
+        promptWindow.AnotherQuestionRequested += ReviewBubble_AnotherQuestionRequested;
+        promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, promptWindow.CardId, solicitationId);
         _activePromptWindow = promptWindow;
         CloseBubblePreview();
         _characterStateMachine.BeginQuestion(solicitationId);
@@ -311,12 +312,72 @@ public partial class MainWindow
         catch
         {
             _activePromptWindow = null;
+            promptWindow.AnotherQuestionRequested -= ReviewBubble_AnotherQuestionRequested;
             RefreshBubblePreviewControls();
             _companionWindow.IsQuestionDisplayed = false;
             _companionDisplayStateMachine.CompleteQuestion();
             _characterStateMachine.CompleteSolicitation(solicitationId, null);
             _assistantSession.CompletePresentation(hasMoreEligibleCards: false);
             throw;
+        }
+    }
+
+    private void ReviewBubble_AnotherQuestionRequested(object? sender, EventArgs e)
+    {
+        if (sender is not ReviewPromptWindow promptWindow
+            || !ReferenceEquals(_activePromptWindow, promptWindow)
+            || !_assistantSession.IsActive || _isSystemLocked || _isClosed)
+        {
+            return;
+        }
+
+        try
+        {
+            var packages = SelectedReviewPackages;
+            var excluded = new HashSet<string>(_presentedCardIds, StringComparer.Ordinal)
+            {
+                promptWindow.CardId
+            };
+            var nextCardId = _localStore.GetNextReviewCardId(
+                packages.Select(package => package.Package.Id).ToArray(),
+                DateTimeOffset.UtcNow,
+                promptWindow.CardId,
+                excluded);
+            if (nextCardId is null)
+            {
+                MessageBox.Show(promptWindow, Text("NoOtherQuestion"), Text("NoCardsAvailable"),
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            foreach (var package in packages)
+            {
+                var nextCard = _localStore.GetCards(package.Package.Id)
+                    .FirstOrDefault(card => card.Id == nextCardId);
+                if (nextCard is null)
+                {
+                    continue;
+                }
+
+                var previousCardId = promptWindow.CardId;
+                if (promptWindow.ReplaceCard(nextCard, packages.Length > 1 ? package.Package.Name : null))
+                {
+                    _lastReviewCardId = previousCardId;
+                    _presentedCardIds.Add(previousCardId);
+                    _presentedCardIds.Add(nextCardId);
+                    RefreshStatistics();
+                    RefreshAssistantControls();
+                }
+
+                return;
+            }
+
+            throw new LocalStorageException(Text("ReviewCardMissing"),
+                new InvalidOperationException($"Carte introuvable : {nextCardId}."));
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowPackageStorageError("ReviewPromptNotSaved", exception);
         }
     }
 
@@ -328,12 +389,12 @@ public partial class MainWindow
         }
 
         _activePromptWindow = null;
+        promptWindow.AnotherQuestionRequested -= ReviewBubble_AnotherQuestionRequested;
         RefreshBubblePreviewControls();
         _companionWindow.IsQuestionDisplayed = false;
         var hasMoreEligibleCards = false;
         if (!_isClosed
             && !promptWindow.HasStorageFailure
-            && !promptWindow.PauseRequested
             && promptWindow.RecordedOutcome is { } outcome
             && outcome != ReviewOutcome.NoResult
             && _assistantSession.IsSeriesActive
@@ -366,7 +427,7 @@ public partial class MainWindow
             promptWindow.RecordedOutcome ?? ReviewOutcome.NoResult,
             hasMoreEligibleCards);
         var seriesEnded = wasSeriesActive && !_assistantSession.IsSeriesActive;
-        if (seriesEnded)
+        if (seriesEnded || !wasSeriesActive)
         {
             _presentedCardIds.Clear();
         }
@@ -386,8 +447,7 @@ public partial class MainWindow
         _characterStateMachine.CompleteSolicitation(solicitationId, promptWindow.RecordedOutcome);
         if (seriesEnded
             && _autoHideCompanionAfterSeries
-            && !promptWindow.HasStorageFailure
-            && !promptWindow.PauseRequested)
+            && !promptWindow.HasStorageFailure)
         {
             CompanionWindow_HideRequested();
         }
@@ -399,10 +459,7 @@ public partial class MainWindow
             _presentedCardIds.Clear();
             RefreshAssistantControls();
         }
+
         RefreshStatistics();
-        if (promptWindow.PauseRequested)
-        {
-            UpdateAssistantState(isActive: false);
-        }
     }
 }
