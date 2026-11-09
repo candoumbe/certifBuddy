@@ -317,6 +317,62 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
+    public void ManualSeries_UsesConfiguredTargetAndDoesNotChangeIntervalSchedule()
+    {
+        var clock = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: clock,
+            questionsPerSeries: 3);
+        session.Start();
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: false);
+        var scheduledPresentationAt = session.NextPresentationAt;
+        clock.Advance(TimeSpan.FromMinutes(2));
+
+        Assert.IsTrue(session.TryBeginManualSeriesPresentation(hasEligibleCard: true));
+        Assert.IsTrue(session.IsManualPresentationInProgress);
+        Assert.IsTrue(session.IsSeriesActive);
+        Assert.AreEqual(3L, session.SeriesTarget);
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsTrue(session.IsSeriesActive);
+        Assert.IsTrue(session.CanPresent);
+        Assert.IsFalse(session.IsManualPresentationInProgress);
+        Assert.AreEqual(scheduledPresentationAt, session.NextPresentationAt);
+    }
+
+    [TestMethod]
+    public void ManualSeries_EndsAfterConfiguredTargetWithoutReschedulingInterval()
+    {
+        var clock = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: clock,
+            questionsPerSeries: 2);
+        session.Start();
+        Assert.IsTrue(session.TryBeginManualSeriesPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.IsTrue(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void ManualSeries_RejectsStartWhenNoEligibleCardExists()
+    {
+        var session = new AssistantSession(
+            timeProvider: new FakeTimeProvider(InitialTime),
+            questionsPerSeries: 3);
+        session.Start();
+
+        Assert.IsFalse(session.TryBeginManualSeriesPresentation(hasEligibleCard: false));
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.AreEqual(0L, session.QuestionsPresentedInSeries);
+        Assert.IsTrue(session.CanPresentManually);
+    }
+
+    [TestMethod]
     public void ManualPresentation_RejectsAnotherRequestWhileOneIsOpen()
     {
         var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
