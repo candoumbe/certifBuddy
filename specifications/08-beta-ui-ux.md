@@ -77,6 +77,11 @@ Il est accessible au clavier (Alt+R), localisé FR/EN et signale explicitement t
 
 ### Scope Dependencies
 
+- Les contrôles partagés et l'indicateur de focus WPF par défaut n'affichent plus
+  de cadre de focus. Le focus reste actif pour la saisie, la navigation clavier
+  et la sauvegarde à la sortie des champs. Les états sélectionnés, survolés et
+  invalides restent visibles. Ce choix rend le repérage du focus moins accessible
+  pour les utilisateurs qui naviguent uniquement au clavier.
 - Dans Réglages, les champs de cadence, d'horaires et de report sont enregistrés
   automatiquement à la sortie du champ, uniquement si leur formulaire est valide.
   La frappe seule ne persiste rien. Un changement de mode, un ajout ou une suppression

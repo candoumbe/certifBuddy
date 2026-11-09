@@ -2,6 +2,7 @@ using System.Runtime.ExceptionServices;
 using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Threading;
@@ -822,6 +823,30 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         var initialSettings = Store.GetSettings();
         var questionsPerSeries = Control<TextBox>(main, "QuestionsPerSeriesTextBox");
         var intervalMinutes = Control<TextBox>(main, "IntervalMinutesTextBox");
+        foreach (var control in new Control[]
+        {
+            questionsPerSeries, intervalMinutes,
+            Control<Button>(main, "NavigationSettingsButton"),
+            Control<RadioButton>(main, "SettingsReviewsTab"),
+            Control<ToggleButton>(main, "PauseDuringTeamsMeetingsToggle"),
+            Control<ComboBox>(main, "UiLanguageComboBox"),
+            Control<Slider>(main, "AvatarSizeSlider")
+        })
+        {
+            Assert.IsNull(control.FocusVisualStyle, "Shared controls do not draw focus adorners.");
+            Assert.IsTrue(control.Focusable, "Removing the visual indicator must preserve keyboard focus.");
+        }
+        questionsPerSeries.ApplyTemplate();
+        Assert.IsNull(questionsPerSeries.Template.FindName("FocusRing", questionsPerSeries));
+        var fieldBorder = Assert.IsInstanceOfType<Border>(
+            questionsPerSeries.Template.FindName("Chrome", questionsPerSeries));
+        var unfocusedBorderBrush = fieldBorder.BorderBrush;
+        main.Show();
+        main.UpdateLayout();
+        main.Activate();
+        Assert.IsTrue(questionsPerSeries.Focus());
+        Assert.AreSame(unfocusedBorderBrush, fieldBorder.BorderBrush,
+            "Focusing a field does not add a blue border.");
         foreach (var name in new[]
         {
             "SaveReviewSettingsButton", "CancelReviewSettingsButton",
@@ -844,7 +869,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 
         questionsPerSeries.Text = "7";
         intervalMinutes.Text = "20";
-        questionsPerSeries.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+        Assert.IsTrue(intervalMinutes.Focus(), "Keyboard focus remains available to save on field exit.");
         Assert.AreEqual(Visibility.Collapsed,
             Control<TextBlock>(main, "ReviewScheduleValidationText").Visibility);
         Assert.AreEqual(7L, Store.GetSettings().QuestionsPerSeries);
