@@ -212,6 +212,7 @@ public partial class MainWindow
                 string.Join(", ", reviewPackages.Select(package => package.Package.Name)))
         };
         NextSeriesStatus.Text = GetNextSeriesStatus(hasUsablePackage);
+        HomeReviewSummary.Text = _reviewScheduleSummary;
         _nextQuestionCountdown = hasUsablePackage && _assistantSession.IsActive
                 && _activePromptWindow is not { IsClosing: false }
                 ? _assistantSession.CanPresent
@@ -220,17 +221,49 @@ public partial class MainWindow
                 : null;
         _companionWindow.SetNextQuestionCountdown(_nextQuestionCountdown);
         HomePackageHint.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
-        HomePackagesButton.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
         _companionWindow.IsAssistantActive = _assistantSession.IsActive;
         _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         var isDetectingAtStartup = _pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting;
+        var manualReviewUnavailableReason = GetManualReviewUnavailableReason(
+            hasUsablePackage,
+            isDetectingAtStartup);
         StartButton.IsEnabled = !_isTeamsMeetingActive && !isDetectingAtStartup
             && !_assistantSession.IsActive && hasUsablePackage;
         PauseButton.IsEnabled = _assistantSession.IsActive || _isTeamsMeetingActive;
-        PresentReviewButton.IsEnabled = !isDetectingAtStartup
-            && hasUsablePackage && _assistantSession.CanPresentManually;
+        PresentReviewButton.IsEnabled = manualReviewUnavailableReason is null;
+        PresentReviewAvailabilityStatus.Text = manualReviewUnavailableReason ?? string.Empty;
+        PresentReviewAvailabilityStatus.Visibility = manualReviewUnavailableReason is null
+            ? Visibility.Collapsed
+            : Visibility.Visible;
         RefreshCompanionVisibilityButton();
-        RefreshCompanionWanderingButton();
+        RefreshCompanionWanderingMenu();
+    }
+
+    private string? GetManualReviewUnavailableReason(bool hasUsablePackage, bool isDetectingAtStartup)
+    {
+        if (isDetectingAtStartup)
+        {
+            return Text("TeamsDetectionInProgress");
+        }
+
+        if (!hasUsablePackage)
+        {
+            return Text("SelectPackageForReview");
+        }
+
+        if (!_assistantSession.IsActive)
+        {
+            return Text(_isTeamsMeetingActive
+                ? "AssistantPausedForTeams"
+                : "ManualReviewRequiresAssistant");
+        }
+
+        if (!_assistantSession.CanPresentManually)
+        {
+            return Text("ManualReviewAlreadyInProgress");
+        }
+
+        return null;
     }
 
     private string GetNextSeriesStatus(bool hasUsablePackage)

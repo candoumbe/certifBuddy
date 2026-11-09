@@ -2,6 +2,7 @@ using System.Runtime.ExceptionServices;
 using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Threading;
@@ -45,19 +46,22 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             VerifyStackedLevelStatistics(main);
             var resources = Control<Button>(main, "NavigationOtherResourcesButton");
             var navigation = Assert.IsInstanceOfType<StackPanel>(resources.Parent);
-            var avatarIndex = navigation.Children.IndexOf(Control<Button>(main, "NavigationAvatarButton"));
-            Assert.AreSame(resources, navigation.Children[avatarIndex + 1]);
+            var settingsButton = Control<Button>(main, "NavigationSettingsButton");
+            Assert.AreSame(settingsButton, navigation.Children[
+                navigation.Children.IndexOf(resources) + 1]);
             Assert.AreEqual("Autres ressources — redirection externe",
                 System.Windows.Automation.AutomationProperties.GetName(resources));
             Assert.AreEqual("\uE8A7", Control<TextBlock>(main, "OtherResourcesExternalLinkIcon").Text);
             Assert.AreEqual("Ouvre le wiki Certifications Azure DevOps dans votre navigateur par défaut.",
                 resources.ToolTip);
-            Control<Button>(main, "NavigationAvatarButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            settingsButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<RadioButton>(main, "SettingsCompanionTab").IsChecked = true;
             resources.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.AreEqual(
                 "https://dev.azure.com/exakis-lyn-log-net/Exakis%20-%20Collectif%20Industrialisation%20et%20Amelioration/_wiki/wikis/Exakis%20-%20CIA%20Wiki/53/Certifications",
                 openedExternalLink?.AbsoluteUri);
-            Assert.AreEqual(Visibility.Visible, Control<FrameworkElement>(main, "AvatarPageContent").Visibility);
+            Assert.AreEqual(Visibility.Visible,
+                Control<FrameworkElement>(main, "CompanionSettingsPageContent").Visibility);
             var multiPackagePrompt = new ReviewPromptWindow(second.Cards[0], Store, second.Package.Name);
             var singlePackagePrompt = new ReviewPromptWindow(first.Cards[0], Store);
             var imageOnlyPrompt = new ReviewPromptWindow(
@@ -812,11 +816,82 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 
     private void VerifyDailyScheduleSettings(MainWindow main)
     {
+        Control<Button>(main, "NavigationSettingsButton")
+            .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Control<RadioButton>(main, "SettingsReviewsTab").IsChecked = true;
         Assert.IsTrue(Control<RadioButton>(main, "IntervalRadioButton").IsChecked);
-        Control<TextBox>(main, "QuestionsPerSeriesTextBox").Text = "7";
-        Control<TextBox>(main, "IntervalMinutesTextBox").Text = "20";
-        var save = Control<Button>(main, "SaveReviewSettingsButton");
-        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var initialSettings = Store.GetSettings();
+        var questionsPerSeries = Control<TextBox>(main, "QuestionsPerSeriesTextBox");
+        var intervalMinutes = Control<TextBox>(main, "IntervalMinutesTextBox");
+        foreach (var control in new Control[]
+        {
+            questionsPerSeries, intervalMinutes,
+            Control<Button>(main, "NavigationSettingsButton"),
+            Control<RadioButton>(main, "SettingsReviewsTab"),
+            Control<ToggleButton>(main, "PauseDuringTeamsMeetingsToggle"),
+            Control<ComboBox>(main, "UiLanguageComboBox"),
+            Control<Slider>(main, "AvatarSizeSlider")
+        })
+        {
+            Assert.IsNull(control.FocusVisualStyle, "Shared controls do not draw focus adorners.");
+            Assert.IsTrue(control.Focusable, "Removing the visual indicator must preserve keyboard focus.");
+        }
+        questionsPerSeries.ApplyTemplate();
+        Assert.IsNull(questionsPerSeries.Template.FindName("FocusRing", questionsPerSeries));
+        var fieldBorder = Assert.IsInstanceOfType<Border>(
+            questionsPerSeries.Template.FindName("Chrome", questionsPerSeries));
+        var unfocusedBorderBrush = fieldBorder.BorderBrush;
+        main.Show();
+        main.UpdateLayout();
+        main.Activate();
+        Assert.IsTrue(questionsPerSeries.Focus());
+        Assert.AreSame(unfocusedBorderBrush, fieldBorder.BorderBrush,
+            "Focusing a field does not add a blue border.");
+        foreach (var name in new[]
+        {
+            "SaveReviewSettingsButton", "CancelReviewSettingsButton",
+            "SaveInvitationSettingsButton", "CancelInvitationSettingsButton"
+        })
+        {
+            Assert.IsNull(main.FindName(name));
+        }
+        questionsPerSeries.Text = "0";
+        intervalMinutes.Text = "20";
+        Assert.AreEqual(initialSettings.IntervalSeconds, Store.GetSettings().IntervalSeconds,
+            "Typing alone does not save settings.");
+        questionsPerSeries.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+        Assert.AreEqual(Visibility.Visible,
+            Control<TextBlock>(main, "ReviewScheduleValidationText").Visibility);
+        Assert.AreEqual(initialSettings.IntervalSeconds, Store.GetSettings().IntervalSeconds);
+        Assert.AreEqual(initialSettings.QuestionsPerSeries, Store.GetSettings().QuestionsPerSeries);
+        Assert.AreEqual(initialSettings.UseFixedSchedule, Store.GetSettings().UseFixedSchedule);
+        Assert.AreEqual("0", questionsPerSeries.Text);
+
+        questionsPerSeries.Text = "7";
+        intervalMinutes.Text = "20";
+        Assert.IsTrue(intervalMinutes.Focus(), "Keyboard focus remains available to save on field exit.");
+        Assert.AreEqual(Visibility.Collapsed,
+            Control<TextBlock>(main, "ReviewScheduleValidationText").Visibility);
+        Assert.AreEqual(7L, Store.GetSettings().QuestionsPerSeries);
+        Assert.AreEqual(1200, Store.GetSettings().IntervalSeconds);
+        questionsPerSeries.Text = "0";
+
+        var snoozeMinutes = Control<TextBox>(main, "ReviewSnoozeMinutesTextBox");
+        snoozeMinutes.Text = "0";
+        snoozeMinutes.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+        Assert.AreEqual(initialSettings.ReviewSnoozeMinutes, Store.GetSettings().ReviewSnoozeMinutes);
+        Assert.AreEqual("0", snoozeMinutes.Text);
+        Assert.AreEqual(Visibility.Visible,
+            Control<TextBlock>(main, "InvitationSettingsValidationText").Visibility);
+        snoozeMinutes.Text = "10";
+        Assert.AreEqual(initialSettings.ReviewSnoozeMinutes, Store.GetSettings().ReviewSnoozeMinutes);
+        snoozeMinutes.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+        Assert.AreEqual(10, Store.GetSettings().ReviewSnoozeMinutes);
+        Assert.AreEqual("0", questionsPerSeries.Text,
+            "Saving invitation settings preserves invalid cadence input.");
+        Assert.AreEqual("10", snoozeMinutes.Text);
+        questionsPerSeries.Text = "7";
+
         var fixedMode = Control<RadioButton>(main, "FixedScheduleRadioButton");
         fixedMode.IsChecked = true;
         Assert.AreEqual(Visibility.Collapsed, Control<StackPanel>(main, "IntervalSettingsPanel").Visibility);
@@ -832,8 +907,15 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         textBoxes[0].Text = "14:30";
         textBoxes[1].Text = "5";
         textBoxes[2].Text = "09:00";
+        textBoxes[3].Text = "0";
+        textBoxes[3].RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+        Assert.AreEqual(Visibility.Visible,
+            Control<TextBlock>(main, "ReviewScheduleValidationText").Visibility);
+        Assert.AreEqual(7L, Store.GetSettings().QuestionsPerSeries);
+        Assert.AreEqual(1200, Store.GetSettings().IntervalSeconds);
+        Assert.AreEqual("0", textBoxes[3].Text);
         textBoxes[3].Text = "3";
-        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        textBoxes[3].RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
         var settings = Store.GetSettings();
         Assert.IsTrue(settings.UseFixedSchedule);
         CollectionAssert.AreEqual(
@@ -841,23 +923,41 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             settings.DailyReviewSlots!.ToArray());
         Assert.AreEqual(1200, settings.IntervalSeconds);
         Assert.AreEqual(7L, settings.QuestionsPerSeries);
+        main.UpdateLayout();
+        CollectionAssert.AreEqual(textBoxes,
+            VisualDescendants(items).OfType<TextBox>().ToArray(),
+            "Saving preserves the input controls and their focus.");
+        textBoxes[2].Text = "14:30";
+        textBoxes[2].RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+        Assert.AreEqual(Visibility.Visible,
+            Control<TextBlock>(main, "ReviewScheduleValidationText").Visibility);
+        CollectionAssert.AreEqual(settings.DailyReviewSlots!.ToArray(),
+            Store.GetSettings().DailyReviewSlots!.ToArray(), "Duplicate times are not saved.");
+        textBoxes[2].Text = "09:00";
+        textBoxes[2].RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
 
         Control<RadioButton>(main, "IntervalRadioButton").IsChecked = true;
-        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Assert.IsFalse(Store.GetSettings().UseFixedSchedule);
         Assert.AreEqual("7", Control<TextBox>(main, "QuestionsPerSeriesTextBox").Text);
         Assert.AreEqual("20", Control<TextBox>(main, "IntervalMinutesTextBox").Text);
         fixedMode.IsChecked = true;
         main.UpdateLayout();
         var remove = VisualDescendants(items).OfType<Button>()
-            .First(button => button.Name == "RemoveScheduleSlotButton");
+            .Last(button => button.Name == "RemoveScheduleSlotButton");
         remove.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         CollectionAssert.AreEqual(
             new[] { new DailyReviewSlot(new TimeOnly(14, 30), 5) },
             Store.GetSettings().DailyReviewSlots!.ToArray());
+        main.UpdateLayout();
+        VisualDescendants(items).OfType<Button>()
+            .Single(button => button.Name == "RemoveScheduleSlotButton")
+            .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.AreEqual(Visibility.Visible,
+            Control<TextBlock>(main, "ReviewScheduleValidationText").Visibility);
+        Assert.HasCount(1, Store.GetSettings().DailyReviewSlots!,
+            "Removing the last slot leaves the saved schedule intact.");
         Control<RadioButton>(main, "IntervalRadioButton").IsChecked = true;
-        save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.IsFalse(Store.GetSettings().UseFixedSchedule);
     }
 
     private static T Control<T>(Window window, string name) where T : FrameworkElement =>

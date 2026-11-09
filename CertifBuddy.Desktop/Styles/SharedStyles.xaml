@@ -166,32 +166,11 @@
         <Setter Property="Padding" Value="14,12" />
     </Style>
 
-    <!-- Focus: 3px Azure outline offset by 3px (size.button.focusOutline*). -->
-    <Style x:Key="KeyboardFocusStyle" TargetType="{x:Type Control}">
+    <!-- Keep keyboard focus functional without drawing the platform focus adorner. -->
+    <Style x:Key="{x:Static SystemParameters.FocusVisualStyleKey}" TargetType="{x:Type Control}">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Control}">
-                    <Border Margin="-6"
-                            BorderBrush="{DynamicResource MagellanFocusBrush}"
-                            BorderThickness="3"
-                            CornerRadius="7"
-                            IsHitTestVisible="False"
-                            SnapsToDevicePixels="True" />
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="InsetFocusStyle" TargetType="{x:Type Control}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Control}">
-                    <Border BorderBrush="{DynamicResource MagellanFocusBrush}"
-                            BorderThickness="2"
-                            CornerRadius="{StaticResource MagellanRadiusSmall}"
-                            IsHitTestVisible="False"
-                            SnapsToDevicePixels="True" />
-                </ControlTemplate>
+                <ControlTemplate TargetType="{x:Type Control}" />
             </Setter.Value>
         </Setter>
     </Style>
@@ -211,7 +190,7 @@
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource MagellanActionSecondaryBrush}" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
@@ -415,7 +394,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource InsetFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
@@ -483,6 +462,66 @@
                 <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PreferenceToggleButtonStyle" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border x:Name="FocusBorder"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource MagellanRadiusSmall}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              RecognizesAccessKey="True" />
+                            <Grid Grid.Column="1"
+                                  Width="42"
+                                  Height="24"
+                                  Margin="16,0,0,0">
+                                <Border x:Name="Track"
+                                        Background="{DynamicResource MagellanBorderSubtleBrush}"
+                                        CornerRadius="12" />
+                                <Border x:Name="Thumb"
+                                        Width="18"
+                                        Height="18"
+                                        Margin="3"
+                                        HorizontalAlignment="Left"
+                                        Background="{DynamicResource SurfaceBrush}"
+                                        CornerRadius="9" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Track"
+                                    Property="Background"
+                                    Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="FocusBorder" Property="Opacity" Value="0.55" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- Review bubble: self-assessment actions use the feedback tones (background + border + text). -->
@@ -574,13 +613,6 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TextBox}">
                     <Grid>
-                        <Border x:Name="FocusRing"
-                                Margin="-3"
-                                BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
-                                BorderThickness="3"
-                                CornerRadius="7"
-                                IsHitTestVisible="False"
-                                Visibility="Collapsed" />
                         <Border x:Name="Chrome"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -608,13 +640,8 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
                         </Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
-                        </Trigger>
                         <Trigger Property="Validation.HasError" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
-                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="{DynamicResource MagellanErrorHaloBrush}" />
                         </Trigger>
                         <Trigger Property="IsReadOnly" Value="True">
                             <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MagellanCanvasBrush}" />
@@ -625,7 +652,6 @@
                             <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
                             <Setter TargetName="ReadOnlyBorder" Property="Visibility" Value="Collapsed" />
-                            <Setter TargetName="FocusRing" Property="Visibility" Value="Collapsed" />
                             <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -748,13 +774,6 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
                     <Grid x:Name="Root" SnapsToDevicePixels="True">
-                        <Border x:Name="FocusRing"
-                                Margin="-3"
-                                BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
-                                BorderThickness="3"
-                                CornerRadius="7"
-                                IsHitTestVisible="False"
-                                Visibility="Collapsed" />
                         <ToggleButton x:Name="Trigger"
                                       Focusable="False"
                                       ClickMode="Press"
@@ -798,56 +817,12 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
                         </Trigger>
-                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
-                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Trigger" Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
                             <Setter TargetName="Trigger" Property="BorderBrush" Value="{DynamicResource MagellanBorderSubtleBrush}" />
-                            <Setter TargetName="FocusRing" Property="Visibility" Value="Collapsed" />
                             <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <!-- Keyboard focus halos of the checkbox box and radio circle (box-shadow 0 0 0 4px focus.halo). -->
-    <Style x:Key="CheckBoxFocusStyle" TargetType="{x:Type Control}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Control}">
-                    <Border Width="26"
-                            Height="26"
-                            Margin="-4,0,0,0"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
-                            BorderThickness="4"
-                            CornerRadius="7"
-                            IsHitTestVisible="False"
-                            SnapsToDevicePixels="True" />
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="RadioButtonFocusStyle" TargetType="{x:Type Control}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Control}">
-                    <Border Width="26"
-                            Height="26"
-                            Margin="-4,0,0,0"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
-                            BorderThickness="4"
-                            CornerRadius="13"
-                            IsHitTestVisible="False"
-                            SnapsToDevicePixels="True" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -862,7 +837,7 @@
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource CheckBoxFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CheckBox}">
@@ -938,7 +913,7 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource RadioButtonFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RadioButton}">
@@ -999,7 +974,7 @@
         <Setter Property="Padding" Value="16" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RadioButton}">
@@ -1089,7 +1064,7 @@
         <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource InsetFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -1127,7 +1102,7 @@
         <Setter Property="Padding" Value="{StaticResource MagellanCardPadding}" />
         <Setter Property="Margin" Value="0,0,0,12" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource InsetFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -1324,13 +1299,6 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DatePicker}">
                     <Grid x:Name="PART_Root">
-                        <Border x:Name="FocusRing"
-                                Margin="-3"
-                                BorderBrush="{DynamicResource MagellanFocusHaloBrush}"
-                                BorderThickness="3"
-                                CornerRadius="7"
-                                IsHitTestVisible="False"
-                                Visibility="Collapsed" />
                         <Border x:Name="Chrome"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -1366,10 +1334,6 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MagellanActionSecondaryBrush}" />
-                        </Trigger>
-                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
@@ -1508,7 +1472,7 @@
         <Setter Property="MinHeight" Value="{StaticResource MagellanSegmentHeight}" />
         <Setter Property="Padding" Value="12,0" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RadioButton}">
@@ -1537,6 +1501,62 @@
                 <Setter Property="Cursor" Value="Arrow" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SettingsTabStyle" TargetType="{x:Type RadioButton}">
+        <Setter Property="Width" Value="156" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontFamily" Value="{DynamicResource MagellanBodyFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource MagellanFontSizeBodySmall}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Grid>
+                        <Border x:Name="TabSurface"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource MagellanBorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6,6,0,0"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                        <Border x:Name="SelectedTabAccent"
+                                Height="3"
+                                Margin="8,0"
+                                VerticalAlignment="Top"
+                                Background="{DynamicResource AccentBrush}"
+                                CornerRadius="2"
+                                Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource MagellanSelectionSubtleBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter TargetName="TabSurface" Property="BorderThickness" Value="1,1,1,0" />
+                            <Setter TargetName="SelectedTabAccent" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- Slider (horizontal only): 4px rounded track, filled part in action.primary, 18px round thumb
@@ -1617,9 +1637,6 @@
                         </Track>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Thumb" Property="BorderBrush" Value="{DynamicResource MagellanFocusHaloBrush}" />
-                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.55" />
                         </Trigger>

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
 using CertifBuddy.Core;
@@ -119,14 +120,60 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(countdown.Header, Control<TextBlock>(window, "NextSeriesStatus").Text);
             menu.IsOpen = false;
 
-            var options = Control<Border>(window, "OptionsPageContent");
+            Control<MenuItem>(companion, "CompanionSettingsMenuItem")
+                .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.IsTrue(window.IsVisible);
+            Assert.AreEqual(Visibility.Visible,
+                Control<Border>(window, "SettingsSectionNavigation").Visibility);
+            Assert.AreEqual(Visibility.Visible,
+                Control<Border>(window, "CompanionSettingsPageContent").Visibility);
+            Control<Button>(window, "NavigationHomeButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+            var options = Control<Border>(window, "ApplicationSettingsPageContent");
+            var reviews = Control<Border>(window, "ReviewSettingsPageContent");
             var home = Control<Border>(window, "HomePageContent");
             var language = Control<ComboBox>(window, "UiLanguageComboBox");
             Assert.AreEqual(Visibility.Visible, home.Visibility);
             Assert.AreEqual(Visibility.Collapsed, options.Visibility);
             Assert.IsTrue(IsDescendantOf(language, options));
             Assert.IsFalse(IsDescendantOf(language, home));
-            Control<Button>(window, "NavigationOptionsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<Button>(window, "NavigationSettingsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(Visibility.Visible, options.Visibility);
+            Assert.AreEqual(Visibility.Collapsed, reviews.Visibility);
+            Assert.IsTrue(Control<RadioButton>(window, "SettingsApplicationTab").IsChecked);
+            var applicationTab = Control<RadioButton>(window, "SettingsApplicationTab");
+            applicationTab.ApplyTemplate();
+            var tabSurface = Assert.IsInstanceOfType<Border>(
+                applicationTab.Template.FindName("TabSurface", applicationTab));
+            Assert.AreEqual(0d, tabSurface.CornerRadius.BottomLeft);
+            Assert.AreEqual(0d, tabSurface.CornerRadius.BottomRight);
+            Assert.AreSame(window.FindResource("MagellanBorderSubtleBrush"), tabSurface.BorderBrush);
+            Assert.IsFalse(Control<Border>(window, "SettingsPageSurface").Focusable);
+            var settingsSurface = Control<Border>(window, "SettingsPageSurface");
+            Assert.AreEqual(new Thickness(0), settingsSurface.BorderThickness);
+            Assert.AreEqual(0d, settingsSurface.Margin.Left);
+            Assert.AreEqual(0d, settingsSurface.Margin.Right);
+            foreach (var scrollViewer in VisualDescendants(window).OfType<ScrollViewer>())
+            {
+                Assert.IsFalse(scrollViewer.Focusable);
+                Assert.IsFalse(scrollViewer.IsTabStop);
+            }
+            Assert.AreEqual(Visibility.Visible,
+                Control<Border>(window, "SettingsPageSurface").Visibility);
+            var settingsTabs = Assert.IsInstanceOfType<StackPanel>(
+                Control<RadioButton>(window, "SettingsApplicationTab").Parent);
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    Control<RadioButton>(window, "SettingsApplicationTab"),
+                    Control<RadioButton>(window, "SettingsReviewsTab"),
+                    Control<RadioButton>(window, "SettingsCompanionTab")
+                },
+                settingsTabs.Children.Cast<RadioButton>().ToArray());
+            Control<RadioButton>(window, "SettingsReviewsTab").IsChecked = true;
+            Assert.AreEqual(Visibility.Visible, reviews.Visibility);
+            Control<RadioButton>(window, "SettingsApplicationTab").IsChecked = true;
             Assert.AreEqual(Visibility.Visible, options.Visibility);
             Assert.AreEqual(Visibility.Collapsed, home.Visibility);
             language.SelectedValue = "en";
@@ -150,9 +197,11 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreSame(MagellanColorScheme.Light, MagellanTheme.Current);
             Assert.AreEqual(MagellanColorScheme.Light.Canvas, ((SolidColorBrush)window.Background).Color);
 
-            var checkbox = Control<CheckBox>(window, "PauseDuringTeamsMeetingsCheckBox");
-            Assert.IsTrue(checkbox.IsChecked);
-            checkbox.IsChecked = false;
+            Control<RadioButton>(window, "SettingsReviewsTab").IsChecked = true;
+            Assert.AreEqual(Visibility.Visible, reviews.Visibility);
+            var pauseToggle = Control<ToggleButton>(window, "PauseDuringTeamsMeetingsToggle");
+            Assert.IsTrue(pauseToggle.IsChecked);
+            pauseToggle.IsChecked = false;
             Assert.IsFalse(Store.GetSettings().PauseDuringTeamsMeetings);
             meetingActive = true;
             var callsBefore = detectorCalls;
@@ -161,7 +210,7 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.IsTrue(session.IsActive);
             Assert.IsTrue(companion.IsVisible);
 
-            checkbox.IsChecked = true;
+            pauseToggle.IsChecked = true;
             PumpUntil(() => !session.IsActive && !companion.IsVisible);
             Assert.IsTrue(Store.GetSettings().PauseDuringTeamsMeetings);
             Assert.IsTrue(Store.GetSettings().AssistantEnabled, "Automatic pause must not overwrite user intent.");
@@ -230,7 +279,7 @@ public sealed partial class PackageQuestionsWindowTests
 
             meetingActive = true;
             DetectMeeting();
-            checkbox.IsChecked = false;
+            pauseToggle.IsChecked = false;
             Assert.IsFalse(session.IsActive, "Opting out must not activate an already paused assistant.");
             Assert.IsTrue(companion.IsVisible);
             Assert.IsTrue(Control<Button>(window, "StartButton").IsEnabled);

@@ -48,7 +48,6 @@ public partial class MainWindow : Window
         _startupRegistration = startupRegistration;
         var settings = _localStore.GetSettings();
         _activeAvatarPresetId = settings.AvatarPresetId;
-        _pendingAvatarPresetId = settings.AvatarPresetId;
         _uiLanguage = settings.UiLanguage;
         _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
         _companionWanderingEnabled = settings.CompanionWanderingEnabled;
@@ -71,6 +70,7 @@ public partial class MainWindow : Window
         _companionWindow.HideRequested += CompanionWindow_HideRequested;
         _companionWindow.AssistantToggleRequested += CompanionWindow_AssistantToggleRequested;
         _companionWindow.ShowApplicationRequested += CompanionWindow_ShowApplicationRequested;
+        _companionWindow.CompanionSettingsRequested += CompanionWindow_CompanionSettingsRequested;
         _companionWindow.WanderingToggleRequested += CompanionWindow_WanderingToggleRequested;
         _characterStateMachine.StateChanged += _companionWindow.SetCharacterState;
         _avatarLoadError = LoadCompanionAvatar(_activeAvatarPresetId);

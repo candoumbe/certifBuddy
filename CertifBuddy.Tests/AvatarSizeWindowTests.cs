@@ -28,7 +28,7 @@ public sealed partial class PackageQuestionsWindowTests
             var avatar = Control<Slider>(window, "AvatarSizeSlider");
             var bubble = Control<Slider>(window, "BubbleSizeSlider");
             var previewButton = Control<Button>(window, "BubblePreviewButton");
-            var page = Control<Border>(window, "AvatarPageContent");
+            var page = Control<Border>(window, "CompanionSettingsPageContent");
             var pageStack = Assert.IsInstanceOfType<StackPanel>(
                 Assert.IsInstanceOfType<ScrollViewer>(page.Child).Content);
             var sizeCard = pageStack.Children.OfType<Border>().First();
@@ -138,7 +138,47 @@ public sealed partial class PackageQuestionsWindowTests
             window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
             var reviewEventsBefore = QueryInt32("SELECT COUNT(*) FROM review_events;");
             Assert.AreEqual(UiText.Get("BubblePreviewHint", "fr"), previewButton.ToolTip);
-            Control<Button>(window, "NavigationAvatarButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<Button>(window, "NavigationSettingsButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
+            var presetGrid = Control<WrapPanel>(window, "AvatarPresetGrid");
+            Assert.HasCount(8, presetGrid.Children);
+            foreach (var option in presetGrid.Children.OfType<RadioButton>())
+            {
+                Assert.AreEqual(162d, option.Width);
+                Assert.AreEqual(162d, option.Height);
+            }
+            foreach (var (width, columns) in new[] { (700d, 4), (530d, 3), (880d, 5) })
+            {
+                presetGrid.Measure(new Size(width, double.PositiveInfinity));
+                presetGrid.Arrange(new Rect(0, 0, width, presetGrid.DesiredSize.Height));
+                var first = presetGrid.Children[0].TranslatePoint(new Point(), presetGrid);
+                var lastInRow = presetGrid.Children[columns - 1].TranslatePoint(new Point(), presetGrid);
+                var nextRow = presetGrid.Children[columns].TranslatePoint(new Point(), presetGrid);
+                Assert.AreEqual(first.Y, lastInRow.Y, 0.01);
+                Assert.IsGreaterThan(first.Y, nextRow.Y);
+                foreach (var option in presetGrid.Children.OfType<RadioButton>())
+                {
+                    Assert.AreEqual(162d, option.ActualWidth, 0.5, "Layout rounding may snap to a physical pixel.");
+                    Assert.AreEqual(option.ActualWidth, option.ActualHeight, 0.01);
+                }
+            }
+            Assert.IsNull(window.FindName("ApplyAvatarPresetButton"));
+            Assert.IsNull(window.FindName("CancelAvatarPresetButton"));
+            Assert.AreEqual(originalSettings.AvatarPresetId, Store.GetSettings().AvatarPresetId,
+                "Initializing the previews preserves the saved avatar.");
+            var originalAvatar = presetGrid.Children.OfType<RadioButton>()
+                .Single(option => option.IsChecked == true);
+            var alternateAvatar = presetGrid.Children.OfType<RadioButton>()
+                .First(option => option.IsEnabled && option.IsChecked != true);
+            alternateAvatar.IsChecked = true;
+            Assert.AreEqual((string)alternateAvatar.Tag, Store.GetSettings().AvatarPresetId);
+            Assert.AreSame(
+                VisualDescendants(alternateAvatar).OfType<PixelArtCharacterControl>()
+                    .Single().Preset,
+                companion.CharacterControl.Preset, "Selection applies the avatar immediately.");
+            originalAvatar.IsChecked = true;
+            Assert.AreEqual(originalSettings.AvatarPresetId, Store.GetSettings().AvatarPresetId);
             Assert.AreEqual("Aperçu de la bulle", previewButton.Content);
             previewButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var preview = Application.Current.Windows.OfType<ReviewPromptWindow>().Single();

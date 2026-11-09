@@ -77,6 +77,29 @@ Il est accessible au clavier (Alt+R), localisé FR/EN et signale explicitement t
 
 ### Scope Dependencies
 
+- Les contrôles partagés et l'indicateur de focus WPF par défaut n'affichent plus
+  de cadre de focus. Le focus reste actif pour la saisie, la navigation clavier
+  et la sauvegarde à la sortie des champs. Les états sélectionnés, survolés et
+  invalides restent visibles. Ce choix rend le repérage du focus moins accessible
+  pour les utilisateurs qui naviguent uniquement au clavier.
+- Dans Réglages, les champs de cadence, d'horaires et de report sont enregistrés
+  automatiquement à la sortie du champ, uniquement si leur formulaire est valide.
+  La frappe seule ne persiste rien. Un changement de mode, un ajout ou une suppression
+  d'horaire est enregistré si la configuration résultante est valide. Les saisies
+  invalides restent visibles avec un message localisé et ne remplacent pas la
+  configuration enregistrée. La liste affichée n'est pas reconstruite après sauvegarde.
+  Le choix d'avatar est enregistré et appliqué dès sa sélection ; un échec conserve
+  l'avatar actif et rétablit sa sélection. Ces réglages n'ont plus de boutons
+  Enregistrer, Appliquer ou Annuler.
+- Les aperçus d'avatars utilisent des cases carrées fixes de 162 × 162 unités WPF,
+  avec retour à la ligne automatique selon la largeur disponible (quatre cases
+  par ligne à la largeur habituelle). Le panneau global des réglages n'a ni
+  contour ni marge latérale laissant apparaître le fond. `[Validated — 2026-11-09]`
+- La Bibliothèque est accessible par un bouton dans « Paquets & questions », et non
+  dans la navigation latérale. Ce bouton ouvre une fenêtre dédiée avec recherche,
+  aperçu des cartes et téléchargement. Les paquets ajoutés actualisent la liste de
+  la fenêtre principale ; le catalogue fourni reste chargé une seule fois en
+  arrière-plan pour la session. `[Validated — 2026-11-09]`
 - La page Paquets & questions affiche uniquement les paquets et leurs actions (import, renommage,
   suppression, activation pour les révisions). Le bouton « Gérer les questions » ouvre une fenêtre
   dédiée au paquet sélectionné, sans modifier le paquet actif. Cette fenêtre permet de consulter,

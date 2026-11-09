@@ -9,11 +9,20 @@ namespace CertifBuddy.Desktop;
 
 public partial class MainWindow
 {
-    private bool _isRefreshingPreferences;
+    private bool _isRefreshingPreferences = true;
     private readonly ObservableCollection<DailyReviewSlotInput> _dailyReviewSlotInputs = [];
+    private string _reviewScheduleSummary = string.Empty;
 
-    private void SaveInterval_Click(object sender, RoutedEventArgs e)
+    private void ReviewSettings_LostFocus(object sender, RoutedEventArgs e) =>
+        SaveReviewSettings();
+
+    private void SaveReviewSettings()
     {
+        if (_isRefreshingPreferences)
+        {
+            return;
+        }
+
         var useFixedSchedule = FixedScheduleRadioButton.IsChecked == true;
         var slots = new List<DailyReviewSlot>();
         if (useFixedSchedule)
@@ -23,7 +32,7 @@ public partial class MainWindow
                 if (!ReviewSettingsInput.TryParseSlot(input.TimeText, input.QuestionsText, out var slot)
                     || slot is null || slots.Any(existing => existing.Time == slot.Time))
                 {
-                    ShowInvalidSchedule();
+                    ShowReviewScheduleValidation("InvalidDailySchedule");
                     return;
                 }
 
@@ -32,28 +41,20 @@ public partial class MainWindow
 
             if (slots.Count == 0)
             {
-                ShowInvalidSchedule();
+                ShowReviewScheduleValidation("InvalidDailySchedule");
                 return;
             }
         }
 
         var questionsPerSeries = 0L;
         var intervalMinutes = 0;
-        if (!ReviewSettingsInput.TryParseSnoozeMinutes(
-                ReviewSnoozeMinutesTextBox.Text,
-                out var snoozeMinutes)
-            || (!useFixedSchedule && !ReviewSettingsInput.TryParse(
+        if (!useFixedSchedule && !ReviewSettingsInput.TryParse(
                     QuestionsPerSeriesTextBox.Text,
                     IntervalMinutesTextBox.Text,
                     out questionsPerSeries,
-                    out intervalMinutes)))
+                    out intervalMinutes))
         {
-            MessageBox.Show(
-                Text("InvalidReviewSettingsMessage"),
-                Text("InvalidIntervalTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
-            RefreshAssistantPreferences();
+            ShowReviewScheduleValidation("InvalidReviewSettingsMessage");
             return;
         }
 
@@ -64,30 +65,68 @@ public partial class MainWindow
             {
                 IntervalSeconds = useFixedSchedule ? settings.IntervalSeconds : intervalMinutes * 60,
                 QuestionsPerSeries = useFixedSchedule ? settings.QuestionsPerSeries : questionsPerSeries,
-                ReviewSnoozeMinutes = snoozeMinutes,
                 UseFixedSchedule = useFixedSchedule,
                 DailyReviewSlots = useFixedSchedule
                     ? slots.OrderBy(slot => slot.Time).ToArray()
                     : settings.DailyReviewSlots
             };
-            _localStore.SaveSettings(updated);
-            _assistantSession.SetInterval(TimeSpan.FromSeconds(updated.IntervalSeconds));
-            _assistantSession.SetQuestionsPerSeries(updated.QuestionsPerSeries);
-            _assistantSession.SetSchedule(updated.UseFixedSchedule, updated.DailyReviewSlots ?? []);
-            RefreshAssistantPreferences();
+            if (updated.IntervalSeconds != settings.IntervalSeconds
+                || updated.QuestionsPerSeries != settings.QuestionsPerSeries
+                || updated.UseFixedSchedule != settings.UseFixedSchedule
+                || !(updated.DailyReviewSlots ?? []).SequenceEqual(settings.DailyReviewSlots ?? []))
+            {
+                _localStore.SaveSettings(updated);
+                _assistantSession.SetInterval(TimeSpan.FromSeconds(updated.IntervalSeconds));
+                _assistantSession.SetQuestionsPerSeries(updated.QuestionsPerSeries);
+                _assistantSession.SetSchedule(updated.UseFixedSchedule, updated.DailyReviewSlots ?? []);
+            }
+
+            ReviewScheduleValidationText.Visibility = Visibility.Collapsed;
+            _reviewScheduleSummary = CreateReviewScheduleSummary(updated);
             RefreshAssistantControls();
         }
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
-            RefreshAssistantPreferences();
         }
     }
 
-    private void ShowInvalidSchedule()
+    private void ShowReviewScheduleValidation(string resourceKey)
     {
-        MessageBox.Show(this, Text("InvalidDailySchedule"), Text("InvalidIntervalTitle"),
-            MessageBoxButton.OK, MessageBoxImage.Warning);
+        ReviewScheduleValidationText.Text = Text(resourceKey);
+        ReviewScheduleValidationText.Visibility = Visibility.Visible;
+    }
+
+    private void InvitationSettings_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences)
+        {
+            return;
+        }
+
+        if (!ReviewSettingsInput.TryParseSnoozeMinutes(
+                ReviewSnoozeMinutesTextBox.Text,
+                out var snoozeMinutes))
+        {
+            InvitationSettingsValidationText.Text = Text("InvalidReviewSnoozeMinutes");
+            InvitationSettingsValidationText.Visibility = Visibility.Visible;
+            return;
+        }
+
+        try
+        {
+            var settings = _localStore.GetSettings();
+            if (settings.ReviewSnoozeMinutes != snoozeMinutes)
+            {
+                _localStore.SaveSettings(settings with { ReviewSnoozeMinutes = snoozeMinutes });
+            }
+            _reviewSnoozeMinutes = snoozeMinutes;
+            InvitationSettingsValidationText.Visibility = Visibility.Collapsed;
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+        }
     }
 
     private void ScheduleMode_Changed(object sender, RoutedEventArgs e)
@@ -100,11 +139,13 @@ public partial class MainWindow
         var fixedSchedule = FixedScheduleRadioButton.IsChecked == true;
         IntervalSettingsPanel.Visibility = fixedSchedule ? Visibility.Collapsed : Visibility.Visible;
         FixedSchedulePanel.Visibility = fixedSchedule ? Visibility.Visible : Visibility.Collapsed;
+        SaveReviewSettings();
     }
 
     private void AddScheduleSlot_Click(object sender, RoutedEventArgs e)
     {
         _dailyReviewSlotInputs.Add(new DailyReviewSlotInput());
+        SaveReviewSettings();
     }
 
     private void RemoveScheduleSlot_Click(object sender, RoutedEventArgs e)
@@ -112,6 +153,7 @@ public partial class MainWindow
         if (sender is Button { DataContext: DailyReviewSlotInput slot })
         {
             _dailyReviewSlotInputs.Remove(slot);
+            SaveReviewSettings();
         }
     }
 
@@ -131,6 +173,8 @@ public partial class MainWindow
             _uiLanguage = language;
             UiResources.SetLanguage(language);
             UpdateNavigation(_currentPage);
+            _reviewScheduleSummary = CreateReviewScheduleSummary(settings);
+            HomeReviewSummary.Text = _reviewScheduleSummary;
             RefreshAvatarSelectionStatus();
             RefreshAvatarSizeAccessibility();
             RefreshAssistantControls();
@@ -143,7 +187,15 @@ public partial class MainWindow
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
-            RefreshAssistantPreferences();
+            _isRefreshingPreferences = true;
+            try
+            {
+                UiLanguageComboBox.SelectedValue = _uiLanguage;
+            }
+            finally
+            {
+                _isRefreshingPreferences = false;
+            }
         }
     }
 
@@ -156,16 +208,28 @@ public partial class MainWindow
             return;
         }
 
+        AppSettings? settings = null;
         try
         {
-            var settings = _localStore.GetSettings();
+            settings = _localStore.GetSettings();
             _localStore.SaveSettings(settings with { UiTheme = theme });
             MagellanTheme.SetPreference(theme);
         }
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
-            RefreshAssistantPreferences();
+            if (settings is not null)
+            {
+                _isRefreshingPreferences = true;
+                try
+                {
+                    SelectUiThemeOption(settings.UiTheme);
+                }
+                finally
+                {
+                    _isRefreshingPreferences = false;
+                }
+            }
         }
     }
 
@@ -192,31 +256,19 @@ public partial class MainWindow
             _isRefreshingPreferences = true;
             var settings = _localStore.GetSettings();
             _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
-            QuestionsPerSeriesTextBox.Text = settings.QuestionsPerSeries
-                .ToString(CultureInfo.InvariantCulture);
-            IntervalMinutesTextBox.Text = (settings.IntervalSeconds / 60)
-                .ToString(CultureInfo.InvariantCulture);
+            _pauseDuringTeamsMeetings = settings.PauseDuringTeamsMeetings;
+            _autoHideCompanionAfterSeries = settings.AutoHideCompanionAfterSeries;
+            _companionWanderingEnabled = settings.CompanionWanderingEnabled;
+            _companionWindow.IsWanderingEnabled = _companionWanderingEnabled;
+            RefreshReviewScheduleForm(settings);
             ReviewSnoozeMinutesTextBox.Text = settings.ReviewSnoozeMinutes
                 .ToString(CultureInfo.InvariantCulture);
-            DailyScheduleItems.ItemsSource = _dailyReviewSlotInputs;
-            _dailyReviewSlotInputs.Clear();
-            foreach (var slot in settings.DailyReviewSlots ?? [])
-            {
-                _dailyReviewSlotInputs.Add(new DailyReviewSlotInput
-                {
-                    TimeText = slot.Time.ToString("HH:mm", CultureInfo.InvariantCulture),
-                    QuestionsText = slot.Questions.ToString(CultureInfo.InvariantCulture)
-                });
-            }
-
-            FixedScheduleRadioButton.IsChecked = settings.UseFixedSchedule;
-            IntervalRadioButton.IsChecked = !settings.UseFixedSchedule;
-            ScheduleMode_Changed(this, new RoutedEventArgs());
             UiLanguageComboBox.SelectedValue = settings.UiLanguage;
             SelectUiThemeOption(settings.UiTheme);
-            PauseDuringTeamsMeetingsCheckBox.IsChecked = settings.PauseDuringTeamsMeetings;
-            AutoHideCompanionAfterSeriesCheckBox.IsChecked = settings.AutoHideCompanionAfterSeries;
-            LaunchAtStartupCheckBox.IsChecked = settings.LaunchAtStartup;
+            PauseDuringTeamsMeetingsToggle.IsChecked = settings.PauseDuringTeamsMeetings;
+            AutoHideCompanionAfterSeriesToggle.IsChecked = settings.AutoHideCompanionAfterSeries;
+            LaunchAtStartupToggle.IsChecked = settings.LaunchAtStartup;
+            RefreshCompanionWanderingToggle();
         }
         catch (LocalStorageException exception)
         {
@@ -226,6 +278,57 @@ public partial class MainWindow
         {
             _isRefreshingPreferences = false;
         }
+    }
+
+    private void RefreshReviewScheduleForm(AppSettings settings)
+    {
+        QuestionsPerSeriesTextBox.Text = settings.QuestionsPerSeries
+            .ToString(CultureInfo.InvariantCulture);
+        IntervalMinutesTextBox.Text = (settings.IntervalSeconds / 60)
+            .ToString(CultureInfo.InvariantCulture);
+        DailyScheduleItems.ItemsSource = _dailyReviewSlotInputs;
+        _dailyReviewSlotInputs.Clear();
+        foreach (var slot in settings.DailyReviewSlots ?? [])
+        {
+            _dailyReviewSlotInputs.Add(new DailyReviewSlotInput
+            {
+                TimeText = slot.Time.ToString("HH:mm", CultureInfo.InvariantCulture),
+                QuestionsText = slot.Questions.ToString(CultureInfo.InvariantCulture)
+            });
+        }
+
+        FixedScheduleRadioButton.IsChecked = settings.UseFixedSchedule;
+        IntervalRadioButton.IsChecked = !settings.UseFixedSchedule;
+        ScheduleMode_Changed(this, new RoutedEventArgs());
+        ReviewScheduleValidationText.Visibility = Visibility.Collapsed;
+        _reviewScheduleSummary = CreateReviewScheduleSummary(settings);
+        HomeReviewSummary.Text = _reviewScheduleSummary;
+    }
+
+    private string CreateReviewScheduleSummary(AppSettings settings)
+    {
+        if (!settings.UseFixedSchedule)
+        {
+            return UiText.Format(
+                "IntervalScheduleSummary",
+                _uiLanguage,
+                settings.IntervalSeconds / 60,
+                settings.QuestionsPerSeries);
+        }
+
+        var slots = settings.DailyReviewSlots ?? [];
+        return slots.Count == 0
+            ? Text("NoDailyScheduleConfigured")
+            : UiText.Format(
+                "DailyScheduleSummary",
+                _uiLanguage,
+                string.Join(", ", slots
+                    .OrderBy(slot => slot.Time)
+                    .Select(slot => UiText.Format(
+                        "DailyScheduleSummarySlot",
+                        _uiLanguage,
+                        slot.Time.ToString("HH:mm", CultureInfo.CurrentCulture),
+                        slot.Questions))));
     }
 
     private void ShowSettingsStorageError(LocalStorageException exception)
@@ -240,7 +343,7 @@ public partial class MainWindow
             return;
         }
 
-        var enabled = LaunchAtStartupCheckBox.IsChecked == true;
+        var enabled = LaunchAtStartupToggle.IsChecked == true;
         AppSettings? previous = null;
         try
         {
@@ -251,17 +354,43 @@ public partial class MainWindow
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
-            RefreshAssistantPreferences();
+            if (previous is not null)
+            {
+                _isRefreshingPreferences = true;
+                try
+                {
+                    LaunchAtStartupToggle.IsChecked = previous.LaunchAtStartup;
+                }
+                finally
+                {
+                    _isRefreshingPreferences = false;
+                }
+            }
         }
         catch (StartupRegistrationException exception)
         {
+            var rollbackSucceeded = false;
             try
             {
                 _localStore.SaveSettings(previous!);
+                rollbackSucceeded = true;
             }
             catch (LocalStorageException storageException)
             {
                 ShowSettingsStorageError(storageException);
+            }
+
+            if (rollbackSucceeded)
+            {
+                _isRefreshingPreferences = true;
+                try
+                {
+                    LaunchAtStartupToggle.IsChecked = previous!.LaunchAtStartup;
+                }
+                finally
+                {
+                    _isRefreshingPreferences = false;
+                }
             }
 
             MessageBox.Show(
@@ -270,7 +399,6 @@ public partial class MainWindow
                 Text("ApplicationTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
-            RefreshAssistantPreferences();
         }
     }
 
@@ -281,10 +409,11 @@ public partial class MainWindow
             return;
         }
 
-        var enabled = PauseDuringTeamsMeetingsCheckBox.IsChecked == true;
+        var enabled = PauseDuringTeamsMeetingsToggle.IsChecked == true;
+        AppSettings? settings = null;
         try
         {
-            var settings = _localStore.GetSettings();
+            settings = _localStore.GetSettings();
             _localStore.SaveSettings(settings with { PauseDuringTeamsMeetings = enabled });
             _pauseDuringTeamsMeetings = enabled;
             if (enabled)
@@ -300,7 +429,18 @@ public partial class MainWindow
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
-            RefreshAssistantPreferences();
+            if (settings is not null)
+            {
+                _isRefreshingPreferences = true;
+                try
+                {
+                    PauseDuringTeamsMeetingsToggle.IsChecked = settings.PauseDuringTeamsMeetings;
+                }
+                finally
+                {
+                    _isRefreshingPreferences = false;
+                }
+            }
         }
     }
 
@@ -311,17 +451,29 @@ public partial class MainWindow
             return;
         }
 
-        var enabled = AutoHideCompanionAfterSeriesCheckBox.IsChecked == true;
+        var enabled = AutoHideCompanionAfterSeriesToggle.IsChecked == true;
+        AppSettings? settings = null;
         try
         {
-            var settings = _localStore.GetSettings();
+            settings = _localStore.GetSettings();
             _localStore.SaveSettings(settings with { AutoHideCompanionAfterSeries = enabled });
             _autoHideCompanionAfterSeries = enabled;
         }
         catch (LocalStorageException exception)
         {
             ShowSettingsStorageError(exception);
-            RefreshAssistantPreferences();
+            if (settings is not null)
+            {
+                _isRefreshingPreferences = true;
+                try
+                {
+                    AutoHideCompanionAfterSeriesToggle.IsChecked = settings.AutoHideCompanionAfterSeries;
+                }
+                finally
+                {
+                    _isRefreshingPreferences = false;
+                }
+            }
         }
     }
 }

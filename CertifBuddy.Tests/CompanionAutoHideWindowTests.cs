@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
 
@@ -47,9 +48,10 @@ public sealed partial class PackageQuestionsWindowTests
                 .Single(candidate => !companions.Contains(candidate));
             PumpUntil(() => companion.IsVisible);
 
-            Control<Button>(window, "NavigationOptionsButton")
+            Control<Button>(window, "NavigationSettingsButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            var autoHideOption = Control<CheckBox>(window, "AutoHideCompanionAfterSeriesCheckBox");
+            Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
+            var autoHideOption = Control<ToggleButton>(window, "AutoHideCompanionAfterSeriesToggle");
             Assert.IsFalse(autoHideOption.IsChecked,
                 "The option must be disabled until the user enables it.");
             autoHideOption.IsChecked = true;
@@ -62,6 +64,7 @@ public sealed partial class PackageQuestionsWindowTests
             startButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var prompt = Application.Current.Windows.OfType<ReviewPromptWindow>().Single();
             Assert.IsTrue(session.IsSeriesActive);
+            PumpUntil(() => prompt.HasReviewEvent);
             Control<Button>(prompt, "RevealAnswerButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Control<Button>(prompt, "GoodButton")

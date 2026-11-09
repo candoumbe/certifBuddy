@@ -44,6 +44,9 @@
                           Click="AssistantMenuItem_Click" />
                 <MenuItem Header="{DynamicResource ShowApplication}"
                           Click="ShowApplicationMenuItem_Click" />
+                <MenuItem x:Name="CompanionSettingsMenuItem"
+                          Header="{DynamicResource CompanionSettingsShortcut}"
+                          Click="CompanionSettingsMenuItem_Click" />
                 <Separator />
                 <MenuItem x:Name="CompanionWanderingMenuItem"
                           Header="{DynamicResource EnableCompanionWandering}"

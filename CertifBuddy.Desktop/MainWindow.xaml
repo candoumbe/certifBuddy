@@ -14,6 +14,10 @@
         Background="{DynamicResource PageBackgroundBrush}">
     <Window.Resources>
         <controls:PackageCardCountConverter x:Key="PackageCardCountConverter" />
+        <Style TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="IsTabStop" Value="False" />
+        </Style>
     </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
@@ -51,12 +55,6 @@
                             controls:MagellanIcon.Geometry="{StaticResource MagellanIconHome}"
                             Content="{DynamicResource NavigationHome}"
                             Click="NavigateHome_Click" />
-                    <Button x:Name="NavigationLibraryButton"
-                            Margin="0,4,0,0"
-                            Style="{StaticResource NavigationButtonStyle}"
-                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconLibrary}"
-                            Content="{DynamicResource NavigationLibrary}"
-                            Click="NavigateLibrary_Click" />
                     <Button x:Name="NavigationPackagesButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
@@ -69,12 +67,6 @@
                             controls:MagellanIcon.Geometry="{StaticResource MagellanIconChart}"
                             Content="{DynamicResource NavigationStatistics}"
                             Click="NavigateStatistics_Click" />
-                    <Button x:Name="NavigationAvatarButton"
-                            Margin="0,4,0,0"
-                            Style="{StaticResource NavigationButtonStyle}"
-                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconUser}"
-                            Content="{DynamicResource NavigationAvatar}"
-                            Click="NavigateAvatar_Click" />
                     <Button x:Name="NavigationOtherResourcesButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
@@ -94,12 +86,12 @@
                                        Text="&#xE8A7;" />
                         </StackPanel>
                     </Button>
-                    <Button x:Name="NavigationOptionsButton"
+                    <Button x:Name="NavigationSettingsButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
                             controls:MagellanIcon.Geometry="{StaticResource MagellanIconSettings}"
-                            Content="{DynamicResource NavigationOptions}"
-                            Click="NavigateOptions_Click" />
+                            Content="{DynamicResource NavigationSettings}"
+                            Click="NavigateSettings_Click" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -138,6 +130,10 @@
                                        Margin="0,6,0,0"
                                        Style="{StaticResource SecondaryTextStyle}"
                                        TextWrapping="Wrap" />
+                            <TextBlock x:Name="HomeReviewSummary"
+                                       Margin="0,6,0,0"
+                                       Style="{StaticResource SecondaryTextStyle}"
+                                       TextWrapping="Wrap" />
                             <TextBlock Margin="0,6,0,0"
                                        Text="{DynamicResource TeamsDetectionFailure}"
                                        Visibility="{Binding Visibility, ElementName=TeamsDetectionStatus}"
@@ -168,13 +164,29 @@
                                         IsEnabled="False"
                                         Click="PresentReview_Click" />
                             </StackPanel>
-                            <Button x:Name="HomePackagesButton"
-                                    Margin="0,8,0,0"
-                                    HorizontalAlignment="Left"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Content="{DynamicResource HomeManagePackages}"
-                                    Click="NavigatePackages_Click"
-                                    Visibility="Collapsed" />
+                            <TextBlock x:Name="PresentReviewAvailabilityStatus"
+                                       Margin="0,8,0,0"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <WrapPanel Margin="0,12,0,0">
+                                <Button x:Name="HomeReviewSettingsButton"
+                                        Margin="0,0,8,8"
+                                        Style="{StaticResource SecondarySmallButtonStyle}"
+                                        Content="{DynamicResource HomeReviewSettings}"
+                                        Click="NavigateReviewSettings_Click" />
+                                <Button x:Name="HomeCompanionSettingsButton"
+                                        Margin="0,0,8,8"
+                                        Style="{StaticResource SecondarySmallButtonStyle}"
+                                        Content="{DynamicResource HomeCompanionSettings}"
+                                        Click="NavigateCompanionSettings_Click" />
+                                <Button x:Name="HomePackagesButton"
+                                        Margin="0,0,8,8"
+                                        Style="{StaticResource SecondarySmallButtonStyle}"
+                                        Content="{DynamicResource HomeManagePackages}"
+                                        Click="NavigatePackages_Click" />
+                            </WrapPanel>
                         </StackPanel>
                         </StackPanel>
                     </Border>
@@ -182,7 +194,49 @@
                     <Border Margin="0,16,0,0"
                             Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource HomeSettingsHeading}"
+                            <TextBlock Text="{DynamicResource HomeCompanionHeading}"
+                                       Style="{StaticResource SectionHeadingTextStyle}" />
+                            <Button x:Name="CompanionVisibilityButton"
+                                    Margin="0,14,0,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="{DynamicResource HideCompanion}"
+                                    Click="CompanionVisibility_Click" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Border x:Name="SettingsPageSurface"
+                Grid.Column="1"
+                Margin="0,52,0,0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderThickness="0"
+                CornerRadius="0"
+                Visibility="Collapsed"
+                IsHitTestVisible="False" />
+
+        <Border x:Name="ReviewSettingsPageContent"
+                Grid.Column="1"
+                Style="{StaticResource PageContentStyle}"
+                Margin="0,54,0,0"
+                Visibility="Collapsed">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="{StaticResource MagellanPagePadding}" VerticalAlignment="Top">
+                    <TextBlock Text="{DynamicResource SettingsReviewsTitle}"
+                               Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Margin="0,6,0,0"
+                               Text="{DynamicResource SettingsReviewsSubtitle}"
+                               Style="{StaticResource PageSubtitleTextStyle}" />
+                    <TextBlock Margin="0,10,0,0"
+                               Text="{DynamicResource SettingsAutoSaveHelp}"
+                               TextWrapping="Wrap"
+                               Style="{StaticResource PageSubtitleTextStyle}" />
+
+                    <Border Margin="0,24,0,0" Style="{StaticResource CardSurfaceStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource ReviewScheduleHeading}"
                                        Style="{StaticResource SectionHeadingTextStyle}" />
                             <WrapPanel Margin="0,14,0,0">
                                 <RadioButton x:Name="IntervalRadioButton"
@@ -207,6 +261,7 @@
                                                    Text="{DynamicResource QuestionsPerSeries}"
                                                    Style="{StaticResource FieldLabelTextStyle}" />
                                         <TextBox x:Name="QuestionsPerSeriesTextBox"
+                                                 LostFocus="ReviewSettings_LostFocus"
                                                  Width="128"
                                                  HorizontalAlignment="Left"
                                                  Style="{StaticResource FormFieldStyle}"
@@ -218,6 +273,7 @@
                                                    Text="{DynamicResource AssistantInterval}"
                                                    Style="{StaticResource FieldLabelTextStyle}" />
                                         <TextBox x:Name="IntervalMinutesTextBox"
+                                                 LostFocus="ReviewSettings_LostFocus"
                                                  Width="72"
                                                  HorizontalAlignment="Left"
                                                  Style="{StaticResource FormFieldStyle}"
@@ -230,9 +286,12 @@
                                            Style="{StaticResource CaptionTextStyle}"
                                            TextWrapping="Wrap" />
                             </StackPanel>
-                            <StackPanel x:Name="FixedSchedulePanel" Visibility="Collapsed" Margin="0,12,0,0">
+                            <StackPanel x:Name="FixedSchedulePanel"
+                                        Visibility="Collapsed"
+                                        Margin="0,12,0,0">
                                 <TextBlock Text="{DynamicResource DailyScheduleHelp}"
-                                           Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" />
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap" />
                                 <ItemsControl x:Name="DailyScheduleItems" Margin="0,8,0,0">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -241,8 +300,10 @@
                                                     <TextBlock Text="{DynamicResource ScheduleTime}"
                                                                Style="{StaticResource FieldLabelTextStyle}" />
                                                     <TextBox x:Name="ScheduleTimeTextBox"
+                                                             LostFocus="ReviewSettings_LostFocus"
                                                              Text="{Binding TimeText, UpdateSourceTrigger=PropertyChanged}"
-                                                             Width="88" Style="{StaticResource FormFieldStyle}"
+                                                             Width="88"
+                                                             Style="{StaticResource FormFieldStyle}"
                                                              ToolTip="{DynamicResource ScheduleTime}"
                                                              AutomationProperties.Name="{DynamicResource ScheduleTime}" />
                                                 </StackPanel>
@@ -250,8 +311,10 @@
                                                     <TextBlock Text="{DynamicResource QuestionsPerSeries}"
                                                                Style="{StaticResource FieldLabelTextStyle}" />
                                                     <TextBox x:Name="ScheduleQuestionsTextBox"
+                                                             LostFocus="ReviewSettings_LostFocus"
                                                              Text="{Binding QuestionsText, UpdateSourceTrigger=PropertyChanged}"
-                                                             Width="128" Style="{StaticResource FormFieldStyle}"
+                                                             Width="128"
+                                                             Style="{StaticResource FormFieldStyle}"
                                                              ToolTip="{DynamicResource QuestionsPerSeriesTooltip}"
                                                              AutomationProperties.Name="{DynamicResource QuestionsPerSeries}" />
                                                 </StackPanel>
@@ -264,15 +327,35 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <Button x:Name="AddScheduleSlotButton" Content="{DynamicResource AddScheduleSlot}"
-                                        HorizontalAlignment="Left" Style="{StaticResource SecondaryButtonStyle}"
+                                <Button x:Name="AddScheduleSlotButton"
+                                        Content="{DynamicResource AddScheduleSlot}"
+                                        HorizontalAlignment="Left"
+                                        Style="{StaticResource SecondaryButtonStyle}"
                                         Click="AddScheduleSlot_Click" />
                             </StackPanel>
+                            <TextBlock x:Name="ReviewScheduleValidationText"
+                                       Margin="0,12,0,0"
+                                       Style="{StaticResource ValidationTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed"
+                                       AutomationProperties.LiveSetting="Polite" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource ReviewInvitationsHeading}"
+                                       Style="{StaticResource SectionHeadingTextStyle}" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Text="{DynamicResource ReviewInvitationsDescription}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
                             <StackPanel Margin="0,12,0,0">
                                 <TextBlock Margin="0,0,0,6"
                                            Text="{DynamicResource ReviewSnoozeMinutes}"
                                            Style="{StaticResource FieldLabelTextStyle}" />
                                 <TextBox x:Name="ReviewSnoozeMinutesTextBox"
+                                         LostFocus="InvitationSettings_LostFocus"
                                          Width="72"
                                          HorizontalAlignment="Left"
                                          Style="{StaticResource FormFieldStyle}"
@@ -280,43 +363,62 @@
                                          ToolTip="{DynamicResource ReviewSnoozeMinutesTooltip}"
                                          AutomationProperties.Name="{DynamicResource ReviewSnoozeMinutes}" />
                             </StackPanel>
-                            <Button x:Name="SaveReviewSettingsButton" Margin="0,16,0,0" HorizontalAlignment="Left"
-                                    Style="{StaticResource PrimaryButtonStyle}"
-                                    Content="{DynamicResource Save}" Click="SaveInterval_Click" />
+                            <TextBlock x:Name="InvitationSettingsValidationText"
+                                       Margin="0,8,0,0"
+                                       Style="{StaticResource ValidationTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed"
+                                       AutomationProperties.LiveSetting="Polite" />
                         </StackPanel>
                     </Border>
 
-                    <Border Margin="0,16,0,0"
-                            Style="{StaticResource CardSurfaceStyle}">
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource HomeCompanionHeading}"
+                            <TextBlock Text="{DynamicResource ReviewInterruptionsHeading}"
                                        Style="{StaticResource SectionHeadingTextStyle}" />
-                            <WrapPanel Margin="0,14,0,0">
-                                <Button x:Name="CompanionVisibilityButton"
-                                        Margin="0,0,8,0"
-                                        Style="{StaticResource SecondaryButtonStyle}"
-                                        Content="{DynamicResource HideCompanion}"
-                                        Click="CompanionVisibility_Click" />
-                                <Button x:Name="CompanionWanderingButton"
-                                        Style="{StaticResource SecondaryButtonStyle}"
-                                        Click="CompanionWandering_Click" />
-                            </WrapPanel>
+                            <ToggleButton x:Name="PauseDuringTeamsMeetingsToggle"
+                                          Margin="0,12,0,0"
+                                          Style="{StaticResource PreferenceToggleButtonStyle}"
+                                          AutomationProperties.Name="{DynamicResource PauseDuringTeamsMeetings}"
+                                          Checked="PauseDuringTeamsMeetings_Changed"
+                                          Unchecked="PauseDuringTeamsMeetings_Changed">
+                                <TextBlock Text="{DynamicResource PauseDuringTeamsMeetings}"
+                                           Style="{StaticResource BodyTextStyle}"
+                                           FontWeight="Medium"
+                                           TextWrapping="Wrap" />
+                            </ToggleButton>
+                            <TextBlock Margin="0,8,0,0"
+                                       Text="{DynamicResource TeamsMeetingHelp}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock x:Name="TeamsDetectionStatus"
+                                       Margin="0,12,0,0"
+                                       Text="{DynamicResource TeamsDetectionFailure}"
+                                       Style="{StaticResource SecondaryTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <TextBlock Margin="0,16,0,0"
+                                       Text="{DynamicResource SystemInterruptionInfo}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
-        <Border x:Name="OptionsPageContent"
+        <Border x:Name="ApplicationSettingsPageContent"
                 Grid.Column="1"
                 Style="{StaticResource PageContentStyle}"
+                Margin="0,54,0,0"
                 Visibility="Collapsed">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="{StaticResource MagellanPagePadding}">
-                    <TextBlock Text="{DynamicResource OptionsTitle}"
+                    <TextBlock Text="{DynamicResource SettingsApplicationTitle}"
                                Style="{StaticResource PageTitleTextStyle}" />
                     <TextBlock Margin="0,6,0,0"
-                               Text="{DynamicResource OptionsSubtitle}"
+                               Text="{DynamicResource SettingsApplicationSubtitle}"
                                Style="{StaticResource PageSubtitleTextStyle}" />
                     <Border Margin="0,24,0,0" Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
@@ -375,212 +477,24 @@
                     </Border>
                     <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
-                            <CheckBox x:Name="LaunchAtStartupCheckBox"
-                                      VerticalContentAlignment="Center"
-                                      AutomationProperties.Name="{DynamicResource LaunchAtStartup}"
-                                      Checked="LaunchAtStartup_Changed"
-                                      Unchecked="LaunchAtStartup_Changed">
+                            <ToggleButton x:Name="LaunchAtStartupToggle"
+                                          Style="{StaticResource PreferenceToggleButtonStyle}"
+                                          AutomationProperties.Name="{DynamicResource LaunchAtStartup}"
+                                          Checked="LaunchAtStartup_Changed"
+                                          Unchecked="LaunchAtStartup_Changed">
                                 <TextBlock Text="{DynamicResource LaunchAtStartup}"
                                            Style="{StaticResource BodyTextStyle}"
                                            FontWeight="Medium"
                                            TextWrapping="Wrap" />
-                            </CheckBox>
-                            <TextBlock Margin="30,8,0,0"
+                            </ToggleButton>
+                            <TextBlock Margin="0,8,0,0"
                                        Text="{DynamicResource LaunchAtStartupHelp}"
                                        Style="{StaticResource CaptionTextStyle}"
                                        TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
-                    <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
-                        <StackPanel>
-                            <CheckBox x:Name="AutoHideCompanionAfterSeriesCheckBox"
-                                      VerticalContentAlignment="Center"
-                                      AutomationProperties.Name="{DynamicResource AutoHideCompanionAfterSeries}"
-                                      Checked="AutoHideCompanionAfterSeries_Changed"
-                                      Unchecked="AutoHideCompanionAfterSeries_Changed">
-                                <TextBlock Text="{DynamicResource AutoHideCompanionAfterSeries}"
-                                           Style="{StaticResource BodyTextStyle}"
-                                           FontWeight="Medium"
-                                           TextWrapping="Wrap" />
-                            </CheckBox>
-                            <TextBlock Margin="30,8,0,0"
-                                       Text="{DynamicResource AutoHideCompanionAfterSeriesHelp}"
-                                       Style="{StaticResource CaptionTextStyle}"
-                                       TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Border>
-                    <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
-                        <StackPanel>
-                            <CheckBox x:Name="PauseDuringTeamsMeetingsCheckBox"
-                                      VerticalContentAlignment="Center"
-                                      AutomationProperties.Name="{DynamicResource PauseDuringTeamsMeetings}"
-                                      Checked="PauseDuringTeamsMeetings_Changed"
-                                      Unchecked="PauseDuringTeamsMeetings_Changed">
-                                <TextBlock Text="{DynamicResource PauseDuringTeamsMeetings}"
-                                           Style="{StaticResource BodyTextStyle}"
-                                           FontWeight="Medium"
-                                           TextWrapping="Wrap" />
-                            </CheckBox>
-                            <TextBlock Margin="30,8,0,0"
-                                       Text="{DynamicResource TeamsMeetingHelp}"
-                                       Style="{StaticResource CaptionTextStyle}"
-                                       TextWrapping="Wrap" />
-                            <TextBlock x:Name="TeamsDetectionStatus"
-                                       Margin="30,12,0,0"
-                                       Text="{DynamicResource TeamsDetectionFailure}"
-                                       Style="{StaticResource SecondaryTextStyle}"
-                                       TextWrapping="Wrap"
-                                       Visibility="Collapsed"
-                                       AutomationProperties.LiveSetting="Polite" />
-                        </StackPanel>
-                    </Border>
                 </StackPanel>
             </ScrollViewer>
-        </Border>
-
-        <Border x:Name="LibraryPageContent"
-                Grid.Column="1"
-                Style="{StaticResource PageContentStyle}"
-                Visibility="Collapsed">
-            <Grid Margin="{StaticResource MagellanPagePadding}">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-                <TextBlock Text="{DynamicResource LibraryHeading}"
-                           Style="{StaticResource PageTitleTextStyle}" />
-                <TextBlock Grid.Row="1"
-                           Margin="0,6,0,0"
-                           Text="{DynamicResource LibraryDescription}"
-                           Style="{StaticResource PageSubtitleTextStyle}"
-                           TextWrapping="Wrap" />
-                <Border Grid.Row="2"
-                        Margin="0,16,0,0"
-                        Style="{StaticResource CardSurfaceStyle}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <TextBlock x:Name="LibraryPackagesHeading"
-                                   Margin="0,0,0,14"
-                                   Text="{DynamicResource LibraryPackagesHeading}"
-                                   Style="{StaticResource SectionHeadingTextStyle}" />
-                        <Grid Grid.Row="1" Margin="0,0,0,12">
-                            <TextBox x:Name="LibrarySearchTextBox"
-                                     Padding="38,0,12,0"
-                                     Style="{StaticResource FormFieldStyle}"
-                                     AutomationProperties.Name="{DynamicResource SearchLibrary}"
-                                     TextChanged="LibrarySearchTextBox_TextChanged" />
-                            <TextBlock Margin="14,0,0,0"
-                                       VerticalAlignment="Center"
-                                       IsHitTestVisible="False"
-                                       FontFamily="{StaticResource MagellanIconFontFamily}"
-                                       FontSize="14"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="&#xE721;" />
-                            <TextBlock Margin="41,0,0,0"
-                                       VerticalAlignment="Center"
-                                       IsHitTestVisible="False"
-                                       FontSize="{StaticResource MagellanFontSizeBodyControl}"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="{DynamicResource SearchLibrary}">
-                                <TextBlock.Style>
-                                    <Style TargetType="{x:Type TextBlock}">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Text, ElementName=LibrarySearchTextBox}"
-                                                         Value="">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </Grid>
-                        <TextBlock x:Name="LibraryStatusText"
-                                   Grid.Row="2"
-                                   Margin="0,0,0,8"
-                                   Style="{StaticResource SecondaryTextStyle}"
-                                   TextWrapping="Wrap"
-                                   AutomationProperties.LiveSetting="Polite" />
-                        <ListBox x:Name="LibraryList"
-                                 Grid.Row="3"
-                                 MinHeight="100"
-                                 SelectionMode="Single"
-                                 VirtualizingPanel.ScrollUnit="Pixel"
-                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                 AutomationProperties.Name="{DynamicResource LibraryPackagesHeading}">
-                            <ListBox.ItemContainerStyle>
-                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource SelectableListItemStyle}">
-                                    <Setter Property="Padding" Value="8,4" />
-                                    <Setter Property="AutomationProperties.Name" Value="{Binding Entry.Title}" />
-                                </Style>
-                            </ListBox.ItemContainerStyle>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid MinHeight="44" Margin="10,6">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Style="{StaticResource BodyTextStyle}"
-                                                       FontWeight="Medium"
-                                                       TextWrapping="NoWrap"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       ToolTip="{Binding Entry.Title}"
-                                                       Text="{Binding Entry.Title}" />
-                                            <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource CaptionTextStyle}"
-                                                           Text="{Binding Entry.CardCount, Converter={StaticResource PackageCardCountConverter}}" />
-                                                <TextBlock Margin="8,0,0,0"
-                                                           Style="{StaticResource CaptionTextStyle}"
-                                                           Foreground="{DynamicResource MagellanSuccessBrush}"
-                                                           FontWeight="SemiBold"
-                                                           Text="{Binding DownloadedLabel}" />
-                                            </StackPanel>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1"
-                                                    Margin="12,0,0,0"
-                                                    Orientation="Horizontal"
-                                                    VerticalAlignment="Center">
-                                            <Button x:Name="LibraryViewCardsButton"
-                                                    Style="{StaticResource SecondaryButtonStyle}"
-                                                    Content="{DynamicResource LibraryViewCards}"
-                                                    ToolTip="{Binding ViewCardsAccessibleName}"
-                                                    AutomationProperties.Name="{Binding ViewCardsAccessibleName}"
-                                                    Click="ViewLibraryCards_Click" />
-                                            <Button x:Name="LibraryDownloadButton"
-                                                    Margin="8,0,0,0"
-                                                    MinWidth="130"
-                                                    Style="{StaticResource PrimaryButtonStyle}"
-                                                    IsEnabled="{Binding CanDownload}"
-                                                    ToolTip="{Binding DownloadAccessibleName}"
-                                                    ToolTipService.ShowOnDisabled="True"
-                                                    AutomationProperties.Name="{Binding DownloadAccessibleName}"
-                                                    Click="DownloadLibraryPackage_Click">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock VerticalAlignment="Center"
-                                                               FontFamily="{StaticResource MagellanIconFontFamily}"
-                                                               FontSize="12"
-                                                               Text="{Binding DownloadGlyph}" />
-                                                    <TextBlock Margin="8,0,0,0"
-                                                               VerticalAlignment="Center"
-                                                               Text="{Binding DownloadLabel}" />
-                                                </StackPanel>
-                                            </Button>
-                                        </StackPanel>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                    </Grid>
-                </Border>
-            </Grid>
         </Border>
 
         <Border x:Name="PackagesPageContent"
@@ -609,6 +523,12 @@
                             Style="{StaticResource SecondaryButtonStyle}"
                             Content="{DynamicResource DownloadTemplate}"
                             Click="DownloadImportTemplate_Click" />
+                    <Button x:Name="OpenLibraryButton"
+                            Margin="8,0,0,8"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource NavigationLibrary}"
+                            AutomationProperties.Name="{DynamicResource LibraryHeading}"
+                            Click="OpenLibrary_Click" />
                 </WrapPanel>
                 <Border Grid.Row="3"
                         Margin="0,16,0,0"
@@ -1207,16 +1127,17 @@
             </ScrollViewer>
         </Border>
 
-        <Border x:Name="AvatarPageContent"
+        <Border x:Name="CompanionSettingsPageContent"
                 Grid.Column="1"
                 Style="{StaticResource PageContentStyle}"
+                Margin="0,54,0,0"
                 Visibility="Collapsed">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="{StaticResource MagellanPagePadding}" VerticalAlignment="Top">
-                    <TextBlock Text="{DynamicResource AvatarTitle}"
+                    <TextBlock Text="{DynamicResource SettingsCompanionTitle}"
                                Style="{StaticResource PageTitleTextStyle}" />
                     <TextBlock Margin="0,6,0,0"
-                               Text="{DynamicResource AvatarPresetsDescription}"
+                               Text="{DynamicResource SettingsCompanionSubtitle}"
                                Style="{StaticResource PageSubtitleTextStyle}" />
                     <Border Margin="0,24,0,0" Style="{StaticResource CardSurfaceStyle}">
                         <StackPanel>
@@ -1339,12 +1260,25 @@
                                Style="{StaticResource SecondaryTextStyle}"
                                AutomationProperties.LiveSetting="Polite"
                                TextWrapping="Wrap" />
-                    <UniformGrid Margin="-6,14,-6,-6"
-                                 Columns="3">
+                    <WrapPanel x:Name="AvatarPresetGrid" Margin="-6,14,-6,-6">
+                        <WrapPanel.Resources>
+                            <Style TargetType="{x:Type RadioButton}" BasedOn="{StaticResource SelectableCardRadioStyle}">
+                                <Setter Property="Width" Value="162" />
+                                <Setter Property="Height" Value="162" />
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+                                                <ContentPresenter Content="{Binding}" />
+                                            </Viewbox>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </WrapPanel.Resources>
                         <RadioButton x:Name="AvatarOwlOption"
                                      Margin="6"
-                                     Padding="16,24,16,18"
-                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     Padding="12"
                                      VerticalContentAlignment="Top"
                                      GroupName="AvatarPresets"
                                      Tag="preset-owl"
@@ -1352,8 +1286,8 @@
                                      AutomationProperties.Name="{DynamicResource AvatarOwlName}">
                             <StackPanel HorizontalAlignment="Center">
                                 <controls:PixelArtCharacterControl x:Name="AvatarOwlPreview"
-                                                                   Width="128"
-                                                                   Height="128" />
+                                                                   Width="84"
+                                                                   Height="84" />
                                 <TextBlock Margin="0,8,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{DynamicResource AvatarOwlName}"
@@ -1376,8 +1310,7 @@
                         </RadioButton>
                         <RadioButton x:Name="AvatarFoxOption"
                                      Margin="6"
-                                     Padding="16,24,16,18"
-                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     Padding="12"
                                      VerticalContentAlignment="Top"
                                      GroupName="AvatarPresets"
                                      Tag="preset-fox"
@@ -1385,8 +1318,8 @@
                                      AutomationProperties.Name="{DynamicResource AvatarFoxName}">
                             <StackPanel HorizontalAlignment="Center">
                                 <controls:PixelArtCharacterControl x:Name="AvatarFoxPreview"
-                                                                   Width="128"
-                                                                   Height="128" />
+                                                                   Width="84"
+                                                                   Height="84" />
                                 <TextBlock Margin="0,8,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{DynamicResource AvatarFoxName}"
@@ -1409,8 +1342,7 @@
                         </RadioButton>
                         <RadioButton x:Name="AvatarAxolotlOption"
                                      Margin="6"
-                                     Padding="16,24,16,18"
-                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     Padding="12"
                                      VerticalContentAlignment="Top"
                                      GroupName="AvatarPresets"
                                      Tag="preset-axolotl"
@@ -1418,8 +1350,8 @@
                                      AutomationProperties.Name="{DynamicResource AvatarAxolotlName}">
                             <StackPanel HorizontalAlignment="Center">
                                 <controls:PixelArtCharacterControl x:Name="AvatarAxolotlPreview"
-                                                                   Width="128"
-                                                                   Height="128" />
+                                                                   Width="84"
+                                                                   Height="84" />
                                 <TextBlock Margin="0,8,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{DynamicResource AvatarAxolotlName}"
@@ -1442,8 +1374,7 @@
                         </RadioButton>
                         <RadioButton x:Name="AvatarCatOption"
                                      Margin="6"
-                                     Padding="16,24,16,18"
-                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     Padding="12"
                                      VerticalContentAlignment="Top"
                                      GroupName="AvatarPresets"
                                      Tag="preset-cat"
@@ -1451,8 +1382,8 @@
                                      AutomationProperties.Name="{DynamicResource AvatarCatName}">
                             <StackPanel HorizontalAlignment="Center">
                                 <controls:PixelArtCharacterControl x:Name="AvatarCatPreview"
-                                                                   Width="128"
-                                                                   Height="128" />
+                                                                   Width="84"
+                                                                   Height="84" />
                                 <TextBlock Margin="0,8,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{DynamicResource AvatarCatName}"
@@ -1475,8 +1406,7 @@
                         </RadioButton>
                         <RadioButton x:Name="AvatarDogOption"
                                      Margin="6"
-                                     Padding="16,24,16,18"
-                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     Padding="12"
                                      VerticalContentAlignment="Top"
                                      GroupName="AvatarPresets"
                                      Tag="preset-dog"
@@ -1484,8 +1414,8 @@
                                      AutomationProperties.Name="{DynamicResource AvatarDogName}">
                             <StackPanel HorizontalAlignment="Center">
                                 <controls:PixelArtCharacterControl x:Name="AvatarDogPreview"
-                                                                   Width="128"
-                                                                   Height="128" />
+                                                                   Width="84"
+                                                                   Height="84" />
                                 <TextBlock Margin="0,8,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{DynamicResource AvatarDogName}"
@@ -1508,8 +1438,7 @@
                         </RadioButton>
                         <RadioButton x:Name="AvatarPandaOption"
                                      Margin="6"
-                                     Padding="16,24,16,18"
-                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     Padding="12"
                                      VerticalContentAlignment="Top"
                                      GroupName="AvatarPresets"
                                      Tag="preset-panda"
@@ -1517,8 +1446,8 @@
                                      AutomationProperties.Name="{DynamicResource AvatarPandaName}">
                             <StackPanel HorizontalAlignment="Center">
                                 <controls:PixelArtCharacterControl x:Name="AvatarPandaPreview"
-                                                                   Width="128"
-                                                                   Height="128" />
+                                                                   Width="84"
+                                                                   Height="84" />
                                 <TextBlock Margin="0,8,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{DynamicResource AvatarPandaName}"
@@ -1541,8 +1470,7 @@
                         </RadioButton>
                         <RadioButton x:Name="AvatarGibbonOption"
                                      Margin="6"
-                                     Padding="16,24,16,18"
-                                     Style="{StaticResource SelectableCardRadioStyle}"
+                                     Padding="12"
                                      VerticalContentAlignment="Top"
                                      GroupName="AvatarPresets"
                                      Tag="preset-gibbon"
@@ -1550,8 +1478,8 @@
                                      AutomationProperties.Name="{DynamicResource AvatarGibbonName}">
                             <StackPanel HorizontalAlignment="Center">
                                 <controls:PixelArtCharacterControl x:Name="AvatarGibbonPreview"
-                                                                   Width="128"
-                                                                   Height="128" />
+                                                                   Width="84"
+                                                                   Height="84" />
                                 <TextBlock Margin="0,8,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{DynamicResource AvatarGibbonName}"
@@ -1574,8 +1502,7 @@
                         </RadioButton>
                                 <RadioButton x:Name="AvatarSunOption"
                                              Margin="6"
-                                             Padding="16,24,16,18"
-                                             Style="{StaticResource SelectableCardRadioStyle}"
+                                             Padding="12"
                                              VerticalContentAlignment="Top"
                                              GroupName="AvatarPresets"
                                              Tag="preset-sun"
@@ -1583,8 +1510,8 @@
                                              AutomationProperties.Name="{DynamicResource AvatarSunName}">
                                     <StackPanel HorizontalAlignment="Center">
                                         <controls:PixelArtCharacterControl x:Name="AvatarSunPreview"
-                                                                           Width="128"
-                                                                           Height="128"/>
+                                                                           Width="84"
+                                                                           Height="84" />
                                         <TextBlock Margin="0,8,0,0"
                                                    HorizontalAlignment="Center"
                                                    Text="{DynamicResource AvatarSunName}"
@@ -1606,18 +1533,88 @@
                                                    Visibility="Collapsed"/>
                                     </StackPanel>
                                 </RadioButton>
-                            </UniformGrid>
-                    <Button x:Name="ApplyAvatarPresetButton"
-                            Margin="0,20,0,0"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource PrimaryButtonStyle}"
-                            Content="{DynamicResource AvatarApplySelection}"
-                            Click="ApplyAvatarPreset_Click"
-                            IsEnabled="False" />
+                            </WrapPanel>
                     </StackPanel>
+                    </Border>
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardSurfaceStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource CompanionBehaviorHeading}"
+                                       Style="{StaticResource SectionHeadingTextStyle}" />
+                            <ToggleButton x:Name="CompanionWanderingToggle"
+                                          Margin="0,12,0,0"
+                                          Style="{StaticResource PreferenceToggleButtonStyle}"
+                                          AutomationProperties.Name="{DynamicResource CompanionWandering}"
+                                          Checked="CompanionWandering_Changed"
+                                          Unchecked="CompanionWandering_Changed">
+                                <TextBlock Text="{DynamicResource CompanionWandering}"
+                                           Style="{StaticResource BodyTextStyle}"
+                                           FontWeight="Medium"
+                                           TextWrapping="Wrap" />
+                            </ToggleButton>
+                            <ToggleButton x:Name="AutoHideCompanionAfterSeriesToggle"
+                                          Margin="0,12,0,0"
+                                          Style="{StaticResource PreferenceToggleButtonStyle}"
+                                          AutomationProperties.Name="{DynamicResource AutoHideCompanionAfterSeries}"
+                                          Checked="AutoHideCompanionAfterSeries_Changed"
+                                          Unchecked="AutoHideCompanionAfterSeries_Changed">
+                                <TextBlock Text="{DynamicResource AutoHideCompanionAfterSeries}"
+                                           Style="{StaticResource BodyTextStyle}"
+                                           FontWeight="Medium"
+                                           TextWrapping="Wrap" />
+                            </ToggleButton>
+                            <TextBlock Margin="0,8,0,0"
+                                       Text="{DynamicResource AutoHideCompanionAfterSeriesHelp}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Margin="0,16,0,0"
+                                       Text="{DynamicResource CompanionPositionInfo}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
+        </Border>
+
+        <Border x:Name="SettingsSectionNavigation"
+                Grid.Column="1"
+                Margin="26,8,26,0"
+                Height="44"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Top"
+                Visibility="Collapsed"
+                Panel.ZIndex="1"
+                AutomationProperties.Name="{DynamicResource SettingsNavigationHeading}">
+            <Grid>
+                <Border Height="1"
+                        VerticalAlignment="Bottom"
+                        Background="{DynamicResource MagellanBorderSubtleBrush}" />
+                <StackPanel HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            Orientation="Horizontal">
+                    <RadioButton x:Name="SettingsApplicationTab"
+                                 GroupName="SettingsSections"
+                                 Tag="Application"
+                                 Style="{StaticResource SettingsTabStyle}"
+                                 Content="{DynamicResource SettingsApplicationTab}"
+                                 AutomationProperties.Name="{DynamicResource SettingsApplicationTab}"
+                                 Checked="SettingsSection_Changed" />
+                    <RadioButton x:Name="SettingsReviewsTab"
+                                 GroupName="SettingsSections"
+                                 Tag="Reviews"
+                                 Style="{StaticResource SettingsTabStyle}"
+                                 Content="{DynamicResource SettingsReviewsTab}"
+                                 AutomationProperties.Name="{DynamicResource SettingsReviewsTab}"
+                                 Checked="SettingsSection_Changed" />
+                    <RadioButton x:Name="SettingsCompanionTab"
+                                 GroupName="SettingsSections"
+                                 Tag="Companion"
+                                 Style="{StaticResource SettingsTabStyle}"
+                                 Content="{DynamicResource SettingsCompanionTab}"
+                                 AutomationProperties.Name="{DynamicResource SettingsCompanionTab}"
+                                 Checked="SettingsSection_Changed" />
+                </StackPanel>
+            </Grid>
         </Border>
     </Grid>
 </Window>
