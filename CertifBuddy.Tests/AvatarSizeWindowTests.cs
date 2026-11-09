@@ -141,6 +141,28 @@ public sealed partial class PackageQuestionsWindowTests
             Control<Button>(window, "NavigationSettingsButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
+            var presetGrid = Control<WrapPanel>(window, "AvatarPresetGrid");
+            Assert.HasCount(8, presetGrid.Children);
+            foreach (var option in presetGrid.Children.OfType<RadioButton>())
+            {
+                Assert.AreEqual(162d, option.Width);
+                Assert.AreEqual(162d, option.Height);
+            }
+            foreach (var (width, columns) in new[] { (700d, 4), (530d, 3), (880d, 5) })
+            {
+                presetGrid.Measure(new Size(width, double.PositiveInfinity));
+                presetGrid.Arrange(new Rect(0, 0, width, presetGrid.DesiredSize.Height));
+                var first = presetGrid.Children[0].TranslatePoint(new Point(), presetGrid);
+                var lastInRow = presetGrid.Children[columns - 1].TranslatePoint(new Point(), presetGrid);
+                var nextRow = presetGrid.Children[columns].TranslatePoint(new Point(), presetGrid);
+                Assert.AreEqual(first.Y, lastInRow.Y, 0.01);
+                Assert.IsGreaterThan(first.Y, nextRow.Y);
+                foreach (var option in presetGrid.Children.OfType<RadioButton>())
+                {
+                    Assert.AreEqual(162d, option.ActualWidth, 0.5, "Layout rounding may snap to a physical pixel.");
+                    Assert.AreEqual(option.ActualWidth, option.ActualHeight, 0.01);
+                }
+            }
             Assert.AreEqual("Aperçu de la bulle", previewButton.Content);
             previewButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var preview = Application.Current.Windows.OfType<ReviewPromptWindow>().Single();

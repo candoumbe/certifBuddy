@@ -8,7 +8,7 @@ namespace CertifBuddy.Desktop;
 public partial class MainWindow
 {
     private MainPage _currentPage = MainPage.Home;
-    private SettingsSection _currentSettingsSection = SettingsSection.Reviews;
+    private SettingsSection _currentSettingsSection = SettingsSection.Application;
     private bool _isRefreshingSettingsNavigation;
     private readonly Action<Uri> _openExternalLink;
     private static readonly Uri OtherResourcesUri = new(
@@ -51,7 +51,7 @@ public partial class MainWindow
         NavigateTo(MainPage.Statistics);
 
     private void NavigateSettings_Click(object sender, RoutedEventArgs e) =>
-        NavigateToSettings(SettingsSection.Reviews);
+        NavigateToSettings(SettingsSection.Application);
 
     private void NavigateReviewSettings_Click(object sender, RoutedEventArgs e) =>
         NavigateToSettings(SettingsSection.Reviews);
@@ -159,6 +159,9 @@ public partial class MainWindow
             ? Visibility.Visible
             : Visibility.Collapsed;
         StatisticsPageContent.Visibility = page == MainPage.Statistics
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        SettingsPageSurface.Visibility = page == MainPage.Settings
             ? Visibility.Visible
             : Visibility.Collapsed;
         ReviewSettingsPageContent.Visibility = page == MainPage.Settings

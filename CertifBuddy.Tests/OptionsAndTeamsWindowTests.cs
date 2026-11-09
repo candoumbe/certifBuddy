@@ -139,6 +139,39 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.IsTrue(IsDescendantOf(language, options));
             Assert.IsFalse(IsDescendantOf(language, home));
             Control<Button>(window, "NavigationSettingsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(Visibility.Visible, options.Visibility);
+            Assert.AreEqual(Visibility.Collapsed, reviews.Visibility);
+            Assert.IsTrue(Control<RadioButton>(window, "SettingsApplicationTab").IsChecked);
+            var applicationTab = Control<RadioButton>(window, "SettingsApplicationTab");
+            applicationTab.ApplyTemplate();
+            var tabSurface = Assert.IsInstanceOfType<Border>(
+                applicationTab.Template.FindName("TabSurface", applicationTab));
+            Assert.AreEqual(0d, tabSurface.CornerRadius.BottomLeft);
+            Assert.AreEqual(0d, tabSurface.CornerRadius.BottomRight);
+            Assert.AreSame(window.FindResource("MagellanBorderSubtleBrush"), tabSurface.BorderBrush);
+            Assert.IsFalse(Control<Border>(window, "SettingsPageSurface").Focusable);
+            var settingsSurface = Control<Border>(window, "SettingsPageSurface");
+            Assert.AreEqual(new Thickness(0), settingsSurface.BorderThickness);
+            Assert.AreEqual(0d, settingsSurface.Margin.Left);
+            Assert.AreEqual(0d, settingsSurface.Margin.Right);
+            foreach (var scrollViewer in VisualDescendants(window).OfType<ScrollViewer>())
+            {
+                Assert.IsFalse(scrollViewer.Focusable);
+                Assert.IsFalse(scrollViewer.IsTabStop);
+            }
+            Assert.AreEqual(Visibility.Visible,
+                Control<Border>(window, "SettingsPageSurface").Visibility);
+            var settingsTabs = Assert.IsInstanceOfType<StackPanel>(
+                Control<RadioButton>(window, "SettingsApplicationTab").Parent);
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    Control<RadioButton>(window, "SettingsApplicationTab"),
+                    Control<RadioButton>(window, "SettingsReviewsTab"),
+                    Control<RadioButton>(window, "SettingsCompanionTab")
+                },
+                settingsTabs.Children.Cast<RadioButton>().ToArray());
+            Control<RadioButton>(window, "SettingsReviewsTab").IsChecked = true;
             Assert.AreEqual(Visibility.Visible, reviews.Visibility);
             Control<RadioButton>(window, "SettingsApplicationTab").IsChecked = true;
             Assert.AreEqual(Visibility.Visible, options.Visibility);
