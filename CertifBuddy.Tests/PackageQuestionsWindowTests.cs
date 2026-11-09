@@ -64,6 +64,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 Control<FrameworkElement>(main, "CompanionSettingsPageContent").Visibility);
             var multiPackagePrompt = new ReviewPromptWindow(second.Cards[0], Store, second.Package.Name);
             var singlePackagePrompt = new ReviewPromptWindow(first.Cards[0], Store);
+            var seriesPrompt = new ReviewPromptWindow(first.Cards[0], Store);
             var imageOnlyPrompt = new ReviewPromptWindow(
                 first.Cards[0] with
                 {
@@ -82,6 +83,11 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 Assert.AreEqual(
                     Visibility.Collapsed,
                     Control<TextBlock>(singlePackagePrompt, "PackageOriginTextBlock").Visibility);
+                var seriesProgress = Control<TextBlock>(seriesPrompt, "SeriesProgressTextBlock");
+                Assert.AreEqual(Visibility.Collapsed, seriesProgress.Visibility);
+                seriesPrompt.SetSeriesProgress(1, 3);
+                Assert.AreEqual("1/3", seriesProgress.Text);
+                Assert.AreEqual(Visibility.Visible, seriesProgress.Visibility);
                 Assert.AreEqual(
                     Visibility.Collapsed,
                     Control<TextBlock>(imageOnlyPrompt, "QuestionTextBlock").Visibility);
@@ -147,6 +153,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 }
                 multiPackagePrompt.Close();
                 singlePackagePrompt.Close();
+                seriesPrompt.Close();
             }
 
             VerifyReviewLevelPreviews(first.Package.Id);

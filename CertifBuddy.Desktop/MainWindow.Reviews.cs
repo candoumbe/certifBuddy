@@ -283,6 +283,13 @@ public partial class MainWindow
     {
         var solicitationId = Guid.NewGuid().ToString("N");
         var promptWindow = new ReviewPromptWindow(card, _localStore, packageName);
+        if (_assistantSession.IsSeriesActive)
+        {
+            promptWindow.SetSeriesProgress(
+                _assistantSession.QuestionsPresentedInSeries + 1,
+                _assistantSession.SeriesTarget);
+        }
+
         promptWindow.SetSizePercent(_bubbleSizePercent);
         promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, card.Id, solicitationId);
         _activePromptWindow = promptWindow;

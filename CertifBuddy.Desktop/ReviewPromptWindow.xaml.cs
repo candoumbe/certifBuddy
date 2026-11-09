@@ -294,6 +294,15 @@ public partial class ReviewPromptWindow : Window
         UpdatePlacement();
     }
 
+    public void SetSeriesProgress(long questionNumber, long totalQuestions)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(questionNumber, 1);
+        ArgumentOutOfRangeException.ThrowIfLessThan(totalQuestions, questionNumber);
+
+        SeriesProgressTextBlock.Text = $"{questionNumber}/{totalQuestions}";
+        SeriesProgressTextBlock.Visibility = Visibility.Visible;
+    }
+
     internal void SetSizePercent(int percent)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(percent, AppSettings.MinimumDisplaySizePercent);
