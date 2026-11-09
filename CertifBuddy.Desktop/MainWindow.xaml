@@ -51,12 +51,6 @@
                             controls:MagellanIcon.Geometry="{StaticResource MagellanIconHome}"
                             Content="{DynamicResource NavigationHome}"
                             Click="NavigateHome_Click" />
-                    <Button x:Name="NavigationLibraryButton"
-                            Margin="0,4,0,0"
-                            Style="{StaticResource NavigationButtonStyle}"
-                            controls:MagellanIcon.Geometry="{StaticResource MagellanIconLibrary}"
-                            Content="{DynamicResource NavigationLibrary}"
-                            Click="NavigateLibrary_Click" />
                     <Button x:Name="NavigationPackagesButton"
                             Margin="0,4,0,0"
                             Style="{StaticResource NavigationButtonStyle}"
@@ -504,151 +498,6 @@
             </ScrollViewer>
         </Border>
 
-        <Border x:Name="LibraryPageContent"
-                Grid.Column="1"
-                Style="{StaticResource PageContentStyle}"
-                Visibility="Collapsed">
-            <Grid Margin="{StaticResource MagellanPagePadding}">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-                <TextBlock Text="{DynamicResource LibraryHeading}"
-                           Style="{StaticResource PageTitleTextStyle}" />
-                <TextBlock Grid.Row="1"
-                           Margin="0,6,0,0"
-                           Text="{DynamicResource LibraryDescription}"
-                           Style="{StaticResource PageSubtitleTextStyle}"
-                           TextWrapping="Wrap" />
-                <Border Grid.Row="2"
-                        Margin="0,16,0,0"
-                        Style="{StaticResource CardSurfaceStyle}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <TextBlock x:Name="LibraryPackagesHeading"
-                                   Margin="0,0,0,14"
-                                   Text="{DynamicResource LibraryPackagesHeading}"
-                                   Style="{StaticResource SectionHeadingTextStyle}" />
-                        <Grid Grid.Row="1" Margin="0,0,0,12">
-                            <TextBox x:Name="LibrarySearchTextBox"
-                                     Padding="38,0,12,0"
-                                     Style="{StaticResource FormFieldStyle}"
-                                     AutomationProperties.Name="{DynamicResource SearchLibrary}"
-                                     TextChanged="LibrarySearchTextBox_TextChanged" />
-                            <TextBlock Margin="14,0,0,0"
-                                       VerticalAlignment="Center"
-                                       IsHitTestVisible="False"
-                                       FontFamily="{StaticResource MagellanIconFontFamily}"
-                                       FontSize="14"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="&#xE721;" />
-                            <TextBlock Margin="41,0,0,0"
-                                       VerticalAlignment="Center"
-                                       IsHitTestVisible="False"
-                                       FontSize="{StaticResource MagellanFontSizeBodyControl}"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="{DynamicResource SearchLibrary}">
-                                <TextBlock.Style>
-                                    <Style TargetType="{x:Type TextBlock}">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Text, ElementName=LibrarySearchTextBox}"
-                                                         Value="">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </Grid>
-                        <TextBlock x:Name="LibraryStatusText"
-                                   Grid.Row="2"
-                                   Margin="0,0,0,8"
-                                   Style="{StaticResource SecondaryTextStyle}"
-                                   TextWrapping="Wrap"
-                                   AutomationProperties.LiveSetting="Polite" />
-                        <ListBox x:Name="LibraryList"
-                                 Grid.Row="3"
-                                 MinHeight="100"
-                                 SelectionMode="Single"
-                                 VirtualizingPanel.ScrollUnit="Pixel"
-                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                 AutomationProperties.Name="{DynamicResource LibraryPackagesHeading}">
-                            <ListBox.ItemContainerStyle>
-                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource SelectableListItemStyle}">
-                                    <Setter Property="Padding" Value="8,4" />
-                                    <Setter Property="AutomationProperties.Name" Value="{Binding Entry.Title}" />
-                                </Style>
-                            </ListBox.ItemContainerStyle>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid MinHeight="44" Margin="10,6">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Style="{StaticResource BodyTextStyle}"
-                                                       FontWeight="Medium"
-                                                       TextWrapping="NoWrap"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       ToolTip="{Binding Entry.Title}"
-                                                       Text="{Binding Entry.Title}" />
-                                            <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource CaptionTextStyle}"
-                                                           Text="{Binding Entry.CardCount, Converter={StaticResource PackageCardCountConverter}}" />
-                                                <TextBlock Margin="8,0,0,0"
-                                                           Style="{StaticResource CaptionTextStyle}"
-                                                           Foreground="{DynamicResource MagellanSuccessBrush}"
-                                                           FontWeight="SemiBold"
-                                                           Text="{Binding DownloadedLabel}" />
-                                            </StackPanel>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1"
-                                                    Margin="12,0,0,0"
-                                                    Orientation="Horizontal"
-                                                    VerticalAlignment="Center">
-                                            <Button x:Name="LibraryViewCardsButton"
-                                                    Style="{StaticResource SecondaryButtonStyle}"
-                                                    Content="{DynamicResource LibraryViewCards}"
-                                                    ToolTip="{Binding ViewCardsAccessibleName}"
-                                                    AutomationProperties.Name="{Binding ViewCardsAccessibleName}"
-                                                    Click="ViewLibraryCards_Click" />
-                                            <Button x:Name="LibraryDownloadButton"
-                                                    Margin="8,0,0,0"
-                                                    MinWidth="130"
-                                                    Style="{StaticResource PrimaryButtonStyle}"
-                                                    IsEnabled="{Binding CanDownload}"
-                                                    ToolTip="{Binding DownloadAccessibleName}"
-                                                    ToolTipService.ShowOnDisabled="True"
-                                                    AutomationProperties.Name="{Binding DownloadAccessibleName}"
-                                                    Click="DownloadLibraryPackage_Click">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock VerticalAlignment="Center"
-                                                               FontFamily="{StaticResource MagellanIconFontFamily}"
-                                                               FontSize="12"
-                                                               Text="{Binding DownloadGlyph}" />
-                                                    <TextBlock Margin="8,0,0,0"
-                                                               VerticalAlignment="Center"
-                                                               Text="{Binding DownloadLabel}" />
-                                                </StackPanel>
-                                            </Button>
-                                        </StackPanel>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                    </Grid>
-                </Border>
-            </Grid>
-        </Border>
-
         <Border x:Name="PackagesPageContent"
                 Grid.Column="1"
                 Style="{StaticResource PageContentStyle}"
@@ -675,6 +524,12 @@
                             Style="{StaticResource SecondaryButtonStyle}"
                             Content="{DynamicResource DownloadTemplate}"
                             Click="DownloadImportTemplate_Click" />
+                    <Button x:Name="OpenLibraryButton"
+                            Margin="8,0,0,8"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource NavigationLibrary}"
+                            AutomationProperties.Name="{DynamicResource LibraryHeading}"
+                            Click="OpenLibrary_Click" />
                 </WrapPanel>
                 <Border Grid.Row="3"
                         Margin="0,16,0,0"

@@ -27,78 +27,91 @@ public sealed partial class PackageQuestionsWindowTests
             main = new MainWindow(new AssistantSession(), Store, () => false);
             main.UseLibrary(new PackageLibrary(libraryDirectory));
             main.Show();
-            var navigation = Assert.IsInstanceOfType<StackPanel>(Control<Button>(main, "NavigationLibraryButton").Parent);
-            Assert.AreEqual(
-                navigation.Children.IndexOf(Control<Button>(main, "NavigationHomeButton")) + 1,
-                navigation.Children.IndexOf(Control<Button>(main, "NavigationLibraryButton")));
-            Assert.AreEqual("Bibliothèque",
-                AutomationProperties.GetName(Control<Button>(main, "NavigationLibraryButton")));
-
-            Control<Button>(main, "NavigationLibraryButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Assert.AreEqual(Visibility.Visible, Control<FrameworkElement>(main, "LibraryPageContent").Visibility);
-            Assert.AreEqual(Visibility.Collapsed, Control<FrameworkElement>(main, "PackagesPageContent").Visibility);
-            PumpUntil(() => !main.IsLoadingLibrary);
-            var library = Control<ListBox>(main, "LibraryList");
-            Assert.AreEqual(2, library.Items.Count);
-            Assert.AreEqual("Certifications disponibles (2)", Control<TextBlock>(main, "LibraryPackagesHeading").Text);
-            Assert.AreEqual(string.Empty, Control<TextBlock>(main, "LibraryStatusText").Text);
-            Assert.HasCount(packageCountBefore, Store.GetPackages());
-
-            var templateDownload = RowControl<Button>(library, 0, "LibraryDownloadButton");
-            var legacyDownload = RowControl<Button>(library, 1, "LibraryDownloadButton");
-            Assert.IsTrue(templateDownload.IsEnabled);
-            Assert.AreEqual("Télécharger Mon paquet de révision dans Paquets & questions",
-                AutomationProperties.GetName(templateDownload));
-            Assert.IsFalse(legacyDownload.IsEnabled);
-            Assert.AreEqual("Réseaux est déjà téléchargé dans Paquets & questions",
-                AutomationProperties.GetName(legacyDownload));
-            Assert.IsTrue(Store.GetLibraryPackageLinks().ContainsKey("02-legacy"));
-
-            RunModal(main,
-                () => RowControl<Button>(library, 0, "LibraryViewCardsButton")
-                    .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
-                child =>
-                {
-                    var viewer = Assert.IsInstanceOfType<LibraryCardsWindow>(child);
-                    Assert.AreEqual("Mon paquet de révision", Control<TextBlock>(viewer, "PackageTitleText").Text);
-                    Assert.AreEqual("3 cartes", Control<TextBlock>(viewer, "CardCountText").Text);
-                    var cards = Control<ListView>(viewer, "CardsList");
-                    Assert.AreEqual(3, cards.Items.Count);
-                    Assert.IsEmpty(VisualDescendants(viewer).OfType<TextBox>());
-                });
-            Assert.HasCount(packageCountBefore, Store.GetPackages());
-
-            templateDownload.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            var downloadedId = Store.GetLibraryPackageLinks()["01-template"];
-            var downloaded = Store.GetPackage(downloadedId)!;
-            Assert.AreEqual("Mon paquet de révision", downloaded.Name);
-            Assert.HasCount(3, Store.GetCards(downloadedId));
-            Assert.AreEqual("« Mon paquet de révision » a été ajouté à Paquets & questions.",
-                Control<TextBlock>(main, "LibraryStatusText").Text);
-            Assert.IsFalse(RowControl<Button>(library, 0, "LibraryDownloadButton").IsEnabled);
-            Assert.IsTrue(Control<ListBox>(main, "PackagesList").Items.Cast<object>()
-                .Any(item => GetPackageId(item) == downloadedId));
-
-            Assert.IsTrue(Store.DeletePackage(downloadedId));
+            Assert.IsNull(main.FindName("NavigationLibraryButton"));
             Control<Button>(main, "NavigationPackagesButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Control<Button>(main, "NavigationLibraryButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Assert.IsTrue(RowControl<Button>(library, 0, "LibraryDownloadButton").IsEnabled);
+            var openLibrary = Control<Button>(main, "OpenLibraryButton");
+            Assert.IsTrue(openLibrary.IsVisible);
+            Assert.AreEqual("Bibliothèque",
+                AutomationProperties.GetName(openLibrary));
+            string? downloadedId = null;
+            RunModal(main, () => openLibrary.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)), child =>
+            {
+                var libraryWindow = Assert.IsInstanceOfType<LibraryWindow>(child);
+                Assert.AreSame(main, libraryWindow.Owner);
+                Assert.AreEqual(Visibility.Visible, Control<FrameworkElement>(main, "PackagesPageContent").Visibility);
+                PumpUntil(() => !libraryWindow.IsLoadingLibrary);
+                var library = Control<ListBox>(libraryWindow, "LibraryList");
+                Assert.AreEqual(2, library.Items.Count);
+                Assert.AreEqual("Certifications disponibles (2)", Control<TextBlock>(libraryWindow, "LibraryPackagesHeading").Text);
+                Assert.AreEqual(string.Empty, Control<TextBlock>(libraryWindow, "LibraryStatusText").Text);
+                Assert.HasCount(packageCountBefore, Store.GetPackages());
 
-            var search = Control<TextBox>(main, "LibrarySearchTextBox");
-            search.Text = "réseaux";
-            Assert.AreEqual(1, library.Items.Count);
-            search.Text = "introuvable";
-            Assert.AreEqual(0, library.Items.Count);
-            Assert.AreEqual("Aucune certification ne correspond à la recherche.",
-                Control<TextBlock>(main, "LibraryStatusText").Text);
-            search.Clear();
+                var templateDownload = RowControl<Button>(library, 0, "LibraryDownloadButton");
+                var legacyDownload = RowControl<Button>(library, 1, "LibraryDownloadButton");
+                Assert.IsTrue(templateDownload.IsEnabled);
+                Assert.AreEqual("Télécharger Mon paquet de révision dans Paquets & questions",
+                    AutomationProperties.GetName(templateDownload));
+                Assert.IsFalse(legacyDownload.IsEnabled);
+                Assert.AreEqual("Réseaux est déjà téléchargé dans Paquets & questions",
+                    AutomationProperties.GetName(legacyDownload));
+                Assert.IsTrue(Store.GetLibraryPackageLinks().ContainsKey("02-legacy"));
+
+                RunModal(libraryWindow,
+                    () => RowControl<Button>(library, 0, "LibraryViewCardsButton")
+                        .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)),
+                    preview =>
+                    {
+                        var viewer = Assert.IsInstanceOfType<LibraryCardsWindow>(preview);
+                        Assert.AreEqual("Mon paquet de révision", Control<TextBlock>(viewer, "PackageTitleText").Text);
+                        Assert.AreEqual("3 cartes", Control<TextBlock>(viewer, "CardCountText").Text);
+                        var cards = Control<ListView>(viewer, "CardsList");
+                        Assert.AreEqual(3, cards.Items.Count);
+                        Assert.IsEmpty(VisualDescendants(viewer).OfType<TextBox>());
+                    });
+                Assert.HasCount(packageCountBefore, Store.GetPackages());
+
+                templateDownload.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                downloadedId = Store.GetLibraryPackageLinks()["01-template"];
+                var downloaded = Store.GetPackage(downloadedId)!;
+                Assert.AreEqual("Mon paquet de révision", downloaded.Name);
+                Assert.HasCount(3, Store.GetCards(downloadedId));
+                Assert.AreEqual("« Mon paquet de révision » a été ajouté à Paquets & questions.",
+                    Control<TextBlock>(libraryWindow, "LibraryStatusText").Text);
+                Assert.IsFalse(RowControl<Button>(library, 0, "LibraryDownloadButton").IsEnabled);
+                Assert.IsTrue(Control<ListBox>(main, "PackagesList").Items.Cast<object>()
+                    .Any(item => GetPackageId(item) == downloadedId));
+            });
+
+            Assert.IsNotNull(downloadedId);
+            Assert.IsTrue(Store.DeletePackage(downloadedId));
+            RunModal(main, () => openLibrary.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)), child =>
+            {
+                var libraryWindow = Assert.IsInstanceOfType<LibraryWindow>(child);
+                PumpUntil(() => !libraryWindow.IsLoadingLibrary);
+                var library = Control<ListBox>(libraryWindow, "LibraryList");
+                Assert.IsTrue(RowControl<Button>(library, 0, "LibraryDownloadButton").IsEnabled);
+
+                var search = Control<TextBox>(libraryWindow, "LibrarySearchTextBox");
+                search.Text = "réseaux";
+                Assert.AreEqual(1, library.Items.Count);
+                search.Text = "introuvable";
+                Assert.AreEqual(0, library.Items.Count);
+                Assert.AreEqual("Aucune certification ne correspond à la recherche.",
+                    Control<TextBlock>(libraryWindow, "LibraryStatusText").Text);
+                search.Clear();
+                Control<Button>(libraryWindow, "CloseLibraryButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.IsFalse(libraryWindow.IsVisible);
+            });
 
             main.UseLibrary(new PackageLibrary(Path.Combine(TestDirectory, "missing-library")));
-            Control<Button>(main, "NavigationLibraryButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            PumpUntil(() => !main.IsLoadingLibrary);
-            Assert.AreEqual(0, library.Items.Count);
-            StringAssert.StartsWith(Control<TextBlock>(main, "LibraryStatusText").Text,
-                "La bibliothèque n’a pas pu être chargée : ");
+            RunModal(main, () => openLibrary.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)), child =>
+            {
+                var libraryWindow = Assert.IsInstanceOfType<LibraryWindow>(child);
+                PumpUntil(() => !libraryWindow.IsLoadingLibrary);
+                Assert.AreEqual(0, Control<ListBox>(libraryWindow, "LibraryList").Items.Count);
+                StringAssert.StartsWith(Control<TextBlock>(libraryWindow, "LibraryStatusText").Text,
+                    "La bibliothèque n’a pas pu être chargée : ");
+            });
         }
         finally
         {

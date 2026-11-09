@@ -77,6 +77,11 @@ Il est accessible au clavier (Alt+R), localisé FR/EN et signale explicitement t
 
 ### Scope Dependencies
 
+- La Bibliothèque est accessible par un bouton dans « Paquets & questions », et non
+  dans la navigation latérale. Ce bouton ouvre une fenêtre dédiée avec recherche,
+  aperçu des cartes et téléchargement. Les paquets ajoutés actualisent la liste de
+  la fenêtre principale ; le catalogue fourni reste chargé une seule fois en
+  arrière-plan pour la session. `[Validated — 2026-11-09]`
 - La page Paquets & questions affiche uniquement les paquets et leurs actions (import, renommage,
   suppression, activation pour les révisions). Le bouton « Gérer les questions » ouvre une fenêtre
   dédiée au paquet sélectionné, sans modifier le paquet actif. Cette fenêtre permet de consulter,

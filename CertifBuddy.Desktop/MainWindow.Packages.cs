@@ -549,7 +549,6 @@ public partial class MainWindow
             _isRefreshingPackages = false;
         }
 
-        RefreshLibraryList();
         RefreshAssistantControls();
     }
 
