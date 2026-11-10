@@ -317,7 +317,7 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
-    public void ManualSeries_UsesConfiguredTargetAndDoesNotChangeIntervalSchedule()
+    public void ManualSeries_ResetsIntervalAfterCompletion()
     {
         var clock = new FakeTimeProvider(InitialTime);
         var session = new AssistantSession(
@@ -339,10 +339,23 @@ public sealed class AssistantSessionTests
         Assert.IsTrue(session.CanPresent);
         Assert.IsFalse(session.IsManualPresentationInProgress);
         Assert.AreEqual(scheduledPresentationAt, session.NextPresentationAt);
+
+        clock.Advance(TimeSpan.FromMinutes(2));
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.IsSeriesActive);
+        Assert.AreEqual(scheduledPresentationAt, session.NextPresentationAt);
+
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.AreEqual(clock.GetUtcNow().AddMinutes(10), session.NextPresentationAt);
+        Assert.IsFalse(session.CanPresent);
     }
 
     [TestMethod]
-    public void ManualSeries_EndsAfterConfiguredTargetWithoutReschedulingInterval()
+    public void ManualSeries_EndsEarlyAndResetsIntervalFromCompletionTime()
     {
         var clock = new FakeTimeProvider(InitialTime);
         var session = new AssistantSession(
@@ -350,11 +363,16 @@ public sealed class AssistantSessionTests
             questionsPerSeries: 2);
         session.Start();
         Assert.IsTrue(session.TryBeginManualSeriesPresentation(hasEligibleCard: true));
+        clock.Advance(TimeSpan.FromMinutes(3));
         session.CompletePresentation(hasMoreEligibleCards: true);
+        clock.Advance(TimeSpan.FromMinutes(2));
         Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
         session.CompletePresentation(hasMoreEligibleCards: true);
 
         Assert.IsFalse(session.IsSeriesActive);
+        Assert.AreEqual(clock.GetUtcNow().AddMinutes(10), session.NextPresentationAt);
+        Assert.IsFalse(session.CanPresent);
+        clock.Advance(TimeSpan.FromMinutes(10));
         Assert.IsTrue(session.CanPresent);
     }
 

@@ -18,8 +18,8 @@ afin de conserver les deux usages.
   redémarrage.
 - [x] Un clic bref hors invitation et hors question respecte ce réglage ; une question unique reste unique, même si X
   est supérieur à 1.
-- [x] Une série manuelle utilise X en cadence par intervalle ; en horaires fixes, elle utilise et consomme la taille du
-  prochain créneau sans déplacer sa date.
+- [x] Une série manuelle utilise X questions en mode intervalle et relance l’intervalle à sa fin ; en horaires fixes,
+  elle utilise et consomme la taille du prochain créneau sans déplacer sa date.
 - [x] Le clic contourne uniquement Y ; aucune carte future n’est rendue admissible artificiellement.
 - [x] Le mouvement dépassant le seuil Windows déclenche uniquement le déplacement ; le relâchement ne demande pas de
   question.

@@ -242,7 +242,13 @@ public sealed class AssistantSession
         _questionsPresentedInSeries++;
         if (!hasMoreEligibleCards || _questionsPresentedInSeries >= _seriesTarget)
         {
+            var resetManualInterval = _isManualSeries && !_useFixedSchedule;
             EndSeries();
+            if (resetManualInterval)
+            {
+                ScheduleNext();
+            }
+
             return;
         }
 
