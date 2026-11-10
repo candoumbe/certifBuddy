@@ -1,4 +1,4 @@
-# BETA-US-027 — Demander une question au clic sans casser le déplacement
+# BETA-US-027 — Choisir la révision lancée au clic sans casser le déplacement
 
 - **Feature :** Interactions avatar
 - **Priorité :** 1 — High
@@ -9,13 +9,17 @@
 
 ## User Story
 
-En tant qu’utilisateur, je veux cliquer pour une question immédiate et glisser pour déplacer l’avatar afin de conserver
-les deux usages.
+En tant qu’utilisateur, je veux choisir si un clic lance une question ou une série, et glisser pour déplacer l’avatar
+afin de conserver les deux usages.
 
 ## Critères d’acceptation
 
-- [x] Un clic bref hors invitation et hors question ouvre une seule carte admissible prioritaire, même si X est
-  supérieur à 1.
+- [x] Le réglage **Révision lancée par clic** choisit une question (par défaut) ou une série et est conservé après
+  redémarrage.
+- [x] Un clic bref hors invitation et hors question respecte ce réglage ; une question unique reste unique, même si X
+  est supérieur à 1.
+- [x] Une série manuelle utilise X en cadence par intervalle ; en horaires fixes, elle utilise et consomme la taille du
+  prochain créneau sans déplacer sa date.
 - [x] Le clic contourne uniquement Y ; aucune carte future n’est rendue admissible artificiellement.
 - [x] Le mouvement dépassant le seuil Windows déclenche uniquement le déplacement ; le relâchement ne demande pas de
   question.
