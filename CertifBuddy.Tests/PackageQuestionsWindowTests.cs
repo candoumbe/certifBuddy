@@ -795,8 +795,30 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 new ScreenRect(0, 0, 1000, 800));
             invitation.Show();
             invitation.UpdateLayout();
-            Assert.AreEqual(440, invitation.Width);
-            Assert.AreEqual(136, invitation.Height);
+            Assert.AreEqual(452, invitation.Width);
+            Assert.AreEqual(SizeToContent.Height, invitation.SizeToContent);
+            var content = Control<StackPanel>(invitation, "InvitationContent");
+            Assert.AreEqual(content.ActualHeight + 26, invitation.ActualHeight, 1.5);
+            var tailLeft = Control<System.Windows.Shapes.Path>(invitation, "TailLeft");
+            var tailRight = Control<System.Windows.Shapes.Path>(invitation, "TailRight");
+            Assert.AreEqual(Visibility.Visible, tailLeft.Visibility);
+            Assert.AreEqual(Visibility.Collapsed, tailRight.Visibility);
+            foreach (var companion in new[]
+            {
+                new ScreenRect(850, 300, 100, 100),
+                new ScreenRect(0, 0, 100, 100),
+                new ScreenRect(850, 700, 100, 100)
+            })
+            {
+                invitation.PlaceNextTo(companion, new ScreenRect(0, 0, 1000, 800));
+                invitation.UpdateLayout();
+                var tail = tailLeft.Visibility == Visibility.Visible ? tailLeft : tailRight;
+                var center = tail.TranslatePoint(new Point(0, tail.ActualHeight / 2), invitation);
+                Assert.AreEqual(companion.Top + companion.Height / 2, invitation.Top + center.Y, 1);
+                Assert.AreEqual(
+                    companion.Left == 0 ? Visibility.Visible : Visibility.Collapsed,
+                    tailLeft.Visibility);
+            }
             var buttons = VisualDescendants(invitation).OfType<Button>().ToArray();
             Assert.HasCount(2, buttons);
             CollectionAssert.AreEqual(
@@ -818,10 +840,13 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Assert.IsGreaterThan(
                 showButton.TranslatePoint(new Point(), invitation).X,
                 snoozeButton.TranslatePoint(new Point(), invitation).X);
+            var originalHeight = invitation.ActualHeight;
             invitationText.Text = new string('A', 100);
             invitation.UpdateLayout();
             Assert.AreEqual(TextWrapping.Wrap, invitationText.TextWrapping);
             Assert.IsGreaterThan(20, invitationText.ActualHeight);
+            Assert.IsGreaterThan(originalHeight, invitation.ActualHeight);
+            Assert.AreEqual(content.ActualHeight + 26, invitation.ActualHeight, 1.5);
             Assert.IsFalse(
                 VisualDescendants(invitation).OfType<TextBlock>()
                     .Any(textBlock => textBlock.Text is "Choisissez une action." or "Choose an action."),

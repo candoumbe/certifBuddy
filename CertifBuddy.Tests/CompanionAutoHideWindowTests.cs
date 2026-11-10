@@ -69,8 +69,12 @@ public sealed partial class PackageQuestionsWindowTests
             invitation!.UpdateLayout();
             var startSeriesButton = Control<Button>(invitation, "ShowButton");
             var snoozeButton = Control<Button>(invitation, "SnoozeButton");
-            Assert.AreEqual(440, invitation.Width);
-            Assert.AreEqual(136, invitation.Height);
+            Assert.AreEqual(452, invitation.Width);
+            Assert.AreEqual(SizeToContent.Height, invitation.SizeToContent);
+            Assert.AreEqual(
+                Control<StackPanel>(invitation, "InvitationContent").ActualHeight + 26,
+                invitation.ActualHeight,
+                1.5);
             Assert.AreSame(
                 invitation.FindResource("ReviewRevealButtonStyle"),
                 startSeriesButton.Style);

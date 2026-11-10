@@ -4,8 +4,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource ReviewInvitation}"
-        Width="440"
-        Height="136"
+        Width="452"
+        SizeToContent="Height"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -15,8 +15,33 @@
         Topmost="True"
         Focusable="False"
         WindowStartupLocation="Manual"
-        SourceInitialized="Window_SourceInitialized">
-    <Border Background="{DynamicResource SurfaceBrush}"
+        SourceInitialized="Window_SourceInitialized"
+        SizeChanged="Window_SizeChanged">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Path x:Name="TailLeft"
+              Margin="0,0,-1,0"
+              VerticalAlignment="Center"
+              Data="M 12,0 L 0,10 L 12,20 Z"
+              Fill="{DynamicResource SurfaceBrush}"
+              Stroke="{DynamicResource CardBorderBrush}"
+              StrokeThickness="1"
+              Visibility="Visible" />
+        <Path x:Name="TailRight"
+              Grid.Column="2"
+              Margin="-1,0,0,0"
+              VerticalAlignment="Center"
+              Data="M 0,0 L 12,10 L 0,20 Z"
+              Fill="{DynamicResource SurfaceBrush}"
+              Stroke="{DynamicResource CardBorderBrush}"
+              StrokeThickness="1"
+              Visibility="Collapsed" />
+    <Border Grid.Column="1"
+            Background="{DynamicResource SurfaceBrush}"
             BorderBrush="{DynamicResource CardBorderBrush}"
             BorderThickness="1"
             CornerRadius="{StaticResource MagellanRadiusMedium}">
@@ -25,7 +50,7 @@
                     HorizontalAlignment="Left"
                     Background="{StaticResource MagellanAzureGradientBrush}"
                     CornerRadius="7,0,0,7" />
-        <StackPanel Margin="18,12,14,12" VerticalAlignment="Center">
+        <StackPanel x:Name="InvitationContent" Margin="18,12,14,12">
             <TextBlock x:Name="InvitationText"
                        Text="{DynamicResource ReviewInvitation}"
                        Style="{StaticResource SectionHeadingTextStyle}"
@@ -52,4 +77,5 @@
         </StackPanel>
         </Grid>
     </Border>
+    </Grid>
 </Window>
