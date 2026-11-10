@@ -795,7 +795,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 new ScreenRect(0, 0, 1000, 800));
             invitation.Show();
             invitation.UpdateLayout();
-            Assert.AreEqual(320, invitation.Width);
+            Assert.AreEqual(440, invitation.Width);
             Assert.AreEqual(136, invitation.Height);
             var buttons = VisualDescendants(invitation).OfType<Button>().ToArray();
             Assert.HasCount(2, buttons);
@@ -806,15 +806,22 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             var snoozeButton = Control<Button>(invitation, "SnoozeButton");
             Assert.AreSame(Application.Current.FindResource("ReviewRevealButtonStyle"), showButton.Style);
             Assert.AreSame(Application.Current.FindResource("SecondarySmallButtonStyle"), snoozeButton.Style);
-            Assert.AreEqual(180, showButton.ActualWidth);
-            Assert.AreEqual(180, snoozeButton.ActualWidth);
-            Assert.IsLessThan(
-                snoozeButton.TranslatePoint(new Point(), invitation).Y,
-                showButton.TranslatePoint(new Point(), invitation).Y);
+            Assert.AreEqual(120, snoozeButton.MinWidth);
+            Assert.AreEqual(showButton.ActualWidth, snoozeButton.ActualWidth * 2, 1);
+            var invitationText = Control<TextBlock>(invitation, "InvitationText");
+            var actions = Control<Grid>(invitation, "ReviewInvitationActions");
+            Assert.AreEqual(actions.ActualWidth, invitationText.ActualWidth, 0.5);
             Assert.AreEqual(
-                showButton.TranslatePoint(new Point(), invitation).X,
-                snoozeButton.TranslatePoint(new Point(), invitation).X,
+                showButton.TranslatePoint(new Point(), invitation).Y,
+                snoozeButton.TranslatePoint(new Point(), invitation).Y,
                 0.5);
+            Assert.IsGreaterThan(
+                showButton.TranslatePoint(new Point(), invitation).X,
+                snoozeButton.TranslatePoint(new Point(), invitation).X);
+            invitationText.Text = new string('A', 100);
+            invitation.UpdateLayout();
+            Assert.AreEqual(TextWrapping.Wrap, invitationText.TextWrapping);
+            Assert.IsGreaterThan(20, invitationText.ActualHeight);
             Assert.IsFalse(
                 VisualDescendants(invitation).OfType<TextBlock>()
                     .Any(textBlock => textBlock.Text is "Choisissez une action." or "Choose an action."),

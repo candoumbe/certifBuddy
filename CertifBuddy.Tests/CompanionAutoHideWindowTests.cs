@@ -69,20 +69,24 @@ public sealed partial class PackageQuestionsWindowTests
             invitation!.UpdateLayout();
             var startSeriesButton = Control<Button>(invitation, "ShowButton");
             var snoozeButton = Control<Button>(invitation, "SnoozeButton");
-            Assert.AreEqual(320, invitation.Width);
+            Assert.AreEqual(440, invitation.Width);
             Assert.AreEqual(136, invitation.Height);
             Assert.AreSame(
                 invitation.FindResource("ReviewRevealButtonStyle"),
                 startSeriesButton.Style);
-            Assert.AreEqual(180, startSeriesButton.ActualWidth);
-            Assert.AreEqual(180, snoozeButton.ActualWidth);
-            Assert.IsLessThan(
-                snoozeButton.TranslatePoint(new Point(), invitation).Y,
-                startSeriesButton.TranslatePoint(new Point(), invitation).Y);
+            Assert.AreEqual(120, snoozeButton.MinWidth);
+            Assert.AreEqual(startSeriesButton.ActualWidth, snoozeButton.ActualWidth * 2, 1);
             Assert.AreEqual(
-                startSeriesButton.TranslatePoint(new Point(), invitation).X,
-                snoozeButton.TranslatePoint(new Point(), invitation).X,
+                Control<Grid>(invitation, "ReviewInvitationActions").ActualWidth,
+                Control<TextBlock>(invitation, "InvitationText").ActualWidth,
                 0.5);
+            Assert.AreEqual(
+                startSeriesButton.TranslatePoint(new Point(), invitation).Y,
+                snoozeButton.TranslatePoint(new Point(), invitation).Y,
+                0.5);
+            Assert.IsGreaterThan(
+                startSeriesButton.TranslatePoint(new Point(), invitation).X,
+                snoozeButton.TranslatePoint(new Point(), invitation).X);
 
             Control<Button>(invitation!, "SnoozeButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
