@@ -257,7 +257,8 @@ public partial class MainWindow
             var settings = _localStore.GetSettings();
             _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
             _pauseDuringTeamsMeetings = settings.PauseDuringTeamsMeetings;
-            _autoHideCompanionAfterSeries = settings.AutoHideCompanionAfterSeries;
+            _keepCompanionVisibleAfterSeries = !settings.AutoHideCompanionAfterSeries;
+            _clickStartsSeries = settings.ClickStartsSeries;
             _companionWanderingEnabled = settings.CompanionWanderingEnabled;
             _companionWindow.IsWanderingEnabled = _companionWanderingEnabled;
             RefreshReviewScheduleForm(settings);
@@ -265,8 +266,10 @@ public partial class MainWindow
                 .ToString(CultureInfo.InvariantCulture);
             UiLanguageComboBox.SelectedValue = settings.UiLanguage;
             SelectUiThemeOption(settings.UiTheme);
+            ManualQuestionRadioButton.IsChecked = !settings.ClickStartsSeries;
+            ManualSeriesRadioButton.IsChecked = settings.ClickStartsSeries;
             PauseDuringTeamsMeetingsToggle.IsChecked = settings.PauseDuringTeamsMeetings;
-            AutoHideCompanionAfterSeriesToggle.IsChecked = settings.AutoHideCompanionAfterSeries;
+            StayCompanionVisibleToggle.IsChecked = _keepCompanionVisibleAfterSeries;
             LaunchAtStartupToggle.IsChecked = settings.LaunchAtStartup;
             RefreshCompanionWanderingToggle();
         }
@@ -444,20 +447,47 @@ public partial class MainWindow
         }
     }
 
-    private void AutoHideCompanionAfterSeries_Changed(object sender, RoutedEventArgs e)
+    private void ManualReviewMode_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isRefreshingPreferences
+            || ManualQuestionRadioButton is null
+            || ManualSeriesRadioButton is null)
+        {
+            return;
+        }
+
+        var clickStartsSeries = ManualSeriesRadioButton.IsChecked == true;
+        try
+        {
+            var settings = _localStore.GetSettings();
+            if (settings.ClickStartsSeries != clickStartsSeries)
+            {
+                _localStore.SaveSettings(settings with { ClickStartsSeries = clickStartsSeries });
+            }
+
+            _clickStartsSeries = clickStartsSeries;
+        }
+        catch (LocalStorageException exception)
+        {
+            ShowSettingsStorageError(exception);
+            RefreshAssistantPreferences();
+        }
+    }
+
+    private void StayCompanionVisible_Changed(object sender, RoutedEventArgs e)
     {
         if (_isRefreshingPreferences)
         {
             return;
         }
 
-        var enabled = AutoHideCompanionAfterSeriesToggle.IsChecked == true;
+        var enabled = StayCompanionVisibleToggle.IsChecked == true;
         AppSettings? settings = null;
         try
         {
             settings = _localStore.GetSettings();
-            _localStore.SaveSettings(settings with { AutoHideCompanionAfterSeries = enabled });
-            _autoHideCompanionAfterSeries = enabled;
+            _localStore.SaveSettings(settings with { AutoHideCompanionAfterSeries = !enabled });
+            _keepCompanionVisibleAfterSeries = enabled;
         }
         catch (LocalStorageException exception)
         {
@@ -465,14 +495,7 @@ public partial class MainWindow
             if (settings is not null)
             {
                 _isRefreshingPreferences = true;
-                try
-                {
-                    AutoHideCompanionAfterSeriesToggle.IsChecked = settings.AutoHideCompanionAfterSeries;
-                }
-                finally
-                {
-                    _isRefreshingPreferences = false;
-                }
+                RefreshAssistantPreferences();
             }
         }
     }

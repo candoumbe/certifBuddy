@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 22;
+    public const int CurrentSchemaVersion = 23;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -246,6 +246,19 @@ public sealed class LocalDatabase
                             }
                         }
                         version = 22;
+                        break;
+                    case 22:
+                        if (!ColumnExists(connection, "app_settings", "click_starts_series"))
+                        {
+                            using var clickStartsSeriesCommand = connection.CreateCommand();
+                            clickStartsSeriesCommand.Transaction = transaction;
+                            clickStartsSeriesCommand.CommandText = """
+                                ALTER TABLE app_settings ADD COLUMN click_starts_series INTEGER NOT NULL
+                                    DEFAULT 0 CHECK (click_starts_series IN (0, 1));
+                                """;
+                            clickStartsSeriesCommand.ExecuteNonQuery();
+                        }
+                        version = 23;
                         break;
                     default:
                         throw new InvalidOperationException(

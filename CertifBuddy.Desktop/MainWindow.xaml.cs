@@ -17,7 +17,8 @@ public partial class MainWindow : Window
     private readonly StartupRegistration? _startupRegistration;
     private bool _isClosed;
     private bool _isCompanionStarted;
-    private bool _autoHideCompanionAfterSeries;
+    private bool _keepCompanionVisibleAfterSeries;
+    private bool _clickStartsSeries;
     private string _uiLanguage;
 
     internal MainWindow(AssistantSession assistantSession, LocalStore localStore, StartupRegistration startupRegistration)
@@ -52,7 +53,8 @@ public partial class MainWindow : Window
         _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
         _companionWanderingEnabled = settings.CompanionWanderingEnabled;
         _pauseDuringTeamsMeetings = settings.PauseDuringTeamsMeetings;
-        _autoHideCompanionAfterSeries = settings.AutoHideCompanionAfterSeries;
+        _keepCompanionVisibleAfterSeries = !settings.AutoHideCompanionAfterSeries;
+        _clickStartsSeries = settings.ClickStartsSeries;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
         InitializeStatisticsFilters();

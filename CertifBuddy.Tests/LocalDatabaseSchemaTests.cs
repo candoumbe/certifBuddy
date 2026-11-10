@@ -45,6 +45,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Assert.AreEqual(AppSettings.Default, Store.GetSettings());
         Assert.AreEqual(1L, Store.GetSettings().QuestionsPerSeries);
         Assert.IsFalse(Store.GetSettings().AutoHideCompanionAfterSeries);
+        Assert.IsFalse(Store.GetSettings().ClickStartsSeries);
         var expectedColumns = new Dictionary<string, string[]>
         {
             ["packages"] = ["id", "name", "created_at", "updated_at", "library_source"],
@@ -53,7 +54,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme", "review_package_percentages", "avatar_size_percent", "bubble_size_percent", "auto_hide_companion_after_series"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme", "review_package_percentages", "avatar_size_percent", "bubble_size_percent", "auto_hide_companion_after_series", "click_starts_series"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -126,6 +127,31 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
 
         Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
         Assert.IsFalse(migratedSettings.AutoHideCompanionAfterSeries);
+        Assert.IsFalse(migratedSettings.ClickStartsSeries);
+        Assert.AreEqual("en", migratedSettings.UiLanguage);
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionTwentyTwoWithSingleQuestionClickMode()
+    {
+        Store.SaveSettings(Store.GetSettings() with
+        {
+            UiLanguage = "en",
+            AutoHideCompanionAfterSeries = true
+        });
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN click_starts_series;
+            PRAGMA user_version = 22;
+            """);
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+        var migratedStore = new LocalStore(migratedDatabase);
+        var migratedSettings = migratedStore.GetSettings();
+
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.IsFalse(migratedSettings.ClickStartsSeries);
+        Assert.IsTrue(migratedSettings.AutoHideCompanionAfterSeries);
         Assert.AreEqual("en", migratedSettings.UiLanguage);
     }
 

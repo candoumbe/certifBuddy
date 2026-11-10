@@ -159,8 +159,8 @@ public sealed class UiTextTests
         Assert.AreEqual("Companion", UiText.Get("SettingsCompanionTab", "en"));
         Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "fr"));
         Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "en"));
-        Assert.AreEqual("Poser une question maintenant", UiText.Get("PresentReview", "fr"));
-        Assert.AreEqual("Ask a question now", UiText.Get("PresentReview", "en"));
+        Assert.AreEqual("Démarrer une révision maintenant", UiText.Get("PresentReview", "fr"));
+        Assert.AreEqual("Start a review now", UiText.Get("PresentReview", "en"));
         Assert.AreEqual(
             "Délai de report des invitations (minutes)",
             UiText.Get("ReviewSnoozeMinutes", "fr"));
