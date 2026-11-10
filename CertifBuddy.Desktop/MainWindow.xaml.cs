@@ -55,6 +55,7 @@ public partial class MainWindow : Window
         _autoHideCompanionAfterSeries = settings.AutoHideCompanionAfterSeries;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
+        SetInitialWindowBounds(SystemParameters.WorkArea);
         InitializeStatisticsFilters();
         UpdateNavigation(_currentPage);
         _companionWindow = new CompanionWindow(
@@ -95,6 +96,19 @@ public partial class MainWindow : Window
         _teamsTimer.Start();
     }
 
+    internal void SetInitialWindowBounds(Rect workArea)
+    {
+        var width = Math.Min(1000, workArea.Width * 0.9);
+        var height = Math.Min(760, workArea.Height * 0.9);
+        MinWidth = Math.Min(900, width);
+        MinHeight = Math.Min(600, height);
+        Width = width;
+        Height = height;
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = workArea.Left + (workArea.Width - width) / 2;
+        Top = workArea.Top + (workArea.Height - height) / 2;
+    }
+
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
         _isClosed = true;
@@ -121,7 +135,15 @@ public partial class MainWindow : Window
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
-        HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(CloseToTrayHook);
+        var source = HwndSource.FromHwnd(new WindowInteropHelper(this).Handle);
+        source?.AddHook(CloseToTrayHook);
+        if (source?.CompositionTarget is { } target
+            && ScreenMonitors.GetDeviceWorkAreaUnderCursor() is { } area)
+        {
+            SetInitialWindowBounds(Rect.Transform(
+                new Rect(area.Left, area.Top, area.Right - area.Left, area.Bottom - area.Top),
+                target.TransformFromDevice));
+        }
     }
 
     // The title-bar close button, Alt+F4 and the taskbar "Close window" command all go through

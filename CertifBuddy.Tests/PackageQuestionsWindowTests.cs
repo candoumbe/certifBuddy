@@ -17,6 +17,59 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 {
     [STATestMethod]
+    public void MainWindow_InitialSizeFitsAvailableScreen()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MainWindow? window = null;
+        try
+        {
+            window = new MainWindow(new AssistantSession(), Store, () => false);
+            foreach (var (workArea, expectedWidth, expectedHeight) in new[]
+            {
+                (new Rect(0, 0, 1920, 1040), 1000.0, 760.0),
+                (new Rect(0, 0, 1366, 728), 1000.0, 655.2),
+                (new Rect(0, 0, 1024, 560), 921.6, 504.0),
+                (new Rect(-800, 40, 800, 480), 720.0, 432.0)
+            })
+            {
+                window.SetInitialWindowBounds(workArea);
+                Assert.AreEqual(expectedWidth, window.Width, 0.01);
+                Assert.AreEqual(expectedHeight, window.Height, 0.01);
+                Assert.IsLessThanOrEqualTo(window.Width, window.MinWidth);
+                Assert.IsLessThanOrEqualTo(window.Height, window.MinHeight);
+                Assert.AreEqual(workArea.Left + (workArea.Width - window.Width) / 2, window.Left, 0.01);
+                Assert.AreEqual(workArea.Top + (workArea.Height - window.Height) / 2, window.Top, 0.01);
+            }
+
+            window.Show();
+            window.UpdateLayout();
+            var screen = ScreenMonitors.GetAll(window).Single(monitor =>
+                window.Left >= monitor.WorkArea.Left - 1
+                && window.Top >= monitor.WorkArea.Top - 1
+                && window.Left + window.ActualWidth <= monitor.WorkArea.Right + 1
+                && window.Top + window.ActualHeight <= monitor.WorkArea.Bottom + 1).WorkArea;
+            Assert.IsGreaterThanOrEqualTo(screen.Left - 1, window.Left);
+            Assert.IsGreaterThanOrEqualTo(screen.Top - 1, window.Top);
+            Assert.IsLessThanOrEqualTo(screen.Right + 1, window.Left + window.ActualWidth);
+            Assert.IsLessThanOrEqualTo(screen.Bottom + 1, window.Top + window.ActualHeight);
+            Assert.IsTrue(double.IsPositiveInfinity(window.MaxHeight));
+        }
+        finally
+        {
+            window?.Close();
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
     public void ManageQuestionsAndReviewPrompt_SelectionPersistsAndShowsPackageOrigin()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };

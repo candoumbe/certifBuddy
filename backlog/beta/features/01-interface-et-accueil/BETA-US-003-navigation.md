@@ -22,6 +22,9 @@ respectives ; cette US ne réécrit pas les services métier.
 - [x] La navigation fonctionne au clavier et ne dépend pas uniquement de la couleur.
 - [x] Changer de page ne désactive pas les révisions, ne remet pas les réglages à zéro et ne crée aucune sollicitation.
 - [x] Les commandes alpha restent accessibles jusqu’au raccord de leurs nouveaux écrans.
+- [x] La fenêtre principale s’ouvre centrée, avec une taille plafonnée à 1000 × 760 unités WPF
+  et à 90 % de la zone de travail de l’écran du curseur (barre des tâches exclue). Ses dimensions
+  minimales s’adaptent aux petits écrans ; le redimensionnement et l’agrandissement restent libres.
 
 ## Checklist de réalisation et vérification
 
