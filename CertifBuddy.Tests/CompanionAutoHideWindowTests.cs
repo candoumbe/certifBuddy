@@ -9,7 +9,7 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests
 {
     [STATestMethod]
-    public void Assistant_AutoHidesCompanionAfterFinalSeriesQuestion_WhenEnabled()
+    public void CompanionReviewFlow_ShowsScheduledInvitationAndHonorsReviewPreferences()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
@@ -27,51 +27,98 @@ public sealed partial class PackageQuestionsWindowTests
         MainWindow? window = null;
         try
         {
-            var packageData = CreatePackageData(1);
+            var packageData = CreatePackageData(3);
             Store.CreatePackage(packageData.Package, packageData.Cards, packageData.Package.CreatedAt);
             Store.SaveSettings(originalSettings with
             {
                 ActivePackageId = packageData.Package.Id,
                 ReviewPackageIds = null,
-                AssistantEnabled = false,
-                QuestionsPerSeries = 1,
+                AssistantEnabled = true,
+                QuestionsPerSeries = 2,
+                IntervalSeconds = 60,
                 UseFixedSchedule = false,
                 PauseDuringTeamsMeetings = false,
-                AutoHideCompanionAfterSeries = false
+                AutoHideCompanionAfterSeries = false,
+                ClickStartsSeries = false
             });
 
-            var companions = Application.Current.Windows.OfType<CompanionWindow>().ToHashSet();
-            var session = new AssistantSession(questionsPerSeries: 1);
+            var clock = new CompanionTestClock(DateTimeOffset.UtcNow);
+            var session = new AssistantSession(
+                initiallyActive: true,
+                interval: TimeSpan.FromMinutes(1),
+                timeProvider: clock,
+                questionsPerSeries: 2);
+            clock.Advance(TimeSpan.FromMinutes(1));
+            var previousCompanions = Application.Current.Windows.OfType<CompanionWindow>().ToHashSet();
             window = new MainWindow(session, Store, () => false);
             window.Show();
             var companion = Application.Current.Windows.OfType<CompanionWindow>()
-                .Single(candidate => !companions.Contains(candidate));
+                .Single(candidate => !previousCompanions.Contains(candidate));
             PumpUntil(() => companion.IsVisible);
+
+            ReviewInvitationWindow? invitation = null;
+            PumpUntil(() =>
+            {
+                invitation = Application.Current.Windows.OfType<ReviewInvitationWindow>()
+                    .SingleOrDefault(candidate => candidate.IsVisible);
+                return invitation is not null;
+            });
+            Assert.AreEqual(UiText.Get("ReviewInvitation", "fr"),
+                Control<TextBlock>(invitation!, "InvitationText").Text);
+            Assert.IsTrue(companion.IsVisible);
+
+            Control<Button>(invitation!, "ShowButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var firstPrompt = GetVisiblePrompt();
+            CompleteReview(firstPrompt);
+            PumpUntil(() => !firstPrompt.IsVisible);
+
+            ReviewPromptWindow? secondPrompt = null;
+            PumpUntil(() =>
+            {
+                secondPrompt = Application.Current.Windows.OfType<ReviewPromptWindow>()
+                    .SingleOrDefault(candidate =>
+                        !candidate.IsPreview && candidate.IsVisible && !ReferenceEquals(candidate, firstPrompt));
+                return secondPrompt is not null && secondPrompt.HasReviewEvent;
+            });
+            Assert.IsTrue(companion.IsVisible, "The companion stays visible between questions.");
+            CompleteReview(secondPrompt!);
+            PumpUntil(() => !session.IsSeriesActive && companion.IsVisible);
 
             Control<Button>(window, "NavigationSettingsButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<RadioButton>(window, "SettingsReviewsTab").IsChecked = true;
+            var oneQuestionOption = Control<RadioButton>(window, "ManualQuestionRadioButton");
+            var oneSeriesOption = Control<RadioButton>(window, "ManualSeriesRadioButton");
+            Assert.IsTrue(oneQuestionOption.IsChecked);
+            Assert.IsFalse(oneSeriesOption.IsChecked);
+            Assert.IsTrue(Control<ToggleButton>(window, "StayCompanionVisibleToggle").IsChecked);
+            oneSeriesOption.IsChecked = true;
+            Assert.IsTrue(Store.GetSettings().ClickStartsSeries);
             Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
-            var autoHideOption = Control<ToggleButton>(window, "AutoHideCompanionAfterSeriesToggle");
-            Assert.IsFalse(autoHideOption.IsChecked,
-                "The option must be disabled until the user enables it.");
-            autoHideOption.IsChecked = true;
+            Control<ToggleButton>(window, "StayCompanionVisibleToggle").IsChecked = false;
             Assert.IsTrue(Store.GetSettings().AutoHideCompanionAfterSeries);
             Control<Button>(window, "NavigationHomeButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
-            var startButton = Control<Button>(window, "StartButton");
-            Assert.IsTrue(startButton.IsEnabled);
-            startButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            var prompt = Application.Current.Windows.OfType<ReviewPromptWindow>().Single();
+            var nextPresentationAt = session.NextPresentationAt;
+            Control<Button>(window, "PresentReviewButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.IsTrue(session.IsSeriesActive);
-            PumpUntil(() => prompt.HasReviewEvent);
-            Control<Button>(prompt, "RevealAnswerButton")
-                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Control<Button>(prompt, "GoodButton")
-                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(2L, session.SeriesTarget);
+            Assert.AreEqual(nextPresentationAt, session.NextPresentationAt);
 
-            PumpUntil(() => !prompt.IsVisible && !companion.IsVisible);
-            Assert.AreEqual(ReviewOutcome.Good, prompt.RecordedOutcome);
+            var manualPrompt = GetVisiblePrompt();
+            CompleteReview(manualPrompt);
+            PumpUntil(() => !manualPrompt.IsVisible);
+            if (session.IsSeriesActive)
+            {
+                var nextManualPrompt = GetVisiblePrompt();
+                CompleteReview(nextManualPrompt);
+                PumpUntil(() => !nextManualPrompt.IsVisible);
+            }
+
+            PumpUntil(() => !companion.IsVisible);
             Assert.IsFalse(session.IsSeriesActive);
         }
         finally
@@ -81,6 +128,35 @@ public sealed partial class PackageQuestionsWindowTests
             UiResources.SetLanguage(previousLanguage);
             application.Shutdown();
         }
+
+        ReviewPromptWindow GetVisiblePrompt()
+        {
+            ReviewPromptWindow? prompt = null;
+            PumpUntil(() =>
+            {
+                prompt = Application.Current.Windows.OfType<ReviewPromptWindow>()
+                    .SingleOrDefault(candidate => !candidate.IsPreview && candidate.IsVisible);
+                return prompt is not null && prompt.HasReviewEvent;
+            });
+            return prompt!;
+        }
+
+        void CompleteReview(ReviewPromptWindow prompt)
+        {
+            PumpUntil(() => prompt.HasReviewEvent);
+            Control<Button>(prompt, "RevealAnswerButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<Button>(prompt, "GoodButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
     }
 
+    private sealed class CompanionTestClock(DateTimeOffset now) : TimeProvider
+    {
+        private DateTimeOffset _now = now;
+
+        public override DateTimeOffset GetUtcNow() => _now;
+
+        public void Advance(TimeSpan amount) => _now += amount;
+    }
 }

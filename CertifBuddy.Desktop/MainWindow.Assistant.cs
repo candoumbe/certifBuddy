@@ -38,8 +38,13 @@ public partial class MainWindow
 
     private void PresentReview_Click(object sender, RoutedEventArgs e)
     {
-        PresentNextReviewCard(manual: true);
+        PresentManualReview();
     }
+
+    private void PresentManualReview() =>
+        PresentNextReviewCard(
+            manual: !_clickStartsSeries,
+            manualSeries: _clickStartsSeries);
 
     private void UpdateAssistantState(bool isActive)
     {
@@ -92,9 +97,14 @@ public partial class MainWindow
         }
 
         RefreshAssistantControls();
-        if (!_companionDisplayStateMachine.IsHidden)
+        if (_assistantSession.IsSeriesActive)
         {
             DismissScheduledReviewInvitation();
+            if (_companionDisplayStateMachine.IsHidden)
+            {
+                _companionDisplayStateMachine.Show();
+            }
+
             if (_assistantSession.CanPresent)
             {
                 PresentNextReviewCard(showNoCardMessage: false);

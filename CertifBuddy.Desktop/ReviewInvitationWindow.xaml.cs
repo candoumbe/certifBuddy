@@ -5,7 +5,7 @@ namespace CertifBuddy.Desktop;
 
 public partial class ReviewInvitationWindow : Window
 {
-    private const double NotificationMargin = 12;
+    private const double CompanionGap = 12;
 
     public ReviewInvitationWindow(int snoozeMinutes, string snoozeButtonText)
     {
@@ -17,22 +17,17 @@ public partial class ReviewInvitationWindow : Window
 
     public event EventHandler? ShowRequested;
     public event EventHandler? Snoozed;
-    public event EventHandler? PauseRequested;
     public int SnoozeMinutes { get; }
 
-    /// <summary>
-    /// Places the invitation in the bottom-right corner of the primary work area, at the level of
-    /// the notification area icon, like Windows notifications: the companion is hidden at that time.
-    /// </summary>
-    public void PlaceNearNotificationArea()
+    public void PlaceNextTo(ScreenRect companionBounds, ScreenRect workArea)
     {
-        var workArea = SystemParameters.WorkArea;
-        var topLeft = CompanionLayout.PlaceNotification(
-            new ScreenRect(workArea.Left, workArea.Top, workArea.Width, workArea.Height),
+        var placement = CompanionLayout.PlaceBubble(
+            workArea,
+            companionBounds,
             new ScreenSize(Width, Height),
-            NotificationMargin);
-        Left = topLeft.X;
-        Top = topLeft.Y;
+            CompanionGap);
+        Left = placement.Bounds.Left;
+        Top = placement.Bounds.Top;
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e)
@@ -52,9 +47,4 @@ public partial class ReviewInvitationWindow : Window
         Snoozed?.Invoke(this, EventArgs.Empty);
     }
 
-    private void PauseButton_Click(object sender, RoutedEventArgs e)
-    {
-        PauseButton.IsEnabled = false;
-        PauseRequested?.Invoke(this, EventArgs.Empty);
-    }
 }

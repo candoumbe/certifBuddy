@@ -5,7 +5,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource ReviewInvitation}"
         Width="440"
-        Height="112"
+        Height="96"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -26,14 +26,13 @@
                     Background="{StaticResource MagellanAzureGradientBrush}"
                     CornerRadius="7,0,0,7" />
         <StackPanel Margin="18,12,14,12" VerticalAlignment="Center">
-            <TextBlock Text="{DynamicResource ReviewInvitation}"
+            <TextBlock x:Name="InvitationText"
+                       Text="{DynamicResource ReviewInvitation}"
                        Style="{StaticResource SectionHeadingTextStyle}"
                        FontSize="16"
                        TextWrapping="Wrap" />
             <Grid Margin="0,10,0,0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="8" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="8" />
                     <ColumnDefinition Width="*" />
@@ -48,12 +47,6 @@
                         Padding="8,0"
                         Style="{StaticResource SecondarySmallButtonStyle}"
                         Click="SnoozeButton_Click" />
-                <Button x:Name="PauseButton"
-                        Grid.Column="4"
-                        Padding="8,0"
-                        Style="{StaticResource SecondarySmallButtonStyle}"
-                        Content="{DynamicResource PauseAssistant}"
-                        Click="PauseButton_Click" />
             </Grid>
         </StackPanel>
         </Grid>
