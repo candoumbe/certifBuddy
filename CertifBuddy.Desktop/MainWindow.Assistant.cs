@@ -223,12 +223,13 @@ public partial class MainWindow
         };
         NextSeriesStatus.Text = GetNextSeriesStatus(hasUsablePackage);
         HomeReviewSummary.Text = _reviewScheduleSummary;
-        _nextQuestionCountdown = hasUsablePackage && _assistantSession.IsActive
+        _nextQuestionCountdown = GetReviewInvitationSnoozeCountdown()
+            ?? (hasUsablePackage && _assistantSession.IsActive
                 && _activePromptWindow is not { IsClosing: false }
-                ? _assistantSession.CanPresent
-                    ? Text("NextSeriesQuestionAvailable")
-                    : GetNextQuestionCountdown()
-                : null;
+                    ? _assistantSession.CanPresent
+                        ? Text("NextSeriesQuestionAvailable")
+                        : GetNextQuestionCountdown()
+                    : null);
         _companionWindow.SetNextQuestionCountdown(_nextQuestionCountdown);
         HomePackageHint.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
         _companionWindow.IsAssistantActive = _assistantSession.IsActive;
@@ -316,12 +317,35 @@ public partial class MainWindow
 
     private string GetNextQuestionCountdown()
     {
-        var remaining = _assistantSession.TimeUntilNextPresentation;
+        var countdown = FormatCountdown(_assistantSession.TimeUntilNextPresentation);
+        return UiText.Format("NextQuestionScheduled", _uiLanguage, countdown);
+    }
+
+    private static string FormatCountdown(TimeSpan remaining)
+    {
         var totalSeconds = Math.Max(0L, (long)Math.Ceiling(remaining.TotalSeconds));
         var hours = totalSeconds / 3600;
         var minutes = totalSeconds / 60 % 60;
         var seconds = totalSeconds % 60;
-        var countdown = $"{hours:00}:{minutes:00}:{seconds:00}";
-        return UiText.Format("NextQuestionScheduled", _uiLanguage, countdown);
+        return $"{hours:00}:{minutes:00}:{seconds:00}";
+    }
+
+    private string? GetReviewInvitationSnoozeCountdown()
+    {
+        if (_reviewInvitationSnoozedUntil is not { } snoozedUntil)
+        {
+            return null;
+        }
+
+        var totalSeconds = Math.Max(
+            0L,
+            (long)Math.Ceiling((snoozedUntil - DateTimeOffset.UtcNow).TotalSeconds));
+        if (totalSeconds == 0)
+        {
+            return null;
+        }
+
+        var countdown = FormatCountdown(TimeSpan.FromSeconds(totalSeconds));
+        return UiText.Format("SnoozedReviewRemaining", _uiLanguage, countdown);
     }
 }

@@ -96,6 +96,17 @@ public partial class MainWindow
 
     private void CompanionWindow_ClickRequested()
     {
+        if (_reviewInvitationSnoozedUntil is { } snoozedUntil
+            && DateTimeOffset.UtcNow < snoozedUntil)
+        {
+            if (HasEligibleScheduledReviewCard())
+            {
+                _companionDisplayStateMachine.TryShowInvitation();
+            }
+
+            return;
+        }
+
         if (_companionDisplayStateMachine.State == CompanionDisplayState.Invitation)
         {
             ShowReviewInvitationWindow();

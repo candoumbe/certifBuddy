@@ -66,6 +66,51 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(UiText.Get("ReviewInvitation", "fr"),
                 Control<TextBlock>(invitation!, "InvitationText").Text);
             Assert.IsTrue(companion.IsVisible);
+            invitation!.UpdateLayout();
+            var startSeriesButton = Control<Button>(invitation, "ShowButton");
+            var snoozeButton = Control<Button>(invitation, "SnoozeButton");
+            Assert.AreEqual(320, invitation.Width);
+            Assert.AreEqual(136, invitation.Height);
+            Assert.AreSame(
+                invitation.FindResource("ReviewRevealButtonStyle"),
+                startSeriesButton.Style);
+            Assert.AreEqual(180, startSeriesButton.ActualWidth);
+            Assert.AreEqual(180, snoozeButton.ActualWidth);
+            Assert.IsLessThan(
+                snoozeButton.TranslatePoint(new Point(), invitation).Y,
+                startSeriesButton.TranslatePoint(new Point(), invitation).Y);
+            Assert.AreEqual(
+                startSeriesButton.TranslatePoint(new Point(), invitation).X,
+                snoozeButton.TranslatePoint(new Point(), invitation).X,
+                0.5);
+
+            Control<Button>(invitation!, "SnoozeButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            PumpUntil(() =>
+            {
+                var countdown = Control<MenuItem>(companion, "NextQuestionCountdown");
+                return countdown.Visibility == Visibility.Visible
+                    && countdown.Header?.ToString() is { } text
+                    && text.StartsWith("Invitation reportée : encore ", StringComparison.Ordinal);
+            });
+            var contextMenu = Control<ContextMenu>(companion, "CompanionContextMenu");
+            contextMenu.IsOpen = true;
+            StringAssert.StartsWith(
+                Control<MenuItem>(companion, "NextQuestionCountdown").Header?.ToString(),
+                "Invitation reportée : encore ");
+            contextMenu.IsOpen = false;
+            typeof(MainWindow).GetMethod(
+                "CompanionWindow_ClickRequested",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .Invoke(window, null);
+            PumpUntil(() =>
+            {
+                invitation = Application.Current.Windows.OfType<ReviewInvitationWindow>()
+                    .SingleOrDefault(candidate => candidate.IsVisible);
+                return invitation is not null;
+            });
+            Assert.IsFalse(Application.Current.Windows.OfType<ReviewPromptWindow>()
+                .Any(candidate => !candidate.IsPreview && candidate.IsVisible));
 
             Control<Button>(invitation!, "ShowButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

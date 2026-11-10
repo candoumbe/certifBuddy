@@ -4,8 +4,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource ReviewInvitation}"
-        Width="440"
-        Height="96"
+        Width="320"
+        Height="136"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -31,19 +31,22 @@
                        Style="{StaticResource SectionHeadingTextStyle}"
                        FontSize="16"
                        TextWrapping="Wrap" />
-            <Grid Margin="0,10,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="8" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <Grid Margin="0,10,0,0"
+                  HorizontalAlignment="Right">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
                 <Button x:Name="ShowButton"
+                        Width="180"
                         Padding="8,0"
-                        Style="{StaticResource SecondarySmallButtonStyle}"
+                        Style="{StaticResource ReviewRevealButtonStyle}"
                         Content="{DynamicResource ShowReviewInvitation}"
                         Click="ShowButton_Click" />
                 <Button x:Name="SnoozeButton"
-                        Grid.Column="2"
+                        Grid.Row="1"
+                        Width="180"
+                        Margin="0,6,0,0"
                         Padding="8,0"
                         Style="{StaticResource SecondarySmallButtonStyle}"
                         Click="SnoozeButton_Click" />

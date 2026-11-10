@@ -234,6 +234,7 @@ public partial class MainWindow
             return;
         }
 
+        _reviewInvitationSnoozedUntil = null;
         DismissScheduledReviewInvitation();
         if (HasEligibleScheduledReviewCard())
         {

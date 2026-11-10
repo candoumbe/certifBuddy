@@ -71,6 +71,12 @@ public sealed class UiTextTests
         Assert.AreEqual(
             "Next question in 00:00:05.",
             UiText.Format("NextQuestionScheduled", "en", "00:00:05"));
+        Assert.AreEqual(
+            "Invitation reportée : encore 00:00:05.",
+            UiText.Format("SnoozedReviewRemaining", "fr", "00:00:05"));
+        Assert.AreEqual(
+            "Review invitation snoozed: 00:00:05 remaining.",
+            UiText.Format("SnoozedReviewRemaining", "en", "00:00:05"));
     }
 
     [TestMethod]

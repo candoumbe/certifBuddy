@@ -795,14 +795,26 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 new ScreenRect(0, 0, 1000, 800));
             invitation.Show();
             invitation.UpdateLayout();
-            Assert.AreEqual(412, invitation.Left, 0.5);
-            Assert.AreEqual(302, invitation.Top, 0.5);
+            Assert.AreEqual(320, invitation.Width);
+            Assert.AreEqual(136, invitation.Height);
             var buttons = VisualDescendants(invitation).OfType<Button>().ToArray();
             Assert.HasCount(2, buttons);
             CollectionAssert.AreEqual(
                 new[] { "ShowButton", "SnoozeButton" },
                 buttons.Select(button => button.Name).ToArray());
-            Assert.AreSame(buttons[0].Style, buttons[1].Style);
+            var showButton = Control<Button>(invitation, "ShowButton");
+            var snoozeButton = Control<Button>(invitation, "SnoozeButton");
+            Assert.AreSame(Application.Current.FindResource("ReviewRevealButtonStyle"), showButton.Style);
+            Assert.AreSame(Application.Current.FindResource("SecondarySmallButtonStyle"), snoozeButton.Style);
+            Assert.AreEqual(180, showButton.ActualWidth);
+            Assert.AreEqual(180, snoozeButton.ActualWidth);
+            Assert.IsLessThan(
+                snoozeButton.TranslatePoint(new Point(), invitation).Y,
+                showButton.TranslatePoint(new Point(), invitation).Y);
+            Assert.AreEqual(
+                showButton.TranslatePoint(new Point(), invitation).X,
+                snoozeButton.TranslatePoint(new Point(), invitation).X,
+                0.5);
             Assert.IsFalse(
                 VisualDescendants(invitation).OfType<TextBlock>()
                     .Any(textBlock => textBlock.Text is "Choisissez une action." or "Choose an action."),
