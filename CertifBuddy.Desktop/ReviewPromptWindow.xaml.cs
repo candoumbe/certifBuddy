@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
@@ -24,6 +25,7 @@ public partial class ReviewPromptWindow : Window
     private ScreenRect? _workArea;
     private int _sizePercent = 100;
     private bool _isPreview;
+    private double? _pendingQuestionScrollOffset;
 
     public ReviewPromptWindow(CardRecord card, LocalStore localStore, string? packageName = null)
     {
@@ -436,8 +438,28 @@ public partial class ReviewPromptWindow : Window
         QuestionScrollViewer.MaxHeight = Math.Max(0, Math.Min(360, availableHeight));
     }
 
+    private void QuestionScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (e.Delta is <= -Mouse.MouseWheelDeltaForOneLine or >= Mouse.MouseWheelDeltaForOneLine or 0)
+        {
+            return;
+        }
+
+        // WPF scrolls 48 DIPs per event, ignoring the magnitude of precision touchpad deltas.
+        const double wheelStep = 48;
+        var offset = _pendingQuestionScrollOffset ?? QuestionScrollViewer.VerticalOffset;
+        var target = Math.Clamp(
+            offset - e.Delta * wheelStep / Mouse.MouseWheelDeltaForOneLine,
+            0,
+            QuestionScrollViewer.ScrollableHeight);
+        _pendingQuestionScrollOffset = target;
+        QuestionScrollViewer.ScrollToVerticalOffset(target);
+        e.Handled = true;
+    }
+
     private void QuestionScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
     {
+        _pendingQuestionScrollOffset = null;
         UpdateQuestionScrollIndicator();
     }
 

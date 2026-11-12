@@ -141,6 +141,8 @@ calendrier individuel de répétition espacée.
   le prochain affichage, même si d’autres cartes sont dues. Ne pas répéter immédiatement la dernière carte s’il existe
   une autre carte admissible.
 - La question est affichée d’abord ; la réponse reste cachée jusqu’à l’action « Révéler la réponse ».
+- Dans la bulle, les petits mouvements de défilement du pavé tactile sont proportionnels à leur amplitude,
+  y compris à une taille de bulle de 150 %. Les crans de molette classiques gardent le comportement natif WPF.
 - L’échelle de réponse est « À revoir », « Difficile », « Correct » et « Facile ». L’autoévaluation recalcule
   l’échéance ; « Passer » enregistre uniquement un passage et ne modifie pas l’échéance.
   `[Validated — choix du porteur]`

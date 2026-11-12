@@ -83,6 +83,7 @@
                     <ScrollViewer x:Name="QuestionScrollViewer"
                                   MaxHeight="360"
                                   VerticalScrollBarVisibility="Auto"
+                                  PreviewMouseWheel="QuestionScrollViewer_PreviewMouseWheel"
                                   ScrollChanged="QuestionScrollViewer_ScrollChanged"
                                   SizeChanged="QuestionScrollViewer_SizeChanged">
                         <StackPanel>
