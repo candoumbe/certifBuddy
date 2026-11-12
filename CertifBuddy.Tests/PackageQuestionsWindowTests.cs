@@ -843,20 +843,63 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         var invitation = new ReviewInvitationWindow(5, "Reporter 5 min");
         try
         {
-            invitation.PlaceNearNotificationArea();
+            invitation.PlaceNextTo(
+                new ScreenRect(300, 300, 100, 100),
+                new ScreenRect(0, 0, 1000, 800));
             invitation.Show();
             invitation.UpdateLayout();
-            var workArea = SystemParameters.WorkArea;
-            Assert.AreEqual(workArea.Right - 12 - invitation.Width, invitation.Left, 0.5,
-                "The invitation must appear at the level of the notification area.");
-            Assert.AreEqual(workArea.Bottom - 12 - invitation.Height, invitation.Top, 0.5);
+            Assert.AreEqual(452, invitation.Width);
+            Assert.AreEqual(SizeToContent.Height, invitation.SizeToContent);
+            var content = Control<StackPanel>(invitation, "InvitationContent");
+            Assert.AreEqual(content.ActualHeight + 26, invitation.ActualHeight, 1.5);
+            var tailLeft = Control<System.Windows.Shapes.Path>(invitation, "TailLeft");
+            var tailRight = Control<System.Windows.Shapes.Path>(invitation, "TailRight");
+            Assert.AreEqual(Visibility.Visible, tailLeft.Visibility);
+            Assert.AreEqual(Visibility.Collapsed, tailRight.Visibility);
+            foreach (var companion in new[]
+            {
+                new ScreenRect(850, 300, 100, 100),
+                new ScreenRect(0, 0, 100, 100),
+                new ScreenRect(850, 700, 100, 100)
+            })
+            {
+                invitation.PlaceNextTo(companion, new ScreenRect(0, 0, 1000, 800));
+                invitation.UpdateLayout();
+                var tail = tailLeft.Visibility == Visibility.Visible ? tailLeft : tailRight;
+                var center = tail.TranslatePoint(new Point(0, tail.ActualHeight / 2), invitation);
+                Assert.AreEqual(companion.Top + companion.Height / 2, invitation.Top + center.Y, 1);
+                Assert.AreEqual(
+                    companion.Left == 0 ? Visibility.Visible : Visibility.Collapsed,
+                    tailLeft.Visibility);
+            }
             var buttons = VisualDescendants(invitation).OfType<Button>().ToArray();
-            Assert.HasCount(3, buttons);
+            Assert.HasCount(2, buttons);
             CollectionAssert.AreEqual(
-                new[] { "ShowButton", "SnoozeButton", "PauseButton" },
+                new[] { "ShowButton", "SnoozeButton" },
                 buttons.Select(button => button.Name).ToArray());
-            Assert.AreSame(buttons[0].Style, buttons[1].Style);
-            Assert.AreSame(buttons[1].Style, buttons[2].Style);
+            var showButton = Control<Button>(invitation, "ShowButton");
+            var snoozeButton = Control<Button>(invitation, "SnoozeButton");
+            Assert.AreSame(Application.Current.FindResource("ReviewRevealButtonStyle"), showButton.Style);
+            Assert.AreSame(Application.Current.FindResource("SecondarySmallButtonStyle"), snoozeButton.Style);
+            Assert.AreEqual(120, snoozeButton.MinWidth);
+            Assert.AreEqual(showButton.ActualWidth, snoozeButton.ActualWidth * 2, 1);
+            var invitationText = Control<TextBlock>(invitation, "InvitationText");
+            var actions = Control<Grid>(invitation, "ReviewInvitationActions");
+            Assert.AreEqual(actions.ActualWidth, invitationText.ActualWidth, 0.5);
+            Assert.AreEqual(
+                showButton.TranslatePoint(new Point(), invitation).Y,
+                snoozeButton.TranslatePoint(new Point(), invitation).Y,
+                0.5);
+            Assert.IsGreaterThan(
+                showButton.TranslatePoint(new Point(), invitation).X,
+                snoozeButton.TranslatePoint(new Point(), invitation).X);
+            var originalHeight = invitation.ActualHeight;
+            invitationText.Text = new string('A', 100);
+            invitation.UpdateLayout();
+            Assert.AreEqual(TextWrapping.Wrap, invitationText.TextWrapping);
+            Assert.IsGreaterThan(20, invitationText.ActualHeight);
+            Assert.IsGreaterThan(originalHeight, invitation.ActualHeight);
+            Assert.AreEqual(content.ActualHeight + 26, invitation.ActualHeight, 1.5);
             Assert.IsFalse(
                 VisualDescendants(invitation).OfType<TextBlock>()
                     .Any(textBlock => textBlock.Text is "Choisissez une action." or "Choose an action."),
@@ -864,15 +907,11 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             Assert.AreEqual(UiText.Get("ShowReviewInvitation", "fr"),
                 Control<Button>(invitation, "ShowButton").Content);
             Assert.AreEqual("Reporter 5 min", Control<Button>(invitation, "SnoozeButton").Content);
-            Assert.AreEqual(UiText.Get("PauseAssistant", "fr"),
-                Control<Button>(invitation, "PauseButton").Content);
 
             var showRequested = false;
             var snoozed = false;
-            var pauseRequested = false;
             invitation.ShowRequested += (_, _) => showRequested = true;
             invitation.Snoozed += (_, _) => snoozed = true;
-            invitation.PauseRequested += (_, _) => pauseRequested = true;
             foreach (var button in buttons)
             {
                 button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -880,7 +919,6 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 
             Assert.IsTrue(showRequested);
             Assert.IsTrue(snoozed);
-            Assert.IsTrue(pauseRequested);
             Assert.AreEqual(5, invitation.SnoozeMinutes);
         }
         finally

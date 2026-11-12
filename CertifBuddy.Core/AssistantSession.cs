@@ -23,6 +23,7 @@ public sealed class AssistantSession
     private bool _isPresentationInProgress;
     private bool _isSeriesActive;
     private bool _isManualPresentation;
+    private bool _isManualSeries;
     private bool _useFixedSchedule;
     private DailyReviewSlot[] _dailySlots = [];
     private long _nextSlotQuestions;
@@ -166,6 +167,36 @@ public sealed class AssistantSession
         return true;
     }
 
+    public bool TryBeginManualSeriesPresentation(bool hasEligibleCard)
+    {
+        if (!hasEligibleCard || !CanPresentManually)
+        {
+            return false;
+        }
+
+        if (_useFixedSchedule)
+        {
+            _ = CanPresent;
+            _seriesTarget = _nextSlotQuestions;
+            (_nextPresentationAt, _nextSlotQuestions) = DailyReviewSchedule.Next(
+                _dailySlots,
+                _nextPresentationAt,
+                _timeProvider.LocalTimeZone);
+        }
+        else
+        {
+            _seriesTarget = _questionsPerSeries;
+        }
+
+        _isSeriesActive = true;
+        _isManualSeries = true;
+        _questionsPresentedInSeries = 0;
+        _isPresentationInProgress = true;
+        _isManualPresentation = true;
+        _hasStarted = true;
+        return true;
+    }
+
     public void CompletePresentation() => CompletePresentation(hasMoreEligibleCards: false);
 
     public void CompletePresentation(ReviewOutcome outcome, bool hasMoreEligibleCards)
@@ -195,12 +226,13 @@ public sealed class AssistantSession
         }
 
         _hasStarted = true;
-        if (_isManualPresentation)
+        if (_isManualPresentation && !_isManualSeries)
         {
             _isManualPresentation = false;
             return;
         }
 
+        _isManualPresentation = false;
         if (!_isSeriesActive)
         {
             ScheduleNext();
@@ -210,11 +242,20 @@ public sealed class AssistantSession
         _questionsPresentedInSeries++;
         if (!hasMoreEligibleCards || _questionsPresentedInSeries >= _seriesTarget)
         {
+            var resetManualInterval = _isManualSeries && !_useFixedSchedule;
             EndSeries();
+            if (resetManualInterval)
+            {
+                ScheduleNext();
+            }
+
             return;
         }
 
-        _nextPresentationAt = _timeProvider.GetUtcNow();
+        if (!_isManualSeries)
+        {
+            _nextPresentationAt = _timeProvider.GetUtcNow();
+        }
     }
 
     public void EndSeries()
@@ -224,9 +265,13 @@ public sealed class AssistantSession
             return;
         }
 
+        var isManualSeries = _isManualSeries;
         ResetSeries();
         _hasStarted = true;
-        ScheduleNext();
+        if (!isManualSeries)
+        {
+            ScheduleNext();
+        }
     }
 
     public void SetInterval(TimeSpan interval)
@@ -299,6 +344,7 @@ public sealed class AssistantSession
     private void ResetSeries()
     {
         _isSeriesActive = false;
+        _isManualSeries = false;
         _seriesTarget = 0;
         _questionsPresentedInSeries = 0;
     }

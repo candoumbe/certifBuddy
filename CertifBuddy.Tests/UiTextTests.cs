@@ -71,6 +71,12 @@ public sealed class UiTextTests
         Assert.AreEqual(
             "Next question in 00:00:05.",
             UiText.Format("NextQuestionScheduled", "en", "00:00:05"));
+        Assert.AreEqual(
+            "Invitation reportée : encore 00:00:05.",
+            UiText.Format("SnoozedReviewRemaining", "fr", "00:00:05"));
+        Assert.AreEqual(
+            "Review invitation snoozed: 00:00:05 remaining.",
+            UiText.Format("SnoozedReviewRemaining", "en", "00:00:05"));
     }
 
     [TestMethod]
@@ -159,8 +165,8 @@ public sealed class UiTextTests
         Assert.AreEqual("Companion", UiText.Get("SettingsCompanionTab", "en"));
         Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "fr"));
         Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "en"));
-        Assert.AreEqual("Poser une question maintenant", UiText.Get("PresentReview", "fr"));
-        Assert.AreEqual("Ask a question now", UiText.Get("PresentReview", "en"));
+        Assert.AreEqual("Démarrer une révision maintenant", UiText.Get("PresentReview", "fr"));
+        Assert.AreEqual("Start a review now", UiText.Get("PresentReview", "en"));
         Assert.AreEqual(
             "Délai de report des invitations (minutes)",
             UiText.Get("ReviewSnoozeMinutes", "fr"));

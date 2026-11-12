@@ -47,7 +47,7 @@ public sealed class CompanionDisplayStateMachine
 
     public bool TryShowInvitation()
     {
-        if (!IsHidden || IsPaused || IsQuestionDisplayed)
+        if (IsPaused || IsQuestionDisplayed)
         {
             return false;
         }
@@ -57,6 +57,7 @@ public sealed class CompanionDisplayStateMachine
             return true;
         }
 
+        IsHidden = false;
         _isInvitationDisplayed = true;
         UpdateState();
         return true;
@@ -110,17 +111,15 @@ public sealed class CompanionDisplayStateMachine
 
     private void UpdateState()
     {
-        var newState = IsHidden && !_isInvitationDisplayed
+        var newState = IsHidden
             ? CompanionDisplayState.Hidden
             : IsQuestionDisplayed
-            ? CompanionDisplayState.Question
-            : _isInvitationDisplayed
+                ? CompanionDisplayState.Question
+                : _isInvitationDisplayed
                 ? CompanionDisplayState.Invitation
-                : IsHidden
-                    ? CompanionDisplayState.Hidden
-                    : IsPaused
-                        ? CompanionDisplayState.Paused
-                        : CompanionDisplayState.Visible;
+                : IsPaused
+                    ? CompanionDisplayState.Paused
+                    : CompanionDisplayState.Visible;
         if (State == newState)
         {
             return;

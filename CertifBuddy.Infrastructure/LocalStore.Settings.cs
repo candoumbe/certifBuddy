@@ -17,7 +17,7 @@ public sealed partial class LocalStore
                        use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
                        review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme,
                        review_package_percentages, avatar_size_percent, bubble_size_percent,
-                       auto_hide_companion_after_series
+                       auto_hide_companion_after_series, click_starts_series
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -118,7 +118,8 @@ public sealed partial class LocalStore
                 percentages,
                 reader.GetInt32(18),
                 reader.GetInt32(19),
-                reader.GetInt32(20) == 1);
+                reader.GetInt32(20) == 1,
+                reader.GetInt32(21) == 1);
         });
     }
 
@@ -250,7 +251,7 @@ public sealed partial class LocalStore
                     use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
                     review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme,
                     review_package_percentages, avatar_size_percent, bubble_size_percent,
-                    auto_hide_companion_after_series
+                    auto_hide_companion_after_series, click_starts_series
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
@@ -258,7 +259,7 @@ public sealed partial class LocalStore
                     $use_fixed_schedule, $daily_review_slots, $pause_during_teams_meetings,
                     $review_snooze_minutes, $review_package_ids, $launch_at_startup, $ui_theme,
                     $review_package_percentages, $avatar_size_percent, $bubble_size_percent,
-                    $auto_hide_companion_after_series
+                    $auto_hide_companion_after_series, $click_starts_series
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -281,7 +282,8 @@ public sealed partial class LocalStore
                     review_package_percentages = excluded.review_package_percentages,
                     avatar_size_percent = excluded.avatar_size_percent,
                     bubble_size_percent = excluded.bubble_size_percent,
-                    auto_hide_companion_after_series = excluded.auto_hide_companion_after_series;
+                    auto_hide_companion_after_series = excluded.auto_hide_companion_after_series,
+                    click_starts_series = excluded.click_starts_series;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -304,6 +306,7 @@ public sealed partial class LocalStore
                 ("$avatar_size_percent", settings.AvatarSizePercent),
                 ("$bubble_size_percent", settings.BubbleSizePercent),
                 ("$auto_hide_companion_after_series", settings.AutoHideCompanionAfterSeries ? 1 : 0),
+                ("$click_starts_series", settings.ClickStartsSeries ? 1 : 0),
                 ("$review_package_percentages", settings.ReviewPackagePercentages is null
                     ? null : JsonSerializer.Serialize(settings.ReviewPackagePercentages)));
             return true;

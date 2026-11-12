@@ -82,6 +82,26 @@ public sealed class DailyScheduleSessionTests
     }
 
     [TestMethod]
+    public void FixedSchedule_ManualSeriesUsesAndConsumesTheNextSlot()
+    {
+        var clock = new ScheduleClock(InitialTime);
+        var session = CreateSession(clock);
+        session.Start();
+        Assert.AreEqual(InitialTime.AddHours(1), session.NextPresentationAt);
+
+        Assert.IsTrue(session.TryBeginManualSeriesPresentation(true));
+        Assert.AreEqual(2L, session.SeriesTarget);
+        Assert.AreEqual(InitialTime.AddHours(6), session.NextPresentationAt);
+        session.CompletePresentation(hasMoreEligibleCards: true);
+        Assert.IsTrue(session.TryBeginPresentation(true));
+        session.CompletePresentation(hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsSeriesActive);
+        Assert.IsFalse(session.CanPresent);
+        Assert.AreEqual(InitialTime.AddHours(6), session.NextPresentationAt);
+    }
+
+    [TestMethod]
     public void FixedSchedule_OverlappingSeriesAndEmptySlotsAreNotQueued()
     {
         var clock = new ScheduleClock(InitialTime);

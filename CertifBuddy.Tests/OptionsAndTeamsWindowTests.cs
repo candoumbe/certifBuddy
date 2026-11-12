@@ -56,8 +56,9 @@ public sealed partial class PackageQuestionsWindowTests
             SetSystemLocked(window, false);
             InvokeReviewTimerTick(window);
 
-            Assert.IsTrue(session.IsSeriesActive);
-            Assert.IsTrue(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
+            Assert.IsFalse(session.IsSeriesActive);
+            Assert.IsTrue(Application.Current.Windows.OfType<ReviewInvitationWindow>().Any());
+            Assert.IsFalse(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
         }
         finally
         {

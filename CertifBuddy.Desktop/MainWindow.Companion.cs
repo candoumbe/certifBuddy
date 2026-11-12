@@ -89,19 +89,43 @@ public partial class MainWindow
 
     private void CompanionWindow_BoundsChanged()
     {
+        _reviewInvitationWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
         _activePromptWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
         _bubblePreviewWindow?.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
     }
 
     private void CompanionWindow_ClickRequested()
     {
-        if (_companionDisplayStateMachine.State is CompanionDisplayState.Invitation
-            or CompanionDisplayState.Question)
+        if (_reviewInvitationSnoozedUntil is { } snoozedUntil
+            && DateTimeOffset.UtcNow < snoozedUntil)
+        {
+            if (HasEligibleScheduledReviewCard())
+            {
+                _companionDisplayStateMachine.TryShowInvitation();
+            }
+
+            return;
+        }
+
+        if (_companionDisplayStateMachine.State == CompanionDisplayState.Invitation)
+        {
+            ShowReviewInvitationWindow();
+            return;
+        }
+
+        if (_companionDisplayStateMachine.State == CompanionDisplayState.Question)
         {
             return;
         }
 
-        PresentNextReviewCard(manual: true);
+        RefreshScheduledReviewInvitation();
+        if (_companionDisplayStateMachine.IsInvitationDisplayed)
+        {
+            ShowReviewInvitationWindow();
+            return;
+        }
+
+        PresentManualReview();
     }
 
     private void CompanionWindow_HideRequested()

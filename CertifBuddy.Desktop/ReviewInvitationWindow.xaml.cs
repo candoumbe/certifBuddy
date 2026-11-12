@@ -1,11 +1,14 @@
 using System.Windows;
+using System.Windows.Media;
 using CertifBuddy.Core;
 
 namespace CertifBuddy.Desktop;
 
 public partial class ReviewInvitationWindow : Window
 {
-    private const double NotificationMargin = 12;
+    private const double CompanionGap = 12;
+    private ScreenRect? _companionBounds;
+    private ScreenRect _workArea;
 
     public ReviewInvitationWindow(int snoozeMinutes, string snoozeButtonText)
     {
@@ -17,22 +20,37 @@ public partial class ReviewInvitationWindow : Window
 
     public event EventHandler? ShowRequested;
     public event EventHandler? Snoozed;
-    public event EventHandler? PauseRequested;
     public int SnoozeMinutes { get; }
 
-    /// <summary>
-    /// Places the invitation in the bottom-right corner of the primary work area, at the level of
-    /// the notification area icon, like Windows notifications: the companion is hidden at that time.
-    /// </summary>
-    public void PlaceNearNotificationArea()
+    public void PlaceNextTo(ScreenRect companionBounds, ScreenRect workArea)
     {
-        var workArea = SystemParameters.WorkArea;
-        var topLeft = CompanionLayout.PlaceNotification(
-            new ScreenRect(workArea.Left, workArea.Top, workArea.Width, workArea.Height),
-            new ScreenSize(Width, Height),
-            NotificationMargin);
-        Left = topLeft.X;
-        Top = topLeft.Y;
+        _companionBounds = companionBounds;
+        _workArea = workArea;
+        UpdatePlacement();
+    }
+
+    private void Window_SizeChanged(object sender, SizeChangedEventArgs e) => UpdatePlacement();
+
+    private void UpdatePlacement()
+    {
+        if (_companionBounds is not { } companionBounds)
+        {
+            return;
+        }
+
+        var height = ActualHeight > 0 ? ActualHeight : 100;
+        var placement = CompanionLayout.PlaceBubble(
+            _workArea,
+            companionBounds,
+            new ScreenSize(Width, height),
+            CompanionGap);
+        Left = placement.Bounds.Left;
+        Top = placement.Bounds.Top;
+        TailLeft.Visibility = placement.Side == BubbleSide.Right ? Visibility.Visible : Visibility.Collapsed;
+        TailRight.Visibility = placement.Side == BubbleSide.Left ? Visibility.Visible : Visibility.Collapsed;
+        var tailOffset = companionBounds.Top + companionBounds.Height / 2 - Top - height / 2;
+        TailLeft.RenderTransform = new TranslateTransform(0, tailOffset);
+        TailRight.RenderTransform = new TranslateTransform(0, tailOffset);
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e)
@@ -52,9 +70,4 @@ public partial class ReviewInvitationWindow : Window
         Snoozed?.Invoke(this, EventArgs.Empty);
     }
 
-    private void PauseButton_Click(object sender, RoutedEventArgs e)
-    {
-        PauseButton.IsEnabled = false;
-        PauseRequested?.Invoke(this, EventArgs.Empty);
-    }
 }

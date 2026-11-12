@@ -121,7 +121,8 @@ public sealed record AppSettings(
     IReadOnlyDictionary<string, int>? ReviewPackagePercentages = null,
     int AvatarSizePercent = 100,
     int BubbleSizePercent = 100,
-    bool AutoHideCompanionAfterSeries = false)
+    bool AutoHideCompanionAfterSeries = false,
+    bool ClickStartsSeries = false)
 {
     /// <summary>Gets the smallest supported avatar or review bubble size, as a percentage.</summary>
     public const int MinimumDisplaySizePercent = 50;

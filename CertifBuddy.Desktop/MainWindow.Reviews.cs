@@ -13,13 +13,18 @@ public partial class MainWindow
     private string? _lastReviewCardId;
     private readonly HashSet<string> _presentedCardIds = new(StringComparer.Ordinal);
 
-    private void PresentNextReviewCard(bool showNoCardMessage = true, bool manual = false)
+    private void PresentNextReviewCard(
+        bool showNoCardMessage = true,
+        bool manual = false,
+        bool manualSeries = false)
     {
         if (_isClosed
             || _isSystemLocked
             || (_pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting)
             || !_assistantSession.IsActive
-            || (manual ? !_assistantSession.CanPresentManually : !_assistantSession.CanPresent))
+            || (manual || manualSeries
+                ? !_assistantSession.CanPresentManually
+                : !_assistantSession.CanPresent))
         {
             return;
         }
@@ -48,10 +53,10 @@ public partial class MainWindow
                 reviewPackageIds,
                 DateTimeOffset.UtcNow,
                 _lastReviewCardId,
-                manual || !_assistantSession.IsSeriesActive ? null : _presentedCardIds);
+                !_assistantSession.IsSeriesActive ? null : _presentedCardIds);
             if (cardId is null)
             {
-                if (!manual)
+                if (!manual && !manualSeries)
                 {
                     _assistantSession.EndSeries();
                     _presentedCardIds.Clear();
@@ -92,15 +97,17 @@ public partial class MainWindow
                     new InvalidOperationException($"Carte introuvable : {cardId}."));
             }
 
-            var canBegin = manual
-                ? _assistantSession.TryBeginManualPresentation(hasEligibleCard: true)
-                : _assistantSession.TryBeginPresentation(hasEligibleCard: true);
+            var canBegin = manualSeries
+                ? _assistantSession.TryBeginManualSeriesPresentation(hasEligibleCard: true)
+                : manual
+                    ? _assistantSession.TryBeginManualPresentation(hasEligibleCard: true)
+                    : _assistantSession.TryBeginPresentation(hasEligibleCard: true);
             if (!canBegin)
             {
                 return;
             }
 
-            if (!manual)
+            if (!manual || manualSeries)
             {
                 if (_assistantSession.QuestionsPresentedInSeries == 0)
                 {
@@ -137,7 +144,7 @@ public partial class MainWindow
             _reviewInvitationSnoozedUntil = null;
         }
 
-        if (_companionDisplayStateMachine.IsHidden && HasEligibleScheduledReviewCard())
+        if (HasEligibleScheduledReviewCard())
         {
             _companionDisplayStateMachine.TryShowInvitation();
             return;
@@ -152,7 +159,7 @@ public partial class MainWindow
             || _isSystemLocked
             || _isSystemSuspended
             || !_assistantSession.CanPresent
-            || !_companionDisplayStateMachine.IsHidden
+            || _assistantSession.IsSeriesActive
             || _companionDisplayStateMachine.IsQuestionDisplayed
             || _activePromptWindow is not null)
         {
@@ -186,7 +193,6 @@ public partial class MainWindow
     private void ShowReviewInvitationWindow()
     {
         if (_reviewInvitationWindow is not null
-            || !_companionDisplayStateMachine.IsHidden
             || !_companionDisplayStateMachine.IsInvitationDisplayed)
         {
             return;
@@ -198,9 +204,8 @@ public partial class MainWindow
             UiText.Format("SnoozeReview", _uiLanguage, snoozeMinutes));
         invitation.ShowRequested += ReviewInvitation_ShowRequested;
         invitation.Snoozed += ReviewInvitation_Snoozed;
-        invitation.PauseRequested += ReviewInvitation_PauseRequested;
         invitation.Closed += (_, _) => ReviewInvitation_Closed(invitation);
-        invitation.PlaceNearNotificationArea();
+        invitation.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
         _reviewInvitationWindow = invitation;
         invitation.Show();
     }
@@ -215,18 +220,10 @@ public partial class MainWindow
 
         _reviewInvitationSnoozedUntil = DateTimeOffset.UtcNow.AddMinutes(invitation.SnoozeMinutes);
         DismissScheduledReviewInvitation();
-    }
-
-    private void ReviewInvitation_PauseRequested(object? sender, EventArgs e)
-    {
-        if (sender is not ReviewInvitationWindow invitation
-            || !ReferenceEquals(_reviewInvitationWindow, invitation))
+        if (!_keepCompanionVisibleAfterSeries)
         {
-            return;
+            CompanionWindow_HideRequested();
         }
-
-        DismissScheduledReviewInvitation();
-        UpdateAssistantState(isActive: false);
     }
 
     private void ReviewInvitation_ShowRequested(object? sender, EventArgs e)
@@ -237,6 +234,7 @@ public partial class MainWindow
             return;
         }
 
+        _reviewInvitationSnoozedUntil = null;
         DismissScheduledReviewInvitation();
         if (HasEligibleScheduledReviewCard())
         {
@@ -254,7 +252,6 @@ public partial class MainWindow
         _reviewInvitationWindow = null;
         invitation.ShowRequested -= ReviewInvitation_ShowRequested;
         invitation.Snoozed -= ReviewInvitation_Snoozed;
-        invitation.PauseRequested -= ReviewInvitation_PauseRequested;
         _companionDisplayStateMachine.DismissInvitation();
     }
 
@@ -275,7 +272,6 @@ public partial class MainWindow
 
         invitation.ShowRequested -= ReviewInvitation_ShowRequested;
         invitation.Snoozed -= ReviewInvitation_Snoozed;
-        invitation.PauseRequested -= ReviewInvitation_PauseRequested;
         invitation.Close();
     }
 
@@ -423,6 +419,7 @@ public partial class MainWindow
         }
 
         var wasSeriesActive = _assistantSession.IsSeriesActive;
+        var wasManualPresentation = _assistantSession.IsManualPresentationInProgress;
         _assistantSession.CompletePresentation(
             promptWindow.RecordedOutcome ?? ReviewOutcome.NoResult,
             hasMoreEligibleCards);
@@ -445,8 +442,8 @@ public partial class MainWindow
 
         _companionDisplayStateMachine.CompleteQuestion();
         _characterStateMachine.CompleteSolicitation(solicitationId, promptWindow.RecordedOutcome);
-        if (seriesEnded
-            && _autoHideCompanionAfterSeries
+        if ((seriesEnded || (wasManualPresentation && !wasSeriesActive))
+            && !_keepCompanionVisibleAfterSeries
             && !promptWindow.HasStorageFailure)
         {
             CompanionWindow_HideRequested();
