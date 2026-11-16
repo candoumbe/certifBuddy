@@ -15,7 +15,7 @@ public sealed class PackageLibraryTests : LocalStoreTestBase
     [TestMethod]
     public void Load_ReturnsEveryBundledPackageInFileOrderWithoutTouchingTheStore()
     {
-        var packageFiles = Directory.GetFiles(PackageDirectory, "*.json")
+        var packageFiles = Directory.GetFiles(PackageDirectory, "*.bdeck")
             .Order(StringComparer.Ordinal)
             .ToArray();
 
@@ -38,10 +38,11 @@ public sealed class PackageLibraryTests : LocalStoreTestBase
     {
         var packageDirectory = Path.Combine(TestDirectory, "invalid-library");
         Directory.CreateDirectory(packageDirectory);
-        File.WriteAllText(
-            Path.Combine(packageDirectory, "01-valid.json"),
-            PackageImportTemplate.CreateJson());
-        File.WriteAllText(Path.Combine(packageDirectory, "02-invalid.json"), "{}");
+        File.WriteAllBytes(
+            Path.Combine(packageDirectory, "01-valid.bdeck"),
+            BdeckSerializer.Write(LegacyDeckConverter.Convert(
+                System.Text.Encoding.UTF8.GetBytes(PackageImportTemplate.CreateJson()))));
+        File.WriteAllText(Path.Combine(packageDirectory, "02-invalid.bdeck"), "{}");
 
         Assert.ThrowsExactly<PackageImportException>(
             () => new PackageLibrary(packageDirectory).Load());
