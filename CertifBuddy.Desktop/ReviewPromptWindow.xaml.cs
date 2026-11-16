@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using CertifBuddy.Core;
@@ -17,6 +18,7 @@ public partial class ReviewPromptWindow : Window
     private CardRecord _card;
     private readonly LocalStore _localStore;
     private readonly List<QcmChoiceView> _qcmChoices = [];
+    private readonly List<DeckControlView> _deckControls = [];
     private ReviewEvent? _reviewEvent;
     private bool _isAnswerRevealed;
     private bool _isFinalizing;
@@ -41,6 +43,463 @@ public partial class ReviewPromptWindow : Window
                 packageName);
             PackageOriginTextBlock.Visibility = Visibility.Visible;
         }
+    }
+
+    private void RefreshDeckContent(DeckCardV2 content)
+    {
+        QuestionTextBlock.Visibility = Visibility.Collapsed;
+        QuestionImage.Source = null;
+        QuestionImage.Visibility = Visibility.Collapsed;
+        QuestionImageEnlargeButton.Visibility = Visibility.Collapsed;
+        QuestionImageContainer.Visibility = Visibility.Collapsed;
+        QuestionImageErrorTextBlock.Visibility = Visibility.Collapsed;
+        QcmPanel.Visibility = Visibility.Collapsed;
+        QcmSelfAssessmentTextBlock.Visibility = Visibility.Collapsed;
+        AnswerTextBlock.Visibility = Visibility.Collapsed;
+        AnswerImage.Source = null;
+        AnswerImage.Visibility = Visibility.Collapsed;
+        AnswerImageEnlargeButton.Visibility = Visibility.Collapsed;
+        AnswerImageContainer.Visibility = Visibility.Collapsed;
+        AnswerImageErrorTextBlock.Visibility = Visibility.Collapsed;
+        ExplanationTextBlock.Visibility = Visibility.Collapsed;
+        EditCardButton.Visibility = Visibility.Collapsed;
+
+        if (!string.IsNullOrWhiteSpace(content.Instructions))
+        {
+            RenderDeckSection(
+                DeckInstructionsContent,
+                content.Instructions,
+                DeckSection.Question,
+                [],
+                new HashSet<string>(StringComparer.Ordinal));
+            DeckInstructionsPanel.Visibility = Visibility.Visible;
+        }
+
+        RenderDeckSection(
+            DeckQuestionPanel,
+            content.Question,
+            DeckSection.Question,
+            content.Elements,
+            new HashSet<string>(StringComparer.Ordinal));
+        DeckQuestionPanel.Visibility = Visibility.Visible;
+
+        var hasExplicitAnswer = HasVisibleDeckText(content.Answer)
+            || content.Elements.Any(element => element is DeckImageV2 { Section: DeckSection.Answer });
+        if (hasExplicitAnswer)
+        {
+            RenderDeckSection(
+                DeckAnswerContent,
+                content.Answer,
+                DeckSection.Answer,
+                content.Elements,
+                new HashSet<string>(StringComparer.Ordinal));
+        }
+        else
+        {
+            var generatedHeading = new TextBlock
+            {
+                Text = UiText.Get("DeckGeneratedAnswer", UiResources.CurrentLanguage),
+                Style = (Style)FindResource("CaptionTextStyle"),
+                FontWeight = FontWeights.Bold,
+                Margin = new Thickness(0, 0, 0, 6)
+            };
+            DeckAnswerContent.Children.Add(generatedHeading);
+            foreach (var control in _deckControls.Select(view => view.Element))
+            {
+                var answer = control switch
+                {
+                    DeckCheckboxV2 checkbox => $"{checkbox.Label}: "
+                        + UiText.Get(
+                            checkbox.Expected == true ? "DeckCheckboxChecked" : "DeckCheckboxUnchecked",
+                            UiResources.CurrentLanguage),
+                    DeckChoiceControlV2 choice => $"{choice.Label ?? choice.Id}: "
+                        + choice.Options.Single(option => option.Id == choice.Expected).Label,
+                    _ => string.Empty
+                };
+                DeckAnswerContent.Children.Add(new TextBlock
+                {
+                    Text = answer,
+                    Style = (Style)FindResource("BodyTextStyle"),
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 2, 0, 2)
+                });
+            }
+        }
+
+        AnswerCaptionTextBlock.Visibility = Visibility.Visible;
+        DeckAnswerContent.Visibility = Visibility.Visible;
+        AnswerPanel.Visibility = _isAnswerRevealed ? Visibility.Visible : Visibility.Collapsed;
+        if (_isAnswerRevealed)
+        {
+            RevealDeckControls();
+        }
+    }
+
+    private void RenderDeckSection(
+        StackPanel target,
+        string? text,
+        DeckSection section,
+        IReadOnlyList<DeckElementV2> elements,
+        HashSet<string> alreadyRendered)
+    {
+        target.Children.Clear();
+        var usedElements = new HashSet<string>(alreadyRendered, StringComparer.Ordinal);
+        if (!string.IsNullOrEmpty(text))
+        {
+            var lines = text.Replace("\r\n", "\n", StringComparison.Ordinal)
+                .Replace('\r', '\n')
+                .Split('\n');
+            for (var index = 0; index < lines.Length; index++)
+            {
+                var line = lines[index];
+                if (line.Length == 0)
+                {
+                    if (index < lines.Length - 1)
+                    {
+                        target.Children.Add(new Border { Height = 6 });
+                    }
+
+                    continue;
+                }
+
+                var block = new TextBlock
+                {
+                    Style = (Style)FindResource("BodyTextStyle"),
+                    FontSize = 15,
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 1, 0, 1)
+                };
+                AppendDeckInlines(block.Inlines, line, elements, usedElements);
+                target.Children.Add(block);
+            }
+        }
+
+        foreach (var element in elements.Where(element => element.Section == section))
+        {
+            if (usedElements.Add(element.Id))
+            {
+                target.Children.Add(BuildDeckElement(element));
+            }
+        }
+    }
+
+    private void AppendDeckInlines(
+        InlineCollection inlines,
+        string text,
+        IReadOnlyList<DeckElementV2> elements,
+        HashSet<string> usedElements)
+    {
+        foreach (var token in DeckMarkdown.Parse(text))
+        {
+            if (token.Kind == DeckMarkdownKind.Reference)
+            {
+                var element = elements.Single(element => element.Id == token.Value);
+                if (!usedElements.Add(element.Id))
+                {
+                    throw new InvalidDataException($"L’élément « {element.Id} » apparaît plusieurs fois.");
+                }
+
+                inlines.Add(new InlineUIContainer(BuildDeckElement(element))
+                {
+                    BaselineAlignment = BaselineAlignment.Center
+                });
+                continue;
+            }
+
+            var run = new Run(token.Value);
+            if (token.Kind == DeckMarkdownKind.Code)
+            {
+                run.FontFamily = new System.Windows.Media.FontFamily("Consolas");
+            }
+
+            if (token.Bold || token.Italic)
+            {
+                var span = new Span(run)
+                {
+                    FontWeight = token.Bold ? FontWeights.Bold : FontWeights.Normal,
+                    FontStyle = token.Italic ? FontStyles.Italic : FontStyles.Normal
+                };
+                inlines.Add(span);
+            }
+            else
+            {
+                inlines.Add(run);
+            }
+        }
+    }
+
+    private FrameworkElement BuildDeckElement(DeckElementV2 element)
+    {
+        if (element is DeckImageV2 image)
+        {
+            try
+            {
+                var visual = new Image
+                {
+                    Source = CardImageSource.Load(image.ImageData),
+                    MaxWidth = 340,
+                    MaxHeight = 200,
+                    Stretch = Stretch.Uniform,
+                    Margin = new Thickness(0, 6, 0, 6),
+                    HorizontalAlignment = HorizontalAlignment.Left
+                };
+                if (!string.IsNullOrWhiteSpace(image.Alt))
+                {
+                    AutomationProperties.SetName(visual, image.Alt);
+                }
+                return visual;
+            }
+            catch (Exception exception) when (
+                exception is InvalidDataException or IOException or NotSupportedException)
+            {
+                return new TextBlock
+                {
+                    Text = UiText.Get("DeckImageCouldNotBeLoaded", UiResources.CurrentLanguage),
+                    Style = (Style)FindResource("ValidationTextStyle"),
+                    TextWrapping = TextWrapping.Wrap
+                };
+            }
+        }
+
+        if (element is DeckCheckboxV2 checkbox)
+        {
+            var selector = new CheckBox
+            {
+                Content = checkbox.Label,
+                VerticalContentAlignment = VerticalAlignment.Center
+            };
+            AutomationProperties.SetName(selector, checkbox.Label);
+            var status = CreateDeckStatusText();
+            var content = new StackPanel();
+            content.Children.Add(selector);
+            content.Children.Add(status);
+            var surface = new Border
+            {
+                Style = (Style)FindResource("QcmChoiceSurfaceStyle"),
+                Margin = new Thickness(0, 3, 0, 3),
+                Child = content
+            };
+            _deckControls.Add(new DeckControlView(
+                checkbox,
+                selector,
+                null,
+                surface,
+                status,
+                []));
+            return surface;
+        }
+
+        if (element is DeckChoiceControlV2 choice)
+        {
+            var group = new StackPanel();
+            if (!string.IsNullOrWhiteSpace(choice.Label))
+            {
+                group.Children.Add(new TextBlock
+                {
+                    Text = choice.Label,
+                    Style = (Style)FindResource("CaptionTextStyle"),
+                    FontWeight = FontWeights.SemiBold,
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 3, 0, 4)
+                });
+            }
+
+            if (choice.Kind == DeckElementKind.Select)
+            {
+                var combo = new ComboBox
+                {
+                    ItemsSource = choice.Options.Select(option => option.Label).ToArray(),
+                    SelectedIndex = -1,
+                    MinWidth = 140
+                };
+                AutomationProperties.SetName(combo, choice.Label ?? choice.Id);
+                var status = CreateDeckStatusText();
+                group.Children.Add(combo);
+                group.Children.Add(status);
+                _deckControls.Add(new DeckControlView(
+                    choice,
+                    null,
+                    combo,
+                    null,
+                    status,
+                    []));
+            }
+            else
+            {
+                var options = new List<DeckOptionView>(choice.Options.Count);
+                var groupName = $"Deck_{_card.Id}_{choice.Id}";
+                foreach (var option in choice.Options)
+                {
+                    var selector = new RadioButton
+                    {
+                        Content = option.Label,
+                        GroupName = groupName,
+                        VerticalContentAlignment = VerticalAlignment.Center
+                    };
+                    AutomationProperties.SetName(selector, option.Label);
+                    var status = CreateDeckStatusText();
+                    var content = new StackPanel();
+                    content.Children.Add(selector);
+                    content.Children.Add(status);
+                    var surface = new Border
+                    {
+                        Style = (Style)FindResource("QcmChoiceSurfaceStyle"),
+                        Margin = new Thickness(0, 2, 0, 2),
+                        Child = content
+                    };
+                    options.Add(new DeckOptionView(option, selector, surface, status));
+                    group.Children.Add(surface);
+                }
+
+                _deckControls.Add(new DeckControlView(
+                    choice,
+                    null,
+                    null,
+                    null,
+                    null,
+                    options));
+            }
+
+            return group;
+        }
+
+        throw new InvalidDataException($"Type d’élément inconnu : {element.Kind}");
+    }
+
+    private TextBlock CreateDeckStatusText() =>
+        new()
+        {
+            Margin = new Thickness(26, 3, 0, 0),
+            FontSize = 12,
+            FontWeight = FontWeights.SemiBold,
+            TextWrapping = TextWrapping.Wrap,
+            Visibility = Visibility.Collapsed
+        };
+
+    private static bool HasVisibleDeckText(string? value) => DeckMarkdown.HasVisibleText(value);
+
+    private void RevealDeckControls()
+    {
+        var language = UiResources.CurrentLanguage;
+        foreach (var view in _deckControls)
+        {
+            if (view.Element is DeckCheckboxV2 checkbox
+                && view.Checkbox is { } checkBox
+                && view.Surface is { } checkboxSurface
+                && view.StatusText is { } checkboxStatus)
+            {
+                Freeze(checkBox);
+                var selected = checkBox.IsChecked == true;
+                if (checkbox.Expected is { } expected && selected == expected)
+                {
+                    SetDeckStatus(
+                        checkboxStatus,
+                        UiText.Get("DeckCorrectAnswer", language),
+                        "ReviewGoodTextBrush");
+                    checkboxSurface.Style = (Style)FindResource(
+                        selected ? "QcmChoiceCorrectSelectedStyle" : "QcmChoiceCorrectMissedStyle");
+                }
+                else if (checkbox.Expected == true)
+                {
+                    SetDeckStatus(
+                        checkboxStatus,
+                        UiText.Get("DeckCorrectAnswerMissed", language),
+                        "ReviewHardTextBrush");
+                    checkboxSurface.Style = (Style)FindResource("QcmChoiceCorrectMissedStyle");
+                }
+                else if (checkbox.Expected == false)
+                {
+                    SetDeckStatus(
+                        checkboxStatus,
+                        UiText.Get("DeckIncorrectAnswer", language),
+                        "ErrorBrush");
+                    checkboxSurface.Style = (Style)FindResource("QcmChoiceIncorrectSelectedStyle");
+                }
+            }
+            else if (view.Element is DeckChoiceControlV2 choice)
+            {
+                if (choice.Kind == DeckElementKind.Radio)
+                {
+                    var selected = view.Options.FirstOrDefault(option => option.Selector.IsChecked == true);
+                    foreach (var option in view.Options)
+                    {
+                        Freeze(option.Selector);
+                    }
+
+                    if (choice.Expected is not { } expectedId)
+                    {
+                        continue;
+                    }
+
+                    var expected = choice.Options.Single(option => option.Id == expectedId);
+                    foreach (var option in view.Options)
+                    {
+                        if (option.Option.Id == expected.Id && selected?.Option.Id == expected.Id)
+                        {
+                            SetDeckStatus(option.StatusText, UiText.Get("DeckCorrectAnswer", language), "ReviewGoodTextBrush");
+                            option.Surface.Style = (Style)FindResource("QcmChoiceCorrectSelectedStyle");
+                        }
+                        else if (option.Option.Id == expected.Id)
+                        {
+                            SetDeckStatus(option.StatusText, UiText.Get("DeckCorrectAnswerMissed", language), "ReviewHardTextBrush");
+                            option.Surface.Style = (Style)FindResource("QcmChoiceCorrectMissedStyle");
+                        }
+                        else if (option.Selector.IsChecked == true)
+                        {
+                            SetDeckStatus(option.StatusText, UiText.Get("DeckIncorrectAnswer", language), "ErrorBrush");
+                            option.Surface.Style = (Style)FindResource("QcmChoiceIncorrectSelectedStyle");
+                        }
+                    }
+                }
+                else if (view.Selection is { } selection && view.StatusText is { } status)
+                {
+                    Freeze(selection);
+                    if (choice.Expected is not { } expectedId)
+                    {
+                        continue;
+                    }
+
+                    var expected = choice.Options.Single(option => option.Id == expectedId);
+                    var selectedIndex = selection.SelectedIndex;
+                    var selectedId = selectedIndex < 0
+                        ? null
+                        : choice.Options[selectedIndex].Id;
+                    if (selectedId == expected.Id)
+                    {
+                        SetDeckStatus(status, UiText.Get("DeckCorrectAnswer", language), "ReviewGoodTextBrush");
+                    }
+                    else if (selectedId is null)
+                    {
+                        SetDeckStatus(
+                            status,
+                            $"{UiText.Get("DeckCorrectAnswerMissed", language)} : {expected.Label}",
+                            "ReviewHardTextBrush");
+                    }
+                    else
+                    {
+                        SetDeckStatus(
+                            status,
+                            $"{UiText.Get("DeckIncorrectAnswer", language)}. "
+                                + $"{UiText.Get("DeckCorrectAnswer", language)} : {expected.Label}",
+                            "ErrorBrush");
+                    }
+                }
+            }
+        }
+    }
+
+    private static void Freeze(Control control)
+    {
+        control.IsHitTestVisible = false;
+        control.Focusable = false;
+    }
+
+    private void SetDeckStatus(TextBlock status, string text, string brushKey)
+    {
+        status.Text = text;
+        status.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+        status.Visibility = Visibility.Visible;
+        AutomationProperties.SetHelpText(status, text);
     }
 
     /// <summary>
@@ -108,6 +567,19 @@ public partial class ReviewPromptWindow : Window
             .ToHashSet(StringComparer.Ordinal);
         _qcmChoices.Clear();
         QcmChoicesPanel.Children.Clear();
+        _deckControls.Clear();
+        DeckQuestionPanel.Children.Clear();
+        DeckAnswerContent.Children.Clear();
+        DeckInstructionsContent.Children.Clear();
+        DeckInstructionsPanel.Visibility = Visibility.Collapsed;
+        DeckQuestionPanel.Visibility = Visibility.Collapsed;
+        DeckAnswerContent.Visibility = Visibility.Collapsed;
+
+        if (_card.DeckContent is { } deckContent)
+        {
+            RefreshDeckContent(deckContent);
+            return;
+        }
 
         QuestionTextBlock.Text = _card.Question;
         QuestionTextBlock.Visibility = string.IsNullOrWhiteSpace(_card.Question)
@@ -187,6 +659,20 @@ public partial class ReviewPromptWindow : Window
         Border Surface,
         System.Windows.Controls.Primitives.ToggleButton Selector,
         TextBlock StatusText);
+
+    private sealed record DeckOptionView(
+        DeckOptionV2 Option,
+        RadioButton Selector,
+        Border Surface,
+        TextBlock StatusText);
+
+    private sealed record DeckControlView(
+        DeckElementV2 Element,
+        CheckBox? Checkbox,
+        ComboBox? Selection,
+        Border? Surface,
+        TextBlock? StatusText,
+        IReadOnlyList<DeckOptionView> Options);
 
     private void BuildQcmChoices(IReadOnlySet<string>? selectedChoices = null)
     {
@@ -484,7 +970,12 @@ public partial class ReviewPromptWindow : Window
         ReviewActionsPanel.Visibility = Visibility.Visible;
         EditCardButton.Visibility = _isPreview ? Visibility.Collapsed : Visibility.Visible;
         RevealAnswerButton.Visibility = Visibility.Collapsed;
-        if (_card.Type == CardType.Qcm)
+        if (_card.DeckContent is { })
+        {
+            EditCardButton.Visibility = Visibility.Collapsed;
+            RevealDeckControls();
+        }
+        else if (_card.Type == CardType.Qcm)
         {
             RevealQcmChoices();
         }

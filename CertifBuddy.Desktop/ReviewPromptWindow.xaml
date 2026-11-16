@@ -87,6 +87,16 @@
                                   ScrollChanged="QuestionScrollViewer_ScrollChanged"
                                   SizeChanged="QuestionScrollViewer_SizeChanged">
                         <StackPanel>
+                            <Border x:Name="DeckInstructionsPanel"
+                                    Margin="0,0,0,8"
+                                    Padding="8,6"
+                                    Style="{StaticResource ReviewAnswerSurfaceStyle}"
+                                    CornerRadius="6"
+                                    Visibility="Collapsed">
+                                <StackPanel x:Name="DeckInstructionsContent" />
+                            </Border>
+                            <StackPanel x:Name="DeckQuestionPanel"
+                                        Visibility="Collapsed" />
                             <TextBlock x:Name="QuestionTextBlock"
                                        Style="{StaticResource BodyTextStyle}"
                                        FontSize="16"
@@ -146,6 +156,8 @@
                                                Text="{DynamicResource Answer}"
                                                Style="{StaticResource CaptionTextStyle}"
                                                FontWeight="Bold" />
+                                    <StackPanel x:Name="DeckAnswerContent"
+                                                Visibility="Collapsed" />
                                     <TextBlock x:Name="AnswerTextBlock"
                                                Margin="0,6,0,0"
                                                Style="{StaticResource BodyTextStyle}"

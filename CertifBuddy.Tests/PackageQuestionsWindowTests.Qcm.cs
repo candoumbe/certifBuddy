@@ -1,6 +1,8 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
 
@@ -8,6 +10,171 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
+    [STATestMethod]
+    public void ReviewPrompt_RendersDeckV2ControlsAndFreezesThemAfterReveal()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+
+        var content = new DeckCardV2(
+            Guid.NewGuid().ToString("D"),
+            """`{{unknown}}` \*literal\*""",
+            """
+            **Attention** : {{RADIO}} \*literal\* \{{RADIO}} ``a `tick` **plain** {{unknown}}``
+            \- literal list
+            - actual list
+            """,
+            null,
+            [
+                new DeckCheckboxV2("ENABLED", "Activer la fonction", true),
+                new DeckCheckboxV2("DISABLED", "Désactiver la fonction", false),
+                new DeckChoiceControlV2(
+                    "RADIO",
+                    DeckElementKind.Radio,
+                    null,
+                    [
+                        new DeckOptionV2("FIRST", "Premier"),
+                        new DeckOptionV2("SECOND", "Deuxième")
+                    ],
+                    "FIRST")
+            ],
+            []);
+        var card = new CardRecord(
+            Guid.NewGuid().ToString("D"),
+            Guid.NewGuid().ToString("D"),
+            0,
+            string.Empty,
+            string.Empty,
+            null,
+            "fr",
+            DateTimeOffset.UtcNow,
+            [])
+        {
+            DeckContent = content
+        };
+        var prompt = new ReviewPromptWindow(card, Store);
+        try
+        {
+            var question = Control<StackPanel>(prompt, "DeckQuestionPanel");
+            var questionText = Assert.IsInstanceOfType<TextBlock>(question.Children[0]);
+            var emphasis = Assert.IsInstanceOfType<Span>(questionText.Inlines.OfType<Span>().Single());
+            Assert.AreEqual(FontWeights.Bold, emphasis.FontWeight);
+            var code = questionText.Inlines.OfType<Run>()
+                .Single(run => run.FontFamily.Source == "Consolas");
+            Assert.AreEqual("a `tick` **plain** {{unknown}}", code.Text);
+            StringAssert.Contains(new TextRange(questionText.ContentStart, questionText.ContentEnd).Text,
+                "*literal* {{RADIO}}");
+            var lines = question.Children.OfType<TextBlock>().ToArray();
+            Assert.AreEqual("- literal list", new TextRange(lines[1].ContentStart, lines[1].ContentEnd).Text);
+            Assert.AreEqual("• actual list", new TextRange(lines[2].ContentStart, lines[2].ContentEnd).Text);
+            var instructions = Control<StackPanel>(prompt, "DeckInstructionsContent")
+                .Children.OfType<TextBlock>().Single();
+            Assert.AreEqual("{{unknown}} *literal*",
+                new TextRange(instructions.ContentStart, instructions.ContentEnd).Text);
+            var choiceGroup = Assert.IsInstanceOfType<StackPanel>(
+                questionText.Inlines.OfType<InlineUIContainer>().Single().Child);
+            var optionSurfaces = choiceGroup.Children.OfType<Border>().ToArray();
+            var optionSelectors = optionSurfaces
+                .Select(surface => ((StackPanel)surface.Child).Children.OfType<RadioButton>().Single())
+                .ToArray();
+            Assert.AreEqual("Premier", AutomationProperties.GetName(optionSelectors[0]));
+            Assert.AreEqual("Deuxième", AutomationProperties.GetName(optionSelectors[1]));
+            optionSelectors[1].IsChecked = true;
+
+            var checkboxSurfaces = question.Children.OfType<Border>().ToArray();
+            var checkboxes = checkboxSurfaces
+                .Select(surface =>
+                {
+                    var contentPanel = (StackPanel)surface.Child;
+                    return (
+                        Checkbox: contentPanel.Children.OfType<CheckBox>().Single(),
+                        Status: contentPanel.Children.OfType<TextBlock>().Single());
+                })
+                .ToDictionary(item => AutomationProperties.GetName(item.Checkbox));
+            checkboxes["Activer la fonction"].Checkbox.IsChecked = true;
+
+            Control<Button>(prompt, "RevealAnswerButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+            Assert.IsTrue(optionSelectors.All(selector => !selector.IsHitTestVisible));
+            Assert.IsTrue(checkboxes.Values.All(item => !item.Checkbox.IsHitTestVisible));
+            Assert.AreEqual(
+                UiText.Get("DeckCorrectAnswerMissed", UiResources.CurrentLanguage),
+                ((TextBlock)((StackPanel)optionSurfaces[0].Child).Children[1]).Text);
+            Assert.AreEqual(
+                UiText.Get("DeckIncorrectAnswer", UiResources.CurrentLanguage),
+                ((TextBlock)((StackPanel)optionSurfaces[1].Child).Children[1]).Text);
+            Assert.AreEqual(
+                UiText.Get("DeckCorrectAnswer", UiResources.CurrentLanguage),
+                checkboxes["Activer la fonction"].Status.Text);
+            Assert.AreEqual(
+                UiText.Get("DeckCorrectAnswer", UiResources.CurrentLanguage),
+                checkboxes["Désactiver la fonction"].Status.Text);
+            Assert.AreEqual(Visibility.Visible, Control<Border>(prompt, "AnswerPanel").Visibility);
+            Assert.AreEqual(Visibility.Visible, Control<FrameworkElement>(prompt, "ReviewActionsPanel").Visibility);
+            Assert.AreEqual(Visibility.Collapsed, Control<Button>(prompt, "EditCardButton").Visibility);
+            Assert.IsNull(prompt.RecordedOutcome);
+            var generatedAnswer = string.Join(
+                "\n",
+                Control<StackPanel>(prompt, "DeckAnswerContent").Children
+                    .OfType<TextBlock>()
+                    .Skip(1)
+                    .Select(block => block.Text));
+            var radioAnswerIndex = generatedAnswer.IndexOf("RADIO: Premier", StringComparison.Ordinal);
+            var checkboxAnswerIndex = generatedAnswer.IndexOf("Activer la fonction", StringComparison.Ordinal);
+            Assert.IsGreaterThanOrEqualTo(0, radioAnswerIndex);
+            Assert.IsGreaterThanOrEqualTo(0, checkboxAnswerIndex);
+            Assert.IsLessThan(checkboxAnswerIndex, radioAnswerIndex, generatedAnswer);
+            VerifyLegacyTextRendersLiterally(card);
+        }
+        finally
+        {
+            prompt.Close();
+            application.Shutdown();
+        }
+    }
+
+    private void VerifyLegacyTextRendersLiterally(CardRecord template)
+    {
+        const string text = "**plain** *text* {{unknown}} `tick` \\{{id}}";
+        var source = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            format = "certif-buddy",
+            schemaVersion = 1,
+            title = "Legacy",
+            cards = new[] { new { question = text + "\n- item\n1. item", answer = text } }
+        });
+        var converted = LegacyDeckConverter.Convert(source);
+        var prompt = new ReviewPromptWindow(template with { DeckContent = converted.Cards[0] }, Store);
+        try
+        {
+            var question = Control<StackPanel>(prompt, "DeckQuestionPanel")
+                .Children.OfType<TextBlock>().ToArray();
+            CollectionAssert.AreEqual(new[] { text, "- item", "1. item" },
+                question.Select(block => new TextRange(block.ContentStart, block.ContentEnd).Text).ToArray());
+            Assert.IsTrue(question.SelectMany(block => block.Inlines.Cast<Inline>())
+                .All(inline => inline is Run && inline.FontFamily.Source != "Consolas"
+                    && inline.FontWeight != FontWeights.Bold && inline.FontStyle != FontStyles.Italic));
+            Control<Button>(prompt, "RevealAnswerButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var answer = Control<StackPanel>(prompt, "DeckAnswerContent")
+                .Children.OfType<TextBlock>().Single();
+            Assert.AreEqual(text, new TextRange(answer.ContentStart, answer.ContentEnd).Text);
+        }
+        finally
+        {
+            prompt.Close();
+        }
+    }
+
     private void VerifyQcmReviewPrompts(string packageId)
     {
         var single = Store.CreateCard(
