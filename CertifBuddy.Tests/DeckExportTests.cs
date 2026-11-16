@@ -38,8 +38,8 @@ public sealed class DeckExportTests : LocalStoreTestBase
         var deck = DeckContentFactory.FromRecords(data.Package, storedCards);
         var imported = BdeckSerializer.Read(BdeckSerializer.Write(deck));
 
-        Assert.AreEqual(data.Package.Id, imported.Uid);
-        Assert.AreEqual(original.Id, imported.Cards[0].Uid);
+        Assert.AreEqual(data.Package.Id.ToUpperInvariant(), imported.Uid);
+        Assert.AreEqual(original.Id.ToUpperInvariant(), imported.Cards[0].Uid);
         Assert.AreEqual(original.Question,
             string.Concat(DeckMarkdown.Parse(imported.Cards[0].Question).Select(token => token.Value)));
         Assert.AreEqual("Answer\n\n**explanation**",
@@ -59,7 +59,7 @@ public sealed class DeckExportTests : LocalStoreTestBase
         var card = data.Cards[0] with { DeckContent = content };
         var deck = DeckContentFactory.FromRecords(data.Package, [card]);
 
-        Assert.AreEqual(content, deck.Cards[0]);
+        Assert.AreEqual(content with { Uid = content.Uid.ToUpperInvariant() }, deck.Cards[0]);
         var compiled = BdeckSerializer.Read(BdeckSerializer.Write(deck));
         Assert.AreEqual("**bold**", compiled.Cards[0].Question);
         Assert.IsInstanceOfType<DeckCheckboxV2>(compiled.Cards[0].Elements[0]);

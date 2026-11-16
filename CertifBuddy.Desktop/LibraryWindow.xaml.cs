@@ -91,7 +91,7 @@ public partial class LibraryWindow : Window
         try
         {
             links = _localStore.GetLibraryPackageLinks();
-            installedPackageIds = _localStore.GetPackages().Select(package => package.Id).ToHashSet(StringComparer.Ordinal);
+            installedPackageIds = _localStore.GetPackages().Select(package => package.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         }
         catch (LocalStorageException exception)
         {

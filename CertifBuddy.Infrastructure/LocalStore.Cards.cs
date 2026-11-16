@@ -121,7 +121,7 @@ public sealed partial class LocalStore
         DateTimeOffset createdAt)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
-        ValidateUuidV4(packageId, nameof(packageId));
+        ValidateDeckIdentifier(packageId, nameof(packageId));
         var normalizedContent = CardContentValidator.ValidateAndNormalize(content);
         var cardId = Guid.NewGuid().ToString("D");
 

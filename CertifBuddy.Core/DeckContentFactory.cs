@@ -43,7 +43,7 @@ public static class DeckContentFactory
             answer = string.IsNullOrWhiteSpace(answer) ? card.Explanation : answer + "\n\n" + card.Explanation;
         }
 
-        return new DeckCardV2(uid, null, DeckMarkdown.EscapeLiteral(card.Question),
+        return new DeckCardV2(DeckIdentifier.Normalize(uid, "$.cards.uid"), null, DeckMarkdown.EscapeLiteral(card.Question),
             DeckMarkdown.EscapeLiteral(answer), elements, card.Tags.ToArray());
     }
 
@@ -51,7 +51,7 @@ public static class DeckContentFactory
     {
         ArgumentNullException.ThrowIfNull(package);
         ArgumentNullException.ThrowIfNull(cards);
-        if (cards.Any(card => card.PackageId != package.Id))
+        if (cards.Any(card => !string.Equals(card.PackageId, package.Id, StringComparison.OrdinalIgnoreCase)))
         {
             throw new ArgumentException("All cards must belong to the exported package.", nameof(cards));
         }
@@ -62,9 +62,10 @@ public static class DeckContentFactory
             throw new InvalidDataException(UiText.Get("DeckMixedLanguages"));
         }
 
-        var deck = new DeckV2(package.Id, package.Name, package.Language ?? languages.SingleOrDefault(),
-            cards.OrderBy(card => card.Position).Select(card => card.DeckContent
-                ?? FromPlainCard(new ImportedCard(card.Question, card.Answer, card.Explanation, card.Language, card.Tags)
+        var deck = new DeckV2(DeckIdentifier.Normalize(package.Id, "$.uid"), package.Name, package.Language ?? languages.SingleOrDefault(),
+            cards.OrderBy(card => card.Position).Select(card => card.DeckContent is { } content
+                ? content with { Uid = DeckIdentifier.Normalize(content.Uid, "$.cards.uid") }
+                : FromPlainCard(new ImportedCard(card.Question, card.Answer, card.Explanation, card.Language, card.Tags)
                 {
                     Type = card.Type,
                     Choices = card.Choices,

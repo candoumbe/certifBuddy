@@ -147,7 +147,7 @@ public sealed partial class LocalStore
         SqliteTransaction? transaction,
         PackageImportRecords records)
     {
-        var existing = new Dictionary<string, (string? Content, bool IsActive)>(StringComparer.Ordinal);
+        var existing = new Dictionary<string, (string? Content, bool IsActive)>(StringComparer.OrdinalIgnoreCase);
         using (var command = connection.CreateCommand())
         {
             command.Transaction = transaction;
@@ -162,13 +162,14 @@ public sealed partial class LocalStore
             {
                 existing.Add(
                     reader.GetString(0),
-                    (reader.IsDBNull(1) ? null : reader.GetString(1), reader.GetInt64(2) == 1));
+                    (SerializeDeckContent(DeserializeDeckContent(reader.IsDBNull(1) ? null : reader.GetString(1))),
+                        reader.GetInt64(2) == 1));
             }
         }
 
         var added = 0;
         var modified = 0;
-        var incoming = new HashSet<string>(StringComparer.Ordinal);
+        var incoming = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var card in records.Cards)
         {
             incoming.Add(card.Uid);
@@ -354,7 +355,7 @@ public sealed partial class LocalStore
         string packageParameterName,
         string cardsParameterName)
     {
-        ValidateUuidV4(package.Id, packageParameterName);
+        ValidateDeckIdentifier(package.Id, packageParameterName);
         if (cards.Count is < 1 or > MaximumCardsPerPackage)
         {
             throw new ArgumentOutOfRangeException(
@@ -380,7 +381,7 @@ public sealed partial class LocalStore
                 orderedCards.Select(card => card.DeckContent!).ToArray());
             DeckV2Validator.Validate(deck);
             if (orderedCards.Where(card =>
-                    !string.Equals(card.Uid, card.DeckContent!.Uid, StringComparison.Ordinal))
+                    !string.Equals(card.Uid, card.DeckContent!.Uid, StringComparison.OrdinalIgnoreCase))
                 .Any())
             {
                 throw new ArgumentException("Les identifiants locaux doivent correspondre aux UID du deck.", cardsParameterName);
@@ -391,8 +392,8 @@ public sealed partial class LocalStore
         {
             ArgumentNullException.ThrowIfNull(card);
             ValidateUuidV4(card.Id, cardsParameterName);
-            ValidateUuidV4(card.Uid, cardsParameterName);
-            if (!string.Equals(card.PackageId, package.Id, StringComparison.Ordinal))
+            ValidateDeckIdentifier(card.Uid, cardsParameterName);
+            if (!string.Equals(card.PackageId, package.Id, StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(
                     "Toutes les cartes doivent appartenir au paquet créé.",

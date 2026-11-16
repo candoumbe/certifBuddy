@@ -97,7 +97,9 @@ public sealed record ImportedPackage(
                 nameof(packageName));
         }
 
-        var packageId = Uid ?? Guid.NewGuid().ToString("D");
+        var packageId = Uid is null
+            ? Guid.NewGuid().ToString("D")
+            : DeckIdentifier.Normalize(Uid, "$.uid");
         var package = new PackageRecord(
             packageId,
             normalizedName,
@@ -110,6 +112,9 @@ public sealed record ImportedPackage(
             .Select((card, position) =>
             {
                 var cardId = Guid.NewGuid().ToString("D");
+                var deckContent = card.DeckContent is { } content
+                    ? content with { Uid = DeckIdentifier.Normalize(content.Uid, "$.cards.uid") }
+                    : null;
                 return new CardRecord(
                     cardId,
                     packageId,
@@ -125,8 +130,8 @@ public sealed record ImportedPackage(
                     Choices = card.Choices,
                     ImageData = card.ImageData?.ToArray(),
                     AnswerImageData = card.AnswerImageData?.ToArray(),
-                    DeckContent = card.DeckContent,
-                    Uid = card.DeckContent?.Uid ?? cardId
+                    DeckContent = deckContent,
+                    Uid = deckContent?.Uid ?? cardId
                 };
             })
             .ToArray();
@@ -147,10 +152,10 @@ public sealed record ImportedPackage(
                 deck.Language,
                 card.Tags)
             {
-                DeckContent = card
+                DeckContent = card with { Uid = card.Uid.ToUpperInvariant() }
             }).ToArray())
         {
-            Uid = deck.Uid,
+            Uid = deck.Uid.ToUpperInvariant(),
             Language = deck.Language
         };
     }

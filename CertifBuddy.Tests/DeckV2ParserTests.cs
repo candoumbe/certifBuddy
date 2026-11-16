@@ -29,6 +29,132 @@ public sealed class DeckV2ParserTests
     }
 
     [TestMethod]
+    public void Read_NormalizesPreviouslyCompiledGuidUidsWithoutLosingTheirImages()
+    {
+        const string deckUid = "a11b57aa-fc23-4f85-91a6-f4342ad3b521";
+        const string cardUid = "b22b57aa-fc23-4f85-91a6-f4342ad3b522";
+        var deck = new DeckV2(deckUid, "Legacy compiled", null,
+        [
+            new DeckCardV2(cardUid, null, "Q", "A",
+                [new DeckImageV2("IMAGE", DeckSection.Question, "image.png", null, CardImageTestData.Png)], [])
+        ]);
+        using var buffer = new MemoryStream();
+        buffer.Write(BdeckSerializer.Write(deck));
+        using (var archive = new System.IO.Compression.ZipArchive(
+            buffer, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
+        {
+            var entry = archive.GetEntry("manifest.json")!;
+            System.Text.Json.Nodes.JsonNode manifest;
+            using (var stream = entry.Open())
+            {
+                manifest = System.Text.Json.Nodes.JsonNode.Parse(stream)!;
+            }
+
+            var oldImagePath = $"images/{cardUid}/IMAGE.bin";
+            manifest["uid"] = deckUid;
+            manifest["cards"]![0]!["uid"] = cardUid;
+            manifest["cards"]![0]!["elements"]![0]!["asset"] = oldImagePath;
+            archive.GetEntry($"images/{cardUid.ToUpperInvariant()}/IMAGE.bin")!.Delete();
+            using (var image = archive.CreateEntry(oldImagePath).Open())
+            {
+                image.Write(CardImageTestData.Png);
+            }
+
+            entry.Delete();
+            using var output = archive.CreateEntry("manifest.json").Open();
+            using var writer = new System.Text.Json.Utf8JsonWriter(output);
+            manifest.WriteTo(writer);
+        }
+
+        var restored = BdeckSerializer.Read(buffer.ToArray());
+        Assert.AreEqual(deckUid.ToUpperInvariant(), restored.Uid);
+        Assert.AreEqual(cardUid.ToUpperInvariant(), restored.Cards[0].Uid);
+        CollectionAssert.AreEqual(CardImageTestData.Png,
+            Assert.IsInstanceOfType<DeckImageV2>(restored.Cards[0].Elements.Single()).ImageData);
+    }
+
+    [TestMethod]
+    public void Parse_NormalizesStringUidsAndPreservesDistinctNumericStrings()
+    {
+        var deck = Parse("""
+            schemaVersion: 2
+            uid: "deck-az_104"
+            title: Deck
+            cards:
+              - uid: "1"
+                question: Q
+                answer: A
+              - uid: "01"
+                question: Q
+                answer: A
+              - uid: "cArd_2"
+                question: Q
+                answer: A
+            """);
+
+        Assert.AreEqual("DECK-AZ_104", deck.Uid);
+        CollectionAssert.AreEqual(new[] { "1", "01", "CARD_2" }, deck.Cards.Select(card => card.Uid).ToArray());
+        var compiled = BdeckSerializer.Read(BdeckSerializer.Write(deck));
+        var restored = _parser.Parse(DeckYamlSerializer.Write(compiled), _imageDirectory);
+        Assert.AreEqual(deck.Uid, restored.Uid);
+        CollectionAssert.AreEqual(deck.Cards.Select(card => card.Uid).ToArray(),
+            restored.Cards.Select(card => card.Uid).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow("1")]
+    [DataRow("01")]
+    [DataRow("true")]
+    [DataRow("null")]
+    [DataRow("\"\"")]
+    [DataRow("\"_bad\"")]
+    [DataRow("\"bad-\"")]
+    [DataRow("\"é\"")]
+    [DataRow("\"a/b\"")]
+    [DataRow("\"a b\"")]
+    public void Parse_RejectsInvalidOrNonStringUidsAtEitherScope(string value)
+    {
+        foreach (var deckScope in new[] { true, false })
+        {
+            var source = "schemaVersion: 2\ntitle: Deck\n"
+                + (deckScope ? $"uid: {value}\n" : string.Empty)
+                + "cards:\n  - question: Q\n    answer: A\n"
+                + (deckScope ? string.Empty : $"    uid: {value}\n");
+
+            var exception = Assert.ThrowsExactly<DeckSourceException>(() =>
+                _parser.Parse(Encoding.UTF8.GetBytes(source), _imageDirectory, validateBusiness: false));
+            Assert.AreEqual(deckScope ? "$.uid" : "$.cards[0].uid", exception.Path);
+        }
+    }
+
+    [TestMethod]
+    public void ParseAndValidate_RejectCaseInsensitiveCardUidCollisions()
+    {
+        var exception = Assert.ThrowsExactly<DeckSourceException>(() => Parse("""
+            schemaVersion: 2
+            uid: "deck"
+            title: Deck
+            cards:
+              - uid: "card-a"
+                question: Q
+                answer: A
+              - uid: "CARD-A"
+                question: Q
+                answer: A
+            """));
+        StringAssert.Contains(exception.Message, "dupliqué");
+
+        var deck = new DeckV2("DECK", "Deck", null,
+        [
+            new DeckCardV2("card-a", null, "Q", "A", [], []),
+            new DeckCardV2("CARD-A", null, "Q", "A", [], [])
+        ]);
+        var validation = Assert.ThrowsExactly<InvalidDataException>(() =>
+            BdeckSerializer.Write(deck, validateBusiness: false));
+        StringAssert.Contains(validation.Message, "dupliqué");
+    }
+
+    [TestMethod]
     public void Parse_SkipBusinessValidationStillProducesCanonicalIdsButImportRejectsMissingContent()
     {
         var source = Encoding.UTF8.GetBytes("""
@@ -46,6 +172,9 @@ public sealed class DeckV2ParserTests
         var deck = _parser.Parse(source, _imageDirectory, validateBusiness: false);
         Assert.AreEqual("ENABLED", deck.Cards[0].Elements.Single().Id);
         Assert.IsTrue(Guid.TryParseExact(deck.Uid, "D", out _));
+        Assert.AreEqual(deck.Uid.ToUpperInvariant(), deck.Uid);
+        Assert.IsTrue(Guid.TryParseExact(deck.Cards[0].Uid, "D", out _));
+        Assert.AreEqual(deck.Cards[0].Uid.ToUpperInvariant(), deck.Cards[0].Uid);
         var compiled = BdeckSerializer.Write(deck, validateBusiness: false);
         Assert.ThrowsExactly<InvalidDataException>(() => BdeckSerializer.Read(compiled));
     }

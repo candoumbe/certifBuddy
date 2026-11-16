@@ -60,6 +60,33 @@ public sealed class DeckToolTests
     public void Cleanup() => Directory.Delete(_root, recursive: true);
 
     [TestMethod]
+    [DataRow("01")]
+    [DataRow("CON")]
+    public void Compile_EnrichedAndDecompiledYamlPreserveStringUidsAndImagePaths(string cardUid)
+    {
+        File.WriteAllText(Source, File.ReadAllText(Source)
+            .Replace("title: \"123\"", "uid: \"deck-az_104\"\ntitle: \"123\"", StringComparison.Ordinal)
+            .Replace("  - instructions:", $"  - uid: \"{cardUid}\"\n    instructions:", StringComparison.Ordinal)
+            + "\n  - uid: \"1\"\n    question: Q\n    answer: A\n");
+        var enriched = Path.Combine(_root, "enriched.yaml");
+        Success("compile", Source, "--images", Images, "--output", Compiled, "--enriched-yaml", enriched);
+        var expected = BdeckSerializer.Read(File.ReadAllBytes(Compiled));
+        Assert.AreEqual("DECK-AZ_104", expected.Uid);
+        CollectionAssert.AreEqual(new[] { cardUid, "1" }, expected.Cards.Select(card => card.Uid).ToArray());
+        var enrichedDeck = new DeckV2Parser().CompileFile(enriched, Images);
+        CollectionAssert.AreEqual(new[] { cardUid, "1" }, enrichedDeck.Cards.Select(card => card.Uid).ToArray());
+
+        var extracted = Path.Combine(_root, "extracted.yaml");
+        var images = Path.Combine(_root, "extracted-images");
+        Success("decompile", Compiled, "--output", extracted, "--images", images);
+        Assert.IsTrue(File.Exists(Path.Combine(images, cardUid, "IMAGE.png")));
+        var recompiled = Path.Combine(_root, "again.bdeck");
+        Success("compile", extracted, "--images", images, "--output", recompiled);
+        Assert.AreEqual(JsonSerializer.Serialize(expected),
+            JsonSerializer.Serialize(BdeckSerializer.Read(File.ReadAllBytes(recompiled))));
+    }
+
+    [TestMethod]
     public void Compile_EnrichedSourceAndDecompileRecompilePreserveAllContentAndImageBytes()
     {
         var sourceBytes = File.ReadAllBytes(Source);

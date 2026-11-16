@@ -25,7 +25,7 @@ public static class DeckV2Validator
             throw Invalid("$.cards", $"le deck doit contenir de 1 à {DeckV2Parser.MaximumCards} cartes");
         }
 
-        var cardUids = new HashSet<string>(StringComparer.Ordinal);
+        var cardUids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var totalImageBytes = 0L;
         for (var index = 0; index < deck.Cards.Count; index++)
         {
@@ -255,10 +255,9 @@ public static class DeckV2Validator
 
     private static void ValidateUid(string? uid, string path)
     {
-        if (!Guid.TryParseExact(uid, "D", out var parsed)
-            || !string.Equals(uid, parsed.ToString("D"), StringComparison.Ordinal))
+        if (!DeckIdentifier.IsValid(uid))
         {
-            throw Invalid(path, "l’UID doit être un GUID canonique au format D");
+            throw Invalid(path, "l’UID doit respecter les règles d’identifiant ASCII");
         }
     }
 
@@ -271,15 +270,8 @@ public static class DeckV2Validator
     }
 
     private static bool IsCanonicalId(string? value) =>
-        !string.IsNullOrEmpty(value)
-        && IsAsciiAlphaNumeric(value[0])
-        && IsAsciiAlphaNumeric(value[^1])
-        && value.All(character =>
-            IsAsciiAlphaNumeric(character) || character is '_' or '-')
+        DeckIdentifier.IsValid(value)
         && value == value.ToUpperInvariant();
-
-    private static bool IsAsciiAlphaNumeric(char value) =>
-        value is >= 'A' and <= 'Z' or >= '0' and <= '9';
 
     private static void ValidateFieldLength(string? value, string path)
     {

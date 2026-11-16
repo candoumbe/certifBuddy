@@ -32,7 +32,7 @@ public static class BdeckSerializer
             {
                 foreach (var image in card.Elements.OfType<DeckImageV2>())
                 {
-                    var entry = archive.CreateEntry(GetImageEntryName(card.Uid, image.Id), CompressionLevel.NoCompression);
+                    var entry = archive.CreateEntry(GetImageEntryName(card.Uid.ToUpperInvariant(), image.Id), CompressionLevel.NoCompression);
                     using var stream = entry.Open();
                     stream.Write(image.ImageData);
                 }
@@ -128,12 +128,12 @@ public static class BdeckSerializer
             Format = "certif-buddy-deck",
             FileVersion = FileVersion,
             SchemaVersion = 2,
-            Uid = deck.Uid,
+            Uid = deck.Uid.ToUpperInvariant(),
             Title = deck.Title,
             Language = deck.Language,
             Cards = deck.Cards.Select(card => new CardManifest
             {
-                Uid = card.Uid,
+                Uid = card.Uid.ToUpperInvariant(),
                 Instructions = card.Instructions,
                 Question = card.Question,
                 Answer = card.Answer,
@@ -145,7 +145,7 @@ public static class BdeckSerializer
                         Id = image.Id,
                         Kind = "image",
                         Section = SectionText(image.Section),
-                        Asset = GetImageEntryName(card.Uid, image.Id),
+                        Asset = GetImageEntryName(card.Uid.ToUpperInvariant(), image.Id),
                         Alt = image.Alt
                     },
                     DeckCheckboxV2 checkbox => new ElementManifest
@@ -217,6 +217,7 @@ public static class BdeckSerializer
                 {
                     case "image":
                     {
+                        // Previously compiled decks use the original UID casing in their image paths.
                         var expectedPath = GetImageEntryName(card.Uid, element.Id);
                         if (!string.Equals(element.Asset, expectedPath, StringComparison.Ordinal)
                             || !entries.TryGetValue(expectedPath, out var imageEntry)
@@ -281,7 +282,7 @@ public static class BdeckSerializer
             }
 
             cards.Add(new DeckCardV2(
-                card.Uid,
+                DeckIdentifier.Normalize(card.Uid, "$.cards.uid"),
                 card.Instructions,
                 card.Question,
                 card.Answer,
@@ -294,7 +295,7 @@ public static class BdeckSerializer
             throw new InvalidDataException("Le fichier compilé contient des entrées non déclarées.");
         }
 
-        return new DeckV2(manifest.Uid, manifest.Title, manifest.Language, cards);
+        return new DeckV2(DeckIdentifier.Normalize(manifest.Uid, "$.uid"), manifest.Title, manifest.Language, cards);
     }
 
     private static byte[] ReadEntry(ZipArchiveEntry entry, int maximumBytes)

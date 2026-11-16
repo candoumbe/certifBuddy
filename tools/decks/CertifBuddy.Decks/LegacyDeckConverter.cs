@@ -21,7 +21,7 @@ public static class LegacyDeckConverter
         }
 
         var deck = new DeckV2(
-            Guid.NewGuid().ToString("D"),
+            Guid.NewGuid().ToString("D").ToUpperInvariant(),
             source.Title,
             language ?? languages.SingleOrDefault(),
             source.Cards.Select(card => DeckContentFactory.FromPlainCard(card, Guid.NewGuid().ToString("D"))).ToArray());

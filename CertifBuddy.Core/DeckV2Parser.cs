@@ -120,7 +120,7 @@ public sealed class DeckV2Parser
             throw Invalid("$.title", "le titre ne peut pas être vide", mapping);
         }
 
-        var deckUid = ReadUid(mapping, "$", "deck");
+        var deckUid = ReadUid(mapping, "$");
         var language = OptionalString(mapping, "language", "$");
         if (language is not null
             && (CountCharacters(language) is < 2 or > 255
@@ -167,7 +167,7 @@ public sealed class DeckV2Parser
             ["uid", "instructions", "question", "answer", "elements", "tags"],
             path);
 
-        var uid = ReadUid(mapping, path, "card");
+        var uid = ReadUid(mapping, path);
         var instructions = OptionalString(mapping, "instructions", path);
         var question = OptionalString(mapping, "question", path);
         var answer = OptionalString(mapping, "answer", path);
@@ -577,40 +577,26 @@ public sealed class DeckV2Parser
         return root;
     }
 
-    private static string ReadUid(YamlMappingNode mapping, string path, string kind)
+    private static string ReadUid(YamlMappingNode mapping, string path)
     {
         var uidPath = $"{path}.uid";
         if (!TryGet(mapping, "uid", out var node))
         {
-            return Guid.NewGuid().ToString("D");
+            return Guid.NewGuid().ToString("D").ToUpperInvariant();
         }
 
-        var value = ReadRequiredString(node, uidPath);
-        if (!Guid.TryParse(value, out var uid))
-        {
-            throw Invalid(uidPath, $"l’UID du {kind} doit être un GUID", node);
-        }
-
-        return uid.ToString("D");
+        return NormalizeId(ReadRequiredString(node, uidPath), uidPath, node);
     }
 
     private static string NormalizeId(string value, string path, YamlNode source)
     {
-        if (value.Length == 0
-            || !IsAsciiAlphaNumeric(value[0])
-            || !IsAsciiAlphaNumeric(value[^1])
-            || value.Any(character => !IsAsciiAlphaNumeric(character) && character is not ('_' or '-')))
+        if (!DeckIdentifier.IsValid(value))
         {
             throw Invalid(path, "l’identifiant doit commencer et finir par une lettre ASCII ou un chiffre", source);
         }
 
         return value.ToUpperInvariant();
     }
-
-    private static bool IsAsciiAlphaNumeric(char value) =>
-        value is >= 'a' and <= 'z'
-            or >= 'A' and <= 'Z'
-            or >= '0' and <= '9';
 
     private static void EnsureKnownProperties(
         YamlMappingNode mapping,

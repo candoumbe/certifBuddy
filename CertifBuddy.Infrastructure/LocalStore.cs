@@ -64,7 +64,8 @@ public sealed partial class LocalStore
     }
 
     private static string? SerializeDeckContent(DeckCardV2? content) =>
-        content is null ? null : JsonSerializer.Serialize(content);
+        content is null ? null : JsonSerializer.Serialize(
+            content with { Uid = DeckIdentifier.Normalize(content.Uid, "$.cards.uid") });
 
     private static DeckCardV2? DeserializeDeckContent(string? json)
     {
@@ -75,10 +76,11 @@ public sealed partial class LocalStore
 
         try
         {
-            return JsonSerializer.Deserialize<DeckCardV2>(json)
+            var content = JsonSerializer.Deserialize<DeckCardV2>(json)
                 ?? throw new JsonException("Le contenu de la carte est nul.");
+            return content with { Uid = DeckIdentifier.Normalize(content.Uid, "$.cards.uid") };
         }
-        catch (JsonException exception)
+        catch (Exception exception) when (exception is JsonException or InvalidDataException)
         {
             throw new LocalStorageException(
                 "Le contenu d’une carte v2 dans la base locale est invalide.",
@@ -107,6 +109,14 @@ public sealed partial class LocalStore
         if (!Guid.TryParseExact(value, "D", out var parsed))
         {
             throw new ArgumentException("L’identifiant doit être un GUID au format texte.", parameterName);
+        }
+    }
+
+    private static void ValidateDeckIdentifier(string value, string parameterName)
+    {
+        if (!DeckIdentifier.IsValid(value))
+        {
+            throw new ArgumentException("L’identifiant doit respecter les règles d’identifiant ASCII.", parameterName);
         }
     }
 }

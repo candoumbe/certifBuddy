@@ -571,7 +571,7 @@ public partial class MainWindow
 
         PackagesList.ItemsSource = visibleItems;
         PackagesList.SelectedItem = visibleItems.FirstOrDefault(
-            item => item.Summary.Package.Id == selectedPackageId)
+            item => string.Equals(item.Summary.Package.Id, selectedPackageId, StringComparison.OrdinalIgnoreCase))
             ?? visibleItems.FirstOrDefault(
                 item => item.Summary.Package.Id == _activePackageId)
             ?? visibleItems.FirstOrDefault();

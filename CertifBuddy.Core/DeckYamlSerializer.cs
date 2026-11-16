@@ -10,11 +10,11 @@ public static class DeckYamlSerializer
         DeckV2Validator.Validate(deck, validateBusiness: false);
         var source = Map(
             ("schemaVersion", 2),
-            ("uid", deck.Uid),
+            ("uid", deck.Uid.ToUpperInvariant()),
             ("title", deck.Title),
             ("language", deck.Language),
             ("cards", deck.Cards.Select(card => Map(
-                ("uid", card.Uid),
+                ("uid", card.Uid.ToUpperInvariant()),
                 ("instructions", card.Instructions),
                 ("question", card.Question),
                 ("answer", card.Answer),

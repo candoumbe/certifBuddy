@@ -6,6 +6,53 @@ namespace CertifBuddy.Tests;
 public sealed class DeckImportPersistenceTests : LocalStoreTestBase
 {
     [TestMethod]
+    public void ApplyDeckImport_StringUidsIgnoreCaseWithoutMergingNumericStringsOrHistory()
+    {
+        PackageImportRecords Records(string uid, string question = "Initial")
+        {
+            var source = System.Text.Encoding.UTF8.GetBytes($$"""
+                schemaVersion: 2
+                uid: "{{uid}}"
+                title: Deck
+                cards:
+                  - uid: "1"
+                    question: "{{question}}"
+                    answer: A
+                  - uid: "01"
+                    question: Second
+                    answer: A
+                """);
+            var deck = new DeckV2Parser().Parse(source, TestDirectory);
+            return ImportedPackage.FromDeckV2(deck).CreateRecords(deck.Title, Utc(2026, 11, 16, 8));
+        }
+
+        Store.ApplyDeckImport(Records("deck-a"));
+        var original = Store.GetCards("deck-a").Single(card => card.Uid == "1");
+        var second = Store.GetCards("DECK-A").Single(card => card.Uid == "01");
+        Assert.AreNotEqual(original.Id, second.Id);
+        var review = Store.StartReview(original.Id, Utc(2026, 11, 16, 9));
+        Store.CompleteReview(review.Id, Utc(2026, 11, 16, 9, 1), ReviewOutcome.Good);
+        var state = Store.GetReviewState(original.Id);
+        Assert.AreEqual(new DeckImportChangeSummary(0, 0, 0), Store.PreviewDeckImport(Records("DECK-A")));
+
+        Assert.AreEqual(new DeckImportChangeSummary(0, 1, 0),
+            Store.ApplyDeckImport(Records("dEcK-a", "Updated")));
+        var updated = Store.GetCards("deck-a").Single(card => card.Uid == "1");
+        Assert.AreEqual(original.Id, updated.Id);
+        Assert.AreEqual("Updated", updated.Question);
+        Assert.AreEqual(state, Store.GetReviewState(updated.Id));
+        Assert.AreEqual(review.Id, Store.GetReviewEvents("deck-a").Single().Id);
+        Assert.AreEqual(second.Id, Store.GetCards("DECK-A").Single(card => card.Uid == "01").Id);
+
+        Store.ApplyDeckImport(Records("1"));
+        Store.ApplyDeckImport(Records("01"));
+        Assert.HasCount(3, Store.GetPackages());
+        Assert.AreNotEqual(Store.GetCards("1")[0].Id, Store.GetCards("01")[0].Id);
+        Assert.IsNotNull(Store.CreateCard("deck-a", new CardContent("Local", "A", null, null, []),
+            Utc(2026, 11, 16, 10)));
+    }
+
+    [TestMethod]
     public void ApplyDeckImport_PersistsControlsOnlyAndImageOnlyCardsWithoutInventingText()
     {
         var deck = new DeckV2(Guid.NewGuid().ToString("D"), "Composed", null,
