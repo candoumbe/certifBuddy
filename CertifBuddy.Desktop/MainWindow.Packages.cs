@@ -479,15 +479,6 @@ public partial class MainWindow
                 fileDialog.FileName,
                 DeckImportTemplate.CreateYaml(),
                 new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-            MessageBox.Show(
-                UiText.Format(
-                    "TemplateSavedMessage",
-                    _uiLanguage,
-                    Environment.NewLine,
-                    fileDialog.FileName),
-                Text("TemplateSavedTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
         }
         catch (IOException exception)
         {
