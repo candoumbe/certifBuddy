@@ -88,7 +88,8 @@ public sealed partial class LocalStore
                         WHERE package_id = $package_id;
                         """,
                         ("$package_id", records.Package.Id));
-                    MoveDeckCardsToTemporaryPositions(connection, transaction, records.Package.Id);
+                    MoveDeckCardsToTemporaryPositions(connection, transaction, records.Package.Id,
+                        records.Cards.Max(card => (long)card.Position));
 
                     foreach (var card in records.Cards.OrderBy(card => card.Position))
                     {
@@ -207,7 +208,8 @@ public sealed partial class LocalStore
     private static void MoveDeckCardsToTemporaryPositions(
         SqliteConnection connection,
         SqliteTransaction transaction,
-        string packageId)
+        string packageId,
+        long lastIncomingPosition)
     {
         var cards = new List<string>();
         long highestPosition = -1;
@@ -229,6 +231,7 @@ public sealed partial class LocalStore
             }
         }
 
+        highestPosition = Math.Max(highestPosition, lastIncomingPosition);
         if (highestPosition > long.MaxValue - cards.Count)
         {
             throw new InvalidOperationException("Les positions des cartes du deck ne peuvent plus être déplacées.");

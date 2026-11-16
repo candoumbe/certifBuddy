@@ -6,6 +6,29 @@ namespace CertifBuddy.Tests;
 public sealed class DeckImportPersistenceTests : LocalStoreTestBase
 {
     [TestMethod]
+    public void ApplyDeckImport_ReplacingWithALargerDeckDoesNotCollideWithArchivedPositions()
+    {
+        var deckUid = Guid.NewGuid().ToString("D");
+        DeckCardV2 Card(string question) => new(Guid.NewGuid().ToString("D"), null, question, "A", [], []);
+        PackageImportRecords Records(params DeckCardV2[] cards) =>
+            ImportedPackage.FromDeckV2(new DeckV2(deckUid, "Deck", null, cards))
+                .CreateRecords("Deck", Utc(2026, 11, 16, 8));
+        var initial = Records(Card("Archived"));
+        Store.ApplyDeckImport(initial);
+        var archivedId = Store.GetCards(deckUid).Single().Id;
+        var incoming = Records(Card("First"), Card("Second"), Card("Third"));
+
+        Store.ApplyDeckImport(incoming);
+
+        CollectionAssert.AreEqual(new[] { "First", "Second", "Third" },
+            Store.GetCards(deckUid).Select(card => card.Question).ToArray());
+        Assert.AreEqual(0, QueryInt32("SELECT is_active FROM cards WHERE id = $id;", ("$id", archivedId)));
+        Assert.IsNotNull(Store.GetReviewState(archivedId));
+        Store.ApplyDeckImport(initial);
+        Assert.AreEqual(archivedId, Store.GetCards(deckUid).Single().Id);
+    }
+
+    [TestMethod]
     public void ApplyDeckImport_UpsertsWithinDeckAndPreservesArchivedHistory()
     {
         const string deckUid = "00000000-0000-1000-8000-000000000001";
