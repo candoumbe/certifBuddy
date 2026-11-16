@@ -39,7 +39,7 @@ identifiable de manière stable.
 | Champ | Type | Présence | Rôle |
 |---|---|---|---|
 | `schemaVersion` | Entier | Obligatoire | Valeur exacte `2`. |
-| `uid` | GUID | Facultatif dans le YAML | Identité du deck. Généré à la compilation s'il est absent. |
+| `uid` | Chaîne identifiante | Facultatif dans le YAML | Identité stable du deck. Générée à la compilation si absente. |
 | `title` | Chaîne | Obligatoire | Nom non vide du deck. |
 | `language` | Chaîne BCP 47 | Facultatif | Langue commune aux cartes du deck, sans traduction automatique. |
 | `cards` | Liste de cartes | Obligatoire | Au moins une carte ; l'ordre de la liste définit l'ordre de présentation initial. |
@@ -54,7 +54,7 @@ L'extension du fichier compilé est `.bdeck`. Le choix du codec binaire reste ou
 
 | Champ | Type | Présence | Rôle |
 |---|---|---|---|
-| `uid` | GUID | Facultatif dans le YAML | Identité stable de la carte ; générée à la compilation si absente. |
+| `uid` | Chaîne identifiante | Facultatif dans le YAML | Identité stable de la carte ; générée à la compilation si absente. |
 | `instructions` | Pseudo-Markdown | Facultatif | Consigne propre à cette carte. |
 | `question` | Pseudo-Markdown | Facultatif individuellement | Texte et références composant la question. |
 | `answer` | Pseudo-Markdown | Facultatif individuellement | Texte et références composant la réponse. |
@@ -163,9 +163,13 @@ Le service à choisir est {{storage}}.
 - Il commence et se termine par une lettre ASCII ou un chiffre. À l'intérieur, `_` et `-` sont également autorisés.
 - Un identifiant d'un seul caractère alphanumérique est valide.
 - Les minuscules sont acceptées dans la source et converties en majuscules ASCII à la compilation.
-- La normalisation concerne les identifiants d'éléments, ceux des options, leurs références et les valeurs
-  `expected` qui référencent une option ; pas les libellés, chemins d'images, noms de champs ou GUID.
+- La normalisation concerne les UID du deck et des cartes, les identifiants d'éléments et d'options,
+  leurs références et les valeurs `expected` qui référencent une option ; pas les libellés ni les chemins d'images.
 - Deux identifiants tels que `storage` et `STORAGE` constituent un doublon, pas deux éléments différents.
+- Les valeurs identifiantes sont des chaînes, jamais des nombres. En YAML, les UID et les identifiants sont écrits
+  entre guillemets, en particulier les valeurs numériques comme `"1"`.
+- Les identifiants `"1"` et `"01"` sont distincts et ne sont jamais convertis en nombres.
+- Un GUID valide est une chaîne identifiante valide, mais le format GUID n'est pas obligatoire.
 - Un élément ne peut être référencé qu'une seule fois dans la carte pour cette première livraison.
 - Une référence inconnue est une erreur.
 - `\{{identifiant}}` affiche littéralement `{{identifiant}}`.
@@ -183,7 +187,7 @@ Chaque élément possède les champs communs suivants :
 
 | Champ | Présence | Rôle |
 |---|---|---|
-| `id` | Obligatoire | Identifiant local utilisé par les références pseudo-Markdown. Distinct du GUID de la carte. |
+| `id` | Obligatoire | Identifiant local utilisé par les références pseudo-Markdown. Distinct de l'UID de la carte. |
 | `kind` | Obligatoire | Nature de l'élément : `image`, `checkbox`, `radio` ou `select`. |
 | `section` | Obligatoire | Rattachement à `question` ou `answer`. |
 
@@ -313,8 +317,13 @@ La réponse explicite sert alors de correction.
 - Le fichier compilé contient les UID, et la décompilation les restitue dans le YAML.
 - Les mises à jour sont limitées au même deck, pas à l'ensemble des decks installés.
 
-La même règle de génération et de conservation s'applique à l'UID du deck.
-Les GUID invalides et les UID de cartes dupliqués dans un même deck sont des erreurs.
+La même règle de génération et de conservation s'applique à l'UID du deck. Un UID fourni est une chaîne
+respectant les règles d'identifiant de la section 4.3 ; les formes GUID restent acceptées, sans être obligatoires.
+Les UID invalides et les doublons après normalisation en majuscules sont des erreurs.
+
+L'UID du deck identifie ce deck dans le stockage local. Les UID de cartes sont uniques dans leur deck.
+Les UID et identifiants sont lus comme des chaînes, sans conversion numérique : `"1"` et `"01"` sont distincts.
+Les valeurs numériques doivent être citées dans le YAML pour rester des chaînes.
 
 Attention : deux compilations indépendantes d'un YAML sans UID produisent de nouvelles identités.
 Le parcours garantissant une identité stable est :
@@ -393,11 +402,11 @@ y compris dans les références et les réponses attendues.
 
 ```yaml
 schemaVersion: 2
-uid: "a11b57aa-fc23-4f85-91a6-f4342ad3b521"
+uid: "DECK-1"
 title: "Exemples Azure"
 language: fr
 cards:
-  - uid: "b22b57aa-fc23-4f85-91a6-f4342ad3b522"
+  - uid: "1"
     instructions: "Pour chaque affirmation, choisissez la bonne réponse."
     question: |
       Observez l'architecture :
@@ -440,7 +449,8 @@ cards:
       - azure
       - stockage
 
-  - question: "Reproduisez mentalement l'architecture cible."
+  - uid: "01"
+    question: "Reproduisez mentalement l'architecture cible."
     elements:
       - id: correction
         kind: image
@@ -448,7 +458,8 @@ cards:
         asset: architecture-corrigee.png
         alt: "Architecture cible corrigée."
 
-  - question: "Le stockage à choisir est {{storage}}."
+  - uid: "QUESTION-A"
+    question: "Le stockage à choisir est {{storage}}."
     answer: |
       Choisissez **Azure Blob Storage** pour conserver ces objets.
 

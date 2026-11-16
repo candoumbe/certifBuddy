@@ -80,11 +80,14 @@ ne garantit pas qu'il sera accepté par l'application. Celle-ci valide toujours 
 
 ## 4. Compilation et UID
 
-- Un UID de deck ou de carte fourni dans le YAML est conservé.
-- Un UID manquant reçoit un GUID lors de la compilation.
-- Les identifiants locaux d'éléments et d'options sont normalisés en majuscules ASCII.
-- Les références pseudo-Markdown et les réponses attendues référencées sont normalisées de manière cohérente.
-- Les textes, noms de champs et chemins d'images ne sont pas mis en majuscules.
+- Un UID de deck ou de carte fourni dans le YAML est une chaîne identifiante, conservée après normalisation.
+- Un UID manquant reçoit un GUID sérialisé comme chaîne lors de la compilation.
+- Les UID du deck et des cartes, identifiants d'éléments et d'options, références et valeurs `expected`
+  sont normalisés en majuscules ASCII.
+- Les valeurs identifiantes sont validées comme des chaînes, jamais converties en nombres. `"1"` et `"01"`
+  restent distincts ; les valeurs numériques doivent être citées dans le YAML.
+- Un GUID est un format accepté parmi d'autres, pas une exigence.
+- Les libellés, noms de champs et chemins d'images ne sont pas mis en majuscules.
 - Les images référencées sont embarquées dans le `.bdeck`.
 
 Une option permet de produire un YAML enrichi des UID générés dans un fichier distinct.
