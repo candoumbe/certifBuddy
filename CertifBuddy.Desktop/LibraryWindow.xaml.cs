@@ -74,26 +74,6 @@ public partial class LibraryWindow : Window
         }
 
         _libraryPackages = loadTask.Result;
-        try
-        {
-            // Packages seeded by earlier versions are the library packages themselves.
-            if (_localStore.LinkLibraryPackagesByName(_libraryPackages
-                    .Select(entry => (entry.Id, entry.Title))
-                    .ToArray()) > 0)
-            {
-                PackagesChanged?.Invoke(null);
-                RefreshLibraryList();
-                return;
-            }
-        }
-        catch (LocalStorageException storageException)
-        {
-            StorageErrorDialog.Show(this, "PackageListNotLoaded", storageException);
-            _libraryItems = [];
-            RefreshVisibleLibraryItems(Text("PackageListNotLoaded"));
-            return;
-        }
-
         RefreshLibraryList();
     }
 
@@ -107,20 +87,24 @@ public partial class LibraryWindow : Window
         }
 
         IReadOnlyDictionary<string, string>? links;
+        IReadOnlySet<string>? installedPackageIds;
         try
         {
             links = _localStore.GetLibraryPackageLinks();
+            installedPackageIds = _localStore.GetPackages().Select(package => package.Id).ToHashSet(StringComparer.Ordinal);
         }
         catch (LocalStorageException exception)
         {
             StorageErrorDialog.Show(this, "PackageListNotLoaded", exception);
             links = null;
+            installedPackageIds = null;
         }
 
         _libraryItems = _libraryPackages
             .Select(entry =>
             {
-                var isDownloaded = links?.ContainsKey(entry.Id) == true;
+                var isDownloaded = links?.ContainsKey(entry.Id) == true
+                    || entry.Package.Uid is { } uid && installedPackageIds?.Contains(uid) == true;
                 return new LibraryListItem(
                     entry,
                     links is not null && !isDownloaded,

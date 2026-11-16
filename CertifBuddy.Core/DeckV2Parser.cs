@@ -124,7 +124,7 @@ public sealed class DeckV2Parser
         var language = OptionalString(mapping, "language", "$");
         if (language is not null
             && (CountCharacters(language) is < 2 or > 255
-                || !PackageImportParser.IsValidLanguageTag(language)))
+                || !LanguageTagValidator.IsValid(language)))
         {
             throw Invalid("$.language", "la balise BCP 47 est invalide", mapping);
         }

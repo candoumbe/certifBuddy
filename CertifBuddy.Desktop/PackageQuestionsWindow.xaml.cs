@@ -58,7 +58,7 @@ public partial class PackageQuestionsWindow : Window
 
     private void AddCard_Click(object sender, RoutedEventArgs e)
     {
-        if (_packageCards.Length >= PackageImportParser.MaximumCards)
+        if (_packageCards.Length >= DeckV2Parser.MaximumCards)
         {
             return;
         }
@@ -102,6 +102,12 @@ public partial class PackageQuestionsWindow : Window
     {
         if (SelectedPackageCard is not { } selectedCard)
         {
+            return;
+        }
+
+        if (selectedCard.Card.DeckContent is not null)
+        {
+            MessageBox.Show(this, Text("DeckEditSource"), Text("EditCard"), MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -185,7 +191,8 @@ public partial class PackageQuestionsWindow : Window
 
     private void UpdateCardActions()
     {
-        EditCardButton.IsEnabled = SelectedPackageCard is not null;
+        EditCardButton.IsEnabled = SelectedPackageCard is { Card.DeckContent: null };
+        EditCardButton.ToolTip = SelectedPackageCard?.Card.DeckContent is not null ? Text("DeckEditSource") : null;
         DeleteCardButton.IsEnabled = SelectedPackageCard is not null;
     }
 
@@ -201,7 +208,7 @@ public partial class PackageQuestionsWindow : Window
                 .Select(PackageCardItem.Create)
                 .ToArray();
             RefreshVisiblePackageCards(preferredCardId);
-            AddCardButton.IsEnabled = _packageCards.Length < PackageImportParser.MaximumCards;
+            AddCardButton.IsEnabled = _packageCards.Length < DeckV2Parser.MaximumCards;
         }
         catch (LocalStorageException exception)
         {

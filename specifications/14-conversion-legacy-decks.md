@@ -1,6 +1,6 @@
 # Spécification 14 : conversion des decks legacy
 
-> **Statut :** décisions fonctionnelles validées, pas encore implémentées.
+> **Statut :** conversion implémentée dans l'outil de decks, avec tests ciblés.
 > **Date :** 12/11/2026.
 > **Public :** développeur ou agent chargé de convertir l'ancien format.
 
@@ -103,4 +103,26 @@ compilé importé, pas à une ressemblance entre fichiers.
 5. Les langues homogènes ou absentes suivent le tableau ; les situations ambiguës nécessitent une option explicite.
 6. La conversion n'introduit pas de rapprochement automatique avec les decks locaux.
 
-Ces critères sont des exigences futures, pas des tests déjà exécutés.
+Ces critères sont couverts par `LegacyDeckConverterTests`, `DeckToolTests`, `DeckExportTests`
+et les tests de persistance et de migration.
+
+## 8. Mise en oeuvre
+
+Le lecteur JSON v1 et le convertisseur résident dans le projet `tools\decks\CertifBuddy.Decks`,
+sans référence depuis l'application Desktop, Infrastructure ou Core.
+La commande `compile fichier.json --legacy --output deck.bdeck` active explicitement la conversion.
+`--language fr` permet de déclarer la langue lorsque les cartes sources ne sont pas homogènes.
+Cette option ne traduit aucun texte. Le YAML enrichi et les images peuvent être produits avec
+`--enriched-yaml deck.yaml --images images`, puis réutilisés pour conserver les UID.
+
+Les 39 paquets embarqués sont livrés en `.bdeck`. Leurs JSON historiques restent dans le dépôt
+comme sources legacy, mais ne sont plus copiés dans l'application. Pour faire évoluer un deck déjà
+distribué, décompiler sa version `.bdeck` ou conserver son YAML enrichi plutôt que reconvertir le JSON
+sans identités, ce qui créerait un nouveau deck.
+
+Les données locales existantes restent révisables. Leur export `.bdeck` conserve leurs identifiants
+SQLite comme UID stables, sans exporter la progression. Les cartes v2 ne passent pas par l'ancien
+éditeur de texte : il faut modifier leur source puis réimporter pour ne pas perdre images et contrôles.
+La bibliothèque ne rattache plus automatiquement un deck à un paquet local par similitude de titre.
+Elle reconnaît toutefois un même UID déjà importé, même si le paquet a été renommé, et ne propose pas de le
+télécharger une seconde fois.

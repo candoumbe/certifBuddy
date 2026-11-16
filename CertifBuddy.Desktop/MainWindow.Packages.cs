@@ -49,37 +49,7 @@ public partial class MainWindow
             return;
         }
 
-        if (package.Uid is not null)
-        {
-            ImportDeckV2(package);
-            return;
-        }
-
-        var previewWindow = new ImportPreviewWindow(package) { Owner = this };
-        if (previewWindow.ShowDialog() != true)
-        {
-            return;
-        }
-
-        try
-        {
-            var records = previewWindow.ImportRecords;
-            _localStore.CreatePackage(records.Package, records.Cards, records.ImportedAt);
-            RefreshPackageList(records.Package.Id);
-            MessageBox.Show(
-                UiText.Format(
-                    "ImportCompletedMessage",
-                    _uiLanguage,
-                    records.Package.Name,
-                    records.Cards.Count),
-                Text("ImportCompletedTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
-        }
-        catch (LocalStorageException exception)
-        {
-            StorageErrorDialog.Show(this, "PackageSaveFailed", exception);
-        }
+        ImportDeckV2(package);
     }
 
     private void ImportDeckV2(ImportedPackage package)
@@ -310,8 +280,8 @@ public partial class MainWindow
         {
             Title = Text("PackageExportSaveTitle"),
             Filter = Text("ImportFileFilter"),
-            DefaultExt = ".json",
-            FileName = $"certif-buddy-{string.Join("_", selectedPackage.Package.Name.Split(Path.GetInvalidFileNameChars()))}.json",
+            DefaultExt = ".bdeck",
+            FileName = $"certif-buddy-{string.Join("_", selectedPackage.Package.Name.Split(Path.GetInvalidFileNameChars()))}.bdeck",
             AddExtension = true,
             OverwritePrompt = true,
             ValidateNames = true
@@ -338,8 +308,8 @@ public partial class MainWindow
                 return;
             }
 
-            var json = PackageExportSerializer.Serialize(package, _localStore.GetCards(package.Id));
-            await File.WriteAllBytesAsync(fileDialog.FileName, json);
+            var compiled = BdeckSerializer.Write(DeckContentFactory.FromRecords(package, _localStore.GetCards(package.Id)));
+            await File.WriteAllBytesAsync(fileDialog.FileName, compiled);
             MessageBox.Show(
                 this,
                 UiText.Format("PackageExportSavedMessage", _uiLanguage, Environment.NewLine, fileDialog.FileName),
@@ -352,6 +322,7 @@ public partial class MainWindow
             ShowPackageStorageError("PackageNotExported", exception);
         }
         catch (Exception exception) when (exception is IOException
+            or InvalidDataException
             or UnauthorizedAccessException
             or ArgumentException
             or System.Security.SecurityException
@@ -489,8 +460,8 @@ public partial class MainWindow
         var fileDialog = new SaveFileDialog
         {
             Title = Text("TemplateSaveTitle"),
-            Filter = Text("ImportFileFilter"),
-            DefaultExt = ".json",
+            Filter = Text("DeckSourceFileFilter"),
+            DefaultExt = ".yaml",
             FileName = Text("TemplateFileName"),
             AddExtension = true,
             OverwritePrompt = true,
@@ -506,7 +477,7 @@ public partial class MainWindow
         {
             File.WriteAllText(
                 fileDialog.FileName,
-                PackageImportTemplate.CreateJson(),
+                DeckImportTemplate.CreateYaml(),
                 new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
             MessageBox.Show(
                 UiText.Format(

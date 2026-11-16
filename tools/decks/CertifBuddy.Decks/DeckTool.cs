@@ -76,7 +76,7 @@ public static class DeckTool
                     RequireExtension(input, ".json");
                     deck = LegacyDeckConverter.Convert(
                         LocalFilePaths.ReadAllBytes(input, PackageImportParser.MaximumFileSizeBytes),
-                        options.GetValueOrDefault("--language"));
+                        options.GetValueOrDefault("--language"), validateBusiness: !skip);
                 }
                 else
                 {

@@ -5,6 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
+using CertifBuddy.Infrastructure;
 
 namespace CertifBuddy.Tests;
 
@@ -134,10 +135,50 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.IsGreaterThanOrEqualTo(0, checkboxAnswerIndex);
             Assert.IsLessThan(checkboxAnswerIndex, radioAnswerIndex, generatedAnswer);
             VerifyLegacyTextRendersLiterally(card);
+            var records = ImportedPackage.FromDeckV2(new DeckV2(card.PackageId, "Deck", "fr", [content]))
+                .CreateRecords("Deck", DateTimeOffset.UtcNow);
+            Store.CreatePackage(records.Package, records.Cards, records.ImportedAt);
+            var manager = new PackageQuestionsWindow(Store, records.Package, "fr");
+            try
+            {
+                Control<ListBox>(manager, "PackageCardsList").SelectedIndex = 0;
+                Assert.IsFalse(Control<Button>(manager, "EditCardButton").IsEnabled);
+                StringAssert.Contains((string)Control<Button>(manager, "EditCardButton").ToolTip, "YAML");
+            }
+            finally
+            {
+                manager.Close();
+            }
         }
+
         finally
         {
             prompt.Close();
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
+    public void Library_CompiledDecksDoNotAutomaticallyLinkToSameNamedLocalPackages()
+    {
+        var local = CreatePackageData(1);
+        Store.CreatePackage(local.Package, local.Cards, local.Package.CreatedAt);
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        try
+        {
+            VerifyLibrary_ViewsCardsDownloadsPackagesAndTracksDownloadedEntries();
+        }
+        finally
+        {
             application.Shutdown();
         }
     }

@@ -15,7 +15,7 @@ public static class DeckV2Validator
 
         if (deck.Language is { } language
             && (CountCharacters(language) is < 2 or > 255
-                || !PackageImportParser.IsValidLanguageTag(language)))
+                || !LanguageTagValidator.IsValid(language)))
         {
             throw Invalid("$.language", "la balise BCP 47 est invalide");
         }

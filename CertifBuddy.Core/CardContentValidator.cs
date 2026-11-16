@@ -57,7 +57,7 @@ public static class CardContentValidator
         if (!string.IsNullOrWhiteSpace(language))
         {
             if (CountCharacters(language) is < 2 or > MaximumLanguageLength
-                || !PackageImportParser.IsValidLanguageTag(language))
+                || !LanguageTagValidator.IsValid(language))
             {
                 throw new ArgumentException("The language tag is invalid.", "language");
             }

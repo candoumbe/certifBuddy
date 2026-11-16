@@ -1,4 +1,4 @@
-namespace CertifBuddy.Core;
+namespace CertifBuddy.Decks;
 
 public static class PackageImportTemplate
 {

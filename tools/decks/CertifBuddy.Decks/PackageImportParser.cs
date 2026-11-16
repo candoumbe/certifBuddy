@@ -1,7 +1,8 @@
 using System.Text;
 using System.Text.Json;
+using CertifBuddy.Core;
 
-namespace CertifBuddy.Core;
+namespace CertifBuddy.Decks;
 
 public sealed class PackageImportParser
 {
@@ -40,37 +41,6 @@ public sealed class PackageImportParser
         {
             "text",
             "correct"
-        };
-
-    private static readonly HashSet<string> GrandfatheredLanguageTags =
-        new(StringComparer.OrdinalIgnoreCase)
-        {
-            "art-lojban",
-            "cel-gaulish",
-            "en-GB-oed",
-            "i-ami",
-            "i-bnn",
-            "i-default",
-            "i-enochian",
-            "i-hak",
-            "i-klingon",
-            "i-lux",
-            "i-mingo",
-            "i-navajo",
-            "i-pwn",
-            "i-tao",
-            "i-tay",
-            "i-tsu",
-            "no-bok",
-            "no-nyn",
-            "sgn-BE-FR",
-            "sgn-BE-NL",
-            "sgn-CH-DE",
-            "zh-guoyu",
-            "zh-hakka",
-            "zh-min",
-            "zh-min-nan",
-            "zh-xiang"
         };
 
     public ImportedPackage Parse(ReadOnlySpan<byte> utf8Json, string uiLanguage = "fr")
@@ -269,7 +239,7 @@ public sealed class PackageImportParser
             language = languageElement.GetString();
             if (language is null
                 || CountCharacters(language) is < 2 or > 255
-                || !IsValidLanguageTag(language))
+                || !LanguageTagValidator.IsValid(language))
             {
                 throw Invalid($"{path}.language", "la balise de langue BCP 47 est invalide");
             }
@@ -532,132 +502,6 @@ public sealed class PackageImportParser
                 position++;
             }
         }
-    }
-
-    internal static bool IsValidLanguageTag(string value)
-    {
-        if (GrandfatheredLanguageTags.Contains(value))
-        {
-            return true;
-        }
-
-        var subtags = value.Split('-');
-        if (subtags.Length == 0)
-        {
-            return false;
-        }
-
-        if (string.Equals(subtags[0], "x", StringComparison.OrdinalIgnoreCase))
-        {
-            return subtags.Length > 1
-                && subtags.Skip(1).All(subtag => IsAlphaNumeric(subtag, 1, 8));
-        }
-
-        var index = 0;
-        var language = subtags[index];
-        if (IsAlpha(language, 2, 3))
-        {
-            index++;
-            var extlangCount = 0;
-            while (index < subtags.Length
-                && extlangCount < 3
-                && IsAlpha(subtags[index], 3, 3))
-            {
-                extlangCount++;
-                index++;
-            }
-        }
-        else if (IsAlpha(language, 4, 4) || IsAlpha(language, 5, 8))
-        {
-            index++;
-        }
-        else
-        {
-            return false;
-        }
-
-        if (index < subtags.Length && IsAlpha(subtags[index], 4, 4))
-        {
-            index++;
-        }
-
-        if (index < subtags.Length
-            && (IsAlpha(subtags[index], 2, 2) || IsNumeric(subtags[index], 3, 3)))
-        {
-            index++;
-        }
-
-        while (index < subtags.Length
-            && (IsAlphaNumeric(subtags[index], 5, 8)
-                || (subtags[index].Length == 4
-                    && char.IsAsciiDigit(subtags[index][0])
-                    && IsAlphaNumeric(subtags[index], 4, 4))))
-        {
-            index++;
-        }
-
-        var extensionSingletons = new HashSet<char>();
-        while (index < subtags.Length
-            && subtags[index].Length == 1
-            && !string.Equals(subtags[index], "x", StringComparison.OrdinalIgnoreCase))
-        {
-            var singleton = char.ToLowerInvariant(subtags[index][0]);
-            if (!char.IsAsciiLetterOrDigit(singleton) || !extensionSingletons.Add(singleton))
-            {
-                return false;
-            }
-
-            index++;
-            var extensionStart = index;
-            while (index < subtags.Length && IsAlphaNumeric(subtags[index], 2, 8))
-            {
-                index++;
-            }
-
-            if (index == extensionStart)
-            {
-                return false;
-            }
-        }
-
-        if (index < subtags.Length
-            && string.Equals(subtags[index], "x", StringComparison.OrdinalIgnoreCase))
-        {
-            index++;
-            var privateUseStart = index;
-            while (index < subtags.Length && IsAlphaNumeric(subtags[index], 1, 8))
-            {
-                index++;
-            }
-
-            if (index == privateUseStart)
-            {
-                return false;
-            }
-        }
-
-        return index == subtags.Length;
-    }
-
-    private static bool IsAlpha(string value, int minimumLength, int maximumLength)
-    {
-        return value.Length >= minimumLength
-            && value.Length <= maximumLength
-            && value.All(char.IsAsciiLetter);
-    }
-
-    private static bool IsNumeric(string value, int minimumLength, int maximumLength)
-    {
-        return value.Length >= minimumLength
-            && value.Length <= maximumLength
-            && value.All(char.IsAsciiDigit);
-    }
-
-    private static bool IsAlphaNumeric(string value, int minimumLength, int maximumLength)
-    {
-        return value.Length >= minimumLength
-            && value.Length <= maximumLength
-            && value.All(char.IsAsciiLetterOrDigit);
     }
 
     private static int CountCharacters(string value)

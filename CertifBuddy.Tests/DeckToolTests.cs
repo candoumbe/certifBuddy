@@ -250,6 +250,32 @@ public sealed class DeckToolTests
             JsonSerializer.Serialize(BdeckSerializer.Read(File.ReadAllBytes(again))));
     }
 
+    [TestMethod]
+    public void Compile_LegacySkipValidationOmitsPresenceChecksButNotFieldTypes()
+    {
+        var json = Path.Combine(_root, "legacy.json");
+        File.WriteAllText(json, """
+            {"format":"certif-buddy","schemaVersion":1,"title":"Incomplete",
+             "cards":[{"question":"","answer":""}]}
+            """);
+        Assert.AreEqual(1, Run("compile", json, "--legacy", "--output", Compiled).Code);
+        Assert.IsFalse(File.Exists(Compiled));
+
+        var result = Run("compile", json, "--legacy", "--output", Compiled, "--skip-validation");
+        Assert.AreEqual(0, result.Code, result.Error);
+        StringAssert.Contains(result.Error, "validation métier ignorée");
+        Assert.AreEqual(1, Run("validate", Compiled).Code);
+
+        var compiledBytes = File.ReadAllBytes(Compiled);
+        File.WriteAllText(json, """
+            {"format":"certif-buddy","schemaVersion":1,"title":"Invalid",
+             "cards":[{"question":"Q","answer":42}]}
+            """);
+        Assert.AreEqual(1, Run("compile", json, "--legacy", "--output", Compiled,
+            "--skip-validation", "--force").Code);
+        CollectionAssert.AreEqual(compiledBytes, File.ReadAllBytes(Compiled));
+    }
+
     private void Success(params string[] args)
     {
         var result = Run(args);

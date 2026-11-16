@@ -22,7 +22,7 @@ public sealed class PackageExportSerializerTests : LocalStoreTestBase
         var json = PackageExportSerializer.Serialize(package, Store.GetCards(package.Id));
         var path = Path.Combine(TestDirectory, "export.json");
         File.WriteAllBytes(path, json);
-        var imported = new PackageImportFileReader().Read(path);
+        var imported = new PackageImportParser().Parse(File.ReadAllBytes(path));
 
         Assert.AreEqual("Renamed package", imported.Title);
         Assert.HasCount(2, imported.Cards);

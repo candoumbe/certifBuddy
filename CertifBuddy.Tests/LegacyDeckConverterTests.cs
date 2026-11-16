@@ -52,17 +52,71 @@ public sealed class LegacyDeckConverterTests
     }
 
     [TestMethod]
-    public void Convert_RequiresExplicitLanguageForMixedLegacyLanguages()
+    public void Convert_PreservesImageSectionsBytesAndTagsWithoutReusingGeneratedIdentities()
     {
-        var json = Encoding.UTF8.GetBytes("""
-            {"format":"certif-buddy","schemaVersion":1,"title":"Mixed","cards":[
-              {"question":"Q","answer":"A","language":"fr"},
-              {"question":"Q","answer":"A"}
-            ]}
-            """);
+        var json = JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            format = "certif-buddy",
+            schemaVersion = 1,
+            title = "Images",
+            cards = new[]
+            {
+                new { question = "Q", answer = "A", image = CardImageTestData.Png,
+                    answerImage = CardImageTestData.Png, tags = new[] { "one", "two" } }
+            }
+        });
+        var first = LegacyDeckConverter.Convert(json);
+        var second = LegacyDeckConverter.Convert(json);
+        var compiled = BdeckSerializer.Read(BdeckSerializer.Write(first));
+
+        Assert.AreNotEqual(first.Uid, second.Uid);
+        Assert.AreNotEqual(first.Cards[0].Uid, second.Cards[0].Uid);
+        Assert.IsNull(first.Language);
+        CollectionAssert.AreEqual(new[] { "one", "two" }, compiled.Cards[0].Tags.ToArray());
+        var images = compiled.Cards[0].Elements.Cast<DeckImageV2>().ToArray();
+        Assert.AreEqual(DeckSection.Question, images[0].Section);
+        Assert.AreEqual(DeckSection.Answer, images[1].Section);
+        foreach (var image in images)
+        {
+            CollectionAssert.AreEqual(CardImageTestData.Png, image.ImageData);
+        }
+    }
+
+    [TestMethod]
+    [DataRow(null)]
+    [DataRow("en")]
+    public void Convert_RequiresExplicitLanguageForMixedLegacyLanguages(string? secondLanguage)
+    {
+        var cards = new[]
+        {
+            new Dictionary<string, object> { ["question"] = "Q", ["answer"] = "A", ["language"] = "fr" },
+            new Dictionary<string, object> { ["question"] = "Q", ["answer"] = "A" }
+        };
+        if (secondLanguage is not null)
+        {
+            cards[1]["language"] = secondLanguage;
+        }
+
+        var json = JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            format = "certif-buddy", schemaVersion = 1, title = "Mixed", cards
+        });
 
         Assert.ThrowsExactly<InvalidDataException>(() => LegacyDeckConverter.Convert(json));
         Assert.AreEqual("en", LegacyDeckConverter.Convert(json, "en").Language);
+    }
+
+    [TestMethod]
+    public void Convert_PreservesAHomogeneousLanguageAcrossMultipleCards()
+    {
+        var deck = LegacyDeckConverter.Convert(Encoding.UTF8.GetBytes("""
+            {"format":"certif-buddy","schemaVersion":1,"title":"French","cards":[
+              {"question":"Q1","answer":"A1","language":"fr"},
+              {"question":"Q2","answer":"A2","language":"fr"}
+            ]}
+            """));
+
+        Assert.AreEqual("fr", deck.Language);
     }
 
     private static void AssertLiteral(string expected, string? markdown)

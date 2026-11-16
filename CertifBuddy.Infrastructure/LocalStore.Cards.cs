@@ -139,11 +139,11 @@ public sealed partial class LocalStore
                     """;
                 positionCommand.Parameters.AddWithValue("$package_id", packageId);
                 var position = Convert.ToInt32(positionCommand.ExecuteScalar());
-                if (position >= PackageImportParser.MaximumCards)
+                if (position >= DeckV2Parser.MaximumCards)
                 {
                     throw new ArgumentOutOfRangeException(
                         nameof(packageId),
-                        $"Un paquet ne peut pas contenir plus de {PackageImportParser.MaximumCards} cartes.");
+                        $"Un paquet ne peut pas contenir plus de {DeckV2Parser.MaximumCards} cartes.");
                 }
 
                 Execute(connection, transaction, """
