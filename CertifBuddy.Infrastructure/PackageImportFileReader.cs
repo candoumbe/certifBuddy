@@ -44,7 +44,25 @@ public sealed class PackageImportFileReader
                 throw FileTooLarge(uiLanguage);
             }
 
-            return _parser.Parse(bytes.AsSpan(0, bytesRead), uiLanguage);
+            var fileContents = bytes.AsSpan(0, bytesRead);
+            if (string.Equals(
+                Path.GetExtension(filePath),
+                ".bdeck",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    return ImportedPackage.FromDeckV2(BdeckSerializer.Read(fileContents));
+                }
+                catch (InvalidDataException exception)
+                {
+                    throw new PackageImportException(
+                        UiText.Format("DeckFileInvalid", uiLanguage, exception.Message),
+                        exception);
+                }
+            }
+
+            return _parser.Parse(fileContents, uiLanguage);
         }
         catch (PackageImportException)
         {

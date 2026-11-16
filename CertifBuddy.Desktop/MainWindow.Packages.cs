@@ -24,7 +24,7 @@ public partial class MainWindow
         {
             Title = Text("SelectImportFileTitle"),
             Filter = Text("ImportFileFilter"),
-            DefaultExt = ".json",
+            DefaultExt = ".bdeck",
             CheckFileExists = true,
             Multiselect = false
         };
@@ -49,10 +49,13 @@ public partial class MainWindow
             return;
         }
 
-        var previewWindow = new ImportPreviewWindow(package)
+        if (package.Uid is not null)
         {
-            Owner = this
-        };
+            ImportDeckV2(package);
+            return;
+        }
+
+        var previewWindow = new ImportPreviewWindow(package) { Owner = this };
         if (previewWindow.ShowDialog() != true)
         {
             return;
@@ -69,6 +72,63 @@ public partial class MainWindow
                     _uiLanguage,
                     records.Package.Name,
                     records.Cards.Count),
+                Text("ImportCompletedTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (LocalStorageException exception)
+        {
+            StorageErrorDialog.Show(this, "PackageSaveFailed", exception);
+        }
+    }
+
+    private void ImportDeckV2(ImportedPackage package)
+    {
+        PackageImportRecords records;
+        DeckImportChangeSummary changes;
+        try
+        {
+            records = package.CreateRecords(package.Title, DateTimeOffset.UtcNow);
+            changes = _localStore.PreviewDeckImport(records);
+        }
+        catch (ArgumentException exception)
+        {
+            MessageBox.Show(
+                this,
+                exception.Message,
+                Text("ImportFailedTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            return;
+        }
+        catch (LocalStorageException exception)
+        {
+            StorageErrorDialog.Show(this, "PackageSaveFailed", exception);
+            return;
+        }
+
+        var previewWindow = new DeckImportPreviewWindow(package.Title, changes)
+        {
+            Owner = this
+        };
+        if (previewWindow.ShowDialog() != true)
+        {
+            return;
+        }
+
+        try
+        {
+            var applied = _localStore.ApplyDeckImport(records);
+            RefreshPackageList(records.Package.Id);
+            MessageBox.Show(
+                this,
+                UiText.Format(
+                    "DeckImportCompletedMessage",
+                    _uiLanguage,
+                    records.Package.Name,
+                    applied.Added,
+                    applied.Modified,
+                    applied.Removed),
                 Text("ImportCompletedTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
