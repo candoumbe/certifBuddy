@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 24;
+    public const int CurrentSchemaVersion = 25;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -121,7 +121,7 @@ public sealed class LocalDatabase
         while (version < CurrentSchemaVersion)
         {
             var migratingFromVersion = version;
-            var migrateCardImages = version == 15;
+            var migrateCardImages = version is 15 or 24;
             if (migrateCardImages)
             {
                 SetForeignKeyEnforcement(connection, enabled: false);
@@ -263,6 +263,10 @@ public sealed class LocalDatabase
                     case 23:
                         ApplyDeckV2Migration(connection, transaction);
                         version = 24;
+                        break;
+                    case 24:
+                        ApplyComposedCardContentMigration(connection, transaction);
+                        version = 25;
                         break;
                     default:
                         throw new InvalidOperationException(
@@ -412,6 +416,48 @@ public sealed class LocalDatabase
             CREATE UNIQUE INDEX IF NOT EXISTS ix_packages_library_source
                 ON packages(library_source)
                 WHERE library_source IS NOT NULL;
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyComposedCardContentMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            CREATE TABLE composed_cards (
+                id TEXT PRIMARY KEY NOT NULL,
+                package_id TEXT NOT NULL REFERENCES packages(id) ON DELETE CASCADE,
+                position INTEGER NOT NULL CHECK (position >= 0),
+                question TEXT NOT NULL,
+                answer TEXT NOT NULL,
+                explanation TEXT,
+                language TEXT,
+                created_at TEXT NOT NULL,
+                type TEXT NOT NULL DEFAULT 'card' CHECK (type IN ('card', 'qcm')),
+                image_data BLOB,
+                answer_image_data BLOB,
+                deck_content TEXT,
+                uid TEXT NOT NULL,
+                is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+                CHECK (deck_content IS NOT NULL OR length(trim(question)) > 0 OR image_data IS NOT NULL),
+                CHECK (deck_content IS NOT NULL OR length(trim(answer)) > 0),
+                UNIQUE (package_id, position)
+            );
+            INSERT INTO composed_cards (
+                id, package_id, position, question, answer, explanation, language, created_at,
+                type, image_data, answer_image_data, deck_content, uid, is_active
+            )
+            SELECT id, package_id, position, question, answer, explanation, language, created_at,
+                type, image_data, answer_image_data, deck_content, uid, is_active
+            FROM cards;
+            DROP TABLE cards;
+            ALTER TABLE composed_cards RENAME TO cards;
+            CREATE INDEX ix_cards_package_position ON cards(package_id, position);
+            CREATE UNIQUE INDEX ix_cards_package_active_position ON cards(package_id, position) WHERE is_active = 1;
+            CREATE UNIQUE INDEX ix_cards_package_uid ON cards(package_id, uid);
             """;
         command.ExecuteNonQuery();
     }

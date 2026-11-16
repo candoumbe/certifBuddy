@@ -6,6 +6,28 @@ namespace CertifBuddy.Tests;
 public sealed class DeckImportPersistenceTests : LocalStoreTestBase
 {
     [TestMethod]
+    public void ApplyDeckImport_PersistsControlsOnlyAndImageOnlyCardsWithoutInventingText()
+    {
+        var deck = new DeckV2(Guid.NewGuid().ToString("D"), "Composed", null,
+        [
+            new DeckCardV2(Guid.NewGuid().ToString("D"), null, null, null,
+                [new DeckCheckboxV2("CHECK", "Check", true)], []),
+            new DeckCardV2(Guid.NewGuid().ToString("D"), null, null, null,
+                [new DeckImageV2("QUESTION", DeckSection.Question, "q.png", null, CardImageTestData.Png),
+                 new DeckImageV2("ANSWER", DeckSection.Answer, "a.png", null, CardImageTestData.Png)], [])
+        ]);
+        var records = ImportedPackage.FromDeckV2(deck).CreateRecords(deck.Title, Utc(2026, 11, 16, 8));
+
+        Store.ApplyDeckImport(records);
+
+        var stored = Store.GetCards(deck.Uid);
+        Assert.HasCount(2, stored);
+        Assert.IsTrue(stored.All(card => card.Question == string.Empty && card.Answer == string.Empty));
+        Assert.IsInstanceOfType<DeckCheckboxV2>(stored[0].DeckContent!.Elements[0]);
+        Assert.AreEqual(DeckSection.Answer, stored[1].DeckContent!.Elements[1].Section);
+    }
+
+    [TestMethod]
     public void ApplyDeckImport_ReplacingWithALargerDeckDoesNotCollideWithArchivedPositions()
     {
         var deckUid = Guid.NewGuid().ToString("D");
