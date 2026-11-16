@@ -88,20 +88,8 @@ public partial class MainWindow
 
         try
         {
-            var applied = _localStore.ApplyDeckImport(records);
+            _localStore.ApplyDeckImport(records);
             RefreshPackageList(records.Package.Id);
-            MessageBox.Show(
-                this,
-                UiText.Format(
-                    "DeckImportCompletedMessage",
-                    _uiLanguage,
-                    records.Package.Name,
-                    applied.Added,
-                    applied.Modified,
-                    applied.Removed),
-                Text("ImportCompletedTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
         }
         catch (LocalStorageException exception)
         {
@@ -310,12 +298,6 @@ public partial class MainWindow
 
             var compiled = BdeckSerializer.Write(DeckContentFactory.FromRecords(package, _localStore.GetCards(package.Id)));
             await File.WriteAllBytesAsync(fileDialog.FileName, compiled);
-            MessageBox.Show(
-                this,
-                UiText.Format("PackageExportSavedMessage", _uiLanguage, Environment.NewLine, fileDialog.FileName),
-                Text("PackageExportSavedTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
         }
         catch (LocalStorageException exception)
         {
