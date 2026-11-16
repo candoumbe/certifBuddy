@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using YamlDotNet.Core;
+using YamlDotNet.Core.Events;
 using YamlDotNet.RepresentationModel;
 
 namespace CertifBuddy.Core;
@@ -18,7 +19,7 @@ public sealed class DeckV2Parser
 
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
-    public DeckV2 Parse(ReadOnlySpan<byte> yamlUtf8, string imageDirectory)
+    public DeckV2 Parse(ReadOnlySpan<byte> yamlUtf8, string imageDirectory, bool validateBusiness = true)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(imageDirectory);
         if (yamlUtf8.Length > MaximumSourceSizeBytes)
@@ -38,6 +39,7 @@ public sealed class DeckV2Parser
 
         try
         {
+            CheckYamlEvents(yaml);
             var stream = new YamlStream();
             using var reader = new StringReader(yaml);
             stream.Load(reader);
@@ -48,7 +50,7 @@ public sealed class DeckV2Parser
 
             var root = stream.Documents[0].RootNode;
             RejectAliasesAndTags(root);
-            return ReadDeck(root, imageDirectory);
+            return ReadDeck(root, imageDirectory, validateBusiness);
         }
         catch (DeckSourceException)
         {
@@ -61,6 +63,10 @@ public sealed class DeckV2Parser
                 checked((int)exception.Start.Line + 1),
                 $"syntaxe YAML invalide : {exception.Message}");
         }
+        catch (InvalidDataException exception)
+        {
+            throw new DeckSourceException("$", null, exception.Message);
+        }
         catch (Exception exception) when (
             exception is InvalidOperationException or ArgumentException)
         {
@@ -68,7 +74,7 @@ public sealed class DeckV2Parser
         }
     }
 
-    public DeckV2 CompileFile(string yamlPath, string imageDirectory)
+    public DeckV2 CompileFile(string yamlPath, string imageDirectory, bool validateBusiness = true)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(yamlPath);
         try
@@ -85,7 +91,7 @@ public sealed class DeckV2Parser
 
             var bytes = new byte[checked((int)stream.Length)];
             stream.ReadExactly(bytes);
-            return Parse(bytes, imageDirectory);
+            return Parse(bytes, imageDirectory, validateBusiness);
         }
         catch (DeckSourceException)
         {
@@ -98,7 +104,7 @@ public sealed class DeckV2Parser
         }
     }
 
-    private static DeckV2 ReadDeck(YamlNode root, string imageDirectory)
+    private static DeckV2 ReadDeck(YamlNode root, string imageDirectory, bool validateBusiness)
     {
         var mapping = RequireMapping(root, "$");
         EnsureKnownProperties(mapping, ["schemaVersion", "uid", "title", "language", "cards"], "$");
@@ -136,7 +142,7 @@ public sealed class DeckV2Parser
         for (var index = 0; index < cardsNode.Children.Count; index++)
         {
             var path = $"$.cards[{index}]";
-            var card = ReadCard(cardsNode.Children[index], path, imageRoot, ref totalImageBytes);
+            var card = ReadCard(cardsNode.Children[index], path, imageRoot, ref totalImageBytes, validateBusiness);
             if (!cardUids.Add(card.Uid))
             {
                 throw Invalid($"{path}.uid", "UID de carte dupliqué dans le deck", cardsNode.Children[index]);
@@ -152,7 +158,8 @@ public sealed class DeckV2Parser
         YamlNode node,
         string path,
         string imageRoot,
-        ref long totalImageBytes)
+        ref long totalImageBytes,
+        bool validateBusiness)
     {
         var mapping = RequireMapping(node, path);
         EnsureKnownProperties(
@@ -176,7 +183,8 @@ public sealed class DeckV2Parser
             answer,
             instructions,
             elements,
-            mapping);
+            mapping,
+            validateBusiness);
 
         return new DeckCardV2(uid, instructions, question, answer, elements, tags);
     }
@@ -372,7 +380,8 @@ public sealed class DeckV2Parser
         string? answer,
         string? instructions,
         IReadOnlyList<DeckElementV2> elements,
-        YamlNode source)
+        YamlNode source,
+        bool validateBusiness)
     {
         var elementsById = elements.ToDictionary(element => element.Id, StringComparer.Ordinal);
         var referencedIds = new HashSet<string>(StringComparer.Ordinal);
@@ -398,7 +407,7 @@ public sealed class DeckV2Parser
 
         var explicitQuestion = HasVisibleText(normalizedQuestion)
             || elements.Any(element => element.Section == DeckSection.Question);
-        if (!explicitQuestion)
+        if (validateBusiness && !explicitQuestion)
         {
             throw Invalid($"{path}.question", "la question composée est vide", source);
         }
@@ -409,7 +418,7 @@ public sealed class DeckV2Parser
             .Where(element => element is DeckCheckboxV2 or DeckChoiceControlV2)
             .ToArray();
         var answerCanBeGenerated = controls.Length > 0 && controls.All(HasExpectedAnswer);
-        if (!explicitAnswer && !answerCanBeGenerated)
+        if (validateBusiness && !explicitAnswer && !answerCanBeGenerated)
         {
             throw Invalid($"{path}.answer", "la réponse composée est vide et ne peut pas être générée", source);
         }
@@ -544,7 +553,7 @@ public sealed class DeckV2Parser
             throw Invalid(path, "une image est limitée à 4 Mio", source);
         }
 
-        var data = File.ReadAllBytes(file.FullName);
+        var data = LocalFilePaths.ReadAllBytes(file.FullName, MaximumImageBytes);
         var validationError = CardImageValidator.GetValidationError(data);
         if (validationError is not null)
         {
@@ -563,10 +572,7 @@ public sealed class DeckV2Parser
             throw new DeckSourceException("$.elements", null, "le dossier d’images est introuvable");
         }
 
-        if ((directory.Attributes & FileAttributes.ReparsePoint) != 0)
-        {
-            throw new DeckSourceException("$.elements", null, "le dossier d’images ne peut pas être un lien symbolique");
-        }
+        LocalFilePaths.RejectLinks(root);
 
         return root;
     }
@@ -661,6 +667,11 @@ public sealed class DeckV2Parser
             throw Invalid(path, "une chaîne est attendue", node);
         }
 
+        if (IsNonStringScalar(scalar))
+        {
+            throw Invalid(path, "une chaîne est attendue (utiliser des guillemets pour un nombre ou booléen)", node);
+        }
+
         return scalar.Value ?? string.Empty;
     }
 
@@ -688,7 +699,7 @@ public sealed class DeckV2Parser
             throw Invalid($"{path}.{property}", "une chaîne est attendue", node);
         }
 
-        return value.Value;
+        return ReadRequiredString(value, $"{path}.{property}");
     }
 
     private static bool? OptionalBoolean(YamlMappingNode mapping, string property, string path)
@@ -698,13 +709,13 @@ public sealed class DeckV2Parser
             return null;
         }
 
-        if (node is YamlScalarNode scalar
+        if (node is YamlScalarNode { Style: ScalarStyle.Plain } scalar
             && string.Equals(scalar.Value, "true", StringComparison.Ordinal))
         {
             return true;
         }
 
-        if (node is YamlScalarNode { Value: "false" })
+        if (node is YamlScalarNode { Style: ScalarStyle.Plain, Value: "false" })
         {
             return false;
         }
@@ -739,6 +750,42 @@ public sealed class DeckV2Parser
             && (scalar.Value.Length == 0
                 || scalar.Value == "~"
                 || string.Equals(scalar.Value, "null", StringComparison.OrdinalIgnoreCase));
+
+    private static bool IsNonStringScalar(YamlScalarNode scalar) =>
+        scalar.Style == ScalarStyle.Plain
+        && (bool.TryParse(scalar.Value, out _)
+            || double.TryParse(scalar.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out _));
+
+    private static void CheckYamlEvents(string yaml)
+    {
+        using var reader = new StringReader(yaml);
+        var parser = new Parser(reader);
+        var depth = 0;
+        while (parser.MoveNext())
+        {
+            var current = parser.Current!;
+            var line = checked((int)current.Start.Line + 1);
+            if (current is AnchorAlias)
+            {
+                throw new DeckSourceException("$", line, "les alias YAML ne sont pas pris en charge");
+            }
+
+            if (current is NodeEvent node && !node.Tag.IsEmpty)
+            {
+                throw new DeckSourceException("$", line, "les tags YAML explicites ne sont pas pris en charge");
+            }
+
+            if (current is MappingStart or SequenceStart && ++depth > 64)
+            {
+                throw new DeckSourceException("$", line, "la profondeur YAML dépasse 64");
+            }
+
+            if (current is MappingEnd or SequenceEnd)
+            {
+                depth--;
+            }
+        }
+    }
 
     private static void ValidateFieldLength(string? value, string path, YamlNode source)
     {

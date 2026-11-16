@@ -29,6 +29,89 @@ public sealed class DeckV2ParserTests
     }
 
     [TestMethod]
+    public void Parse_SkipBusinessValidationStillProducesCanonicalIdsButImportRejectsMissingContent()
+    {
+        var source = Encoding.UTF8.GetBytes("""
+            schemaVersion: 2
+            title: Incomplete
+            cards:
+              - elements:
+                  - id: enabled
+                    kind: checkbox
+                    section: question
+                    label: Enabled
+            """);
+
+        Assert.ThrowsExactly<DeckSourceException>(() => _parser.Parse(source, _imageDirectory));
+        var deck = _parser.Parse(source, _imageDirectory, validateBusiness: false);
+        Assert.AreEqual("ENABLED", deck.Cards[0].Elements.Single().Id);
+        Assert.IsTrue(Guid.TryParseExact(deck.Uid, "D", out _));
+        var compiled = BdeckSerializer.Write(deck, validateBusiness: false);
+        Assert.ThrowsExactly<InvalidDataException>(() => BdeckSerializer.Read(compiled));
+    }
+
+    [TestMethod]
+    [DataRow("question: '{{unknown}}'")]
+    [DataRow("question: !custom value")]
+    [DataRow("question: 123")]
+    [DataRow("question: true")]
+    [DataRow("question: Q\n    answer: A\n    answer: B")]
+    public void Parse_SkipBusinessValidationNeverBypassesStructureOrReferenceChecks(string fields)
+    {
+        var source = Encoding.UTF8.GetBytes("schemaVersion: 2\ntitle: Invalid\ncards:\n  - " + fields);
+
+        Assert.ThrowsExactly<DeckSourceException>(() =>
+            _parser.Parse(source, _imageDirectory, validateBusiness: false));
+    }
+
+    [TestMethod]
+    public void Parse_RejectsExcessiveDepthBeforeBuildingTheYamlGraph()
+    {
+        var source = Encoding.UTF8.GetBytes(new string('[', 1000) + "x" + new string(']', 1000));
+
+        var exception = Assert.ThrowsExactly<DeckSourceException>(() =>
+            _parser.Parse(source, _imageDirectory, validateBusiness: false));
+        StringAssert.Contains(exception.Message, "profondeur");
+    }
+
+    [TestMethod]
+    public void Read_RejectsCompiledControlInAnswerInsteadOfSilentlyMovingIt()
+    {
+        var deck = Parse("""
+            schemaVersion: 2
+            title: Deck
+            cards:
+              - question: Q
+                elements:
+                  - id: enabled
+                    kind: checkbox
+                    section: question
+                    label: Enabled
+                    expected: true
+            """);
+        using var buffer = new MemoryStream();
+        buffer.Write(BdeckSerializer.Write(deck));
+        using (var archive = new System.IO.Compression.ZipArchive(
+            buffer, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
+        {
+            var entry = archive.GetEntry("manifest.json")!;
+            System.Text.Json.Nodes.JsonNode manifest;
+            using (var stream = entry.Open())
+            {
+                manifest = System.Text.Json.Nodes.JsonNode.Parse(stream)!;
+            }
+
+            manifest["cards"]![0]!["elements"]![0]!["section"] = "answer";
+            entry.Delete();
+            using var output = archive.CreateEntry("manifest.json").Open();
+            using var writer = new System.Text.Json.Utf8JsonWriter(output);
+            manifest.WriteTo(writer);
+        }
+
+        Assert.ThrowsExactly<InvalidDataException>(() => BdeckSerializer.Read(buffer.ToArray()));
+    }
+
+    [TestMethod]
     public void Parse_NormalizesElementReferencesAndGeneratesAnswerFromExpectedControls()
     {
         var deck = Parse("""

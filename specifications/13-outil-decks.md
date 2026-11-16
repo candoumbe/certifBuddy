@@ -14,9 +14,9 @@ le succès ou l'échec.
 - Les conversions d'anciens fichiers utilisent uniquement si nécessaire [le contrat legacy](14-conversion-legacy-decks.md).
 - Ce document décrit l'outil sans inclure le schéma historique.
 
-Le codec binaire, le langage d'implémentation et la syntaxe finale des commandes sont des choix techniques
-à arrêter avant l'implémentation. Les noms `validation only` et `skip validation` ci-dessous décrivent des options,
-pas une ligne de commande déjà disponible.
+Choix d'implémentation : outil C#/.NET 10, commandes `compile`, `validate` et `decompile`.
+Le codec `.bdeck` est une archive ZIP avec manifeste JSON typé et versionné et images embarquées.
+La validation des images nécessite Windows, comme l'application Desktop.
 
 ## 2. Opérations
 
@@ -69,7 +69,9 @@ Elle ne désactive jamais :
 - la cohérence technique requise pour encoder le fichier, les UID et les identifiants canoniques.
 
 Elle ne désactive pas la génération des UID manquants ni la normalisation des identifiants locaux en majuscules.
-Le détail des règles métier pouvant être omises devra être explicité lors de l'implémentation.
+Dans l'implémentation, seules la présence d'une question composée visible et la présence d'une réponse
+explicite ou générable peuvent être omises. Toutes les autres règles restent obligatoires, notamment les
+références, les sections, les valeurs attendues, les libellés, les langues et les limites.
 
 Un avertissement doit signaler que la validation métier a été ignorée. La production d'un fichier dans ce mode
 ne garantit pas qu'il sera accepté par l'application. Celle-ci valide toujours les fichiers à l'import.

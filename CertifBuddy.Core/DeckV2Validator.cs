@@ -4,7 +4,7 @@ namespace CertifBuddy.Core;
 
 public static class DeckV2Validator
 {
-    public static void Validate(DeckV2 deck)
+    public static void Validate(DeckV2 deck, bool validateBusiness = true)
     {
         ArgumentNullException.ThrowIfNull(deck);
         ValidateUid(deck.Uid, "$.uid");
@@ -26,11 +26,12 @@ public static class DeckV2Validator
         }
 
         var cardUids = new HashSet<string>(StringComparer.Ordinal);
+        var totalImageBytes = 0L;
         for (var index = 0; index < deck.Cards.Count; index++)
         {
             var card = deck.Cards[index]
                 ?? throw Invalid($"$.cards[{index}]", "la carte ne peut pas être nulle");
-            ValidateCard(card, index);
+            ValidateCard(card, index, ref totalImageBytes, validateBusiness);
             if (!cardUids.Add(card.Uid))
             {
                 throw Invalid($"$.cards[{index}].uid", "UID de carte dupliqué dans le deck");
@@ -38,7 +39,7 @@ public static class DeckV2Validator
         }
     }
 
-    private static void ValidateCard(DeckCardV2 card, int index)
+    private static void ValidateCard(DeckCardV2 card, int index, ref long totalImageBytes, bool validateBusiness)
     {
         var path = $"$.cards[{index}]";
         ValidateUid(card.Uid, $"{path}.uid");
@@ -64,7 +65,6 @@ public static class DeckV2Validator
         }
 
         var elements = new Dictionary<string, DeckElementV2>(StringComparer.Ordinal);
-        var totalImageBytes = 0L;
         for (var elementIndex = 0; elementIndex < card.Elements.Count; elementIndex++)
         {
             var element = card.Elements[elementIndex]
@@ -131,7 +131,7 @@ public static class DeckV2Validator
             referencedIds);
         ValidateInstructions(card.Instructions, $"{path}.instructions");
 
-        if (!HasVisibleText(question)
+        if (validateBusiness && !HasVisibleText(question)
             && !card.Elements.Any(element => element.Section == DeckSection.Question))
         {
             throw Invalid($"{path}.question", "la question composée est vide");
@@ -142,7 +142,7 @@ public static class DeckV2Validator
         var controls = card.Elements
             .Where(element => element is DeckCheckboxV2 or DeckChoiceControlV2)
             .ToArray();
-        if (!hasExplicitAnswer
+        if (validateBusiness && !hasExplicitAnswer
             && (controls.Length == 0 || controls.Any(element => element switch
             {
                 DeckCheckboxV2 checkbox => checkbox.Expected is null,

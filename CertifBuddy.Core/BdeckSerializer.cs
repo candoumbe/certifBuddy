@@ -14,10 +14,10 @@ public static class BdeckSerializer
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
     };
 
-    public static byte[] Write(DeckV2 deck)
+    public static byte[] Write(DeckV2 deck, bool validateBusiness = true)
     {
         ArgumentNullException.ThrowIfNull(deck);
-        DeckV2Validator.Validate(deck);
+        DeckV2Validator.Validate(deck, validateBusiness);
         using var output = new MemoryStream();
         using (var archive = new ZipArchive(output, ZipArchiveMode.Create, leaveOpen: true))
         {
@@ -194,6 +194,11 @@ public static class BdeckSerializer
                 throw new InvalidDataException("Une carte compilée ne contient pas ses listes obligatoires.");
             }
 
+            if (card.Elements.Count > DeckV2Parser.MaximumElementsPerCard)
+            {
+                throw new InvalidDataException("La carte contient trop d’éléments.");
+            }
+
             var elements = new List<DeckElementV2>(card.Elements.Count);
             foreach (var element in card.Elements)
             {
@@ -236,6 +241,11 @@ public static class BdeckSerializer
                         break;
                     }
                     case "checkbox":
+                        if (section != DeckSection.Question || element.Label is null)
+                        {
+                            throw new InvalidDataException("La section ou le libellé du contrôle est invalide.");
+                        }
+
                         elements.Add(new DeckCheckboxV2(
                             element.Id,
                             element.Label ?? string.Empty,
@@ -244,6 +254,13 @@ public static class BdeckSerializer
                     case "radio":
                     case "select":
                     {
+                        if (section != DeckSection.Question || element.Options is null
+                            || element.Options.Count is < 2 or > DeckV2Parser.MaximumOptionsPerControl
+                            || element.Options.Any(option => option?.Id is null || option.Label is null))
+                        {
+                            throw new InvalidDataException("La section ou les options du contrôle sont invalides.");
+                        }
+
                         var options = element.Options?
                             .Select(option => new DeckOptionV2(
                                 option?.Id ?? string.Empty,
