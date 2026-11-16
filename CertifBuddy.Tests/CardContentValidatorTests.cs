@@ -1,3 +1,6 @@
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Text;
 using CertifBuddy.Core;
 
 namespace CertifBuddy.Tests;
@@ -128,17 +131,23 @@ public sealed class CardContentValidatorTests
     }
 
     [TestMethod]
-    public void ValidateAndNormalize_AcceptsImageAtMaximumSize()
+    public void ValidateAndNormalize_RejectsImageAbovePixelLimit()
     {
-        var image = new byte[CardImageValidator.MaximumImageSizeBytes];
-        CardImageTestData.Png.AsSpan(0, 8).CopyTo(image);
+        using var bitmap = new Bitmap(4001, 4000);
+        using var stream = new MemoryStream();
+        bitmap.Save(stream, ImageFormat.Png);
 
-        var normalized = CardContentValidator.ValidateAndNormalize(
-            new CardContent("Question", "Answer", null, null, [])
-            {
-                ImageData = image
-            });
+        var image = stream.ToArray();
+        var error = CardImageValidator.GetValidationError(image);
 
-        Assert.HasCount(CardImageValidator.MaximumImageSizeBytes, normalized.ImageData!);
+        Assert.AreEqual(UiText.Get("ParserImagePixelCount", "fr"), error);
+    }
+
+    [TestMethod]
+    public void ValidateAndNormalize_RejectsImageThatCannotBeDecoded()
+    {
+        var image = CardImageTestData.Png[..41];
+
+        Assert.IsNotNull(CardImageValidator.GetValidationError(image));
     }
 }

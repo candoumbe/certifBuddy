@@ -456,6 +456,8 @@ public static class UiText
             ["ParserExpectedBoolean"] = ("un booléen est attendu", "a boolean is required"),
             ["ParserImageFormat"] = ("l’image doit être au format PNG ou JPEG", "the image must be in PNG or JPEG format"),
             ["ParserImageSize"] = ("l’image doit contenir entre 1 octet et 4 Mio", "the image must contain between 1 byte and 4 MiB"),
+            ["ParserImagePixelCount"] = ("l’image ne peut pas dépasser 16 000 000 pixels", "the image cannot exceed 16,000,000 pixels"),
+            ["ParserImageDecoderUnavailable"] = ("la validation complète de l’image nécessite Windows", "full image validation requires Windows"),
             ["StartupInstanceUnresponsive"] = ("L’instance déjà ouverte n’a pas répondu. Réessayez dans quelques instants.", "The existing instance did not respond. Try again in a few moments."),
             ["StartupFailure"] = ("Certif Buddy n’a pas pu démarrer.", "Certif Buddy could not start."),
             ["ActivationServiceFailure"] = ("Le service d’activation de Certif Buddy a échoué.", "The Certif Buddy activation service failed.")
@@ -567,7 +569,8 @@ public static class UiText
             "ParserTagLength", "ParserUnknownProperty", "ParserDuplicateProperty",
             "ParserCardType", "ParserChoicesOnlyForQcm", "ParserChoiceDuplicate",
             "ParserChoiceNoCorrect", "ParserChoiceObject", "ParserExpectedBoolean",
-            "ParserImageFormat", "ParserImageSize"
+            "ParserImageFormat", "ParserImageSize", "ParserImagePixelCount",
+            "ParserImageDecoderUnavailable"
         };
         foreach (var key in keys)
         {
