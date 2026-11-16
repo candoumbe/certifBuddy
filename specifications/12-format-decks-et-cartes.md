@@ -108,6 +108,7 @@ L'encadré est un rendu du champ `instructions`, pas une prise en charge génér
 | Sauts de ligne | Retours à la ligne dans le contenu |
 | Gras | `**important**` |
 | Italique | `*important*` |
+| Code inline | `` `valeur` `` |
 | Listes | Éléments de liste |
 | Insertion d'éléments déclarés | Référence vers une image ou un contrôle |
 
@@ -116,11 +117,19 @@ L'encadré est un rendu du champ `instructions`, pas une prise en charge génér
 - Chaque retour à la ligne est conservé comme saut de ligne visible.
 - Les listes non ordonnées utilisent `- ` et les listes ordonnées `1. `, `2. `, etc.
 - Cette première livraison prend en charge les listes à un seul niveau.
+- Les caractères de syntaxe Markdown peuvent être échappés avec une barre oblique inverse, selon les règles
+  Markdown usuelles. Par exemple, `\*texte\*` affiche `*texte*` sans italique.
+- La référence personnalisée s'échappe elle aussi : `\{{ID}}` affiche `{{ID}}` littéralement.
+- Le code inline est délimité par une séquence d'accents graves. Si le contenu contient déjà une telle séquence,
+  le délimiteur utilisé doit être plus long.
+- Le contenu du code inline est affiché littéralement : ni Markdown ni référence d'élément ne sont interprétés.
+- Le code inline est limité à une ligne. Les blocs de code, notamment les blocs délimités par trois accents graves,
+  ne sont pas pris en charge.
 - Les libellés des contrôles et de leurs options restent du texte simple.
 
 ### 4.2 Hors périmètre de la première livraison
 
-**Confirmé :** pas de HTML, de liens, de code, de tableaux, de titres, de citations Markdown ni d'autres
+**Confirmé :** pas de HTML, de liens, de blocs de code, de tableaux, de titres, de citations Markdown ni d'autres
 constructions Markdown. Pas d'audio, de vidéo ou de pièce jointe.
 
 Les syntaxes Markdown non supportées restent du texte littéral. Elles ne déclenchent ni navigation,

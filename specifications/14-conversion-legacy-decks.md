@@ -46,10 +46,11 @@ Les éléments non référencés sont affichés après le contenu de leur sectio
 
 Les anciennes chaînes sont du texte brut, pas du pseudo-Markdown.
 La conversion échappe les caractères désormais interprétés, afin de préserver l'affichage littéral :
-une ancienne chaîne contenant `{{id}}`, des astérisques ou une syntaxe de liste ne doit pas devenir accidentellement
-une référence ou une mise en forme.
-L'implémentation devra définir les règles complètes d'échappement du texte brut, pas uniquement celles des références.
-<!-- TODO(edge-case): spécifier l'échappement littéral des marqueurs de gras, italique, listes et antislashs pour la conversion. -->
+une ancienne chaîne contenant `{{id}}`, des astérisques, des accents graves ou une syntaxe de liste ne doit pas
+devenir accidentellement une référence, du code inline ou une mise en forme.
+Elle applique les règles d'échappement du pseudo-Markdown cible, notamment l'échappement de la syntaxe de référence
+personnalisée et des accents graves. L'échappement est produit par le convertisseur, sans demander aux auteurs
+legacy de modifier leur contenu.
 
 Pour un QCM sans réponse explicite, l'ancienne réponse effective est d'abord reconstituée à partir des bonnes
 options. Si une explication existe, cette réponse et l'explication sont réunies dans `answer`.
