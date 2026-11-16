@@ -1,6 +1,6 @@
 # Spécification 12 : format des decks et des cartes
 
-> **Statut :** décisions fonctionnelles validées, pas encore implémentées.
+> **Statut :** implémenté, avec compilation, import transactionnel, rendu WPF et tests ciblés.
 > **Date :** 12/11/2026.
 > **Objet :** contrat source YAML, pseudo-Markdown, éléments et identité des contenus.
 
@@ -26,8 +26,8 @@ schémas. Le fonctionnement de l'outil est décrit dans [la spécification 13](1
 - La création d'un skill agentique d'adaptation de sources tierces est un objectif ultérieur, pas un livrable
   de cette spécification.
 
-Ce contrat décrit la cible, pas le comportement déjà implémenté. L'adaptation du catalogue en ligne au nouveau
-format devra également être prise en compte lors de l'implémentation.
+L'application consomme exclusivement les fichiers compilés `.bdeck`, y compris les 39 decks du catalogue
+embarqué. Les anciens JSON restent des sources de conversion pour l'outil, sans lecteur legacy dans l'application.
 
 ## 2. Contrat source du deck
 
@@ -352,9 +352,10 @@ et les suppressions annoncées. Annuler ne modifie rien. L'import confirmé est 
 L'ordre des cartes actives suit celui du fichier importé. Les cartes supprimées ne participent plus aux révisions,
 mais leurs événements passés restent disponibles pour les statistiques.
 
-**À préciser techniquement :** mécanisme d'archivage des cartes retirées et comportement lorsqu'un UID retiré
-réapparaît dans un import ultérieur. Il ne faut pas perdre les événements historiques ni les dupliquer.
-<!-- TODO(edge-case): définir la restauration d'une carte retirée dont l'UID réapparaît, en préservant l'historique. -->
+Les cartes retirées sont archivées avec `is_active = 0`, sans supprimer leur ligne, leur progression ou leurs
+événements. Si leur UID réapparaît dans le même deck, la ligne existante est réactivée et mise à jour :
+son identité locale et son historique sont conservés, sans duplication. Cette restauration est transactionnelle,
+comme le reste de l'import.
 
 ### 8.3 Données locales déjà installées
 
@@ -385,7 +386,7 @@ Les images compilées et décompilées gardent leurs octets d'origine, sans reco
 
 ## 10. Exemple de deck source
 
-Cet exemple illustre le contrat validé ; il ne constitue pas un fichier accepté par le code actuel.
+Cet exemple illustre le contrat accepté par l'outil ; les deux images indiquées doivent être fournies.
 Les chemins `asset` sont relatifs au dossier d'images fourni séparément.
 Les identifiants en minuscules y sont autorisés ; ils seront normalisés en majuscules à la compilation,
 y compris dans les références et les réponses attendues.
@@ -504,7 +505,7 @@ L'application valide toujours le fichier compilé. Voir [le contrat de l'outil](
 
 ## 12. Critères d'acceptation
 
-Ces critères sont des exigences futures, pas des tests déjà exécutés.
+Ces critères guident les tests du parseur, du codec, de l'outil, de la persistance et du rendu WPF.
 
 1. Une carte texte seule est compilable et révisable.
 2. Une question faite uniquement de contrôles est acceptée si sa réponse est explicite ou générable.
@@ -525,11 +526,19 @@ Ces critères sont des exigences futures, pas des tests déjà exécutés.
 16. La validation seule n'écrit aucun fichier ; les contrôles de sécurité restent actifs même en compilation
     sans validation métier.
 
-## 13. Précisions techniques restantes
+## 13. Mise en oeuvre et limites
 
-- Choix du codec et structure physique du fichier `.bdeck`, implémentation et commandes de l'outil.
-- Mécanisme d'archivage et restauration d'une carte retirée, avec ses événements statistiques.
-- Modalités d'une action explicite de rattachement de données locales et d'un deck externe.
+- Le codec `.bdeck` est une archive ZIP avec un `manifest.json` typé et versionné et des images embarquées
+  sous `images/{cardUid}/{elementId}.bin`. Leurs octets d'origine sont conservés.
+- Les commandes de compilation, validation et décompilation sont décrites dans
+  [la spécification 13](13-outil-decks.md). La validation des images nécessite Windows.
+- SQLite conserve les cartes composées, y compris les questions ou réponses constituées uniquement d'images
+  ou de contrôles, sans inventer de texte de remplacement.
+- L'export applicatif conserve les UID et les contenus, sans progression. Les cartes v2 se modifient dans leur
+  source YAML, puis se recompilent et se réimportent ; l'ancien éditeur de texte est désactivé pour ces cartes.
+- La bibliothèque reconnaît un deck déjà importé par son UID, même renommé, mais jamais par son seul titre.
+- Aucune action de rattachement d'identités différentes n'est proposée. Un tel rapprochement reste à définir
+  explicitement avant une éventuelle implémentation.
 
 Les contrôles de lecture YAML, d'extraction et de taille restent obligatoires ; leurs choix d'implémentation
 ne doivent pas affaiblir les garanties décrites ici.
