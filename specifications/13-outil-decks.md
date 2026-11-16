@@ -1,6 +1,6 @@
 # Spécification 13 : outil de compilation, décompilation et validation
 
-> **Statut :** décisions fonctionnelles validées, pas encore implémentées.
+> **Statut :** outil implémenté, tests ciblés de compilation, validation, aller-retour et publication.
 > **Date :** 12/11/2026.
 > **Format compilé :** `.bdeck`.
 
@@ -120,8 +120,34 @@ Les noms d'images extraites sont stables et sans collision. Leur extraction ne p
 - Les images ne sont pas recompressées.
 - Aucun téléchargement distant ou service tiers n'est utilisé.
 
-Les modalités d'écriture temporaire et de publication des sorties sont à choisir lors de l'implémentation.
-<!-- TODO(edge-case): garantir la préservation des sorties existantes en cas d'échec lors de la publication de plusieurs fichiers. -->
+Les sorties sont préparées dans des fichiers temporaires voisins avant toute publication.
+Avec `--force`, les fichiers existants sont déplacés vers des sauvegardes avant remplacement.
+Un échec de publication restaure les fichiers déjà remplacés et retire les nouvelles sorties.
+Une restauration incomplète est une erreur explicite indiquant les sauvegardes à récupérer.
+Après publication réussie, un échec de nettoyage des sauvegardes est signalé comme avertissement,
+sans invalider les sorties cohérentes déjà publiées. Les liens symboliques et jonctions sont refusés.
+
+<!-- TODO(edge-case): la restauration couvre les erreurs d'E/S, pas une coupure du processus ou de la machine au milieu d'une publication multi-fichiers. -->
+
+### 6.1 Utilisation
+
+Depuis la racine du dépôt, avec Windows et le SDK .NET 10 :
+
+```powershell
+dotnet run --project tools\decks\CertifBuddy.Decks -- compile deck.yaml --images images --output deck.bdeck --enriched-yaml deck-avec-uid.yaml
+dotnet run --project tools\decks\CertifBuddy.Decks -- validate deck.yaml --images images
+dotnet run --project tools\decks\CertifBuddy.Decks -- validate deck.bdeck
+dotnet run --project tools\decks\CertifBuddy.Decks -- decompile deck.bdeck --output sortie\deck.yaml --images sortie\images
+dotnet run --project tools\decks\CertifBuddy.Decks -- compile ancien.json --legacy --output deck.bdeck --language fr
+```
+
+`--force` autorise le remplacement des sorties, jamais celui de la source.
+`--skip-validation` n'est accepté que par `compile` et émet un avertissement.
+En mode legacy, `--enriched-yaml` nécessite aussi `--images` pour extraire les images éventuelles.
+Les chemins d'images du YAML enrichi normal restent relatifs au dossier d'images fourni à la compilation.
+La décompilation utilise des noms stables composés de l'UID de carte et de l'identifiant d'élément.
+Les codes de sortie sont `0` (succès), `1` (données invalides ou erreur d'E/S), `2` (usage invalide).
+`--help` affiche les commandes. Aucune commande ne demande d'interaction.
 
 ## 7. Critères d'acceptation
 
@@ -136,4 +162,4 @@ Les modalités d'écriture temporaire et de publication des sorties sont à choi
 9. Les collisions d'identifiants ne sont pas masquées par la conversion en majuscules.
 10. Une erreur indique sa cause et ne laisse pas une sortie partielle présentée comme réussie.
 
-Ces critères sont des exigences futures, pas des tests déjà exécutés.
+Ces critères sont couverts par les tests ciblés `DeckToolTests` et `DeckV2ParserTests`.
