@@ -68,7 +68,8 @@ public sealed partial class LocalStore
                     SELECT state.card_id, state.level, state.due_at, state.last_reviewed_at, cards.package_id
                     FROM card_review_state AS state
                     INNER JOIN cards ON cards.id = state.card_id
-                    WHERE cards.package_id IN (
+                    WHERE cards.is_active = 1
+                      AND cards.package_id IN (
                     """ + string.Join(", ", packageParameters) + """
                     );
                     """;

@@ -1,0 +1,101 @@
+using CertifBuddy.Core;
+
+namespace CertifBuddy.Tests;
+
+[TestClass]
+public sealed class DeckImportPersistenceTests : LocalStoreTestBase
+{
+    [TestMethod]
+    public void ApplyDeckImport_UpsertsWithinDeckAndPreservesArchivedHistory()
+    {
+        const string deckUid = "00000000-0000-1000-8000-000000000001";
+        const string otherDeckUid = "00000000-0000-1000-8000-000000000002";
+        const string retainedUid = "00000000-0000-1000-8000-000000000003";
+        const string removedUid = "00000000-0000-1000-8000-000000000004";
+        const string addedUid = "00000000-0000-1000-8000-000000000005";
+        var importedAt = Utc(2026, 11, 12, 8);
+
+        PackageImportRecords Records(string uid, string title, params DeckCardV2[] cards)
+        {
+            var deck = new DeckV2(uid, title, "fr", cards);
+            return ImportedPackage.FromDeckV2(deck).CreateRecords(title, importedAt);
+        }
+
+        DeckCardV2 Card(string uid, string question, string answer) =>
+            new(uid, null, question, answer, [], []);
+
+        var originalDeck = Records(
+            deckUid,
+            "Deck v2",
+            Card(retainedUid, "Question initiale", "Réponse initiale"),
+            Card(removedUid, "Question retirée", "Réponse retirée"));
+        Store.CreatePackage(originalDeck.Package, originalDeck.Cards, importedAt);
+        var retainedOriginal = Store.GetCards(deckUid).Single(card => card.Uid == retainedUid);
+        var removedOriginal = Store.GetCards(deckUid).Single(card => card.Uid == removedUid);
+
+        var retainedReview = Store.StartReview(retainedOriginal.Id, importedAt.AddHours(1));
+        Store.CompleteReview(retainedReview.Id, importedAt.AddHours(1).AddMinutes(1), ReviewOutcome.Good);
+        var removedReview = Store.StartReview(removedOriginal.Id, importedAt.AddHours(2));
+        Store.CompleteReview(removedReview.Id, importedAt.AddHours(2).AddMinutes(1), ReviewOutcome.Hard);
+        var retainedState = Store.GetReviewState(retainedOriginal.Id);
+        var retainedHistory = Store.GetReviewEvents(deckUid)
+            .Single(review => review.CardId == retainedOriginal.Id);
+
+        var otherDeck = Records(
+            otherDeckUid,
+            "Autre deck",
+            Card(retainedUid, "Même UID dans un autre deck", "Contenu indépendant"));
+        Store.CreatePackage(otherDeck.Package, otherDeck.Cards, importedAt);
+        var otherDeckCard = Store.GetCards(otherDeckUid).Single();
+
+        var updatedDeck = Records(
+            deckUid,
+            "Deck v2 mis à jour",
+            Card(retainedUid, "Question modifiée", "Réponse modifiée"),
+            Card(addedUid, "Nouvelle question", "Nouvelle réponse"));
+        var preview = Store.PreviewDeckImport(updatedDeck);
+
+        Assert.AreEqual(new DeckImportChangeSummary(1, 1, 1), preview);
+        Assert.HasCount(2, Store.GetCards(deckUid), "Preview must not change stored cards.");
+        Assert.AreEqual("Question initiale", Store.GetCards(deckUid).Single(card => card.Uid == retainedUid).Question);
+
+        var applied = Store.ApplyDeckImport(updatedDeck);
+
+        Assert.AreEqual(preview, applied);
+        var activeCards = Store.GetCards(deckUid);
+        Assert.HasCount(2, activeCards);
+        var retainedUpdated = activeCards.Single(card => card.Uid == retainedUid);
+        Assert.AreEqual(retainedOriginal.Id, retainedUpdated.Id);
+        Assert.AreEqual("Question modifiée", retainedUpdated.Question);
+        Assert.AreEqual("Réponse modifiée", retainedUpdated.Answer);
+        Assert.AreEqual(retainedState, Store.GetReviewState(retainedOriginal.Id));
+        Assert.AreEqual(retainedHistory, Store.GetReviewEvents(deckUid)
+            .Single(review => review.CardId == retainedOriginal.Id));
+        Assert.AreEqual(0, QueryInt32(
+            "SELECT is_active FROM cards WHERE id = $id;",
+            ("$id", removedOriginal.Id)));
+        Assert.IsNotNull(Store.GetReviewState(removedOriginal.Id));
+        Assert.AreEqual(removedReview.Id, Store.GetReviewEvents(deckUid)
+            .Single(review => review.CardId == removedOriginal.Id).Id);
+
+        var restoredDeck = Records(
+            deckUid,
+            "Deck v2 restauré",
+            Card(removedUid, "Question restaurée", "Réponse restaurée"));
+        Assert.AreEqual(
+            new DeckImportChangeSummary(1, 0, 2),
+            Store.PreviewDeckImport(restoredDeck));
+        Store.ApplyDeckImport(restoredDeck);
+
+        var restoredCard = Store.GetCards(deckUid).Single();
+        Assert.AreEqual(removedOriginal.Id, restoredCard.Id);
+        Assert.AreEqual("Question restaurée", restoredCard.Question);
+        Assert.IsNotNull(Store.GetReviewState(removedOriginal.Id));
+        Assert.AreEqual(removedReview.Id, Store.GetReviewEvents(deckUid)
+            .Single(review => review.CardId == removedOriginal.Id).Id);
+        var otherDeckAfterImport = Store.GetCards(otherDeckUid).Single();
+        Assert.AreEqual(otherDeckCard.Id, otherDeckAfterImport.Id);
+        Assert.AreEqual(otherDeckCard.Question, otherDeckAfterImport.Question);
+        Assert.AreEqual(otherDeckCard.Answer, otherDeckAfterImport.Answer);
+    }
+}

@@ -33,7 +33,9 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             new[]
             {
                 "ix_card_review_state_due_at",
+                "ix_cards_package_active_position",
                 "ix_cards_package_position",
+                "ix_cards_package_uid",
                 "ix_packages_library_source",
                 "ix_review_events_card_shown"
             },
@@ -48,8 +50,8 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Assert.IsFalse(Store.GetSettings().ClickStartsSeries);
         var expectedColumns = new Dictionary<string, string[]>
         {
-            ["packages"] = ["id", "name", "created_at", "updated_at", "library_source"],
-            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data", "answer_image_data"],
+            ["packages"] = ["id", "name", "created_at", "updated_at", "library_source", "language"],
+            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data", "answer_image_data", "deck_content", "uid", "is_active"],
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],

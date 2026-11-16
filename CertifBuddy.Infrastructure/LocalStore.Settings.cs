@@ -221,7 +221,7 @@ public sealed partial class LocalStore
                            EXISTS (
                         SELECT 1
                         FROM cards
-                        WHERE cards.package_id = $package_id
+                        WHERE cards.package_id = $package_id AND cards.is_active = 1
                     );
                     """;
                 command.Parameters.AddWithValue("$package_id", packageId);

@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 23;
+    public const int CurrentSchemaVersion = 24;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -260,6 +260,10 @@ public sealed class LocalDatabase
                         }
                         version = 23;
                         break;
+                    case 23:
+                        ApplyDeckV2Migration(connection, transaction);
+                        version = 24;
+                        break;
                     default:
                         throw new InvalidOperationException(
                             $"Aucune migration n’est définie depuis la version {version}.");
@@ -409,6 +413,50 @@ public sealed class LocalDatabase
                 ON packages(library_source)
                 WHERE library_source IS NOT NULL;
             """;
+        command.ExecuteNonQuery();
+    }
+
+    private static void ApplyDeckV2Migration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        var statements = new List<string>();
+        if (!ColumnExists(connection, "packages", "language"))
+        {
+            statements.Add("ALTER TABLE packages ADD COLUMN language TEXT;");
+        }
+
+        if (!ColumnExists(connection, "cards", "deck_content"))
+        {
+            statements.Add("ALTER TABLE cards ADD COLUMN deck_content TEXT;");
+        }
+
+        if (!ColumnExists(connection, "cards", "uid"))
+        {
+            statements.Add("ALTER TABLE cards ADD COLUMN uid TEXT;");
+        }
+
+        statements.Add("UPDATE cards SET uid = id WHERE uid IS NULL;");
+        if (!ColumnExists(connection, "cards", "is_active"))
+        {
+            statements.Add("""
+                ALTER TABLE cards ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1
+                    CHECK (is_active IN (0, 1));
+                """);
+        }
+
+        statements.Add("""
+            CREATE UNIQUE INDEX IF NOT EXISTS ix_cards_package_active_position
+                ON cards(package_id, position)
+                WHERE is_active = 1;
+            """);
+        statements.Add("""
+            CREATE UNIQUE INDEX IF NOT EXISTS ix_cards_package_uid
+                ON cards(package_id, uid);
+            """);
+        command.CommandText = string.Join(Environment.NewLine, statements);
         command.ExecuteNonQuery();
     }
 
