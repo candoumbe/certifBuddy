@@ -20,9 +20,15 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <TextBlock x:Name="PackageCardsHeading"
-                   Style="{StaticResource PageTitleTextStyle}"
-                   TextWrapping="Wrap" />
+        <StackPanel>
+            <TextBlock x:Name="PackageCardsHeading"
+                       Style="{StaticResource PageTitleTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock x:Name="PackageLanguageText"
+                       Margin="0,6,0,0"
+                       Style="{StaticResource SecondaryTextStyle}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
         <WrapPanel Grid.Row="1" Margin="0,16,0,0">
             <Button x:Name="AddCardButton"
                     Style="{StaticResource PrimaryButtonStyle}"
@@ -116,13 +122,11 @@
                             <controls:CardContentView x:Name="CardContent"
                                                       Card="{Binding Card}"
                                                       ShowAnswer="True" />
-                            <TextBlock Margin="0,4,0,0"
+                            <TextBlock x:Name="CardTagsText"
+                                       Margin="0,4,0,0"
                                        Style="{StaticResource CaptionTextStyle}"
                                        TextWrapping="Wrap">
-                                <Run Text="{DynamicResource LanguagePrefix}" />
-                                <Run Text="{Binding Language, Mode=OneWay}" />
-                                <Run Text="{DynamicResource TagsPrefix}" />
-                                <Run Text="{Binding TagsDisplay, Mode=OneWay}" />
+                                <Run Text="{DynamicResource CardTagsPrefix}" /><Run Text="{Binding TagsDisplay, Mode=OneWay}" />
                             </TextBlock>
                         </StackPanel>
                     </Border>

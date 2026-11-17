@@ -347,6 +347,7 @@ public static class UiText
             ["ExplanationPrefix"] = ("Explication : ", "Explanation: "),
             ["LanguagePrefix"] = ("Langue : ", "Language: "),
             ["TagsPrefix"] = ("  |  Tags : ", "  |  Tags: "),
+            ["CardTagsPrefix"] = ("Tags : ", "Tags: "),
             ["ExcludeCard"] = ("Exclure explicitement cette carte de l’import", "Explicitly exclude this card from the import"),
             ["Cancel"] = ("Annuler", "Cancel"),
             ["CreatePackage"] = ("Créer le paquet", "Create package"),

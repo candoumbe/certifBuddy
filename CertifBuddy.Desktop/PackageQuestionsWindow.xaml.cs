@@ -30,6 +30,10 @@ public partial class PackageQuestionsWindow : Window
             .ToArray();
         PackageCardsLevelFilter.SelectedIndex = 0;
         PackageCardsHeading.Text = _package.Name;
+        PackageLanguageText.Text = Text("LanguagePrefix") + _package.Language;
+        PackageLanguageText.Visibility = string.IsNullOrWhiteSpace(_package.Language)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
         RefreshPackageCards();
     }
 
