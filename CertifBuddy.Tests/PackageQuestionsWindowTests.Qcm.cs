@@ -28,6 +28,8 @@ public sealed partial class PackageQuestionsWindowTests
         MagellanTheme.SetPreference(ThemePreference.Light);
         var first = new DeckCheckboxV2("FIRST", "Premier", true);
         var second = new DeckCheckboxV2("SECOND", "Second", false);
+        var image = new DeckImageV2("IMAGE", DeckSection.Question, "a.png", null, CardImageTestData.Png);
+        var otherImage = image with { Id = "OTHER-IMAGE" };
         var cases = new (string? Text, IReadOnlyList<DeckElementV2> Elements, int Gaps)[]
         {
             ("Select two answers", [first, second], 1),
@@ -39,6 +41,10 @@ public sealed partial class PackageQuestionsWindowTests
             ("Question {{FIRST}}", [first, second], 1),
             ("{{FIRST}}", [first, second], 1),
             ("Question\n\n", [first, second], 1),
+            ("Question", [image, first, second], 2),
+            (null, [image, first, second], 1),
+            ("Question", [first, image, second], 3),
+            ("Question", [image, otherImage], 2),
             ("Question", [new DeckImageV2("IMAGE", DeckSection.Answer, "a.png", null, CardImageTestData.Png)], 0)
         };
         try
@@ -56,6 +62,66 @@ public sealed partial class PackageQuestionsWindowTests
                     Assert.IsGreaterThan(0, panel.Children.IndexOf(gap));
                     Assert.IsLessThan(panel.Children.Count - 1, panel.Children.IndexOf(gap));
                 }
+            }
+
+            foreach (var elements in new DeckElementV2[][]
+            {
+                [first, second],
+                [image, first, second],
+                [first, second, image],
+                [first, image, second],
+                [image, otherImage]
+            })
+            {
+                var content = new DeckCardV2("SPACING", null, "First\nSecond\n\nThird", "Answer", elements, []);
+                var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+                var panel = (StackPanel)view.FindName("DeckQuestionPanel");
+                var window = new Window { Content = view, Width = 650, SizeToContent = SizeToContent.Height };
+                try
+                {
+                    window.Show();
+                    foreach (var revealed in new[] { false, true })
+                    {
+                        view.ShowAnswer = revealed;
+                        window.UpdateLayout();
+                        var lines = panel.Children.OfType<TextBlock>().ToArray();
+                        var lineGap = Gap(lines[0], lines[1]);
+                        var paragraphGap = Gap(lines[1], lines[2]);
+                        var visuals = panel.Children.OfType<FrameworkElement>()
+                            .Where(child => child is not TextBlock and not Border { Child: null }).ToArray();
+                        Assert.HasCount(elements.Length, visuals);
+                        for (var index = 0; index < visuals.Length; index++)
+                        {
+                            var consecutiveCheckboxes = index > 0
+                                && elements[index - 1] is DeckCheckboxV2 && elements[index] is DeckCheckboxV2;
+                            var previous = index == 0 ? lines[2] : visuals[index - 1];
+                            var actualGap = Gap(previous, visuals[index]);
+                            if (revealed && consecutiveCheckboxes)
+                            {
+                                Assert.IsGreaterThan(lineGap, actualGap,
+                                    "Correction feedback keeps extra breathing room between checkbox rows.");
+                            }
+                            else
+                            {
+                                Assert.AreEqual(consecutiveCheckboxes ? lineGap : paragraphGap, actualGap, 0.01,
+                                    $"Spacing before {elements[index].Id}, revealed {revealed}.");
+                                if (consecutiveCheckboxes)
+                                {
+                                    Assert.AreEqual(lines[0].ActualHeight, previous.ActualHeight, 0.01,
+                                        "Checkbox rows follow the same line rhythm as text.");
+                                }
+                            }
+                        }
+                    }
+                }
+                finally
+                {
+                    window.Close();
+                }
+
+                double Gap(FrameworkElement before, FrameworkElement after) =>
+                    after.TranslatePoint(new Point(), view).Y
+                    - before.TranslatePoint(new Point(), view).Y - before.ActualHeight;
             }
         }
         finally

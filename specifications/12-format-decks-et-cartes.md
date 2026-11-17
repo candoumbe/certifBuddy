@@ -198,9 +198,13 @@ Le service à choisir est {{storage}}.
 **Confirmé :** images et contrôles sont déclarés dans une seule liste `elements`. Ils peuvent être insérés dans
 le pseudo-Markdown. Les éléments non référencés ne disparaissent pas : ils sont affichés après le contenu
 de leur section, dans l'ordre de déclaration.
-Un espace de paragraphe sépare le contenu visible de la section de ce groupe d'éléments.
-Cet espace n'est ajouté que si des éléments non référencés sont effectivement affichés et qu'un contenu
-les précède ; il n'est pas répété entre chaque élément ni doublé si un saut de paragraphe termine déjà le texte.
+Les checkboxes non référencées consécutives forment un groupe compact : leur espacement est celui de deux
+lignes de texte successives, sans saut de paragraphe entre les cases.
+Un espace de paragraphe sépare le contenu visible de la section, chaque image et chaque groupe de contrôles.
+Il n'est ajouté que si du contenu précède effectivement le bloc, sans cumul avec les marges propres aux images
+ni double espace si un saut de paragraphe termine déjà le texte.
+Après révélation, les retours de correction conservent leur espacement supplémentaire à l'intérieur du groupe,
+sans modifier l'espace de paragraphe entre le groupe et une image.
 
 Chaque élément possède les champs communs suivants :
 

@@ -11,6 +11,9 @@ namespace CertifBuddy.Desktop;
 
 public partial class CardContentView : UserControl
 {
+    private const double DeckParagraphSpacing = 6;
+    private static readonly Thickness DeckLineMargin = new(0, 1, 0, 1);
+
     public static readonly DependencyProperty CardProperty = DependencyProperty.Register(
         nameof(Card), typeof(CardRecord), typeof(CardContentView),
         new PropertyMetadata(null, CardChanged));
@@ -204,7 +207,7 @@ public partial class CardContentView : UserControl
                 {
                     if (index < lines.Length - 1)
                     {
-                        target.Children.Add(new Border { Height = 6 });
+                        target.Children.Add(new Border { Height = DeckParagraphSpacing });
                     }
 
                     continue;
@@ -215,7 +218,7 @@ public partial class CardContentView : UserControl
                     Style = (Style)FindResource("BodyTextStyle"),
                     FontSize = target == DeckInstructionsContent ? 13 : 15,
                     TextWrapping = TextWrapping.Wrap,
-                    Margin = new Thickness(0, 1, 0, 1)
+                    Margin = DeckLineMargin
                 };
                 AppendDeckInlines(block.Inlines, line, elements, usedElements);
                 target.Children.Add(block);
@@ -223,21 +226,25 @@ public partial class CardContentView : UserControl
         }
 
         var separateElements = HasVisibleDeckText(text) || usedElements.Count > alreadyRendered.Count;
+        DeckElementV2? previousElement = null;
         foreach (var element in elements.Where(element => element.Section == section))
         {
             if (usedElements.Add(element.Id))
             {
-                if (separateElements && target.Children.Count > 0)
+                var consecutiveCheckboxes = previousElement is DeckCheckboxV2 && element is DeckCheckboxV2;
+                if (separateElements && !consecutiveCheckboxes && target.Children.Count > 0)
                 {
                     if (target.Children[target.Children.Count - 1] is not Border { Child: null })
                     {
-                        target.Children.Add(new Border { Height = 6 });
+                        target.Children.Add(new Border { Height = DeckParagraphSpacing });
                     }
-
-                    separateElements = false;
                 }
 
-                target.Children.Add(BuildDeckElement(element));
+                var visual = BuildDeckElement(element);
+                visual.Margin = DeckLineMargin;
+                target.Children.Add(visual);
+                separateElements = true;
+                previousElement = element;
             }
         }
     }
@@ -506,7 +513,20 @@ public partial class CardContentView : UserControl
                 Freeze(checkBox);
                 if (checkbox.Expected is not null)
                 {
-                    checkboxSurface.Margin = new Thickness(0, 0, 0, 4);
+                    var addFeedbackGap = true;
+                    if (checkboxSurface.Parent == DeckQuestionPanel)
+                    {
+                        var nextIndex = DeckQuestionPanel.Children.IndexOf(checkboxSurface) + 1;
+                        addFeedbackGap = nextIndex < DeckQuestionPanel.Children.Count
+                            && DeckQuestionPanel.Children[nextIndex] is Border { Child: StackPanel nextContent }
+                            && nextContent.Children.OfType<CheckBox>().Any();
+                    }
+
+                    if (addFeedbackGap)
+                    {
+                        var margin = checkboxSurface.Margin;
+                        checkboxSurface.Margin = new Thickness(margin.Left, margin.Top, margin.Right, 4);
+                    }
                 }
 
                 var selected = checkBox.IsChecked == true;
