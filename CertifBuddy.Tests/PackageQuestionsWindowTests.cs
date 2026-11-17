@@ -1076,6 +1076,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 
     private static T Control<T>(Window window, string name) where T : FrameworkElement =>
         window.FindName(name) as T
+        ?? (window.FindName("CardContent") as CardContentView)?.FindName(name) as T
         ?? throw new AssertFailedException($"Missing {typeof(T).Name}: {name}.");
 
     private static byte[] CreatePngImage(int width = 1, int height = 1)

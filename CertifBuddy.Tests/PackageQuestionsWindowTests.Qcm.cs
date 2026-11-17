@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
+using System.Windows.Media.Imaging;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
 using CertifBuddy.Infrastructure;
@@ -11,6 +12,127 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
+    [STATestMethod]
+    public void PackageQuestions_UsesBubbleRenderingWithoutRecordingReviews()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var content = new DeckCardV2("RICH", "**Consigne**", """
+            **Gras** *italique* `{{literal}}` \*texte\*
+            - liste
+            Choisissez {{SELECT}}
+            """, "Réponse `code`\n{{IMAGE}}",
+            [
+                new DeckChoiceControlV2("SELECT", DeckElementKind.Select, "Choix",
+                    [new DeckOptionV2("A", "Premier"), new DeckOptionV2("B", "Second")], "A"),
+                new DeckCheckboxV2("CHECK", "Vrai", true),
+                new DeckImageV2("IMAGE", DeckSection.Answer, "image.png", "Illustration", CardImageTestData.Png)
+            ], ["test"]);
+        var generated = new DeckCardV2("GENERATED", null, "Question", null,
+            [new DeckCheckboxV2("CHECK", "Attendu", true)], []);
+        var deck = new DeckV2("RENDERING", "Rendu", "fr", [content, generated]);
+        var records = ImportedPackage.FromDeckV2(deck).CreateRecords(deck.Title, Utc(2026, 11, 17, 8));
+        Store.ApplyDeckImport(records);
+        var legacy = CreatePackageData(1);
+        Store.CreatePackage(legacy.Package,
+            [legacy.Cards[0] with
+            {
+                Type = CardType.Qcm,
+                Choices = [new CardChoice("Premier", true), new CardChoice("Second", false)],
+                Explanation = "Explication https://example.test",
+                ImageData = CardImageTestData.Png,
+                AnswerImageData = CardImageTestData.Png
+            }], legacy.Package.CreatedAt);
+        try
+        {
+            foreach (var package in Store.GetPackages())
+            {
+                var window = new PackageQuestionsWindow(Store, package, "fr");
+                try
+                {
+                    window.Show();
+                    window.UpdateLayout();
+                    var list = Control<ListBox>(window, "PackageCardsList");
+                    var cards = Store.GetCards(package.Id);
+                    for (var index = 0; index < cards.Count; index++)
+                    {
+                        list.ScrollIntoView(list.Items[index]);
+                        window.UpdateLayout();
+                        var managerView = RowControl<CardContentView>(list, index, "CardContent");
+                        var reviewState = Store.GetReviewState(cards[index].Id);
+                        var prompt = new ReviewPromptWindow(cards[index], Store);
+                        try
+                        {
+                            var bubbleView = Control<CardContentView>(prompt, "CardContent");
+                            Assert.AreEqual(Visibility.Collapsed,
+                                ((Border)bubbleView.FindName("AnswerPanel")).Visibility);
+                            Control<Button>(prompt, "RevealAnswerButton")
+                                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                            CollectionAssert.AreEqual(CardVisuals(bubbleView).ToArray(),
+                                CardVisuals(managerView).ToArray(), cards[index].Uid);
+                            managerView.Card = null;
+                            managerView.Card = cards[index];
+                            CollectionAssert.AreEqual(CardVisuals(bubbleView).ToArray(),
+                                CardVisuals(managerView).ToArray(), "Rebinding a recycled view must restore its content.");
+                            Assert.AreEqual(reviewState, Store.GetReviewState(cards[index].Id));
+                        }
+                        finally
+                        {
+                            prompt.Close();
+                        }
+                    }
+                    Assert.IsEmpty(Store.GetReviewEvents(package.Id),
+                        "Browsing cards and revealing an unshown bubble must not record a review.");
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }
+        }
+        finally
+        {
+            application.Shutdown();
+        }
+    }
+
+    private static IEnumerable<string> CardVisuals(DependencyObject node)
+    {
+        var text = node switch
+        {
+            TextBlock block => new TextRange(block.ContentStart, block.ContentEnd).Text,
+            Run run => run.Text,
+            ContentControl control => control.Content as string,
+            Image { Source: BitmapSource image } => $"{image.PixelWidth}x{image.PixelHeight}",
+            _ => null
+        };
+        var state = node is FrameworkElement element
+            ? $"{element.Visibility}:{element.Margin}:{element.Style?.TargetType.Name}"
+            : string.Empty;
+        var font = node switch
+        {
+            TextBlock block => $"{block.FontSize}:{block.FontWeight}:{block.FontStyle}:{block.FontFamily}",
+            TextElement inline => $"{inline.FontSize}:{inline.FontWeight}:{inline.FontStyle}:{inline.FontFamily}",
+            _ => string.Empty
+        };
+        yield return $"{node.GetType().Name}:{text}:{state}:{font}";
+        foreach (var child in LogicalTreeHelper.GetChildren(node).OfType<DependencyObject>())
+        {
+            foreach (var value in CardVisuals(child))
+            {
+                yield return value;
+            }
+        }
+    }
+
     [STATestMethod]
     public void ReviewPrompt_RendersDeckV2ControlsAndFreezesThemAfterReveal()
     {

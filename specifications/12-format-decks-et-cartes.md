@@ -131,6 +131,11 @@ L'encadré est un rendu du champ `instructions`, pas une prise en charge génér
   ne sont pas pris en charge.
 - Les libellés des contrôles et de leurs options restent du texte simple.
 
+L'affichage des cartes dans « Paquets de révision » utilise le même composant de rendu que les bulles :
+instructions, pseudo-Markdown, références, contrôles, images, réponse explicite ou générée et styles sont identiques.
+La liste affiche la réponse révélée, sans créer de sollicitation ni modifier la progression ou l'historique.
+Les commandes de révision et le cadre de la bulle restent propres au compagnon.
+
 ### 4.2 Hors périmètre de la première livraison
 
 **Confirmé :** pas de HTML, de liens, de blocs de code, de tableaux, de titres, de citations Markdown ni d'autres
