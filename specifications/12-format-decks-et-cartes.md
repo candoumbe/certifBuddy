@@ -541,8 +541,10 @@ Ces critères guident les tests du parseur, du codec, de l'outil, de la persista
 
 - Le codec `.bdeck` est une archive ZIP avec un `manifest.json` typé et versionné et des images embarquées
   sous `images/{cardUid}/{elementId}.bin`. Leurs octets d'origine sont conservés.
-- Les commandes de compilation, validation et décompilation sont décrites dans
-  [la spécification 13](13-outil-decks.md). La validation des images nécessite Windows.
+- Les commandes de validation, compilation, décompilation, information et transformation pseudo-Markdown
+  sont décrites dans [la spécification 13](13-outil-decks.md), avec la grammaire `<famille> <verbe>`.
+  La conversion JSON historique appartient à la famille `legacy` et est détaillée séparément dans
+  [la spécification 14](14-conversion-legacy-decks.md). La validation des images nécessite Windows.
 - SQLite conserve les cartes composées, y compris les questions ou réponses constituées uniquement d'images
   ou de contrôles, sans inventer de texte de remplacement.
 - L'export applicatif conserve les UID et les contenus, sans progression. Les cartes v2 se modifient dans leur

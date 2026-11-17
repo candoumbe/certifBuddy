@@ -110,10 +110,20 @@ et les tests de persistance et de migration.
 
 Le lecteur JSON v1 et le convertisseur résident dans le projet `tools\decks\CertifBuddy.Decks`,
 sans référence depuis l'application Desktop, Infrastructure ou Core.
-La commande `compile fichier.json --legacy --output deck.bdeck` active explicitement la conversion.
-`--language fr` permet de déclarer la langue lorsque les cartes sources ne sont pas homogènes.
-Cette option ne traduit aucun texte. Le YAML enrichi et les images peuvent être produits avec
-`--enriched-yaml deck.yaml --images images`, puis réutilisés pour conserver les UID.
+La famille `legacy` active explicitement la conversion et ne s'active jamais par détection de fichier.
+
+- `CertifBuddy.Decks.exe legacy validate ancien.json [--language fr]` valide le JSON v1 sans compiler,
+  décompiler ou écrire de fichier. La validation métier ne peut pas être ignorée sur cette commande.
+- `CertifBuddy.Decks.exe legacy convert ancien.json --output deck.bdeck [--language fr]` compile
+  vers le format cible. Les options `--enriched-yaml deck.yaml --images images` permettent d'extraire
+  les images et d'écrire un YAML réutilisable avec les UID.
+
+`--language fr` déclare la langue du deck lorsque les langues des cartes sources sont hétérogènes
+ou partiellement absentes. Cette option ne traduit aucun texte. Sans langue explicite dans ce cas,
+`legacy validate` et `legacy convert` renvoient le diagnostic stable `LEGACY_LANGUAGE_REQUIRED`.
+
+Le format de sortie et les codes de sortie sont définis par [la spécification 13](13-outil-decks.md).
+La pipeline d'empaquetage du skill n'est pas nécessaire pour convertir un fichier et reste hors périmètre.
 
 Les 39 paquets embarqués sont livrés en `.bdeck`. Leurs JSON historiques restent dans le dépôt
 comme sources legacy, mais ne sont plus copiés dans l'application. Pour faire évoluer un deck déjà
