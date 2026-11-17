@@ -14,6 +14,78 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests
 {
     [STATestMethod]
+    public void ReviewPrompt_ReplacingInlineRadioCardsKeepsOptionsVisibleAndResetsSelections()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var deck = new DeckV2("REPLACE", "Replace", null,
+            Enumerable.Range(0, 4).Select(index => new DeckCardV2($"CARD-{index}", null,
+                $"Question {index}: {{{{CHOICE}}}}", null,
+                [new DeckChoiceControlV2("CHOICE", DeckElementKind.Radio, null,
+                    [new DeckOptionV2("YES", "Oui"), new DeckOptionV2("NO", "Non")],
+                    "YES", DeckRadioLayout.Inline)], [])).ToArray());
+        var records = ImportedPackage.FromDeckV2(deck).CreateRecords(deck.Title, DateTimeOffset.UtcNow);
+        Store.ApplyDeckImport(records);
+        var cards = Store.GetCards(deck.Uid);
+        var prompt = new ReviewPromptWindow(cards[0], Store);
+        var currentIndex = 0;
+        prompt.AnotherQuestionRequested += (_, _) =>
+            Assert.IsTrue(prompt.ReplaceCard(cards[++currentIndex], deck.Title));
+        try
+        {
+            prompt.Show();
+            for (var index = 0; index < cards.Count; index++)
+            {
+                if (index > 0)
+                {
+                    Control<Button>(prompt, "AnotherQuestionButton")
+                        .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.AreEqual(cards[index].Id, prompt.CardId);
+                }
+
+                prompt.UpdateLayout();
+                prompt.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                var question = Control<StackPanel>(prompt, "DeckQuestionPanel");
+                var block = question.Children.OfType<TextBlock>().Single();
+                var group = (StackPanel)block.Inlines.OfType<InlineUIContainer>().Single().Child;
+                var wrap = group.Children.OfType<WrapPanel>().Single();
+                var selectors = wrap.Children.Cast<Border>()
+                    .Select(surface => ((StackPanel)surface.Child).Children.OfType<RadioButton>().Single())
+                    .ToArray();
+                Assert.HasCount(2, selectors);
+                foreach (var selector in selectors)
+                {
+                    Assert.IsTrue(selector.IsVisible, $"Card {index}");
+                    Assert.IsGreaterThan(0, selector.ActualWidth, $"Card {index}");
+                    Assert.IsGreaterThan(0, selector.ActualHeight, $"Card {index}");
+                    Assert.IsTrue(selector.IsHitTestVisible && selector.Focusable, $"Card {index}");
+                    Assert.IsFalse(selector.IsChecked, $"Card {index}");
+                }
+
+                selectors[1].IsChecked = true;
+                if (index % 2 == 0)
+                {
+                    Control<Button>(prompt, "RevealAnswerButton")
+                        .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                }
+            }
+        }
+        finally
+        {
+            prompt.Close();
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
     public void RadioLayout_WrapsInlineOptionsAndPreservesSelectionCorrectionAndKeyboardAccess()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };

@@ -379,10 +379,10 @@ public partial class CardContentView : UserControl
                 if (inline)
                 {
                     var wrap = new WrapPanel();
-                    // TextBlock measures embedded controls with unbounded width.
+                    // Bound inline content to the stable view, not the question panel hidden during refresh.
                     wrap.SetBinding(MaxWidthProperty, new Binding(nameof(ActualWidth))
                     {
-                        Source = DeckQuestionPanel
+                        Source = this
                     });
                     group.Children.Add(wrap);
                     optionPanel = wrap;
