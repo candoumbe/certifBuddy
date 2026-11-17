@@ -69,7 +69,7 @@ public sealed class DeckMarkdownTests
     }
 
     [TestMethod]
-    public void EscapeLiteral_PreservesAllPunctuationAndLineBreaks()
+    public void Escape_PreservesAllPunctuationAndLineBreaks()
     {
         const string text = """
             **bold** *italic* {{id}} {{broken }} `code` `` ` ``
@@ -77,7 +77,7 @@ public sealed class DeckMarkdownTests
             1. item
             C:\folder\*file* \{{id}} [link](https://example.test) <tag>
             """;
-        var tokens = DeckMarkdown.Parse(DeckMarkdown.EscapeLiteral(text));
+        var tokens = DeckMarkdown.Parse(DeckText.Escape(text, keepLists: false, slots: false));
 
         Assert.AreEqual(text, string.Concat(tokens.Select(token => token.Value)));
         Assert.IsTrue(tokens.All(token => token.Kind == DeckMarkdownKind.Text && !token.Bold && !token.Italic));

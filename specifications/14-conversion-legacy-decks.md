@@ -48,9 +48,17 @@ Les anciennes chaînes sont du texte brut, pas du pseudo-Markdown.
 La conversion échappe les caractères désormais interprétés, afin de préserver l'affichage littéral :
 une ancienne chaîne contenant `{{id}}`, des astérisques, des accents graves ou une syntaxe de liste ne doit pas
 devenir accidentellement une référence, du code inline ou une mise en forme.
-Elle applique les règles d'échappement du pseudo-Markdown cible, notamment l'échappement de la syntaxe de référence
-personnalisée et des accents graves. L'échappement est produit par le convertisseur, sans demander aux auteurs
-legacy de modifier leur contenu.
+Elle applique exclusivement la règle normative d'échappement minimal du §4.1 de la spécification 12 :
+le comportement équivaut à `text escape --no-slots`, sans `--keep-lists`. Les marqueurs `⟦id⟧` restent donc
+littéraux et les listes sont neutralisées. Aucun antislash n'est ajouté devant les autres caractères.
+L'échappement est produit par le convertisseur, sans demander aux auteurs legacy de modifier leur contenu.
+
+Les decks embarqués déjà distribués sont normalisés une fois depuis leurs `.bdeck` décompilés, sans reconvertir
+les JSON ni régénérer les UID. Seuls les champs dont le parseur ne produit que du texte sans gras ni italique
+sont rééchappés depuis leur rendu littéral. Le rendu de chaque carte est comparé avant/après, puis les compilés
+sont validés avant leur remplacement.
+L'upsert compare le contenu brut : cette normalisation apparaît comme une modification de contenu même si
+le rendu est identique. Les UID inchangés préservent les identités locales, la progression et l'historique.
 
 Pour un QCM sans réponse explicite, l'ancienne réponse effective est d'abord reconstituée à partir des bonnes
 options. Si une explication existe, cette réponse et l'explication sont réunies dans `answer`.

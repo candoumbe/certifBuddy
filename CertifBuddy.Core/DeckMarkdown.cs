@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace CertifBuddy.Core;
 
 public enum DeckMarkdownKind
@@ -37,23 +35,6 @@ public static class DeckMarkdown
         Parse(text).Any(token =>
             token.Kind is DeckMarkdownKind.Text or DeckMarkdownKind.Code
             && !string.IsNullOrWhiteSpace(token.Value));
-
-    public static string EscapeLiteral(string text)
-    {
-        ArgumentNullException.ThrowIfNull(text);
-        var result = new StringBuilder(text.Length);
-        foreach (var character in text)
-        {
-            if (Escapable.Contains(character))
-            {
-                result.Append('\\');
-            }
-
-            result.Append(character);
-        }
-
-        return result.ToString();
-    }
 
     private static void ParseRange(
         string text,

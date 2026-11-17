@@ -73,7 +73,8 @@ Règles complémentaires :
 - `--skip-validation` n'est accepté que par `yaml compile` et `legacy convert`. Un avertissement
   `VALIDATION_SKIPPED` est émis ; les règles de sécurité et de structure technique restent actives.
 - `text` normalise les fins de ligne en LF, retire un seul saut de ligne final de l'entrée et en ajoute un à la sortie.
-- `text escape` convertit `⟦id⟧` en référence `{{id}}`, sauf avec `--no-slots`, qui le garde littéral.
+- `text escape` applique la règle normative d'échappement minimal du §4.1 de la spécification 12.
+  Il convertit `⟦id⟧` en référence `{{id}}`, sauf avec `--no-slots`, qui le garde littéral.
   `--keep-lists` conserve les marqueurs de listes en début de ligne.
 - `text code` convertit chaque ligne en code inline ; le délimiteur est plus long que toute série d'accents graves
   dans son contenu. Il ajoute un espace visible si le contenu commence ou finit par un accent grave.

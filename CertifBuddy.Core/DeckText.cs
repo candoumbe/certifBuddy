@@ -1,8 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using CertifBuddy.Core;
 
-namespace CertifBuddy.Decks;
+namespace CertifBuddy.Core;
 
 public static class DeckText
 {

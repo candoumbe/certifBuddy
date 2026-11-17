@@ -117,9 +117,13 @@ L'encadré est un rendu du champ `instructions`, pas une prise en charge génér
 - Chaque retour à la ligne est conservé comme saut de ligne visible.
 - Les listes non ordonnées utilisent `- ` et les listes ordonnées `1. `, `2. `, etc.
 - Cette première livraison prend en charge les listes à un seul niveau.
-- Les caractères de syntaxe Markdown peuvent être échappés avec une barre oblique inverse, selon les règles
-  Markdown usuelles. Par exemple, `\*texte\*` affiche `*texte*` sans italique.
-- La référence personnalisée s'échappe elle aussi : `\{{ID}}` affiche `{{ID}}` littéralement.
+- Pour transformer un texte brut en pseudo-Markdown littéral, la règle normative d'échappement minimal est :
+  - `\` devient `\\`, `*` devient `\*` et un accent grave devient un accent grave précédé de `\`.
+  - Les accolades sont échappées une par une uniquement lorsqu'elles forment une paire `{{` ou `}}` :
+    `{{id}}` devient `\{\{id\}\}`. Ne jamais produire `\{{`.
+  - En début de ligne uniquement, `- ` devient `\- ` et `N. ` devient `N\. `, où `N` est une suite de chiffres ASCII.
+  - Tous les autres caractères restent inchangés, y compris les accolades isolées, `[lien](url)`, `#`, `>`,
+    `_` et la ponctuation `, . ? !`.
 - Le code inline est délimité par une séquence d'accents graves. Si le contenu contient déjà une telle séquence,
   le délimiteur utilisé doit être plus long.
 - Le contenu du code inline est affiché littéralement : ni Markdown ni référence d'élément ne sont interprétés.

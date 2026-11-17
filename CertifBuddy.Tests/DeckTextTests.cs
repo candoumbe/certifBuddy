@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using CertifBuddy.Core;
 
 namespace CertifBuddy.Tests;
@@ -116,5 +117,18 @@ public sealed class DeckTextTests
         Assert.IsTrue(tokens.All(token => token.Kind == DeckMarkdownKind.Text && !token.Bold && !token.Italic),
             $"Unexpected formatting for {source}");
         Assert.AreEqual(source, DeckText.Display(tokens), $"Literal changed: {source}");
+
+        var question = "Q\n" + source + "\nZ";
+        var legacy = JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            format = "certif-buddy", schemaVersion = 1, title = "Literal",
+            cards = new[] { new { question, answer = "A" } }
+        });
+        var converted = LegacyDeckConverter.Convert(legacy).Cards.Single();
+        var legacyTokens = DeckMarkdown.Parse(converted.Question);
+        Assert.IsTrue(legacyTokens.All(token =>
+            token.Kind == DeckMarkdownKind.Text && !token.Bold && !token.Italic));
+        Assert.AreEqual(question, DeckText.Display(legacyTokens));
+        Assert.AreEqual(DeckText.Escape(question, keepLists: false, slots: false), converted.Question);
     }
 }

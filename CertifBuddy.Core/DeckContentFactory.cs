@@ -43,8 +43,9 @@ public static class DeckContentFactory
             answer = string.IsNullOrWhiteSpace(answer) ? card.Explanation : answer + "\n\n" + card.Explanation;
         }
 
-        return new DeckCardV2(DeckIdentifier.Normalize(uid, "$.cards.uid"), null, DeckMarkdown.EscapeLiteral(card.Question),
-            DeckMarkdown.EscapeLiteral(answer), elements, card.Tags.ToArray());
+        return new DeckCardV2(DeckIdentifier.Normalize(uid, "$.cards.uid"), null,
+            DeckText.Escape(card.Question, keepLists: false, slots: false),
+            DeckText.Escape(answer, keepLists: false, slots: false), elements, card.Tags.ToArray());
     }
 
     public static DeckV2 FromRecords(PackageRecord package, IReadOnlyList<CardRecord> cards)

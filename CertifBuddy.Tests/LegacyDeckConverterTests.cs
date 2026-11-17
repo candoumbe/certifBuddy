@@ -8,6 +8,36 @@ namespace CertifBuddy.Tests;
 public sealed class LegacyDeckConverterTests
 {
     [TestMethod]
+    [DataRow("*", @"\*")]
+    [DataRow("**x**", @"\*\*x\*\*")]
+    [DataRow("`x`", @"\`x\`")]
+    [DataRow("{{id}}", @"\{\{id\}\}")]
+    [DataRow("}}", @"\}\}")]
+    [DataRow("- item\n1. item", "\\- item\n1\\. item")]
+    [DataRow(@"C:\Users\*", @"C:\\Users\\\*")]
+    [DataRow("[lien](url) # > _ , . ? ! { } ⟦x⟧", "[lien](url) # > _ , . ? ! { } ⟦x⟧")]
+    public void Convert_UsesOnlyMinimalEscapingAndDecompilesReadably(string source, string escaped)
+    {
+        var json = JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            format = "certif-buddy", schemaVersion = 1, title = "Literal",
+            cards = new[] { new { question = source, answer = source } }
+        });
+        var deck = LegacyDeckConverter.Convert(json);
+        Assert.AreEqual(escaped, deck.Cards[0].Question);
+        Assert.AreEqual(escaped, deck.Cards[0].Answer);
+        AssertLiteral(source, deck.Cards[0].Question);
+        AssertLiteral(source, deck.Cards[0].Answer);
+
+        var compiled = BdeckSerializer.Read(BdeckSerializer.Write(deck));
+        var decompiled = new DeckV2Parser().Parse(DeckYamlSerializer.Write(compiled), Path.GetTempPath());
+        Assert.AreEqual(deck.Uid, decompiled.Uid);
+        Assert.AreEqual(deck.Cards[0].Uid, decompiled.Cards[0].Uid);
+        Assert.AreEqual(escaped, decompiled.Cards[0].Question);
+        AssertLiteral(source, decompiled.Cards[0].Question);
+    }
+
+    [TestMethod]
     public void Convert_PreservesLiteralQuestionAnswerAndExplanationThroughCompiledRoundTrip()
     {
         const string question = "**bold** *italic* {{missing}} `code` `` ` ``\n- list\n1. item\n\\{{id}} C:\\temp";

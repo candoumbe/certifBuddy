@@ -6,6 +6,37 @@ namespace CertifBuddy.Tests;
 public sealed class DeckImportPersistenceTests : LocalStoreTestBase
 {
     [TestMethod]
+    public void ApplyDeckImport_MinimalEscapingCountsAsContentChangeButPreservesHistory()
+    {
+        var deck = new DeckV2("DECK", "Deck", "fr",
+            [new DeckCardV2("CARD", null, @"Question\, oui\?", @"Answer\.", [], [])]);
+        PackageImportRecords Records(DeckV2 value) =>
+            ImportedPackage.FromDeckV2(value).CreateRecords(value.Title, Utc(2026, 11, 17, 8));
+        Store.ApplyDeckImport(Records(deck));
+        var original = Store.GetCards(deck.Uid).Single();
+        var review = Store.StartReview(original.Id, Utc(2026, 11, 17, 9));
+        Store.CompleteReview(review.Id, Utc(2026, 11, 17, 9, 1), ReviewOutcome.Good);
+        var state = Store.GetReviewState(original.Id);
+        var card = deck.Cards[0];
+        var normalized = deck with
+        {
+            Cards = [card with
+            {
+                Question = DeckText.Escape(DeckText.Display(DeckMarkdown.Parse(card.Question)), slots: false),
+                Answer = DeckText.Escape(DeckText.Display(DeckMarkdown.Parse(card.Answer)), slots: false)
+            }]
+        };
+        Assert.AreEqual(DeckText.Display(DeckMarkdown.Parse(card.Question)),
+            DeckText.Display(DeckMarkdown.Parse(normalized.Cards[0].Question)));
+        Assert.AreEqual(new DeckImportChangeSummary(0, 1, 0), Store.PreviewDeckImport(Records(normalized)));
+        Assert.AreEqual(new DeckImportChangeSummary(0, 1, 0), Store.ApplyDeckImport(Records(normalized)));
+        Assert.AreEqual(original.Id, Store.GetCards(deck.Uid).Single().Id);
+        Assert.AreEqual(state, Store.GetReviewState(original.Id));
+        Assert.AreEqual(review.Id, Store.GetReviewEvents(deck.Uid).Single().Id);
+        Assert.AreEqual(new DeckImportChangeSummary(0, 0, 0), Store.PreviewDeckImport(Records(normalized)));
+    }
+
+    [TestMethod]
     public void ApplyDeckImport_StringUidsIgnoreCaseWithoutMergingNumericStringsOrHistory()
     {
         PackageImportRecords Records(string uid, string question = "Initial")
