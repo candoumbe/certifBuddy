@@ -130,6 +130,11 @@ L'encadré est un rendu du champ `instructions`, pas une prise en charge génér
 - Le code inline est limité à une ligne. Les blocs de code, notamment les blocs délimités par trois accents graves,
   ne sont pas pris en charge.
 - Les libellés des contrôles et de leurs options restent du texte simple.
+- Dans les instructions, la question et la réponse, les URL visibles commençant par `http://`, `https://`
+  ou `www.` sont détectées automatiquement et deviennent cliquables, y compris dans le texte en gras ou italique.
+  La ponctuation finale ne fait pas partie du lien. Les URL en code inline restent littérales et non cliquables.
+  Seuls HTTP et HTTPS sont autorisés (`www.` utilise HTTPS). Un clic ouvre le navigateur par défaut ;
+  aucun accès réseau n'est déclenché par le simple affichage d'une carte.
 
 L'affichage des cartes dans « Paquets de révision » utilise le même composant de rendu que les bulles :
 instructions, pseudo-Markdown, références, contrôles, images, réponse explicite ou générée et styles sont identiques.
@@ -138,11 +143,12 @@ Les commandes de révision et le cadre de la bulle restent propres au compagnon.
 
 ### 4.2 Hors périmètre de la première livraison
 
-**Confirmé :** pas de HTML, de liens, de blocs de code, de tableaux, de titres, de citations Markdown ni d'autres
+**Confirmé :** pas de HTML, de syntaxe de lien Markdown `[texte](url)`, de blocs de code, de tableaux, de titres, de citations Markdown ni d'autres
 constructions Markdown. Pas d'audio, de vidéo ou de pièce jointe.
 
 Les syntaxes Markdown non supportées restent du texte littéral. Elles ne déclenchent ni navigation,
-ni téléchargement, ni exécution. Les références d'éléments mal formées ou invalides sont en revanche des erreurs
+ni téléchargement, ni exécution, hors détection des URL visibles décrite en 4.1.
+Les références d'éléments mal formées ou invalides sont en revanche des erreurs
 explicites, et non du contenu supprimé silencieusement.
 
 ### 4.3 Références d'éléments

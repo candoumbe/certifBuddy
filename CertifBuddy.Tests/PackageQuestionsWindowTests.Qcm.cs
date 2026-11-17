@@ -14,6 +14,69 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests
 {
     [STATestMethod]
+    public void ReviewPrompt_DeckUrlsAreClickableExceptInsideCodeAndPreserveFormatting()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var longUrl = "https://example.test/" + new string('b', 300);
+        var question = new string('a', 250) + $" {longUrl}, "
+            + "**https://bold.test/path** *www.italic.test* `https://code.test` "
+            + "javascript://unsupported.test file:///local.txt";
+        var content = new DeckCardV2("URLS", "See http://instructions.test.", question,
+            "See https://answer.test/path_(details).", [], []);
+        var prompt = new ReviewPromptWindow(
+            CreateCard("PACKAGE", 0) with { DeckContent = content }, Store);
+        try
+        {
+            var instructions = Control<StackPanel>(prompt, "DeckInstructionsContent")
+                .Children.OfType<TextBlock>().Single();
+            var instructionLink = Assert.ContainsSingle(instructions.Inlines.OfType<Hyperlink>());
+            Assert.AreEqual("http://instructions.test/", instructionLink.NavigateUri!.AbsoluteUri);
+            var block = Control<StackPanel>(prompt, "DeckQuestionPanel").Children.OfType<TextBlock>().Single();
+            var plainLink = Assert.ContainsSingle(block.Inlines.OfType<Hyperlink>());
+            Assert.AreEqual(longUrl, plainLink.NavigateUri!.AbsoluteUri,
+                "The full URL must survive parser text chunk boundaries.");
+            Assert.IsTrue(plainLink.Focusable);
+            var styled = block.Inlines.OfType<Span>().Where(span => span is not Hyperlink).ToArray();
+            Assert.HasCount(2, styled);
+            Assert.AreEqual(FontWeights.Bold, styled[0].FontWeight);
+            Assert.AreEqual("https://bold.test/path",
+                Assert.ContainsSingle(styled[0].Inlines.OfType<Hyperlink>()).NavigateUri!.AbsoluteUri);
+            Assert.AreEqual(FontStyles.Italic, styled[1].FontStyle);
+            Assert.AreEqual("https://www.italic.test/",
+                Assert.ContainsSingle(styled[1].Inlines.OfType<Hyperlink>()).NavigateUri!.AbsoluteUri);
+            var code = Assert.ContainsSingle(block.Inlines.OfType<Run>()
+                .Where(run => run.FontFamily.Source == "Consolas"));
+            Assert.AreEqual("https://code.test", code.Text);
+            Assert.AreEqual(new string('a', 250) + $" {longUrl}, "
+                + "https://bold.test/path www.italic.test https://code.test "
+                + "javascript://unsupported.test file:///local.txt",
+                new TextRange(block.ContentStart, block.ContentEnd).Text);
+
+            Control<Button>(prompt, "RevealAnswerButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var answer = Control<StackPanel>(prompt, "DeckAnswerContent").Children.OfType<TextBlock>().Single();
+            Assert.AreEqual("https://answer.test/path_(details)",
+                Assert.ContainsSingle(answer.Inlines.OfType<Hyperlink>()).NavigateUri!.AbsoluteUri);
+            Assert.AreEqual("See https://answer.test/path_(details).",
+                new TextRange(answer.ContentStart, answer.ContentEnd).Text);
+        }
+        finally
+        {
+            prompt.Close();
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
     public void ReviewPrompt_ReplacingInlineRadioCardsKeepsOptionsVisibleAndResetsSelections()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -187,7 +250,7 @@ public sealed partial class PackageQuestionsWindowTests
         var content = new DeckCardV2("RICH", "**Consigne**", """
             **Gras** *italique* `{{literal}}` \*texte\*
             - liste
-            Choisissez {{SELECT}}
+            Choisissez {{SELECT}} https://example.test
             """, "Réponse `code`\n{{IMAGE}}",
             [
                 new DeckChoiceControlV2("SELECT", DeckElementKind.Select, "Choix",

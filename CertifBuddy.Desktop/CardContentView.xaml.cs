@@ -237,8 +237,27 @@ public partial class CardContentView : UserControl
         IReadOnlyList<DeckElementV2> elements,
         HashSet<string> usedElements)
     {
-        foreach (var token in DeckMarkdown.Parse(text))
+        var tokens = DeckMarkdown.Parse(text);
+        for (var index = 0; index < tokens.Count; index++)
         {
+            var token = tokens[index];
+            if (token.Kind == DeckMarkdownKind.Text)
+            {
+                var end = index + 1;
+                while (end < tokens.Count && tokens[end].Kind == DeckMarkdownKind.Text
+                    && tokens[end].Bold == token.Bold && tokens[end].Italic == token.Italic)
+                {
+                    end++;
+                }
+
+                // Parser text chunks must not split a URL into separate links.
+                token = token with
+                {
+                    Value = string.Concat(tokens.Skip(index).Take(end - index).Select(part => part.Value))
+                };
+                index = end - 1;
+            }
+
             if (token.Kind == DeckMarkdownKind.Reference)
             {
                 var element = elements.Single(element => element.Id == token.Value);
@@ -254,24 +273,31 @@ public partial class CardContentView : UserControl
                 continue;
             }
 
-            var run = new Run(token.Value);
-            if (token.Kind == DeckMarkdownKind.Code)
-            {
-                run.FontFamily = new System.Windows.Media.FontFamily("Consolas");
-            }
-
+            var target = inlines;
             if (token.Bold || token.Italic)
             {
-                var span = new Span(run)
+                var span = new Span
                 {
                     FontWeight = token.Bold ? FontWeights.Bold : FontWeights.Normal,
                     FontStyle = token.Italic ? FontStyles.Italic : FontStyles.Normal
                 };
                 inlines.Add(span);
+                target = span.Inlines;
+            }
+
+            if (token.Kind == DeckMarkdownKind.Text)
+            {
+                LinkifiedTextBlock.AppendLinks(target, token.Value);
             }
             else
             {
-                inlines.Add(run);
+                var run = new Run(token.Value);
+                if (token.Kind == DeckMarkdownKind.Code)
+                {
+                    run.FontFamily = new System.Windows.Media.FontFamily("Consolas");
+                }
+
+                target.Add(run);
             }
         }
     }
