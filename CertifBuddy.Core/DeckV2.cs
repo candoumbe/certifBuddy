@@ -52,12 +52,20 @@ public sealed record DeckCheckboxV2(
 
 public sealed record DeckOptionV2(string Id, string Label);
 
+public enum DeckRadioLayout
+{
+    Stacked,
+    Inline
+}
+
 public sealed record DeckChoiceControlV2(
     string Id,
     DeckElementKind Kind,
     string? Label,
     IReadOnlyList<DeckOptionV2> Options,
-    string? Expected)
+    string? Expected,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    DeckRadioLayout Layout = DeckRadioLayout.Stacked)
     : DeckElementV2(Id, Kind, DeckSection.Question);
 
 public sealed class DeckSourceException : Exception

@@ -2,6 +2,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Media;
 using CertifBuddy.Core;
@@ -373,6 +374,20 @@ public partial class CardContentView : UserControl
             }
             else
             {
+                var inline = choice.Layout == DeckRadioLayout.Inline;
+                Panel optionPanel = group;
+                if (inline)
+                {
+                    var wrap = new WrapPanel();
+                    // TextBlock measures embedded controls with unbounded width.
+                    wrap.SetBinding(MaxWidthProperty, new Binding(nameof(ActualWidth))
+                    {
+                        Source = DeckQuestionPanel
+                    });
+                    group.Children.Add(wrap);
+                    optionPanel = wrap;
+                }
+
                 var options = new List<DeckOptionView>(choice.Options.Count);
                 var groupName = $"Deck_{_card.Id}_{choice.Id}";
                 foreach (var option in choice.Options)
@@ -391,11 +406,11 @@ public partial class CardContentView : UserControl
                     var surface = new Border
                     {
                         Style = (Style)FindResource("QcmChoiceSurfaceStyle"),
-                        Margin = new Thickness(0, 2, 0, 2),
+                        Margin = inline ? new Thickness(0, 2, 8, 2) : new Thickness(0, 2, 0, 2),
                         Child = content
                     };
                     options.Add(new DeckOptionView(option, selector, surface, status));
-                    group.Children.Add(surface);
+                    optionPanel.Children.Add(surface);
                 }
 
                 _deckControls.Add(new DeckControlView(

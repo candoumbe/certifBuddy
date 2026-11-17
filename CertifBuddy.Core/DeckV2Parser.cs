@@ -278,7 +278,15 @@ public sealed class DeckV2Parser
                 case "radio":
                 case "select":
                 {
-                    EnsureKnownProperties(mapping, ["id", "kind", "section", "label", "options", "expected"], path);
+                    EnsureKnownProperties(mapping, kindText == "radio"
+                        ? ["id", "kind", "section", "label", "options", "expected", "layout"]
+                        : ["id", "kind", "section", "label", "options", "expected"], path);
+                    var layout = OptionalString(mapping, "layout", path) switch
+                    {
+                        null or "stacked" => DeckRadioLayout.Stacked,
+                        "inline" => DeckRadioLayout.Inline,
+                        _ => throw Invalid($"{path}.layout", "la valeur doit être stacked ou inline", mapping, "ELEMENT_INVALID")
+                    };
                     if (section != DeckSection.Question)
                     {
                         throw Invalid($"{path}.section", "un contrôle doit être rattaché à question", mapping, "ELEMENT_SECTION_INVALID");
@@ -314,7 +322,8 @@ public sealed class DeckV2Parser
                         kindText == "radio" ? DeckElementKind.Radio : DeckElementKind.Select,
                         label,
                         options,
-                        expected));
+                        expected,
+                        layout));
                     break;
                 }
                 default:

@@ -6,6 +6,40 @@ namespace CertifBuddy.Tests;
 public sealed class DeckImportPersistenceTests : LocalStoreTestBase
 {
     [TestMethod]
+    public void ApplyDeckImport_PreservesRadioLayoutAndDefaultsOldStoredCardsToStacked()
+    {
+        var radio = new DeckChoiceControlV2("RADIO", DeckElementKind.Radio, "Choice",
+            [new DeckOptionV2("A", "First"), new DeckOptionV2("B", "Second")], "A");
+        var deck = new DeckV2("LAYOUT", "Layout", null,
+            [new DeckCardV2("CARD", null, "Q", null, [radio], [])]);
+        PackageImportRecords Records(DeckV2 value) =>
+            ImportedPackage.FromDeckV2(value).CreateRecords(value.Title, Utc(2026, 11, 17, 8));
+        Store.ApplyDeckImport(Records(deck));
+        var original = Store.GetCards(deck.Uid).Single();
+        Assert.DoesNotContain("\"Layout\"", QueryStrings("SELECT deck_content FROM cards;").Single(),
+            "The default must remain compatible with stored cards without Layout.");
+        Assert.AreEqual(DeckRadioLayout.Stacked,
+            ((DeckChoiceControlV2)original.DeckContent!.Elements[0]).Layout);
+
+        var updated = deck with
+        {
+            Cards = [deck.Cards[0] with { Elements = [radio with { Layout = DeckRadioLayout.Inline }] }]
+        };
+        Assert.AreEqual(new DeckImportChangeSummary(0, 1, 0), Store.ApplyDeckImport(Records(updated)));
+        var reopenedStore = new CertifBuddy.Infrastructure.LocalStore(
+            new CertifBuddy.Infrastructure.LocalDatabase(DatabaseFilePath));
+        var restored = reopenedStore.GetCards(deck.Uid).Single();
+        Assert.AreEqual(original.Id, restored.Id);
+        Assert.AreEqual(DeckRadioLayout.Inline,
+            ((DeckChoiceControlV2)restored.DeckContent!.Elements[0]).Layout);
+        Assert.AreEqual(new DeckImportChangeSummary(0, 0, 0), reopenedStore.PreviewDeckImport(Records(updated)));
+        var exported = BdeckSerializer.Read(BdeckSerializer.Write(new DeckV2(
+            deck.Uid, deck.Title, null, [restored.DeckContent])));
+        Assert.AreEqual(DeckRadioLayout.Inline,
+            ((DeckChoiceControlV2)exported.Cards[0].Elements[0]).Layout);
+    }
+
+    [TestMethod]
     public void ApplyDeckImport_MinimalEscapingCountsAsContentChangeButPreservesHistory()
     {
         var deck = new DeckV2("DECK", "Deck", "fr",

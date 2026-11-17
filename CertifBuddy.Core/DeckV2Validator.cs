@@ -199,6 +199,12 @@ public static class DeckV2Validator
             throw Invalid(path, "le type du contrôle est invalide", "ELEMENT_KIND_UNSUPPORTED");
         }
 
+        if (!Enum.IsDefined(control.Layout)
+            || (control.Kind != DeckElementKind.Radio && control.Layout != DeckRadioLayout.Stacked))
+        {
+            throw Invalid($"{path}.layout", "la disposition du groupe radio est invalide", "ELEMENT_INVALID");
+        }
+
         if (control.Options is null || control.Options.Count is < 2 or > DeckV2Parser.MaximumOptionsPerControl)
         {
             throw Invalid($"{path}.options", "le nombre d’options est invalide", "OPTION_COUNT_INVALID");

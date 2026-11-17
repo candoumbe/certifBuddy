@@ -170,6 +170,9 @@ public static class BdeckSerializer
                         Section = "question",
                         Label = control.Label,
                         Expected = control.Expected,
+                        Layout = control.Kind == DeckElementKind.Radio
+                            ? control.Layout == DeckRadioLayout.Inline ? "inline" : "stacked"
+                            : null,
                         Options = control.Options
                             .Select(option => new OptionManifest { Id = option.Id, Label = option.Label })
                             .ToList()
@@ -222,6 +225,11 @@ public static class BdeckSerializer
                     "answer" => DeckSection.Answer,
                     _ => throw Invalid("La section d’un élément compilé est invalide.", "ELEMENT_SECTION_INVALID")
                 };
+                if (element.Layout is not null && element.Kind != "radio")
+                {
+                    throw Invalid("layout est réservé aux groupes radio.", "ELEMENT_INVALID");
+                }
+
                 switch (element.Kind)
                 {
                     case "image":
@@ -282,7 +290,13 @@ public static class BdeckSerializer
                             element.Kind == "radio" ? DeckElementKind.Radio : DeckElementKind.Select,
                             element.Label,
                             options,
-                            element.Expected));
+                            element.Expected,
+                            element.Layout switch
+                            {
+                                null or "stacked" => DeckRadioLayout.Stacked,
+                                "inline" => DeckRadioLayout.Inline,
+                                _ => throw Invalid("La disposition du groupe radio est invalide.", "ELEMENT_INVALID")
+                            }));
                         break;
                     }
                     default:
@@ -408,6 +422,8 @@ public static class BdeckSerializer
         public string? Label { get; set; }
         public bool? ExpectedBoolean { get; set; }
         public string? Expected { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Layout { get; set; }
         public List<OptionManifest>? Options { get; set; }
     }
 

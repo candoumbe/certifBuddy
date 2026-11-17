@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
@@ -12,6 +13,92 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
+    [STATestMethod]
+    public void RadioLayout_WrapsInlineOptionsAndPreservesSelectionCorrectionAndKeyboardAccess()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        try
+        {
+            foreach (var referenced in new[] { false, true })
+            {
+                var radio = new DeckChoiceControlV2("INLINE", DeckElementKind.Radio, "Inline",
+                    [new DeckOptionV2("A", "First option"), new DeckOptionV2("B", "Second option")],
+                    "A", DeckRadioLayout.Inline);
+                var content = new DeckCardV2("CARD", null, referenced ? "{{INLINE}}" : "Q", "A",
+                    [radio, radio with { Id = "STACKED", Label = "Stacked", Layout = DeckRadioLayout.Stacked }], []);
+                var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+                var window = new Window { Content = view, Width = 650, Height = 500 };
+                try
+                {
+                    window.Show();
+                    window.UpdateLayout();
+                    var question = (StackPanel)view.FindName("DeckQuestionPanel");
+                    var group = referenced
+                        ? (StackPanel)question.Children.OfType<TextBlock>().Single().Inlines
+                            .OfType<InlineUIContainer>().Single().Child
+                        : question.Children.OfType<StackPanel>().First();
+                    var wrap = group.Children.OfType<WrapPanel>().Single();
+                    var surfaces = wrap.Children.Cast<Border>().ToArray();
+                    var selectors = surfaces.Select(surface => ((StackPanel)surface.Child)
+                        .Children.OfType<RadioButton>().Single()).ToArray();
+                    Point Position(Border surface) => surface.TranslatePoint(new Point(), wrap);
+                    Assert.AreEqual(Position(surfaces[0]).Y, Position(surfaces[1]).Y, 0.1);
+                    Assert.IsGreaterThan(Position(surfaces[0]).X, Position(surfaces[1]).X);
+                    Assert.AreEqual("First option", AutomationProperties.GetName(selectors[0]));
+                    Assert.AreEqual("Second option", AutomationProperties.GetName(selectors[1]));
+                    Assert.IsTrue(selectors.All(selector => selector.Focusable && selector.IsTabStop));
+                    Assert.IsTrue(selectors[0].Focus());
+                    Assert.IsTrue(selectors[0].MoveFocus(new TraversalRequest(FocusNavigationDirection.Next)));
+                    Assert.IsTrue(selectors[1].IsKeyboardFocused);
+                    Assert.IsTrue(selectors.All(selector => selector.IsChecked != true));
+                    selectors[0].IsChecked = true;
+                    selectors[1].IsChecked = true;
+                    Assert.IsFalse(selectors[0].IsChecked);
+
+                    var stacked = question.Children.OfType<StackPanel>().Last();
+                    Assert.IsFalse(stacked.Children.OfType<WrapPanel>().Any());
+                    var stackedSurfaces = stacked.Children.OfType<Border>().ToArray();
+                    var stackedSelector = ((StackPanel)stackedSurfaces[0].Child).Children.OfType<RadioButton>().Single();
+                    stackedSelector.IsChecked = true;
+                    Assert.IsTrue(selectors[1].IsChecked, "Other groups must remain independent.");
+                    Assert.IsGreaterThan(stackedSurfaces[0].TranslatePoint(new Point(), stacked).Y,
+                        stackedSurfaces[1].TranslatePoint(new Point(), stacked).Y);
+
+                    window.Width = 180;
+                    window.UpdateLayout();
+                    Assert.IsGreaterThan(Position(surfaces[0]).Y, Position(surfaces[1]).Y,
+                        "Inline options must wrap at the available width, including inside a reference.");
+                    window.Width = 650;
+                    window.UpdateLayout();
+                    Assert.AreEqual(Position(surfaces[0]).Y, Position(surfaces[1]).Y, 0.1);
+                    view.ShowAnswer = true;
+                    Assert.IsTrue(selectors.All(selector => !selector.IsHitTestVisible && !selector.Focusable));
+                    Assert.AreEqual(UiText.Get("DeckCorrectAnswerMissed", UiResources.CurrentLanguage),
+                        ((StackPanel)surfaces[0].Child).Children.OfType<TextBlock>().Single().Text);
+                    Assert.AreEqual(UiText.Get("DeckIncorrectAnswer", UiResources.CurrentLanguage),
+                        ((StackPanel)surfaces[1].Child).Children.OfType<TextBlock>().Single().Text);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }
+        }
+        finally
+        {
+            application.Shutdown();
+        }
+    }
+
     [STATestMethod]
     public void PackageQuestions_UsesBubbleRenderingWithoutRecordingReviews()
     {
@@ -33,6 +120,9 @@ public sealed partial class PackageQuestionsWindowTests
             [
                 new DeckChoiceControlV2("SELECT", DeckElementKind.Select, "Choix",
                     [new DeckOptionV2("A", "Premier"), new DeckOptionV2("B", "Second")], "A"),
+                new DeckChoiceControlV2("RADIO", DeckElementKind.Radio, "Radio inline",
+                    [new DeckOptionV2("A", "Premier"), new DeckOptionV2("B", "Second")], "A",
+                    DeckRadioLayout.Inline),
                 new DeckCheckboxV2("CHECK", "Vrai", true),
                 new DeckImageV2("IMAGE", DeckSection.Answer, "image.png", "Illustration", CardImageTestData.Png)
             ], ["test"]);

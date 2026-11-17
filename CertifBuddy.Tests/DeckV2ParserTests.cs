@@ -29,6 +29,132 @@ public sealed class DeckV2ParserTests
     }
 
     [TestMethod]
+    [DataRow("")]
+    [DataRow("layout: stacked")]
+    [DataRow("layout: inline")]
+    public void RadioLayout_SurvivesCompilationAndDecompilation(string layout)
+    {
+        var deck = Parse($$"""
+            schemaVersion: 2
+            title: Deck
+            cards:
+              - question: Q
+                elements:
+                  - id: choice
+                    kind: radio
+                    section: question
+                    {{layout}}
+                    expected: a
+                    options:
+                      - { id: a, label: First }
+                      - { id: b, label: Second }
+            """);
+        var expected = layout == "layout: inline" ? DeckRadioLayout.Inline : DeckRadioLayout.Stacked;
+        Assert.AreEqual(expected, ((DeckChoiceControlV2)deck.Cards[0].Elements[0]).Layout);
+        var compiled = BdeckSerializer.Read(BdeckSerializer.Write(deck));
+        Assert.AreEqual(expected, ((DeckChoiceControlV2)compiled.Cards[0].Elements[0]).Layout);
+        var yaml = DeckYamlSerializer.Write(compiled);
+        StringAssert.Contains(Encoding.UTF8.GetString(yaml),
+            expected == DeckRadioLayout.Inline ? "layout: inline" : "layout: stacked");
+        Assert.AreEqual(expected, ((DeckChoiceControlV2)_parser.Parse(yaml, _imageDirectory)
+            .Cards[0].Elements[0]).Layout);
+
+        if (layout.Length == 0)
+        {
+            VerifyCompiledLayout(deck, null, DeckRadioLayout.Stacked);
+            VerifyCompiledLayout(deck, "horizontal", null);
+        }
+    }
+
+    private static void VerifyCompiledLayout(DeckV2 deck, string? layout, DeckRadioLayout? expected)
+    {
+        using var buffer = new MemoryStream();
+        buffer.Write(BdeckSerializer.Write(deck));
+        using (var archive = new System.IO.Compression.ZipArchive(
+            buffer, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
+        {
+            var entry = archive.GetEntry("manifest.json")!;
+            System.Text.Json.Nodes.JsonNode manifest;
+            using (var stream = entry.Open())
+            {
+                manifest = System.Text.Json.Nodes.JsonNode.Parse(stream)!;
+            }
+
+            var element = (System.Text.Json.Nodes.JsonObject)manifest["cards"]![0]!["elements"]![0]!;
+            if (layout is null)
+            {
+                element.Remove("layout");
+            }
+            else
+            {
+                element["layout"] = layout;
+            }
+
+            entry.Delete();
+            using var output = archive.CreateEntry("manifest.json").Open();
+            using var writer = new System.Text.Json.Utf8JsonWriter(output);
+            manifest.WriteTo(writer);
+        }
+
+        if (expected is { } expectedLayout)
+        {
+            var restored = BdeckSerializer.Read(buffer.ToArray());
+            Assert.AreEqual(expectedLayout, ((DeckChoiceControlV2)restored.Cards[0].Elements[0]).Layout);
+        }
+        else
+        {
+            var exception = Assert.ThrowsExactly<InvalidDataException>(() => BdeckSerializer.Read(buffer.ToArray()));
+            Assert.AreEqual("ELEMENT_INVALID", DeckDiagnostics.Get(exception)!.Code);
+        }
+    }
+
+    [TestMethod]
+    [DataRow("radio", "horizontal")]
+    [DataRow("radio", "Inline")]
+    [DataRow("select", "inline")]
+    [DataRow("select", "stacked")]
+    [DataRow("checkbox", "inline")]
+    public void Parse_RejectsInvalidOrInapplicableRadioLayout(string kind, string layout)
+    {
+        var yaml = Encoding.UTF8.GetBytes($$"""
+            schemaVersion: 2
+            title: Deck
+            cards:
+              - question: Q
+                answer: A
+                elements:
+                  - id: choice
+                    kind: {{kind}}
+                    section: question
+                    label: Choice
+                    layout: {{layout}}
+                    options:
+                      - { id: a, label: First }
+                      - { id: b, label: Second }
+            """);
+        foreach (var validateBusiness in new[] { true, false })
+        {
+            Assert.ThrowsExactly<DeckSourceException>(() =>
+                _parser.Parse(yaml, _imageDirectory, validateBusiness));
+        }
+    }
+
+    [TestMethod]
+    [DataRow(DeckElementKind.Radio, (DeckRadioLayout)42)]
+    [DataRow(DeckElementKind.Select, DeckRadioLayout.Inline)]
+    public void Write_RejectsInvalidRadioLayoutsEvenWithoutBusinessValidation(
+        DeckElementKind kind, DeckRadioLayout layout)
+    {
+        var deck = new DeckV2("DECK", "Deck", null,
+            [new DeckCardV2("CARD", null, "Q", null,
+                [new DeckChoiceControlV2("CHOICE", kind, null,
+                    [new DeckOptionV2("A", "First"), new DeckOptionV2("B", "Second")], "A", layout)], [])]);
+        var exception = Assert.ThrowsExactly<InvalidDataException>(() =>
+            BdeckSerializer.Write(deck, validateBusiness: false));
+        Assert.AreEqual("ELEMENT_INVALID", DeckDiagnostics.Get(exception)!.Code);
+    }
+
+    [TestMethod]
     public void Read_NormalizesPreviouslyCompiledGuidUidsWithoutLosingTheirImages()
     {
         const string deckUid = "a11b57aa-fc23-4f85-91a6-f4342ad3b521";

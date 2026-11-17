@@ -48,6 +48,9 @@ public static class DeckYamlSerializer
                 ("id", control.Id),
                 ("kind", control.Kind == DeckElementKind.Radio ? "radio" : "select"),
                 ("section", "question"), ("label", control.Label),
+                ("layout", control.Kind == DeckElementKind.Radio
+                    ? control.Layout == DeckRadioLayout.Inline ? "inline" : "stacked"
+                    : null),
                 ("expected", control.Expected),
                 ("options", control.Options.Select(option =>
                     Map(("id", option.Id), ("label", option.Label))).ToArray())),
