@@ -14,8 +14,8 @@ public static class DeckIdentifier
     {
         if (!IsValid(value))
         {
-            throw new InvalidDataException(
-                $"{path}: l’identifiant doit commencer et finir par une lettre ASCII ou un chiffre, avec uniquement _ et - à l’intérieur");
+            throw DeckDiagnostics.Invalid("UID_INVALID",
+                "l’identifiant doit commencer et finir par une lettre ASCII ou un chiffre, avec uniquement _ et - à l’intérieur", path);
         }
 
         return value.ToUpperInvariant();

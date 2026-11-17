@@ -41,7 +41,7 @@ public static class BdeckSerializer
 
         if (output.Length > DeckV2Parser.MaximumCompiledSizeBytes)
         {
-            throw new InvalidDataException("Le fichier compilé dépasse 50 Mio.");
+            throw Invalid("Le fichier compilé dépasse 50 Mio.");
         }
 
         return output.ToArray();
@@ -51,7 +51,7 @@ public static class BdeckSerializer
     {
         if (fileData.Length is 0 or > DeckV2Parser.MaximumCompiledSizeBytes)
         {
-            throw new InvalidDataException("Le fichier compilé doit faire au maximum 50 Mio.");
+            throw Invalid("Le fichier compilé doit faire au maximum 50 Mio.");
         }
 
         try
@@ -63,21 +63,21 @@ public static class BdeckSerializer
             {
                 if (!entries.TryAdd(entry.FullName, entry))
                 {
-                    throw new InvalidDataException($"Entrée compilée dupliquée : {entry.FullName}");
+                    throw Invalid($"Entrée compilée dupliquée : {entry.FullName}");
                 }
 
                 if (entry.FullName.Contains('\\')
                     || entry.FullName.StartsWith("/", StringComparison.Ordinal)
                     || entry.FullName.Split('/').Any(segment => segment is "" or "." or ".."))
                 {
-                    throw new InvalidDataException("Le fichier compilé contient un chemin d’entrée invalide.");
+                    throw Invalid("Le fichier compilé contient un chemin d’entrée invalide.");
                 }
             }
 
             if (!entries.TryGetValue(ManifestEntryName, out var manifestEntry)
                 || manifestEntry.Length > DeckV2Parser.MaximumCompiledSizeBytes)
             {
-                throw new InvalidDataException("Le manifeste compilé est absent ou dépasse la limite.");
+                throw Invalid("Le manifeste compilé est absent ou dépasse la limite.");
             }
 
             var manifestBytes = ReadEntry(manifestEntry, DeckV2Parser.MaximumCompiledSizeBytes);
@@ -86,30 +86,35 @@ public static class BdeckSerializer
                 new JsonDocumentOptions { MaxDepth = 32 });
             ValidateNoDuplicateProperties(document.RootElement, "$");
             var manifest = JsonSerializer.Deserialize<DeckManifest>(manifestBytes, JsonOptions)
-                ?? throw new InvalidDataException("Le manifeste compilé est vide.");
+                ?? throw Invalid("Le manifeste compilé est vide.");
             if (!string.Equals(manifest.Format, "certif-buddy-deck", StringComparison.Ordinal))
             {
-                throw new InvalidDataException("Le type de fichier compilé n’est pas pris en charge.");
+                throw Invalid("Le type de fichier compilé n’est pas pris en charge.");
             }
 
             if (manifest.FileVersion != FileVersion)
             {
-                throw new InvalidDataException(
-                    $"La version du fichier compilé {manifest.FileVersion} n’est pas prise en charge.");
+                throw Invalid(
+                    $"La version du fichier compilé {manifest.FileVersion} n’est pas prise en charge.", "BDECK_VERSION_UNSUPPORTED");
             }
 
             if (manifest.SchemaVersion != 2)
             {
-                throw new InvalidDataException(
-                    $"La version de schéma {manifest.SchemaVersion} n’est pas prise en charge.");
+                throw Invalid(
+                    $"La version de schéma {manifest.SchemaVersion} n’est pas prise en charge.", "BDECK_VERSION_UNSUPPORTED");
             }
 
+            _ = DeckIdentifier.Normalize(manifest.Uid, "$.uid");
             var deck = FromManifest(manifest, entries);
             DeckV2Validator.Validate(deck);
             return deck;
         }
-        catch (InvalidDataException)
+        catch (InvalidDataException exception)
         {
+            if (DeckDiagnostics.Get(exception) is null)
+            {
+                DeckDiagnostics.Attach(exception, new DeckDiagnostic("error", "BDECK_INVALID", exception.Message));
+            }
             throw;
         }
         catch (Exception exception) when (
@@ -118,7 +123,9 @@ public static class BdeckSerializer
                 or InvalidOperationException
                 or ArgumentException)
         {
-            throw new InvalidDataException($"Le fichier compilé est invalide : {exception.Message}", exception);
+            throw DeckDiagnostics.Attach(
+                new InvalidDataException($"Le fichier compilé est invalide : {exception.Message}", exception),
+                new DeckDiagnostic("error", "BDECK_INVALID", $"Le fichier compilé est invalide : {exception.Message}"));
         }
     }
 
@@ -167,7 +174,7 @@ public static class BdeckSerializer
                             .Select(option => new OptionManifest { Id = option.Id, Label = option.Label })
                             .ToList()
                     },
-                    _ => throw new InvalidDataException("Type d’élément inconnu.")
+                    _ => throw Invalid("Type d’élément inconnu.", "ELEMENT_KIND_UNSUPPORTED")
                 }).ToList()
             }).ToList()
         };
@@ -178,7 +185,7 @@ public static class BdeckSerializer
     {
         if (manifest.Cards is null || manifest.Cards.Count is < 1 or > DeckV2Parser.MaximumCards)
         {
-            throw new InvalidDataException("Le manifeste doit contenir de 1 à 5 000 cartes.");
+            throw Invalid("Le manifeste doit contenir de 1 à 5 000 cartes.", "DECK_CARD_COUNT_INVALID");
         }
 
         var imagePaths = new HashSet<string>(StringComparer.Ordinal)
@@ -187,16 +194,18 @@ public static class BdeckSerializer
         };
         var totalImageBytes = 0L;
         var cards = new List<DeckCardV2>(manifest.Cards.Count);
-        foreach (var card in manifest.Cards)
+        for (var cardIndex = 0; cardIndex < manifest.Cards.Count; cardIndex++)
         {
+            var card = manifest.Cards[cardIndex];
             if (card is null || card.Elements is null || card.Tags is null)
             {
-                throw new InvalidDataException("Une carte compilée ne contient pas ses listes obligatoires.");
+                throw Invalid("Une carte compilée ne contient pas ses listes obligatoires.");
             }
 
+            var uid = DeckIdentifier.Normalize(card.Uid, $"$.cards[{cardIndex}].uid");
             if (card.Elements.Count > DeckV2Parser.MaximumElementsPerCard)
             {
-                throw new InvalidDataException("La carte contient trop d’éléments.");
+                throw Invalid("La carte contient trop d’éléments.", "ELEMENT_COUNT_INVALID");
             }
 
             var elements = new List<DeckElementV2>(card.Elements.Count);
@@ -204,14 +213,14 @@ public static class BdeckSerializer
             {
                 if (element is null)
                 {
-                    throw new InvalidDataException("Le manifeste contient un élément nul.");
+                    throw Invalid("Le manifeste contient un élément nul.", "ELEMENT_INVALID");
                 }
 
                 var section = element.Section switch
                 {
                     "question" => DeckSection.Question,
                     "answer" => DeckSection.Answer,
-                    _ => throw new InvalidDataException("La section d’un élément compilé est invalide.")
+                    _ => throw Invalid("La section d’un élément compilé est invalide.", "ELEMENT_SECTION_INVALID")
                 };
                 switch (element.Kind)
                 {
@@ -223,19 +232,19 @@ public static class BdeckSerializer
                             || !entries.TryGetValue(expectedPath, out var imageEntry)
                             || imageEntry.Length is < 1 or > DeckV2Parser.MaximumImageBytes)
                         {
-                            throw new InvalidDataException($"L’image de l’élément « {element.Id} » est absente ou invalide.");
+                            throw Invalid($"L’image de l’élément « {element.Id} » est absente ou invalide.");
                         }
 
                         if (!imagePaths.Add(expectedPath))
                         {
-                            throw new InvalidDataException("Une image compilée est référencée plusieurs fois.");
+                            throw Invalid("Une image compilée est référencée plusieurs fois.");
                         }
 
                         var imageData = ReadEntry(imageEntry, DeckV2Parser.MaximumImageBytes);
                         totalImageBytes += imageData.Length;
                         if (totalImageBytes > DeckV2Parser.MaximumTotalImageBytes)
                         {
-                            throw new InvalidDataException("Les images compilées dépassent 50 Mio au total.");
+                            throw Invalid("Les images compilées dépassent 50 Mio au total.", "IMAGE_TOTAL_SIZE_EXCEEDED");
                         }
 
                         elements.Add(new DeckImageV2(element.Id, section, expectedPath, element.Alt, imageData));
@@ -244,7 +253,7 @@ public static class BdeckSerializer
                     case "checkbox":
                         if (section != DeckSection.Question || element.Label is null)
                         {
-                            throw new InvalidDataException("La section ou le libellé du contrôle est invalide.");
+                            throw Invalid("La section ou le libellé du contrôle est invalide.", "ELEMENT_INVALID");
                         }
 
                         elements.Add(new DeckCheckboxV2(
@@ -259,7 +268,7 @@ public static class BdeckSerializer
                             || element.Options.Count is < 2 or > DeckV2Parser.MaximumOptionsPerControl
                             || element.Options.Any(option => option?.Id is null || option.Label is null))
                         {
-                            throw new InvalidDataException("La section ou les options du contrôle sont invalides.");
+                            throw Invalid("La section ou les options du contrôle sont invalides.", "ELEMENT_INVALID");
                         }
 
                         var options = element.Options?
@@ -267,7 +276,7 @@ public static class BdeckSerializer
                                 option?.Id ?? string.Empty,
                                 option?.Label ?? string.Empty))
                             .ToArray()
-                            ?? throw new InvalidDataException("La liste des options est absente.");
+                            ?? throw Invalid("La liste des options est absente.", "OPTION_COUNT_INVALID");
                         elements.Add(new DeckChoiceControlV2(
                             element.Id,
                             element.Kind == "radio" ? DeckElementKind.Radio : DeckElementKind.Select,
@@ -277,12 +286,12 @@ public static class BdeckSerializer
                         break;
                     }
                     default:
-                        throw new InvalidDataException($"Type d’élément inconnu : {element.Kind}");
+                        throw Invalid($"Type d’élément inconnu : {element.Kind}", "ELEMENT_KIND_UNSUPPORTED");
                 }
             }
 
             cards.Add(new DeckCardV2(
-                DeckIdentifier.Normalize(card.Uid, "$.cards.uid"),
+                uid,
                 card.Instructions,
                 card.Question,
                 card.Answer,
@@ -292,7 +301,7 @@ public static class BdeckSerializer
 
         if (entries.Keys.Any(name => !imagePaths.Contains(name)))
         {
-            throw new InvalidDataException("Le fichier compilé contient des entrées non déclarées.");
+            throw Invalid("Le fichier compilé contient des entrées non déclarées.");
         }
 
         return new DeckV2(DeckIdentifier.Normalize(manifest.Uid, "$.uid"), manifest.Title, manifest.Language, cards);
@@ -302,7 +311,7 @@ public static class BdeckSerializer
     {
         if (entry.Length < 0 || entry.Length > maximumBytes)
         {
-            throw new InvalidDataException($"L’entrée {entry.FullName} dépasse la taille autorisée.");
+            throw Invalid($"L’entrée {entry.FullName} dépasse la taille autorisée.");
         }
 
         using var source = entry.Open();
@@ -320,7 +329,7 @@ public static class BdeckSerializer
             total = checked(total + read);
             if (total > maximumBytes)
             {
-                throw new InvalidDataException($"L’entrée {entry.FullName} dépasse la taille autorisée.");
+                throw Invalid($"L’entrée {entry.FullName} dépasse la taille autorisée.");
             }
 
             output.Write(buffer, 0, read);
@@ -328,7 +337,7 @@ public static class BdeckSerializer
 
         if (total != entry.Length)
         {
-            throw new InvalidDataException($"La taille de l’entrée {entry.FullName} est incohérente.");
+            throw Invalid($"La taille de l’entrée {entry.FullName} est incohérente.");
         }
 
         return output.ToArray();
@@ -349,7 +358,7 @@ public static class BdeckSerializer
             {
                 if (!names.Add(property.Name))
                 {
-                    throw new InvalidDataException($"{path}.{property.Name} est déclaré plusieurs fois.");
+                    throw Invalid($"{path}.{property.Name} est déclaré plusieurs fois.");
                 }
 
                 ValidateNoDuplicateProperties(property.Value, $"{path}.{property.Name}");
@@ -375,6 +384,9 @@ public static class BdeckSerializer
         public string? Language { get; set; }
         public List<CardManifest>? Cards { get; set; }
     }
+
+    private static InvalidDataException Invalid(string message, string code = "BDECK_INVALID") =>
+        DeckDiagnostics.Invalid(code, message);
 
     private sealed class CardManifest
     {

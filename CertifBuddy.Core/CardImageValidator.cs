@@ -12,12 +12,14 @@ public static class CardImageValidator
     private static readonly byte[] PngSignature =
         [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 
-    public static string? GetValidationError(byte[] imageData)
+    public static string? GetValidationError(byte[] imageData) => GetValidationDiagnostic(imageData)?.Message;
+
+    public static DeckDiagnostic? GetValidationDiagnostic(byte[] imageData)
     {
         ArgumentNullException.ThrowIfNull(imageData);
         if (imageData.Length is 0 or > MaximumImageSizeBytes)
         {
-            return UiText.Get("ParserImageSize");
+            return Error("IMAGE_SIZE_INVALID", "ParserImageSize");
         }
 
         var isPng = imageData.AsSpan().StartsWith(PngSignature);
@@ -27,19 +29,19 @@ public static class CardImageValidator
             && imageData[2] == 0xFF;
         if (!isPng && !isJpeg)
         {
-            return UiText.Get("ParserImageFormat");
+            return Error("IMAGE_FORMAT_UNSUPPORTED", "ParserImageFormat");
         }
 
         if (!OperatingSystem.IsWindows())
         {
-            return UiText.Get("ParserImageDecoderUnavailable");
+            return Error("IMAGE_DECODER_UNAVAILABLE", "ParserImageDecoderUnavailable");
         }
 
         return ValidateDecodedImage(imageData);
     }
 
     [SupportedOSPlatform("windows")]
-    private static string? ValidateDecodedImage(byte[] imageData)
+    private static DeckDiagnostic? ValidateDecodedImage(byte[] imageData)
     {
         try
         {
@@ -50,7 +52,7 @@ public static class CardImageValidator
                 validateImageData: false);
             if ((long)image.Width * image.Height > MaximumImagePixelCount)
             {
-                return UiText.Get("ParserImagePixelCount");
+                return Error("IMAGE_SIZE_INVALID", "ParserImagePixelCount");
             }
 
             stream.Position = 0;
@@ -62,14 +64,21 @@ public static class CardImageValidator
             _ = decoded.GetPixel(decoded.Width - 1, decoded.Height - 1);
             return null;
         }
-        catch (Exception exception) when (
-            exception is ArgumentException
-                or ExternalException
-                or IOException
-                or NotSupportedException
-                or OutOfMemoryException)
+        catch (Exception exception) when (ClassifyDecoderFailure(exception) is { } diagnostic)
         {
-            return UiText.Get("ParserImageFormat");
+            return diagnostic;
         }
     }
+
+    internal static DeckDiagnostic? ClassifyDecoderFailure(Exception exception) => exception switch
+    {
+        DllNotFoundException or PlatformNotSupportedException
+            or TypeInitializationException { InnerException: DllNotFoundException or PlatformNotSupportedException } =>
+                Error("IMAGE_DECODER_UNAVAILABLE", "ParserImageDecoderUnavailable"),
+        ArgumentException or ExternalException or IOException or NotSupportedException or OutOfMemoryException =>
+            Error("IMAGE_INVALID", "ParserImageFormat"),
+        _ => null
+    };
+
+    private static DeckDiagnostic Error(string code, string textKey) => new("error", code, UiText.Get(textKey));
 }

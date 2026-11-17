@@ -114,7 +114,7 @@ public static class DeckMarkdown
                 var close = text.IndexOf("}}", index + 2, end - index - 2, StringComparison.Ordinal);
                 if (close < 0 || text.AsSpan(index, close - index).ContainsAny('\r', '\n'))
                 {
-                    throw new InvalidDataException("référence d’élément mal formée");
+                    throw DeckDiagnostics.Invalid("MARKDOWN_REFERENCE_MALFORMED", "référence d’élément mal formée");
                 }
 
                 kind = DeckMarkdownKind.Reference;
@@ -123,7 +123,7 @@ public static class DeckMarkdown
             }
             else if (index + 1 < end && text[index] == '}' && text[index + 1] == '}')
             {
-                throw new InvalidDataException("référence d’élément mal formée");
+                throw DeckDiagnostics.Invalid("MARKDOWN_REFERENCE_MALFORMED", "référence d’élément mal formée");
             }
             else if (text[index] == '*' && depth < 32
                 && TryReadEmphasis(text, index, end, out var markerLength, out var emphasisEnd))

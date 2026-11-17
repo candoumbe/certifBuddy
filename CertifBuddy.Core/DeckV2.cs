@@ -62,12 +62,14 @@ public sealed record DeckChoiceControlV2(
 
 public sealed class DeckSourceException : Exception
 {
-    public DeckSourceException(string path, int? line, string detail)
+    public DeckSourceException(string path, int? line, string detail,
+        string code = "YAML_STRUCTURE_INVALID", int? column = null)
         : base(FormatMessage(path, line, detail))
     {
         Path = path;
         Line = line;
         Detail = detail;
+        DeckDiagnostics.Attach(this, new DeckDiagnostic("error", code, detail, path, line, column));
     }
 
     public string Path { get; }

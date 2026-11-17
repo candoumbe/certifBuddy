@@ -52,11 +52,12 @@ public sealed class PackageImportParser
 
         if (utf8Json.Length > MaximumFileSizeBytes)
         {
-            throw new PackageImportException(
+            throw DeckDiagnostics.Attach(new PackageImportException(
                 UiText.Format(
                     "ParserFileTooLarge",
                     uiLanguage,
-                    MaximumFileSizeBytes / 1024 / 1024));
+                    MaximumFileSizeBytes / 1024 / 1024)),
+                new DeckDiagnostic("error", "LEGACY_JSON_TOO_LARGE", "Le fichier JSON legacy dépasse 50 Mio.", "$"));
         }
 
         string json;
@@ -103,9 +104,10 @@ public sealed class PackageImportParser
         {
             var line = (exception.LineNumber ?? 0) + 1;
             var column = (exception.BytePositionInLine ?? 0) + 1;
-            throw new PackageImportException(
+            throw DeckDiagnostics.Attach(new PackageImportException(
                 UiText.Format("ParserMalformedJson", uiLanguage, line, column),
-                exception);
+                exception), new DeckDiagnostic("error", "LEGACY_JSON_INVALID",
+                    UiText.Format("ParserMalformedJson", uiLanguage, line, column), "$", checked((int)line), checked((int)column)));
         }
     }
 
@@ -375,7 +377,7 @@ public sealed class PackageImportParser
             ((CardImageValidator.MaximumImageSizeBytes + 2) / 3) * 4;
         if (encoded.Length > maximumEncodedLength)
         {
-            throw Invalid(imagePath, UiText.Get("ParserImageSize"));
+            throw Invalid(imagePath, UiText.Get("ParserImageSize"), "IMAGE_SIZE_INVALID");
         }
 
         byte[] imageData;
@@ -388,10 +390,10 @@ public sealed class PackageImportParser
             throw Invalid(imagePath, "une chaîne base64 valide est attendue");
         }
 
-        var validationError = CardImageValidator.GetValidationError(imageData);
+        var validationError = CardImageValidator.GetValidationDiagnostic(imageData);
         if (validationError is not null)
         {
-            throw Invalid(imagePath, validationError);
+            throw Invalid(imagePath, validationError.Message, validationError.Code);
         }
 
         return imageData;
@@ -515,8 +517,9 @@ public sealed class PackageImportParser
         return count;
     }
 
-    private static PackageImportException Invalid(string path, string detail)
+    private static PackageImportException Invalid(string path, string detail, string code = "LEGACY_JSON_INVALID")
     {
-        return new PackageImportException($"{path} : {detail}.");
+        return DeckDiagnostics.Attach(new PackageImportException($"{path} : {detail}."),
+            new DeckDiagnostic("error", code, detail, path));
     }
 }

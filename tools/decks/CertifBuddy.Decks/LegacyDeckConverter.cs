@@ -17,7 +17,8 @@ public static class LegacyDeckConverter
             .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
         if (language is null && languages.Length > 1)
         {
-            throw new InvalidDataException("Une langue explicite est requise pour convertir ce deck legacy.");
+            throw DeckDiagnostics.Invalid("LEGACY_LANGUAGE_REQUIRED",
+                "Une langue explicite est requise pour convertir ce deck legacy.", "$.language");
         }
 
         var deck = new DeckV2(
