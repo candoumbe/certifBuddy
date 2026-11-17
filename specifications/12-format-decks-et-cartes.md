@@ -1,7 +1,7 @@
 # Spécification 12 : format des decks et des cartes
 
-> **Statut :** implémenté, avec compilation, import transactionnel, rendu WPF et tests ciblés.
-> **Date :** 12/11/2026.
+> **Statut :** format v2 implémenté ; disposition radio `inline` spécifiée, à implémenter.
+> **Date :** 17/11/2026.
 > **Objet :** contrat source YAML, pseudo-Markdown, éléments et identité des contenus.
 
 ## 1. Lecture et périmètre
@@ -245,13 +245,23 @@ Plusieurs cases peuvent être déclarées sur la même carte, notamment pour rep
 | `label` | Facultatif | Intitulé du groupe. |
 | `options` | Obligatoire | Liste ordonnée des options proposées. |
 | `expected` | Facultatif | Identifiant de l'unique option correcte. |
+| `layout` | Facultatif | Disposition des options : `stacked` ou `inline`. Par défaut : `stacked`. |
 
 Chaque option possède un `id` et un `label` non vide. Les identifiants sont uniques dans le groupe.
 Une seule option peut être sélectionnée, indépendamment des autres groupes de la carte.
 
 Au moins deux options sont requises, sans présélection. Les mêmes règles de syntaxe et de normalisation
 s'appliquent aux identifiants d'options et aux identifiants d'éléments.
-Les cases à cocher commencent toutes décochées.
+Les groupes radio conservent le rendu vertical existant par défaut. Avec `layout: inline`, les options sont
+présentées côte à côte dans l'ordre déclaré et continuent sur la ligne suivante quand la largeur disponible
+ne suffit plus. Le groupe reste sélectionnable comme un seul groupe radio ; chaque option demeure accessible
+au clavier et possède un libellé accessible. Cette disposition ne s'applique qu'au groupe concerné.
+La valeur est conservée à la compilation et à la décompilation. Dans les anciens fichiers compilés où
+`layout` est absent, le rendu reste vertical.
+
+Une référence au groupe, par exemple `{{region}}`, place le groupe à cet endroit dans le texte de la question.
+Le champ `layout` contrôle l'orientation de ses options, pas le placement du groupe dans la question.
+`layout` n'est pas applicable à `checkbox` ou `select`.
 
 ### 5.5 Liste déroulante : `select`
 
@@ -425,6 +435,7 @@ cards:
       - Le stockage à utiliser est {{storage}}.
       - Une identité managée évite un secret applicatif. {{identity}}
       - {{public-access}}
+      - Région de déploiement : {{region}}.
     elements:
       - id: architecture
         kind: image
@@ -449,6 +460,16 @@ cards:
           - id: option-no
             label: "Non"
         expected: option-yes
+      - id: region
+        kind: radio
+        section: question
+        layout: inline
+        options:
+          - id: east
+            label: "East US"
+          - id: west
+            label: "West Europe"
+        expected: east
       - id: public-access
         kind: checkbox
         section: question
@@ -538,12 +559,15 @@ Ces critères guident les tests du parseur, du codec, de l'outil, de la persista
 8. L'autoévaluation reste indépendante de la correction automatique.
 9. L'absence de réponse explicite ne permet une génération que si tous les contrôles ont leur réponse attendue.
 10. Le cycle compilation, décompilation, recompilation conserve les UID présents et le contenu du deck.
-11. Un import avec les mêmes UID de deck et de carte met à jour la carte sans en créer une seconde.
-12. Un UID de carte identique dans un autre deck ne modifie pas le premier deck.
-13. Un réimport retire les cartes absentes des révisions sans supprimer leur historique statistique.
-14. Les identifiants locaux sont normalisés en majuscules et leurs collisions sont détectées sans distinction de casse.
-15. Une entrée invalide, une image manquante ou une référence inconnue est signalée sans perte silencieuse.
-16. La validation seule n'écrit aucun fichier ; les contrôles de sécurité restent actifs même en compilation
+11. Un radio sans `layout` conserve son rendu vertical ; `layout: inline` affiche les options horizontalement,
+    avec retour à la ligne quand l'espace manque, sans changer l'ordre, la sélection unique, la correction ni
+    l'accessibilité du groupe.
+12. Un import avec les mêmes UID de deck et de carte met à jour la carte sans en créer une seconde.
+13. Un UID de carte identique dans un autre deck ne modifie pas le premier deck.
+14. Un réimport retire les cartes absentes des révisions sans supprimer leur historique statistique.
+15. Les identifiants locaux sont normalisés en majuscules et leurs collisions sont détectées sans distinction de casse.
+16. Une entrée invalide, une image manquante ou une référence inconnue est signalée sans perte silencieuse.
+17. La validation seule n'écrit aucun fichier ; les contrôles de sécurité restent actifs même en compilation
     sans validation métier.
 
 ## 13. Mise en oeuvre et limites
