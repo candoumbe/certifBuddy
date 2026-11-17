@@ -92,6 +92,7 @@ La consigne ne remplace pas une question manquante.
 - La consigne est facultative.
 - Elle concerne uniquement la carte qui la déclare, sans héritage depuis le deck.
 - Elle est affichée au-dessus de la question dans un petit encadré discret, avec une typographie réduite.
+- Cet encadré est gris, avec une bordure uniforme, sans barre latérale de citation.
 - Elle accepte le même sous-ensemble de Markdown textuel que les autres champs.
 
 L'encadré est un rendu du champ `instructions`, pas une prise en charge générale des citations Markdown `>`.
@@ -197,6 +198,9 @@ Le service à choisir est {{storage}}.
 **Confirmé :** images et contrôles sont déclarés dans une seule liste `elements`. Ils peuvent être insérés dans
 le pseudo-Markdown. Les éléments non référencés ne disparaissent pas : ils sont affichés après le contenu
 de leur section, dans l'ordre de déclaration.
+Un espace de paragraphe sépare le contenu visible de la section de ce groupe d'éléments.
+Cet espace n'est ajouté que si des éléments non référencés sont effectivement affichés et qu'un contenu
+les précède ; il n'est pas répété entre chaque élément ni doublé si un saut de paragraphe termine déjà le texte.
 
 Chaque élément possède les champs communs suivants :
 
@@ -215,6 +219,13 @@ et empêche d'afficher une image de correction avant la révélation.
 - Les contrôles sont rattachés à `question` ; la réponse présente une correction, pas un second questionnaire.
 - Les images peuvent être rattachées à `question` ou à `answer`.
 - `instructions` contient du pseudo-Markdown textuel, sans insertion d'éléments.
+
+Les cases à cocher et les options radio sont sans cadre autour du libellé et du contrôle, y compris après
+révélation. Leurs couleurs et libellés de correction sont conservés.
+Les fonds de correction disposent d'un espacement intérieur et sont séparés entre les choix ;
+les libellés des options d'un même groupe radio restent alignés. Dans les cartes, les indicateurs radio
+mesurent 14 px (point intérieur de 6 px), sans réduire le texte ni la zone cliquable au seul indicateur.
+Les contrôles ont une hauteur compacte correspondant à une ligne de texte, hors libellés multilignes et correction.
 
 ### 5.2 Images
 
@@ -278,6 +289,8 @@ trous. Chaque liste possède ses propres choix et sa réponse attendue facultati
 
 Un état initial vide permet de laisser le trou sans réponse. Une liste non référencée est affichée
 sous la question comme les autres contrôles.
+À l'état vide, le select affiche « Choisir une réponse… » (localisé selon la langue de l'interface).
+Cet indicateur n'est ni configurable dans le deck, ni une option sélectionnable ; aucune réponse n'est présélectionnée.
 
 ## 6. Réponse explicite et réponse générée
 
@@ -305,6 +318,7 @@ La génération suit l'ordre d'affichage des contrôles. Elle restitue leur libe
 - `radio` et `select` : intitulé ou identifiant du contrôle, puis libellé de la bonne option.
 
 La correction visuelle des contrôles disposant de `expected` reste disponible même avec une réponse explicite.
+La zone de réponse conserve son fond discret, sans barre latérale colorée de citation.
 
 ## 7. Cycle de révision
 

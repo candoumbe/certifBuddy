@@ -124,37 +124,32 @@
         <Setter Property="Margin" Value="0,14,0,0" />
         <Setter Property="Padding" Value="14,10,12,12" />
         <Setter Property="Background" Value="{DynamicResource NeutralSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource MagellanInfoBrush}" />
-        <Setter Property="BorderThickness" Value="3,0,0,0" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="{StaticResource MagellanRadiusSmall}" />
     </Style>
 
     <!-- QCM choice in the review bubble; the revealed variants color what was right, wrong or missed. -->
     <Style x:Key="QcmChoiceSurfaceStyle" TargetType="{x:Type Border}">
         <Setter Property="Margin" Value="0,0,0,6" />
-        <Setter Property="Padding" Value="10,8" />
-        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="{StaticResource MagellanRadiusSmall}" />
     </Style>
 
     <Style x:Key="QcmChoiceCorrectSelectedStyle" TargetType="{x:Type Border}" BasedOn="{StaticResource QcmChoiceSurfaceStyle}">
         <Setter Property="Background" Value="{DynamicResource ReviewGoodSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource MagellanSuccessBorderBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="Padding" Value="8,6" />
     </Style>
 
     <Style x:Key="QcmChoiceIncorrectSelectedStyle" TargetType="{x:Type Border}" BasedOn="{StaticResource QcmChoiceSurfaceStyle}">
         <Setter Property="Background" Value="{DynamicResource ErrorSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource MagellanErrorBorderBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="Padding" Value="8,6" />
     </Style>
 
     <Style x:Key="QcmChoiceCorrectMissedStyle" TargetType="{x:Type Border}" BasedOn="{StaticResource QcmChoiceSurfaceStyle}">
         <Setter Property="Background" Value="{DynamicResource ReviewHardSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource MagellanWarningBorderBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="Padding" Value="8,6" />
     </Style>
 
     <!-- InlineMessage tone="error": pastel error surface and border. -->
@@ -967,8 +962,8 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid x:Name="CircleHost"
-                              Width="{StaticResource MagellanCheckboxSize}"
-                              Height="{StaticResource MagellanCheckboxSize}"
+                              Width="{DynamicResource MagellanRadioSize}"
+                              Height="{DynamicResource MagellanRadioSize}"
                               VerticalAlignment="Center">
                             <Border x:Name="Circle"
                                     Background="{DynamicResource SurfaceBrush}"
@@ -976,8 +971,8 @@
                                     BorderThickness="1.5"
                                     CornerRadius="9" />
                             <Ellipse x:Name="Dot"
-                                     Width="8"
-                                     Height="8"
+                                     Width="{DynamicResource MagellanRadioDotSize}"
+                                     Height="{DynamicResource MagellanRadioDotSize}"
                                      Fill="{DynamicResource AccentContrastBrush}"
                                      Visibility="Collapsed" />
                         </Grid>

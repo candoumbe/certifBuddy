@@ -213,7 +213,7 @@ public partial class CardContentView : UserControl
                 var block = new TextBlock
                 {
                     Style = (Style)FindResource("BodyTextStyle"),
-                    FontSize = 15,
+                    FontSize = target == DeckInstructionsContent ? 13 : 15,
                     TextWrapping = TextWrapping.Wrap,
                     Margin = new Thickness(0, 1, 0, 1)
                 };
@@ -222,10 +222,21 @@ public partial class CardContentView : UserControl
             }
         }
 
+        var separateElements = HasVisibleDeckText(text) || usedElements.Count > alreadyRendered.Count;
         foreach (var element in elements.Where(element => element.Section == section))
         {
             if (usedElements.Add(element.Id))
             {
+                if (separateElements && target.Children.Count > 0)
+                {
+                    if (target.Children[target.Children.Count - 1] is not Border { Child: null })
+                    {
+                        target.Children.Add(new Border { Height = 6 });
+                    }
+
+                    separateElements = false;
+                }
+
                 target.Children.Add(BuildDeckElement(element));
             }
         }
@@ -350,7 +361,7 @@ public partial class CardContentView : UserControl
             var surface = new Border
             {
                 Style = (Style)FindResource("QcmChoiceSurfaceStyle"),
-                Margin = new Thickness(0, 3, 0, 3),
+                Margin = new Thickness(0),
                 Child = content
             };
             _deckControls.Add(new DeckControlView(
@@ -387,8 +398,24 @@ public partial class CardContentView : UserControl
                     MinWidth = 140
                 };
                 AutomationProperties.SetName(combo, choice.Label ?? choice.Id);
+                var placeholder = new TextBlock
+                {
+                    Text = UiText.Get("DeckSelectPlaceholder", UiResources.CurrentLanguage),
+                    Style = (Style)FindResource("SecondaryTextStyle"),
+                    FontSize = 15,
+                    Margin = new Thickness(8, 0, 30, 0),
+                    VerticalAlignment = VerticalAlignment.Center,
+                    IsHitTestVisible = false
+                };
+                AutomationProperties.SetHelpText(combo, placeholder.Text);
+                combo.SelectionChanged += (_, _) => placeholder.Visibility = combo.SelectedIndex < 0
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+                var field = new Grid { HorizontalAlignment = HorizontalAlignment.Left };
+                field.Children.Add(combo);
+                field.Children.Add(placeholder);
                 var status = CreateDeckStatusText();
-                group.Children.Add(combo);
+                group.Children.Add(field);
                 group.Children.Add(status);
                 _deckControls.Add(new DeckControlView(
                     choice,
@@ -425,14 +452,14 @@ public partial class CardContentView : UserControl
                         VerticalContentAlignment = VerticalAlignment.Center
                     };
                     AutomationProperties.SetName(selector, option.Label);
-                    var status = CreateDeckStatusText();
+                    var status = CreateDeckStatusText(24);
                     var content = new StackPanel();
                     content.Children.Add(selector);
                     content.Children.Add(status);
                     var surface = new Border
                     {
                         Style = (Style)FindResource("QcmChoiceSurfaceStyle"),
-                        Margin = inline ? new Thickness(0, 2, 8, 2) : new Thickness(0, 2, 0, 2),
+                        Margin = inline ? new Thickness(0, 0, 8, 0) : new Thickness(0, 0, 0, 4),
                         Child = content
                     };
                     options.Add(new DeckOptionView(option, selector, surface, status));
@@ -454,10 +481,10 @@ public partial class CardContentView : UserControl
         throw new InvalidDataException($"Type d’élément inconnu : {element.Kind}");
     }
 
-    private TextBlock CreateDeckStatusText() =>
+    private TextBlock CreateDeckStatusText(double indent = 28) =>
         new()
         {
-            Margin = new Thickness(26, 3, 0, 0),
+            Margin = new Thickness(indent, 3, 0, 0),
             FontSize = 12,
             FontWeight = FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
@@ -477,6 +504,11 @@ public partial class CardContentView : UserControl
                 && view.StatusText is { } checkboxStatus)
             {
                 Freeze(checkBox);
+                if (checkbox.Expected is not null)
+                {
+                    checkboxSurface.Margin = new Thickness(0, 0, 0, 4);
+                }
+
                 var selected = checkBox.IsChecked == true;
                 if (checkbox.Expected is { } expected && selected == expected)
                 {
@@ -522,6 +554,7 @@ public partial class CardContentView : UserControl
                     var expected = choice.Options.Single(option => option.Id == expectedId);
                     foreach (var option in view.Options)
                     {
+                        option.Surface.Padding = new Thickness(8, 6, 8, 6);
                         if (option.Option.Id == expected.Id && selected?.Option.Id == expected.Id)
                         {
                             SetDeckStatus(option.StatusText, UiText.Get("DeckCorrectAnswer", language), "ReviewGoodTextBrush");
@@ -730,7 +763,7 @@ public partial class CardContentView : UserControl
 
             var status = new TextBlock
             {
-                Margin = new Thickness(30, 4, 0, 0),
+                Margin = new Thickness(isMultiple ? 28 : 24, 4, 0, 0),
                 FontSize = 12,
                 FontWeight = FontWeights.SemiBold,
                 TextWrapping = TextWrapping.Wrap,
@@ -767,6 +800,7 @@ public partial class CardContentView : UserControl
         var language = UiResources.CurrentLanguage;
         foreach (var view in _qcmChoices)
         {
+            view.Surface.Padding = new Thickness(8, 6, 8, 6);
             // Freeze the selection without the grayed-out disabled look.
             view.Selector.IsHitTestVisible = false;
             view.Selector.Focusable = false;

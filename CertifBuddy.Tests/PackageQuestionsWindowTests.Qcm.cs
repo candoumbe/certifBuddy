@@ -14,6 +14,179 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests
 {
     [STATestMethod]
+    public void CardContent_SeparatesUnreferencedElementsOnlyAfterVisibleContent()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var first = new DeckCheckboxV2("FIRST", "Premier", true);
+        var second = new DeckCheckboxV2("SECOND", "Second", false);
+        var cases = new (string? Text, IReadOnlyList<DeckElementV2> Elements, int Gaps)[]
+        {
+            ("Select two answers", [first, second], 1),
+            (null, [first, second], 0),
+            ("", [first], 0),
+            (" \t", [first], 0),
+            ("Question", [], 0),
+            ("Question {{FIRST}}", [first], 0),
+            ("Question {{FIRST}}", [first, second], 1),
+            ("{{FIRST}}", [first, second], 1),
+            ("Question\n\n", [first, second], 1),
+            ("Question", [new DeckImageV2("IMAGE", DeckSection.Answer, "a.png", null, CardImageTestData.Png)], 0)
+        };
+        try
+        {
+            foreach (var (text, elements, expectedGaps) in cases)
+            {
+                var content = new DeckCardV2("SPACING", null, text, "Answer", elements, []);
+                var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+                var panel = (StackPanel)view.FindName("DeckQuestionPanel");
+                var gaps = panel.Children.OfType<Border>().Where(border => border.Child is null).ToArray();
+                Assert.HasCount(expectedGaps, gaps, text ?? "(no text)");
+                foreach (var gap in gaps)
+                {
+                    Assert.AreEqual(6, gap.Height);
+                    Assert.IsGreaterThan(0, panel.Children.IndexOf(gap));
+                    Assert.IsLessThan(panel.Children.Count - 1, panel.Children.IndexOf(gap));
+                }
+            }
+        }
+        finally
+        {
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
+    public void CardContent_UsesCompactControlsPlaceholderAndNeutralInstructionAndAnswerSurfaces()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        var previousLanguage = UiResources.CurrentLanguage;
+        var previousTheme = MagellanTheme.Preference;
+        var content = new DeckCardV2("APPEARANCE", "Instructions", "Texte {{CHECK}} {{RADIO}} {{SELECT}}", "Answer",
+            [
+                new DeckCheckboxV2("CHECK", "Case", true),
+                new DeckChoiceControlV2("RADIO", DeckElementKind.Radio, null,
+                    [new DeckOptionV2("YES", "Oui"), new DeckOptionV2("NO", "Non"),
+                     new DeckOptionV2("OTHER", "Autre")], "YES", DeckRadioLayout.Inline),
+                new DeckChoiceControlV2("SELECT", DeckElementKind.Select, null,
+                    [new DeckOptionV2("YES", "Oui"), new DeckOptionV2("NO", "Non")], "YES")
+            ], []);
+        try
+        {
+            foreach (var (theme, language) in new[] { (ThemePreference.Light, "fr"), (ThemePreference.Dark, "en") })
+            {
+                MagellanTheme.SetPreference(theme);
+                UiResources.SetLanguage(language);
+                var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+                var window = new Window { Content = view, Width = 650, Height = 500 };
+                try
+                {
+                    window.Show();
+                    window.UpdateLayout();
+                    var instructions = (Border)view.FindName("DeckInstructionsPanel");
+                    Assert.AreEqual(new Thickness(1), instructions.BorderThickness);
+                    Assert.AreSame(window.FindResource("NeutralSurfaceBrush"), instructions.Background);
+                    var instructionText = ((StackPanel)view.FindName("DeckInstructionsContent"))
+                        .Children.OfType<TextBlock>().Single();
+                    var question = ((StackPanel)view.FindName("DeckQuestionPanel")).Children.OfType<TextBlock>().Single();
+                    Assert.IsLessThan(question.FontSize, instructionText.FontSize);
+                    var elements = question.Inlines.OfType<InlineUIContainer>().Select(inline => inline.Child).ToArray();
+                    var checkboxSurface = (Border)elements[0];
+                    var checkbox = ((StackPanel)checkboxSurface.Child).Children.OfType<CheckBox>().Single();
+                    var radioSurfaces = ((StackPanel)elements[1]).Children.OfType<WrapPanel>()
+                        .Single().Children.Cast<Border>().ToArray();
+                    var radios = radioSurfaces.Select(surface => ((StackPanel)surface.Child)
+                        .Children.OfType<RadioButton>().Single()).ToArray();
+                    var selectGroup = (StackPanel)elements[2];
+                    var field = selectGroup.Children.OfType<Grid>().Single();
+                    var select = field.Children.OfType<ComboBox>().Single();
+                    var placeholder = field.Children.OfType<TextBlock>().Single();
+                    var line = new TextBlock { Text = "Texte", FontFamily = question.FontFamily, FontSize = question.FontSize };
+                    line.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    foreach (var control in new Control[] { checkbox, radios[0], select })
+                    {
+                        Assert.IsGreaterThan(0, control.ActualHeight);
+                        Assert.IsLessThanOrEqualTo(line.DesiredSize.Height + 2, control.ActualHeight,
+                            $"{control.GetType().Name} must fit a text line plus its border.");
+                    }
+
+                    var indicator = (Grid)radios[0].Template.FindName("CircleHost", radios[0]);
+                    Assert.AreEqual(14, indicator.ActualWidth);
+                    Assert.AreEqual(14, indicator.ActualHeight);
+                    var dot = (System.Windows.Shapes.Ellipse)radios[0].Template.FindName("Dot", radios[0]);
+                    Assert.AreEqual(6, dot.Width);
+                    var regularRadio = new RadioButton { Style = (Style)window.FindResource("SharedRadioButtonStyle") };
+                    regularRadio.ApplyTemplate();
+                    Assert.AreEqual(18, ((Grid)regularRadio.Template.FindName("CircleHost", regularRadio)).Width,
+                        "Radio indicators outside cards keep their existing size.");
+
+                    Assert.AreEqual(-1, select.SelectedIndex);
+                    Assert.HasCount(2, select.Items);
+                    Assert.AreEqual(UiText.Get("DeckSelectPlaceholder", language), placeholder.Text);
+                    Assert.AreEqual(placeholder.Text, AutomationProperties.GetHelpText(select));
+                    Assert.AreEqual(Visibility.Visible, placeholder.Visibility);
+                    Assert.IsFalse(placeholder.IsHitTestVisible);
+                    select.SelectedIndex = 0;
+                    Assert.AreEqual(Visibility.Collapsed, placeholder.Visibility);
+                    select.SelectedIndex = -1;
+                    Assert.AreEqual(Visibility.Visible, placeholder.Visibility);
+                    checkbox.IsChecked = true;
+                    radios[1].IsChecked = true;
+                    view.ShowAnswer = true;
+                    window.UpdateLayout();
+                    foreach (var surface in radioSurfaces.Take(2).Prepend(checkboxSurface))
+                    {
+                        Assert.AreEqual(new Thickness(0), surface.BorderThickness);
+                        Assert.AreEqual(new Thickness(8, 6, 8, 6), surface.Padding);
+                        Assert.IsTrue(((StackPanel)surface.Child).Children.OfType<TextBlock>().Single().IsVisible,
+                            "Correction remains visible without a frame.");
+                    }
+
+                    Assert.IsGreaterThan(0, checkboxSurface.Margin.Bottom);
+                    foreach (var radio in radios)
+                    {
+                        Assert.AreEqual(radios[0].TranslatePoint(new Point(), view).Y,
+                            radio.TranslatePoint(new Point(), view).Y, 0.1,
+                            "Radio labels stay aligned even when some options have no feedback.");
+                    }
+
+                    var answer = (Border)view.FindName("AnswerPanel");
+                    Assert.AreEqual(new Thickness(0), answer.BorderThickness);
+                    Assert.AreEqual(UiText.Get("DeckCorrectAnswerMissed", language) + " : Oui",
+                        selectGroup.Children.OfType<TextBlock>().Single().Text);
+                    Assert.AreEqual(-1, select.SelectedIndex, "The placeholder must never become an answer.");
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }
+        }
+        finally
+        {
+            UiResources.SetLanguage(previousLanguage);
+            MagellanTheme.SetPreference(previousTheme);
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
     public void ReviewPrompt_DeckUrlsAreClickableExceptInsideCodeAndPreserveFormatting()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -437,7 +610,8 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual("Deuxième", AutomationProperties.GetName(optionSelectors[1]));
             optionSelectors[1].IsChecked = true;
 
-            var checkboxSurfaces = question.Children.OfType<Border>().ToArray();
+            var checkboxSurfaces = question.Children.OfType<Border>()
+                .Where(surface => surface.Child is StackPanel).ToArray();
             var checkboxes = checkboxSurfaces
                 .Select(surface =>
                 {
