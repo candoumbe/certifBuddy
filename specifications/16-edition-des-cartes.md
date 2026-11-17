@@ -45,6 +45,30 @@ L'aperçu ne crée aucune sollicitation et ne modifie ni progression, ni planifi
 Ses choix de réponse sont temporaires et ne sont pas sauvegardés comme contenu ou comme état de révision.
 Enregistrer valide toujours le brouillon courant, même si Actualiser n'a pas été utilisé.
 
+### 2.1 Validation pendant la saisie
+
+Après une courte pause de saisie, valider automatiquement le brouillon avec les parseur et validateur
+partagés : syntaxe YAML en mode avancé, puis règles de contenu dans les deux modes.
+Cette validation n'actualise pas l'aperçu. Afficher les erreurs et avertissements près de l'éditeur,
+avec champ et ligne/colonne quand disponibles et accès à l'emplacement concerné.
+
+Enregistrer est désactivé tant que la validation du brouillon courant est en attente ou qu'une erreur
+bloquante subsiste ; les avertissements seuls ne bloquent pas. Ne jamais appliquer le résultat d'une
+validation à une saisie plus récente. Revalider le brouillon courant avant toute sauvegarde.
+La saisie reste disponible en cas d'erreur, sans correction destructive automatique.
+
+### 2.2 Notice intégrée
+
+Un bouton **Notice du format** reste accessible dans les deux modes. Il ouvre une aide consultable
+sans quitter l'éditeur ni perdre le brouillon, disponible hors ligne et localisée FR/EN.
+L'ouverture de la notice ne sauvegarde, ne convertit et n'actualise pas le brouillon.
+
+La notice explique le sous-ensemble de pseudo-Markdown réellement supporté, ses échappements,
+les champs obligatoires et facultatifs, le YAML de carte sans identités critiques, les références,
+les images et leur import, les contrôles et `expected`, `layout`, les réponses générées et les
+conversions entre modes. Fournir des exemples courts copiables et signaler les constructions non
+supportées. Le contenu doit rester cohérent avec la spécification 12 et la version livrée.
+
 ## 3. Éditeur simple
 
 Trois champs indépendants acceptent le pseudo-Markdown textuel :
@@ -169,6 +193,11 @@ bloquer Enregistrer tant que la carte est invalide.
 
 ## 8. Points restant à préciser
 
+- **Composant d'édition :** AvalonEdit (WPF, licence MIT) est recommandé pour le bloc YAML, à valider
+  avant intégration. Il fournit le socle d'édition, pas la validation métier des cartes ; coloration YAML
+  et affichage des diagnostics doivent être intégrés. Une alternative commerciale est Actipro SyntaxEditor.
+  Sources : [AvalonEdit](https://github.com/icsharpcode/AvalonEdit),
+  [Actipro SyntaxEditor](https://www.actiprosoftware.com/products/controls/wpf/syntaxeditor).
 - **Métadonnées avancées :** décider si `tags` est éditable dans le bloc YAML ou seulement conservé hors
   éditeur. La langue reste celle du deck, pas un champ de carte.
 - **Anciennes cartes locales :** préciser la normalisation à l'ouverture/sauvegarde de l'ancien modèle
