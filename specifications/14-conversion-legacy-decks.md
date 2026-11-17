@@ -123,7 +123,9 @@ ou partiellement absentes. Cette option ne traduit aucun texte. Sans langue expl
 `legacy validate` et `legacy convert` renvoient le diagnostic stable `LEGACY_LANGUAGE_REQUIRED`.
 
 Le format de sortie et les codes de sortie sont définis par [la spécification 13](13-outil-decks.md).
-La pipeline d'empaquetage du skill n'est pas nécessaire pour convertir un fichier et reste hors périmètre.
+La pipeline d'empaquetage du skill n'est pas nécessaire pour convertir un fichier et relève de
+[l'US 15](15-installation-et-deploiement.md). Celle-ci demande d'utiliser le skill et le CLI pour une
+conversion directe des JSON existants, sans réécriture éditoriale ni régénération des UID à chaque build.
 
 Les 39 paquets embarqués sont livrés en `.bdeck`. Leurs JSON historiques restent dans le dépôt
 comme sources legacy, mais ne sont plus copiés dans l'application. Pour faire évoluer un deck déjà

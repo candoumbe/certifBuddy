@@ -253,7 +253,8 @@ Le nettoyage d'une sauvegarde échoué après une publication cohérente accompa
 - L'exécutable est Windows `win-x64`, publié en un seul fichier dépendant du framework.
 - Le runtime déclaré requis est .NET 10 ; `<RollForward>Major</RollForward>` permet aussi les majeures plus récentes.
 - Le projet reste autonome de la solution : il doit pouvoir être publié et lancé depuis un autre dossier.
-- La pipeline de livraison ou d'empaquetage du skill n'est pas incluse ; elle fera l'objet d'un travail séparé.
+- La livraison et l'empaquetage du skill sont traités séparément dans
+  [l'US 15](15-installation-et-deploiement.md), qui injecte la version commune dans l'application, le CLI et le skill.
 
 Publication :
 
@@ -261,7 +262,10 @@ Publication :
 dotnet publish tools\decks\CertifBuddy.Decks -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
 ```
 
-Le dossier publié peut ensuite être placé sous `<skill>\bin\`. Le dépôt local du binaire généré est ignoré.
+Pour la distribution installée décrite par [l'US 15](15-installation-et-deploiement.md), le CLI est installé
+avec l'application et accessible via le PATH, jamais embarqué dans le skill. Le skill vérifie sa présence
+et compare sa version à celle attendue, sans bloquer sur une simple divergence.
+Le dépôt local du binaire généré est ignoré.
 
 ### 6.1 Exemples d'utilisation
 
