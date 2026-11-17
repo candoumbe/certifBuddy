@@ -1,6 +1,6 @@
 # Spécification 13 : outil de compilation, décompilation et validation
 
-> **Statut :** outil implémenté, tests ciblés de compilation, validation, aller-retour et publication.
+> **Statut :** refonte du CLI implémentée, avec diagnostics structurés, transformations textuelles et publication monofichier.
 > **Date :** 12/11/2026.
 > **Format compilé :** `.bdeck`.
 

@@ -251,9 +251,9 @@ public static class BdeckSerializer
                         break;
                     }
                     case "checkbox":
-                        if (section != DeckSection.Question || element.Label is null)
+                        if (section != DeckSection.Question)
                         {
-                            throw Invalid("La section ou le libellé du contrôle est invalide.", "ELEMENT_INVALID");
+                            throw Invalid("La section du contrôle est invalide.", "ELEMENT_SECTION_INVALID");
                         }
 
                         elements.Add(new DeckCheckboxV2(
@@ -264,19 +264,19 @@ public static class BdeckSerializer
                     case "radio":
                     case "select":
                     {
-                        if (section != DeckSection.Question || element.Options is null
-                            || element.Options.Count is < 2 or > DeckV2Parser.MaximumOptionsPerControl
-                            || element.Options.Any(option => option?.Id is null || option.Label is null))
+                        if (section != DeckSection.Question)
                         {
-                            throw Invalid("La section ou les options du contrôle sont invalides.", "ELEMENT_INVALID");
+                            throw Invalid("La section du contrôle est invalide.", "ELEMENT_SECTION_INVALID");
                         }
 
-                        var options = element.Options?
-                            .Select(option => new DeckOptionV2(
-                                option?.Id ?? string.Empty,
-                                option?.Label ?? string.Empty))
-                            .ToArray()
-                            ?? throw Invalid("La liste des options est absente.", "OPTION_COUNT_INVALID");
+                        if (element.Options is null || element.Options.Count is < 2 or > DeckV2Parser.MaximumOptionsPerControl)
+                        {
+                            throw Invalid("Le nombre d’options est invalide.", "OPTION_COUNT_INVALID");
+                        }
+
+                        var options = element.Options.Select(option => option is null
+                            ? throw Invalid("Une option est nulle.", "ELEMENT_INVALID")
+                            : new DeckOptionV2(option.Id ?? string.Empty, option.Label ?? string.Empty)).ToArray();
                         elements.Add(new DeckChoiceControlV2(
                             element.Id,
                             element.Kind == "radio" ? DeckElementKind.Radio : DeckElementKind.Select,

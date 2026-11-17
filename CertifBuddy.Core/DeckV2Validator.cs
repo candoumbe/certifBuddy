@@ -97,8 +97,12 @@ public static class DeckV2Validator
             switch (element)
             {
                 case DeckImageV2 image:
-                    if (image.Kind != DeckElementKind.Image
-                        || string.IsNullOrWhiteSpace(image.AssetName))
+                    if (image.Kind != DeckElementKind.Image)
+                    {
+                        throw Invalid(elementPath, "le type de l’image est incohérent", "ELEMENT_KIND_UNSUPPORTED");
+                    }
+
+                    if (string.IsNullOrWhiteSpace(image.AssetName))
                     {
                         throw Invalid(elementPath, "déclaration d’image invalide", "ELEMENT_INVALID");
                     }
@@ -121,9 +125,17 @@ public static class DeckV2Validator
 
                     break;
                 case DeckCheckboxV2 checkbox:
-                    if (checkbox.Kind != DeckElementKind.Checkbox
-                        || checkbox.Section != DeckSection.Question
-                        || string.IsNullOrWhiteSpace(checkbox.Label))
+                    if (checkbox.Kind != DeckElementKind.Checkbox)
+                    {
+                        throw Invalid(elementPath, "le type de la case à cocher est incohérent", "ELEMENT_KIND_UNSUPPORTED");
+                    }
+
+                    if (checkbox.Section != DeckSection.Question)
+                    {
+                        throw Invalid(elementPath, "la section de la case à cocher est invalide", "ELEMENT_SECTION_INVALID");
+                    }
+
+                    if (string.IsNullOrWhiteSpace(checkbox.Label))
                     {
                         throw Invalid(elementPath, "la case à cocher est invalide", "ELEMENT_INVALID");
                     }
