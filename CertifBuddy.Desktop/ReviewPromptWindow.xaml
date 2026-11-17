@@ -8,6 +8,7 @@
         Width="412"
         MaxHeight="620"
         SizeToContent="Height"
+        UseLayoutRounding="False"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -20,6 +21,7 @@
         SizeChanged="Window_SizeChanged"
         ContentRendered="Window_ContentRendered"
         Closing="Window_Closing">
+    <!-- Rounding nested auto-sized rows can clip action borders at fractional DPI or bubble scales. -->
     <!-- The window only paints the bubble and its tail: the transparent remainder lets clicks pass through. -->
     <Grid x:Name="BubbleContent">
         <Grid.ColumnDefinitions>

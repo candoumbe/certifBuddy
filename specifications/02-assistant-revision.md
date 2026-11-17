@@ -143,6 +143,8 @@ calendrier individuel de répétition espacée.
 - La question est affichée d’abord ; la réponse reste cachée jusqu’à l’action « Révéler la réponse ».
 - Dans la bulle, les petits mouvements de défilement du pavé tactile sont proportionnels à leur amplitude,
   y compris à une taille de bulle de 150 %. Les crans de molette classiques gardent le comportement natif WPF.
+- Les boutons restent entièrement visibles, bordure inférieure comprise, avant et après révélation, quelle que soit
+  la taille de la bulle. L'espacement inférieur ne doit pas rogner leur rendu.
 - L’échelle de réponse est « À revoir », « Difficile », « Correct » et « Facile ». L’autoévaluation recalcule
   l’échéance ; « Passer » enregistre uniquement un passage et ne modifie pas l’échéance.
   `[Validated — choix du porteur]`
