@@ -317,11 +317,10 @@ Les critères ci-dessous sont requis ; ils ne signifient pas que les tests ont d
 10. Le mode texte fournit les messages et diagnostics sur stderr, et le résultat sur stdout.
 11. Entrées/sorties standard restent UTF-8 sans BOM, avec caractères non ASCII, quelle que soit la page de code.
 12. La famille `text` normalise CRLF/CR en LF, retire un seul LF final à l'entrée et ajoute un LF final en sortie.
-13. `text escape`, `text code` et `text render` reprennent les cas de `selftest` dans
-    [l'implémentation de référence](../tasks/reference/deck-helper.cs), dont 20 000 chaînes à graine fixe,
-    vérifiées avec `DeckMarkdown.Parse`.
-    Compiler et exécuter d'abord l'implémentation de référence contre le parseur réel avant d'en reprendre
-    les transformations dans le CLI.
+13. Les transformations textuelles sont vérifiées avec `DeckMarkdown.Parse`, notamment sur 20 000 chaînes
+    à graine fixe. Les cas de référence sont maintenus dans
+    [DeckTextTests](../CertifBuddy.Tests/DeckTextTests.cs), avec passage par la conversion legacy pour
+    vérifier le même affichage littéral.
 14. La famille `text` couvre les trous, tabulations (`--tab-size` par défaut 4, plage 0 à 16), accolades avant
     un trou, `--keep-lists`, `--no-slots`, contenu déjà composé d'accents graves et erreur en cas de combinaison
     non représentable.
