@@ -100,7 +100,8 @@ références et à `expected`. Leur cohérence est validée avant sauvegarde.
 Les contenus composés suivent exactement les mêmes règles que les cartes importées : sections,
 consignes, éléments non référencés, réponse explicite ou générée, contrôles sans `expected` et
 disposition des radios. Aucun schéma de carte parallèle n'est introduit pour l'éditeur.
-La liste exacte des métadonnées éditables hors des contenus est à préciser en section 8.
+Les tags sont conservés hors éditeur et ne sont pas modifiables dans le bloc YAML pour cette US.
+La langue reste celle du deck, pas un champ de carte.
 
 ### 4.1 Images et ressources du brouillon
 
@@ -118,6 +119,8 @@ en formulaire. Les images existantes de la carte sont disponibles dès l'ouvertu
   et ne modifie jamais les fichiers sources importés.
 
 Les octets d'une image conservée sont préservés, sans recompression implicite.
+L'import d'une ressource reste possible si le YAML est invalide, mais ne tente pas d'y insérer
+automatiquement un élément tant qu'il est illisible.
 
 ## 5. Bascule des modes
 
@@ -134,26 +137,38 @@ Si le brouillon est illisible, demander de corriger les erreurs avant conversion
 silencieusement la dernière version valide à la place du texte saisi.
 
 Lorsque des éléments sont présents, afficher une confirmation explicite : passer en mode simple
-supprimera les images et contrôles et rendra leurs références littérales.
+supprimera les images et transformera les contrôles en texte non interactif.
 Annuler la confirmation laisse le brouillon et le mode inchangés.
 
 Après confirmation :
 
-- supprimer tous les éléments ;
-- conserver les champs textuels, mais transformer chaque référence active en texte littéral,
-  par exemple `{{storage}}` devient `\{\{storage\}\}` dans le pseudo-Markdown ;
+- remplacer chaque contrôle référencé par son texte à l'emplacement de sa référence dans la question :
+  pour `radio` et `select`, intitulé éventuel puis libellés de toutes les options séparés par des virgules ;
+  pour `checkbox`, libellé de la case ;
+- ajouter les contrôles non référencés après le texte de la question, dans leur ordre d'affichage ;
+- conserver la réponse explicite existante sans y ajouter de correction automatique ; si la réponse
+  était générée, la matérialiser avant suppression des contrôles : libellés des bonnes options pour
+  `radio` et `select`, libellé suivi de l'état attendu pour chaque `checkbox` (par exemple « Activé : décoché »
+  pour `expected: false`), séparés par des virgules, dans l'ordre d'affichage des contrôles ;
+- un contrôle sans `expected` n'entraîne aucune correction inventée : conserver la réponse explicite ;
+- échapper minimalement les textes insérés selon la spécification 12 pour préserver les libellés littéraux ;
+- supprimer tous les éléments ; pour les références d'images, conserver la règle de transformation
+  en texte littéral, sans prétendre préserver le contenu visuel de l'image ;
 - ne pas doubler l'échappement des références déjà littérales ni modifier le contenu du code inline ;
 - préserver le reste de la mise en forme, sans échapper à nouveau la totalité du champ ;
-- ne pas insérer automatiquement les libellés, choix ou corrections générées des contrôles supprimés ;
 - détacher les images supprimées du brouillon, sans suppression persistante avant Enregistrer.
 
-La conversion ne garantit pas une carte valide : une question faite uniquement de contrôles, ou une
-réponse jusque-là générée, peut nécessiter une nouvelle saisie. Expliquer les champs à compléter et
-bloquer Enregistrer tant que la carte est invalide.
+Une réponse générée est donc conservée sous forme de texte au lieu de devenir vide. La conversion
+ne garantit toutefois pas une carte valide dans tous les cas : expliquer les champs à compléter
+et bloquer Enregistrer tant que la carte est invalide.
 
 ## 6. Sauvegarde, annulation et identité
 
 - Toute modification reste un brouillon jusqu'à Enregistrer ; Annuler ne modifie aucune donnée persistée.
+- À la fermeture avec un brouillon modifié, proposer **Enregistrer / Abandonner / Annuler**.
+  Une sauvegarde échouée ou invalide ne ferme pas la fenêtre et ne perd pas le brouillon.
+- Si la carte a été modifiée ailleurs depuis l'ouverture, refuser l'écrasement silencieux, conserver
+  le brouillon et signaler explicitement le conflit.
 - Valider via les mécanismes partagés du format, pas via une validation simplifiée propre à l'éditeur.
 - Sauvegarder carte et ressources de manière transactionnelle. En cas d'erreur, conserver la saisie,
   signaler l'échec et préserver l'ancienne carte complète.
@@ -180,16 +195,21 @@ bloquer Enregistrer tant que la carte est invalide.
    La sauvegarde valide le texte actuel indépendamment du dernier aperçu.
 6. Simple → avancé préserve le texte et les identités. Avancé → simple exige une confirmation avant
    suppression des éléments ; son annulation ne change rien.
-7. Après conversion en simple, les références sont littérales, la mise en forme restante est conservée,
-   et les références déjà échappées ou contenues dans du code ne sont pas altérées.
-8. Une réponse auparavant générée et désormais vide doit être complétée avant sauvegarde.
+7. Après conversion en simple, les contrôles deviennent du texte, y compris les contrôles non référencés ;
+   la mise en forme restante, les références déjà échappées et le code inline ne sont pas altérés.
+8. Une réponse générée devient du texte avec les bonnes options séparées par des virgules et l'état
+   explicite des cases. Une réponse explicite est préservée, sans correction inventée en l'absence de `expected`.
 9. Importer une image puis annuler ne modifie pas la carte ; une sauvegarde réussie permet de retrouver
    les images au rendu et après export/réimport. Les octets des images inchangées sont identiques.
 10. Modifier puis sauvegarder conserve UID, tags non édités, progression et historique ;
     ni l'aperçu ni la sauvegarde ne créent de révision.
 11. Une erreur de sauvegarde ne laisse aucune modification partielle de carte ou de ressources.
-12. Les cartes locales issues de l'ancien modèle texte/QCM restent éditables sans perte de contenu.
-    Définir leur passage au contenu composé avant de remplacer leur parcours actuel.
+12. Les anciennes cartes locales texte/QCM sont normalisées vers le modèle composé pour l'édition,
+    sans perte de texte, d'explication, d'images ou de choix corrects, et sans changer identité ou progression.
+    Cette préparation du brouillon ne persiste rien avant Enregistrer.
+13. Fermer avec modifications propose les trois actions prévues ; un conflit de modification ne remplace
+    pas silencieusement la carte et conserve la saisie.
+14. Un import d'image pendant une erreur YAML conserve la ressource sans modifier automatiquement le YAML illisible.
 
 ## 8. Points restant à préciser
 
@@ -198,9 +218,5 @@ bloquer Enregistrer tant que la carte est invalide.
   et affichage des diagnostics doivent être intégrés. Une alternative commerciale est Actipro SyntaxEditor.
   Sources : [AvalonEdit](https://github.com/icsharpcode/AvalonEdit),
   [Actipro SyntaxEditor](https://www.actiprosoftware.com/products/controls/wpf/syntaxeditor).
-- **Métadonnées avancées :** décider si `tags` est éditable dans le bloc YAML ou seulement conservé hors
-  éditeur. La langue reste celle du deck, pas un champ de carte.
-- **Anciennes cartes locales :** préciser la normalisation à l'ouverture/sauvegarde de l'ancien modèle
-  texte/QCM, sans perte d'images, de choix corrects ni d'explication.
-- `TODO(edge-case): définir la fermeture avec brouillon modifié et les modifications concurrentes de la même carte pendant l'édition.`
+- `TODO(edge-case): préciser la gestion des images importées non utilisées et la suppression d'une ressource encore référencée.`
 - `TODO(edge-case): préciser la présentation des diagnostics et de l'aperçu initial pour une nouvelle carte encore vide.`
