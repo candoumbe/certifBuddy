@@ -511,7 +511,8 @@ public partial class CardContentView : UserControl
                 && view.StatusText is { } checkboxStatus)
             {
                 Freeze(checkBox);
-                if (checkbox.Expected is not null)
+                var selected = checkBox.IsChecked == true;
+                if (checkbox.Expected == true || (checkbox.Expected == false && selected))
                 {
                     var addFeedbackGap = true;
                     if (checkboxSurface.Parent == DeckQuestionPanel)
@@ -529,15 +530,13 @@ public partial class CardContentView : UserControl
                     }
                 }
 
-                var selected = checkBox.IsChecked == true;
-                if (checkbox.Expected is { } expected && selected == expected)
+                if (checkbox.Expected == true && selected)
                 {
                     SetDeckStatus(
                         checkboxStatus,
                         UiText.Get("DeckCorrectAnswer", language),
                         "ReviewGoodTextBrush");
-                    checkboxSurface.Style = (Style)FindResource(
-                        selected ? "QcmChoiceCorrectSelectedStyle" : "QcmChoiceCorrectMissedStyle");
+                    checkboxSurface.Style = (Style)FindResource("QcmChoiceCorrectSelectedStyle");
                 }
                 else if (checkbox.Expected == true)
                 {
@@ -547,7 +546,7 @@ public partial class CardContentView : UserControl
                         "ReviewHardTextBrush");
                     checkboxSurface.Style = (Style)FindResource("QcmChoiceCorrectMissedStyle");
                 }
-                else if (checkbox.Expected == false)
+                else if (checkbox.Expected == false && selected)
                 {
                     SetDeckStatus(
                         checkboxStatus,

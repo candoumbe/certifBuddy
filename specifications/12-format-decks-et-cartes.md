@@ -343,7 +343,8 @@ La réponse explicite sert alors de correction.
 - Un choix correct est signalé en vert ; un choix incorrect en rouge.
 - Une bonne option non sélectionnée est signalée comme manquée, avec la bonne réponse indiquée.
 - Pour une case attendue cochée mais laissée décochée, l'état est « bonne réponse manquée ».
-- Pour une case attendue décochée et laissée décochée, aucun signalement d'erreur n'est produit.
+- Une case attendue décochée et laissée décochée reste neutre : ni couleur de correction ni libellé
+  « bonne réponse ». Si elle est cochée, elle est signalée comme une mauvaise réponse.
 - Les statuts ne reposent pas uniquement sur la couleur : ils ont également un libellé accessible.
 - Aucun résultat automatique ne remplace l'autoévaluation et aucun choix de contrôle n'alimente directement
   le planificateur.

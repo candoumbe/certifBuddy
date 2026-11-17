@@ -14,6 +14,77 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests
 {
     [STATestMethod]
+    public void CardContent_CheckboxCorrectionDistinguishesCorrectMissedIncorrectAndNeutralChoices()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var cases = new (string Id, bool? Expected, bool Selected, string? Status, string Style)[]
+        {
+            ("CORRECT", true, true, "DeckCorrectAnswer", "QcmChoiceCorrectSelectedStyle"),
+            ("MISSED", true, false, "DeckCorrectAnswerMissed", "QcmChoiceCorrectMissedStyle"),
+            ("INCORRECT", false, true, "DeckIncorrectAnswer", "QcmChoiceIncorrectSelectedStyle"),
+            ("NEUTRAL", false, false, null, "QcmChoiceSurfaceStyle"),
+            ("MANUAL-CHECKED", null, true, null, "QcmChoiceSurfaceStyle"),
+            ("MANUAL-UNCHECKED", null, false, null, "QcmChoiceSurfaceStyle")
+        };
+        var content = new DeckCardV2("CHECKBOX-CORRECTION", null, "Select the correct answers", "Explanation",
+            cases.Select(item => new DeckCheckboxV2(item.Id, item.Id, item.Expected)).ToArray(), []);
+        try
+        {
+            var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+            var panel = (StackPanel)view.FindName("DeckQuestionPanel");
+            var choices = panel.Children.OfType<Border>()
+                .Where(surface => surface.Child is StackPanel)
+                .Select(surface =>
+                {
+                    var children = ((StackPanel)surface.Child).Children;
+                    return (Surface: surface, Selector: children.OfType<CheckBox>().Single(),
+                        Status: children.OfType<TextBlock>().Single());
+                }).ToArray();
+            Assert.HasCount(cases.Length, choices);
+            for (var index = 0; index < cases.Length; index++)
+            {
+                choices[index].Selector.IsChecked = cases[index].Selected;
+                Assert.AreEqual(Visibility.Collapsed, choices[index].Status.Visibility);
+            }
+
+            view.ShowAnswer = true;
+            for (var index = 0; index < cases.Length; index++)
+            {
+                var expected = cases[index];
+                var choice = choices[index];
+                Assert.AreSame(view.FindResource(expected.Style), choice.Surface.Style, expected.Id);
+                Assert.AreEqual(expected.Selected, choice.Selector.IsChecked, expected.Id);
+                Assert.IsFalse(choice.Selector.IsHitTestVisible, expected.Id);
+                Assert.IsFalse(choice.Selector.Focusable, expected.Id);
+                if (expected.Status is { } key)
+                {
+                    Assert.AreEqual(Visibility.Visible, choice.Status.Visibility, expected.Id);
+                    Assert.AreEqual(UiText.Get(key, UiResources.CurrentLanguage), choice.Status.Text, expected.Id);
+                    Assert.AreEqual(choice.Status.Text, AutomationProperties.GetHelpText(choice.Status), expected.Id);
+                }
+                else
+                {
+                    Assert.AreEqual(Visibility.Collapsed, choice.Status.Visibility, expected.Id);
+                    Assert.AreEqual(string.Empty, choice.Status.Text, expected.Id);
+                }
+            }
+        }
+        finally
+        {
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
     public void CardContent_SeparatesUnreferencedElementsOnlyAfterVisibleContent()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -703,9 +774,8 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(
                 UiText.Get("DeckCorrectAnswer", UiResources.CurrentLanguage),
                 checkboxes["Activer la fonction"].Status.Text);
-            Assert.AreEqual(
-                UiText.Get("DeckCorrectAnswer", UiResources.CurrentLanguage),
-                checkboxes["Désactiver la fonction"].Status.Text);
+            Assert.AreEqual(Visibility.Collapsed, checkboxes["Désactiver la fonction"].Status.Visibility);
+            Assert.AreEqual(string.Empty, checkboxes["Désactiver la fonction"].Status.Text);
             Assert.AreEqual(Visibility.Visible, Control<Border>(prompt, "AnswerPanel").Visibility);
             Assert.AreEqual(Visibility.Visible, Control<FrameworkElement>(prompt, "ReviewActionsPanel").Visibility);
             Assert.AreEqual(Visibility.Collapsed, Control<Button>(prompt, "EditCardButton").Visibility);
