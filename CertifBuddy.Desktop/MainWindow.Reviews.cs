@@ -239,6 +239,24 @@ public partial class MainWindow
         invitation.Show();
     }
 
+    private void ToggleReviewInvitationWindow()
+    {
+        if (_reviewInvitationWindow is not { } invitation)
+        {
+            ShowReviewInvitationWindow();
+            return;
+        }
+
+        if (invitation.IsVisible)
+        {
+            invitation.Hide();
+            return;
+        }
+
+        invitation.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+        invitation.Show();
+    }
+
     private void ReviewInvitation_Snoozed(object? sender, EventArgs e)
     {
         if (sender is not ReviewInvitationWindow invitation
@@ -315,6 +333,7 @@ public partial class MainWindow
 
         promptWindow.SetSizePercent(_bubbleSizePercent);
         promptWindow.AnotherQuestionRequested += ReviewBubble_AnotherQuestionRequested;
+        promptWindow.HideRequested += ReviewBubble_HideRequested;
         promptWindow.Closed += (_, _) => ReviewBubble_Closed(promptWindow, promptWindow.CardId, solicitationId);
         _activePromptWindow = promptWindow;
         CloseBubblePreview();
@@ -336,6 +355,7 @@ public partial class MainWindow
         {
             _activePromptWindow = null;
             promptWindow.AnotherQuestionRequested -= ReviewBubble_AnotherQuestionRequested;
+            promptWindow.HideRequested -= ReviewBubble_HideRequested;
             RefreshBubblePreviewControls();
             _companionWindow.IsQuestionDisplayed = false;
             _companionDisplayStateMachine.CompleteQuestion();
@@ -343,6 +363,57 @@ public partial class MainWindow
             _assistantSession.CompletePresentation(hasMoreEligibleCards: false);
             throw;
         }
+    }
+
+    private void ReviewBubble_HideRequested(object? sender, EventArgs e)
+    {
+        if (sender is ReviewPromptWindow promptWindow)
+        {
+            HideReviewPrompt(promptWindow);
+        }
+    }
+
+    private void ToggleReviewPromptVisibility()
+    {
+        if (_activePromptWindow is not { IsClosing: false } promptWindow)
+        {
+            return;
+        }
+
+        if (promptWindow.IsVisible)
+        {
+            HideReviewPrompt(promptWindow);
+            return;
+        }
+
+        if (_isSystemLocked || _isSystemSuspended || _isTeamsMeetingActive || _isClosed)
+        {
+            return;
+        }
+
+        _companionWindow.IsQuestionDisplayed = true;
+        promptWindow.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
+        promptWindow.Show();
+        RefreshAssistantControls();
+    }
+
+    private void HideReviewPrompt(ReviewPromptWindow promptWindow)
+    {
+        if (!ReferenceEquals(_activePromptWindow, promptWindow) || promptWindow.IsClosing)
+        {
+            return;
+        }
+
+        if (_assistantSession.IsManualInfiniteReview)
+        {
+            _assistantSession.EndSeries();
+            _presentedCardIds.Clear();
+            promptWindow.SetReviewCounter(1);
+        }
+
+        _companionWindow.IsQuestionDisplayed = false;
+        promptWindow.Hide();
+        RefreshAssistantControls();
     }
 
     private void ReviewBubble_AnotherQuestionRequested(object? sender, EventArgs e)
@@ -431,6 +502,7 @@ public partial class MainWindow
 
         _activePromptWindow = null;
         promptWindow.AnotherQuestionRequested -= ReviewBubble_AnotherQuestionRequested;
+        promptWindow.HideRequested -= ReviewBubble_HideRequested;
         RefreshBubblePreviewControls();
         _companionWindow.IsQuestionDisplayed = false;
         var hasMoreEligibleCards = false;

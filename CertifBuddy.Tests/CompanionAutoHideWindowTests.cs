@@ -93,6 +93,12 @@ public sealed partial class PackageQuestionsWindowTests
                 startSeriesButton.TranslatePoint(new Point(), invitation).X,
                 snoozeButton.TranslatePoint(new Point(), invitation).X);
 
+            var originalInvitation = invitation!;
+            ClickCompanion();
+            Assert.IsFalse(originalInvitation.IsVisible);
+            ClickCompanion();
+            Assert.IsTrue(originalInvitation.IsVisible);
+
             Control<Button>(invitation!, "SnoozeButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             PumpUntil(() =>
@@ -108,10 +114,7 @@ public sealed partial class PackageQuestionsWindowTests
                 Control<MenuItem>(companion, "NextQuestionCountdown").Header?.ToString(),
                 "Invitation reportée : encore ");
             contextMenu.IsOpen = false;
-            typeof(MainWindow).GetMethod(
-                "CompanionWindow_ClickRequested",
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
-                .Invoke(window, null);
+            ClickCompanion();
             PumpUntil(() =>
             {
                 invitation = Application.Current.Windows.OfType<ReviewInvitationWindow>()
@@ -222,8 +225,36 @@ public sealed partial class PackageQuestionsWindowTests
             var wrappedCounter = Control<TextBlock>(wrappedInfinitePrompt, "ReviewCounterTextBlock");
             Assert.AreEqual("4", wrappedCounter.Text);
             Assert.AreEqual(Visibility.Visible, wrappedCounter.Visibility);
-            wrappedInfinitePrompt.CloseIfOpen();
+            var wrappedCardId = wrappedInfinitePrompt.CardId;
+            wrappedInfinitePrompt.Close();
             PumpUntil(() => !session.IsManualInfiniteReview && !wrappedInfinitePrompt.IsVisible);
+            Assert.IsTrue(wrappedInfinitePrompt.HasReviewEvent);
+            Assert.IsNull(wrappedInfinitePrompt.RecordedOutcome);
+            Assert.AreEqual(Visibility.Collapsed, wrappedCounter.Visibility);
+
+            ClickCompanion();
+            PumpUntil(() => wrappedInfinitePrompt.IsVisible);
+            Assert.AreSame(wrappedInfinitePrompt, GetVisiblePrompt());
+            Assert.AreEqual(wrappedCardId, wrappedInfinitePrompt.CardId);
+            ClickCompanion();
+            Assert.IsFalse(wrappedInfinitePrompt.IsVisible);
+            ClickCompanion();
+            PumpUntil(() => wrappedInfinitePrompt.IsVisible);
+            Control<Button>(wrappedInfinitePrompt, "CloseBubbleButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsFalse(wrappedInfinitePrompt.IsVisible);
+            Assert.IsTrue(wrappedInfinitePrompt.HasReviewEvent);
+            ClickCompanion();
+            PumpUntil(() => wrappedInfinitePrompt.IsVisible);
+
+            Control<Button>(wrappedInfinitePrompt, "AnotherQuestionButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            PumpUntil(() =>
+                wrappedInfinitePrompt.CardId != wrappedCardId
+                && wrappedInfinitePrompt.HasReviewEvent);
+            wrappedInfinitePrompt.CloseIfOpen();
+            PumpUntil(() =>
+                !session.IsManualPresentationInProgress && !wrappedInfinitePrompt.IsVisible);
 
             Control<Button>(window, "PresentReviewButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -237,10 +268,7 @@ public sealed partial class PackageQuestionsWindowTests
             Control<Button>(window, "PauseButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var pausedNextPresentationAt = session.NextPresentationAt;
-            typeof(MainWindow).GetMethod(
-                "CompanionWindow_ClickRequested",
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
-                .Invoke(window, null);
+            ClickCompanion();
             var pausedPrompt = GetVisiblePrompt();
             Assert.IsFalse(session.IsActive);
             Assert.IsTrue(session.IsManualPresentationInProgress);
@@ -275,6 +303,12 @@ public sealed partial class PackageQuestionsWindowTests
             });
             return prompt!;
         }
+
+        void ClickCompanion() =>
+            typeof(MainWindow).GetMethod(
+                "CompanionWindow_ClickRequested",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .Invoke(window, null);
 
         void CompleteReview(ReviewPromptWindow prompt)
         {

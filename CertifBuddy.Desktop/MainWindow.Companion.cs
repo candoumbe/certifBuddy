@@ -96,6 +96,18 @@ public partial class MainWindow
 
     private void CompanionWindow_ClickRequested()
     {
+        if (_companionDisplayStateMachine.State == CompanionDisplayState.Invitation)
+        {
+            ToggleReviewInvitationWindow();
+            return;
+        }
+
+        if (_companionDisplayStateMachine.State == CompanionDisplayState.Question)
+        {
+            ToggleReviewPromptVisibility();
+            return;
+        }
+
         if (_reviewInvitationSnoozedUntil is { } snoozedUntil
             && DateTimeOffset.UtcNow < snoozedUntil)
         {
@@ -104,17 +116,6 @@ public partial class MainWindow
                 _companionDisplayStateMachine.TryShowInvitation();
             }
 
-            return;
-        }
-
-        if (_companionDisplayStateMachine.State == CompanionDisplayState.Invitation)
-        {
-            ShowReviewInvitationWindow();
-            return;
-        }
-
-        if (_companionDisplayStateMachine.State == CompanionDisplayState.Question)
-        {
             return;
         }
 

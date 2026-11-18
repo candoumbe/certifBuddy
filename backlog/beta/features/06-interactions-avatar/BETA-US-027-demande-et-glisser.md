@@ -22,8 +22,9 @@ afin de conserver les deux usages.
   elle utilise et consomme la taille du prochain créneau sans déplacer sa date.
 - [x] Une question et une série gardent leur admissibilité actuelle; en mode infini, les cartes actives sont parcourues
   sans attendre leur échéance, puis le cycle recommence sans répétition avant d’avoir parcouru les autres cartes.
-- [x] Une réponse continue le mode infini dans une nouvelle bulle; fermer la bulle sans résultat arrête le mode et
-  remet le compteur à zéro.
+- [x] Une réponse continue le mode infini dans une nouvelle bulle. La croix ou un clic sur le compagnon masque la bulle
+  sans finaliser la question; en mode infini, cela arrête le mode et remet le compteur à zéro. Un clic suivant rouvre
+  la même question en attente; « Une autre » permet de passer à une autre carte.
 - [x] En série et en mode infini, le compteur affiche 2, 3, 4… sans total et reste caché sur la première question.
 - [x] Le mouvement dépassant le seuil Windows déclenche uniquement le déplacement ; le relâchement ne demande pas de
   question.
@@ -36,6 +37,8 @@ afin de conserver les deux usages.
 - [x] En pause volontaire, une question ponctuelle joue l’animation normale de demande et de réaction, puis le
   compagnon retourne au sommeil. En mode infini, il reste éveillé entre les questions et ne retourne au sommeil qu’à
   la fin du mode.
+- [x] Un clic sur le compagnon masque ou rouvre la même question ou invitation. La croix de la bulle masque aussi la
+  question sans enregistrer « sans résultat »; quitter l’application finalise encore la question en attente.
 
 ## Checklist de réalisation et vérification
 

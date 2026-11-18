@@ -19,6 +19,7 @@ public partial class ReviewPromptWindow : Window
     private ReviewEvent? _reviewEvent;
     private bool _isFinalizing;
     private bool _isFinalized;
+    private bool _isClosingPermanently;
     private ScreenRect? _companionBounds;
     private ScreenRect? _workArea;
     private int _sizePercent = 100;
@@ -61,6 +62,8 @@ public partial class ReviewPromptWindow : Window
 
     public event EventHandler? AnotherQuestionRequested;
 
+    public event EventHandler? HideRequested;
+
     internal bool ReplaceCard(CardRecord card, string? packageName)
     {
         ArgumentNullException.ThrowIfNull(card);
@@ -99,6 +102,7 @@ public partial class ReviewPromptWindow : Window
     {
         if (!IsClosing)
         {
+            _isClosingPermanently = true;
             Close();
         }
     }
@@ -380,11 +384,24 @@ public partial class ReviewPromptWindow : Window
 
     private void CloseBubble_Click(object sender, RoutedEventArgs e)
     {
-        CloseIfOpen();
+        if (_isPreview)
+        {
+            CloseIfOpen();
+            return;
+        }
+
+        HideRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
+        if (!_isClosingPermanently && !_isPreview)
+        {
+            e.Cancel = true;
+            HideRequested?.Invoke(this, EventArgs.Empty);
+            return;
+        }
+
         IsClosing = true;
         if (_reviewEvent is not null && !_isFinalized)
         {
