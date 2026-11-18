@@ -1,7 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using CertifBuddy.Core;
 
-namespace CertifBuddy.Core;
+namespace CertifBuddy.Decks;
 
 /// <summary>Exports package content using the importable Certif Buddy v1 contract.</summary>
 public static class PackageExportSerializer

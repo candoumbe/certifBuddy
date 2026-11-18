@@ -13,11 +13,11 @@ public sealed partial class LocalStore
             using (var command = connection.CreateCommand())
             {
                 command.CommandText = """
-                    SELECT cards.id, package_id, position, question, answer, explanation, language, created_at, type, image_data, answer_image_data,
-                           state.level
+                    SELECT cards.id, cards.uid, package_id, position, question, answer, explanation, language,
+                           created_at, type, image_data, answer_image_data, state.level, deck_content
                     FROM cards
                     INNER JOIN card_review_state AS state ON state.card_id = cards.id
-                    WHERE package_id = $package_id
+                    WHERE package_id = $package_id AND is_active = 1
                     ORDER BY position;
                     """;
                 command.Parameters.AddWithValue("$package_id", packageId);
@@ -26,19 +26,22 @@ public sealed partial class LocalStore
                 {
                     cards.Add(new CardRecord(
                         reader.GetString(0),
-                        reader.GetString(1),
-                        reader.GetInt32(2),
-                        reader.GetString(3),
+                        reader.GetString(2),
+                        reader.GetInt32(3),
                         reader.GetString(4),
-                        reader.IsDBNull(5) ? null : reader.GetString(5),
+                        reader.GetString(5),
                         reader.IsDBNull(6) ? null : reader.GetString(6),
-                        ParseDate(reader.GetString(7)),
+                        reader.IsDBNull(7) ? null : reader.GetString(7),
+                        ParseDate(reader.GetString(8)),
                         Array.Empty<string>())
                     {
-                        Type = ParseCardType(reader.GetString(8)),
-                        ImageData = reader.IsDBNull(9) ? null : (byte[])reader[9],
-                        AnswerImageData = reader.IsDBNull(10) ? null : (byte[])reader[10],
-                        ReviewLevel = reader.GetInt32(11)
+                        Uid = reader.IsDBNull(1) ? reader.GetString(0) : reader.GetString(1),
+                        Type = ParseCardType(reader.GetString(9)),
+                        ImageData = reader.IsDBNull(10) ? null : (byte[])reader[10],
+                        AnswerImageData = reader.IsDBNull(11) ? null : (byte[])reader[11],
+                        ReviewLevel = reader.GetInt32(12),
+                        DeckContent = DeserializeDeckContent(
+                            reader.IsDBNull(13) ? null : reader.GetString(13))
                     });
                 }
             }
@@ -55,7 +58,7 @@ public sealed partial class LocalStore
                     SELECT tags.card_id, tags.tag
                     FROM card_tags AS tags
                     INNER JOIN cards ON cards.id = tags.card_id
-                    WHERE cards.package_id = $package_id
+                    WHERE cards.package_id = $package_id AND cards.is_active = 1
                     ORDER BY cards.position, tags.position;
                     """;
                 command.Parameters.AddWithValue("$package_id", packageId);
@@ -80,7 +83,7 @@ public sealed partial class LocalStore
                     SELECT choices.card_id, choices.text, choices.is_correct
                     FROM card_choices AS choices
                     INNER JOIN cards ON cards.id = choices.card_id
-                    WHERE cards.package_id = $package_id
+                    WHERE cards.package_id = $package_id AND cards.is_active = 1
                     ORDER BY cards.position, choices.position;
                     """;
                 command.Parameters.AddWithValue("$package_id", packageId);
@@ -118,7 +121,7 @@ public sealed partial class LocalStore
         DateTimeOffset createdAt)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(packageId);
-        ValidateUuidV4(packageId, nameof(packageId));
+        ValidateDeckIdentifier(packageId, nameof(packageId));
         var normalizedContent = CardContentValidator.ValidateAndNormalize(content);
         var cardId = Guid.NewGuid().ToString("D");
 
@@ -136,23 +139,26 @@ public sealed partial class LocalStore
                     """;
                 positionCommand.Parameters.AddWithValue("$package_id", packageId);
                 var position = Convert.ToInt32(positionCommand.ExecuteScalar());
-                if (position >= PackageImportParser.MaximumCards)
+                if (position >= DeckV2Parser.MaximumCards)
                 {
                     throw new ArgumentOutOfRangeException(
                         nameof(packageId),
-                        $"Un paquet ne peut pas contenir plus de {PackageImportParser.MaximumCards} cartes.");
+                        $"Un paquet ne peut pas contenir plus de {DeckV2Parser.MaximumCards} cartes.");
                 }
 
                 Execute(connection, transaction, """
                     INSERT INTO cards (
-                        id, package_id, position, question, answer,
-                        explanation, language, created_at, type, image_data, answer_image_data
+                        id, uid, package_id, position, question, answer,
+                        explanation, language, created_at, type, image_data, answer_image_data,
+                        deck_content, is_active
                     ) VALUES (
-                        $id, $package_id, $position, $question, $answer,
-                        $explanation, $language, $created_at, $type, $image_data, $answer_image_data
+                        $id, $uid, $package_id, $position, $question, $answer,
+                        $explanation, $language, $created_at, $type, $image_data, $answer_image_data,
+                        $deck_content, 1
                     );
                     """,
                     ("$id", cardId),
+                    ("$uid", cardId),
                     ("$package_id", packageId),
                     ("$position", position),
                     ("$question", normalizedContent.Question),
@@ -162,7 +168,8 @@ public sealed partial class LocalStore
                     ("$created_at", FormatDate(createdAt)),
                     ("$type", FormatCardType(normalizedContent.Type)),
                     ("$image_data", normalizedContent.ImageData),
-                    ("$answer_image_data", normalizedContent.AnswerImageData));
+                    ("$answer_image_data", normalizedContent.AnswerImageData),
+                    ("$deck_content", SerializeDeckContent(normalizedContent.DeckContent)));
 
                 Execute(connection, transaction, """
                     INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
@@ -193,7 +200,8 @@ public sealed partial class LocalStore
                     Type = normalizedContent.Type,
                     Choices = normalizedContent.Choices,
                     ImageData = normalizedContent.ImageData?.ToArray(),
-                    AnswerImageData = normalizedContent.AnswerImageData?.ToArray()
+                    AnswerImageData = normalizedContent.AnswerImageData?.ToArray(),
+                    DeckContent = normalizedContent.DeckContent
                 };
             }
             catch
@@ -231,7 +239,8 @@ public sealed partial class LocalStore
                         language = $language,
                         type = $type,
                         image_data = $image_data,
-                        answer_image_data = $answer_image_data
+                        answer_image_data = $answer_image_data,
+                        deck_content = $deck_content
                     WHERE id = $id;
                     """,
                     ("$question", normalizedContent.Question),
@@ -241,6 +250,7 @@ public sealed partial class LocalStore
                     ("$type", FormatCardType(normalizedContent.Type)),
                     ("$image_data", normalizedContent.ImageData),
                     ("$answer_image_data", normalizedContent.AnswerImageData),
+                    ("$deck_content", SerializeDeckContent(normalizedContent.DeckContent)),
                     ("$id", cardId));
                 if (updated == 0)
                 {

@@ -19,7 +19,7 @@ public sealed class PackageImportFileReaderTests
             "CertifBuddy.Tests",
             Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_testDirectory);
-        _filePath = Path.Combine(_testDirectory, "package.json");
+        _filePath = Path.Combine(_testDirectory, "package.bdeck");
     }
 
     [TestCleanup]
@@ -34,10 +34,8 @@ public sealed class PackageImportFileReaderTests
     [TestMethod]
     public void Read_ValidFile_ReturnsPackageWithoutChangingSource()
     {
-        var sourceBytes = Encoding.UTF8.GetBytes("""
-            {"format":"certif-buddy","schemaVersion":1,"title":"Source",
-             "cards":[{"question":"Q","answer":"A"}]}
-            """);
+        var sourceBytes = BdeckSerializer.Write(new DeckV2(Guid.NewGuid().ToString("D"), "Source", null,
+            [new DeckCardV2(Guid.NewGuid().ToString("D"), null, "Q", "A", [], [])]));
         File.WriteAllBytes(_filePath, sourceBytes);
         var originalWriteTime = File.GetLastWriteTimeUtc(_filePath);
 
@@ -47,7 +45,7 @@ public sealed class PackageImportFileReaderTests
         CollectionAssert.AreEqual(sourceBytes, File.ReadAllBytes(_filePath));
         Assert.AreEqual(originalWriteTime, File.GetLastWriteTimeUtc(_filePath));
         CollectionAssert.AreEqual(
-            new[] { "package.json" },
+            new[] { "package.bdeck" },
             Directory.GetFiles(_testDirectory).Select(Path.GetFileName).ToArray());
     }
 
@@ -68,7 +66,7 @@ public sealed class PackageImportFileReaderTests
     [TestMethod]
     public void Read_MissingFile_ReportsReadError()
     {
-        var missingPath = Path.Combine(_testDirectory, "missing.json");
+        var missingPath = Path.Combine(_testDirectory, "missing.bdeck");
 
         var exception = Assert.ThrowsExactly<PackageImportException>(
             () => _reader.Read(missingPath));
@@ -80,10 +78,37 @@ public sealed class PackageImportFileReaderTests
     public void Read_EnglishMissingFile_ReportsLocalizedReadError()
     {
         var exception = Assert.ThrowsExactly<PackageImportException>(
-            () => _reader.Read(Path.Combine(_testDirectory, "missing.json"), "en"));
+            () => _reader.Read(Path.Combine(_testDirectory, "missing.bdeck"), "en"));
 
         Assert.AreEqual(
-            $"File “{Path.Combine(_testDirectory, "missing.json")}” could not be read.",
+            $"File “{Path.Combine(_testDirectory, "missing.bdeck")}” could not be read.",
             exception.Message);
+    }
+
+    [TestMethod]
+    public void Desktop_DoesNotDependOnTheAssemblyContainingTheLegacyReader()
+    {
+        var readerAssembly = typeof(PackageImportParser).Assembly;
+        var productionAssemblies = new[]
+        {
+            typeof(DeckV2).Assembly, typeof(PackageImportFileReader).Assembly,
+            typeof(CertifBuddy.Desktop.MainWindow).Assembly
+        };
+        foreach (var assembly in productionAssemblies)
+        {
+            Assert.AreNotEqual(readerAssembly, assembly);
+            Assert.IsFalse(assembly.GetReferencedAssemblies().Any(reference => reference.Name == readerAssembly.GetName().Name));
+        }
+    }
+
+    [TestMethod]
+    [DataRow("legacy.json")]
+    [DataRow("disguised.bdeck")]
+    public void Read_RejectsLegacyJsonRegardlessOfFileExtension(string name)
+    {
+        var path = Path.Combine(_testDirectory, name);
+        File.WriteAllText(path, PackageImportTemplate.CreateJson());
+
+        Assert.ThrowsExactly<PackageImportException>(() => _reader.Read(path));
     }
 }

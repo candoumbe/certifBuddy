@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
 using Path = System.Windows.Shapes.Path;
@@ -9,6 +10,91 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
+    [STATestMethod]
+    public void ReviewPrompt_ActionButtonBordersAreNotClipped()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        UiResources.SetLanguage("fr");
+        try
+        {
+            foreach (var longQuestion in new[] { false, true })
+            {
+                var prompt = ReviewPromptWindow.CreatePreview(Store);
+                try
+                {
+                    if (longQuestion)
+                    {
+                        Control<TextBlock>(prompt, "QuestionTextBlock").Text =
+                            string.Join("\n", Enumerable.Repeat("Long question content", 100));
+                    }
+
+                    prompt.Show();
+                    foreach (var revealed in new[] { false, true })
+                    {
+                        if (revealed)
+                        {
+                            Control<Button>(prompt, "RevealAnswerButton")
+                                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        }
+
+                        foreach (var percent in new[] { 100, 50, 75, 110, 125, 150, 200 })
+                        {
+                            prompt.SetSizePercent(percent);
+                            prompt.UpdateLayout();
+                            foreach (var name in new[] { "AnotherQuestionButton", "RevealAnswerButton",
+                                         "EditCardButton", "AgainButton", "HardButton", "GoodButton", "EasyButton" })
+                            {
+                                var button = Control<Button>(prompt, name);
+                                if (!button.IsVisible)
+                                {
+                                    continue;
+                                }
+
+                                var chrome = (Border)button.Template.FindName("Chrome", button);
+                                var bounds = new Rect(chrome.RenderSize);
+                                for (Visual visual = chrome; visual != prompt;)
+                                {
+                                    var parent = (Visual)VisualTreeHelper.GetParent(visual);
+                                    bounds = visual.TransformToAncestor(parent).TransformBounds(bounds);
+                                    var clip = VisualTreeHelper.GetClip(parent);
+                                    if (clip is not null)
+                                    {
+                                        var visible = clip.Bounds;
+                                        visible.Inflate(0.01, 0.01);
+                                        Assert.IsTrue(visible.Contains(bounds),
+                                            $"{name} clipped by {parent.GetType().Name}: {bounds} / {clip.Bounds}; "
+                                            + $"size {percent}, revealed {revealed}, long {longQuestion}.");
+                                    }
+
+                                    visual = parent;
+                                }
+                            }
+                        }
+                    }
+                }
+                finally
+                {
+                    prompt.CloseIfOpen();
+                }
+            }
+
+            VerifyReviewPromptScroll_PreservesPrecisionDeltasAndMouseWheel();
+        }
+        finally
+        {
+            application.Shutdown();
+        }
+    }
+
     private void VerifyReviewPromptScroll_PreservesPrecisionDeltasAndMouseWheel()
     {
         var prompt = ReviewPromptWindow.CreatePreview(Store);

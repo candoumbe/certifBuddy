@@ -36,7 +36,7 @@ public sealed class PackageLibrary
                 $"Le dossier de la bibliothèque est introuvable : {PackageDirectory}");
         }
 
-        return Directory.GetFiles(PackageDirectory, "*.json")
+        return Directory.GetFiles(PackageDirectory, "*.bdeck")
             .Order(StringComparer.Ordinal)
             .Select(filePath => new LibraryPackage(
                 Path.GetFileNameWithoutExtension(filePath),

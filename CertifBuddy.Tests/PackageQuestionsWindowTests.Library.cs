@@ -14,11 +14,11 @@ public sealed partial class PackageQuestionsWindowTests
         var libraryDirectory = Path.Combine(TestDirectory, "library");
         Directory.CreateDirectory(libraryDirectory);
         var template = PackageImportTemplate.CreateJson();
-        File.WriteAllText(Path.Combine(libraryDirectory, "01-template.json"), template);
-        // Same title as the packages created by CreatePackageData: stands for a package seeded by a previous version.
-        File.WriteAllText(
-            Path.Combine(libraryDirectory, "02-legacy.json"),
-            template.Replace("Mon paquet de révision", "Réseaux", StringComparison.Ordinal));
+        File.WriteAllBytes(Path.Combine(libraryDirectory, "01-template.bdeck"),
+            BdeckSerializer.Write(LegacyDeckConverter.Convert(System.Text.Encoding.UTF8.GetBytes(template))));
+        File.WriteAllBytes(Path.Combine(libraryDirectory, "02-legacy.bdeck"),
+            BdeckSerializer.Write(LegacyDeckConverter.Convert(System.Text.Encoding.UTF8.GetBytes(
+                template.Replace("Mon paquet de révision", "Réseaux", StringComparison.Ordinal)))));
         Store.SaveSettings(Store.GetSettings() with { UiLanguage = "fr", AssistantEnabled = false });
         var packageCountBefore = Store.GetPackages().Count;
         MainWindow? main = null;
@@ -51,10 +51,10 @@ public sealed partial class PackageQuestionsWindowTests
                 Assert.IsTrue(templateDownload.IsEnabled);
                 Assert.AreEqual("Télécharger Mon paquet de révision dans Paquets & questions",
                     AutomationProperties.GetName(templateDownload));
-                Assert.IsFalse(legacyDownload.IsEnabled);
-                Assert.AreEqual("Réseaux est déjà téléchargé dans Paquets & questions",
+                Assert.IsTrue(legacyDownload.IsEnabled);
+                Assert.AreEqual("Télécharger Réseaux dans Paquets & questions",
                     AutomationProperties.GetName(legacyDownload));
-                Assert.IsTrue(Store.GetLibraryPackageLinks().ContainsKey("02-legacy"));
+                Assert.IsFalse(Store.GetLibraryPackageLinks().ContainsKey("02-legacy"));
 
                 RunModal(libraryWindow,
                     () => RowControl<Button>(library, 0, "LibraryViewCardsButton")
@@ -101,6 +101,18 @@ public sealed partial class PackageQuestionsWindowTests
                 search.Clear();
                 Control<Button>(libraryWindow, "CloseLibraryButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Assert.IsFalse(libraryWindow.IsVisible);
+            });
+
+            var imported = new PackageImportFileReader().Read(Path.Combine(libraryDirectory, "01-template.bdeck"));
+            Store.ApplyDeckImport(imported.CreateRecords("Import renommé hors bibliothèque", DateTimeOffset.UtcNow));
+            RunModal(main, () => openLibrary.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)), child =>
+            {
+                var libraryWindow = Assert.IsInstanceOfType<LibraryWindow>(child);
+                PumpUntil(() => !libraryWindow.IsLoadingLibrary);
+                var library = Control<ListBox>(libraryWindow, "LibraryList");
+                Assert.IsFalse(RowControl<Button>(library, 0, "LibraryDownloadButton").IsEnabled);
+                Assert.IsTrue(RowControl<Button>(library, 1, "LibraryDownloadButton").IsEnabled);
+                Assert.IsEmpty(Store.GetLibraryPackageLinks(), "Identity recognition must not create heuristic links.");
             });
 
             main.UseLibrary(new PackageLibrary(Path.Combine(TestDirectory, "missing-library")));

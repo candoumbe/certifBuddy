@@ -43,13 +43,319 @@ public sealed partial class LocalStore
         CreatePackagesCore(packages);
     }
 
+    public DeckImportChangeSummary PreviewDeckImport(PackageImportRecords records)
+    {
+        ArgumentNullException.ThrowIfNull(records);
+        ValidateDeckImport(records);
+        return InConnection(connection => CalculateDeckImportChanges(connection, records));
+    }
+
+    public DeckImportChangeSummary ApplyDeckImport(PackageImportRecords records)
+    {
+        ArgumentNullException.ThrowIfNull(records);
+        ValidateDeckImport(records);
+        return InConnection(connection =>
+        {
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                var changes = CalculateDeckImportChanges(connection, transaction, records);
+                bool packageExists;
+                using (var command = connection.CreateCommand())
+                {
+                    command.Transaction = transaction;
+                    command.CommandText = "SELECT EXISTS (SELECT 1 FROM packages WHERE id = $id);";
+                    command.Parameters.AddWithValue("$id", records.Package.Id);
+                    packageExists = Convert.ToInt32(command.ExecuteScalar()) == 1;
+                }
+                if (!packageExists)
+                {
+                    InsertPackage(connection, transaction, records, librarySource: null);
+                }
+                else
+                {
+                    Execute(connection, transaction, """
+                        UPDATE packages
+                        SET name = $name, language = $language, updated_at = $updated_at
+                        WHERE id = $id;
+                        """,
+                        ("$name", records.Package.Name),
+                        ("$language", records.Package.Language),
+                        ("$updated_at", FormatDate(records.ImportedAt)),
+                        ("$id", records.Package.Id));
+                    Execute(connection, transaction, """
+                        UPDATE cards SET is_active = 0
+                        WHERE package_id = $package_id;
+                        """,
+                        ("$package_id", records.Package.Id));
+                    MoveDeckCardsToTemporaryPositions(connection, transaction, records.Package.Id,
+                        records.Cards.Max(card => (long)card.Position));
+
+                    foreach (var card in records.Cards.OrderBy(card => card.Position))
+                    {
+                        var existingId = FindCardIdByUid(
+                            connection,
+                            transaction,
+                            records.Package.Id,
+                            card.Uid);
+                        if (existingId is null)
+                        {
+                            InsertDeckCard(connection, transaction, records, card);
+                            continue;
+                        }
+
+                        UpdateDeckCard(connection, transaction, existingId, card);
+                    }
+
+                    CompactArchivedDeckCardPositions(
+                        connection,
+                        transaction,
+                        records.Package.Id,
+                        records.Cards.Max(card => (long)card.Position) + 1);
+                }
+
+                transaction.Commit();
+                return changes;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        });
+    }
+
+    private static void ValidateDeckImport(PackageImportRecords records)
+    {
+        ArgumentNullException.ThrowIfNull(records.Package);
+        ArgumentNullException.ThrowIfNull(records.Cards);
+        if (records.Cards.Any(card => card?.DeckContent is null))
+        {
+            throw new ArgumentException("Un import v2 doit contenir uniquement des cartes v2.", nameof(records));
+        }
+
+        ValidatePackage(records.Package, records.Cards, nameof(records), nameof(records));
+    }
+
+    private DeckImportChangeSummary CalculateDeckImportChanges(
+        SqliteConnection connection,
+        PackageImportRecords records) =>
+        CalculateDeckImportChanges(connection, transaction: null, records);
+
+    private static DeckImportChangeSummary CalculateDeckImportChanges(
+        SqliteConnection connection,
+        SqliteTransaction? transaction,
+        PackageImportRecords records)
+    {
+        var existing = new Dictionary<string, (string? Content, bool IsActive)>(StringComparer.OrdinalIgnoreCase);
+        using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = """
+                SELECT uid, deck_content, is_active
+                FROM cards
+                WHERE package_id = $package_id;
+                """;
+            command.Parameters.AddWithValue("$package_id", records.Package.Id);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                existing.Add(
+                    reader.GetString(0),
+                    (SerializeDeckContent(DeserializeDeckContent(reader.IsDBNull(1) ? null : reader.GetString(1))),
+                        reader.GetInt64(2) == 1));
+            }
+        }
+
+        var added = 0;
+        var modified = 0;
+        var incoming = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var card in records.Cards)
+        {
+            incoming.Add(card.Uid);
+            var content = SerializeDeckContent(card.DeckContent);
+            if (!existing.TryGetValue(card.Uid, out var stored) || !stored.IsActive)
+            {
+                added++;
+            }
+            else if (!string.Equals(stored.Content, content, StringComparison.Ordinal))
+            {
+                modified++;
+            }
+        }
+
+        var removed = existing.Count(pair => pair.Value.IsActive && !incoming.Contains(pair.Key));
+        return new DeckImportChangeSummary(added, modified, removed);
+    }
+
+    private static string? FindCardIdByUid(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string packageId,
+        string uid)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
+            SELECT id FROM cards
+            WHERE package_id = $package_id AND uid = $uid;
+            """;
+        command.Parameters.AddWithValue("$package_id", packageId);
+        command.Parameters.AddWithValue("$uid", uid);
+        var result = command.ExecuteScalar();
+        return result is null or DBNull ? null : Convert.ToString(result);
+    }
+
+    private static void MoveDeckCardsToTemporaryPositions(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string packageId,
+        long lastIncomingPosition)
+    {
+        var cards = new List<string>();
+        long highestPosition = -1;
+        using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = """
+                SELECT id, position
+                FROM cards
+                WHERE package_id = $package_id
+                ORDER BY position;
+                """;
+            command.Parameters.AddWithValue("$package_id", packageId);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                cards.Add(reader.GetString(0));
+                highestPosition = Math.Max(highestPosition, reader.GetInt64(1));
+            }
+        }
+
+        highestPosition = Math.Max(highestPosition, lastIncomingPosition);
+        if (highestPosition > long.MaxValue - cards.Count)
+        {
+            throw new InvalidOperationException("Les positions des cartes du deck ne peuvent plus être déplacées.");
+        }
+
+        var temporaryPosition = highestPosition + 1;
+        foreach (var cardId in cards)
+        {
+            Execute(connection, transaction, """
+                UPDATE cards SET position = $position WHERE id = $id;
+                """,
+                ("$position", temporaryPosition++),
+                ("$id", cardId));
+        }
+    }
+
+    private static void CompactArchivedDeckCardPositions(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string packageId,
+        long firstArchivedPosition)
+    {
+        var archivedIds = new List<string>();
+        using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = """
+                SELECT id
+                FROM cards
+                WHERE package_id = $package_id AND is_active = 0
+                ORDER BY position;
+                """;
+            command.Parameters.AddWithValue("$package_id", packageId);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                archivedIds.Add(reader.GetString(0));
+            }
+        }
+
+        var position = firstArchivedPosition;
+        foreach (var cardId in archivedIds)
+        {
+            Execute(connection, transaction, """
+                UPDATE cards SET position = $position WHERE id = $id;
+                """,
+                ("$position", position++),
+                ("$id", cardId));
+        }
+    }
+
+    private static void InsertDeckCard(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        PackageImportRecords records,
+        CardRecord card)
+    {
+        Execute(connection, transaction, """
+            INSERT INTO cards (
+                id, uid, package_id, position, question, answer, explanation, language,
+                created_at, type, image_data, answer_image_data, deck_content, is_active
+            ) VALUES (
+                $id, $uid, $package_id, $position, $question, $answer, $explanation, $language,
+                $created_at, 'card', NULL, NULL, $deck_content, 1
+            );
+            """,
+            ("$id", card.Id),
+            ("$uid", card.Uid),
+            ("$package_id", card.PackageId),
+            ("$position", card.Position),
+            ("$question", card.Question),
+            ("$answer", card.Answer),
+            ("$explanation", card.Explanation),
+            ("$language", card.Language),
+            ("$created_at", FormatDate(records.ImportedAt)),
+            ("$deck_content", SerializeDeckContent(card.DeckContent)));
+        Execute(connection, transaction, """
+            INSERT INTO card_review_state (card_id, level, due_at, last_reviewed_at)
+            VALUES ($card_id, 0, $due_at, NULL);
+            """,
+            ("$card_id", card.Id),
+            ("$due_at", FormatDate(records.ImportedAt)));
+        InsertCardTags(connection, transaction, card.Id, card.Tags);
+    }
+
+    private static void UpdateDeckCard(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string existingId,
+        CardRecord card)
+    {
+        Execute(connection, transaction, """
+            UPDATE cards
+            SET position = $position,
+                question = $question,
+                answer = $answer,
+                explanation = $explanation,
+                language = $language,
+                deck_content = $deck_content,
+                is_active = 1
+            WHERE id = $id;
+            """,
+            ("$position", card.Position),
+            ("$question", card.Question),
+            ("$answer", card.Answer),
+            ("$explanation", card.Explanation),
+            ("$language", card.Language),
+            ("$deck_content", SerializeDeckContent(card.DeckContent)),
+            ("$id", existingId));
+        Execute(connection, transaction, "DELETE FROM card_tags WHERE card_id = $card_id;",
+            ("$card_id", existingId));
+        Execute(connection, transaction, "DELETE FROM card_choices WHERE card_id = $card_id;",
+            ("$card_id", existingId));
+        InsertCardTags(connection, transaction, existingId, card.Tags);
+    }
+
     private static void ValidatePackage(
         PackageRecord package,
         IReadOnlyCollection<CardRecord> cards,
         string packageParameterName,
         string cardsParameterName)
     {
-        ValidateUuidV4(package.Id, packageParameterName);
+        ValidateDeckIdentifier(package.Id, packageParameterName);
         if (cards.Count is < 1 or > MaximumCardsPerPackage)
         {
             throw new ArgumentOutOfRangeException(
@@ -57,11 +363,37 @@ public sealed partial class LocalStore
                 $"Un paquet doit contenir entre 1 et {MaximumCardsPerPackage} cartes.");
         }
 
+        var richCards = cards.Where(card => card.DeckContent is not null).ToArray();
+        if (richCards.Length > 0)
+        {
+            if (richCards.Length != cards.Count)
+            {
+                throw new ArgumentException(
+                    "Un deck ne peut pas mélanger le format de carte v2 et les cartes legacy.",
+                    cardsParameterName);
+            }
+
+            var orderedCards = cards.OrderBy(card => card.Position).ToArray();
+            var deck = new DeckV2(
+                package.Id,
+                package.Name,
+                package.Language,
+                orderedCards.Select(card => card.DeckContent!).ToArray());
+            DeckV2Validator.Validate(deck);
+            if (orderedCards.Where(card =>
+                    !string.Equals(card.Uid, card.DeckContent!.Uid, StringComparison.OrdinalIgnoreCase))
+                .Any())
+            {
+                throw new ArgumentException("Les identifiants locaux doivent correspondre aux UID du deck.", cardsParameterName);
+            }
+        }
+
         foreach (var card in cards)
         {
             ArgumentNullException.ThrowIfNull(card);
             ValidateUuidV4(card.Id, cardsParameterName);
-            if (!string.Equals(card.PackageId, package.Id, StringComparison.Ordinal))
+            ValidateDeckIdentifier(card.Uid, cardsParameterName);
+            if (!string.Equals(card.PackageId, package.Id, StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(
                     "Toutes les cartes doivent appartenir au paquet créé.",
@@ -69,7 +401,9 @@ public sealed partial class LocalStore
             }
 
             ArgumentNullException.ThrowIfNull(card.Tags);
-            if (string.IsNullOrWhiteSpace(card.Question) && card.ImageData is null)
+            if (card.DeckContent is null
+                && string.IsNullOrWhiteSpace(card.Question)
+                && card.ImageData is null)
             {
                 throw new ArgumentException(
                     "A card requires question text or an image.",
@@ -124,27 +458,31 @@ public sealed partial class LocalStore
     {
         var package = records.Package;
         Execute(connection, transaction, """
-            INSERT INTO packages (id, name, created_at, updated_at, library_source)
-            VALUES ($id, $name, $created_at, $updated_at, $library_source);
+            INSERT INTO packages (id, name, created_at, updated_at, library_source, language)
+            VALUES ($id, $name, $created_at, $updated_at, $library_source, $language);
             """,
             ("$id", package.Id),
             ("$name", package.Name),
             ("$created_at", FormatDate(package.CreatedAt)),
             ("$updated_at", FormatDate(package.UpdatedAt)),
-            ("$library_source", librarySource));
+            ("$library_source", librarySource),
+            ("$language", package.Language));
 
         foreach (var card in records.Cards)
         {
             Execute(connection, transaction, """
                 INSERT INTO cards (
-                    id, package_id, position, question, answer,
-                    explanation, language, created_at, type, image_data, answer_image_data
+                    id, uid, package_id, position, question, answer,
+                    explanation, language, created_at, type, image_data, answer_image_data,
+                    deck_content, is_active
                 ) VALUES (
-                    $id, $package_id, $position, $question, $answer,
-                    $explanation, $language, $created_at, $type, $image_data, $answer_image_data
+                    $id, $uid, $package_id, $position, $question, $answer,
+                    $explanation, $language, $created_at, $type, $image_data, $answer_image_data,
+                    $deck_content, 1
                 );
                 """,
                 ("$id", card.Id),
+                ("$uid", card.Uid),
                 ("$package_id", card.PackageId),
                 ("$position", card.Position),
                 ("$question", card.Question),
@@ -154,7 +492,8 @@ public sealed partial class LocalStore
                 ("$created_at", FormatDate(card.CreatedAt)),
                 ("$type", FormatCardType(card.Type)),
                 ("$image_data", card.ImageData),
-                ("$answer_image_data", card.AnswerImageData));
+                ("$answer_image_data", card.AnswerImageData),
+                ("$deck_content", SerializeDeckContent(card.DeckContent)));
             InsertCardChoices(connection, transaction, card.Id, card.Choices);
 
             Execute(connection, transaction, """
@@ -183,7 +522,7 @@ public sealed partial class LocalStore
         {
             using var command = connection.CreateCommand();
             command.CommandText = """
-                SELECT id, name, created_at, updated_at
+                SELECT id, name, created_at, updated_at, language
                 FROM packages
                 ORDER BY created_at, id;
                 """;
@@ -195,7 +534,10 @@ public sealed partial class LocalStore
                     reader.GetString(0),
                     reader.GetString(1),
                     ParseDate(reader.GetString(2)),
-                    ParseDate(reader.GetString(3))));
+                    ParseDate(reader.GetString(3)))
+                {
+                    Language = reader.IsDBNull(4) ? null : reader.GetString(4)
+                });
             }
 
             return packages
@@ -212,23 +554,27 @@ public sealed partial class LocalStore
             using var command = connection.CreateCommand();
             command.CommandText = """
                 SELECT packages.id, packages.name, packages.created_at, packages.updated_at,
-                       COUNT(cards.id)
+                       SUM(CASE WHEN cards.is_active = 1 THEN 1 ELSE 0 END),
+                       packages.language
                 FROM packages
                 LEFT JOIN cards ON cards.package_id = packages.id
-                GROUP BY packages.id, packages.name, packages.created_at, packages.updated_at
+                GROUP BY packages.id, packages.name, packages.created_at, packages.updated_at,
+                         packages.language
                 ORDER BY packages.created_at, packages.id;
                 """;
             using var reader = command.ExecuteReader();
             var summaries = new List<PackageSummary>();
             while (reader.Read())
             {
-                summaries.Add(new PackageSummary(
-                    new PackageRecord(
+                var package = new PackageRecord(
                         reader.GetString(0),
                         reader.GetString(1),
                         ParseDate(reader.GetString(2)),
-                        ParseDate(reader.GetString(3))),
-                    reader.GetInt32(4)));
+                        ParseDate(reader.GetString(3)))
+                {
+                    Language = reader.IsDBNull(5) ? null : reader.GetString(5)
+                };
+                summaries.Add(new PackageSummary(package, reader.GetInt32(4)));
             }
 
             return summaries
@@ -244,7 +590,7 @@ public sealed partial class LocalStore
         {
             using var command = connection.CreateCommand();
             command.CommandText = """
-                SELECT id, name, created_at, updated_at
+                SELECT id, name, created_at, updated_at, language
                 FROM packages
                 WHERE id = $id;
                 """;
@@ -256,6 +602,9 @@ public sealed partial class LocalStore
                     reader.GetString(1),
                     ParseDate(reader.GetString(2)),
                     ParseDate(reader.GetString(3)))
+                {
+                    Language = reader.IsDBNull(4) ? null : reader.GetString(4)
+                }
                 : null;
         });
     }
@@ -365,7 +714,7 @@ public sealed partial class LocalStore
                     command.Transaction = transaction;
                     command.CommandText = """
                         SELECT EXISTS (
-                            SELECT 1 FROM cards WHERE package_id = $package_id
+                            SELECT 1 FROM cards WHERE package_id = $package_id AND is_active = 1
                         );
                         """;
                     command.Parameters.AddWithValue("$package_id", reviewPackageId);

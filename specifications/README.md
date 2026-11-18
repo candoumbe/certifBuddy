@@ -13,6 +13,11 @@ Les paquets, comptes et likes du catalogue sont hébergés dans Azure ; la progr
 
 | Document                                                                      | Contenu                                                                                             |
 |-------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| [12 — Nouveau format des decks et cartes](12-format-decks-et-cartes.md) | Contrat source YAML validé : pseudo-Markdown, éléments, limites, UID et réimport |
+| [13 — Outil de decks](13-outil-decks.md) | Compilation `.bdeck`, décompilation, validation seule et gestion des sorties |
+| [14 — Conversion legacy](14-conversion-legacy-decks.md) | Conversion du JSON v1, isolée du contexte nécessaire aux auteurs du nouveau format |
+| [15 — Installation et déploiement](15-installation-et-deploiement.md) | US 15 : Inno Setup, CLI et skill, version commune, mises à jour et pipeline Azure DevOps |
+| [16 — Édition des cartes](16-edition-des-cartes.md) | US 16 : création et édition simple ou YAML avancé, aperçu et images |
 | [Nouvelle version — catalogue et Azure](10-spec-architecture-online-package-shop.md) | Exigences du Shop, contrats, Keycloak, architecture Azure, sécurité, recette et pipeline Azure DevOps |
 | [Brouillon droits et confidentialité](11-brouillon-droits-confidentialite-shop.md) | Conditions de dépôt, notice de confidentialité et contrat minimal de preuve — à faire relire et approuver avant ouverture publique |
 | [Backlog V3 — Shop et Azure](../tasks/task-list-online-package-shop.md) | 30 US, critères d'acceptation, tâches, priorités et couverture des exigences |

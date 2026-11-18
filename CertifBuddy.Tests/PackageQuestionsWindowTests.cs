@@ -544,6 +544,65 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
     }
 
     [STATestMethod]
+    public void PackageQuestionsWindow_ShowsLanguageAtPackageLevelInsteadOfOnEachCard()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var previousLanguage = UiResources.CurrentLanguage;
+        try
+        {
+            foreach (var uiLanguage in new[] { "fr", "en" })
+            {
+                UiResources.SetLanguage(uiLanguage);
+                foreach (var language in new string?[] { "en-US", null })
+                {
+                    var data = CreatePackageData(2);
+                    var package = data.Package with { Language = language };
+                    Store.CreatePackage(package, data.Cards, package.CreatedAt);
+                    var window = new PackageQuestionsWindow(Store, package, uiLanguage);
+                    try
+                    {
+                        window.Show();
+                        window.UpdateLayout();
+                        var header = Control<TextBlock>(window, "PackageLanguageText");
+                        Assert.AreEqual(language is null ? Visibility.Collapsed : Visibility.Visible, header.Visibility);
+                        if (language is not null)
+                        {
+                            Assert.AreEqual(UiText.Get("LanguagePrefix", uiLanguage) + language, header.Text);
+                        }
+
+                        var cards = Control<ListBox>(window, "PackageCardsList");
+                        for (var index = 0; index < data.Cards.Count; index++)
+                        {
+                            var metadata = RowControl<TextBlock>(cards, index, "CardTagsText");
+                            Assert.AreEqual(UiText.Get("CardTagsPrefix", uiLanguage)
+                                + string.Join(", ", data.Cards[index].Tags),
+                                new TextRange(metadata.ContentStart, metadata.ContentEnd).Text);
+                        }
+                    }
+                    finally
+                    {
+                        window.Close();
+                    }
+                }
+            }
+        }
+        finally
+        {
+            UiResources.SetLanguage(previousLanguage);
+            application.Shutdown();
+        }
+    }
+
+    [STATestMethod]
     public void PackageQuestionsWindow_Search_FiltersCardContentAndHandlesNoMatches()
     {
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -1076,6 +1135,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 
     private static T Control<T>(Window window, string name) where T : FrameworkElement =>
         window.FindName(name) as T
+        ?? (window.FindName("CardContent") as CardContentView)?.FindName(name) as T
         ?? throw new AssertFailedException($"Missing {typeof(T).Name}: {name}.");
 
     private static byte[] CreatePngImage(int width = 1, int height = 1)

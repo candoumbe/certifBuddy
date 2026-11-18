@@ -54,7 +54,11 @@ internal sealed class LinkifiedTextBlock : TextBlock
             Inlines.Add(new Run(Prefix));
         }
 
-        var text = LinkifiedText ?? string.Empty;
+        AppendLinks(Inlines, LinkifiedText ?? string.Empty);
+    }
+
+    internal static void AppendLinks(InlineCollection inlines, string text)
+    {
         var cursor = 0;
         foreach (Match match in LinkPattern.Matches(text))
         {
@@ -67,7 +71,7 @@ internal sealed class LinkifiedTextBlock : TextBlock
             var linkStart = match.Index;
             if (linkStart > cursor)
             {
-                Inlines.Add(new Run(text[cursor..linkStart]));
+                inlines.Add(new Run(text[cursor..linkStart]));
             }
 
             var uriText = linkText.StartsWith("www.", StringComparison.OrdinalIgnoreCase)
@@ -81,11 +85,11 @@ internal sealed class LinkifiedTextBlock : TextBlock
                     NavigateUri = uri
                 };
                 hyperlink.RequestNavigate += OpenLink;
-                Inlines.Add(hyperlink);
+                inlines.Add(hyperlink);
             }
             else
             {
-                Inlines.Add(new Run(linkText));
+                inlines.Add(new Run(linkText));
             }
 
             cursor = linkStart + linkText.Length;
@@ -93,7 +97,7 @@ internal sealed class LinkifiedTextBlock : TextBlock
 
         if (cursor < text.Length)
         {
-            Inlines.Add(new Run(text[cursor..]));
+            inlines.Add(new Run(text[cursor..]));
         }
     }
 
@@ -140,7 +144,7 @@ internal sealed class LinkifiedTextBlock : TextBlock
         string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
         || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
 
-    private void OpenLink(object sender, RequestNavigateEventArgs e)
+    private static void OpenLink(object sender, RequestNavigateEventArgs e)
     {
         if (e.Uri is { IsAbsoluteUri: true } uri && IsSupportedScheme(uri))
         {
@@ -158,7 +162,7 @@ internal sealed class LinkifiedTextBlock : TextBlock
             {
                 var language = UiResources.CurrentLanguage;
                 MessageBox.Show(
-                    Window.GetWindow(this),
+                    Window.GetWindow((DependencyObject)sender),
                     UiText.Format("ExternalLinkOpenFailedMessage", language, exception.Message),
                     UiText.Get("ExternalLinkOpenFailedTitle", language),
                     MessageBoxButton.OK,

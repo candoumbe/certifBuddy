@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Text.Json;
+using CertifBuddy.Core;
 using Microsoft.Data.Sqlite;
 
 namespace CertifBuddy.Infrastructure;
@@ -61,6 +63,32 @@ public sealed partial class LocalStore
         return command.ExecuteNonQuery();
     }
 
+    private static string? SerializeDeckContent(DeckCardV2? content) =>
+        content is null ? null : JsonSerializer.Serialize(
+            content with { Uid = DeckIdentifier.Normalize(content.Uid, "$.cards.uid") });
+
+    private static DeckCardV2? DeserializeDeckContent(string? json)
+    {
+        if (json is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            var content = JsonSerializer.Deserialize<DeckCardV2>(json)
+                ?? throw new JsonException("Le contenu de la carte est nul.");
+            return content with { Uid = DeckIdentifier.Normalize(content.Uid, "$.cards.uid") };
+        }
+        catch (Exception exception) when (exception is JsonException or InvalidDataException)
+        {
+            throw new LocalStorageException(
+                "Le contenu d’une carte v2 dans la base locale est invalide.",
+                exception,
+                LocalStorageErrorKind.Corrupted);
+        }
+    }
+
     private static string FormatDate(DateTimeOffset value)
     {
         return value.UtcDateTime.ToString(
@@ -80,13 +108,15 @@ public sealed partial class LocalStore
     {
         if (!Guid.TryParseExact(value, "D", out var parsed))
         {
-            throw new ArgumentException("L’identifiant doit être un UUID v4 au format texte.", parameterName);
+            throw new ArgumentException("L’identifiant doit être un GUID au format texte.", parameterName);
         }
+    }
 
-        var canonical = parsed.ToString("D");
-        if (canonical[14] != '4' || canonical[19] is not ('8' or '9' or 'a' or 'b'))
+    private static void ValidateDeckIdentifier(string value, string parameterName)
+    {
+        if (!DeckIdentifier.IsValid(value))
         {
-            throw new ArgumentException("L’identifiant doit être un UUID v4 au format texte.", parameterName);
+            throw new ArgumentException("L’identifiant doit respecter les règles d’identifiant ASCII.", parameterName);
         }
     }
 }

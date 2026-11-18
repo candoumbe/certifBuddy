@@ -1,7 +1,5 @@
 using System.ComponentModel;
-using System.IO;
 using System.Windows;
-using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -16,9 +14,7 @@ public partial class ReviewPromptWindow : Window
 
     private CardRecord _card;
     private readonly LocalStore _localStore;
-    private readonly List<QcmChoiceView> _qcmChoices = [];
     private ReviewEvent? _reviewEvent;
-    private bool _isAnswerRevealed;
     private bool _isFinalizing;
     private bool _isFinalized;
     private ScreenRect? _companionBounds;
@@ -32,15 +28,8 @@ public partial class ReviewPromptWindow : Window
         _card = card ?? throw new ArgumentNullException(nameof(card));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
         InitializeComponent();
-        RefreshCardContent();
-        if (!string.IsNullOrWhiteSpace(packageName))
-        {
-            PackageOriginTextBlock.Text = UiText.Format(
-                "ReviewPackageOrigin",
-                UiResources.CurrentLanguage,
-                packageName);
-            PackageOriginTextBlock.Visibility = Visibility.Visible;
-        }
+        CardContent.Card = _card;
+        CardContent.SetPackageName(packageName);
     }
 
     /// <summary>
@@ -80,210 +69,18 @@ public partial class ReviewPromptWindow : Window
 
         _card = card;
         _reviewEvent = null;
-        _isAnswerRevealed = false;
+        CardContent.ShowAnswer = false;
         _isFinalized = false;
         RecordedOutcome = null;
         IsEnabled = true;
-        _qcmChoices.Clear();
-        RefreshCardContent();
-        PackageOriginTextBlock.Text = string.IsNullOrWhiteSpace(packageName)
-            ? string.Empty
-            : UiText.Format("ReviewPackageOrigin", UiResources.CurrentLanguage, packageName);
-        PackageOriginTextBlock.Visibility = string.IsNullOrWhiteSpace(packageName)
-            ? Visibility.Collapsed
-            : Visibility.Visible;
+        CardContent.Card = _card;
+        CardContent.SetPackageName(packageName);
         RevealAnswerButton.Visibility = Visibility.Visible;
         ReviewActionsPanel.Visibility = Visibility.Collapsed;
         EditCardButton.Visibility = Visibility.Collapsed;
         QuestionScrollViewer.ScrollToTop();
         StartReview();
         return !HasStorageFailure;
-    }
-
-    private void RefreshCardContent()
-    {
-        var selectedChoices = _qcmChoices
-            .Where(view => view.Selector.IsChecked == true)
-            .Select(view => view.Choice.Text)
-            .ToHashSet(StringComparer.Ordinal);
-        _qcmChoices.Clear();
-        QcmChoicesPanel.Children.Clear();
-
-        QuestionTextBlock.Text = _card.Question;
-        QuestionTextBlock.Visibility = string.IsNullOrWhiteSpace(_card.Question)
-            ? Visibility.Collapsed
-            : Visibility.Visible;
-        QuestionImage.Source = null;
-        QuestionImage.Visibility = Visibility.Collapsed;
-        QuestionImageEnlargeButton.Visibility = Visibility.Collapsed;
-        QuestionImageContainer.Visibility = Visibility.Collapsed;
-        QuestionImageErrorTextBlock.Visibility = Visibility.Collapsed;
-        if (_card.ImageData is not null)
-        {
-            try
-            {
-                QuestionImage.Source = CardImageSource.Load(_card.ImageData);
-                QuestionImage.Visibility = Visibility.Visible;
-                QuestionImageEnlargeButton.Visibility = Visibility.Visible;
-                QuestionImageContainer.Visibility = Visibility.Visible;
-            }
-            catch (InvalidDataException)
-            {
-                QuestionImageErrorTextBlock.Visibility = Visibility.Visible;
-            }
-        }
-
-        AnswerTextBlock.Text = _card.Answer;
-        AnswerTextBlock.Visibility = Visibility.Visible;
-        AnswerCaptionTextBlock.Visibility = Visibility.Visible;
-        AnswerImage.Source = null;
-        AnswerImage.Visibility = Visibility.Collapsed;
-        AnswerImageEnlargeButton.Visibility = Visibility.Collapsed;
-        AnswerImageContainer.Visibility = Visibility.Collapsed;
-        AnswerImageErrorTextBlock.Visibility = Visibility.Collapsed;
-        if (_card.AnswerImageData is not null)
-        {
-            try
-            {
-                AnswerImage.Source = CardImageSource.Load(_card.AnswerImageData);
-                AnswerImage.Visibility = Visibility.Visible;
-                AnswerImageEnlargeButton.Visibility = Visibility.Visible;
-                AnswerImageContainer.Visibility = Visibility.Visible;
-            }
-            catch (InvalidDataException)
-            {
-                AnswerImageErrorTextBlock.Visibility = Visibility.Visible;
-            }
-        }
-
-        if (!string.IsNullOrWhiteSpace(_card.Explanation))
-        {
-            ExplanationTextBlock.LinkifiedText = _card.Explanation;
-            ExplanationTextBlock.Visibility = Visibility.Visible;
-        }
-        else
-        {
-            ExplanationTextBlock.LinkifiedText = string.Empty;
-            ExplanationTextBlock.Visibility = Visibility.Collapsed;
-        }
-
-        ExplanationTextBlock.Margin = new Thickness(0, 8, 0, 0);
-        QcmPanel.Visibility = Visibility.Collapsed;
-        QcmSelfAssessmentTextBlock.Visibility = Visibility.Collapsed;
-        if (_card.Type == CardType.Qcm)
-        {
-            BuildQcmChoices(selectedChoices);
-        }
-
-        AnswerPanel.Visibility = _isAnswerRevealed ? Visibility.Visible : Visibility.Collapsed;
-        if (_isAnswerRevealed && _card.Type == CardType.Qcm)
-        {
-            RevealQcmChoices();
-        }
-    }
-
-    private sealed record QcmChoiceView(
-        CardChoice Choice,
-        Border Surface,
-        System.Windows.Controls.Primitives.ToggleButton Selector,
-        TextBlock StatusText);
-
-    private void BuildQcmChoices(IReadOnlySet<string>? selectedChoices = null)
-    {
-        var language = UiResources.CurrentLanguage;
-        var isMultiple = CardChoices.HasMultipleCorrectAnswers(_card.Choices);
-        QcmModeTextBlock.Text = UiText.Get(
-            isMultiple ? "QcmMultipleAnswersHint" : "QcmSingleAnswerHint",
-            language);
-        var groupName = $"QcmChoices_{_card.Id}";
-        foreach (var choice in _card.Choices)
-        {
-            var label = new TextBlock
-            {
-                Text = choice.Text,
-                TextWrapping = TextWrapping.Wrap,
-                FontSize = 14
-            };
-            System.Windows.Controls.Primitives.ToggleButton selector = isMultiple
-                ? new CheckBox { Content = label }
-                : new RadioButton { Content = label, GroupName = groupName };
-            selector.VerticalContentAlignment = VerticalAlignment.Center;
-            selector.IsChecked = selectedChoices?.Contains(choice.Text) == true;
-            AutomationProperties.SetName(selector, choice.Text);
-
-            var status = new TextBlock
-            {
-                Margin = new Thickness(30, 4, 0, 0),
-                FontSize = 12,
-                FontWeight = FontWeights.SemiBold,
-                TextWrapping = TextWrapping.Wrap,
-                Visibility = Visibility.Collapsed
-            };
-            var content = new StackPanel();
-            content.Children.Add(selector);
-            content.Children.Add(status);
-            var surface = new Border
-            {
-                Style = (Style)FindResource("QcmChoiceSurfaceStyle"),
-                Child = content
-            };
-            QcmChoicesPanel.Children.Add(surface);
-            _qcmChoices.Add(new QcmChoiceView(choice, surface, selector, status));
-        }
-
-        QcmPanel.Visibility = Visibility.Visible;
-        var hasCustomAnswer = CardChoices.HasCustomAnswer(_card.Type, _card.Answer, _card.Choices);
-        var hasAnswerImage = _card.AnswerImageData is not null;
-        AnswerCaptionTextBlock.Visibility = hasCustomAnswer || hasAnswerImage
-            ? Visibility.Visible
-            : Visibility.Collapsed;
-        AnswerTextBlock.Visibility = hasCustomAnswer ? Visibility.Visible : Visibility.Collapsed;
-        if (!hasCustomAnswer && !hasAnswerImage)
-        {
-            ExplanationTextBlock.Margin = new Thickness(0);
-        }
-    }
-
-    /// <summary>Colors each choice; the self-assessment buttons remain the only recorded result.</summary>
-    private void RevealQcmChoices()
-    {
-        var language = UiResources.CurrentLanguage;
-        foreach (var view in _qcmChoices)
-        {
-            // Freeze the selection without the grayed-out disabled look.
-            view.Selector.IsHitTestVisible = false;
-            view.Selector.Focusable = false;
-            var outcome = CardChoices.Evaluate(view.Choice, view.Selector.IsChecked == true);
-            var (styleKey, textKey, brushKey) = outcome switch
-            {
-                QcmChoiceOutcome.CorrectSelected =>
-                    ("QcmChoiceCorrectSelectedStyle", "QcmCorrectSelected", "ReviewGoodTextBrush"),
-                QcmChoiceOutcome.IncorrectSelected =>
-                    ("QcmChoiceIncorrectSelectedStyle", "QcmIncorrectSelected", "ErrorBrush"),
-                QcmChoiceOutcome.CorrectMissed =>
-                    ("QcmChoiceCorrectMissedStyle", "QcmCorrectMissed", "ReviewHardTextBrush"),
-                _ => ((string?)null, (string?)null, (string?)null)
-            };
-            if (styleKey is null || textKey is null || brushKey is null)
-            {
-                continue;
-            }
-
-            view.Surface.Style = (Style)FindResource(styleKey);
-            view.StatusText.Text = UiText.Get(textKey, language);
-            view.StatusText.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
-            view.StatusText.Visibility = Visibility.Visible;
-            AutomationProperties.SetHelpText(view.Selector, view.StatusText.Text);
-        }
-
-        QcmSelfAssessmentTextBlock.Visibility = Visibility.Visible;
-        if (AnswerTextBlock.Visibility != Visibility.Visible
-            && AnswerImage.Visibility != Visibility.Visible
-            && AnswerImageErrorTextBlock.Visibility != Visibility.Visible
-            && ExplanationTextBlock.Visibility != Visibility.Visible)
-        {
-            AnswerPanel.Visibility = Visibility.Collapsed;
-        }
     }
 
     public string CardId => _card.Id;
@@ -479,15 +276,11 @@ public partial class ReviewPromptWindow : Window
 
     private void RevealAnswer_Click(object sender, RoutedEventArgs e)
     {
-        _isAnswerRevealed = true;
-        AnswerPanel.Visibility = Visibility.Visible;
+        CardContent.ShowAnswer = true;
         ReviewActionsPanel.Visibility = Visibility.Visible;
-        EditCardButton.Visibility = _isPreview ? Visibility.Collapsed : Visibility.Visible;
+        EditCardButton.Visibility = _isPreview || _card.DeckContent is not null
+            ? Visibility.Collapsed : Visibility.Visible;
         RevealAnswerButton.Visibility = Visibility.Collapsed;
-        if (_card.Type == CardType.Qcm)
-        {
-            RevealQcmChoices();
-        }
     }
 
     private void EditCard_Click(object sender, RoutedEventArgs e)
@@ -528,7 +321,7 @@ public partial class ReviewPromptWindow : Window
                 AnswerImageData = content.AnswerImageData,
                 ReviewLevel = editor.EditedReviewLevel
             };
-            RefreshCardContent();
+            CardContent.Card = _card;
             UpdateReviewLevelLabels(editor.EditedReviewLevel);
         }
         catch (LocalStorageException exception)
@@ -585,24 +378,6 @@ public partial class ReviewPromptWindow : Window
     private void CloseBubble_Click(object sender, RoutedEventArgs e)
     {
         CloseIfOpen();
-    }
-
-    private void QuestionImageEnlarge_Click(object sender, RoutedEventArgs e)
-    {
-        ShowImageLarger(QuestionImage);
-    }
-
-    private void AnswerImageEnlarge_Click(object sender, RoutedEventArgs e)
-    {
-        ShowImageLarger(AnswerImage);
-    }
-
-    private void ShowImageLarger(Image image)
-    {
-        var source = image.Source
-            ?? throw new InvalidOperationException("The image preview button is only available for a loaded image.");
-        var preview = new ImagePreviewWindow(source) { Owner = this };
-        preview.ShowDialog();
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e)

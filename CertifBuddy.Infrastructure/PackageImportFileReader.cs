@@ -4,14 +4,17 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class PackageImportFileReader
 {
-    private readonly PackageImportParser _parser = new();
-
     public ImportedPackage Read(string filePath, string uiLanguage = "fr")
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
         if (uiLanguage is not ("fr" or "en"))
         {
             throw new ArgumentOutOfRangeException(nameof(uiLanguage));
+        }
+
+        if (!string.Equals(Path.GetExtension(filePath), ".bdeck", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new PackageImportException(UiText.Get("DeckCompiledOnly", uiLanguage));
         }
 
         try
@@ -21,12 +24,12 @@ public sealed class PackageImportFileReader
                 FileMode.Open,
                 FileAccess.Read,
                 FileShare.Read);
-            if (stream.Length > PackageImportParser.MaximumFileSizeBytes)
+            if (stream.Length > DeckV2Parser.MaximumCompiledSizeBytes)
             {
                 throw FileTooLarge(uiLanguage);
             }
 
-            var bytes = new byte[PackageImportParser.MaximumFileSizeBytes + 1];
+            var bytes = new byte[DeckV2Parser.MaximumCompiledSizeBytes + 1];
             var bytesRead = 0;
             while (bytesRead < bytes.Length)
             {
@@ -39,12 +42,22 @@ public sealed class PackageImportFileReader
                 bytesRead += currentRead;
             }
 
-            if (bytesRead > PackageImportParser.MaximumFileSizeBytes)
+            if (bytesRead > DeckV2Parser.MaximumCompiledSizeBytes)
             {
                 throw FileTooLarge(uiLanguage);
             }
 
-            return _parser.Parse(bytes.AsSpan(0, bytesRead), uiLanguage);
+            var fileContents = bytes.AsSpan(0, bytesRead);
+            try
+            {
+                return ImportedPackage.FromDeckV2(BdeckSerializer.Read(fileContents));
+            }
+            catch (InvalidDataException exception)
+            {
+                throw new PackageImportException(
+                    UiText.Format("DeckFileInvalid", uiLanguage, exception.Message),
+                    exception);
+            }
         }
         catch (PackageImportException)
         {
@@ -65,6 +78,6 @@ public sealed class PackageImportFileReader
             UiText.Format(
                 "ParserFileTooLarge",
                 uiLanguage,
-                PackageImportParser.MaximumFileSizeBytes / 1024 / 1024));
+                DeckV2Parser.MaximumCompiledSizeBytes / 1024 / 1024));
     }
 }

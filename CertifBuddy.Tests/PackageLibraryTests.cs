@@ -13,9 +13,38 @@ public sealed class PackageLibraryTests : LocalStoreTestBase
     public TestContext TestContext { get; set; } = null!;
 
     [TestMethod]
+    public void BundledDecks_LiteralFieldsUseMinimalEscaping()
+    {
+        foreach (var path in Directory.GetFiles(PackageDirectory, "*.bdeck"))
+        {
+            var deck = BdeckSerializer.Read(File.ReadAllBytes(path));
+            foreach (var card in deck.Cards)
+            {
+                foreach (var text in new[] { card.Instructions, card.Question, card.Answer })
+                {
+                    if (text is null)
+                    {
+                        continue;
+                    }
+
+                    var tokens = DeckMarkdown.Parse(text);
+                    if (tokens.Any(token => token.Kind != DeckMarkdownKind.Text || token.Bold || token.Italic))
+                    {
+                        continue;
+                    }
+
+                    var literal = string.Concat(tokens.Select(token => token.Value));
+                    Assert.AreEqual(DeckText.Escape(literal, keepLists: false, slots: false), text,
+                        $"{Path.GetFileName(path)} / {card.Uid}");
+                }
+            }
+        }
+    }
+
+    [TestMethod]
     public void Load_ReturnsEveryBundledPackageInFileOrderWithoutTouchingTheStore()
     {
-        var packageFiles = Directory.GetFiles(PackageDirectory, "*.json")
+        var packageFiles = Directory.GetFiles(PackageDirectory, "*.bdeck")
             .Order(StringComparer.Ordinal)
             .ToArray();
 
@@ -38,10 +67,11 @@ public sealed class PackageLibraryTests : LocalStoreTestBase
     {
         var packageDirectory = Path.Combine(TestDirectory, "invalid-library");
         Directory.CreateDirectory(packageDirectory);
-        File.WriteAllText(
-            Path.Combine(packageDirectory, "01-valid.json"),
-            PackageImportTemplate.CreateJson());
-        File.WriteAllText(Path.Combine(packageDirectory, "02-invalid.json"), "{}");
+        File.WriteAllBytes(
+            Path.Combine(packageDirectory, "01-valid.bdeck"),
+            BdeckSerializer.Write(LegacyDeckConverter.Convert(
+                System.Text.Encoding.UTF8.GetBytes(PackageImportTemplate.CreateJson()))));
+        File.WriteAllText(Path.Combine(packageDirectory, "02-invalid.bdeck"), "{}");
 
         Assert.ThrowsExactly<PackageImportException>(
             () => new PackageLibrary(packageDirectory).Load());

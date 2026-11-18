@@ -62,7 +62,8 @@ public sealed partial class LocalStore
                            )) AS has_been_seen
                     FROM cards
                     INNER JOIN card_review_state AS state ON state.card_id = cards.id
-                    WHERE ($package_id IS NULL OR cards.package_id = $package_id)
+                    WHERE cards.is_active = 1
+                      AND ($package_id IS NULL OR cards.package_id = $package_id)
                 )
                 SELECT
                     COALESCE(SUM(CASE
@@ -133,12 +134,14 @@ public sealed partial class LocalStore
                     SELECT cards.id, state.level, state.due_at, state.last_reviewed_at
                     FROM cards
                     INNER JOIN card_review_state AS state ON state.card_id = cards.id
-                    WHERE ($package_id IS NULL OR cards.package_id = $package_id)
+                    WHERE cards.is_active = 1
+                      AND ($package_id IS NULL OR cards.package_id = $package_id)
                 ),
                 selected_events AS (
                     SELECT events.outcome
                     FROM review_events AS events
-                    INNER JOIN selected_cards ON selected_cards.id = events.card_id
+                    INNER JOIN cards ON cards.id = events.card_id
+                    WHERE ($package_id IS NULL OR cards.package_id = $package_id)
                 )
                 SELECT
                     (SELECT COUNT(*) FROM selected_events),

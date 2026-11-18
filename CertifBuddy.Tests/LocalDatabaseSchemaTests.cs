@@ -33,7 +33,9 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             new[]
             {
                 "ix_card_review_state_due_at",
+                "ix_cards_package_active_position",
                 "ix_cards_package_position",
+                "ix_cards_package_uid",
                 "ix_packages_library_source",
                 "ix_review_events_card_shown"
             },
@@ -48,8 +50,8 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Assert.IsFalse(Store.GetSettings().ClickStartsSeries);
         var expectedColumns = new Dictionary<string, string[]>
         {
-            ["packages"] = ["id", "name", "created_at", "updated_at", "library_source"],
-            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data", "answer_image_data"],
+            ["packages"] = ["id", "name", "created_at", "updated_at", "library_source", "language"],
+            ["cards"] = ["id", "package_id", "position", "question", "answer", "explanation", "language", "created_at", "type", "image_data", "answer_image_data", "deck_content", "uid", "is_active"],
             ["card_tags"] = ["card_id", "tag", "position"],
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
@@ -62,6 +64,53 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
                 columns,
                 QueryStrings($"PRAGMA table_info({tableName});", columnIndex: 1).ToArray());
         }
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesVersionTwentyFiveWithoutChangingLocalIdsOrHistory()
+    {
+        var (package, cards) = CreatePackageData(1);
+        var card = cards[0] with
+        {
+            DeckContent = new DeckCardV2(cards[0].Uid, null, cards[0].Question, cards[0].Answer, [], cards[0].Tags)
+        };
+        Store.CreatePackage(package, [card], package.CreatedAt, "bundled-source");
+        ExecuteSql("UPDATE cards SET deck_content = $content;",
+            ("$content", System.Text.Json.JsonSerializer.Serialize(card.DeckContent)));
+        Store.SaveSettings(Store.GetSettings() with { ActivePackageId = package.Id });
+        var review = Store.StartReview(cards[0].Id, Utc(2026, 11, 16, 9));
+        Store.CompleteReview(review.Id, Utc(2026, 11, 16, 9, 1), ReviewOutcome.Good);
+        var settings = Store.GetSettings();
+        var state = Store.GetReviewState(cards[0].Id);
+        var events = Store.GetReviewEvents(package.Id).ToArray();
+        ExecuteSql("PRAGMA user_version = 25;");
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var migrated = new LocalStore(database);
+        var upperUid = package.Id.ToUpperInvariant();
+        Assert.AreEqual(package.Id, migrated.GetPackage(upperUid)!.Id);
+        Assert.AreEqual(cards[0].Id, migrated.GetCards(upperUid).Single().Id);
+        Assert.AreEqual(settings, migrated.GetSettings());
+        Assert.AreEqual(state, migrated.GetReviewState(cards[0].Id));
+        CollectionAssert.AreEqual(events, migrated.GetReviewEvents(upperUid).ToArray());
+        Assert.AreEqual(package.Id, migrated.GetLibraryPackageLinks()["bundled-source"]);
+        var exported = DeckContentFactory.FromRecords(package, migrated.GetCards(upperUid));
+        var imported = ImportedPackage.FromDeckV2(BdeckSerializer.Read(BdeckSerializer.Write(exported)))
+            .CreateRecords(package.Name, Utc(2026, 11, 16, 10));
+        Assert.AreEqual(new DeckImportChangeSummary(0, 0, 0), migrated.PreviewDeckImport(imported));
+        migrated.ApplyDeckImport(imported);
+        Assert.AreEqual(card.Id, migrated.GetCards(upperUid).Single().Id);
+        CollectionAssert.AreEqual(events, migrated.GetReviewEvents(upperUid).ToArray());
+        Assert.AreEqual(0, QueryInt32("SELECT COUNT(*) FROM pragma_foreign_key_check;"));
+        Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("""
+            INSERT INTO packages (id, name, created_at, updated_at)
+            SELECT upper(id), name, created_at, updated_at FROM packages;
+            """));
+        Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("""
+            INSERT INTO cards (id, uid, package_id, position, question, answer, created_at)
+            SELECT $id, upper(uid), package_id, 1, question, answer, created_at FROM cards;
+            """, ("$id", Guid.NewGuid().ToString("D"))));
     }
 
     [TestMethod]

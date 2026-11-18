@@ -4,9 +4,14 @@ public sealed record PackageRecord(
     string Id,
     string Name,
     DateTimeOffset CreatedAt,
-    DateTimeOffset UpdatedAt);
+    DateTimeOffset UpdatedAt)
+{
+    public string? Language { get; init; }
+}
 
 public sealed record PackageSummary(PackageRecord Package, int CardCount);
+
+public sealed record DeckImportChangeSummary(int Added, int Modified, int Removed);
 
 public sealed record CardRecord(
     string Id,
@@ -19,6 +24,8 @@ public sealed record CardRecord(
     DateTimeOffset CreatedAt,
     IReadOnlyList<string> Tags)
 {
+    public string Uid { get; init; } = Id;
+
     /// <summary>Gets the current review level, which is zero or greater.</summary>
     public int ReviewLevel { get; init; }
 
@@ -32,6 +39,8 @@ public sealed record CardRecord(
 
     /// <summary>Gets the optional PNG or JPEG image shown with the answer.</summary>
     public byte[]? AnswerImageData { get; init; }
+
+    public DeckCardV2? DeckContent { get; init; }
 }
 
 public sealed record CardContent(
@@ -51,6 +60,8 @@ public sealed record CardContent(
 
     /// <summary>Gets the optional PNG or JPEG image shown with the answer.</summary>
     public byte[]? AnswerImageData { get; init; }
+
+    public DeckCardV2? DeckContent { get; init; }
 }
 
 public sealed record CardReviewState(

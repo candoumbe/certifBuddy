@@ -20,6 +20,8 @@ public sealed record ImportedCard(
     /// <summary>Gets the optional PNG or JPEG image shown with the answer.</summary>
     public byte[]? AnswerImageData { get; init; }
 
+    public DeckCardV2? DeckContent { get; init; }
+
     public string TagsDisplay => string.Join(", ", Tags);
 
     public bool IsQcm => Type == CardType.Qcm;
@@ -36,6 +38,10 @@ public sealed record ImportedPackage(
     string Title,
     IReadOnlyList<ImportedCard> Cards)
 {
+    public string? Uid { get; init; }
+
+    public string? Language { get; init; }
+
     public PackageImportRecords CreateRecords(
         string packageName,
         DateTimeOffset importedAt)
@@ -57,16 +63,16 @@ public sealed record ImportedPackage(
                 nameof(cards));
         }
 
-        if (cards.Any(card =>
-                (string.IsNullOrWhiteSpace(card.Question) && card.ImageData is null)
-                || string.IsNullOrWhiteSpace(card.Answer)))
+        if (cards.Any(card => card.DeckContent is null
+                && ((string.IsNullOrWhiteSpace(card.Question) && card.ImageData is null)
+                    || string.IsNullOrWhiteSpace(card.Answer))))
         {
             throw new ArgumentException(
                 "Toutes les cartes acceptées doivent avoir une question et une réponse non blanches.",
                 nameof(cards));
         }
 
-        if (cards.Any(card => card.ImageData is not null
+        if (cards.Any(card => card.DeckContent is null && card.ImageData is not null
             && CardImageValidator.GetValidationError(card.ImageData) is not null))
         {
             throw new ArgumentException(
@@ -74,7 +80,7 @@ public sealed record ImportedPackage(
                 nameof(cards));
         }
 
-        if (cards.Any(card => card.AnswerImageData is not null
+        if (cards.Any(card => card.DeckContent is null && card.AnswerImageData is not null
             && CardImageValidator.GetValidationError(card.AnswerImageData) is not null))
         {
             throw new ArgumentException(
@@ -91,32 +97,67 @@ public sealed record ImportedPackage(
                 nameof(packageName));
         }
 
-        var packageId = Guid.NewGuid().ToString("D");
+        var packageId = Uid is null
+            ? Guid.NewGuid().ToString("D")
+            : DeckIdentifier.Normalize(Uid, "$.uid");
         var package = new PackageRecord(
             packageId,
             normalizedName,
             importedAt,
-            importedAt);
+            importedAt)
+        {
+            Language = Language
+        };
         var cardRecords = cards
-            .Select((card, position) => new CardRecord(
-                Guid.NewGuid().ToString("D"),
-                packageId,
-                position,
-                card.Question,
-                card.Answer,
-                card.Explanation,
-                card.Language,
-                importedAt,
-                card.Tags)
+            .Select((card, position) =>
             {
-                Type = card.Type,
-                Choices = card.Choices,
-                ImageData = card.ImageData?.ToArray(),
-                AnswerImageData = card.AnswerImageData?.ToArray()
+                var cardId = Guid.NewGuid().ToString("D");
+                var deckContent = card.DeckContent is { } content
+                    ? content with { Uid = DeckIdentifier.Normalize(content.Uid, "$.cards.uid") }
+                    : null;
+                return new CardRecord(
+                    cardId,
+                    packageId,
+                    position,
+                    card.Question,
+                    card.Answer,
+                    card.Explanation,
+                    card.Language,
+                    importedAt,
+                    card.Tags)
+                {
+                    Type = card.Type,
+                    Choices = card.Choices,
+                    ImageData = card.ImageData?.ToArray(),
+                    AnswerImageData = card.AnswerImageData?.ToArray(),
+                    DeckContent = deckContent,
+                    Uid = deckContent?.Uid ?? cardId
+                };
             })
             .ToArray();
 
         return new PackageImportRecords(package, cardRecords, importedAt);
+    }
+
+    public static ImportedPackage FromDeckV2(DeckV2 deck)
+    {
+        ArgumentNullException.ThrowIfNull(deck);
+        DeckV2Validator.Validate(deck);
+        return new ImportedPackage(
+            deck.Title,
+            deck.Cards.Select(card => new ImportedCard(
+                card.Question ?? string.Empty,
+                card.Answer ?? string.Empty,
+                null,
+                deck.Language,
+                card.Tags)
+            {
+                DeckContent = card with { Uid = card.Uid.ToUpperInvariant() }
+            }).ToArray())
+        {
+            Uid = deck.Uid.ToUpperInvariant(),
+            Language = deck.Language
+        };
     }
 
     private static int CountCharacters(string value)

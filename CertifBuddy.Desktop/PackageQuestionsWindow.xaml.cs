@@ -1,7 +1,5 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Imaging;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 
@@ -32,6 +30,10 @@ public partial class PackageQuestionsWindow : Window
             .ToArray();
         PackageCardsLevelFilter.SelectedIndex = 0;
         PackageCardsHeading.Text = _package.Name;
+        PackageLanguageText.Text = Text("LanguagePrefix") + _package.Language;
+        PackageLanguageText.Visibility = string.IsNullOrWhiteSpace(_package.Language)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
         RefreshPackageCards();
     }
 
@@ -58,7 +60,7 @@ public partial class PackageQuestionsWindow : Window
 
     private void AddCard_Click(object sender, RoutedEventArgs e)
     {
-        if (_packageCards.Length >= PackageImportParser.MaximumCards)
+        if (_packageCards.Length >= DeckV2Parser.MaximumCards)
         {
             return;
         }
@@ -102,6 +104,12 @@ public partial class PackageQuestionsWindow : Window
     {
         if (SelectedPackageCard is not { } selectedCard)
         {
+            return;
+        }
+
+        if (selectedCard.Card.DeckContent is not null)
+        {
+            MessageBox.Show(this, Text("DeckEditSource"), Text("EditCard"), MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -185,7 +193,8 @@ public partial class PackageQuestionsWindow : Window
 
     private void UpdateCardActions()
     {
-        EditCardButton.IsEnabled = SelectedPackageCard is not null;
+        EditCardButton.IsEnabled = SelectedPackageCard is { Card.DeckContent: null };
+        EditCardButton.ToolTip = SelectedPackageCard?.Card.DeckContent is not null ? Text("DeckEditSource") : null;
         DeleteCardButton.IsEnabled = SelectedPackageCard is not null;
     }
 
@@ -198,10 +207,10 @@ public partial class PackageQuestionsWindow : Window
         try
         {
             _packageCards = _localStore.GetCards(_package.Id)
-                .Select(PackageCardItem.Create)
+                .Select(card => new PackageCardItem(card))
                 .ToArray();
             RefreshVisiblePackageCards(preferredCardId);
-            AddCardButton.IsEnabled = _packageCards.Length < PackageImportParser.MaximumCards;
+            AddCardButton.IsEnabled = _packageCards.Length < DeckV2Parser.MaximumCards;
         }
         catch (LocalStorageException exception)
         {
@@ -245,40 +254,12 @@ public partial class PackageQuestionsWindow : Window
 
     private sealed record PackageCardItem(CardRecord Card)
     {
-        public static PackageCardItem Create(CardRecord card)
-        {
-            if (card.ImageData is null)
-            {
-                return new PackageCardItem(card);
-            }
-
-            try
-            {
-                return new PackageCardItem(card)
-                {
-                    QuestionImage = CardImageSource.Load(card.ImageData)
-                };
-            }
-            catch (InvalidDataException)
-            {
-                return new PackageCardItem(card)
-                {
-                    QuestionImageError = UiText.Get(
-                        "QuestionImageCouldNotBeLoaded",
-                        UiResources.CurrentLanguage)
-                };
-            }
-        }
-
         public string Question => Card.Question;
         public string ReviewLevelDisplay => Card.ReviewLevel.ToString();
-        public BitmapImage? QuestionImage { get; private init; }
-        public string? QuestionImageError { get; private init; }
         public string Answer => Card.Answer;
         public string? Explanation => Card.Explanation;
         public string? Language => Card.Language;
         public string TagsDisplay => string.Join(", ", Card.Tags);
-        public bool IsQcm => Card.Type == CardType.Qcm;
         public string ChoicesDisplay => CardChoices.FormatDisplay(Card.Choices);
         public string SearchText =>
             $"{Question} {Answer} {Explanation} {Language} {TagsDisplay} {ChoicesDisplay}";

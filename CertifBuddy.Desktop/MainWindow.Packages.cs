@@ -24,7 +24,7 @@ public partial class MainWindow
         {
             Title = Text("SelectImportFileTitle"),
             Filter = Text("ImportFileFilter"),
-            DefaultExt = ".json",
+            DefaultExt = ".bdeck",
             CheckFileExists = true,
             Multiselect = false
         };
@@ -49,7 +49,35 @@ public partial class MainWindow
             return;
         }
 
-        var previewWindow = new ImportPreviewWindow(package)
+        ImportDeckV2(package);
+    }
+
+    private void ImportDeckV2(ImportedPackage package)
+    {
+        PackageImportRecords records;
+        DeckImportChangeSummary changes;
+        try
+        {
+            records = package.CreateRecords(package.Title, DateTimeOffset.UtcNow);
+            changes = _localStore.PreviewDeckImport(records);
+        }
+        catch (ArgumentException exception)
+        {
+            MessageBox.Show(
+                this,
+                exception.Message,
+                Text("ImportFailedTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            return;
+        }
+        catch (LocalStorageException exception)
+        {
+            StorageErrorDialog.Show(this, "PackageSaveFailed", exception);
+            return;
+        }
+
+        var previewWindow = new DeckImportPreviewWindow(package.Title, changes)
         {
             Owner = this
         };
@@ -60,18 +88,8 @@ public partial class MainWindow
 
         try
         {
-            var records = previewWindow.ImportRecords;
-            _localStore.CreatePackage(records.Package, records.Cards, records.ImportedAt);
+            _localStore.ApplyDeckImport(records);
             RefreshPackageList(records.Package.Id);
-            MessageBox.Show(
-                UiText.Format(
-                    "ImportCompletedMessage",
-                    _uiLanguage,
-                    records.Package.Name,
-                    records.Cards.Count),
-                Text("ImportCompletedTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
         }
         catch (LocalStorageException exception)
         {
@@ -250,8 +268,8 @@ public partial class MainWindow
         {
             Title = Text("PackageExportSaveTitle"),
             Filter = Text("ImportFileFilter"),
-            DefaultExt = ".json",
-            FileName = $"certif-buddy-{string.Join("_", selectedPackage.Package.Name.Split(Path.GetInvalidFileNameChars()))}.json",
+            DefaultExt = ".bdeck",
+            FileName = $"certif-buddy-{string.Join("_", selectedPackage.Package.Name.Split(Path.GetInvalidFileNameChars()))}.bdeck",
             AddExtension = true,
             OverwritePrompt = true,
             ValidateNames = true
@@ -278,20 +296,15 @@ public partial class MainWindow
                 return;
             }
 
-            var json = PackageExportSerializer.Serialize(package, _localStore.GetCards(package.Id));
-            await File.WriteAllBytesAsync(fileDialog.FileName, json);
-            MessageBox.Show(
-                this,
-                UiText.Format("PackageExportSavedMessage", _uiLanguage, Environment.NewLine, fileDialog.FileName),
-                Text("PackageExportSavedTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            var compiled = BdeckSerializer.Write(DeckContentFactory.FromRecords(package, _localStore.GetCards(package.Id)));
+            await File.WriteAllBytesAsync(fileDialog.FileName, compiled);
         }
         catch (LocalStorageException exception)
         {
             ShowPackageStorageError("PackageNotExported", exception);
         }
         catch (Exception exception) when (exception is IOException
+            or InvalidDataException
             or UnauthorizedAccessException
             or ArgumentException
             or System.Security.SecurityException
@@ -429,8 +442,8 @@ public partial class MainWindow
         var fileDialog = new SaveFileDialog
         {
             Title = Text("TemplateSaveTitle"),
-            Filter = Text("ImportFileFilter"),
-            DefaultExt = ".json",
+            Filter = Text("DeckSourceFileFilter"),
+            DefaultExt = ".yaml",
             FileName = Text("TemplateFileName"),
             AddExtension = true,
             OverwritePrompt = true,
@@ -446,17 +459,8 @@ public partial class MainWindow
         {
             File.WriteAllText(
                 fileDialog.FileName,
-                PackageImportTemplate.CreateJson(),
+                DeckImportTemplate.CreateYaml(),
                 new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-            MessageBox.Show(
-                UiText.Format(
-                    "TemplateSavedMessage",
-                    _uiLanguage,
-                    Environment.NewLine,
-                    fileDialog.FileName),
-                Text("TemplateSavedTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
         }
         catch (IOException exception)
         {
@@ -567,7 +571,7 @@ public partial class MainWindow
 
         PackagesList.ItemsSource = visibleItems;
         PackagesList.SelectedItem = visibleItems.FirstOrDefault(
-            item => item.Summary.Package.Id == selectedPackageId)
+            item => string.Equals(item.Summary.Package.Id, selectedPackageId, StringComparison.OrdinalIgnoreCase))
             ?? visibleItems.FirstOrDefault(
                 item => item.Summary.Package.Id == _activePackageId)
             ?? visibleItems.FirstOrDefault();
