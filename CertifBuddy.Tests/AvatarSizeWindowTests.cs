@@ -188,9 +188,9 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual("Masquer l’aperçu", previewButton.Content);
             Assert.AreEqual("Aperçu de la bulle", Control<TextBlock>(preview, "BubbleTitleTextBlock").Text);
             Assert.AreEqual(UiText.Get("BubblePreviewQuestion", "fr"), Control<TextBlock>(preview, "QuestionTextBlock").Text);
-            Assert.AreEqual(329.6, preview.Width, 1d);
+            Assert.AreEqual(400d, preview.Width, 1d);
             bubble.Value = 100;
-            Assert.AreEqual(412d, preview.Width, 1d, "The preview follows the bubble slider.");
+            Assert.AreEqual(500d, preview.Width, 1d, "The preview follows the bubble slider.");
             avatar.Value = 150;
             Assert.AreEqual(companion.Bounds.Top + companion.Bounds.Height / 2,
                 preview.Top + preview.ActualHeight / 2, preview.ActualHeight / 2 + 1,
@@ -220,7 +220,7 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.IsFalse(prompt.IsPreview);
             Assert.IsFalse(previewButton.IsEnabled, "No preview while a real question is displayed.");
             Assert.AreEqual(UiText.Get("BubblePreviewUnavailable", "fr"), previewButton.ToolTip);
-            Assert.AreEqual(329.6, prompt.Width, 1d);
+            Assert.AreEqual(400d, prompt.Width, 1d);
             bubble.Value = 150;
             prompt.UpdateLayout();
             Assert.AreEqual(150, Store.GetSettings().BubbleSizePercent);
@@ -228,10 +228,10 @@ public sealed partial class PackageQuestionsWindowTests
             var transform = Assert.IsInstanceOfType<ScaleTransform>(
                 Control<Grid>(prompt, "BubbleContent").LayoutTransform);
             var expectedScale = Math.Min(1.5,
-                Math.Min(companion.WorkArea.Width / 412, companion.WorkArea.Height / 620));
+                Math.Min(companion.WorkArea.Width / 500, companion.WorkArea.Height / 620));
             Assert.AreEqual(expectedScale, transform.ScaleX, 0.0001);
             Assert.AreEqual(transform.ScaleX, transform.ScaleY);
-            Assert.AreEqual(412 * transform.ScaleX, prompt.Width, 1d);
+            Assert.AreEqual(500 * transform.ScaleX, prompt.Width, 1d);
             Assert.AreEqual(256d, companion.Width);
 
             prompt.PlaceNextTo(new ScreenRect(300, 180, 128, 128), new ScreenRect(0, 0, 640, 480));

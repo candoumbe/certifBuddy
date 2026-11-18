@@ -10,6 +10,7 @@ namespace CertifBuddy.Desktop;
 
 public partial class ReviewPromptWindow : Window
 {
+    private const double BubbleBaseWidth = 500;
     private const double BubbleGap = 2;
 
     private CardRecord _card;
@@ -145,10 +146,10 @@ public partial class ReviewPromptWindow : Window
         var scale = _sizePercent / 100d;
         if (_workArea is { } workArea)
         {
-            scale = Math.Min(scale, Math.Min(workArea.Width / 412, workArea.Height / 620));
+            scale = Math.Min(scale, Math.Min(workArea.Width / BubbleBaseWidth, workArea.Height / 620));
         }
 
-        Width = 412 * scale;
+        Width = BubbleBaseWidth * scale;
         MaxHeight = 620 * scale;
         BubbleContent.LayoutTransform = new ScaleTransform(scale, scale);
     }

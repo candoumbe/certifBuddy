@@ -39,7 +39,8 @@ public sealed partial class PackageQuestionsWindowTests
                 UseFixedSchedule = false,
                 PauseDuringTeamsMeetings = false,
                 AutoHideCompanionAfterSeries = false,
-                ClickStartsSeries = false
+                ClickStartsSeries = false,
+                BubbleSizePercent = 100
             });
 
             var clock = new CompanionTestClock(DateTimeOffset.UtcNow);
@@ -123,6 +124,7 @@ public sealed partial class PackageQuestionsWindowTests
             Control<Button>(invitation!, "ShowButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var firstPrompt = GetVisiblePrompt();
+            Assert.AreEqual(500d, firstPrompt.Width, 1d);
             CompleteReview(firstPrompt);
             PumpUntil(() => !firstPrompt.IsVisible);
 
