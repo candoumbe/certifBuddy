@@ -92,6 +92,11 @@ public partial class CompanionWindow : Window
         }
     }
 
+    public bool IsContinuousReviewActive
+    {
+        set => _animationStateMachine.SetContinuousReviewActive(value);
+    }
+
     public bool IsQuestionDisplayed
     {
         get => _isQuestionDisplayed;

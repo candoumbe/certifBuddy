@@ -165,6 +165,8 @@ public sealed class UiTextTests
         Assert.AreEqual("Companion", UiText.Get("SettingsCompanionTab", "en"));
         Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "fr"));
         Assert.AreEqual("Application", UiText.Get("SettingsApplicationTab", "en"));
+        Assert.AreEqual("Infini", UiText.Get("ManualReviewInfinite", "fr"));
+        Assert.AreEqual("Infinite", UiText.Get("ManualReviewInfinite", "en"));
         Assert.AreEqual("Démarrer une révision maintenant", UiText.Get("PresentReview", "fr"));
         Assert.AreEqual("Start a review now", UiText.Get("PresentReview", "en"));
         Assert.AreEqual(

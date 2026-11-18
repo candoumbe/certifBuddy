@@ -41,10 +41,22 @@ public partial class MainWindow
         PresentManualReview();
     }
 
-    private void PresentManualReview() =>
+    private void PresentManualReview(bool companionClick = false)
+    {
+        if (companionClick && !_assistantSession.IsActive)
+        {
+            PresentNextReviewCard(
+                manual: _clickReviewMode != ManualReviewMode.Infinite,
+                manualInfinite: _clickReviewMode == ManualReviewMode.Infinite,
+                allowWhilePaused: true);
+            return;
+        }
+
         PresentNextReviewCard(
-            manual: !_clickStartsSeries,
-            manualSeries: _clickStartsSeries);
+            manual: _clickReviewMode == ManualReviewMode.OneQuestion,
+            manualSeries: _clickReviewMode == ManualReviewMode.Series,
+            manualInfinite: _clickReviewMode == ManualReviewMode.Infinite);
+    }
 
     private void UpdateAssistantState(bool isActive)
     {
@@ -97,7 +109,7 @@ public partial class MainWindow
         }
 
         RefreshAssistantControls();
-        if (_assistantSession.IsSeriesActive)
+        if (_assistantSession.IsContinuousReviewActive)
         {
             DismissScheduledReviewInvitation();
             if (_companionDisplayStateMachine.IsHidden)
@@ -233,6 +245,7 @@ public partial class MainWindow
         _companionWindow.SetNextQuestionCountdown(_nextQuestionCountdown);
         HomePackageHint.Visibility = hasUsablePackage ? Visibility.Collapsed : Visibility.Visible;
         _companionWindow.IsAssistantActive = _assistantSession.IsActive;
+        _companionWindow.IsContinuousReviewActive = _assistantSession.IsContinuousReviewActive;
         _companionDisplayStateMachine.SetPaused(!_assistantSession.IsActive);
         var isDetectingAtStartup = _pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting;
         var manualReviewUnavailableReason = GetManualReviewUnavailableReason(
@@ -289,13 +302,13 @@ public partial class MainWindow
             return Text("SelectPackageForReview");
         }
 
-        if (!_assistantSession.IsActive)
-        {
-            return Text("AssistantStopped");
-        }
-
         if (_activePromptWindow is { IsClosing: false })
         {
+            if (_assistantSession.IsManualInfiniteReview)
+            {
+                return Text("InfiniteReviewInProgress");
+            }
+
             return _assistantSession.IsSeriesActive
                 ? UiText.Format(
                     "SeriesInProgress",
@@ -303,6 +316,16 @@ public partial class MainWindow
                     _assistantSession.QuestionsPresentedInSeries + 1,
                     _assistantSession.SeriesTarget)
                 : Text("ManualReviewInProgress");
+        }
+
+        if (!_assistantSession.IsActive)
+        {
+            return Text("AssistantStopped");
+        }
+
+        if (_assistantSession.IsManualInfiniteReview)
+        {
+            return Text("InfiniteReviewInProgress");
         }
 
         if (_assistantSession.IsSeriesActive)

@@ -17,7 +17,7 @@ public sealed partial class LocalStore
                        use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
                        review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme,
                        review_package_percentages, avatar_size_percent, bubble_size_percent,
-                       auto_hide_companion_after_series, click_starts_series
+                       auto_hide_companion_after_series, manual_review_mode
                 FROM app_settings
                 WHERE id = 1;
                 """;
@@ -97,6 +97,15 @@ public sealed partial class LocalStore
                     LocalStorageErrorKind.Corrupted);
             }
 
+            var clickReviewModeValue = reader.GetInt32(21);
+            if (!Enum.IsDefined((ManualReviewMode)clickReviewModeValue))
+            {
+                throw new LocalStorageException(
+                    "Le mode de révision manuelle enregistré est invalide.",
+                    new InvalidOperationException($"Mode inconnu : {clickReviewModeValue}."),
+                    LocalStorageErrorKind.Corrupted);
+            }
+
             return new AppSettings(
                 reader.IsDBNull(0) ? null : reader.GetString(0),
                 reader.GetInt32(1),
@@ -119,7 +128,7 @@ public sealed partial class LocalStore
                 reader.GetInt32(18),
                 reader.GetInt32(19),
                 reader.GetInt32(20) == 1,
-                reader.GetInt32(21) == 1);
+                (ManualReviewMode)clickReviewModeValue);
         });
     }
 
@@ -184,6 +193,13 @@ public sealed partial class LocalStore
             throw new LocalStorageException(
                 $"Le thème « {settings.UiTheme} » n’est pas pris en charge.",
                 new ArgumentOutOfRangeException(nameof(settings), settings.UiTheme, null));
+        }
+
+        if (!Enum.IsDefined(settings.ClickReviewMode))
+        {
+            throw new LocalStorageException(
+                "Le mode de révision manuelle n’est pas pris en charge.",
+                new ArgumentOutOfRangeException(nameof(settings), settings.ClickReviewMode, null));
         }
 
         var reviewPackageIds = settings.ReviewPackageIds
@@ -251,7 +267,7 @@ public sealed partial class LocalStore
                     use_fixed_schedule, daily_review_slots, pause_during_teams_meetings,
                     review_snooze_minutes, review_package_ids, launch_at_startup, ui_theme,
                     review_package_percentages, avatar_size_percent, bubble_size_percent,
-                    auto_hide_companion_after_series, click_starts_series
+                    auto_hide_companion_after_series, manual_review_mode
                 ) VALUES (
                     1, $active_package_id, $interval_seconds, $assistant_enabled,
                     $ui_language, $monitor_device_id, $position_x, $position_y,
@@ -259,7 +275,7 @@ public sealed partial class LocalStore
                     $use_fixed_schedule, $daily_review_slots, $pause_during_teams_meetings,
                     $review_snooze_minutes, $review_package_ids, $launch_at_startup, $ui_theme,
                     $review_package_percentages, $avatar_size_percent, $bubble_size_percent,
-                    $auto_hide_companion_after_series, $click_starts_series
+                    $auto_hide_companion_after_series, $manual_review_mode
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     active_package_id = excluded.active_package_id,
@@ -283,7 +299,7 @@ public sealed partial class LocalStore
                     avatar_size_percent = excluded.avatar_size_percent,
                     bubble_size_percent = excluded.bubble_size_percent,
                     auto_hide_companion_after_series = excluded.auto_hide_companion_after_series,
-                    click_starts_series = excluded.click_starts_series;
+                    manual_review_mode = excluded.manual_review_mode;
                 """,
                 ("$active_package_id", settings.ActivePackageId),
                 ("$interval_seconds", settings.IntervalSeconds),
@@ -306,7 +322,7 @@ public sealed partial class LocalStore
                 ("$avatar_size_percent", settings.AvatarSizePercent),
                 ("$bubble_size_percent", settings.BubbleSizePercent),
                 ("$auto_hide_companion_after_series", settings.AutoHideCompanionAfterSeries ? 1 : 0),
-                ("$click_starts_series", settings.ClickStartsSeries ? 1 : 0),
+                ("$manual_review_mode", (int)settings.ClickReviewMode),
                 ("$review_package_percentages", settings.ReviewPackagePercentages is null
                     ? null : JsonSerializer.Serialize(settings.ReviewPackagePercentages)));
             return true;

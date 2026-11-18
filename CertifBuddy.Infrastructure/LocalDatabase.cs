@@ -4,7 +4,7 @@ namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 26;
+    public const int CurrentSchemaVersion = 27;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -271,6 +271,30 @@ public sealed class LocalDatabase
                     case 25:
                         ApplyCaseInsensitiveDeckIdentityMigration(connection, transaction);
                         version = 26;
+                        break;
+                    case 26:
+                        if (!ColumnExists(connection, "app_settings", "manual_review_mode"))
+                        {
+                            using var clickReviewModeCommand = connection.CreateCommand();
+                            clickReviewModeCommand.Transaction = transaction;
+                            clickReviewModeCommand.CommandText = """
+                                ALTER TABLE app_settings ADD COLUMN manual_review_mode INTEGER NOT NULL
+                                    DEFAULT 0 CHECK (manual_review_mode IN (0, 1, 2));
+                                UPDATE app_settings
+                                SET manual_review_mode = CASE click_starts_series WHEN 1 THEN 1 ELSE 0 END;
+                                """;
+                            clickReviewModeCommand.ExecuteNonQuery();
+                        }
+                        if (ColumnExists(connection, "app_settings", "click_starts_series"))
+                        {
+                            using var legacyClickModeCommand = connection.CreateCommand();
+                            legacyClickModeCommand.Transaction = transaction;
+                            legacyClickModeCommand.CommandText =
+                                "ALTER TABLE app_settings DROP COLUMN click_starts_series;";
+                            legacyClickModeCommand.ExecuteNonQuery();
+                        }
+
+                        version = 27;
                         break;
                     default:
                         throw new InvalidOperationException(

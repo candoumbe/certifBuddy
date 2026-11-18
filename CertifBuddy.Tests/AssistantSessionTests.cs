@@ -377,6 +377,78 @@ public sealed class AssistantSessionTests
     }
 
     [TestMethod]
+    public void ManualInfiniteReview_ContinuesAfterAnswersAndEndsWithoutAResult()
+    {
+        var clock = new FakeTimeProvider(InitialTime);
+        var session = new AssistantSession(
+            timeProvider: clock,
+            questionsPerSeries: 3);
+        session.Start();
+        var nextScheduledPresentationAt = session.NextPresentationAt;
+
+        Assert.IsTrue(session.TryBeginManualInfiniteReview(hasEligibleCard: true));
+        Assert.IsTrue(session.IsManualInfiniteReview);
+        Assert.AreEqual(nextScheduledPresentationAt, session.NextPresentationAt);
+        session.CompletePresentation(ReviewOutcome.Good, hasMoreEligibleCards: true);
+
+        Assert.IsTrue(session.IsManualInfiniteReview);
+        Assert.IsTrue(session.CanPresent);
+        Assert.AreEqual(1L, session.QuestionsPresentedInSeries);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(ReviewOutcome.NoResult, hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsManualInfiniteReview);
+        Assert.IsFalse(session.IsContinuousReviewActive);
+        Assert.AreEqual(0L, session.QuestionsPresentedInSeries);
+        Assert.AreEqual(clock.GetUtcNow().AddMinutes(10), session.NextPresentationAt);
+        Assert.IsFalse(session.CanPresent);
+    }
+
+    [TestMethod]
+    public void PausedManualPresentation_DoesNotResumeAssistantOrSchedule()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+        Assert.IsTrue(session.CanPresentOnceWhilePaused);
+        session.Start();
+        session.Pause();
+        var nextScheduledPresentationAt = session.NextPresentationAt;
+
+        Assert.IsTrue(session.CanPresentOnceWhilePaused);
+        Assert.IsTrue(session.TryBeginPausedManualPresentation(hasEligibleCard: true));
+        session.CompletePresentation(ReviewOutcome.Good, hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsActive);
+        Assert.IsTrue(session.CanPresentOnceWhilePaused);
+        Assert.AreEqual(nextScheduledPresentationAt, session.NextPresentationAt);
+        session.Suspend();
+        Assert.IsFalse(session.CanPresentOnceWhilePaused);
+    }
+
+    [TestMethod]
+    public void PausedManualInfiniteReview_ContinuesUntilNoResultWithoutReschedulingAssistant()
+    {
+        var session = new AssistantSession(timeProvider: new FakeTimeProvider(InitialTime));
+        session.Start();
+        session.Pause();
+        var nextScheduledPresentationAt = session.NextPresentationAt;
+
+        Assert.IsTrue(session.TryBeginPausedManualInfiniteReview(hasEligibleCard: true));
+        session.CompletePresentation(ReviewOutcome.Good, hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsActive);
+        Assert.IsTrue(session.IsManualInfiniteReview);
+        Assert.IsTrue(session.CanPresent);
+        Assert.AreEqual(nextScheduledPresentationAt, session.NextPresentationAt);
+        Assert.IsTrue(session.TryBeginPresentation(hasEligibleCard: true));
+        session.CompletePresentation(ReviewOutcome.NoResult, hasMoreEligibleCards: true);
+
+        Assert.IsFalse(session.IsManualInfiniteReview);
+        Assert.IsFalse(session.IsContinuousReviewActive);
+        Assert.IsFalse(session.IsActive);
+        Assert.AreEqual(nextScheduledPresentationAt, session.NextPresentationAt);
+    }
+
+    [TestMethod]
     public void ManualSeries_RejectsStartWhenNoEligibleCardExists()
     {
         var session = new AssistantSession(

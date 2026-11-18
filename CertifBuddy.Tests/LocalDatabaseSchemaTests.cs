@@ -47,7 +47,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         Assert.AreEqual(AppSettings.Default, Store.GetSettings());
         Assert.AreEqual(1L, Store.GetSettings().QuestionsPerSeries);
         Assert.IsFalse(Store.GetSettings().AutoHideCompanionAfterSeries);
-        Assert.IsFalse(Store.GetSettings().ClickStartsSeries);
+        Assert.AreEqual(ManualReviewMode.OneQuestion, Store.GetSettings().ClickReviewMode);
         var expectedColumns = new Dictionary<string, string[]>
         {
             ["packages"] = ["id", "name", "created_at", "updated_at", "library_source", "language"],
@@ -56,7 +56,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             ["card_choices"] = ["card_id", "position", "text", "is_correct"],
             ["card_review_state"] = ["card_id", "level", "due_at", "last_reviewed_at"],
             ["review_events"] = ["id", "card_id", "shown_at", "answered_at", "outcome", "level_before", "level_after", "due_at_before", "due_at_after"],
-            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme", "review_package_percentages", "avatar_size_percent", "bubble_size_percent", "auto_hide_companion_after_series", "click_starts_series"]
+            ["app_settings"] = ["id", "active_package_id", "interval_seconds", "assistant_enabled", "ui_language", "monitor_device_id", "position_x", "position_y", "questions_per_series", "avatar_preset_id", "companion_wandering_enabled", "use_fixed_schedule", "daily_review_slots", "pause_during_teams_meetings", "review_snooze_minutes", "review_package_ids", "launch_at_startup", "ui_theme", "review_package_percentages", "avatar_size_percent", "bubble_size_percent", "auto_hide_companion_after_series", "manual_review_mode"]
         };
         foreach (var (tableName, columns) in expectedColumns)
         {
@@ -83,6 +83,11 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var settings = Store.GetSettings();
         var state = Store.GetReviewState(cards[0].Id);
         var events = Store.GetReviewEvents(package.Id).ToArray();
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN manual_review_mode;
+            ALTER TABLE app_settings ADD COLUMN click_starts_series INTEGER NOT NULL
+                DEFAULT 0 CHECK (click_starts_series IN (0, 1));
+            """);
         ExecuteSql("PRAGMA user_version = 25;");
 
         var database = new LocalDatabase(DatabaseFilePath);
@@ -176,7 +181,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
 
         Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
         Assert.IsFalse(migratedSettings.AutoHideCompanionAfterSeries);
-        Assert.IsFalse(migratedSettings.ClickStartsSeries);
+        Assert.AreEqual(ManualReviewMode.OneQuestion, migratedSettings.ClickReviewMode);
         Assert.AreEqual("en", migratedSettings.UiLanguage);
     }
 
@@ -189,7 +194,7 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             AutoHideCompanionAfterSeries = true
         });
         ExecuteSql("""
-            ALTER TABLE app_settings DROP COLUMN click_starts_series;
+            ALTER TABLE app_settings DROP COLUMN manual_review_mode;
             PRAGMA user_version = 22;
             """);
 
@@ -199,9 +204,30 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
         var migratedSettings = migratedStore.GetSettings();
 
         Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
-        Assert.IsFalse(migratedSettings.ClickStartsSeries);
+        Assert.AreEqual(ManualReviewMode.OneQuestion, migratedSettings.ClickReviewMode);
         Assert.IsTrue(migratedSettings.AutoHideCompanionAfterSeries);
         Assert.AreEqual("en", migratedSettings.UiLanguage);
+    }
+
+    [TestMethod]
+    [DataRow(0, ManualReviewMode.OneQuestion)]
+    [DataRow(1, ManualReviewMode.Series)]
+    public void Initialize_MigratesVersionTwentySixClickMode(int oldMode, ManualReviewMode expectedMode)
+    {
+        ExecuteSql("""
+            ALTER TABLE app_settings DROP COLUMN manual_review_mode;
+            ALTER TABLE app_settings ADD COLUMN click_starts_series INTEGER NOT NULL
+                DEFAULT 0 CHECK (click_starts_series IN (0, 1));
+            UPDATE app_settings SET click_starts_series = $click_starts_series;
+            PRAGMA user_version = 26;
+            """,
+            ("$click_starts_series", oldMode));
+
+        var migratedDatabase = new LocalDatabase(DatabaseFilePath);
+        migratedDatabase.Initialize();
+
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        Assert.AreEqual(expectedMode, new LocalStore(migratedDatabase).GetSettings().ClickReviewMode);
     }
 
     [TestMethod]

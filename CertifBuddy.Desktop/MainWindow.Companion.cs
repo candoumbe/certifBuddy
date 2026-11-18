@@ -125,7 +125,7 @@ public partial class MainWindow
             return;
         }
 
-        PresentManualReview();
+        PresentManualReview(companionClick: true);
     }
 
     private void CompanionWindow_HideRequested()

@@ -359,6 +359,11 @@
                                 <RadioButton x:Name="ManualSeriesRadioButton"
                                              GroupName="ManualReviewMode"
                                              Content="{DynamicResource ManualReviewOneSeries}"
+                                             Margin="0,0,20,0"
+                                             Checked="ManualReviewMode_Changed" />
+                                <RadioButton x:Name="ManualInfiniteRadioButton"
+                                             GroupName="ManualReviewMode"
+                                             Content="{DynamicResource ManualReviewInfinite}"
                                              Checked="ManualReviewMode_Changed" />
                             </WrapPanel>
                         </StackPanel>

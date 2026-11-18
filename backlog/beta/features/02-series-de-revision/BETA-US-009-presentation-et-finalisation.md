@@ -20,6 +20,8 @@ concurrentes ni résultats dupliqués.
   présentées ne créent rien.
 - [x] Chaque autoévaluation recalcule l’échéance à son propre instant ; « Passer » et « sans résultat » ne changent pas
   le niveau.
+- [x] Le compteur de série est incrémental, sans total, masqué sur la première question et réinitialisé à la fin de la
+  série ou après fermeture sans résultat.
 - [x] Fermeture ou interruption termine la série et finalise seulement la question ouverte en « sans résultat ».
 - [x] Un échec de persistance est visible ; il n’entraîne ni faux succès ni avancée silencieuse à la carte suivante.
 

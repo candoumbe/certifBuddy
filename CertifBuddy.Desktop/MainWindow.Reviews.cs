@@ -16,15 +16,21 @@ public partial class MainWindow
     private void PresentNextReviewCard(
         bool showNoCardMessage = true,
         bool manual = false,
-        bool manualSeries = false)
+        bool manualSeries = false,
+        bool manualInfinite = false,
+        bool allowWhilePaused = false)
     {
+        var canPresent = allowWhilePaused
+            ? _assistantSession.CanPresentOnceWhilePaused
+            : manual || manualSeries || manualInfinite
+                ? _assistantSession.CanPresentManually
+                : _assistantSession.CanPresent;
         if (_isClosed
             || _isSystemLocked
+            || _isSystemSuspended
+            || _isTeamsMeetingActive
             || (_pauseDuringTeamsMeetings && !_hasCheckedTeamsMeeting)
-            || !_assistantSession.IsActive
-            || (manual || manualSeries
-                ? !_assistantSession.CanPresentManually
-                : !_assistantSession.CanPresent))
+            || !canPresent)
         {
             return;
         }
@@ -49,14 +55,10 @@ public partial class MainWindow
             var reviewPackageIds = reviewPackages
                 .Select(package => package.Package.Id)
                 .ToArray();
-            var cardId = _localStore.GetNextReviewCardId(
-                reviewPackageIds,
-                DateTimeOffset.UtcNow,
-                _lastReviewCardId,
-                !_assistantSession.IsSeriesActive ? null : _presentedCardIds);
+            var cardId = GetNextReviewCardId(reviewPackageIds, _lastReviewCardId);
             if (cardId is null)
             {
-                if (!manual && !manualSeries)
+                if (_assistantSession.IsContinuousReviewActive)
                 {
                     _assistantSession.EndSeries();
                     _presentedCardIds.Clear();
@@ -97,17 +99,23 @@ public partial class MainWindow
                     new InvalidOperationException($"Carte introuvable : {cardId}."));
             }
 
-            var canBegin = manualSeries
-                ? _assistantSession.TryBeginManualSeriesPresentation(hasEligibleCard: true)
-                : manual
-                    ? _assistantSession.TryBeginManualPresentation(hasEligibleCard: true)
-                    : _assistantSession.TryBeginPresentation(hasEligibleCard: true);
+            var canBegin = allowWhilePaused
+                ? manualInfinite
+                    ? _assistantSession.TryBeginPausedManualInfiniteReview(hasEligibleCard: true)
+                    : _assistantSession.TryBeginPausedManualPresentation(hasEligibleCard: true)
+                : manualInfinite && !_assistantSession.IsManualInfiniteReview
+                    ? _assistantSession.TryBeginManualInfiniteReview(hasEligibleCard: true)
+                    : manualSeries
+                        ? _assistantSession.TryBeginManualSeriesPresentation(hasEligibleCard: true)
+                        : manual
+                            ? _assistantSession.TryBeginManualPresentation(hasEligibleCard: true)
+                            : _assistantSession.TryBeginPresentation(hasEligibleCard: true);
             if (!canBegin)
             {
                 return;
             }
 
-            if (!manual || manualSeries)
+            if (!manual || manualSeries || manualInfinite || _assistantSession.IsManualInfiniteReview)
             {
                 if (_assistantSession.QuestionsPresentedInSeries == 0)
                 {
@@ -130,6 +138,27 @@ public partial class MainWindow
             RefreshAssistantControls();
             ShowPackageStorageError("ReviewPromptNotSaved", exception);
         }
+    }
+
+    private string? GetNextReviewCardId(IReadOnlyCollection<string> packageIds, string? lastCardId)
+    {
+        var excludedCardIds = _assistantSession.IsContinuousReviewActive
+            ? _presentedCardIds
+            : null;
+        var cardId = _localStore.GetNextReviewCardId(
+            packageIds,
+            DateTimeOffset.UtcNow,
+            lastCardId,
+            excludedCardIds);
+        if (cardId is not null
+            || !_assistantSession.IsManualInfiniteReview
+            || _presentedCardIds.Count == 0)
+        {
+            return cardId;
+        }
+
+        _presentedCardIds.Clear();
+        return _localStore.GetNextReviewCardId(packageIds, DateTimeOffset.UtcNow, lastCardId);
     }
 
     private void RefreshScheduledReviewInvitation()
@@ -159,7 +188,7 @@ public partial class MainWindow
             || _isSystemLocked
             || _isSystemSuspended
             || !_assistantSession.CanPresent
-            || _assistantSession.IsSeriesActive
+            || _assistantSession.IsContinuousReviewActive
             || _companionDisplayStateMachine.IsQuestionDisplayed
             || _activePromptWindow is not null)
         {
@@ -279,11 +308,9 @@ public partial class MainWindow
     {
         var solicitationId = Guid.NewGuid().ToString("N");
         var promptWindow = new ReviewPromptWindow(card, _localStore, packageName);
-        if (_assistantSession.IsSeriesActive)
+        if (_assistantSession.IsContinuousReviewActive)
         {
-            promptWindow.SetSeriesProgress(
-                _assistantSession.QuestionsPresentedInSeries + 1,
-                _assistantSession.SeriesTarget);
+            promptWindow.SetReviewCounter(_assistantSession.QuestionsPresentedInSeries + 1);
         }
 
         promptWindow.SetSizePercent(_bubbleSizePercent);
@@ -322,7 +349,8 @@ public partial class MainWindow
     {
         if (sender is not ReviewPromptWindow promptWindow
             || !ReferenceEquals(_activePromptWindow, promptWindow)
-            || !_assistantSession.IsActive || _isSystemLocked || _isClosed)
+            || (!_assistantSession.IsActive && !_assistantSession.IsManualPresentationInProgress)
+            || _isSystemLocked || _isSystemSuspended || _isTeamsMeetingActive || _isClosed)
         {
             return;
         }
@@ -334,11 +362,23 @@ public partial class MainWindow
             {
                 promptWindow.CardId
             };
+            var packageIds = packages.Select(package => package.Package.Id).ToArray();
             var nextCardId = _localStore.GetNextReviewCardId(
-                packages.Select(package => package.Package.Id).ToArray(),
+                packageIds,
                 DateTimeOffset.UtcNow,
                 promptWindow.CardId,
                 excluded);
+            var wrappedInfiniteReview = false;
+            if (nextCardId is null && _assistantSession.IsManualInfiniteReview)
+            {
+                wrappedInfiniteReview = true;
+                nextCardId = _localStore.GetNextReviewCardId(
+                    packageIds,
+                    DateTimeOffset.UtcNow,
+                    promptWindow.CardId,
+                    new HashSet<string>(StringComparer.Ordinal) { promptWindow.CardId });
+            }
+
             if (nextCardId is null)
             {
                 MessageBox.Show(promptWindow, Text("NoOtherQuestion"), Text("NoCardsAvailable"),
@@ -359,6 +399,11 @@ public partial class MainWindow
                 if (promptWindow.ReplaceCard(nextCard, packages.Length > 1 ? package.Package.Name : null))
                 {
                     _lastReviewCardId = previousCardId;
+                    if (wrappedInfiniteReview)
+                    {
+                        _presentedCardIds.Clear();
+                    }
+
                     _presentedCardIds.Add(previousCardId);
                     _presentedCardIds.Add(nextCardId);
                     RefreshStatistics();
@@ -393,7 +438,7 @@ public partial class MainWindow
             && !promptWindow.HasStorageFailure
             && promptWindow.RecordedOutcome is { } outcome
             && outcome != ReviewOutcome.NoResult
-            && _assistantSession.IsSeriesActive
+            && _assistantSession.IsContinuousReviewActive
             && !_assistantSession.WillEndSeriesAfterCurrentPresentation)
         {
             try
@@ -402,11 +447,7 @@ public partial class MainWindow
                     .Select(package => package.Package.Id)
                     .ToArray();
                 hasMoreEligibleCards = reviewPackageIds.Length > 0
-                    && _localStore.GetNextReviewCardId(
-                        reviewPackageIds,
-                        DateTimeOffset.UtcNow,
-                        cardId,
-                        _presentedCardIds) is not null;
+                    && GetNextReviewCardId(reviewPackageIds, cardId) is not null;
             }
             catch (LocalStorageException exception)
             {
@@ -418,13 +459,13 @@ public partial class MainWindow
             }
         }
 
-        var wasSeriesActive = _assistantSession.IsSeriesActive;
+        var wasContinuousReviewActive = _assistantSession.IsContinuousReviewActive;
         var wasManualPresentation = _assistantSession.IsManualPresentationInProgress;
         _assistantSession.CompletePresentation(
             promptWindow.RecordedOutcome ?? ReviewOutcome.NoResult,
             hasMoreEligibleCards);
-        var seriesEnded = wasSeriesActive && !_assistantSession.IsSeriesActive;
-        if (seriesEnded || !wasSeriesActive)
+        var seriesEnded = wasContinuousReviewActive && !_assistantSession.IsContinuousReviewActive;
+        if (seriesEnded || !wasContinuousReviewActive)
         {
             _presentedCardIds.Clear();
         }
@@ -442,7 +483,7 @@ public partial class MainWindow
 
         _companionDisplayStateMachine.CompleteQuestion();
         _characterStateMachine.CompleteSolicitation(solicitationId, promptWindow.RecordedOutcome);
-        if ((seriesEnded || (wasManualPresentation && !wasSeriesActive))
+        if ((seriesEnded || (wasManualPresentation && !wasContinuousReviewActive))
             && !_keepCompanionVisibleAfterSeries
             && !promptWindow.HasStorageFailure)
         {

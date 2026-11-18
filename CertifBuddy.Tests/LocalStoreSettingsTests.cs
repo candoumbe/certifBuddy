@@ -96,18 +96,19 @@ public sealed class LocalStoreSettingsTests : LocalStoreTestBase
     }
 
     [TestMethod]
-    [DataRow(false)]
-    [DataRow(true)]
-    public void SaveSettings_PersistsClickStartsSeriesAcrossRestart(bool enabled)
+    [DataRow(ManualReviewMode.OneQuestion)]
+    [DataRow(ManualReviewMode.Series)]
+    [DataRow(ManualReviewMode.Infinite)]
+    public void SaveSettings_PersistsClickReviewModeAcrossRestart(ManualReviewMode mode)
     {
-        Assert.IsFalse(Store.GetSettings().ClickStartsSeries);
-        Store.SaveSettings(Store.GetSettings() with { ClickStartsSeries = enabled });
+        Assert.AreEqual(ManualReviewMode.OneQuestion, Store.GetSettings().ClickReviewMode);
+        Store.SaveSettings(Store.GetSettings() with { ClickReviewMode = mode });
         Store.SaveSettings(Store.GetSettings() with { UiLanguage = "en" });
 
         var database = new LocalDatabase(DatabaseFilePath);
         database.Initialize();
         var settings = new LocalStore(database).GetSettings();
-        Assert.AreEqual(enabled, settings.ClickStartsSeries);
+        Assert.AreEqual(mode, settings.ClickReviewMode);
         Assert.AreEqual("en", settings.UiLanguage);
     }
 

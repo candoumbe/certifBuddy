@@ -18,7 +18,7 @@ public partial class MainWindow : Window
     private bool _isClosed;
     private bool _isCompanionStarted;
     private bool _keepCompanionVisibleAfterSeries;
-    private bool _clickStartsSeries;
+    private ManualReviewMode _clickReviewMode;
     private string _uiLanguage;
 
     internal MainWindow(AssistantSession assistantSession, LocalStore localStore, StartupRegistration startupRegistration)
@@ -54,7 +54,7 @@ public partial class MainWindow : Window
         _companionWanderingEnabled = settings.CompanionWanderingEnabled;
         _pauseDuringTeamsMeetings = settings.PauseDuringTeamsMeetings;
         _keepCompanionVisibleAfterSeries = !settings.AutoHideCompanionAfterSeries;
-        _clickStartsSeries = settings.ClickStartsSeries;
+        _clickReviewMode = settings.ClickReviewMode;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
         SetInitialWindowBounds(SystemParameters.WorkArea);

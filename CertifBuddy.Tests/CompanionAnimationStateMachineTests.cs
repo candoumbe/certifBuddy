@@ -105,6 +105,57 @@ public sealed class CompanionAnimationStateMachineTests
     }
 
     [TestMethod]
+    public void PausedCompanion_PlaysQuestionAndOutcomeAnimationsThenReturnsToSleep()
+    {
+        var machine = new CompanionAnimationStateMachine();
+        machine.SetPaused(true);
+        machine.SetVisible(true);
+        machine.AnimationCompleted(AvatarStoryboard.Appear);
+
+        machine.SetQuestionDisplayed(true);
+        Assert.AreEqual(AvatarStoryboard.Request, machine.CurrentAnimationId);
+        machine.AnimationCompleted(AvatarStoryboard.Request);
+        Assert.AreEqual(AvatarStoryboard.Sleep, machine.CurrentAnimationId);
+
+        machine.SetQuestionDisplayed(false);
+        machine.SetReviewState(CompanionCharacterState.Correct);
+        Assert.AreEqual(AvatarStoryboard.Celebrate, machine.CurrentAnimationId);
+        machine.AnimationCompleted(AvatarStoryboard.Celebrate);
+
+        Assert.AreEqual(AvatarStoryboard.Sleep, machine.CurrentAnimationId);
+    }
+
+    [TestMethod]
+    public void PausedInfiniteReview_StaysAwakeBetweenQuestionsAndSleepsWhenReviewEnds()
+    {
+        var machine = new CompanionAnimationStateMachine();
+        machine.SetPaused(true);
+        machine.SetVisible(true);
+        machine.AnimationCompleted(AvatarStoryboard.Appear);
+        Assert.AreEqual(AvatarStoryboard.Sleep, machine.CurrentAnimationId);
+
+        machine.SetContinuousReviewActive(true);
+        machine.SetQuestionDisplayed(true);
+        Assert.AreEqual(AvatarStoryboard.Request, machine.CurrentAnimationId);
+        machine.AnimationCompleted(AvatarStoryboard.Request);
+        Assert.AreEqual(AvatarStoryboard.Idle, machine.CurrentAnimationId);
+
+        machine.SetQuestionDisplayed(false);
+        machine.SetReviewState(CompanionCharacterState.Correct);
+        Assert.AreEqual(AvatarStoryboard.Celebrate, machine.CurrentAnimationId);
+        machine.AnimationCompleted(AvatarStoryboard.Celebrate);
+        Assert.AreEqual(AvatarStoryboard.Idle, machine.CurrentAnimationId);
+
+        machine.SetQuestionDisplayed(true);
+        Assert.AreEqual(AvatarStoryboard.Request, machine.CurrentAnimationId);
+        machine.SetQuestionDisplayed(false);
+        machine.SetReviewState(CompanionCharacterState.Idle);
+        machine.SetContinuousReviewActive(false);
+
+        Assert.AreEqual(AvatarStoryboard.Sleep, machine.CurrentAnimationId);
+    }
+
+    [TestMethod]
     [DataRow(CompanionCharacterState.Idle, null)]
     [DataRow(CompanionCharacterState.Question, null)]
     [DataRow(CompanionCharacterState.NeedsReview, AvatarStoryboard.Think)]

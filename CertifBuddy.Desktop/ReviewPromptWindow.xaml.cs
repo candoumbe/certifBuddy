@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -123,13 +124,14 @@ public partial class ReviewPromptWindow : Window
         UpdatePlacement();
     }
 
-    public void SetSeriesProgress(long questionNumber, long totalQuestions)
+    public void SetReviewCounter(long questionNumber)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThan(questionNumber, 1);
-        ArgumentOutOfRangeException.ThrowIfLessThan(totalQuestions, questionNumber);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(questionNumber);
 
-        SeriesProgressTextBlock.Text = $"{questionNumber}/{totalQuestions}";
-        SeriesProgressTextBlock.Visibility = Visibility.Visible;
+        ReviewCounterTextBlock.Text = questionNumber.ToString(CultureInfo.InvariantCulture);
+        ReviewCounterTextBlock.Visibility = questionNumber >= 2
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     internal void SetSizePercent(int percent)

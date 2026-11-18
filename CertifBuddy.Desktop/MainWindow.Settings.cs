@@ -258,7 +258,7 @@ public partial class MainWindow
             _reviewSnoozeMinutes = settings.ReviewSnoozeMinutes;
             _pauseDuringTeamsMeetings = settings.PauseDuringTeamsMeetings;
             _keepCompanionVisibleAfterSeries = !settings.AutoHideCompanionAfterSeries;
-            _clickStartsSeries = settings.ClickStartsSeries;
+            _clickReviewMode = settings.ClickReviewMode;
             _companionWanderingEnabled = settings.CompanionWanderingEnabled;
             _companionWindow.IsWanderingEnabled = _companionWanderingEnabled;
             RefreshReviewScheduleForm(settings);
@@ -266,8 +266,9 @@ public partial class MainWindow
                 .ToString(CultureInfo.InvariantCulture);
             UiLanguageComboBox.SelectedValue = settings.UiLanguage;
             SelectUiThemeOption(settings.UiTheme);
-            ManualQuestionRadioButton.IsChecked = !settings.ClickStartsSeries;
-            ManualSeriesRadioButton.IsChecked = settings.ClickStartsSeries;
+            ManualQuestionRadioButton.IsChecked = settings.ClickReviewMode == ManualReviewMode.OneQuestion;
+            ManualSeriesRadioButton.IsChecked = settings.ClickReviewMode == ManualReviewMode.Series;
+            ManualInfiniteRadioButton.IsChecked = settings.ClickReviewMode == ManualReviewMode.Infinite;
             PauseDuringTeamsMeetingsToggle.IsChecked = settings.PauseDuringTeamsMeetings;
             StayCompanionVisibleToggle.IsChecked = _keepCompanionVisibleAfterSeries;
             LaunchAtStartupToggle.IsChecked = settings.LaunchAtStartup;
@@ -451,21 +452,26 @@ public partial class MainWindow
     {
         if (_isRefreshingPreferences
             || ManualQuestionRadioButton is null
-            || ManualSeriesRadioButton is null)
+            || ManualSeriesRadioButton is null
+            || ManualInfiniteRadioButton is null)
         {
             return;
         }
 
-        var clickStartsSeries = ManualSeriesRadioButton.IsChecked == true;
+        var clickReviewMode = ManualInfiniteRadioButton.IsChecked == true
+            ? ManualReviewMode.Infinite
+            : ManualSeriesRadioButton.IsChecked == true
+                ? ManualReviewMode.Series
+                : ManualReviewMode.OneQuestion;
         try
         {
             var settings = _localStore.GetSettings();
-            if (settings.ClickStartsSeries != clickStartsSeries)
+            if (settings.ClickReviewMode != clickReviewMode)
             {
-                _localStore.SaveSettings(settings with { ClickStartsSeries = clickStartsSeries });
+                _localStore.SaveSettings(settings with { ClickReviewMode = clickReviewMode });
             }
 
-            _clickStartsSeries = clickStartsSeries;
+            _clickReviewMode = clickReviewMode;
         }
         catch (LocalStorageException exception)
         {

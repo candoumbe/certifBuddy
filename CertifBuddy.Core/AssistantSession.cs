@@ -24,6 +24,9 @@ public sealed class AssistantSession
     private bool _isSeriesActive;
     private bool _isManualPresentation;
     private bool _isManualSeries;
+    private bool _isManualInfiniteReview;
+    private bool _isPausedManualInfiniteReview;
+    private bool _isPausedManualPresentation;
     private bool _useFixedSchedule;
     private DailyReviewSlot[] _dailySlots = [];
     private long _nextSlotQuestions;
@@ -52,6 +55,10 @@ public sealed class AssistantSession
 
     public bool IsSeriesActive => _isSeriesActive;
 
+    public bool IsManualInfiniteReview => _isManualInfiniteReview;
+
+    public bool IsContinuousReviewActive => _isSeriesActive || _isManualInfiniteReview;
+
     public long SeriesTarget => _seriesTarget;
 
     public bool IsManualPresentationInProgress =>
@@ -71,8 +78,8 @@ public sealed class AssistantSession
     }
 
     public bool WillEndSeriesAfterCurrentPresentation =>
-        !_isSeriesActive
-        || _questionsPresentedInSeries >= _seriesTarget - 1;
+        !_isManualInfiniteReview
+        && (!_isSeriesActive || _questionsPresentedInSeries >= _seriesTarget - 1);
 
     public void Start()
     {
@@ -117,22 +124,32 @@ public sealed class AssistantSession
     {
         get
         {
-            if (_useFixedSchedule && !_isSeriesActive && !_isPresentationInProgress
+            if (_useFixedSchedule && !IsContinuousReviewActive && !_isPresentationInProgress
                 && _timeProvider.GetUtcNow() >= _nextPresentationAt + TimeSpan.FromMinutes(1))
             {
                 ScheduleNext();
             }
 
-            return IsActive
+            var canContinuePausedInfiniteReview =
+                _isPausedManualInfiniteReview && !_isSuspended && !_isClosed;
+            return (IsActive || canContinuePausedInfiniteReview)
                 && !_isPresentationInProgress
-                && (_isSeriesActive || _timeProvider.GetUtcNow() >= _nextPresentationAt);
+                && (IsContinuousReviewActive || _timeProvider.GetUtcNow() >= _nextPresentationAt);
         }
     }
 
     public bool CanPresentManually =>
         IsActive
         && !_isPresentationInProgress
-        && !_isSeriesActive;
+        && !IsContinuousReviewActive;
+
+    public bool CanPresentOnceWhilePaused =>
+        !_isEnabled
+        && !_isSuspended
+        && !_isClosed
+        && !_isPresentationInProgress
+        && !_isSeriesActive
+        && !_isManualInfiniteReview;
 
     public bool TryBeginPresentation(bool hasEligibleCard)
     {
@@ -141,7 +158,7 @@ public sealed class AssistantSession
             return false;
         }
 
-        if (!_isSeriesActive)
+        if (!_isSeriesActive && !_isManualInfiniteReview)
         {
             _isSeriesActive = true;
             _seriesTarget = _useFixedSchedule ? _nextSlotQuestions : _questionsPerSeries;
@@ -164,6 +181,34 @@ public sealed class AssistantSession
         _isPresentationInProgress = true;
         _isManualPresentation = true;
         _hasStarted = true;
+        return true;
+    }
+
+    public bool TryBeginPausedManualPresentation(bool hasEligibleCard)
+    {
+        if (!hasEligibleCard || !CanPresentOnceWhilePaused)
+        {
+            return false;
+        }
+
+        _isPresentationInProgress = true;
+        _isManualPresentation = true;
+        _isPausedManualPresentation = true;
+        return true;
+    }
+
+    public bool TryBeginPausedManualInfiniteReview(bool hasEligibleCard)
+    {
+        if (!hasEligibleCard || !CanPresentOnceWhilePaused)
+        {
+            return false;
+        }
+
+        _isManualInfiniteReview = true;
+        _isPausedManualInfiniteReview = true;
+        _questionsPresentedInSeries = 0;
+        _isPresentationInProgress = true;
+        _isManualPresentation = true;
         return true;
     }
 
@@ -190,6 +235,24 @@ public sealed class AssistantSession
 
         _isSeriesActive = true;
         _isManualSeries = true;
+        _isManualInfiniteReview = false;
+        _questionsPresentedInSeries = 0;
+        _isPresentationInProgress = true;
+        _isManualPresentation = true;
+        _hasStarted = true;
+        return true;
+    }
+
+    public bool TryBeginManualInfiniteReview(bool hasEligibleCard)
+    {
+        if (!hasEligibleCard || !CanPresentManually)
+        {
+            return false;
+        }
+
+        _isManualInfiniteReview = true;
+        _isSeriesActive = false;
+        _isManualSeries = false;
         _questionsPresentedInSeries = 0;
         _isPresentationInProgress = true;
         _isManualPresentation = true;
@@ -222,17 +285,45 @@ public sealed class AssistantSession
         if (_isClosed)
         {
             _isManualPresentation = false;
+            _isPausedManualPresentation = false;
             return;
         }
 
         _hasStarted = true;
-        if (_isManualPresentation && !_isManualSeries)
+        if (_isPausedManualPresentation)
         {
             _isManualPresentation = false;
+            _isPausedManualPresentation = false;
             return;
         }
 
+        if (_isManualPresentation && !_isManualSeries)
+        {
+            if (!_isManualInfiniteReview)
+            {
+                _isManualPresentation = false;
+                return;
+            }
+        }
+
         _isManualPresentation = false;
+        if (_isManualInfiniteReview)
+        {
+            _questionsPresentedInSeries++;
+            if (!hasMoreEligibleCards)
+            {
+                EndSeries();
+                return;
+            }
+
+            if (!_isPausedManualInfiniteReview)
+            {
+                _nextPresentationAt = _timeProvider.GetUtcNow();
+            }
+
+            return;
+        }
+
         if (!_isSeriesActive)
         {
             ScheduleNext();
@@ -266,9 +357,10 @@ public sealed class AssistantSession
         }
 
         var isManualSeries = _isManualSeries;
+        var isPausedManualInfiniteReview = _isPausedManualInfiniteReview;
         ResetSeries();
         _hasStarted = true;
-        if (!isManualSeries)
+        if (!isManualSeries && !isPausedManualInfiniteReview)
         {
             ScheduleNext();
         }
@@ -345,6 +437,8 @@ public sealed class AssistantSession
     {
         _isSeriesActive = false;
         _isManualSeries = false;
+        _isManualInfiniteReview = false;
+        _isPausedManualInfiniteReview = false;
         _seriesTarget = 0;
         _questionsPresentedInSeries = 0;
     }

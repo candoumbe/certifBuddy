@@ -80,6 +80,13 @@ public enum ReviewOutcome
     NoResult
 }
 
+public enum ManualReviewMode
+{
+    OneQuestion = 0,
+    Series = 1,
+    Infinite = 2
+}
+
 public sealed record ReviewEvent(
     string Id,
     string CardId,
@@ -133,7 +140,7 @@ public sealed record AppSettings(
     int AvatarSizePercent = 100,
     int BubbleSizePercent = 100,
     bool AutoHideCompanionAfterSeries = false,
-    bool ClickStartsSeries = false)
+    ManualReviewMode ClickReviewMode = ManualReviewMode.OneQuestion)
 {
     /// <summary>Gets the smallest supported avatar or review bubble size, as a percentage.</summary>
     public const int MinimumDisplaySizePercent = 50;

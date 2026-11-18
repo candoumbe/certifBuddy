@@ -39,7 +39,7 @@ public sealed partial class PackageQuestionsWindowTests
                 UseFixedSchedule = false,
                 PauseDuringTeamsMeetings = false,
                 AutoHideCompanionAfterSeries = false,
-                ClickStartsSeries = false,
+                ClickReviewMode = ManualReviewMode.Infinite,
                 BubbleSizePercent = 100
             });
 
@@ -123,6 +123,8 @@ public sealed partial class PackageQuestionsWindowTests
 
             Control<Button>(invitation!, "ShowButton")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsTrue(session.IsSeriesActive);
+            Assert.IsFalse(session.IsManualInfiniteReview);
             var firstPrompt = GetVisiblePrompt();
             Assert.AreEqual(500d, firstPrompt.Width, 1d);
             CompleteReview(firstPrompt);
@@ -145,11 +147,13 @@ public sealed partial class PackageQuestionsWindowTests
             Control<RadioButton>(window, "SettingsReviewsTab").IsChecked = true;
             var oneQuestionOption = Control<RadioButton>(window, "ManualQuestionRadioButton");
             var oneSeriesOption = Control<RadioButton>(window, "ManualSeriesRadioButton");
-            Assert.IsTrue(oneQuestionOption.IsChecked);
+            var infiniteOption = Control<RadioButton>(window, "ManualInfiniteRadioButton");
+            Assert.IsFalse(oneQuestionOption.IsChecked);
             Assert.IsFalse(oneSeriesOption.IsChecked);
+            Assert.IsTrue(infiniteOption.IsChecked);
             Assert.IsTrue(Control<ToggleButton>(window, "StayCompanionVisibleToggle").IsChecked);
             oneSeriesOption.IsChecked = true;
-            Assert.IsTrue(Store.GetSettings().ClickStartsSeries);
+            Assert.AreEqual(ManualReviewMode.Series, Store.GetSettings().ClickReviewMode);
             Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
             Control<ToggleButton>(window, "StayCompanionVisibleToggle").IsChecked = false;
             Assert.IsTrue(Store.GetSettings().AutoHideCompanionAfterSeries);
@@ -175,6 +179,82 @@ public sealed partial class PackageQuestionsWindowTests
 
             PumpUntil(() => !companion.IsVisible);
             Assert.IsFalse(session.IsSeriesActive);
+
+            Control<Button>(window, "NavigationSettingsButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Control<RadioButton>(window, "SettingsReviewsTab").IsChecked = true;
+            infiniteOption.IsChecked = true;
+            Assert.AreEqual(ManualReviewMode.Infinite, Store.GetSettings().ClickReviewMode);
+            Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
+            Control<ToggleButton>(window, "StayCompanionVisibleToggle").IsChecked = true;
+            Control<Button>(window, "NavigationHomeButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+            Control<Button>(window, "PresentReviewButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsTrue(session.IsManualInfiniteReview);
+            var firstInfinitePrompt = GetVisiblePrompt();
+            var firstCounter = Control<TextBlock>(firstInfinitePrompt, "ReviewCounterTextBlock");
+            Assert.AreEqual(Visibility.Collapsed, firstCounter.Visibility);
+            CompleteReview(firstInfinitePrompt);
+            PumpUntil(() => !firstInfinitePrompt.IsVisible);
+
+            var secondInfinitePrompt = GetVisiblePrompt();
+            var secondCounter = Control<TextBlock>(secondInfinitePrompt, "ReviewCounterTextBlock");
+            Assert.AreEqual("2", secondCounter.Text);
+            Assert.AreEqual(Visibility.Visible, secondCounter.Visibility);
+            var cardsInInfiniteCycle = new HashSet<string>(StringComparer.Ordinal)
+            {
+                firstInfinitePrompt.CardId,
+                secondInfinitePrompt.CardId
+            };
+            Assert.HasCount(2, cardsInInfiniteCycle);
+            CompleteReview(secondInfinitePrompt);
+            PumpUntil(() => !secondInfinitePrompt.IsVisible);
+
+            var thirdInfinitePrompt = GetVisiblePrompt();
+            Assert.IsTrue(cardsInInfiniteCycle.Add(thirdInfinitePrompt.CardId));
+            CompleteReview(thirdInfinitePrompt);
+            PumpUntil(() => !thirdInfinitePrompt.IsVisible);
+
+            var wrappedInfinitePrompt = GetVisiblePrompt();
+            Assert.Contains(wrappedInfinitePrompt.CardId, cardsInInfiniteCycle);
+            var wrappedCounter = Control<TextBlock>(wrappedInfinitePrompt, "ReviewCounterTextBlock");
+            Assert.AreEqual("4", wrappedCounter.Text);
+            Assert.AreEqual(Visibility.Visible, wrappedCounter.Visibility);
+            wrappedInfinitePrompt.CloseIfOpen();
+            PumpUntil(() => !session.IsManualInfiniteReview && !wrappedInfinitePrompt.IsVisible);
+
+            Control<Button>(window, "PresentReviewButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var restartedInfinitePrompt = GetVisiblePrompt();
+            Assert.AreEqual(
+                Visibility.Collapsed,
+                Control<TextBlock>(restartedInfinitePrompt, "ReviewCounterTextBlock").Visibility);
+            restartedInfinitePrompt.CloseIfOpen();
+            PumpUntil(() => !session.IsManualInfiniteReview && !restartedInfinitePrompt.IsVisible);
+
+            Control<Button>(window, "PauseButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var pausedNextPresentationAt = session.NextPresentationAt;
+            typeof(MainWindow).GetMethod(
+                "CompanionWindow_ClickRequested",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .Invoke(window, null);
+            var pausedPrompt = GetVisiblePrompt();
+            Assert.IsFalse(session.IsActive);
+            Assert.IsTrue(session.IsManualPresentationInProgress);
+            Assert.IsTrue(session.IsManualInfiniteReview);
+            CompleteReview(pausedPrompt);
+            PumpUntil(() => !pausedPrompt.IsVisible && !session.IsManualPresentationInProgress);
+            var nextPausedInfinitePrompt = GetVisiblePrompt();
+            Assert.IsTrue(session.IsManualInfiniteReview);
+            Assert.IsFalse(session.IsActive);
+            nextPausedInfinitePrompt.CloseIfOpen();
+            PumpUntil(() =>
+                !session.IsManualInfiniteReview && !nextPausedInfinitePrompt.IsVisible);
+            Assert.IsFalse(session.IsActive);
+            Assert.AreEqual(pausedNextPresentationAt, session.NextPresentationAt);
         }
         finally
         {

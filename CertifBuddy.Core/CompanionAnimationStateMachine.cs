@@ -7,6 +7,7 @@ public sealed class CompanionAnimationStateMachine
     private bool _isAppearing;
     private bool _isDisappearing;
     private bool _isPaused;
+    private bool _isContinuousReviewActive;
     private bool _isQuestionDisplayed;
     private bool _isInvitationDisplayed;
     private bool _isMoving;
@@ -60,6 +61,17 @@ public sealed class CompanionAnimationStateMachine
             _reactionAnimation = null;
         }
 
+        Resolve();
+    }
+
+    public void SetContinuousReviewActive(bool isActive)
+    {
+        if (_isContinuousReviewActive == isActive)
+        {
+            return;
+        }
+
+        _isContinuousReviewActive = isActive;
         Resolve();
     }
 
@@ -155,14 +167,16 @@ public sealed class CompanionAnimationStateMachine
             ? AvatarStoryboard.Disappear
             : _isAppearing
                 ? AvatarStoryboard.Appear
-                : _isPaused
-                    ? AvatarStoryboard.Sleep
+                : _isPaused && _isQuestionDisplayed && _requestPending
+                    ? AvatarStoryboard.Request
                     : _reactionAnimation
-                        ?? (_requestPending
-                            ? AvatarStoryboard.Request
-                            : _isMoving
-                                ? AvatarStoryboard.Move
-                                : AvatarStoryboard.Idle);
+                        ?? (_isPaused
+                            ? (_isContinuousReviewActive ? AvatarStoryboard.Idle : AvatarStoryboard.Sleep)
+                            : _requestPending
+                                ? AvatarStoryboard.Request
+                                : _isMoving
+                                    ? AvatarStoryboard.Move
+                                    : AvatarStoryboard.Idle);
         if (!forceRestart && string.Equals(CurrentAnimationId, animationId, StringComparison.Ordinal))
         {
             return;

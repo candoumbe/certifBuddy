@@ -136,11 +136,14 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 Assert.AreEqual(
                     Visibility.Collapsed,
                     Control<TextBlock>(singlePackagePrompt, "PackageOriginTextBlock").Visibility);
-                var seriesProgress = Control<TextBlock>(seriesPrompt, "SeriesProgressTextBlock");
-                Assert.AreEqual(Visibility.Collapsed, seriesProgress.Visibility);
-                seriesPrompt.SetSeriesProgress(1, 3);
-                Assert.AreEqual("1/3", seriesProgress.Text);
-                Assert.AreEqual(Visibility.Visible, seriesProgress.Visibility);
+                var reviewCounter = Control<TextBlock>(seriesPrompt, "ReviewCounterTextBlock");
+                Assert.AreEqual(Visibility.Collapsed, reviewCounter.Visibility);
+                seriesPrompt.SetReviewCounter(1);
+                Assert.AreEqual("1", reviewCounter.Text);
+                Assert.AreEqual(Visibility.Collapsed, reviewCounter.Visibility);
+                seriesPrompt.SetReviewCounter(2);
+                Assert.AreEqual("2", reviewCounter.Text);
+                Assert.AreEqual(Visibility.Visible, reviewCounter.Visibility);
                 Assert.AreEqual(
                     Visibility.Collapsed,
                     Control<TextBlock>(imageOnlyPrompt, "QuestionTextBlock").Visibility);
