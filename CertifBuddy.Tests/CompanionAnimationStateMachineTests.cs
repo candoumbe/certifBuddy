@@ -115,7 +115,7 @@ public sealed class CompanionAnimationStateMachineTests
         machine.SetQuestionDisplayed(true);
         Assert.AreEqual(AvatarStoryboard.Request, machine.CurrentAnimationId);
         machine.AnimationCompleted(AvatarStoryboard.Request);
-        Assert.AreEqual(AvatarStoryboard.Sleep, machine.CurrentAnimationId);
+        Assert.AreEqual(AvatarStoryboard.Idle, machine.CurrentAnimationId);
 
         machine.SetQuestionDisplayed(false);
         machine.SetReviewState(CompanionCharacterState.Correct);
@@ -123,6 +123,29 @@ public sealed class CompanionAnimationStateMachineTests
         machine.AnimationCompleted(AvatarStoryboard.Celebrate);
 
         Assert.AreEqual(AvatarStoryboard.Sleep, machine.CurrentAnimationId);
+    }
+
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public void PausedCompanion_StaysAwakeWhileBubbleIsVisible(bool isQuestion)
+    {
+        var machine = new CompanionAnimationStateMachine();
+        machine.SetPaused(true);
+        machine.SetVisible(true);
+        machine.AnimationCompleted(AvatarStoryboard.Appear);
+        Action<bool> setDisplayed = isQuestion ? machine.SetQuestionDisplayed : machine.SetInvitationDisplayed;
+
+        for (var opening = 0; opening < 2; opening++)
+        {
+            setDisplayed(true);
+            Assert.AreEqual(AvatarStoryboard.Request, machine.CurrentAnimationId);
+            machine.AnimationCompleted(AvatarStoryboard.Request);
+            Assert.AreEqual(AvatarStoryboard.Idle, machine.CurrentAnimationId);
+
+            setDisplayed(false);
+            Assert.AreEqual(AvatarStoryboard.Sleep, machine.CurrentAnimationId);
+        }
     }
 
     [TestMethod]

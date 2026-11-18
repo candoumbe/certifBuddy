@@ -233,6 +233,7 @@ public partial class MainWindow
             UiText.Format("SnoozeReview", _uiLanguage, snoozeMinutes));
         invitation.ShowRequested += ReviewInvitation_ShowRequested;
         invitation.Snoozed += ReviewInvitation_Snoozed;
+        invitation.IsVisibleChanged += (_, _) => _companionWindow.IsInvitationDisplayed = invitation.IsVisible;
         invitation.Closed += (_, _) => ReviewInvitation_Closed(invitation);
         invitation.PlaceNextTo(_companionWindow.Bounds, _companionWindow.WorkArea);
         _reviewInvitationWindow = invitation;

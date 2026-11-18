@@ -163,15 +163,16 @@ public sealed class CompanionAnimationStateMachine
             return;
         }
 
+        var isSpeaking = _isQuestionDisplayed || _isInvitationDisplayed;
         var animationId = _isDisappearing
             ? AvatarStoryboard.Disappear
             : _isAppearing
                 ? AvatarStoryboard.Appear
-                : _isPaused && _isQuestionDisplayed && _requestPending
+                : _isPaused && isSpeaking && _requestPending
                     ? AvatarStoryboard.Request
                     : _reactionAnimation
                         ?? (_isPaused
-                            ? (_isContinuousReviewActive ? AvatarStoryboard.Idle : AvatarStoryboard.Sleep)
+                            ? (isSpeaking || _isContinuousReviewActive ? AvatarStoryboard.Idle : AvatarStoryboard.Sleep)
                             : _requestPending
                                 ? AvatarStoryboard.Request
                                 : _isMoving

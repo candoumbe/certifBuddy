@@ -61,7 +61,6 @@ public partial class MainWindow
     /// <summary>
     private void CompanionDisplayStateMachine_StateChanged(CompanionDisplayState state)
     {
-        _companionWindow.IsInvitationDisplayed = _companionDisplayStateMachine.IsInvitationDisplayed;
         _companionWindow.SetCompanionVisible(ShouldShowCompanion);
         if (state == CompanionDisplayState.Invitation)
         {

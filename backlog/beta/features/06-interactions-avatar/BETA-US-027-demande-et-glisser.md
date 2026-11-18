@@ -39,6 +39,8 @@ afin de conserver les deux usages.
   la fin du mode.
 - [x] Un clic sur le compagnon masque ou rouvre la même question ou invitation. La croix de la bulle masque aussi la
   question sans enregistrer « sans résultat »; quitter l’application finalise encore la question en attente.
+- [x] Le compagnon reste éveillé tant qu’une question ou une invitation est visible, même après l’animation de demande
+  et même si l’assistant est en pause.
 
 ## Checklist de réalisation et vérification
 
