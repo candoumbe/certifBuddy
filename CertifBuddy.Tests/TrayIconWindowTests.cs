@@ -89,6 +89,15 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.IsTrue(tray.Menu.Visible);
             tray.Menu.Close();
 
+            typeof(CompanionTrayIcon).GetMethod(
+                "NotifyIcon_MouseClick",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .Invoke(tray, [null, new Forms.MouseEventArgs(Forms.MouseButtons.Left, 1, 200, 200, 0)]);
+            PumpUntil(() => window.IsVisible);
+            Assert.IsFalse(tray.Menu.Visible, "Left click opens the application, not the context menu.");
+            SystemCommands.CloseWindow(window);
+            PumpUntil(() => !window.IsVisible);
+
             visibility.PerformClick();
             PumpUntil(() => !companion.IsVisible);
             Assert.AreEqual(UiText.Get("ShowCompanion", "fr"), visibility.Text);

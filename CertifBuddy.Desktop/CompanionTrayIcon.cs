@@ -98,7 +98,7 @@ internal sealed class CompanionTrayIcon : IDisposable
     {
         if (e.Button == Forms.MouseButtons.Left)
         {
-            ShowMenu(Forms.Cursor.Position);
+            Raise(ShowApplicationRequested);
         }
     }
 
