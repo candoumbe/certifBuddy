@@ -11,6 +11,33 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
+    [STATestMethod]
+    public void CompanionAndTrayMenus_StayInSync()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var previousLanguage = UiResources.CurrentLanguage;
+        UiResources.SetLanguage("fr");
+        try
+        {
+            VerifyCompanionContextMenu_ClosesOnApplicationDeactivation();
+            VerifyTrayIconBehavior();
+        }
+        finally
+        {
+            UiResources.SetLanguage(previousLanguage);
+            application.Shutdown();
+        }
+    }
+
     // WPF allows only one Application per test process; reuse the existing STA UI test host.
     private void VerifyTrayIconBehavior()
     {
@@ -45,9 +72,19 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(UiText.Get("HideCompanion", "fr"), visibility.Text);
             Assert.AreEqual(UiText.Get("ResumeAssistant", "fr"), TrayItem(tray, "Assistant").Text);
             Assert.AreEqual(UiText.Get("ShowApplication", "fr"), TrayItem(tray, "ShowApplication").Text);
+            Assert.AreEqual(UiText.Get("CompanionSettingsShortcut", "fr"), TrayItem(tray, "CompanionSettings").Text);
             Assert.AreEqual(UiText.Get("ExitApplication", "fr"), TrayItem(tray, "ExitApplication").Text);
             Assert.IsFalse(TrayItem(tray, "NextQuestionCountdown").Available);
-            Assert.IsTrue(tray.HasRightClickMenu, "Right click must expose the same controls as left click.");
+            Assert.IsTrue(tray.HasRightClickMenu, "Right click must expose the notification icon menu.");
+            Assert.AreEqual("ShowApplication", tray.Menu.Items[0].Name);
+            Assert.IsInstanceOfType<Forms.ToolStripSeparator>(tray.Menu.Items[1]);
+            Assert.AreEqual("NextQuestionCountdown", tray.Menu.Items[2].Name);
+            Assert.AreEqual("CompanionVisibility", tray.Menu.Items[3].Name);
+            Assert.AreEqual("Assistant", tray.Menu.Items[4].Name);
+            Assert.AreEqual("CompanionSettings", tray.Menu.Items[5].Name);
+            Assert.AreEqual("CompanionWandering", tray.Menu.Items[6].Name);
+            Assert.IsInstanceOfType<Forms.ToolStripSeparator>(tray.Menu.Items[7]);
+            Assert.AreEqual("ExitApplication", tray.Menu.Items[8].Name);
             tray.ShowMenu(new System.Drawing.Point(200, 200));
             Assert.IsTrue(tray.Menu.Visible);
             tray.Menu.Close();

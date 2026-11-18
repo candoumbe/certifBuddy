@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Reflection;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Threading;
@@ -18,11 +19,26 @@ public sealed partial class PackageQuestionsWindowTests
         companion.AssistantToggleRequested += () => actionCount++;
         companion.ShowApplicationRequested += () => actionCount++;
         companion.CompanionSettingsRequested += () => companionSettingsRequests++;
+        companion.ExitRequested += () => actionCount++;
         companion.WanderingToggleRequested += () => actionCount++;
         try
         {
             companion.Show();
             var menu = Control<ContextMenu>(companion, "CompanionContextMenu");
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    "ShowApplicationMenuItem",
+                    string.Empty,
+                    "NextQuestionCountdown",
+                    "HideCompanionMenuItem",
+                    "AssistantMenuItem",
+                    "CompanionSettingsMenuItem",
+                    "CompanionWanderingMenuItem",
+                    string.Empty,
+                    "ExitApplicationMenuItem"
+                },
+                menu.Items.Cast<FrameworkElement>().Select(item => item.Name).ToArray());
             menu.PlacementTarget = Control<Grid>(companion, "CompanionSurface");
             for (var opening = 0; opening < 2; opening++)
             {
@@ -48,6 +64,11 @@ public sealed partial class PackageQuestionsWindowTests
                 .RaiseEvent(new System.Windows.RoutedEventArgs(MenuItem.ClickEvent));
             Assert.AreEqual(1, companionSettingsRequests);
             Assert.AreEqual(0, actionCount);
+            Control<MenuItem>(companion, "ShowApplicationMenuItem")
+                .RaiseEvent(new System.Windows.RoutedEventArgs(MenuItem.ClickEvent));
+            Control<MenuItem>(companion, "ExitApplicationMenuItem")
+                .RaiseEvent(new System.Windows.RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.AreEqual(2, actionCount);
         }
         finally
         {

@@ -8,12 +8,13 @@ using Forms = System.Windows.Forms;
 namespace CertifBuddy.Desktop;
 
 /// <summary>Texts and availability of the notification area menu, computed by the main window.</summary>
-internal sealed record TrayMenuState(
+internal sealed record CompanionMenuState(
     string? NextQuestionCountdown,
     string CompanionVisibilityText,
     bool CanToggleCompanionVisibility,
     string AssistantText,
     string ShowApplicationText,
+    string CompanionSettingsText,
     string WanderingText,
     string ExitText);
 
@@ -32,6 +33,7 @@ internal sealed class CompanionTrayIcon : IDisposable
     private readonly Forms.ToolStripMenuItem _companionVisibilityItem;
     private readonly Forms.ToolStripMenuItem _assistantItem;
     private readonly Forms.ToolStripMenuItem _showApplicationItem;
+    private readonly Forms.ToolStripMenuItem _companionSettingsItem;
     private readonly Forms.ToolStripMenuItem _wanderingItem;
     private readonly Forms.ToolStripMenuItem _exitItem;
     private Drawing.Icon? _icon;
@@ -44,17 +46,18 @@ internal sealed class CompanionTrayIcon : IDisposable
         _companionVisibilityItem = CreateItem("CompanionVisibility", () => CompanionVisibilityToggleRequested);
         _assistantItem = CreateItem("Assistant", () => AssistantToggleRequested);
         _showApplicationItem = CreateItem("ShowApplication", () => ShowApplicationRequested);
+        _companionSettingsItem = CreateItem("CompanionSettings", () => CompanionSettingsRequested);
         _wanderingItem = CreateItem("CompanionWandering", () => WanderingToggleRequested);
         _exitItem = CreateItem("ExitApplication", () => ExitRequested);
         _menu = new Forms.ContextMenuStrip();
         _menu.Items.AddRange(
         [
-            _countdownItem,
-            _companionVisibilityItem,
-            new Forms.ToolStripSeparator(),
-            _assistantItem,
             _showApplicationItem,
             new Forms.ToolStripSeparator(),
+            _countdownItem,
+            _companionVisibilityItem,
+            _assistantItem,
+            _companionSettingsItem,
             _wanderingItem,
             new Forms.ToolStripSeparator(),
             _exitItem
@@ -80,13 +83,15 @@ internal sealed class CompanionTrayIcon : IDisposable
 
     public event Action? ShowApplicationRequested;
 
+    public event Action? CompanionSettingsRequested;
+
     public event Action? WanderingToggleRequested;
 
     public event Action? ExitRequested;
 
     internal Forms.ContextMenuStrip Menu => _menu;
 
-    /// <summary>Gets whether right click exposes the same menu as left click.</summary>
+    /// <summary>Gets whether right click exposes the notification icon menu.</summary>
     internal bool HasRightClickMenu => ReferenceEquals(_notifyIcon.ContextMenuStrip, _menu);
 
     private void NotifyIcon_MouseClick(object? sender, Forms.MouseEventArgs e)
@@ -110,7 +115,7 @@ internal sealed class CompanionTrayIcon : IDisposable
         _menu.Show(screenPosition, Forms.ToolStripDropDownDirection.AboveLeft);
     }
 
-    public void Update(TrayMenuState state)
+    public void Update(CompanionMenuState state)
     {
         if (_isDisposed)
         {
@@ -123,6 +128,7 @@ internal sealed class CompanionTrayIcon : IDisposable
         _companionVisibilityItem.Enabled = state.CanToggleCompanionVisibility;
         _assistantItem.Text = state.AssistantText;
         _showApplicationItem.Text = state.ShowApplicationText;
+        _companionSettingsItem.Text = state.CompanionSettingsText;
         _wanderingItem.Text = state.WanderingText;
         _exitItem.Text = state.ExitText;
     }

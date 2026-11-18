@@ -17,6 +17,7 @@ public partial class MainWindow
         _trayIcon.CompanionVisibilityToggleRequested += ToggleCompanionVisibility;
         _trayIcon.AssistantToggleRequested += CompanionWindow_AssistantToggleRequested;
         _trayIcon.ShowApplicationRequested += CompanionWindow_ShowApplicationRequested;
+        _trayIcon.CompanionSettingsRequested += CompanionWindow_CompanionSettingsRequested;
         _trayIcon.WanderingToggleRequested += ToggleCompanionWandering;
         _trayIcon.ExitRequested += ExitApplication;
         RefreshTrayMenu();
@@ -44,13 +45,16 @@ public partial class MainWindow
 
     private void RefreshTrayMenu()
     {
-        _trayIcon?.Update(new TrayMenuState(
+        var state = new CompanionMenuState(
             _nextQuestionCountdown,
             Text(_companionDisplayStateMachine.IsHidden ? "ShowCompanion" : "HideCompanion"),
             CanToggleCompanionVisibility,
             Text(_assistantSession.IsActive ? "PauseAssistant" : "ResumeAssistant"),
             Text("ShowApplication"),
+            Text("CompanionSettingsShortcut"),
             Text(_companionWanderingEnabled ? "DisableCompanionWandering" : "EnableCompanionWandering"),
-            Text("ExitApplication")));
+            Text("ExitApplication"));
+        _trayIcon?.Update(state);
+        _companionWindow.UpdateContextMenu(state);
     }
 }

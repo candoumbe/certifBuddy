@@ -32,25 +32,29 @@
           LostMouseCapture="CompanionSurface_LostMouseCapture">
         <Grid.ContextMenu>
             <ContextMenu x:Name="CompanionContextMenu">
+                <MenuItem x:Name="ShowApplicationMenuItem"
+                          Header="{DynamicResource ShowApplication}"
+                          Click="ShowApplicationMenuItem_Click" />
+                <Separator />
                 <MenuItem x:Name="NextQuestionCountdown"
                           IsEnabled="False"
                           Visibility="Collapsed" />
                 <MenuItem x:Name="HideCompanionMenuItem"
                           Header="{DynamicResource HideCompanion}"
                           Click="HideCompanionMenuItem_Click" />
-                <Separator />
                 <MenuItem x:Name="AssistantMenuItem"
                           Header="{DynamicResource StartAssistant}"
                           Click="AssistantMenuItem_Click" />
-                <MenuItem Header="{DynamicResource ShowApplication}"
-                          Click="ShowApplicationMenuItem_Click" />
                 <MenuItem x:Name="CompanionSettingsMenuItem"
                           Header="{DynamicResource CompanionSettingsShortcut}"
                           Click="CompanionSettingsMenuItem_Click" />
-                <Separator />
                 <MenuItem x:Name="CompanionWanderingMenuItem"
                           Header="{DynamicResource EnableCompanionWandering}"
                           Click="CompanionWanderingMenuItem_Click" />
+                <Separator />
+                <MenuItem x:Name="ExitApplicationMenuItem"
+                          Header="{DynamicResource ExitApplication}"
+                          Click="ExitApplicationMenuItem_Click" />
             </ContextMenu>
         </Grid.ContextMenu>
         <controls:PixelArtCharacterControl x:Name="Character"

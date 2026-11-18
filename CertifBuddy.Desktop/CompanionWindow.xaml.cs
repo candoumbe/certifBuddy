@@ -68,6 +68,8 @@ public partial class CompanionWindow : Window
 
     public event Action? CompanionSettingsRequested;
 
+    public event Action? ExitRequested;
+
     /// <summary>Raised when the user asks, from the context menu, to start or stop walking.</summary>
     public event Action? WanderingToggleRequested;
 
@@ -150,6 +152,18 @@ public partial class CompanionWindow : Window
     {
         NextQuestionCountdown.Header = text ?? string.Empty;
         NextQuestionCountdown.Visibility = text is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    internal void UpdateContextMenu(CompanionMenuState state)
+    {
+        SetNextQuestionCountdown(state.NextQuestionCountdown);
+        HideCompanionMenuItem.Header = state.CompanionVisibilityText;
+        HideCompanionMenuItem.IsEnabled = state.CanToggleCompanionVisibility;
+        AssistantMenuItem.Header = state.AssistantText;
+        ShowApplicationMenuItem.Header = state.ShowApplicationText;
+        CompanionSettingsMenuItem.Header = state.CompanionSettingsText;
+        CompanionWanderingMenuItem.Header = state.WanderingText;
+        ExitApplicationMenuItem.Header = state.ExitText;
     }
 
     /// <summary>Gets whether the companion is currently moving on its own.</summary>
@@ -270,7 +284,6 @@ public partial class CompanionWindow : Window
             System.Diagnostics.Trace.TraceWarning("Could not bring the companion context menu owner to the foreground.");
         }
 
-        HideCompanionMenuItem.IsEnabled = IsVisible;
         AssistantMenuItem.Header = FindResource(
             _isAssistantActive ? "PauseAssistant" : "ResumeAssistant");
         CompanionWanderingMenuItem.Header = FindResource(
@@ -288,6 +301,9 @@ public partial class CompanionWindow : Window
 
     private void CompanionSettingsMenuItem_Click(object sender, RoutedEventArgs e) =>
         CompanionSettingsRequested?.Invoke();
+
+    private void ExitApplicationMenuItem_Click(object sender, RoutedEventArgs e) =>
+        ExitRequested?.Invoke();
 
     private void CompanionWanderingMenuItem_Click(object sender, RoutedEventArgs e) =>
         WanderingToggleRequested?.Invoke();
