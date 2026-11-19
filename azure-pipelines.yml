@@ -119,12 +119,13 @@ stages:
                               "/p:PublishDir=$env:PUBLISH_DIRECTORY\" `
                               "/p:ManifestCertificateThumbprint=$($certificate[0].Thumbprint)"
                           if ($LASTEXITCODE -ne 0) { throw 'ClickOnce publication failed.' }
-                          $sourcePackages = @(Get-ChildItem -LiteralPath (Join-Path $env:BUILD_SOURCESDIRECTORY 'assets\default-packages') -Filter '*.json' -File)
-                          $publishedPackageDirectories = @(Get-ChildItem -LiteralPath $env:PUBLISH_DIRECTORY -Directory -Recurse -Filter 'DefaultPackages')
+                          $sourcePackages = @(Get-ChildItem -LiteralPath (Join-Path $env:BUILD_SOURCESDIRECTORY                           'assets\default-packages') -Filter '*.bdeck' -File)
+                                                    # Only the versioned payload under "Application Files" counts; the publish root also holds a loose copy.
+                                                    $publishedPackageDirectories = @(Get-ChildItem -LiteralPath (Join-Path $env:PUBLISH_DIRECTORY 'Application Files') -Directory -Recurse -Filter 'DefaultPackages')
                           if ($sourcePackages.Count -eq 0 -or $publishedPackageDirectories.Count -ne 1) {
                               throw 'The ClickOnce publication is missing its bundled default packages.'
                           }
-                          $publishedPackages = @(Get-ChildItem -LiteralPath $publishedPackageDirectories[0].FullName -Filter '*.json.deploy' -File)
+                                                    $publishedPackages = @(Get-ChildItem -LiteralPath $publishedPackageDirectories[0].FullName -Filter '*.bdeck.deploy' -File)
                           if ($publishedPackages.Count -ne $sourcePackages.Count) {
                               throw "Expected $($sourcePackages.Count) bundled packages, found $($publishedPackages.Count) in the ClickOnce publication."
                           }
