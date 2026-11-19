@@ -22,7 +22,8 @@ function Invoke-Storage {
 
 function Read-Manifest {
     param([string] $Content)
-    $xml = [xml]$Content
+    # Blob content may start with a UTF-8 BOM, which [xml] rejects.
+    $xml = [xml]($Content.TrimStart([char]0xFEFF))
     $identity = $xml.SelectSingleNode("/*[local-name()='assembly']/*[local-name()='assemblyIdentity']")
     $deployment = $xml.SelectSingleNode("/*[local-name()='assembly']/*[local-name()='deployment']")
     if ($null -eq $identity -or $null -eq $deployment) { throw 'Invalid ClickOnce deployment manifest.' }

@@ -100,7 +100,8 @@ try {
             FailAt = $case['FailAt']
         }
         if ($case['BinaryContent']) {
-            $global:ClickOnceTestState.PublicManifest = [Text.Encoding]::UTF8.GetBytes($global:ClickOnceTestState.PublicManifest)
+            $global:ClickOnceTestState.PublicManifest = [byte[]]([Text.Encoding]::UTF8.GetPreamble() +
+                [Text.Encoding]::UTF8.GetBytes($global:ClickOnceTestState.PublicManifest))
         }
         $failure = $null
         try {
