@@ -83,8 +83,9 @@ try {
         throw 'The release version must be strictly higher than the deployed version.'
     }
     $prefix = "Application Files/$versionFolder/"
-    $existing = Invoke-Storage -Arguments @('list', '--prefix', $prefix, '--num-results', '1', '--query', 'length(@)', '--output', 'tsv')
-    if ([int]$existing -ne 0) { throw 'This version folder already exists. Publish a new, unused version.' }
+    $existing = Invoke-Storage -Arguments @('list', '--prefix', $prefix, '--num-results', '1', '--query', '[].name', '--output', 'tsv')
+    # Avoid parentheses in --query: az.cmd is a batch file and mis-parses them.
+    if (-not [string]::IsNullOrWhiteSpace((@($existing) -join ''))) { throw 'This version folder already exists. Publish a new, unused version.' }
 
     $null = & az storage blob upload-batch --account-name $StorageAccount --destination $Container `
         --destination-path "Application Files/$versionFolder" --source $versionPath `
