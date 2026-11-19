@@ -14,12 +14,13 @@ using CertifBuddy.Desktop;
 namespace CertifBuddy.Tests;
 
 [TestClass]
+[DoNotParallelize]
 public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
 {
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void MainWindow_InitialSizeFitsAvailableScreen()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -65,14 +66,13 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         finally
         {
             window?.Close();
-            application.Shutdown();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void ManageQuestionsAndReviewPrompt_SelectionPersistsAndShowsPackageOrigin()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -218,13 +218,10 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             }
             finally
             {
-                if (imageOnlyPrompt.IsVisible)
-                {
-                    imageOnlyPrompt.Close();
-                }
-                multiPackagePrompt.Close();
-                singlePackagePrompt.Close();
-                seriesPrompt.Close();
+                imageOnlyPrompt.CloseIfOpen();
+                multiPackagePrompt.CloseIfOpen();
+                singlePackagePrompt.CloseIfOpen();
+                seriesPrompt.CloseIfOpen();
             }
 
             VerifyReviewLevelPreviews(first.Package.Id);
@@ -270,8 +267,8 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 RowControl<TextBlock>(packages, selectedIndex, "PackageLastModifiedText").Text);
             var export = RowControl<Button>(packages, selectedIndex, "ExportPackageButton");
             Assert.IsTrue(export.IsEnabled);
-            Assert.AreEqual("Exporter le paquet JSON", export.ToolTip);
-            Assert.AreEqual("Exporter le paquet JSON",
+            Assert.AreEqual("Exporter le deck .bdeck", export.ToolTip);
+            Assert.AreEqual("Exporter le deck .bdeck",
                 System.Windows.Automation.AutomationProperties.GetName(export));
             var actions = RowControl<StackPanel>(packages, selectedIndex, "PackageRowActions");
             CollectionAssert.AreEqual(
@@ -455,14 +452,13 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         finally
         {
             main?.Close();
-            application.Shutdown();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void ImageEnlargement_DisplaysEntireImageAndClosesFromButton()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -539,17 +535,14 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         }
         finally
         {
-            if (prompt.IsVisible)
-            {
-                prompt.Close();
-            }
+            prompt.CloseIfOpen();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void PackageQuestionsWindow_ShowsLanguageAtPackageLevelInsteadOfOnEachCard()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -601,14 +594,13 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         finally
         {
             UiResources.SetLanguage(previousLanguage);
-            application.Shutdown();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void PackageQuestionsWindow_Search_FiltersCardContentAndHandlesNoMatches()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -661,7 +653,6 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         {
             window?.Close();
             UiResources.SetLanguage(previousLanguage);
-            application.Shutdown();
         }
     }
 
@@ -839,7 +830,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                     }
                     finally
                     {
-                        prompt.Close();
+                        prompt.CloseIfOpen();
                     }
                 }
             }
@@ -896,7 +887,7 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
         }
         finally
         {
-            prompt.Close();
+            prompt.CloseIfOpen();
             companion.CloseForShutdown();
         }
     }

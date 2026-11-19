@@ -42,7 +42,7 @@ public partial class MainWindow : Window
         bool createTrayIcon = false,
         Action<Uri>? openExternalLink = null)
     {
-        _openExternalLink = openExternalLink ?? OpenExternalLink;
+        _openExternalLink = openExternalLink ?? ExternalBrowser.Open;
         _detectTeamsMeeting = detectTeamsMeeting ?? throw new ArgumentNullException(nameof(detectTeamsMeeting));
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));

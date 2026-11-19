@@ -43,6 +43,18 @@ public sealed class LinkifiedTextBlockTests
             string.Concat(textBlock.Inlines.Select(GetInlineText)));
     }
 
+    [TestMethod]
+    [DataRow("certifbuddy-test://example.invalid", UriKind.Absolute, DisplayName = "Unsupported absolute link")]
+    [DataRow("certifbuddy-test-relative", UriKind.Relative, DisplayName = "Relative link")]
+    public void ExternalBrowser_OpenRejectsNonWebUris(string link, UriKind kind)
+    {
+        var uri = new Uri(link, kind);
+
+        var error = Assert.ThrowsExactly<ArgumentException>(() => ExternalBrowser.Open(uri));
+
+        Assert.AreEqual("uri", error.ParamName);
+    }
+
     private static string GetInlineText(Inline inline) =>
         inline switch
         {

@@ -13,10 +13,10 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void CardContent_CheckboxCorrectionDistinguishesCorrectMissedIncorrectAndNeutralChoices()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -37,57 +37,50 @@ public sealed partial class PackageQuestionsWindowTests
         };
         var content = new DeckCardV2("CHECKBOX-CORRECTION", null, "Select the correct answers", "Explanation",
             cases.Select(item => new DeckCheckboxV2(item.Id, item.Id, item.Expected)).ToArray(), []);
-        try
+        var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+        var panel = (StackPanel)view.FindName("DeckQuestionPanel");
+        var choices = panel.Children.OfType<Border>()
+            .Where(surface => surface.Child is StackPanel)
+            .Select(surface =>
+            {
+                var children = ((StackPanel)surface.Child).Children;
+                return (Surface: surface, Selector: children.OfType<CheckBox>().Single(),
+                    Status: children.OfType<TextBlock>().Single());
+            }).ToArray();
+        Assert.HasCount(cases.Length, choices);
+        for (var index = 0; index < cases.Length; index++)
         {
-            var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
-            var panel = (StackPanel)view.FindName("DeckQuestionPanel");
-            var choices = panel.Children.OfType<Border>()
-                .Where(surface => surface.Child is StackPanel)
-                .Select(surface =>
-                {
-                    var children = ((StackPanel)surface.Child).Children;
-                    return (Surface: surface, Selector: children.OfType<CheckBox>().Single(),
-                        Status: children.OfType<TextBlock>().Single());
-                }).ToArray();
-            Assert.HasCount(cases.Length, choices);
-            for (var index = 0; index < cases.Length; index++)
-            {
-                choices[index].Selector.IsChecked = cases[index].Selected;
-                Assert.AreEqual(Visibility.Collapsed, choices[index].Status.Visibility);
-            }
-
-            view.ShowAnswer = true;
-            for (var index = 0; index < cases.Length; index++)
-            {
-                var expected = cases[index];
-                var choice = choices[index];
-                Assert.AreSame(view.FindResource(expected.Style), choice.Surface.Style, expected.Id);
-                Assert.AreEqual(expected.Selected, choice.Selector.IsChecked, expected.Id);
-                Assert.IsFalse(choice.Selector.IsHitTestVisible, expected.Id);
-                Assert.IsFalse(choice.Selector.Focusable, expected.Id);
-                if (expected.Status is { } key)
-                {
-                    Assert.AreEqual(Visibility.Visible, choice.Status.Visibility, expected.Id);
-                    Assert.AreEqual(UiText.Get(key, UiResources.CurrentLanguage), choice.Status.Text, expected.Id);
-                    Assert.AreEqual(choice.Status.Text, AutomationProperties.GetHelpText(choice.Status), expected.Id);
-                }
-                else
-                {
-                    Assert.AreEqual(Visibility.Collapsed, choice.Status.Visibility, expected.Id);
-                    Assert.AreEqual(string.Empty, choice.Status.Text, expected.Id);
-                }
-            }
+            choices[index].Selector.IsChecked = cases[index].Selected;
+            Assert.AreEqual(Visibility.Collapsed, choices[index].Status.Visibility);
         }
-        finally
+
+        view.ShowAnswer = true;
+        for (var index = 0; index < cases.Length; index++)
         {
-            application.Shutdown();
+            var expected = cases[index];
+            var choice = choices[index];
+            Assert.AreSame(view.FindResource(expected.Style), choice.Surface.Style, expected.Id);
+            Assert.AreEqual(expected.Selected, choice.Selector.IsChecked, expected.Id);
+            Assert.IsFalse(choice.Selector.IsHitTestVisible, expected.Id);
+            Assert.IsFalse(choice.Selector.Focusable, expected.Id);
+            if (expected.Status is { } key)
+            {
+                Assert.AreEqual(Visibility.Visible, choice.Status.Visibility, expected.Id);
+                Assert.AreEqual(UiText.Get(key, UiResources.CurrentLanguage), choice.Status.Text, expected.Id);
+                Assert.AreEqual(choice.Status.Text, AutomationProperties.GetHelpText(choice.Status), expected.Id);
+            }
+            else
+            {
+                Assert.AreEqual(Visibility.Collapsed, choice.Status.Visibility, expected.Id);
+                Assert.AreEqual(string.Empty, choice.Status.Text, expected.Id);
+            }
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void CardContent_SeparatesUnreferencedElementsOnlyAfterVisibleContent()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -118,93 +111,86 @@ public sealed partial class PackageQuestionsWindowTests
             ("Question", [image, otherImage], 2),
             ("Question", [new DeckImageV2("IMAGE", DeckSection.Answer, "a.png", null, CardImageTestData.Png)], 0)
         };
-        try
+        foreach (var (text, elements, expectedGaps) in cases)
         {
-            foreach (var (text, elements, expectedGaps) in cases)
+            var content = new DeckCardV2("SPACING", null, text, "Answer", elements, []);
+            var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+            var panel = (StackPanel)view.FindName("DeckQuestionPanel");
+            var gaps = panel.Children.OfType<Border>().Where(border => border.Child is null).ToArray();
+            Assert.HasCount(expectedGaps, gaps, text ?? "(no text)");
+            foreach (var gap in gaps)
             {
-                var content = new DeckCardV2("SPACING", null, text, "Answer", elements, []);
-                var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
-                var panel = (StackPanel)view.FindName("DeckQuestionPanel");
-                var gaps = panel.Children.OfType<Border>().Where(border => border.Child is null).ToArray();
-                Assert.HasCount(expectedGaps, gaps, text ?? "(no text)");
-                foreach (var gap in gaps)
-                {
-                    Assert.AreEqual(6, gap.Height);
-                    Assert.IsGreaterThan(0, panel.Children.IndexOf(gap));
-                    Assert.IsLessThan(panel.Children.Count - 1, panel.Children.IndexOf(gap));
-                }
+                Assert.AreEqual(6, gap.Height);
+                Assert.IsGreaterThan(0, panel.Children.IndexOf(gap));
+                Assert.IsLessThan(panel.Children.Count - 1, panel.Children.IndexOf(gap));
             }
+        }
 
-            foreach (var elements in new DeckElementV2[][]
+        foreach (var elements in new DeckElementV2[][]
+        {
+            [first, second],
+            [image, first, second],
+            [first, second, image],
+            [first, image, second],
+            [image, otherImage]
+        })
+        {
+            var content = new DeckCardV2("SPACING", null, "First\nSecond\n\nThird", "Answer", elements, []);
+            var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+            var panel = (StackPanel)view.FindName("DeckQuestionPanel");
+            var window = new Window { Content = view, Width = 650, SizeToContent = SizeToContent.Height };
+            try
             {
-                [first, second],
-                [image, first, second],
-                [first, second, image],
-                [first, image, second],
-                [image, otherImage]
-            })
-            {
-                var content = new DeckCardV2("SPACING", null, "First\nSecond\n\nThird", "Answer", elements, []);
-                var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
-                var panel = (StackPanel)view.FindName("DeckQuestionPanel");
-                var window = new Window { Content = view, Width = 650, SizeToContent = SizeToContent.Height };
-                try
+                window.Show();
+                foreach (var revealed in new[] { false, true })
                 {
-                    window.Show();
-                    foreach (var revealed in new[] { false, true })
+                    view.ShowAnswer = revealed;
+                    window.UpdateLayout();
+                    var lines = panel.Children.OfType<TextBlock>().ToArray();
+                    var lineGap = Gap(lines[0], lines[1]);
+                    var paragraphGap = Gap(lines[1], lines[2]);
+                    var visuals = panel.Children.OfType<FrameworkElement>()
+                        .Where(child => child is not TextBlock and not Border { Child: null }).ToArray();
+                    Assert.HasCount(elements.Length, visuals);
+                    for (var index = 0; index < visuals.Length; index++)
                     {
-                        view.ShowAnswer = revealed;
-                        window.UpdateLayout();
-                        var lines = panel.Children.OfType<TextBlock>().ToArray();
-                        var lineGap = Gap(lines[0], lines[1]);
-                        var paragraphGap = Gap(lines[1], lines[2]);
-                        var visuals = panel.Children.OfType<FrameworkElement>()
-                            .Where(child => child is not TextBlock and not Border { Child: null }).ToArray();
-                        Assert.HasCount(elements.Length, visuals);
-                        for (var index = 0; index < visuals.Length; index++)
+                        var consecutiveCheckboxes = index > 0
+                            && elements[index - 1] is DeckCheckboxV2 && elements[index] is DeckCheckboxV2;
+                        var previous = index == 0 ? lines[2] : visuals[index - 1];
+                        var actualGap = Gap(previous, visuals[index]);
+                        if (revealed && consecutiveCheckboxes)
                         {
-                            var consecutiveCheckboxes = index > 0
-                                && elements[index - 1] is DeckCheckboxV2 && elements[index] is DeckCheckboxV2;
-                            var previous = index == 0 ? lines[2] : visuals[index - 1];
-                            var actualGap = Gap(previous, visuals[index]);
-                            if (revealed && consecutiveCheckboxes)
+                            Assert.IsGreaterThan(lineGap, actualGap,
+                                "Correction feedback keeps extra breathing room between checkbox rows.");
+                        }
+                        else
+                        {
+                            Assert.AreEqual(consecutiveCheckboxes ? lineGap : paragraphGap, actualGap, 0.01,
+                                $"Spacing before {elements[index].Id}, revealed {revealed}.");
+                            if (consecutiveCheckboxes)
                             {
-                                Assert.IsGreaterThan(lineGap, actualGap,
-                                    "Correction feedback keeps extra breathing room between checkbox rows.");
-                            }
-                            else
-                            {
-                                Assert.AreEqual(consecutiveCheckboxes ? lineGap : paragraphGap, actualGap, 0.01,
-                                    $"Spacing before {elements[index].Id}, revealed {revealed}.");
-                                if (consecutiveCheckboxes)
-                                {
-                                    Assert.AreEqual(lines[0].ActualHeight, previous.ActualHeight, 0.01,
-                                        "Checkbox rows follow the same line rhythm as text.");
-                                }
+                                Assert.AreEqual(lines[0].ActualHeight, previous.ActualHeight, 0.01,
+                                    "Checkbox rows follow the same line rhythm as text.");
                             }
                         }
                     }
                 }
-                finally
-                {
-                    window.Close();
-                }
-
-                double Gap(FrameworkElement before, FrameworkElement after) =>
-                    after.TranslatePoint(new Point(), view).Y
-                    - before.TranslatePoint(new Point(), view).Y - before.ActualHeight;
             }
-        }
-        finally
-        {
-            application.Shutdown();
+            finally
+            {
+                window.Close();
+            }
+
+            double Gap(FrameworkElement before, FrameworkElement after) =>
+                after.TranslatePoint(new Point(), view).Y
+                - before.TranslatePoint(new Point(), view).Y - before.ActualHeight;
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void CardContent_UsesCompactControlsPlaceholderAndNeutralInstructionAndAnswerSurfaces()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -319,14 +305,13 @@ public sealed partial class PackageQuestionsWindowTests
         {
             UiResources.SetLanguage(previousLanguage);
             MagellanTheme.SetPreference(previousTheme);
-            application.Shutdown();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void ReviewPrompt_DeckUrlsAreClickableExceptInsideCodeAndPreserveFormatting()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -381,15 +366,14 @@ public sealed partial class PackageQuestionsWindowTests
         }
         finally
         {
-            prompt.Close();
-            application.Shutdown();
+            prompt.CloseIfOpen();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void ReviewPrompt_ReplacingInlineRadioCardsKeepsOptionsVisibleAndResetsSelections()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -453,15 +437,14 @@ public sealed partial class PackageQuestionsWindowTests
         }
         finally
         {
-            prompt.Close();
-            application.Shutdown();
+            prompt.CloseIfOpen();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void RadioLayout_WrapsInlineOptionsAndPreservesSelectionCorrectionAndKeyboardAccess()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -471,83 +454,76 @@ public sealed partial class PackageQuestionsWindowTests
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
         });
         MagellanTheme.SetPreference(ThemePreference.Light);
-        try
+        foreach (var referenced in new[] { false, true })
         {
-            foreach (var referenced in new[] { false, true })
+            var radio = new DeckChoiceControlV2("INLINE", DeckElementKind.Radio, "Inline",
+                [new DeckOptionV2("A", "First option"), new DeckOptionV2("B", "Second option")],
+                "A", DeckRadioLayout.Inline);
+            var content = new DeckCardV2("CARD", null, referenced ? "{{INLINE}}" : "Q", "A",
+                [radio, radio with { Id = "STACKED", Label = "Stacked", Layout = DeckRadioLayout.Stacked }], []);
+            var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+            var window = new Window { Content = view, Width = 650, Height = 500 };
+            try
             {
-                var radio = new DeckChoiceControlV2("INLINE", DeckElementKind.Radio, "Inline",
-                    [new DeckOptionV2("A", "First option"), new DeckOptionV2("B", "Second option")],
-                    "A", DeckRadioLayout.Inline);
-                var content = new DeckCardV2("CARD", null, referenced ? "{{INLINE}}" : "Q", "A",
-                    [radio, radio with { Id = "STACKED", Label = "Stacked", Layout = DeckRadioLayout.Stacked }], []);
-                var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
-                var window = new Window { Content = view, Width = 650, Height = 500 };
-                try
-                {
-                    window.Show();
-                    window.UpdateLayout();
-                    var question = (StackPanel)view.FindName("DeckQuestionPanel");
-                    var group = referenced
-                        ? (StackPanel)question.Children.OfType<TextBlock>().Single().Inlines
-                            .OfType<InlineUIContainer>().Single().Child
-                        : question.Children.OfType<StackPanel>().First();
-                    var wrap = group.Children.OfType<WrapPanel>().Single();
-                    var surfaces = wrap.Children.Cast<Border>().ToArray();
-                    var selectors = surfaces.Select(surface => ((StackPanel)surface.Child)
-                        .Children.OfType<RadioButton>().Single()).ToArray();
-                    Point Position(Border surface) => surface.TranslatePoint(new Point(), wrap);
-                    Assert.AreEqual(Position(surfaces[0]).Y, Position(surfaces[1]).Y, 0.1);
-                    Assert.IsGreaterThan(Position(surfaces[0]).X, Position(surfaces[1]).X);
-                    Assert.AreEqual("First option", AutomationProperties.GetName(selectors[0]));
-                    Assert.AreEqual("Second option", AutomationProperties.GetName(selectors[1]));
-                    Assert.IsTrue(selectors.All(selector => selector.Focusable && selector.IsTabStop));
-                    Assert.IsTrue(selectors[0].Focus());
-                    Assert.IsTrue(selectors[0].MoveFocus(new TraversalRequest(FocusNavigationDirection.Next)));
-                    Assert.IsTrue(selectors[1].IsKeyboardFocused);
-                    Assert.IsTrue(selectors.All(selector => selector.IsChecked != true));
-                    selectors[0].IsChecked = true;
-                    selectors[1].IsChecked = true;
-                    Assert.IsFalse(selectors[0].IsChecked);
+                window.Show();
+                window.UpdateLayout();
+                var question = (StackPanel)view.FindName("DeckQuestionPanel");
+                var group = referenced
+                    ? (StackPanel)question.Children.OfType<TextBlock>().Single().Inlines
+                        .OfType<InlineUIContainer>().Single().Child
+                    : question.Children.OfType<StackPanel>().First();
+                var wrap = group.Children.OfType<WrapPanel>().Single();
+                var surfaces = wrap.Children.Cast<Border>().ToArray();
+                var selectors = surfaces.Select(surface => ((StackPanel)surface.Child)
+                    .Children.OfType<RadioButton>().Single()).ToArray();
+                Point Position(Border surface) => surface.TranslatePoint(new Point(), wrap);
+                Assert.AreEqual(Position(surfaces[0]).Y, Position(surfaces[1]).Y, 0.1);
+                Assert.IsGreaterThan(Position(surfaces[0]).X, Position(surfaces[1]).X);
+                Assert.AreEqual("First option", AutomationProperties.GetName(selectors[0]));
+                Assert.AreEqual("Second option", AutomationProperties.GetName(selectors[1]));
+                Assert.IsTrue(selectors.All(selector => selector.Focusable && selector.IsTabStop));
+                Assert.IsTrue(selectors[0].Focus());
+                Assert.IsTrue(selectors[0].MoveFocus(new TraversalRequest(FocusNavigationDirection.Next)));
+                Assert.IsTrue(selectors[1].IsKeyboardFocused);
+                Assert.IsTrue(selectors.All(selector => selector.IsChecked != true));
+                selectors[0].IsChecked = true;
+                selectors[1].IsChecked = true;
+                Assert.IsFalse(selectors[0].IsChecked);
 
-                    var stacked = question.Children.OfType<StackPanel>().Last();
-                    Assert.IsFalse(stacked.Children.OfType<WrapPanel>().Any());
-                    var stackedSurfaces = stacked.Children.OfType<Border>().ToArray();
-                    var stackedSelector = ((StackPanel)stackedSurfaces[0].Child).Children.OfType<RadioButton>().Single();
-                    stackedSelector.IsChecked = true;
-                    Assert.IsTrue(selectors[1].IsChecked, "Other groups must remain independent.");
-                    Assert.IsGreaterThan(stackedSurfaces[0].TranslatePoint(new Point(), stacked).Y,
-                        stackedSurfaces[1].TranslatePoint(new Point(), stacked).Y);
+                var stacked = question.Children.OfType<StackPanel>().Last();
+                Assert.IsFalse(stacked.Children.OfType<WrapPanel>().Any());
+                var stackedSurfaces = stacked.Children.OfType<Border>().ToArray();
+                var stackedSelector = ((StackPanel)stackedSurfaces[0].Child).Children.OfType<RadioButton>().Single();
+                stackedSelector.IsChecked = true;
+                Assert.IsTrue(selectors[1].IsChecked, "Other groups must remain independent.");
+                Assert.IsGreaterThan(stackedSurfaces[0].TranslatePoint(new Point(), stacked).Y,
+                    stackedSurfaces[1].TranslatePoint(new Point(), stacked).Y);
 
-                    window.Width = 180;
-                    window.UpdateLayout();
-                    Assert.IsGreaterThan(Position(surfaces[0]).Y, Position(surfaces[1]).Y,
-                        "Inline options must wrap at the available width, including inside a reference.");
-                    window.Width = 650;
-                    window.UpdateLayout();
-                    Assert.AreEqual(Position(surfaces[0]).Y, Position(surfaces[1]).Y, 0.1);
-                    view.ShowAnswer = true;
-                    Assert.IsTrue(selectors.All(selector => !selector.IsHitTestVisible && !selector.Focusable));
-                    Assert.AreEqual(UiText.Get("DeckCorrectAnswerMissed", UiResources.CurrentLanguage),
-                        ((StackPanel)surfaces[0].Child).Children.OfType<TextBlock>().Single().Text);
-                    Assert.AreEqual(UiText.Get("DeckIncorrectAnswer", UiResources.CurrentLanguage),
-                        ((StackPanel)surfaces[1].Child).Children.OfType<TextBlock>().Single().Text);
-                }
-                finally
-                {
-                    window.Close();
-                }
+                window.Width = 180;
+                window.UpdateLayout();
+                Assert.IsGreaterThan(Position(surfaces[0]).Y, Position(surfaces[1]).Y,
+                    "Inline options must wrap at the available width, including inside a reference.");
+                window.Width = 650;
+                window.UpdateLayout();
+                Assert.AreEqual(Position(surfaces[0]).Y, Position(surfaces[1]).Y, 0.1);
+                view.ShowAnswer = true;
+                Assert.IsTrue(selectors.All(selector => !selector.IsHitTestVisible && !selector.Focusable));
+                Assert.AreEqual(UiText.Get("DeckCorrectAnswerMissed", UiResources.CurrentLanguage),
+                    ((StackPanel)surfaces[0].Child).Children.OfType<TextBlock>().Single().Text);
+                Assert.AreEqual(UiText.Get("DeckIncorrectAnswer", UiResources.CurrentLanguage),
+                    ((StackPanel)surfaces[1].Child).Children.OfType<TextBlock>().Single().Text);
             }
-        }
-        finally
-        {
-            application.Shutdown();
+            finally
+            {
+                window.Close();
+            }
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void PackageQuestions_UsesBubbleRenderingWithoutRecordingReviews()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -586,56 +562,49 @@ public sealed partial class PackageQuestionsWindowTests
                 ImageData = CardImageTestData.Png,
                 AnswerImageData = CardImageTestData.Png
             }], legacy.Package.CreatedAt);
-        try
+        foreach (var package in Store.GetPackages())
         {
-            foreach (var package in Store.GetPackages())
+            var window = new PackageQuestionsWindow(Store, package, "fr");
+            try
             {
-                var window = new PackageQuestionsWindow(Store, package, "fr");
-                try
+                window.Show();
+                window.UpdateLayout();
+                var list = Control<ListBox>(window, "PackageCardsList");
+                var cards = Store.GetCards(package.Id);
+                for (var index = 0; index < cards.Count; index++)
                 {
-                    window.Show();
+                    list.ScrollIntoView(list.Items[index]);
                     window.UpdateLayout();
-                    var list = Control<ListBox>(window, "PackageCardsList");
-                    var cards = Store.GetCards(package.Id);
-                    for (var index = 0; index < cards.Count; index++)
+                    var managerView = RowControl<CardContentView>(list, index, "CardContent");
+                    var reviewState = Store.GetReviewState(cards[index].Id);
+                    var prompt = new ReviewPromptWindow(cards[index], Store);
+                    try
                     {
-                        list.ScrollIntoView(list.Items[index]);
-                        window.UpdateLayout();
-                        var managerView = RowControl<CardContentView>(list, index, "CardContent");
-                        var reviewState = Store.GetReviewState(cards[index].Id);
-                        var prompt = new ReviewPromptWindow(cards[index], Store);
-                        try
-                        {
-                            var bubbleView = Control<CardContentView>(prompt, "CardContent");
-                            Assert.AreEqual(Visibility.Collapsed,
-                                ((Border)bubbleView.FindName("AnswerPanel")).Visibility);
-                            Control<Button>(prompt, "RevealAnswerButton")
-                                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                            CollectionAssert.AreEqual(CardVisuals(bubbleView).ToArray(),
-                                CardVisuals(managerView).ToArray(), cards[index].Uid);
-                            managerView.Card = null;
-                            managerView.Card = cards[index];
-                            CollectionAssert.AreEqual(CardVisuals(bubbleView).ToArray(),
-                                CardVisuals(managerView).ToArray(), "Rebinding a recycled view must restore its content.");
-                            Assert.AreEqual(reviewState, Store.GetReviewState(cards[index].Id));
-                        }
-                        finally
-                        {
-                            prompt.Close();
-                        }
+                        var bubbleView = Control<CardContentView>(prompt, "CardContent");
+                        Assert.AreEqual(Visibility.Collapsed,
+                            ((Border)bubbleView.FindName("AnswerPanel")).Visibility);
+                        Control<Button>(prompt, "RevealAnswerButton")
+                            .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        CollectionAssert.AreEqual(CardVisuals(bubbleView).ToArray(),
+                            CardVisuals(managerView).ToArray(), cards[index].Uid);
+                        managerView.Card = null;
+                        managerView.Card = cards[index];
+                        CollectionAssert.AreEqual(CardVisuals(bubbleView).ToArray(),
+                            CardVisuals(managerView).ToArray(), "Rebinding a recycled view must restore its content.");
+                        Assert.AreEqual(reviewState, Store.GetReviewState(cards[index].Id));
                     }
-                    Assert.IsEmpty(Store.GetReviewEvents(package.Id),
-                        "Browsing cards and revealing an unshown bubble must not record a review.");
+                    finally
+                    {
+                        prompt.CloseIfOpen();
+                    }
                 }
-                finally
-                {
-                    window.Close();
-                }
+                Assert.IsEmpty(Store.GetReviewEvents(package.Id),
+                    "Browsing cards and revealing an unshown bubble must not record a review.");
             }
-        }
-        finally
-        {
-            application.Shutdown();
+            finally
+            {
+                window.Close();
+            }
         }
     }
 
@@ -668,10 +637,10 @@ public sealed partial class PackageQuestionsWindowTests
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void ReviewPrompt_RendersDeckV2ControlsAndFreezesThemAfterReveal()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -810,17 +779,16 @@ public sealed partial class PackageQuestionsWindowTests
 
         finally
         {
-            prompt.Close();
-            application.Shutdown();
+            prompt.CloseIfOpen();
         }
     }
 
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void Library_CompiledDecksDoNotAutomaticallyLinkToSameNamedLocalPackages()
     {
         var local = CreatePackageData(1);
         Store.CreatePackage(local.Package, local.Cards, local.Package.CreatedAt);
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -830,14 +798,7 @@ public sealed partial class PackageQuestionsWindowTests
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
         });
         MagellanTheme.SetPreference(ThemePreference.Light);
-        try
-        {
-            VerifyLibrary_ViewsCardsDownloadsPackagesAndTracksDownloadedEntries();
-        }
-        finally
-        {
-            application.Shutdown();
-        }
+        VerifyLibrary_ViewsCardsDownloadsPackagesAndTracksDownloadedEntries();
     }
 
     private void VerifyLegacyTextRendersLiterally(CardRecord template)
@@ -869,7 +830,7 @@ public sealed partial class PackageQuestionsWindowTests
         }
         finally
         {
-            prompt.Close();
+            prompt.CloseIfOpen();
         }
     }
 
@@ -963,7 +924,7 @@ public sealed partial class PackageQuestionsWindowTests
         }
         finally
         {
-            prompt.Close();
+            prompt.CloseIfOpen();
         }
     }
 }

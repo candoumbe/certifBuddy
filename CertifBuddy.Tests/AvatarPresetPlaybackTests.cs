@@ -12,6 +12,7 @@ namespace CertifBuddy.Tests;
 
 /// <summary>WPF reader of the local avatar assets (BETA-US-024).</summary>
 [TestClass]
+[DoNotParallelize] // WPF's shared pack resources are not safe to load concurrently.
 public sealed class AvatarPresetPlaybackTests
 {
     private string _testDirectory = null!;

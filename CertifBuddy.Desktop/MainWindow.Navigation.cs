@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Automation;
 
@@ -13,14 +12,6 @@ public partial class MainWindow
     private readonly Action<Uri> _openExternalLink;
     private static readonly Uri OtherResourcesUri = new(
         "https://dev.azure.com/exakis-lyn-log-net/Exakis%20-%20Collectif%20Industrialisation%20et%20Amelioration/_wiki/wikis/Exakis%20-%20CIA%20Wiki/53/Certifications");
-
-    private static void OpenExternalLink(Uri uri)
-    {
-        using var process = Process.Start(new ProcessStartInfo(uri.AbsoluteUri)
-        {
-            UseShellExecute = true
-        });
-    }
 
     private void OpenOtherResources_Click(object sender, RoutedEventArgs e)
     {

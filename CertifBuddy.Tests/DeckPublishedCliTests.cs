@@ -108,6 +108,13 @@ public sealed class DeckPublishedCliTests
         {
             start.ArgumentList.Add(argument);
         }
+        if (executable == "dotnet")
+        {
+            // The test host can inherit the parent build's SDK paths. The child selects its
+            // own SDK from its working directory, so those paths must not mix two SDKs.
+            start.Environment.Remove("MSBuildSDKsPath");
+            start.Environment.Remove("MSBuildExtensionsPath");
+        }
         if (executable.EndsWith("CertifBuddy.Decks.exe", StringComparison.OrdinalIgnoreCase) && args.Contains("--version"))
         {
             start.Environment["DOTNET_HOST_TRACE"] = "1";

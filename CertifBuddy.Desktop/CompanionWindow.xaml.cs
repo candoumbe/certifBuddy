@@ -284,9 +284,10 @@ public partial class CompanionWindow : Window
     private void CompanionSurface_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
         // Foreground ownership lets Windows dismiss the menu when the user clicks another app.
-        if (_source is not null && !NativeMethods.SetForegroundWindow(_source.Handle))
+        if (_source is not null)
         {
-            System.Diagnostics.Trace.TraceWarning("Could not bring the companion context menu owner to the foreground.");
+            // Windows can deny foreground activation; the menu can still open.
+            _ = NativeMethods.SetForegroundWindow(_source.Handle);
         }
 
         AssistantMenuItem.Header = FindResource(

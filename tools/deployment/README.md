@@ -188,12 +188,16 @@ ni la conservation des donnees.
 
 ## Validation locale sans Azure
 
+Sous Windows avec le SDK .NET 10, depuis la racine du depot :
+
 ```powershell
 .\tools\deployment\Test-DeployClickOnce.ps1
+dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --configuration Release --logger trx
 ```
 
-Ces tests remplacent les commandes Azure et HTTP par des doubles en memoire.
-Ils ne deploient aucun fichier et n'utilisent aucune cle.
+Le script remplace les commandes Azure et HTTP par des doubles en memoire.
+Les deux commandes reproduisent les etapes de test de la pipeline sans signer
+ni publier de fichiers.
 
 References :
 [ClickOnce en ligne de commande](https://learn.microsoft.com/visualstudio/deployment/building-dotnet-clickonce-applications-from-the-command-line),

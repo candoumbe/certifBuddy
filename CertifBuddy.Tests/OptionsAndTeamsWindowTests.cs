@@ -11,10 +11,10 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void LockingTheSession_DoesNotResetCountdownAndDefersReviewUntilUnlock()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -63,7 +63,6 @@ public sealed partial class PackageQuestionsWindowTests
         finally
         {
             window?.Close();
-            application.Shutdown();
         }
     }
 

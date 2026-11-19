@@ -10,10 +10,10 @@ namespace CertifBuddy.Tests;
 
 public sealed partial class PackageQuestionsWindowTests
 {
-    [STATestMethod]
+    [WpfApplicationTestMethod]
     public void ReviewPrompt_ActionButtonBordersAreNotClipped()
     {
-        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var application = Application.Current;
         application.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
             Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
@@ -24,75 +24,68 @@ public sealed partial class PackageQuestionsWindowTests
         });
         MagellanTheme.SetPreference(ThemePreference.Light);
         UiResources.SetLanguage("fr");
-        try
+        foreach (var longQuestion in new[] { false, true })
         {
-            foreach (var longQuestion in new[] { false, true })
+            var prompt = ReviewPromptWindow.CreatePreview(Store);
+            try
             {
-                var prompt = ReviewPromptWindow.CreatePreview(Store);
-                try
+                if (longQuestion)
                 {
-                    if (longQuestion)
+                    Control<TextBlock>(prompt, "QuestionTextBlock").Text =
+                        string.Join("\n", Enumerable.Repeat("Long question content", 100));
+                }
+
+                prompt.Show();
+                foreach (var revealed in new[] { false, true })
+                {
+                    if (revealed)
                     {
-                        Control<TextBlock>(prompt, "QuestionTextBlock").Text =
-                            string.Join("\n", Enumerable.Repeat("Long question content", 100));
+                        Control<Button>(prompt, "RevealAnswerButton")
+                            .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     }
 
-                    prompt.Show();
-                    foreach (var revealed in new[] { false, true })
+                    foreach (var percent in new[] { 100, 50, 75, 110, 125, 150, 200 })
                     {
-                        if (revealed)
+                        prompt.SetSizePercent(percent);
+                        prompt.UpdateLayout();
+                        foreach (var name in new[] { "AnotherQuestionButton", "RevealAnswerButton",
+                                     "EditCardButton", "AgainButton", "HardButton", "GoodButton", "EasyButton" })
                         {
-                            Control<Button>(prompt, "RevealAnswerButton")
-                                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                        }
-
-                        foreach (var percent in new[] { 100, 50, 75, 110, 125, 150, 200 })
-                        {
-                            prompt.SetSizePercent(percent);
-                            prompt.UpdateLayout();
-                            foreach (var name in new[] { "AnotherQuestionButton", "RevealAnswerButton",
-                                         "EditCardButton", "AgainButton", "HardButton", "GoodButton", "EasyButton" })
+                            var button = Control<Button>(prompt, name);
+                            if (!button.IsVisible)
                             {
-                                var button = Control<Button>(prompt, name);
-                                if (!button.IsVisible)
+                                continue;
+                            }
+
+                            var chrome = (Border)button.Template.FindName("Chrome", button);
+                            var bounds = new Rect(chrome.RenderSize);
+                            for (Visual visual = chrome; visual != prompt;)
+                            {
+                                var parent = (Visual)VisualTreeHelper.GetParent(visual);
+                                bounds = visual.TransformToAncestor(parent).TransformBounds(bounds);
+                                var clip = VisualTreeHelper.GetClip(parent);
+                                if (clip is not null)
                                 {
-                                    continue;
+                                    var visible = clip.Bounds;
+                                    visible.Inflate(0.01, 0.01);
+                                    Assert.IsTrue(visible.Contains(bounds),
+                                        $"{name} clipped by {parent.GetType().Name}: {bounds} / {clip.Bounds}; "
+                                        + $"size {percent}, revealed {revealed}, long {longQuestion}.");
                                 }
 
-                                var chrome = (Border)button.Template.FindName("Chrome", button);
-                                var bounds = new Rect(chrome.RenderSize);
-                                for (Visual visual = chrome; visual != prompt;)
-                                {
-                                    var parent = (Visual)VisualTreeHelper.GetParent(visual);
-                                    bounds = visual.TransformToAncestor(parent).TransformBounds(bounds);
-                                    var clip = VisualTreeHelper.GetClip(parent);
-                                    if (clip is not null)
-                                    {
-                                        var visible = clip.Bounds;
-                                        visible.Inflate(0.01, 0.01);
-                                        Assert.IsTrue(visible.Contains(bounds),
-                                            $"{name} clipped by {parent.GetType().Name}: {bounds} / {clip.Bounds}; "
-                                            + $"size {percent}, revealed {revealed}, long {longQuestion}.");
-                                    }
-
-                                    visual = parent;
-                                }
+                                visual = parent;
                             }
                         }
                     }
                 }
-                finally
-                {
-                    prompt.CloseIfOpen();
-                }
             }
+            finally
+            {
+                prompt.CloseIfOpen();
+            }
+        }
 
-            VerifyReviewPromptScroll_PreservesPrecisionDeltasAndMouseWheel();
-        }
-        finally
-        {
-            application.Shutdown();
-        }
+        VerifyReviewPromptScroll_PreservesPrecisionDeltasAndMouseWheel();
     }
 
     private void VerifyReviewPromptScroll_PreservesPrecisionDeltasAndMouseWheel()
@@ -214,8 +207,10 @@ public sealed partial class PackageQuestionsWindowTests
                             Assert.AreEqual(companion.Top + companion.Height / 2,
                                 prompt.Top + center.Y, 1,
                                 $"Tail alignment at size {percent}, companion ({x}, {y}).");
-                            Assert.IsGreaterThanOrEqualTo(workArea.Top, prompt.Top);
-                            Assert.IsLessThanOrEqualTo(workArea.Bottom + 0.01,
+                            // Native window placement rounds DIP coordinates to device pixels.
+                            var onePixel = 1 / VisualTreeHelper.GetDpi(prompt).DpiScaleY;
+                            Assert.IsGreaterThanOrEqualTo(workArea.Top - onePixel, prompt.Top);
+                            Assert.IsLessThanOrEqualTo(workArea.Bottom + onePixel,
                                 prompt.Top + prompt.ActualHeight);
                         }
                     }

@@ -49,10 +49,10 @@ public sealed partial class PackageQuestionsWindowTests
                 var templateDownload = RowControl<Button>(library, 0, "LibraryDownloadButton");
                 var legacyDownload = RowControl<Button>(library, 1, "LibraryDownloadButton");
                 Assert.IsTrue(templateDownload.IsEnabled);
-                Assert.AreEqual("Télécharger Mon paquet de révision dans Paquets & questions",
+                Assert.AreEqual("Importer Mon paquet de révision dans Paquets & questions",
                     AutomationProperties.GetName(templateDownload));
                 Assert.IsTrue(legacyDownload.IsEnabled);
-                Assert.AreEqual("Télécharger Réseaux dans Paquets & questions",
+                Assert.AreEqual("Importer Réseaux dans Paquets & questions",
                     AutomationProperties.GetName(legacyDownload));
                 Assert.IsFalse(Store.GetLibraryPackageLinks().ContainsKey("02-legacy"));
 

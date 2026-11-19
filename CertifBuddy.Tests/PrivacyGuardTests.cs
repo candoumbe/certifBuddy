@@ -37,8 +37,16 @@ public sealed class PrivacyGuardTests
         ("auto-start", Path.Combine("CertifBuddy.Desktop", "StartupRegistration.cs")),
         ("auto-start", Path.Combine("CertifBuddy.Desktop", "SystemThemeReader.cs")),
         // Explicit external navigation opens only the fixed resources wiki in the user's browser.
-        ("network", Path.Combine("CertifBuddy.Desktop", "MainWindow.Navigation.cs")),
-        ("external process", Path.Combine("CertifBuddy.Desktop", "MainWindow.Navigation.cs"))
+        ("network", Path.Combine("CertifBuddy.Desktop", "MainWindow.Navigation.cs"))
+    ];
+
+    // Formatting a web URI and opening one on explicit navigation do not connect the app to a service.
+    private static readonly (string Concern, string RelativePath, string Source)[] AllowedSourceLines =
+    [
+        ("network", Path.Combine("CertifBuddy.Desktop", "LinkifiedTextBlock.cs"),
+            "? $\"https://{linkText}\""),
+        ("external process", Path.Combine("CertifBuddy.Desktop", "ExternalBrowser.cs"),
+            "using var process = Process.Start(new ProcessStartInfo(uri.AbsoluteUri)")
     ];
 
     private static readonly Regex ForbiddenPackages = new(
@@ -70,12 +78,14 @@ public sealed class PrivacyGuardTests
                 var relativePath = Path.GetRelativePath(FindRepositoryRoot(), file);
                 for (var index = 0; index < lines.Length; index++)
                 {
+                    var source = lines[index].Trim();
                     foreach (var (concern, pattern) in ForbiddenSourcePatterns)
                     {
-                        if (pattern.IsMatch(lines[index])
-                            && !AllowedSources.Contains((concern, relativePath)))
+                        if (pattern.IsMatch(source)
+                            && !AllowedSources.Contains((concern, relativePath))
+                            && !AllowedSourceLines.Contains((concern, relativePath, source)))
                         {
-                            violations.Add($"{relativePath}:{index + 1} ({concern}): {lines[index].Trim()}");
+                            violations.Add($"{relativePath}:{index + 1} ({concern}): {source}");
                         }
                     }
                 }

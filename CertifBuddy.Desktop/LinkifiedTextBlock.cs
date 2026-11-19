@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Security;
 using System.Text.RegularExpressions;
@@ -78,7 +77,7 @@ internal sealed class LinkifiedTextBlock : TextBlock
                 ? $"https://{linkText}"
                 : linkText;
             if (Uri.TryCreate(uriText, UriKind.Absolute, out var uri)
-                && IsSupportedScheme(uri))
+                && ExternalBrowser.IsWebUri(uri))
             {
                 var hyperlink = new Hyperlink(new Run(linkText))
                 {
@@ -140,20 +139,13 @@ internal sealed class LinkifiedTextBlock : TextBlock
     private static (int Opening, int Closing) CountDelimiters(string value, char opening, char closing) =>
         (value.Count(character => character == opening), value.Count(character => character == closing));
 
-    private static bool IsSupportedScheme(Uri uri) =>
-        string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
-        || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
-
     private static void OpenLink(object sender, RequestNavigateEventArgs e)
     {
-        if (e.Uri is { IsAbsoluteUri: true } uri && IsSupportedScheme(uri))
+        if (e.Uri is { } uri && ExternalBrowser.IsWebUri(uri))
         {
             try
             {
-                using var process = Process.Start(new ProcessStartInfo(uri.AbsoluteUri)
-                {
-                    UseShellExecute = true
-                });
+                ExternalBrowser.Open(uri);
             }
             catch (Exception exception) when (exception is Win32Exception
                 or InvalidOperationException
