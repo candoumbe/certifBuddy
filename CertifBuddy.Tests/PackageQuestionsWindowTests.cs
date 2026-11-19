@@ -1159,7 +1159,21 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
     private static T RowControl<T>(ListBox list, int index, string name) where T : FrameworkElement
     {
         list.UpdateLayout();
-        var item = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(index);
+        var item = list.ItemContainerGenerator.ContainerFromIndex(index) as ListBoxItem;
+        if (item is null)
+        {
+            // Containers may not be realized yet (virtualization or pending layout on slower CI agents).
+            list.ScrollIntoView(list.Items[index]);
+            list.Dispatcher.Invoke(DispatcherPriority.Loaded, new Action(() => { }));
+            list.UpdateLayout();
+            item = list.ItemContainerGenerator.ContainerFromIndex(index) as ListBoxItem;
+        }
+
+        if (item is null)
+        {
+            throw new AssertFailedException($"Row container {index} was not generated.");
+        }
+
         var presenter = VisualDescendants(item).OfType<ContentPresenter>().First();
         return presenter.ContentTemplate.FindName(name, presenter) as T
             ?? throw new AssertFailedException($"Missing row control: {name}.");
