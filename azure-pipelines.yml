@@ -6,6 +6,10 @@ parameters:
     displayName: 'Version ClickOnce (exemple : 1.0.0.5)'
     type: string
     default: '1.0.0.5'
+  - name: allowIdentityChange
+    displayName: 'Accepter un nouveau certificat de signature (réinstallation requise pour les utilisateurs)'
+    type: boolean
+    default: false
 
 variables:
   azureServiceConnection: certifbuddy-azure
@@ -169,3 +173,4 @@ stages:
                       -ApplicationVersion "$(ClickOnceVersion)"
                       -StorageAccount "$(storageAccount)"
                       -Container "$(storageContainer)"
+                      -AllowIdentityChange:$${{ parameters.allowIdentityChange }}

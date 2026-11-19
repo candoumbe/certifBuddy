@@ -3,7 +3,9 @@ param(
     [Parameter(Mandatory)][string] $PublishDirectory,
     [Parameter(Mandatory)][version] $ApplicationVersion,
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9]{3,24}$')][string] $StorageAccount,
-    [Parameter(Mandatory)][ValidatePattern('^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$')][string] $Container
+    [Parameter(Mandatory)][ValidatePattern('^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$')][string] $Container,
+    # Accepts a new signing certificate (publicKeyToken). Installed copies cannot auto-update and must be reinstalled.
+    [switch] $AllowIdentityChange
 )
 
 $ErrorActionPreference = 'Stop'
@@ -66,8 +68,14 @@ try {
     $null = Invoke-Storage -Arguments @('download', '--name', $manifestName, '--file', $temporaryManifest, '--if-match', $etag, '--output', 'none')
     $current = Read-Manifest (Get-Content -LiteralPath $temporaryManifest -Raw)
     foreach ($attribute in @('name', 'publicKeyToken', 'language', 'processorArchitecture')) {
-        if ([string]::IsNullOrWhiteSpace($local.Identity.GetAttribute($attribute)) -or
-            $local.Identity.GetAttribute($attribute) -cne $current.Identity.GetAttribute($attribute)) {
+        if ([string]::IsNullOrWhiteSpace($local.Identity.GetAttribute($attribute))) {
+            throw "ClickOnce identity attribute is missing ($attribute)."
+        }
+        if ($local.Identity.GetAttribute($attribute) -cne $current.Identity.GetAttribute($attribute)) {
+            if ($AllowIdentityChange -and $attribute -eq 'publicKeyToken') {
+                Write-Warning 'The signing certificate changed: installed copies will not auto-update and must be reinstalled.'
+                continue
+            }
             throw "ClickOnce identity changed ($attribute). Use the existing signing certificate and application identity."
         }
     }
