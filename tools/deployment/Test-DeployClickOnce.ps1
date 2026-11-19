@@ -43,7 +43,7 @@ function az {
             $file = $arguments[[array]::IndexOf($arguments, '--file') + 1]
             Set-Content -LiteralPath $file -Value $global:ClickOnceTestState.RemoteManifest
         }
-        'list' { return $global:ClickOnceTestState.ExistingFolder }
+        'list' { if ($global:ClickOnceTestState.ExistingFolder -gt 0) { return 'Application Files/CertifBuddy.Desktop_1_0_0_5/file.dll.deploy' } }
     }
 }
 
@@ -59,6 +59,7 @@ $cases = @(
     @{ Name = 'RejectsSameVersion'; RemoteVersion = '1.0.0.5'; Error = 'strictly higher'; Writes = 0 },
     @{ Name = 'RejectsDowngrade'; RemoteVersion = '1.0.0.6'; Error = 'strictly higher'; Writes = 0 },
     @{ Name = 'RejectsDifferentCertificate'; RemoteToken = 'different-key'; Error = 'identity changed'; Writes = 0 },
+    @{ Name = 'AcceptsNewCertificateWhenAllowed'; RemoteToken = 'different-key'; AllowIdentityChange = $true; Success = $true },
     @{ Name = 'RejectsReusedPayloadFolder'; ExistingFolder = 1; Error = 'already exists'; Writes = 0 },
     @{ Name = 'RejectsMissingSetup'; MissingSetup = $true; Error = 'Missing ClickOnce'; Writes = 0 },
     @{ Name = 'RejectsWrongManifestVersion'; LocalVersion = '1.0.0.4'; Error = 'requested version'; Writes = 0 },
@@ -103,7 +104,12 @@ try {
         }
         $failure = $null
         try {
-            & $deployScript -PublishDirectory $directory -ApplicationVersion '1.0.0.5' -StorageAccount certifbuddy -Container certifbuddy
+            $deployArguments = @{
+                PublishDirectory = $directory; ApplicationVersion = '1.0.0.5'
+                StorageAccount = 'certifbuddy'; Container = 'certifbuddy'
+                AllowIdentityChange = [bool]$case['AllowIdentityChange']
+            }
+            & $deployScript @deployArguments 3>$null
         }
         catch {
             $failure = $_
