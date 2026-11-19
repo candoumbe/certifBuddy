@@ -14,8 +14,10 @@ variables:
   signingSecureFile: certifbuddy-clickonce.pfx
   publishDirectory: '$(Build.ArtifactStagingDirectory)\clickonce'
 
+# Managed DevOps Pool (Windows Server 2025 + Visual Studio 2026), created by
+# infrastructure/build-agents. The pool name matches its Azure resource name.
 pool:
-  vmImage: windows-2025-vs2026
+  name: certifbuddy-mdp
 
 lockBehavior: sequential
 

@@ -62,9 +62,42 @@ refuse volontairement un changement de `publicKeyToken`.
 
 Poussez les fichiers de cette modification dans votre depot, sans certificat ni
 mot de passe. Azure DevOps peut lire un depot GitHub via une connexion autorisee.
-L'agent Microsoft heberge `windows-2025-vs2026` fournit Visual Studio 2026 ;
-la pipeline installe explicitement un SDK .NET 10 stable.
-Votre organisation doit disposer de parallelisme Microsoft-hosted.
+L'agent est un **Managed DevOps Pool** Azure (`certifbuddy-mdp`) utilisant l'image
+Azure Pipelines `windows-2025-g2` (Windows Server 2025 + Visual Studio 2026) ;
+la pipeline installe explicitement un SDK .NET 10 stable. Aucun parallelisme
+Microsoft-hosted n'est requis : le pool consomme le job self-hosted gratuit
+d'un projet prive. Un agent Linux/Docker ne convient pas : WPF, `vswhere`,
+MSBuild Visual Studio et le magasin de certificats exigent Windows.
+
+Chaque job demarre une VM neuve, detruite apres execution (aucun certificat ne
+persiste). Sans agent en attente, le pool ne coute rien au repos ; comptez
+quelques minutes de demarrage par execution et le prix a la minute de la VM
+(`Standard_D4ads_v5`) pendant le job.
+
+Creation unique du pool (voir [infrastructure/build-agents](../../infrastructure/build-agents/main.bicep)) :
+
+1. Verifiez que l'organisation Azure DevOps est connectee au tenant Entra de
+   l'abonnement (`https://dev.azure.com/<org>/_settings/organizationAad`).
+2. Le compte Azure qui deploie doit etre membre du projet `Certif_Buddy` avec le
+   role **Administrator** ou **Creator** dans **Project settings > Agent pools >
+   Security** (automatique pour un administrateur de projet).
+3. Lancez, apres `az login` :
+
+   ```powershell
+   .\infrastructure\build-agents\Deploy-BuildAgentPool.ps1 -WhatIf   # apercu
+   .\infrastructure\build-agents\Deploy-BuildAgentPool.ps1
+   ```
+
+   Le script enregistre les fournisseurs `Microsoft.DevOpsInfrastructure` et
+   `Microsoft.DevCenter`, cree le groupe `certif-buddy-build`, puis deploie le
+   Dev Center, son projet et le pool.
+4. Verifiez que le pool `certifbuddy-mdp` apparait dans **Project settings >
+   Agent pools**. Les VM tournent en `swedencentral` : le quota Managed DevOps
+   Pools par defaut de l'abonnement y est de 5 vCPU, contre 0 en `westeurope`.
+   Pour changer de region, demandez du quota pour la famille `Standard DADSv5`
+   puis adaptez `poolLocation` dans `main.bicepparam`.
+
+Pour supprimer l'agent : `az group delete --name certif-buddy-build`.
 
 ### Connexion Azure
 
@@ -164,6 +197,6 @@ Ils ne deploient aucun fichier et n'utilisent aucune cle.
 
 References :
 [ClickOnce en ligne de commande](https://learn.microsoft.com/visualstudio/deployment/building-dotnet-clickonce-applications-from-the-command-line),
-[agents Microsoft-hosted](https://learn.microsoft.com/azure/devops/pipelines/agents/hosted),
+[Managed DevOps Pools](https://learn.microsoft.com/azure/devops/managed-devops-pools/overview),
 [Secure files](https://learn.microsoft.com/azure/devops/pipelines/library/secure-files),
 [verrous exclusifs](https://learn.microsoft.com/azure/devops/pipelines/process/approvals#exclusive-lock).
