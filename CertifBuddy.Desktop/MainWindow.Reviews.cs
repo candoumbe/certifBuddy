@@ -329,7 +329,9 @@ public partial class MainWindow
         var promptWindow = new ReviewPromptWindow(card, _localStore, packageName);
         if (_assistantSession.IsContinuousReviewActive)
         {
-            promptWindow.SetReviewCounter(_assistantSession.QuestionsPresentedInSeries + 1);
+            promptWindow.SetReviewCounter(
+                _assistantSession.QuestionsPresentedInSeries + 1,
+                _assistantSession.IsManualInfiniteReview ? null : _assistantSession.SeriesTarget);
         }
 
         promptWindow.SetSizePercent(_bubbleSizePercent);
@@ -410,6 +412,14 @@ public partial class MainWindow
             _assistantSession.EndSeries();
             _presentedCardIds.Clear();
             promptWindow.SetReviewCounter(1);
+        }
+        else if (_assistantSession.IsSeriesActive && _assistantSession.SeriesTarget > 1)
+        {
+            // A hidden question would block the series and the next schedule indefinitely:
+            // dismissing it abandons the series, which restarts from 1 at the next one.
+            // Closing is deferred because this may run inside the window's Closing event.
+            Dispatcher.BeginInvoke(promptWindow.CloseIfOpen);
+            return;
         }
 
         _companionWindow.IsQuestionDisplayed = false;

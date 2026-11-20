@@ -170,7 +170,20 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(2L, session.SeriesTarget);
             Assert.AreEqual(nextPresentationAt, session.NextPresentationAt);
 
+            var abandonedPrompt = GetVisiblePrompt();
+            Assert.AreEqual("1/2", Control<TextBlock>(abandonedPrompt, "ReviewCounterTextBlock").Text);
+            abandonedPrompt.Close();
+            PumpUntil(() =>
+                !session.IsSeriesActive
+                && !session.IsManualPresentationInProgress
+                && !abandonedPrompt.IsVisible);
+            Assert.AreEqual(0L, session.QuestionsPresentedInSeries);
+
+            Control<Button>(window, "PresentReviewButton")
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.IsTrue(session.IsSeriesActive);
             var manualPrompt = GetVisiblePrompt();
+            Assert.AreEqual("1/2", Control<TextBlock>(manualPrompt, "ReviewCounterTextBlock").Text);
             CompleteReview(manualPrompt);
             PumpUntil(() => !manualPrompt.IsVisible);
             if (session.IsSeriesActive)

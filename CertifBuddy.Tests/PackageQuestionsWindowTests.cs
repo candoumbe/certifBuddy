@@ -144,6 +144,9 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
                 seriesPrompt.SetReviewCounter(2);
                 Assert.AreEqual("2", reviewCounter.Text);
                 Assert.AreEqual(Visibility.Visible, reviewCounter.Visibility);
+                seriesPrompt.SetReviewCounter(1, 5);
+                Assert.AreEqual("1/5", reviewCounter.Text);
+                Assert.AreEqual(Visibility.Visible, reviewCounter.Visibility);
                 Assert.AreEqual(
                     Visibility.Collapsed,
                     Control<TextBlock>(imageOnlyPrompt, "QuestionTextBlock").Visibility);

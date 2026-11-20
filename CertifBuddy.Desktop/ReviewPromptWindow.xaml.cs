@@ -128,9 +128,22 @@ public partial class ReviewPromptWindow : Window
         UpdatePlacement();
     }
 
-    public void SetReviewCounter(long questionNumber)
+    /// <summary>
+    /// Shows the question number; with a known series size it reads "n/total" and is always
+    /// visible, otherwise (infinite review) only the number is shown from the second question.
+    /// </summary>
+    public void SetReviewCounter(long questionNumber, long? totalQuestions = null)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(questionNumber);
+
+        if (totalQuestions is { } total)
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan(total, questionNumber);
+            ReviewCounterTextBlock.Text = string.Create(
+                CultureInfo.InvariantCulture, $"{questionNumber}/{total}");
+            ReviewCounterTextBlock.Visibility = Visibility.Visible;
+            return;
+        }
 
         ReviewCounterTextBlock.Text = questionNumber.ToString(CultureInfo.InvariantCulture);
         ReviewCounterTextBlock.Visibility = questionNumber >= 2
