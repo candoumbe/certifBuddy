@@ -220,7 +220,7 @@ public partial class CardContentView : UserControl
                     TextWrapping = TextWrapping.Wrap,
                     Margin = DeckLineMargin
                 };
-                AppendDeckInlines(block.Inlines, line, elements, usedElements);
+                AppendDeckInlines(block, line, elements, usedElements);
                 target.Children.Add(block);
             }
         }
@@ -250,11 +250,12 @@ public partial class CardContentView : UserControl
     }
 
     private void AppendDeckInlines(
-        InlineCollection inlines,
+        TextBlock block,
         string text,
         IReadOnlyList<DeckElementV2> elements,
         HashSet<string> usedElements)
     {
+        var inlines = block.Inlines;
         var tokens = DeckMarkdown.Parse(text);
         for (var index = 0; index < tokens.Count; index++)
         {
@@ -284,7 +285,9 @@ public partial class CardContentView : UserControl
                     throw new InvalidDataException($"L’élément « {element.Id} » apparaît plusieurs fois.");
                 }
 
-                inlines.Add(new InlineUIContainer(BuildDeckElement(element))
+                var visual = BuildDeckElement(element);
+                visual.SetBinding(MaxWidthProperty, new Binding(nameof(ActualWidth)) { Source = block });
+                inlines.Add(new InlineUIContainer(visual)
                 {
                     BaselineAlignment = BaselineAlignment.Center
                 });
@@ -357,7 +360,7 @@ public partial class CardContentView : UserControl
         {
             var selector = new CheckBox
             {
-                Content = checkbox.Label,
+                Content = new TextBlock { Text = checkbox.Label, TextWrapping = TextWrapping.Wrap },
                 VerticalContentAlignment = VerticalAlignment.Center
             };
             AutomationProperties.SetName(selector, checkbox.Label);
@@ -454,7 +457,7 @@ public partial class CardContentView : UserControl
                 {
                     var selector = new RadioButton
                     {
-                        Content = option.Label,
+                        Content = new TextBlock { Text = option.Label, TextWrapping = TextWrapping.Wrap },
                         GroupName = groupName,
                         VerticalContentAlignment = VerticalAlignment.Center
                     };
@@ -469,6 +472,13 @@ public partial class CardContentView : UserControl
                         Margin = inline ? new Thickness(0, 0, 8, 0) : new Thickness(0, 0, 0, 4),
                         Child = content
                     };
+                    if (inline)
+                    {
+                        surface.SetBinding(MaxWidthProperty, new Binding(nameof(ActualWidth))
+                        {
+                            Source = optionPanel
+                        });
+                    }
                     options.Add(new DeckOptionView(option, selector, surface, status));
                     optionPanel.Children.Add(surface);
                 }

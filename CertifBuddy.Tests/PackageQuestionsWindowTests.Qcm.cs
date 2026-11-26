@@ -442,6 +442,117 @@ public sealed partial class PackageQuestionsWindowTests
     }
 
     [WpfApplicationTestMethod]
+    public void CardContent_LongDeckChoiceLabelsWrapWithinAvailableWidth()
+    {
+        var application = Application.Current;
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var label = string.Join(" ", Enumerable.Repeat("Long choice label", 12));
+        foreach (var referenced in new[] { false, true })
+        foreach (var kind in new[] { "checkbox", "stacked", "inline" })
+        {
+            DeckElementV2 element = kind == "checkbox"
+                ? new DeckCheckboxV2("CHOICE", label, true)
+                : new DeckChoiceControlV2("CHOICE", DeckElementKind.Radio, null,
+                    [new DeckOptionV2("A", label), new DeckOptionV2("B", "Short")], "A",
+                    kind == "inline" ? DeckRadioLayout.Inline : DeckRadioLayout.Stacked);
+            var content = new DeckCardV2("CARD", null, referenced ? "Question: {{CHOICE}}" : "Question",
+                "Answer", [element], []);
+            var view = new CardContentView { Card = CreateCard("PACKAGE", 0) with { DeckContent = content } };
+            var window = new Window { Content = view, Width = 320, Height = 600 };
+            try
+            {
+                window.Show();
+                foreach (var width in new[] { 320d, 220d, 420d })
+                {
+                    window.Width = width;
+                    window.UpdateLayout();
+                    var question = (StackPanel)view.FindName("DeckQuestionPanel");
+                    var visual = referenced
+                        ? (FrameworkElement)question.Children.OfType<TextBlock>().Single().Inlines
+                            .OfType<InlineUIContainer>().Single().Child
+                        : question.Children.OfType<FrameworkElement>()
+                            .Single(child => child is Border { Child: StackPanel } or StackPanel);
+                    var selector = kind == "checkbox"
+                        ? (ToggleButton)((StackPanel)((Border)visual).Child).Children.OfType<CheckBox>().Single()
+                        : (ToggleButton)((StackPanel)((Border)(kind == "inline"
+                                ? ((StackPanel)visual).Children.OfType<WrapPanel>().Single().Children[0]
+                                : ((StackPanel)visual).Children.OfType<Border>().First())).Child)
+                            .Children.OfType<RadioButton>().Single();
+                    var text = Assert.IsInstanceOfType<TextBlock>(selector.Content);
+                    Assert.AreEqual(label, text.Text);
+                    Assert.AreEqual(TextWrapping.Wrap, text.TextWrapping);
+                    Assert.IsGreaterThan(text.FontSize * 2, text.ActualHeight, $"{kind}, reference {referenced}");
+                    var right = text.TranslatePoint(new Point(text.ActualWidth, 0), view).X;
+                    Assert.IsLessThanOrEqualTo(view.ActualWidth + 0.5, right,
+                        $"{kind}, reference {referenced}, width {width}");
+                }
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+    }
+
+    [WpfApplicationTestMethod]
+    public void ReviewPrompt_LongInlineRadioLabelRemainsVisibleAfterRevealingAnswer()
+    {
+        var application = Application.Current;
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var label = string.Join(" ", Enumerable.Repeat("Long choice label", 20));
+        var content = new DeckCardV2("CARD", null, "Question: {{CHOICE}}", "Answer",
+            [new DeckChoiceControlV2("CHOICE", DeckElementKind.Radio, null,
+                [new DeckOptionV2("A", label), new DeckOptionV2("B", "Short")], "A", DeckRadioLayout.Inline)], []);
+        var prompt = new ReviewPromptWindow(CreateCard("PACKAGE", 0) with { DeckContent = content }, Store);
+        try
+        {
+            prompt.Show();
+            var view = Control<CardContentView>(prompt, "CardContent");
+            var block = Control<StackPanel>(prompt, "DeckQuestionPanel").Children.OfType<TextBlock>().Single();
+            var group = (StackPanel)block.Inlines.OfType<InlineUIContainer>().Single().Child;
+            var surface = (Border)group.Children.OfType<WrapPanel>().Single().Children[0];
+            var selector = ((StackPanel)surface.Child).Children.OfType<RadioButton>().Single();
+            var text = (TextBlock)selector.Content;
+            selector.IsChecked = true;
+            foreach (var revealed in new[] { false, true })
+            {
+                if (revealed)
+                {
+                    Control<Button>(prompt, "RevealAnswerButton")
+                        .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                }
+
+                prompt.UpdateLayout();
+                Assert.AreEqual(label, text.Text);
+                Assert.IsGreaterThan(text.FontSize * 2, text.ActualHeight);
+                Assert.IsLessThanOrEqualTo(view.ActualWidth + 0.5,
+                    text.TranslatePoint(new Point(text.ActualWidth, 0), view).X);
+                Assert.IsTrue(selector.IsChecked);
+            }
+        }
+        finally
+        {
+            prompt.CloseIfOpen();
+        }
+    }
+
+    [WpfApplicationTestMethod]
     public void RadioLayout_WrapsInlineOptionsAndPreservesSelectionCorrectionAndKeyboardAccess()
     {
         var application = Application.Current;
