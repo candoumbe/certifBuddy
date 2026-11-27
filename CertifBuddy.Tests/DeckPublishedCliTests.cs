@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
+using ModelContextProtocol.Client;
 
 namespace CertifBuddy.Tests;
 
@@ -88,6 +89,21 @@ public sealed class DeckPublishedCliTests
                 Assert.AreEqual("USAGE_FAMILY_UNKNOWN",
                     json.RootElement.GetProperty("diagnostics")[0].GetProperty("code").GetString());
             }
+
+            var transport = new StdioClientTransport(new StdioClientTransportOptions
+            {
+                Name = "CertifBuddy",
+                Command = exe,
+                Arguments = ["mcp"],
+                WorkingDirectory = root
+            });
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            await using var client = await McpClient.CreateAsync(transport, cancellationToken: timeout.Token);
+            var result = await client.CallToolAsync("deck_yaml_validate",
+                new Dictionary<string, object?> { ["sourcePath"] = yaml, ["imagesPath"] = images },
+                cancellationToken: timeout.Token);
+            Assert.AreNotEqual(true, result.IsError);
+            Assert.IsTrue(result.StructuredContent!.Value.GetProperty("ok").GetBoolean());
         }
         finally
         {

@@ -4,6 +4,23 @@
 > **Date :** 17/11/2026.
 > **Exécutable :** `CertifBuddy.Decks.exe` ; format compilé : `.bdeck`.
 
+## Mode MCP local
+
+`CertifBuddy.Decks.exe mcp` démarre un serveur MCP local en transport stdio, dans le même exécutable que le CLI.
+Les commandes CLI habituelles restent disponibles. Le client démarre le processus ; la sortie standard est réservée
+aux messages MCP et les journaux du serveur sont écrits sur la sortie d'erreur.
+
+Le serveur expose les outils `deck_yaml_validate`, `deck_yaml_compile`, `deck_bdeck_validate`, `deck_bdeck_info`,
+`deck_bdeck_decompile`, `deck_legacy_validate`, `deck_legacy_convert`, `deck_text_escape`, `deck_text_code` et
+`deck_text_render`. Les chemins de fichiers et dossiers transmis aux outils sont absolus. Les outils de texte
+acceptent directement le contenu en paramètre, sans utiliser l'entrée standard réservée au protocole.
+
+Les résultats reprennent l'enveloppe JSON et les diagnostics du CLI dans `structuredContent` et dans un bloc texte.
+Un échec de commande renseigne `isError` ; un chemin non absolu est également signalé comme erreur. La compilation,
+la conversion et la décompilation écrivent des fichiers, sans écrasement par défaut. Elles ne modifient pas la base
+locale. L'accès aux decks stockés, les brouillons, la confirmation et la distribution du skill via MCP ne sont pas
+encore implémentés.
+
 ## 1. Objet et contraintes
 
 L'outil crée, valide, décrit et décompile les decks Certif Buddy. Il expose également des transformations textuelles
