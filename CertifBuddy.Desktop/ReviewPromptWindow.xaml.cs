@@ -316,11 +316,11 @@ public partial class ReviewPromptWindow : Window
 
         try
         {
-            if (!_localStore.UpdateCard(_card.Id, content, editor.EditedReviewLevel))
+            if (!_localStore.UpdateCard(_card.Id, content, editor.EditedReviewLevel, requirePlainActive: true))
             {
                 MessageBox.Show(
                     this,
-                    UiText.Get("ReviewCardMissing", UiResources.CurrentLanguage),
+                    UiText.Get("CardEditStale", UiResources.CurrentLanguage),
                     UiText.Get("CardEditorInvalidTitle", UiResources.CurrentLanguage),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);

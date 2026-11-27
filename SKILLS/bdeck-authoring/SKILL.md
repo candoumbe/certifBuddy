@@ -1,7 +1,7 @@
 ---
 name: bdeck-authoring
 description: Crée ou modifie un deck Certif Buddy (.bdeck) à partir de questions sources (examen de certification, quiz, PDF, Word, page web, texte collé). Prépare la source par scripts, écrit le YAML v2, puis valide et compile avec l'outil CertifBuddy.Decks. Pour « fais un deck », « convertis ces questions en deck », « ajoute des cartes à ce deck », « corrige ce .bdeck ».
-compatibility: Windows x64 uniquement, avec le runtime .NET 10. Utilise bin/CertifBuddy.Decks.exe, fourni avec le skill. L'agent lit lui-même les sources (PDF, Word, web) et doit pouvoir lancer des commandes. Pour un agent local, pas pour claude.ai ni pour l'API.
+compatibility: Windows x64 avec le runtime .NET 10 et CertifBuddy.Decks.exe installé. L'agent lit lui-même les sources et doit pouvoir lancer des commandes pour les scripts. Les outils MCP sont facultatifs selon le client.
 ---
 
 # Decks Certif Buddy (.bdeck)
@@ -18,13 +18,10 @@ garantit le format. Chaque recopie à la main risque une faute ou une reformulat
 | `references/traitement-source.md` | Enquête sur les outils de la machine, dossier de travail, extraction, nettoyage, images, sous-agent, génération du YAML par script. À lire avant de traiter la source. |
 | `references/correspondances.md` | Représentation de chaque forme de question, avec un exemple YAML par cas. À lire avant d'écrire la première carte. |
 | `references/pseudo-markdown-et-yaml.md` | Syntaxe du texte, échappement, pièges YAML. À lire avant d'écrire du texte. |
-| `bin/CertifBuddy.Decks.exe` | L'outil : validation, compilation, décompilation, échappement, rendu. À exécuter, pas à lire. |
+| `CertifBuddy.Decks.exe` | L'outil installé : validation, compilation, décompilation, échappement, rendu. À exécuter, pas à lire. |
 
-Dans ce document, `<skill>` désigne le dossier de ce skill, et `<deck>` l'appel de l'outil :
-
-- Git Bash : `"<skill>/bin/CertifBuddy.Decks.exe"`.
-- PowerShell : `& "<skill>/bin/CertifBuddy.Decks.exe"`. Sans `&`, PowerShell lit un chemin entre guillemets
-  comme une chaîne, pas comme une commande.
+Dans ce document, `<deck>` désigne `CertifBuddy.Decks.exe`, accessible dans le PATH. Un skill fourni par MCP
+expose ses références comme ressources du serveur : utilise les mécanismes de lecture du client pour les ouvrir.
 
 ## Étape 0 : vérifier l'environnement
 
@@ -37,11 +34,15 @@ Dans ce document, `<skill>` désigne le dossier de ce skill, et `<deck>` l'appel
 | `CertifBuddy.Decks <version> (schemaVersion 2, bdeck 1)` | Environnement prêt | Note la version pour le rapport, puis continue. |
 | « cannot execute binary file », « Exec format error » | Système autre que Windows | Arrête et explique. |
 | Message de l'hôte .NET qui demande d'installer .NET | Runtime .NET 10 absent | Arrête. Indique à l'utilisateur le lien affiché par le message. |
-| « command not found », « n'est pas reconnu », fichier introuvable | `bin/` vide ou chemin faux | Vérifie `<skill>/bin/`. Si l'exécutable manque, arrête et demande le paquet complet du skill. |
+| « command not found », « n'est pas reconnu », fichier introuvable | Exécutable absent du PATH | Vérifie son installation et redémarre la session après modification du PATH. |
 
 Ne contourne jamais un échec : ne produis pas de deck non validé.
 
 `<deck> help <famille> <verbe>` affiche les options exactes d'une commande, par exemple `<deck> help yaml compile`.
+
+Si le serveur MCP Certif Buddy est disponible, privilégie ses outils `deck_*` pour les opérations interactives ;
+les scripts peuvent continuer à utiliser le CLI. Les chemins MCP sont absolus. N'essaie pas de contourner un
+refus ou une absence de confirmation MCP par un accès direct à la base.
 
 ## Répartition du travail
 
@@ -263,12 +264,16 @@ Compile :
 - N'ajoute `--force` qu'avec l'accord de l'utilisateur : cette option remplace une sortie existante.
 - Livre le `.bdeck`, le YAML, le dossier d'images et le rapport. Garde le YAML : c'est la source des prochaines
   modifications.
-- L'utilisateur importe le `.bdeck` dans l'application. Elle affiche le nombre de cartes ajoutées, modifiées et
-  retirées avant confirmation.
+- Si l'utilisateur demande l'enregistrement dans sa bibliothèque et que le MCP est disponible, prépare avec
+  `deck_draft_import`, inspecte `deck_draft_details`, puis appelle `deck_apply_draft`. Le serveur demande
+  confirmation avant l'écriture. En cas de conflit, recommence depuis le deck exporté.
+- Sinon, l'utilisateur importe le `.bdeck` dans l'application et confirme son bilan.
 
 ## Modifier un deck existant
 
-1. Demande le `.bdeck` exporté depuis l'application, ou le YAML avec ses UID et son dossier d'images.
+1. Si le MCP est disponible, utilise `deck_list` pour identifier le deck, puis `deck_export` pour obtenir
+   son `.bdeck` complet. Sinon, demande le `.bdeck` exporté depuis l'application, ou le YAML avec ses UID
+   et son dossier d'images.
 2. Identifie le deck : `<deck> bdeck info <fichier>.bdeck`. Cite le titre, l'UID et le nombre de cartes à
    l'utilisateur.
 3. Décompile :

@@ -31,7 +31,9 @@ public sealed class DeckMcpTests
         {
             "deck_yaml_validate", "deck_yaml_compile", "deck_bdeck_validate", "deck_bdeck_info",
             "deck_bdeck_decompile", "deck_legacy_validate", "deck_legacy_convert",
-            "deck_text_escape", "deck_text_code", "deck_text_render"
+            "deck_text_escape", "deck_text_code", "deck_text_render",
+            "deck_list", "deck_export", "deck_draft_import", "deck_draft_details",
+            "deck_discard_draft", "deck_apply_draft"
         }, tools.Select(tool => tool.Name).ToArray());
 
         var escape = await client.CallToolAsync("deck_text_escape",
@@ -52,11 +54,24 @@ public sealed class DeckMcpTests
             new Dictionary<string, object?> { ["sourcePath"] = "relative.bdeck" },
             cancellationToken: timeout.Token);
         Assert.IsTrue(path.IsError);
+        var networkPath = await client.CallToolAsync("deck_bdeck_info",
+            new Dictionary<string, object?> { ["sourcePath"] = "//server/share/deck.bdeck" },
+            cancellationToken: timeout.Token);
+        Assert.IsTrue(networkPath.IsError);
+        StringAssert.Contains(((ModelContextProtocol.Protocol.TextContentBlock)networkPath.Content[0]).Text,
+            "Network and device paths are not supported");
 
         var missingText = await client.CallToolAsync("deck_text_escape",
             new Dictionary<string, object?> { ["text"] = null },
             cancellationToken: timeout.Token);
         Assert.IsTrue(missingText.IsError);
+
+        var noConfirmation = await client.CallToolAsync("deck_apply_draft",
+            new Dictionary<string, object?> { ["draftId"] = "unused" },
+            cancellationToken: timeout.Token);
+        Assert.IsTrue(noConfirmation.IsError);
+        StringAssert.Contains(((ModelContextProtocol.Protocol.TextContentBlock)noConfirmation.Content[0]).Text,
+            "CONFIRMATION_UNAVAILABLE");
     }
 
     [TestMethod]

@@ -50,7 +50,7 @@ public sealed partial class LocalStore
         return InConnection(connection => CalculateDeckImportChanges(connection, records));
     }
 
-    public DeckImportChangeSummary ApplyDeckImport(PackageImportRecords records)
+    public DeckImportChangeSummary ApplyDeckImport(PackageImportRecords records, string? expectedRevision = null)
     {
         ArgumentNullException.ThrowIfNull(records);
         ValidateDeckImport(records);
@@ -59,6 +59,14 @@ public sealed partial class LocalStore
             using var transaction = connection.BeginTransaction();
             try
             {
+                if (expectedRevision is not null)
+                {
+                    LocalDatabase.EnsureCurrentSchemaVersion(connection);
+                    if (!string.Equals(expectedRevision, DeckRevision(connection, transaction, records.Package.Id), StringComparison.Ordinal))
+                    {
+                        throw new DeckImportConflictException();
+                    }
+                }
                 var changes = CalculateDeckImportChanges(connection, transaction, records);
                 bool packageExists;
                 using (var command = connection.CreateCommand())
@@ -586,27 +594,30 @@ public sealed partial class LocalStore
 
     public PackageRecord? GetPackage(string packageId)
     {
-        return InConnection(connection =>
-        {
-            using var command = connection.CreateCommand();
-            command.CommandText = """
+        return InConnection(connection => GetPackage(connection, null, packageId));
+    }
+
+    private static PackageRecord? GetPackage(SqliteConnection connection, SqliteTransaction? transaction, string packageId)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = """
                 SELECT id, name, created_at, updated_at, language
                 FROM packages
                 WHERE id = $id;
                 """;
-            command.Parameters.AddWithValue("$id", packageId);
-            using var reader = command.ExecuteReader();
-            return reader.Read()
-                ? new PackageRecord(
-                    reader.GetString(0),
-                    reader.GetString(1),
-                    ParseDate(reader.GetString(2)),
-                    ParseDate(reader.GetString(3)))
-                {
-                    Language = reader.IsDBNull(4) ? null : reader.GetString(4)
-                }
-                : null;
-        });
+        command.Parameters.AddWithValue("$id", packageId);
+        using var reader = command.ExecuteReader();
+        return reader.Read()
+            ? new PackageRecord(
+                reader.GetString(0),
+                reader.GetString(1),
+                ParseDate(reader.GetString(2)),
+                ParseDate(reader.GetString(3)))
+            {
+                Language = reader.IsDBNull(4) ? null : reader.GetString(4)
+            }
+            : null;
     }
 
     public bool RenamePackage(string packageId, string name)

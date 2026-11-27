@@ -287,6 +287,7 @@ public static class UiText
             ["DeckCompiledOnly"] = ("Seuls les fichiers .bdeck sont importables. Compilez le YAML ou convertissez le JSON avec l’outil de decks.", "Only .bdeck files can be imported. Compile YAML or convert JSON with the deck tool."),
             ["DeckMixedLanguages"] = ("Les langues de ce paquet diffèrent. Déclarez une langue de deck explicite avec l’outil de conversion avant de l’exporter.", "This package has mixed languages. Declare an explicit deck language with the conversion tool before exporting it."),
             ["DeckEditSource"] = ("Modifiez la source YAML, compilez-la puis réimportez le .bdeck pour conserver les contrôles et les images.", "Edit the YAML source, compile it and reimport the .bdeck to preserve controls and images."),
+            ["CardEditStale"] = ("La carte a été supprimée, archivée ou remplacée par une carte de deck. Les modifications de l'éditeur n'ont pas été enregistrées.", "The card was deleted, archived, or replaced by a deck card. The editor changes were not saved."),
             ["DeckImportPreviewTitle"] = ("Mettre à jour le deck", "Update deck"),
             ["DeckImportCountSummary"] = ("{0} ajoutée(s), {1} modifiée(s), {2} supprimée(s).", "{0} added, {1} modified, {2} removed."),
             ["DeckImportConfirm"] = ("Appliquer les modifications", "Apply changes"),

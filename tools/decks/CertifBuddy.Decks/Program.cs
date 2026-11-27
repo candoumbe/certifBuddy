@@ -2,6 +2,7 @@ using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Extensions.Skills;
 
 namespace CertifBuddy.Decks;
 
@@ -13,9 +14,14 @@ internal static class Program
         {
             var builder = Host.CreateApplicationBuilder();
             builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
-            builder.Services.AddMcpServer()
+            builder.Services.AddSingleton<DeckDraftSession>();
+            var server = builder.Services.AddMcpServer()
                 .WithStdioServerTransport()
-                .WithTools<DeckMcpTools>();
+                .WithTools<DeckMcpTools>()
+                .WithTools<DeckDatabaseTools>();
+#pragma warning disable MCPEXP005
+            server.WithSkillPackages([DeckSkill.Create()]);
+#pragma warning restore MCPEXP005
             await builder.Build().RunAsync();
             return 0;
         }

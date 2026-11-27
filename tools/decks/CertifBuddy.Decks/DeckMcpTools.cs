@@ -131,13 +131,18 @@ internal sealed class DeckMcpTools
         };
     }
 
-    private static string PathArgument(string path)
+    internal static string PathArgument(string path)
     {
         if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path))
         {
             throw new McpException("A non-empty absolute local path is required.");
         }
-        return path;
+        var fullPath = Path.GetFullPath(path);
+        if (fullPath.StartsWith(@"\\", StringComparison.Ordinal))
+        {
+            throw new McpException("Network and device paths are not supported.");
+        }
+        return fullPath;
     }
 
     private static string TextArgument(string text) => text

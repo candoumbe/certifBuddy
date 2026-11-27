@@ -35,6 +35,38 @@ public sealed class LocalDatabase
 
     public string DatabaseFilePath => _databaseFilePath;
 
+    public void ValidateExisting()
+    {
+        try
+        {
+            using var connection = OpenConnection();
+            EnsureCurrentSchemaVersion(connection);
+            VerifyIntegrity(connection);
+            VerifySchema(connection);
+        }
+        catch (LocalStorageException)
+        {
+            throw;
+        }
+        catch (Exception exception) when (exception is SqliteException or IOException
+            or UnauthorizedAccessException or InvalidOperationException)
+        {
+            throw new LocalStorageException("La base locale existante ne peut pas être vérifiée.", exception);
+        }
+    }
+
+    internal static void EnsureCurrentSchemaVersion(SqliteConnection connection)
+    {
+        var version = ReadSchemaVersion(connection);
+        if (version != CurrentSchemaVersion)
+        {
+            throw new LocalStorageException(
+                $"La base utilise la version de schéma {version} ; la version requise est {CurrentSchemaVersion}. Démarrez l'application correspondante.",
+                new InvalidOperationException("La base ne peut pas être migrée par le serveur MCP."),
+                LocalStorageErrorKind.IncompatibleVersion);
+        }
+    }
+
     public void Initialize()
     {
         try

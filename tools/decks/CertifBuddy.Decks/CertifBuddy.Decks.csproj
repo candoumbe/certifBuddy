@@ -14,10 +14,18 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
         <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+        <PackageReference Include="ModelContextProtocol.Extensions.Skills" Version="2.4.0" />
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="..\..\..\SKILLS\bdeck-authoring\SKILL.md" LogicalName="DeckSkill.SKILL.md" />
+        <EmbeddedResource Include="..\..\..\SKILLS\bdeck-authoring\references\correspondances.md" LogicalName="DeckSkill.references.correspondances.md" />
+        <EmbeddedResource Include="..\..\..\SKILLS\bdeck-authoring\references\pseudo-markdown-et-yaml.md" LogicalName="DeckSkill.references.pseudo-markdown-et-yaml.md" />
+        <EmbeddedResource Include="..\..\..\SKILLS\bdeck-authoring\references\traitement-source.md" LogicalName="DeckSkill.references.traitement-source.md" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="CertifBuddy.Tests" />
         <ProjectReference Include="..\..\..\CertifBuddy.Core\CertifBuddy.Core.csproj" />
+        <ProjectReference Include="..\..\..\CertifBuddy.Infrastructure\CertifBuddy.Infrastructure.csproj" />
     </ItemGroup>
     <Target Name="ExcludePublishedSymbols" AfterTargets="ComputeFilesToPublish">
         <ItemGroup>

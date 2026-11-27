@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 using ModelContextProtocol.Client;
+using ModelContextProtocol.Extensions.Skills;
+using ModelContextProtocol.Protocol;
 
 namespace CertifBuddy.Tests;
 
@@ -104,6 +106,23 @@ public sealed class DeckPublishedCliTests
                 cancellationToken: timeout.Token);
             Assert.AreNotEqual(true, result.IsError);
             Assert.IsTrue(result.StructuredContent!.Value.GetProperty("ok").GetBoolean());
+#pragma warning disable MCPEXP005
+            Assert.IsTrue(client.ServerCapabilities.SupportsSkills());
+            var skills = await client.ListSkillsAsync(cancellationToken: timeout.Token);
+            Assert.HasCount(1, skills);
+            var skill = await client.GetSkillAsync(skills[0].Uri, cancellationToken: timeout.Token);
+            Assert.AreEqual("skill://bdeck-authoring/SKILL.md", skill.Uri);
+            var resources = skill.Resources.Entries;
+            Assert.IsNotNull(resources);
+            Assert.HasCount(4, resources);
+            foreach (var resource in resources)
+            {
+                var contents = await client.ReadSkillResourceAsync(skill, resource.Uri, cancellationToken: timeout.Token);
+                Assert.IsInstanceOfType<TextResourceContents>(contents.Contents.Single());
+            }
+            var entry = await client.ReadSkillResourceAsync(skill, skill.Uri, cancellationToken: timeout.Token);
+            StringAssert.Contains(((TextResourceContents)entry.Contents.Single()).Text, "deck_draft_import");
+#pragma warning restore MCPEXP005
         }
         finally
         {
