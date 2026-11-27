@@ -18,7 +18,13 @@ internal static class Program
             var server = builder.Services.AddMcpServer()
                 .WithStdioServerTransport()
                 .WithTools<DeckMcpTools>()
-                .WithTools<DeckDatabaseTools>();
+                .WithTools<DeckDatabaseTools>()
+                .WithRequestFilters(filters => filters.AddListToolsFilter(next => async (request, cancellationToken) =>
+                {
+                    var result = await next(request, cancellationToken);
+                    result.Tools = result.Tools.Select(DeckMcpSchema.MakePortable).ToArray();
+                    return result;
+                }));
 #pragma warning disable MCPEXP005
             server.WithSkillPackages([DeckSkill.Create()]);
 #pragma warning restore MCPEXP005

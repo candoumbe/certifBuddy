@@ -106,6 +106,11 @@ public sealed class DeckPublishedCliTests
                 cancellationToken: timeout.Token);
             Assert.AreNotEqual(true, result.IsError);
             Assert.IsTrue(result.StructuredContent!.Value.GetProperty("ok").GetBoolean());
+            var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
+            var nullable = tools.Single(tool => tool.Name == "deck_draft_details").JsonSchema
+                .GetProperty("properties").GetProperty("cardUid");
+            CollectionAssert.AreEquivalent(new[] { "string", "null" }, nullable.GetProperty("anyOf")
+                .EnumerateArray().Select(branch => branch.GetProperty("type").GetString()).ToArray());
 #pragma warning disable MCPEXP005
             Assert.IsTrue(client.ServerCapabilities.SupportsSkills());
             var skills = await client.ListSkillsAsync(cancellationToken: timeout.Token);

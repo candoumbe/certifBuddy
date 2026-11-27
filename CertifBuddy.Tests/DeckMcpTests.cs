@@ -36,6 +36,35 @@ public sealed class DeckMcpTests
             "deck_discard_draft", "deck_apply_draft"
         }, tools.Select(tool => tool.Name).ToArray());
 
+        (string Tool, string[] Properties)[] nullableProperties =
+        [
+            ("deck_draft_details", ["cardUid"]),
+            ("deck_list", ["search"]),
+            ("deck_legacy_validate", ["language"]),
+            ("deck_legacy_convert", ["language", "enrichedYamlPath", "imagesPath"]),
+            ("deck_yaml_compile", ["enrichedYamlPath"])
+        ];
+        foreach (var (toolName, propertyNames) in nullableProperties)
+        {
+            var schema = tools.Single(tool => tool.Name == toolName).JsonSchema;
+            var required = schema.TryGetProperty("required", out var requiredProperties)
+                ? requiredProperties.EnumerateArray().Select(value => value.GetString()).ToArray()
+                : [];
+            foreach (var propertyName in propertyNames)
+            {
+                var property = schema.GetProperty("properties").GetProperty(propertyName);
+                Assert.IsFalse(property.TryGetProperty("type", out _), $"{toolName}.{propertyName}");
+                CollectionAssert.AreEquivalent(new[] { "string", "null" },
+                    property.GetProperty("anyOf").EnumerateArray()
+                        .Select(branch => branch.GetProperty("type").GetString()).ToArray());
+                CollectionAssert.DoesNotContain(required, propertyName);
+            }
+        }
+        var compileSchema = tools.Single(tool => tool.Name == "deck_yaml_compile").JsonSchema;
+        Assert.AreEqual("string", compileSchema.GetProperty("properties").GetProperty("sourcePath").GetProperty("type").GetString());
+        CollectionAssert.Contains(compileSchema.GetProperty("required").EnumerateArray()
+            .Select(value => value.GetString()).ToArray(), "sourcePath");
+
         var escape = await client.CallToolAsync("deck_text_escape",
             new Dictionary<string, object?> { ["text"] = "été ⟦choix⟧ *texte*\r\n" },
             cancellationToken: timeout.Token);
@@ -65,6 +94,15 @@ public sealed class DeckMcpTests
             new Dictionary<string, object?> { ["text"] = null },
             cancellationToken: timeout.Token);
         Assert.IsTrue(missingText.IsError);
+
+        var absentSource = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".json");
+        var absentLanguage = await client.CallToolAsync("deck_legacy_validate",
+            new Dictionary<string, object?> { ["sourcePath"] = absentSource }, cancellationToken: timeout.Token);
+        var nullLanguage = await client.CallToolAsync("deck_legacy_validate",
+            new Dictionary<string, object?> { ["sourcePath"] = absentSource, ["language"] = null }, cancellationToken: timeout.Token);
+        Assert.IsTrue(absentLanguage.IsError);
+        Assert.AreEqual(absentLanguage.StructuredContent!.Value.GetProperty("diagnostics")[0].GetProperty("code").GetString(),
+            nullLanguage.StructuredContent!.Value.GetProperty("diagnostics")[0].GetProperty("code").GetString());
 
         var noConfirmation = await client.CallToolAsync("deck_apply_draft",
             new Dictionary<string, object?> { ["draftId"] = "unused" },
