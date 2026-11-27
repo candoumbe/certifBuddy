@@ -30,6 +30,8 @@ n’est pas livré.
   `#2b2b2b` rendu transparent) ; pétales, bulles « Weee »/« Wooo » et poses ont été ajoutés dans son kit.
 - `preset-cat`, `preset-dog`, `preset-panda` et `preset-gibbon` ont été dessinés pour Certif Buddy le 2026-10-28 dans
   leurs kits, à la demande du porteur (aucune image tierce).
+- Le porteur a fait redessiner `preset-fox` le 2026-11-27 sur le gabarit du chat, du chien, du panda et du gibbon,
+  sans écharpe ni accessoire. Le preset garde ses trois couleurs approuvées (rouille, miel, ivoire).
 
 ## Régénération
 
