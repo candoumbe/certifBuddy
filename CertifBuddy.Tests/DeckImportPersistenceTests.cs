@@ -6,6 +6,68 @@ namespace CertifBuddy.Tests;
 public sealed class DeckImportPersistenceTests : LocalStoreTestBase
 {
     [TestMethod]
+    public void StalePlainCardEditor_CannotOverwriteImportedOrArchivedCard()
+    {
+        var (package, cards) = CreatePackageData(2);
+        Store.CreatePackage(package, cards, package.CreatedAt);
+        var deck = new DeckV2(package.Id, package.Name, "fr",
+            [new DeckCardV2(cards[0].Uid, null, "Imported", "Answer", [], [])]);
+        Store.ApplyDeckImport(ImportedPackage.FromDeckV2(deck).CreateRecords(deck.Title, Utc(2026, 11, 17, 8)));
+        var staleContent = new CardContent("Stale", "Answer", null, null, []);
+
+        Assert.IsFalse(Store.UpdateCard(cards[0].Id, staleContent, requirePlainActive: true));
+        Assert.IsFalse(Store.UpdateCard(cards[1].Id, staleContent, requirePlainActive: true));
+        var retained = Store.GetCards(package.Id).Single();
+        Assert.AreEqual("Imported", retained.Question);
+        Assert.IsNotNull(retained.DeckContent);
+    }
+
+    [TestMethod]
+    public void DraftPreview_DetectsChangesAndRejectsConcurrentEditsWithoutLosingProgress()
+    {
+        DeckCardV2 Card(string uid, string question) => new(uid, null, question, "A", [], []);
+        PackageImportRecords Records(params DeckCardV2[] cards) =>
+            ImportedPackage.FromDeckV2(new DeckV2("DECK", "Deck", "fr", cards))
+                .CreateRecords("Deck", Utc(2026, 11, 17, 8));
+        var first = Records(Card("A", "Initial"), Card("B", "Remove"));
+        Store.ApplyDeckImport(first);
+        var original = Store.GetCards("DECK")[0];
+        var review = Store.StartReview(original.Id, Utc(2026, 11, 17, 9));
+        Store.CompleteReview(review.Id, Utc(2026, 11, 17, 9, 1), ReviewOutcome.Good);
+        var state = Store.GetReviewState(original.Id);
+        var proposal = Records(Card("A", "Updated"), Card("C", "New"));
+        var preview = Store.PreviewDeckDraft(proposal);
+        CollectionAssert.AreEquivalent(new[] { "modified:A", "added:C", "archived:B" },
+            preview.Changes.Select(change => $"{change.Kind}:{change.Uid}").ToArray());
+        Assert.AreEqual("Initial", preview.Changes.Single(change => change.Uid == "A").Before!.Question);
+        Assert.AreEqual("Updated", preview.Changes.Single(change => change.Uid == "A").After!.Question);
+
+        Store.RenamePackage("DECK", "Concurrent");
+        Assert.ThrowsExactly<CertifBuddy.Infrastructure.DeckImportConflictException>(
+            () => Store.ApplyDeckImport(proposal, preview.Revision));
+        Assert.AreEqual("Concurrent", Store.GetPackage("DECK")!.Name);
+        Assert.HasCount(2, Store.GetCards("DECK"));
+        var refreshed = Store.PreviewDeckDraft(proposal);
+        Store.ApplyDeckImport(proposal, refreshed.Revision);
+        Assert.AreEqual(original.Id, Store.GetCards("DECK")[0].Id);
+        Assert.AreEqual(state, Store.GetReviewState(original.Id));
+        Assert.AreEqual(review.Id, Store.GetReviewEvents("DECK").Single().Id);
+        Assert.AreEqual("reactivated", Store.PreviewDeckDraft(first).Changes.Single(change => change.Uid == "B").Kind);
+    }
+
+    [TestMethod]
+    public void DraftPreview_NewDeckRejectsConcurrentCreation()
+    {
+        var deck = new DeckV2("NEW", "New", null, [new DeckCardV2("Q1", null, "Q", "A", [], [])]);
+        var records = ImportedPackage.FromDeckV2(deck).CreateRecords(deck.Title, Utc(2026, 11, 17, 8));
+        var preview = Store.PreviewDeckDraft(records);
+        Assert.AreEqual("create", preview.Operation);
+        Store.ApplyDeckImport(records);
+        Assert.ThrowsExactly<CertifBuddy.Infrastructure.DeckImportConflictException>(
+            () => Store.ApplyDeckImport(records, preview.Revision));
+    }
+
+    [TestMethod]
     public void ApplyDeckImport_PreservesRadioLayoutAndDefaultsOldStoredCardsToStacked()
     {
         var radio = new DeckChoiceControlV2("RADIO", DeckElementKind.Radio, "Choice",

@@ -1,8 +1,67 @@
 # Spécification 13 : CLI de l'outil de decks
 
-> **Statut :** refonte du CLI implémentée, avec diagnostics structurés, transformations textuelles et publication monofichier.
+> **Statut :** CLI et serveur MCP local implémentés ; intégration automatique à l'installateur à réaliser.
 > **Date :** 17/11/2026.
 > **Exécutable :** `CertifBuddy.Decks.exe` ; format compilé : `.bdeck`.
+
+## Mode MCP local
+
+`CertifBuddy.Decks.exe mcp` démarre un serveur MCP local en transport stdio, dans le même exécutable que le CLI.
+Les commandes CLI habituelles restent disponibles. Le client démarre le processus ; la sortie standard est réservée
+aux messages MCP et les journaux du serveur sont écrits sur la sortie d'erreur.
+
+Le serveur expose les outils `deck_yaml_validate`, `deck_yaml_compile`, `deck_bdeck_validate`, `deck_bdeck_info`,
+`deck_bdeck_decompile`, `deck_legacy_validate`, `deck_legacy_convert`, `deck_text_escape`, `deck_text_code` et
+`deck_text_render`. Les chemins de fichiers et dossiers transmis aux outils sont absolus. Les outils de texte
+acceptent directement le contenu en paramètre, sans utiliser l'entrée standard réservée au protocole.
+
+Les résultats reprennent l'enveloppe JSON et les diagnostics du CLI dans `structuredContent` et dans un bloc texte.
+Un échec de commande renseigne `isError` ; un chemin non absolu est également signalé comme erreur. La compilation,
+la conversion et la décompilation écrivent des fichiers, sans écrasement par défaut. Elles ne modifient pas la base
+locale. L'accès aux decks stockés utilise les outils suivants :
+
+| Outil | Fonction |
+|---|---|
+| `deck_list` | Liste paginée des decks locaux, filtrable par titre. |
+| `deck_export` | Exporte un deck complet en `.bdeck`, sans progression. |
+| `deck_draft_import` | Valide un `.bdeck` complet et prépare un brouillon en mémoire, sans écrire en base. |
+| `deck_draft_details` | Liste paginée des changements ou contenu avant/après d'une carte. Les images sont résumées par taille et empreinte SHA-256. |
+| `deck_discard_draft` | Supprime un brouillon. |
+| `deck_apply_draft` | Demande une confirmation explicite, puis applique le brouillon transactionnellement. |
+
+Un import est un remplacement complet : les cartes absentes sont archivées, avec leur progression et leur historique
+conservés. Un UID réintroduit réactive la carte. Le brouillon contient un instantané de la proposition, expire après
+30 minutes et reste propre au processus serveur, avec un maximum de cinq brouillons. Avant confirmation, l'agent peut
+consulter les détails ; la demande de confirmation présente l'identité, les métadonnées et les nombres de changements.
+Le serveur exige une réponse positive à une demande de formulaire MCP, même si le client autorise déjà l'outil.
+Sans prise en charge de cette demande, en cas de refus, d'expiration ou de conflit, aucune écriture n'a lieu.
+La révision est vérifiée dans la transaction d'écriture. Une modification concurrente du contenu du deck impose de
+recréer le brouillon ; une progression de révision seule ne provoque pas de conflit.
+
+Le serveur vérifie la base existante sans la créer ni la migrer. Il expose également le skill `bdeck-authoring` et
+ses références en ressources MCP avec manifeste vérifiable. L'extension skills est expérimentale et sa disponibilité
+dépend du client ; elle ne permet pas de présumer que celui-ci charge les instructions automatiquement.
+
+**Limite actuelle :** l'application desktop ne rafraîchit pas automatiquement les écrans déjà ouverts après une
+écriture externe. Une carte affichée ou un éditeur ouvert peut être périmé ; fermer l'application avant l'application
+d'un brouillon et la rouvrir ensuite évite cette situation. Un éditeur de carte simple ouvert avant l'import ne peut
+pas écraser une carte archivée ou convertie en carte de deck ; ses modifications non enregistrées sont refusées.
+
+### Configuration manuelle
+
+L'installateur Inno décrit dans la spécification 15 n'est pas encore implémenté et la distribution actuelle ne
+configure pas le MCP. Après avoir publié et installé l'exécutable à un emplacement connu, on peut l'ajouter à Copilot
+CLI sans remplacer les autres serveurs configurés :
+
+```powershell
+copilot mcp add certifbuddy -- 'C:\chemin\vers\CertifBuddy.Decks.exe' mcp
+```
+
+Le chemin est à adapter au poste. Si l'exécutable est dans le PATH du client, son nom peut remplacer le chemin.
+La configuration manuelle et les capacités de confirmation et de skills dépendent du client et de ses politiques.
+L'accès accordé au serveur permet des lectures locales et des écritures sur les chemins fournis, ainsi qu'une
+modification de la base après confirmation : n'autoriser que des clients et des instructions de confiance.
+Source : [configuration MCP de Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
 ## 1. Objet et contraintes
 
@@ -12,13 +71,13 @@ du pseudo-Markdown pour les agents qui produisent un deck.
 - Les auteurs du nouveau format utilisent [le contrat YAML](12-format-decks-et-cartes.md).
 - La conversion de l'ancien JSON est décrite séparément dans [le contrat legacy](14-conversion-legacy-decks.md).
 - Un seul exécutable, `CertifBuddy.Decks.exe`, fournit toutes les commandes.
-- L'outil est sans interaction, ne dépend pas de la solution, ne fait aucun accès réseau et n'écrit jamais dans
+- Le CLI est sans interaction, ne dépend pas de la solution, ne fait aucun accès réseau et n'écrit jamais dans
   les sources.
 - La validation est active par défaut. `--skip-validation` ne désactive ni les contrôles de sécurité,
   ni les limites, ni le parsing ou la cohérence nécessaire à l'encodage.
 - Aucune sortie partielle n'est publiée. Une erreur de publication préserve les sorties déjà présentes ou les
   restaure ; une restauration incomplète est diagnostiquée explicitement.
-- L'empaquetage et la publication du skill par une pipeline sont hors périmètre de cette spécification.
+- L'empaquetage et la publication par une pipeline restent couverts par la spécification 15.
 
 Le codec `.bdeck` est une archive ZIP avec manifeste JSON typé et versionné et images embarquées.
 La validation des images nécessite Windows, comme l'application Desktop.

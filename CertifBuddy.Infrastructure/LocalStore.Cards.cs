@@ -7,112 +7,121 @@ public sealed partial class LocalStore
 {
     public IReadOnlyList<CardRecord> GetCards(string packageId)
     {
-        return InConnection(connection =>
+        return InConnection(connection => GetCards(connection, null, packageId));
+    }
+
+    private static IReadOnlyList<CardRecord> GetCards(
+        SqliteConnection connection, SqliteTransaction? transaction, string packageId, bool active = true)
+    {
+        var cards = new List<CardRecord>();
+        using (var command = connection.CreateCommand())
         {
-            var cards = new List<CardRecord>();
-            using (var command = connection.CreateCommand())
-            {
-                command.CommandText = """
+            command.Transaction = transaction;
+            command.CommandText = """
                     SELECT cards.id, cards.uid, package_id, position, question, answer, explanation, language,
                            created_at, type, image_data, answer_image_data, state.level, deck_content
                     FROM cards
                     INNER JOIN card_review_state AS state ON state.card_id = cards.id
-                    WHERE package_id = $package_id AND is_active = 1
+                    WHERE package_id = $package_id AND is_active = $active
                     ORDER BY position;
                     """;
-                command.Parameters.AddWithValue("$package_id", packageId);
-                using var reader = command.ExecuteReader();
-                while (reader.Read())
+            command.Parameters.AddWithValue("$package_id", packageId);
+            command.Parameters.AddWithValue("$active", active ? 1 : 0);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                cards.Add(new CardRecord(
+                    reader.GetString(0),
+                    reader.GetString(2),
+                    reader.GetInt32(3),
+                    reader.GetString(4),
+                    reader.GetString(5),
+                    reader.IsDBNull(6) ? null : reader.GetString(6),
+                    reader.IsDBNull(7) ? null : reader.GetString(7),
+                    ParseDate(reader.GetString(8)),
+                    Array.Empty<string>())
                 {
-                    cards.Add(new CardRecord(
-                        reader.GetString(0),
-                        reader.GetString(2),
-                        reader.GetInt32(3),
-                        reader.GetString(4),
-                        reader.GetString(5),
-                        reader.IsDBNull(6) ? null : reader.GetString(6),
-                        reader.IsDBNull(7) ? null : reader.GetString(7),
-                        ParseDate(reader.GetString(8)),
-                        Array.Empty<string>())
-                    {
-                        Uid = reader.IsDBNull(1) ? reader.GetString(0) : reader.GetString(1),
-                        Type = ParseCardType(reader.GetString(9)),
-                        ImageData = reader.IsDBNull(10) ? null : (byte[])reader[10],
-                        AnswerImageData = reader.IsDBNull(11) ? null : (byte[])reader[11],
-                        ReviewLevel = reader.GetInt32(12),
-                        DeckContent = DeserializeDeckContent(
-                            reader.IsDBNull(13) ? null : reader.GetString(13))
-                    });
-                }
+                    Uid = reader.IsDBNull(1) ? reader.GetString(0) : reader.GetString(1),
+                    Type = ParseCardType(reader.GetString(9)),
+                    ImageData = reader.IsDBNull(10) ? null : (byte[])reader[10],
+                    AnswerImageData = reader.IsDBNull(11) ? null : (byte[])reader[11],
+                    ReviewLevel = reader.GetInt32(12),
+                    DeckContent = DeserializeDeckContent(
+                        reader.IsDBNull(13) ? null : reader.GetString(13))
+                });
             }
+        }
 
-            if (cards.Count == 0)
-            {
-                return (IReadOnlyList<CardRecord>)cards;
-            }
+        if (cards.Count == 0)
+        {
+            return (IReadOnlyList<CardRecord>)cards;
+        }
 
-            var tagsByCard = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-            using (var command = connection.CreateCommand())
-            {
-                command.CommandText = """
+        var tagsByCard = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = """
                     SELECT tags.card_id, tags.tag
                     FROM card_tags AS tags
                     INNER JOIN cards ON cards.id = tags.card_id
-                    WHERE cards.package_id = $package_id AND cards.is_active = 1
+                    WHERE cards.package_id = $package_id AND cards.is_active = $active
                     ORDER BY cards.position, tags.position;
                     """;
-                command.Parameters.AddWithValue("$package_id", packageId);
-                using var reader = command.ExecuteReader();
-                while (reader.Read())
-                {
-                    var cardId = reader.GetString(0);
-                    if (!tagsByCard.TryGetValue(cardId, out var tags))
-                    {
-                        tags = [];
-                        tagsByCard.Add(cardId, tags);
-                    }
-
-                    tags.Add(reader.GetString(1));
-                }
-            }
-
-            var choicesByCard = new Dictionary<string, List<CardChoice>>(StringComparer.Ordinal);
-            using (var command = connection.CreateCommand())
+            command.Parameters.AddWithValue("$package_id", packageId);
+            command.Parameters.AddWithValue("$active", active ? 1 : 0);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
             {
-                command.CommandText = """
+                var cardId = reader.GetString(0);
+                if (!tagsByCard.TryGetValue(cardId, out var tags))
+                {
+                    tags = [];
+                    tagsByCard.Add(cardId, tags);
+                }
+
+                tags.Add(reader.GetString(1));
+            }
+        }
+
+        var choicesByCard = new Dictionary<string, List<CardChoice>>(StringComparer.Ordinal);
+        using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = """
                     SELECT choices.card_id, choices.text, choices.is_correct
                     FROM card_choices AS choices
                     INNER JOIN cards ON cards.id = choices.card_id
-                    WHERE cards.package_id = $package_id AND cards.is_active = 1
+                    WHERE cards.package_id = $package_id AND cards.is_active = $active
                     ORDER BY cards.position, choices.position;
                     """;
-                command.Parameters.AddWithValue("$package_id", packageId);
-                using var reader = command.ExecuteReader();
-                while (reader.Read())
+            command.Parameters.AddWithValue("$package_id", packageId);
+            command.Parameters.AddWithValue("$active", active ? 1 : 0);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var cardId = reader.GetString(0);
+                if (!choicesByCard.TryGetValue(cardId, out var choices))
                 {
-                    var cardId = reader.GetString(0);
-                    if (!choicesByCard.TryGetValue(cardId, out var choices))
-                    {
-                        choices = [];
-                        choicesByCard.Add(cardId, choices);
-                    }
-
-                    choices.Add(new CardChoice(reader.GetString(1), reader.GetInt64(2) == 1));
+                    choices = [];
+                    choicesByCard.Add(cardId, choices);
                 }
-            }
 
-            return cards
-                .Select(card => card with
-                {
-                    Tags = tagsByCard.TryGetValue(card.Id, out var tags)
-                        ? tags
-                        : Array.Empty<string>(),
-                    Choices = choicesByCard.TryGetValue(card.Id, out var choices)
-                        ? choices
-                        : Array.Empty<CardChoice>()
-                })
-                .ToArray();
-        });
+                choices.Add(new CardChoice(reader.GetString(1), reader.GetInt64(2) == 1));
+            }
+        }
+
+        return cards
+            .Select(card => card with
+            {
+                Tags = tagsByCard.TryGetValue(card.Id, out var tags)
+                    ? tags
+                    : Array.Empty<string>(),
+                Choices = choicesByCard.TryGetValue(card.Id, out var choices)
+                    ? choices
+                    : Array.Empty<CardChoice>()
+            })
+            .ToArray();
     }
 
     public CardRecord CreateCard(
@@ -216,8 +225,9 @@ public sealed partial class LocalStore
     /// <param name="cardId">The identifier of the card to update.</param>
     /// <param name="content">The new card content.</param>
     /// <param name="reviewLevel">A non-negative level, or null to preserve it. Review dates and history are preserved.</param>
-    /// <returns>False if the card no longer exists; otherwise true.</returns>
-    public bool UpdateCard(string cardId, CardContent content, int? reviewLevel = null)
+    /// <param name="requirePlainActive">Reject a card that was archived or converted to a deck card while its editor was open.</param>
+    /// <returns>False if the card no longer exists or no longer satisfies the requested condition; otherwise true.</returns>
+    public bool UpdateCard(string cardId, CardContent content, int? reviewLevel = null, bool requirePlainActive = false)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(cardId);
         if (reviewLevel < 0)
@@ -241,7 +251,7 @@ public sealed partial class LocalStore
                         image_data = $image_data,
                         answer_image_data = $answer_image_data,
                         deck_content = $deck_content
-                    WHERE id = $id;
+                    WHERE id = $id AND ($require_plain_active = 0 OR (is_active = 1 AND deck_content IS NULL));
                     """,
                     ("$question", normalizedContent.Question),
                     ("$answer", normalizedContent.Answer),
@@ -251,7 +261,8 @@ public sealed partial class LocalStore
                     ("$image_data", normalizedContent.ImageData),
                     ("$answer_image_data", normalizedContent.AnswerImageData),
                     ("$deck_content", SerializeDeckContent(normalizedContent.DeckContent)),
-                    ("$id", cardId));
+                    ("$id", cardId),
+                    ("$require_plain_active", requirePlainActive ? 1 : 0));
                 if (updated == 0)
                 {
                     transaction.Commit();

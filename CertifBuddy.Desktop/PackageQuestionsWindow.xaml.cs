@@ -124,11 +124,11 @@ public partial class PackageQuestionsWindow : Window
 
         try
         {
-            if (!_localStore.UpdateCard(selectedCard.Card.Id, content, editor.EditedReviewLevel))
+            if (!_localStore.UpdateCard(selectedCard.Card.Id, content, editor.EditedReviewLevel, requirePlainActive: true))
             {
                 MessageBox.Show(
                     this,
-                    Text("CardMissing"),
+                    Text("CardEditStale"),
                     Text("CardEditorInvalidTitle"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);

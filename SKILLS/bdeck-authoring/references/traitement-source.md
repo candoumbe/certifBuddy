@@ -207,7 +207,7 @@ Exemple en Python pour une carte à choix unique, à compléter pour les autres 
 import json
 import subprocess
 
-DECK = r"C:/chemin/du/skill/bin/CertifBuddy.Decks.exe"
+DECK = "CertifBuddy.Decks.exe"
 
 
 def escape(text, *options):

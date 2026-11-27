@@ -39,6 +39,12 @@ L'implémentation doit mettre à jour [la pipeline](../azure-pipelines.yml) et
 L'installateur signale que l'utilisation du skill nécessite un CLI accessible par le PATH. Si l'ajout
 au PATH est refusé, ne pas annoncer que cette accessibilité est garantie.
 
+Le même exécutable propose aussi un serveur MCP local et embarque son skill. La configuration manuelle et ses
+limites sont décrites dans [la spécification 13](13-outil-decks.md). L'enregistrement automatique auprès de
+Copilot CLI et sa mise à jour par l'installateur restent à implémenter ; ils ne doivent pas écraser les autres
+serveurs configurés ni accorder automatiquement leurs permissions. La disponibilité des skills et de la confirmation
+dépend du client MCP.
+
 ## 3. Version commune et contrôle au lancement du skill
 
 La pipeline de build est responsable d'une version commune `majeur.mineur.build`, injectée dans :
