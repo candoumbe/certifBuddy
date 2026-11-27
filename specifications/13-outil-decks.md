@@ -37,6 +37,8 @@ Le serveur exige une réponse positive à une demande de formulaire MCP, même s
 Sans prise en charge de cette demande, en cas de refus, d'expiration ou de conflit, aucune écriture n'a lieu.
 La révision est vérifiée dans la transaction d'écriture. Une modification concurrente du contenu du deck impose de
 recréer le brouillon ; une progression de révision seule ne provoque pas de conflit.
+Les propriétés nullable des schémas MCP utilisent des branches `anyOf`, dont une branche `null`, plutôt qu'un
+tableau de types ; l'absence d'une propriété et la valeur explicite `null` restent distinctes.
 
 Le serveur vérifie la base existante sans la créer ni la migrer. Il expose également le skill `bdeck-authoring` et
 ses références en ressources MCP avec manifeste vérifiable. L'extension skills est expérimentale et sa disponibilité
@@ -46,6 +48,13 @@ dépend du client ; elle ne permet pas de présumer que celui-ci charge les inst
 écriture externe. Une carte affichée ou un éditeur ouvert peut être périmé ; fermer l'application avant l'application
 d'un brouillon et la rouvrir ensuite évite cette situation. Un éditeur de carte simple ouvert avant l'import ne peut
 pas écraser une carte archivée ou convertie en carte de deck ; ses modifications non enregistrées sont refusées.
+
+**Comportement cible, à implémenter :** refuser l'application d'un import si un éditeur du deck concerné est ouvert
+ou si l'import modifie ou archive une carte en cours de révision. La carte affichée reste répondable ; l'agent peut
+réessayer après fermeture de l'éditeur ou fin de la révision. La vérification et l'écriture doivent être coordonnées
+entre processus sans fenêtre de course, y compris lors de l'ouverture d'un éditeur ou d'une révision. Un refus ne
+modifie ni le deck ni la progression. Après une application réussie, les vues desktop concernées sont rechargées
+sans perdre d'édition ni perturber une révision non concernée. Préserver l'historique et la progression.
 
 ### Configuration manuelle
 
@@ -313,8 +322,8 @@ Le nettoyage d'une sauvegarde échoué après une publication cohérente accompa
 - L'exécutable est Windows `win-x64`, publié en un seul fichier dépendant du framework.
 - Le runtime déclaré requis est .NET 10 ; `<RollForward>Major</RollForward>` permet aussi les majeures plus récentes.
 - Le projet reste autonome de la solution : il doit pouvoir être publié et lancé depuis un autre dossier.
-- La livraison et l'empaquetage du skill sont traités séparément dans
-  [l'US 15](15-installation-et-deploiement.md), qui injecte la version commune dans l'application, le CLI et le skill.
+- La livraison du skill embarqué est traitée dans [l'US 15](15-installation-et-deploiement.md), qui prévoit
+  l'injection d'une version commune dans l'application, le CLI et le skill avant la compilation.
 
 Publication :
 
@@ -390,6 +399,9 @@ Les critères ci-dessous sont requis ; ils ne signifient pas que les tests ont d
 17. Le YAML écrit par un script avec des chaînes JSON (`\n`, `\t`, `\\`, `\"`, `\uXXXX` et caractères non ASCII)
     se comporte comme un YAML équivalent à blocs littéraux `|-`.
 18. Erreurs de lecture, validation ou publication n'écrivent aucune sortie partielle et préservent les sources.
+19. Un import touchant une carte en cours de révision ou un deck en cours d'édition est refusé sans écriture ;
+    les ouvertures concurrentes ne peuvent pas contourner le refus. Après fermeture ou fin de révision, un nouvel
+    essai conserve progression et historique. Les vues affectées sont actualisées après une application réussie.
 
 ## 8. Décisions actées
 

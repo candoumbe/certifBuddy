@@ -1,13 +1,13 @@
 # Spécification 15 : installation, mises à jour et déploiement
 
-> **US 15 :** installer et mettre à jour Certif Buddy, son CLI et son skill.
-> **Statut :** décisions confirmées à implémenter ; points ouverts explicités en section 8.
+> **US 15 :** installer et mettre à jour Certif Buddy, son CLI et son serveur MCP.
+> **Statut :** cible à implémenter ; la distribution effective reste ClickOnce jusqu'à sa migration.
 > **Date :** 17/11/2026.
 
 ## 1. Objectif et périmètre
 
-Un installateur Windows x64 Inno Setup distribue l'application, le CLI de decks et, en option, le skill
-`bdeck-authoring`. Il remplace la distribution ClickOnce pour les nouvelles releases.
+Un installateur Windows x64 Inno Setup distribue l'application et le CLI de decks, qui embarque le serveur MCP
+et le skill `bdeck-authoring`. Il remplace la distribution ClickOnce pour les nouvelles releases.
 Il n'y a pas de plan de transition des installations ClickOnce : aucune dernière release de migration,
 aucun transfert automatique ni désinstallation automatique de ClickOnce ne sont demandés.
 Cette exclusion n'autorise pas la suppression des données personnelles locales.
@@ -19,31 +19,28 @@ L'implémentation doit mettre à jour [la pipeline](../azure-pipelines.yml) et
 
 ## 2. Installation et destinations
 
-- L'application et `CertifBuddy.Decks.exe` sont installés ensemble, à un emplacement applicatif stable.
+- L'application et `CertifBuddy.Decks.exe` sont installés ensemble par utilisateur, à un emplacement applicatif
+  stable. Le runtime partagé, s'il manque, peut nécessiter une élévation distincte.
 - Le CLI n'est plus embarqué dans le skill. Une option ajoute son dossier au PATH ; les mises à jour ne
   doivent pas dupliquer cette entrée ni supprimer des entrées étrangères.
 - La seule intégration nommée dans l'interface est **GitHub Copilot CLI**. Aucun choix VS Code ou Claude
   n'est affiché.
-- L'installation du skill est facultative. Le dossier personnel habituel est
-  `%USERPROFILE%\.copilot\skills`, contenant le sous-dossier `bdeck-authoring`.
-- La détection de Copilot CLI est indicative, jamais une preuve d'authentification ou de disponibilité
-  des skills. Si l'option est sélectionnée et que la cible n'est pas détectée, proposer de sélectionner
-  un dossier de skills. Il ne faut pas demander le chemin de l'exécutable Copilot.
-- Le dossier sélectionné est le parent du skill, pas le dossier applicatif ni obligatoirement un dossier
-  nommé littéralement `SKILLS`. Aucun contrôle n'impose un fournisseur : une autre arborescence compatible
-  peut être désignée sans intégration officiellement affichée.
-- Copier les instructions et références du skill, sans binaire ; conserver la destination choisie.
-- Installer un skill n'accorde aucune permission d'exécution aux agents et ne modifie pas leurs
-  autorisations, leur authentification ni les politiques d'organisation.
+- L'enregistrement du MCP auprès de Copilot CLI est proposé par défaut et peut être désactivé.
+  Il référence le chemin absolu stable de `CertifBuddy.Decks.exe` avec l'argument `mcp`.
+- Le skill et ses références sont distribués uniquement par le serveur MCP, sans copie séparée ni choix
+  de dossier de skills. Leur utilisation dépend du support de l'extension expérimentale par le client :
+  l'enregistrement du serveur ne garantit pas que le skill soit chargé.
+- La détection de Copilot CLI est indicative, jamais une preuve d'authentification ou de disponibilité.
+  Son absence ou un échec d'enregistrement ne bloque pas l'installation de l'application ; le résultat
+  partiel et les instructions de configuration manuelle sont signalés.
+- L'enregistrement ne modifie pas les autorisations, l'authentification ni les politiques des agents.
 
 L'installateur signale que l'utilisation du skill nécessite un CLI accessible par le PATH. Si l'ajout
 au PATH est refusé, ne pas annoncer que cette accessibilité est garantie.
 
-Le même exécutable propose aussi un serveur MCP local et embarque son skill. La configuration manuelle et ses
-limites sont décrites dans [la spécification 13](13-outil-decks.md). L'enregistrement automatique auprès de
-Copilot CLI et sa mise à jour par l'installateur restent à implémenter ; ils ne doivent pas écraser les autres
-serveurs configurés ni accorder automatiquement leurs permissions. La disponibilité des skills et de la confirmation
-dépend du client MCP.
+La configuration manuelle et ses limites sont décrites dans [la spécification 13](13-outil-decks.md).
+L'enregistrement ne doit pas écraser les autres serveurs ni accorder automatiquement leurs permissions.
+La confirmation d'import reste obligatoire côté serveur et dépend du client MCP.
 
 ## 3. Version commune et contrôle au lancement du skill
 
@@ -57,7 +54,8 @@ La pipeline de build est responsable d'une version commune `majeur.mineur.build`
 Les versions du schéma YAML et du codec `.bdeck` restent indépendantes de la version de release.
 Les champs Windows nécessitant quatre composantes reçoivent une représentation compatible, avec une
 quatrième composante à zéro. Les bornes des formats cibles sont vérifiées avant compilation.
-Les substitutions dans le skill sont faites dans la copie de staging, sans modifier les sources du dépôt.
+Les substitutions dans le skill sont faites dans une copie de staging avant compilation et embarquement,
+sans modifier les sources du dépôt.
 
 ### 3.1 Version saisie par l'opérateur
 
@@ -101,22 +99,24 @@ La tolérance d'une divergence sur un poste n'autorise pas à fabriquer une rele
 
 ## 4. Mise à jour et protection des fichiers
 
-- Conserver les choix de composants, l'option PATH et la destination du skill des installations précédentes.
-- Mettre à jour ensemble application, CLI et copie gérée du skill. Le skill comprend instructions et références.
-- Remplacer automatiquement un skill installé par Certif Buddy seulement s'il n'a pas été modifié localement.
-  Identifier les fichiers gérés et leurs empreintes, sans se fier au seul nom du dossier.
-- Pour un skill modifié ou un homonyme non géré, proposer conservation ou sauvegarde puis remplacement,
-  sans écrasement silencieux. Une conservation peut entraîner une divergence de versions tolérée selon 3.2.
-- Si Copilot CLI n'est plus détecté, avertir sans bloquer la mise à jour de l'application.
-- Si l'installation du composant skill échoue, diagnostiquer explicitement le résultat partiel ;
-  ne pas annoncer un succès complet.
+- Conserver les choix d'enregistrement MCP et d'option PATH des installations précédentes.
+- Mettre à jour ensemble application et CLI avec son skill embarqué, instructions et références comprises.
+- Ne modifier automatiquement une entrée MCP homonyme que si elle est gérée et inchangée. Si elle est modifiée
+  ou non gérée, demander de la conserver ou de la remplacer ; en mode silencieux, la conserver.
+- À la désinstallation, retirer uniquement l'entrée créée par Certif Buddy si elle est inchangée. Conserver les
+  autres serveurs, les entrées modifiées et les données personnelles.
+- Si Copilot CLI n'est pas détecté ou si l'enregistrement échoue, signaler le résultat partiel sans bloquer
+  l'installation ou la mise à jour de l'application.
+- Si un client utilise encore le serveur, demander de le fermer avant de remplacer l'exécutable. Si le verrou
+  persiste, reporter la mise à jour et signaler le résultat, sans tuer automatiquement de processus.
 - Préserver les données locales de l'application. Une erreur de mise à jour ne doit pas laisser silencieusement
   un mélange partiellement publié de fichiers du même composant.
 
 Inno Setup ne remplace pas à lui seul la recherche automatique de mises à jour de ClickOnce.
-Prévoir la consultation des métadonnées de dernière release, le téléchargement et la vérification de
-l'installateur signé, puis son lancement avec confirmation utilisateur. Le mécanisme conserve les choix
-précédents et signale les échecs. Les détails encore ouverts figurent en section 8.
+Reproduire le comportement du profil ClickOnce actuel : rechercher les mises à jour avant le lancement,
+sans les rendre obligatoires. Consulter les métadonnées de dernière release, télécharger et vérifier
+l'installateur signé, puis le lancer avec confirmation utilisateur. Le mécanisme conserve les choix
+précédents, signale les échecs et ne bloque pas l'application en cas d'indisponibilité réseau.
 
 ## 5. Conversion des JSON existants
 
@@ -141,13 +141,13 @@ ni une conversion de la progression des utilisateurs.
 ## 6. Pipeline Azure DevOps cible
 
 1. Résoudre et réserver la version commune ; vérifier les versions et entrées requises.
-2. Compiler et tester l'application et le CLI avec le SDK .NET retenu.
-3. Publier l'application et le CLI Windows x64 ; préparer le skill sans binaire et injecter sa version.
+2. Préparer et versionner le skill embarqué, puis compiler et tester l'application et le CLI avec le SDK .NET retenu.
+3. Publier l'application et le CLI Windows x64 avec ce skill.
    Vérifier les assets `.bdeck` et les ressources attendues.
 4. Signer les exécutables distribués, compiler Inno Setup avec une version d'outil maîtrisée, puis signer
    l'installateur. Vérifier les signatures après fabrication ; ne plus modifier les fichiers signés.
 5. Tester installation neuve et mise à niveau dans un environnement Windows isolé et réinitialisable,
-   notamment PATH, dossiers personnalisés, composants optionnels, versions et préservation des données.
+   notamment PATH, configuration MCP, options, versions et préservation des données.
 6. Conserver l'artefact signé et ses métadonnées dans Azure DevOps.
 7. Déployer ce même artefact vers Azure Blob Storage dans un emplacement versionné immuable.
 8. Vérifier le téléchargement public et l'intégrité de l'artefact, puis publier l'annonce de dernière
@@ -178,8 +178,9 @@ de Certif Buddy.
 
 ## 7. Critères d'acceptation
 
-1. Un installateur Inno Setup installe application et CLI ; le skill est facultatif et sans binaire.
-2. Seul « GitHub Copilot CLI » apparaît comme intégration ; un dossier de skills personnalisé est accepté.
+1. Un installateur Inno Setup installe application et CLI ; le skill est fourni uniquement via le MCP.
+2. Seul « GitHub Copilot CLI » apparaît comme intégration ; son enregistrement MCP est optionnel et activé
+   par défaut. Son absence ou un échec est signalé sans empêcher l'installation.
 3. Le CLI fonctionne via le PATH depuis un nouveau terminal, hors du dossier de l'application.
 4. Majeur/mineur doivent être saisis ; une valeur absente ou invalide bloque la compilation.
    Après un build `1.2`, saisir `1.1` produit un avertissement très visible sans bloquer à lui seul le build ;
@@ -192,8 +193,8 @@ de Certif Buddy.
    avertissement systématique, erreurs réelles toujours explicites.
 8. Les JSON sont convertis sans changement éditorial et les `.bdeck` distribués préservent leurs UID
    entre releases. La pipeline vérifie les assets réellement publiés.
-9. Une mise à niveau conserve options, destinations et données ; un skill personnalisé n'est pas écrasé
-   silencieusement. Les échecs de composant sont visibles.
+9. Une mise à niveau conserve options et données ; une entrée MCP modifiée ou étrangère n'est jamais écrasée
+   silencieusement. Une désinstallation ne retire que l'entrée gérée et inchangée. Les échecs sont visibles.
 10. Tests et signatures sont vérifiés avant publication ; l'annonce de dernière version ne référence
     jamais un artefact non vérifié ou partiellement transféré.
 11. Sur un poste sans .NET, l'installateur fournit le Desktop Runtime requis sans téléchargement ;
@@ -202,9 +203,6 @@ de Certif Buddy.
 
 ## 8. Points ouverts et recommandations
 
-- **Recherche de mises à jour :** fréquence de vérification et comportement hors ligne à préciser.
-- **Portée Windows :** installation par utilisateur ou par machine et élévation à préciser.
-- `TODO(edge-case): définir la désinstallation du skill et le traitement des personnalisations en installation silencieuse.`
 - `TODO(edge-case): définir la récupération après interruption de mise à niveau ; changer l'annonce de release ne restaure pas les postes déjà mis à jour.`
 - `TODO(edge-case): un agent déjà ouvert peut conserver un ancien PATH ; prévoir une indication de redémarrage du terminal ou de l'application hôte.`
 
