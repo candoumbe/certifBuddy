@@ -1,0 +1,7047 @@
+schemaVersion: 2
+uid: 16B30330-02AF-4F22-ABC3-05C86193445D
+title: PL-900 Power Platform Fundamentals
+language: en
+cards:
+- uid: BBF60C6F-AF58-4138-8D27-019C0D4A0CA0
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Combine Power Apps and Power Automate for a business approval solution.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+
+
+    Typical use case: Combine Power Apps and Power Automate for a business approval solution.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Power Pages
+    - id: B
+      label: Power Platform overview
+    - id: C
+      label: Power Apps
+    - id: D
+      label: Power Automate
+  tags:
+  - pl900
+  - power-platform-overview
+  - single-choice
+- uid: F70462DB-21E0-41F4-BE64-6E4610AA3978
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+
+    - Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
+
+
+    Typical use case: Combine Power Apps and Power Automate for a business approval solution.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Solutions: Approval actions route a decision to an authorized person.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Platform overview: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Flow run history: ______ provides execution information for diagnosing cloud-flow behavior.'
+    expected: true
+  tags:
+  - pl900
+  - power-platform-overview
+  - multiple-choice
+- uid: BDCE7C95-3C10-4703-B74A-38344710006C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+
+
+    Typical use case: Combine Power Apps and Power Automate for a business approval solution.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: AI Builder
+    - id: B
+      label: Power Platform overview
+    - id: C
+      label: Power Pages
+    - id: D
+      label: Power Automate
+  tags:
+  - pl900
+  - power-platform-overview
+  - drop-down
+- uid: 8EC16D04-ABBA-4353-B4EC-6CBC53CE21A1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Custom connectors: ______ integrate APIs not covered by standard connectors. {{S1}}
+
+    - Dataverse relationships: ______ allows supported query operations to run at the data source instead of downloading all rows. {{S2}}
+
+    - Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Custom connectors: Custom connectors integrate APIs not covered by standard connectors.
+
+    - Dataverse relationships: Relationships connect records across tables.
+
+    - Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+
+
+    Typical use case: Combine Power Apps and Power Automate for a business approval solution.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-platform-overview
+  - yes-no
+- uid: AAD3869A-D463-4D81-84B0-23F2602D29BE
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Create a mobile app for field inspections.
+
+
+    **Proposed solution:** Use Power Apps.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Power Apps: Power Apps builds custom business applications with low-code experiences.
+
+
+    Typical use case: Create a mobile app for field inspections.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-apps
+  - solution-evaluation
+- uid: 192079E5-D524-4ED9-A166-BE982454D07C
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power Apps?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Apps: Power Apps builds custom business applications with low-code experiences.
+
+
+    Typical use case: Create a mobile app for field inspections.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ builds secure external-facing business websites.
+    - id: B
+      label: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+    - id: C
+      label: ______ automates workflows across apps and services.
+    - id: D
+      label: ______ builds custom business applications with low-code experiences.
+  tags:
+  - pl900
+  - power-apps
+  - single-choice
+- uid: 9464A036-6211-49CF-ACBD-15A733F9B6D7
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ builds custom business applications with low-code experiences.
+  answer: >-
+    Power Apps
+
+
+    Typical use case: Create a mobile app for field inspections.
+  elements: []
+  tags:
+  - pl900
+  - power-apps
+  - fill-in-the-blank
+- uid: 26A91F06-0CBB-4F56-A47C-3C0D458C5E23
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Apps is and when you would use it.
+  answer: >-
+    Power Apps builds custom business applications with low-code experiences.
+
+
+    Typical use case: Create a mobile app for field inspections.
+  elements: []
+  tags:
+  - pl900
+  - power-apps
+  - open-question
+- uid: 0372AACC-8C9C-491C-BC1E-805FD6761929
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Canvas apps: Canvas apps provide flexible UI design with screens and controls.
+
+    - Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
+
+
+    Typical use case: Build a phone-first data-entry interface with a custom layout.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power BI reports: Role-based access limits application actions to authorized people.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Canvas apps: ______ provide flexible UI design with screens and controls.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Canvas apps: ______ defines ownership, security, environments, and deployment rules.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.'
+    expected: true
+  tags:
+  - pl900
+  - canvas-apps
+  - multiple-choice
+- uid: 1A521401-CABE-4C00-9773-463DC23FFF62
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provide flexible UI design with screens and controls."
+
+
+    {{CHOICE}}
+  answer: >-
+    Canvas apps: Canvas apps provide flexible UI design with screens and controls.
+
+
+    Typical use case: Build a phone-first data-entry interface with a custom layout.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Sharing canvas apps
+    - id: B
+      label: Canvas apps
+    - id: C
+      label: Power Apps mobile
+    - id: D
+      label: Agent knowledge sources
+  tags:
+  - pl900
+  - canvas-apps
+  - drop-down
+- uid: 511BA0A2-CDBA-4EDF-8038-01F23FB0020F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Dataverse tables: ______ represent business entities and their columns and rows. {{S1}}
+
+    - Canvas apps: Role-based access limits application actions to authorized people. {{S2}}
+
+    - Environments: ______ separate Power Platform resources, users, and data into managed boundaries. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Dataverse tables: Tables represent business entities and their columns and rows.
+
+    - Canvas apps: Canvas apps provide flexible UI design with screens and controls.
+
+    - Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
+
+
+    Typical use case: Build a phone-first data-entry interface with a custom layout.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - canvas-apps
+  - yes-no
+- uid: 5D6B0535-F9BE-44C7-B1D9-3E83D3010CEE
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ is a managed data platform with tables, relationships, and security for business applications. {{M1}}
+
+    - ______ defines ownership, security, environments, and deployment rules. {{M2}}
+
+    - ______ provide flexible UI design with screens and controls. {{M3}}
+  answer: >-
+    - Microsoft Dataverse: Dataverse is a managed data platform with tables, relationships, and security for business applications.
+
+    - Low-code governance: Low-code governance defines ownership, security, environments, and deployment rules.
+
+    - Canvas apps: Canvas apps provide flexible UI design with screens and controls.
+
+
+    Typical use case: Build a phone-first data-entry interface with a custom layout.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Microsoft Dataverse
+    - id: B
+      label: Approval flows
+    - id: C
+      label: Canvas apps
+    - id: D
+      label: Low-code governance
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Dataverse
+    - id: B
+      label: Approval flows
+    - id: C
+      label: Canvas apps
+    - id: D
+      label: Low-code governance
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Dataverse
+    - id: B
+      label: Approval flows
+    - id: C
+      label: Canvas apps
+    - id: D
+      label: Low-code governance
+  tags:
+  - pl900
+  - canvas-apps
+  - matching
+- uid: 6EFC0F40-BE81-4BE7-8F3D-399F0557D21B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Model-driven apps?
+
+
+    {{CHOICE}}
+  answer: >-
+    Model-driven apps: Model-driven apps derive a data-oriented UI from Dataverse tables, forms, and views.
+
+
+    Typical use case: Create a case-management app with consistent relational records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ derive a data-oriented UI from Dataverse tables, forms, and views.
+    - id: B
+      label: ______ connect records across tables.
+    - id: C
+      label: ______ automates workflows across apps and services.
+    - id: D
+      label: ______ provide flexible UI design with screens and controls.
+  tags:
+  - pl900
+  - model-driven-apps
+  - single-choice
+- uid: 37882983-642F-40F3-8A8F-69C76AF4B2C8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ derive a data-oriented UI from Dataverse tables, forms, and views.
+  answer: >-
+    Model-driven apps
+
+
+    Typical use case: Create a case-management app with consistent relational records.
+  elements: []
+  tags:
+  - pl900
+  - model-driven-apps
+  - fill-in-the-blank
+- uid: 395732A9-32B8-41FA-9C40-C6572A6FDF34
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Model-driven apps is and when you would use it.
+  answer: >-
+    Model-driven apps derive a data-oriented UI from Dataverse tables, forms, and views.
+
+
+    Typical use case: Create a case-management app with consistent relational records.
+  elements: []
+  tags:
+  - pl900
+  - model-driven-apps
+  - open-question
+- uid: 47381D15-BBFC-401C-90B3-6A1E5FF68976
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Create a case-management app with consistent relational records.
+
+
+    {{CHOICE}}
+  answer: >-
+    Model-driven apps: Model-driven apps derive a data-oriented UI from Dataverse tables, forms, and views.
+
+
+    Typical use case: Create a case-management app with consistent relational records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Model-driven apps
+    - id: B
+      label: Canvas apps
+    - id: C
+      label: Dataverse relationships
+    - id: D
+      label: Document processing
+  tags:
+  - pl900
+  - model-driven-apps
+  - single-choice
+- uid: FF8BC66A-1E08-4835-9CDF-DC8111AD78CC
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ builds secure external-facing business websites."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Pages: Power Pages builds secure external-facing business websites.
+
+
+    Typical use case: Allow customers to submit service requests through a portal.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Apps
+    - id: B
+      label: Power Pages
+    - id: C
+      label: Power Pages authentication
+    - id: D
+      label: Power BI
+  tags:
+  - pl900
+  - power-pages
+  - drop-down
+- uid: CFBBEEDD-EA47-47D0-B03A-4126DAD9139C
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}
+
+    - Power Pages: ______ apply declarative validation and behavior to supported table forms. {{S2}}
+
+    - Approval flows: Approval actions route a decision to an authorized person. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use.
+
+    - Power Pages: Power Pages builds secure external-facing business websites.
+
+    - Approval flows: Approval actions route a decision to an authorized person.
+
+
+    Typical use case: Allow customers to submit service requests through a portal.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-pages
+  - yes-no
+- uid: 7D3829D5-21AF-4321-8263-D04744C98F24
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ builds secure external-facing business websites. {{M1}}
+
+    - ______ may require additional licensing compared with standard capabilities. {{M2}}
+
+    - ______ automate processes through connectors and triggers in cloud services. {{M3}}
+  answer: >-
+    - Power Pages: Power Pages builds secure external-facing business websites.
+
+    - Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
+
+    - Cloud flows: Cloud flows automate processes through connectors and triggers in cloud services.
+
+
+    Typical use case: Allow customers to submit service requests through a portal.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Cloud flows
+    - id: B
+      label: Power Pages
+    - id: C
+      label: Instant flow
+    - id: D
+      label: Premium connectors
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Cloud flows
+    - id: B
+      label: Power Pages
+    - id: C
+      label: Instant flow
+    - id: D
+      label: Premium connectors
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Cloud flows
+    - id: B
+      label: Power Pages
+    - id: C
+      label: Instant flow
+    - id: D
+      label: Premium connectors
+  tags:
+  - pl900
+  - power-pages
+  - matching
+- uid: 6708276C-7645-418D-98D6-64D35E8BA56C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Allow customers to submit service requests through a portal.
+
+
+    **Proposed solution:** Use Power Pages.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Power Pages: Power Pages builds secure external-facing business websites.
+
+
+    Typical use case: Allow customers to submit service requests through a portal.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-pages
+  - solution-evaluation
+- uid: 25A5BBEB-3004-47A6-A60F-6397FCD4CB32
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ automates workflows across apps and services.
+  answer: >-
+    Power Automate
+
+
+    Typical use case: Send a notification after a SharePoint list item changes.
+  elements: []
+  tags:
+  - pl900
+  - power-automate
+  - fill-in-the-blank
+- uid: 03F86C6E-A965-47B5-96DF-E4E066CA189B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Automate is and when you would use it.
+  answer: >-
+    Power Automate automates workflows across apps and services.
+
+
+    Typical use case: Send a notification after a SharePoint list item changes.
+  elements: []
+  tags:
+  - pl900
+  - power-automate
+  - open-question
+- uid: B4FC17F5-7576-445D-8F60-C7B77F30A62C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Send a notification after a SharePoint list item changes.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Automate: Power Automate automates workflows across apps and services.
+
+
+    Typical use case: Send a notification after a SharePoint list item changes.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Power Apps mobile
+    - id: B
+      label: Power Automate
+    - id: C
+      label: Power Apps
+    - id: D
+      label: Power BI
+  tags:
+  - pl900
+  - power-automate
+  - single-choice
+- uid: DF45102C-F686-492E-9877-02BBDB3B2E85
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Automate: Power Automate automates workflows across apps and services.
+
+    - Managed solutions: Managed solutions are intended for controlled deployment in downstream environments.
+
+
+    Typical use case: Send a notification after a SharePoint list item changes.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Managed solutions: ______ are intended for controlled deployment in downstream environments.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Sharing canvas apps: ______ integrate APIs not covered by standard connectors.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Automate: ______ automates workflows across apps and services.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Automate: ______ allows supported query operations to run at the data source instead of downloading all rows.'
+    expected: false
+  tags:
+  - pl900
+  - power-automate
+  - multiple-choice
+- uid: E403D247-A2C0-4975-AED7-1BFED9C1DF90
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Copilot Studio: ______ builds and manages conversational and generative agents. {{S1}}
+
+    - Cloud flows: ______ automate processes through connectors and triggers in cloud services. {{S2}}
+
+    - Copilot capabilities: ______ apply declarative validation and behavior to supported table forms. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+    - Cloud flows: Cloud flows automate processes through connectors and triggers in cloud services.
+
+    - Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
+
+
+    Typical use case: Run a scheduled daily reminder workflow.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - cloud-flows
+  - yes-no
+- uid: 7D3422B9-4775-4599-B040-4E6B8E57483B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ derive a data-oriented UI from Dataverse tables, forms, and views. {{M1}}
+
+    - ______ may require additional licensing compared with standard capabilities. {{M2}}
+
+    - ______ automate processes through connectors and triggers in cloud services. {{M3}}
+  answer: >-
+    - Model-driven apps: Model-driven apps derive a data-oriented UI from Dataverse tables, forms, and views.
+
+    - Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
+
+    - Cloud flows: Cloud flows automate processes through connectors and triggers in cloud services.
+
+
+    Typical use case: Run a scheduled daily reminder workflow.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Premium connectors
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: Model-driven apps
+    - id: D
+      label: Power Apps
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Premium connectors
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: Model-driven apps
+    - id: D
+      label: Power Apps
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Premium connectors
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: Model-driven apps
+    - id: D
+      label: Power Apps
+  tags:
+  - pl900
+  - cloud-flows
+  - matching
+- uid: 085D7E4B-9F23-457C-A050-7BB547DB1F46
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Run a scheduled daily reminder workflow.
+
+
+    **Proposed solution:** Use Cloud flows.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Cloud flows: Cloud flows automate processes through connectors and triggers in cloud services.
+
+
+    Typical use case: Run a scheduled daily reminder workflow.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - cloud-flows
+  - solution-evaluation
+- uid: 90F427A5-A041-411D-8F36-34D6B0D95F31
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Cloud flows?
+
+
+    {{CHOICE}}
+  answer: >-
+    Cloud flows: Cloud flows automate processes through connectors and triggers in cloud services.
+
+
+    Typical use case: Run a scheduled daily reminder workflow.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ automate processes through connectors and triggers in cloud services.
+    - id: B
+      label: An instant cloud flow starts through a user-triggered action.
+    - id: C
+      label: ______ automates workflows across apps and services.
+    - id: D
+      label: ______ automate user-interface interactions on a computer.
+  tags:
+  - pl900
+  - cloud-flows
+  - single-choice
+- uid: 1C2A7D29-232B-4359-8BA2-C47359EDA02A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Desktop flows is and when you would use it.
+  answer: >-
+    Desktop flows automate user-interface interactions on a computer.
+
+
+    Typical use case: Automate data entry in a legacy application with no API.
+  elements: []
+  tags:
+  - pl900
+  - desktop-flows
+  - open-question
+- uid: EE036CF4-7C26-4833-8EE6-A012D2837BD2
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Automate data entry in a legacy application with no API.
+
+
+    {{CHOICE}}
+  answer: >-
+    Desktop flows: Desktop flows automate user-interface interactions on a computer.
+
+
+    Typical use case: Automate data entry in a legacy application with no API.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Desktop flows
+    - id: B
+      label: Approval flows
+    - id: C
+      label: Cloud flows
+    - id: D
+      label: Business process flows
+  tags:
+  - pl900
+  - desktop-flows
+  - single-choice
+- uid: 2FAB1870-3B56-4026-9B7B-805356DF8377
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Desktop flows: Desktop flows automate user-interface interactions on a computer.
+
+    - Business process discovery: Process discovery identifies repetitive, rules-based tasks suitable for automation.
+
+
+    Typical use case: Automate data entry in a legacy application with no API.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Business process discovery: ______ identifies repetitive, rules-based tasks suitable for automation.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Apps mobile: Copilot features assist makers with building or using Power Platform solutions through natural language.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Desktop flows: ______ automate user-interface interactions on a computer.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Desktop flows: ______ defines ownership, security, environments, and deployment rules.'
+    expected: false
+  tags:
+  - pl900
+  - desktop-flows
+  - multiple-choice
+- uid: E7A7D2B3-3887-4239-A830-31F0CFE05E83
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ automate user-interface interactions on a computer."
+
+
+    {{CHOICE}}
+  answer: >-
+    Desktop flows: Desktop flows automate user-interface interactions on a computer.
+
+
+    Typical use case: Automate data entry in a legacy application with no API.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Desktop flows
+    - id: B
+      label: Document processing
+    - id: C
+      label: Instant flow
+    - id: D
+      label: Cloud flows
+  tags:
+  - pl900
+  - desktop-flows
+  - drop-down
+- uid: 37924510-956F-42E8-98D6-559B7925C96B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An automated cloud flow starts when a specified event occurs. {{M1}}
+
+    - ______ runs supported business apps on phones and tablets. {{M2}}
+
+    - Application ______ covers development, testing, deployment, and maintenance of solutions. {{M3}}
+  answer: >-
+    - Automated flow trigger: An automated cloud flow starts when a specified event occurs.
+
+    - Power Apps mobile: Power Apps mobile runs supported business apps on phones and tablets.
+
+    - App lifecycle management: Application lifecycle management covers development, testing, deployment, and maintenance of solutions.
+
+
+    Typical use case: Start an approval when a new request is submitted.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power Apps mobile
+    - id: B
+      label: Power Platform admin center
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: App lifecycle management
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Power Apps mobile
+    - id: B
+      label: Power Platform admin center
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: App lifecycle management
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Apps mobile
+    - id: B
+      label: Power Platform admin center
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: App lifecycle management
+  tags:
+  - pl900
+  - automated-flow-trigger
+  - matching
+- uid: B8B58E04-24F3-4B1D-902E-7CD081483F14
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Start an approval when a new request is submitted.
+
+
+    **Proposed solution:** Use Power Automate error handling.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Automated flow trigger.
+
+
+    Typical use case: Start an approval when a new request is submitted.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - automated-flow-trigger
+  - solution-evaluation
+- uid: 6D33DA6D-62B9-4E56-8952-92782A77C63C
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Automated flow trigger?
+
+
+    {{CHOICE}}
+  answer: >-
+    Automated flow trigger: An automated cloud flow starts when a specified event occurs.
+
+
+    Typical use case: Start an approval when a new request is submitted.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ lets supported cloud services access on-premises data securely.
+    - id: B
+      label: An automated cloud flow starts when a specified event occurs.
+    - id: C
+      label: A scheduled cloud flow runs according to a defined recurrence.
+    - id: D
+      label: ______ connects to data and creates analytics reports and dashboards.
+  tags:
+  - pl900
+  - automated-flow-trigger
+  - single-choice
+- uid: 74C77D4E-8AF9-40B2-B991-C148B560BD5A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An automated cloud flow starts when a specified event occurs.
+  answer: >-
+    Automated flow trigger
+
+
+    Typical use case: Start an approval when a new request is submitted.
+  elements: []
+  tags:
+  - pl900
+  - automated-flow-trigger
+  - fill-in-the-blank
+- uid: BDF955B7-7D06-4C7C-B130-12F407292A4B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Let a user press a button to launch a workflow.
+
+
+    {{CHOICE}}
+  answer: >-
+    Instant flow: An instant cloud flow starts through a user-triggered action.
+
+
+    Typical use case: Let a user press a button to launch a workflow.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Flow run history
+    - id: B
+      label: On-premises data gateway
+    - id: C
+      label: Scheduled flow
+    - id: D
+      label: Instant flow
+  tags:
+  - pl900
+  - instant-flow
+  - single-choice
+- uid: CA638C7A-A1B5-4307-9944-90F5FAA47EC6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Instant flow: An instant cloud flow starts through a user-triggered action.
+
+    - Business value of automation: Automation reduces repetitive work while requiring controls and monitoring.
+
+
+    Typical use case: Let a user press a button to launch a workflow.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Business value of automation: ______ reduces repetitive work while requiring controls and monitoring.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Custom connectors: ______ runs supported business apps on phones and tablets.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Instant flow: ______ provides administration of environments, governance, and resources.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Instant flow: An instant cloud flow starts through a user-triggered action.'
+    expected: true
+  tags:
+  - pl900
+  - instant-flow
+  - multiple-choice
+- uid: CF2B74A4-06E1-4A3E-AE95-41048F89ECCC
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An instant cloud flow starts through a user-triggered action."
+
+
+    {{CHOICE}}
+  answer: >-
+    Instant flow: An instant cloud flow starts through a user-triggered action.
+
+
+    Typical use case: Let a user press a button to launch a workflow.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Automated flow trigger
+    - id: B
+      label: Scheduled flow
+    - id: C
+      label: On-premises data gateway
+    - id: D
+      label: Instant flow
+  tags:
+  - pl900
+  - instant-flow
+  - drop-down
+- uid: A7895213-E3DC-4DB5-B84C-C376B2FA9FC1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Copilot Studio: ______ builds and manages conversational and generative agents. {{S1}}
+
+    - Instant flow: Power Pages can authenticate external users and apply site access controls. {{S2}}
+
+    - Agent actions: ______ let an agent invoke approved workflows, APIs, and tools. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+    - Instant flow: An instant cloud flow starts through a user-triggered action.
+
+    - Agent actions: Actions let an agent invoke approved workflows, APIs, and tools.
+
+
+    Typical use case: Let a user press a button to launch a workflow.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - instant-flow
+  - yes-no
+- uid: 97664584-775E-45B1-9BA2-47BF45204A71
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Generate a weekly report every Monday.
+
+
+    **Proposed solution:** Use Scheduled flow.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Scheduled flow: A scheduled cloud flow runs according to a defined recurrence.
+
+
+    Typical use case: Generate a weekly report every Monday.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - scheduled-flow
+  - solution-evaluation
+- uid: 2B665026-2B1F-4EBB-9B4B-56AF3E49DC9F
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Scheduled flow?
+
+
+    {{CHOICE}}
+  answer: >-
+    Scheduled flow: A scheduled cloud flow runs according to a defined recurrence.
+
+
+    Typical use case: Generate a weekly report every Monday.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ lets supported cloud services access on-premises data securely.
+    - id: B
+      label: A scheduled cloud flow runs according to a defined recurrence.
+    - id: C
+      label: ______ provides execution information for diagnosing cloud-flow behavior.
+    - id: D
+      label: An automated cloud flow starts when a specified event occurs.
+  tags:
+  - pl900
+  - scheduled-flow
+  - single-choice
+- uid: BF14C41D-AAF2-4456-B675-820777B551A8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A scheduled cloud flow runs according to a defined recurrence.
+  answer: >-
+    Scheduled flow
+
+
+    Typical use case: Generate a weekly report every Monday.
+  elements: []
+  tags:
+  - pl900
+  - scheduled-flow
+  - fill-in-the-blank
+- uid: DEF81207-17E2-4209-A352-578D37C15B5A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Scheduled flow is and when you would use it.
+  answer: >-
+    A scheduled cloud flow runs according to a defined recurrence.
+
+
+    Typical use case: Generate a weekly report every Monday.
+  elements: []
+  tags:
+  - pl900
+  - scheduled-flow
+  - open-question
+- uid: 6CD86EA2-256F-48AF-AB00-28332EF65307
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Approval flows: Approval actions route a decision to an authorized person.
+
+    - Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
+
+
+    Typical use case: Require a manager to approve an expense request.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Approval flows: Approval actions route a decision to an authorized person.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Platform overview: ______ offers AI capabilities integrated into Power Platform scenarios.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Approval flows: ______ runs supported business apps on phones and tablets.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.'
+    expected: true
+  tags:
+  - pl900
+  - approval-flows
+  - multiple-choice
+- uid: E3F9E804-F8A2-4059-BD39-EBD21495A9E8
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Approval actions route a decision to an authorized person."
+
+
+    {{CHOICE}}
+  answer: >-
+    Approval flows: Approval actions route a decision to an authorized person.
+
+
+    Typical use case: Require a manager to approve an expense request.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Business process flows
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: Approval flows
+    - id: D
+      label: Role-based app access
+  tags:
+  - pl900
+  - approval-flows
+  - drop-down
+- uid: B606D688-522E-4DB6-AB07-8F0CB3D9D42A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Instant flow: ______ separate Power Platform resources, users, and data into managed boundaries. {{S1}}
+
+    - Agent knowledge sources: ______ apply declarative validation and behavior to supported table forms. {{S2}}
+
+    - Approval flows: Approval actions route a decision to an authorized person. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Instant flow: An instant cloud flow starts through a user-triggered action.
+
+    - Agent knowledge sources: Knowledge sources provide information that Copilot Studio agents can use in their responses.
+
+    - Approval flows: Approval actions route a decision to an authorized person.
+
+
+    Typical use case: Require a manager to approve an expense request.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - approval-flows
+  - yes-no
+- uid: 837DB647-BDE7-424D-B6B0-DD7AF9B4319A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Approval actions route a decision to an authorized person. {{M1}}
+
+    - Flow ______ uses conditions and run-after configurations to respond to failures. {{M2}}
+
+    - ______ runs supported business apps on phones and tablets. {{M3}}
+  answer: >-
+    - Approval flows: Approval actions route a decision to an authorized person.
+
+    - Power Automate error handling: Flow error handling uses conditions and run-after configurations to respond to failures.
+
+    - Power Apps mobile: Power Apps mobile runs supported business apps on phones and tablets.
+
+
+    Typical use case: Require a manager to approve an expense request.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Power Automate error handling
+    - id: C
+      label: Approval flows
+    - id: D
+      label: Power Apps mobile
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Power Automate error handling
+    - id: C
+      label: Approval flows
+    - id: D
+      label: Power Apps mobile
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Power Automate error handling
+    - id: C
+      label: Approval flows
+    - id: D
+      label: Power Apps mobile
+  tags:
+  - pl900
+  - approval-flows
+  - matching
+- uid: 55BB8DE7-4830-45B2-979C-3F005D7EAA14
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Connectors?
+
+
+    {{CHOICE}}
+  answer: >-
+    Connectors: Connectors expose supported service actions and triggers to Power Platform components.
+
+
+    Typical use case: Read SharePoint data from a Power Apps screen.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ offers AI capabilities integrated into Power Platform scenarios.
+    - id: B
+      label: ______ separate Power Platform resources, users, and data into managed boundaries.
+    - id: C
+      label: ______ runs supported business apps on phones and tablets.
+    - id: D
+      label: ______ expose supported service actions and triggers to Power Platform components.
+  tags:
+  - pl900
+  - connectors
+  - single-choice
+- uid: 8594E8AE-BAB3-4F6B-A38E-7C39F1774B8A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ expose supported service actions and triggers to Power Platform components.
+  answer: >-
+    Connectors
+
+
+    Typical use case: Read SharePoint data from a Power Apps screen.
+  elements: []
+  tags:
+  - pl900
+  - connectors
+  - fill-in-the-blank
+- uid: 143F9C2C-C110-4694-B36E-2EC889AB0778
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Connectors is and when you would use it.
+  answer: >-
+    Connectors expose supported service actions and triggers to Power Platform components.
+
+
+    Typical use case: Read SharePoint data from a Power Apps screen.
+  elements: []
+  tags:
+  - pl900
+  - connectors
+  - open-question
+- uid: CFF17A40-16B4-42B6-AE8E-45EF7B991E71
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Read SharePoint data from a Power Apps screen.
+
+
+    {{CHOICE}}
+  answer: >-
+    Connectors: Connectors expose supported service actions and triggers to Power Platform components.
+
+
+    Typical use case: Read SharePoint data from a Power Apps screen.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Data loss prevention policies
+    - id: B
+      label: Power Apps mobile
+    - id: C
+      label: Environments
+    - id: D
+      label: Connectors
+  tags:
+  - pl900
+  - connectors
+  - single-choice
+- uid: 70523606-9CD6-4324-8B30-58DF18507DD4
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ integrate APIs not covered by standard connectors."
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom connectors: Custom connectors integrate APIs not covered by standard connectors.
+
+
+    Typical use case: Call an organization's internal REST API from a cloud flow.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Connectors
+    - id: B
+      label: Premium connectors
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Custom connectors
+  tags:
+  - pl900
+  - custom-connectors
+  - drop-down
+- uid: 00BFF889-E4E1-47B9-8BB0-B62582F22945
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Dataverse: ______ is a managed data platform with tables, relationships, and security for business applications. {{S1}}
+
+    - Custom connectors: ______ builds secure external-facing business websites. {{S2}}
+
+    - Copilot Studio: ______ builds secure external-facing business websites. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Dataverse: Dataverse is a managed data platform with tables, relationships, and security for business applications.
+
+    - Custom connectors: Custom connectors integrate APIs not covered by standard connectors.
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+
+    Typical use case: Call an organization's internal REST API from a cloud flow.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - custom-connectors
+  - yes-no
+- uid: 6C8BCDCE-74D5-4FD0-8476-FD8FFF05C0FB
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ integrate APIs not covered by standard connectors. {{M1}}
+
+    - ______ automate user-interface interactions on a computer. {{M2}}
+
+    - ______ builds and manages conversational and generative agents. {{M3}}
+  answer: >-
+    - Custom connectors: Custom connectors integrate APIs not covered by standard connectors.
+
+    - Desktop flows: Desktop flows automate user-interface interactions on a computer.
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+
+    Typical use case: Call an organization's internal REST API from a cloud flow.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Platform overview
+    - id: B
+      label: Copilot Studio
+    - id: C
+      label: Desktop flows
+    - id: D
+      label: Custom connectors
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power Platform overview
+    - id: B
+      label: Copilot Studio
+    - id: C
+      label: Desktop flows
+    - id: D
+      label: Custom connectors
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Platform overview
+    - id: B
+      label: Copilot Studio
+    - id: C
+      label: Desktop flows
+    - id: D
+      label: Custom connectors
+  tags:
+  - pl900
+  - custom-connectors
+  - matching
+- uid: 0E177097-6684-4E34-8EE8-DC43D480C29A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Call an organization's internal REST API from a cloud flow.
+
+
+    **Proposed solution:** Use Connectors.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Custom connectors.
+
+
+    Typical use case: Call an organization's internal REST API from a cloud flow.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - custom-connectors
+  - solution-evaluation
+- uid: BDBE845E-730D-425D-9299-031023946949
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ is a managed data platform with tables, relationships, and security for business applications.
+  answer: >-
+    Microsoft Dataverse
+
+
+    Typical use case: Store customers and related service cases for a model-driven app.
+  elements: []
+  tags:
+  - pl900
+  - microsoft-dataverse
+  - fill-in-the-blank
+- uid: 46F9E4CA-1B65-42BF-8059-639E092A794D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Dataverse is and when you would use it.
+  answer: >-
+    Dataverse is a managed data platform with tables, relationships, and security for business applications.
+
+
+    Typical use case: Store customers and related service cases for a model-driven app.
+  elements: []
+  tags:
+  - pl900
+  - microsoft-dataverse
+  - open-question
+- uid: 5D41034F-E6CF-48D3-8140-100F13FED5BA
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Store customers and related service cases for a model-driven app.
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Dataverse: Dataverse is a managed data platform with tables, relationships, and security for business applications.
+
+
+    Typical use case: Store customers and related service cases for a model-driven app.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Dataverse relationships
+    - id: B
+      label: Environments
+    - id: C
+      label: Microsoft Dataverse
+    - id: D
+      label: Model-driven apps
+  tags:
+  - pl900
+  - microsoft-dataverse
+  - single-choice
+- uid: 20DD7162-13C0-43FF-B36C-E1A0D00D3D50
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Dataverse: Dataverse is a managed data platform with tables, relationships, and security for business applications.
+
+    - Canvas apps: Canvas apps provide flexible UI design with screens and controls.
+
+
+    Typical use case: Store customers and related service cases for a model-driven app.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Delegation: ______ organize defined conversation paths and triggers.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Dataverse: ______ is a managed data platform with tables, relationships, and security for business applications.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Dataverse: ______ automate user-interface interactions on a computer.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Canvas apps: ______ provide flexible UI design with screens and controls.'
+    expected: true
+  tags:
+  - pl900
+  - microsoft-dataverse
+  - multiple-choice
+- uid: 72CE494B-0233-41A2-B9B8-C4F9D72AF0DF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Power BI: ______ connects to data and creates analytics reports and dashboards. {{S1}}
+
+    - Dataverse tables: ______ provide a single-page overview made from pinned tiles in the service. {{S2}}
+
+    - Premium connectors: ______ may require additional licensing compared with standard capabilities. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Power BI: Power BI connects to data and creates analytics reports and dashboards.
+
+    - Dataverse tables: Tables represent business entities and their columns and rows.
+
+    - Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
+
+
+    Typical use case: Define an Asset table with status and owner fields.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - dataverse-tables
+  - yes-no
+- uid: 6E61F588-1175-4AF5-B76F-2AFE130E5C49
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ separate Power Platform resources, users, and data into managed boundaries. {{M1}}
+
+    - Power Platform DLP policies govern which connectors can be used together. {{M2}}
+
+    - ______ represent business entities and their columns and rows. {{M3}}
+  answer: >-
+    - Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
+
+    - Data loss prevention policies: Power Platform DLP policies govern which connectors can be used together.
+
+    - Dataverse tables: Tables represent business entities and their columns and rows.
+
+
+    Typical use case: Define an Asset table with status and owner fields.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Sharing canvas apps
+    - id: B
+      label: Dataverse tables
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Environments
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Sharing canvas apps
+    - id: B
+      label: Dataverse tables
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Environments
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Sharing canvas apps
+    - id: B
+      label: Dataverse tables
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Environments
+  tags:
+  - pl900
+  - dataverse-tables
+  - matching
+- uid: CF0BBB62-8540-4872-BAA5-A9DB64C0C7C3
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Define an Asset table with status and owner fields.
+
+
+    **Proposed solution:** Use Power Apps mobile.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Dataverse tables.
+
+
+    Typical use case: Define an Asset table with status and owner fields.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - dataverse-tables
+  - solution-evaluation
+- uid: EA632664-1907-4F71-AB4C-AD267258324C
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dataverse tables?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse tables: Tables represent business entities and their columns and rows.
+
+
+    Typical use case: Define an Asset table with status and owner fields.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ represent business entities and their columns and rows.
+    - id: B
+      label: ______ is a managed data platform with tables, relationships, and security for business applications.
+    - id: C
+      label: ______ runs supported business apps on phones and tablets.
+    - id: D
+      label: ______ derive a data-oriented UI from Dataverse tables, forms, and views.
+  tags:
+  - pl900
+  - dataverse-tables
+  - single-choice
+- uid: 727CF59F-52C1-4C42-A68D-69FEC57E4DC5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Dataverse relationships is and when you would use it.
+  answer: >-
+    Relationships connect records across tables.
+
+
+    Typical use case: Link many service tickets to one customer.
+  elements: []
+  tags:
+  - pl900
+  - dataverse-relationships
+  - open-question
+- uid: 39436C2A-C3FB-4A6D-9BDE-D4278C87572B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Link many service tickets to one customer.
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse relationships: Relationships connect records across tables.
+
+
+    Typical use case: Link many service tickets to one customer.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Power Automate
+    - id: B
+      label: Dataverse relationships
+    - id: C
+      label: Microsoft Dataverse
+    - id: D
+      label: Dataverse tables
+  tags:
+  - pl900
+  - dataverse-relationships
+  - single-choice
+- uid: 30D51123-C2C5-4B4F-A885-0235ABE962D6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Dataverse relationships: Relationships connect records across tables.
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+
+    Typical use case: Link many service tickets to one customer.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power Apps mobile: Approval actions route a decision to an authorized person.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Dataverse relationships: ______ connect records across tables.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Dataverse relationships: ______ organize defined conversation paths and triggers.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Copilot Studio: ______ builds and manages conversational and generative agents.'
+    expected: true
+  tags:
+  - pl900
+  - dataverse-relationships
+  - multiple-choice
+- uid: 2DF44020-CFA9-4892-8A37-84C2F1C6E29B
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ connect records across tables."
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse relationships: Relationships connect records across tables.
+
+
+    Typical use case: Link many service tickets to one customer.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Automate
+    - id: B
+      label: Dataverse relationships
+    - id: C
+      label: Dataverse tables
+    - id: D
+      label: AI Builder
+  tags:
+  - pl900
+  - dataverse-relationships
+  - drop-down
+- uid: 2DB7BD57-EFAB-4882-B1F4-46E32E57A2FD
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ builds custom business applications with low-code experiences. {{M1}}
+
+    - ______ contain one or more interactive pages of visuals built from data models. {{M2}}
+
+    - ______ determine operations users can perform on Dataverse data. {{M3}}
+  answer: >-
+    - Power Apps: Power Apps builds custom business applications with low-code experiences.
+
+    - Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
+
+    - Dataverse security roles: Security roles determine operations users can perform on Dataverse data.
+
+
+    Typical use case: Grant sales agents read access without deletion privileges.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Data loss prevention policies
+    - id: B
+      label: Dataverse security roles
+    - id: C
+      label: Power Apps
+    - id: D
+      label: Power BI reports
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Data loss prevention policies
+    - id: B
+      label: Dataverse security roles
+    - id: C
+      label: Power Apps
+    - id: D
+      label: Power BI reports
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data loss prevention policies
+    - id: B
+      label: Dataverse security roles
+    - id: C
+      label: Power Apps
+    - id: D
+      label: Power BI reports
+  tags:
+  - pl900
+  - dataverse-security-roles
+  - matching
+- uid: 385B4609-261A-4F32-BDEC-22B7E633E0D0
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Grant sales agents read access without deletion privileges.
+
+
+    **Proposed solution:** Use Model-driven apps.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Dataverse security roles.
+
+
+    Typical use case: Grant sales agents read access without deletion privileges.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - dataverse-security-roles
+  - solution-evaluation
+- uid: DF6BDDD7-222A-4C1A-924C-CAB9D554B166
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dataverse security roles?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse security roles: Security roles determine operations users can perform on Dataverse data.
+
+
+    Typical use case: Grant sales agents read access without deletion privileges.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ determine operations users can perform on Dataverse data.
+    - id: B
+      label: ______ represent business entities and their columns and rows.
+    - id: C
+      label: ______ defines ownership, security, environments, and deployment rules.
+    - id: D
+      label: ______ separate Power Platform resources, users, and data into managed boundaries.
+  tags:
+  - pl900
+  - dataverse-security-roles
+  - single-choice
+- uid: 65D4600C-89CA-4B74-8146-D5658A3B29EA
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ determine operations users can perform on Dataverse data.
+  answer: >-
+    Dataverse security roles
+
+
+    Typical use case: Grant sales agents read access without deletion privileges.
+  elements: []
+  tags:
+  - pl900
+  - dataverse-security-roles
+  - fill-in-the-blank
+- uid: F7666E2C-0A6D-4E4B-97BE-F90C95A1328B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Require a justification when a request reaches a particular status.
+
+
+    {{CHOICE}}
+  answer: >-
+    Business rules: Business rules apply declarative validation and behavior to supported table forms.
+
+
+    Typical use case: Require a justification when a request reaches a particular status.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Business process discovery
+    - id: B
+      label: Document processing
+    - id: C
+      label: Power Pages
+    - id: D
+      label: Business rules
+  tags:
+  - pl900
+  - business-rules
+  - single-choice
+- uid: E4CBFE77-28C1-48C2-9FB8-B7E15B639792
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Business rules: Business rules apply declarative validation and behavior to supported table forms.
+
+    - Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
+
+
+    Typical use case: Require a justification when a request reaches a particular status.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Premium connectors: ______ may require additional licensing compared with standard capabilities.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'AI Builder: ______ provide a single-page overview made from pinned tiles in the service.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Business rules: ______ apply declarative validation and behavior to supported table forms.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Business rules: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    expected: false
+  tags:
+  - pl900
+  - business-rules
+  - multiple-choice
+- uid: CF1BD909-8BAE-413C-B4C5-BD3CFB7FD8CB
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ apply declarative validation and behavior to supported table forms."
+
+
+    {{CHOICE}}
+  answer: >-
+    Business rules: Business rules apply declarative validation and behavior to supported table forms.
+
+
+    Typical use case: Require a justification when a request reaches a particular status.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Business process flows
+    - id: B
+      label: Document processing
+    - id: C
+      label: Business process discovery
+    - id: D
+      label: Business rules
+  tags:
+  - pl900
+  - business-rules
+  - drop-down
+- uid: 95671686-3C41-4528-B13C-556ABAD78EB0
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - App lifecycle management: Application ______ covers development, testing, deployment, and maintenance of solutions. {{S1}}
+
+    - Agent topics: ______ organize defined conversation paths and triggers. {{S2}}
+
+    - Business rules: ______ provide information that Copilot Studio agents can use in their responses. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - App lifecycle management: Application lifecycle management covers development, testing, deployment, and maintenance of solutions.
+
+    - Agent topics: Topics organize defined conversation paths and triggers.
+
+    - Business rules: Business rules apply declarative validation and behavior to supported table forms.
+
+
+    Typical use case: Require a justification when a request reaches a particular status.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - business-rules
+  - yes-no
+- uid: C5E93D00-2E38-4A99-A06C-7C317331B848
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Calculate a displayed value in a canvas app.
+
+
+    **Proposed solution:** Use Connectors.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Power Fx.
+
+
+    Typical use case: Calculate a displayed value in a canvas app.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-fx
+  - solution-evaluation
+- uid: CAD3F000-DA01-49A1-88E4-BED06E0CD88A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power Fx?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Fx: Power Fx is a formula language used for app logic and data operations.
+
+
+    Typical use case: Calculate a displayed value in a canvas app.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ offers AI capabilities integrated into Power Platform scenarios.
+    - id: B
+      label: ______ determine operations users can perform on Dataverse data.
+    - id: C
+      label: ______ builds secure external-facing business websites.
+    - id: D
+      label: ______ is a formula language used for app logic and data operations.
+  tags:
+  - pl900
+  - power-fx
+  - single-choice
+- uid: 2C3AD810-C6B8-4881-89A6-0B8ACAB9BD08
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ is a formula language used for app logic and data operations.
+  answer: >-
+    Power Fx
+
+
+    Typical use case: Calculate a displayed value in a canvas app.
+  elements: []
+  tags:
+  - pl900
+  - power-fx
+  - fill-in-the-blank
+- uid: D5367615-C80A-4F70-A762-87A09B2D4961
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Fx is and when you would use it.
+  answer: >-
+    Power Fx is a formula language used for app logic and data operations.
+
+
+    Typical use case: Calculate a displayed value in a canvas app.
+  elements: []
+  tags:
+  - pl900
+  - power-fx
+  - open-question
+- uid: CF55E4AB-7E74-4BA3-ADBF-0586CEE7016F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Delegation: Delegation allows supported query operations to run at the data source instead of downloading all rows.
+
+    - Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+
+
+    Typical use case: Filter a large Dataverse table using delegable expressions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Delegation: ______ let an agent invoke approved workflows, APIs, and tools.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Copilot capabilities: ______ separate Power Platform resources, users, and data into managed boundaries.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Delegation: ______ allows supported query operations to run at the data source instead of downloading all rows.'
+    expected: true
+  tags:
+  - pl900
+  - delegation
+  - multiple-choice
+- uid: 2AFEAD3C-11DE-4B2C-8BDA-576E572A90D3
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ allows supported query operations to run at the data source instead of downloading all rows."
+
+
+    {{CHOICE}}
+  answer: >-
+    Delegation: Delegation allows supported query operations to run at the data source instead of downloading all rows.
+
+
+    Typical use case: Filter a large Dataverse table using delegable expressions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Dataverse tables
+    - id: C
+      label: Flow run history
+    - id: D
+      label: Power Fx
+  tags:
+  - pl900
+  - delegation
+  - drop-down
+- uid: DFC0D541-676E-4499-999B-211993E7B229
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Low-code governance: ______ defines ownership, security, environments, and deployment rules. {{S1}}
+
+    - Agent topics: ______ organize defined conversation paths and triggers. {{S2}}
+
+    - Delegation: ______ builds secure external-facing business websites. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Low-code governance: Low-code governance defines ownership, security, environments, and deployment rules.
+
+    - Agent topics: Topics organize defined conversation paths and triggers.
+
+    - Delegation: Delegation allows supported query operations to run at the data source instead of downloading all rows.
+
+
+    Typical use case: Filter a large Dataverse table using delegable expressions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - delegation
+  - yes-no
+- uid: 7B3B2ACE-79B4-4497-8F24-E1186D922B4D
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ package app and automation components for application lifecycle management. {{M1}}
+
+    - ______ is a managed data platform with tables, relationships, and security for business applications. {{M2}}
+
+    - ______ allows supported query operations to run at the data source instead of downloading all rows. {{M3}}
+  answer: >-
+    - Solutions: Solutions package app and automation components for application lifecycle management.
+
+    - Microsoft Dataverse: Dataverse is a managed data platform with tables, relationships, and security for business applications.
+
+    - Delegation: Delegation allows supported query operations to run at the data source instead of downloading all rows.
+
+
+    Typical use case: Filter a large Dataverse table using delegable expressions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Solutions
+    - id: C
+      label: Power Pages authentication
+    - id: D
+      label: Microsoft Dataverse
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Solutions
+    - id: C
+      label: Power Pages authentication
+    - id: D
+      label: Microsoft Dataverse
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Solutions
+    - id: C
+      label: Power Pages authentication
+    - id: D
+      label: Microsoft Dataverse
+  tags:
+  - pl900
+  - delegation
+  - matching
+- uid: 8F9DD3A9-E074-4893-BFDF-9FEFA822BF00
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Environments?
+
+
+    {{CHOICE}}
+  answer: >-
+    Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
+
+
+    Typical use case: Keep development resources separate from production.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Power Platform license requirements depend on products, capabilities, users, and connector use.
+    - id: B
+      label: ______ expose supported service actions and triggers to Power Platform components.
+    - id: C
+      label: ______ separate Power Platform resources, users, and data into managed boundaries.
+    - id: D
+      label: Power Platform DLP policies govern which connectors can be used together.
+  tags:
+  - pl900
+  - environments
+  - single-choice
+- uid: 74DE66E0-6E49-403D-919E-3B91F6ABA54B
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ separate Power Platform resources, users, and data into managed boundaries.
+  answer: >-
+    Environments
+
+
+    Typical use case: Keep development resources separate from production.
+  elements: []
+  tags:
+  - pl900
+  - environments
+  - fill-in-the-blank
+- uid: D4C7D61E-B4F2-4677-A484-A287893BDB78
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Environments is and when you would use it.
+  answer: >-
+    Environments separate Power Platform resources, users, and data into managed boundaries.
+
+
+    Typical use case: Keep development resources separate from production.
+  elements: []
+  tags:
+  - pl900
+  - environments
+  - open-question
+- uid: 8D3F6366-4628-4E0E-A15B-F058CBE40A4A
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Keep development resources separate from production.
+
+
+    {{CHOICE}}
+  answer: >-
+    Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
+
+
+    Typical use case: Keep development resources separate from production.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Licensing concepts
+    - id: B
+      label: Microsoft Dataverse
+    - id: C
+      label: Environments
+    - id: D
+      label: Power Platform admin center
+  tags:
+  - pl900
+  - environments
+  - single-choice
+- uid: E783C56E-CC92-4E5F-BD60-953C665C72BE
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ package app and automation components for application lifecycle management."
+
+
+    {{CHOICE}}
+  answer: >-
+    Solutions: Solutions package app and automation components for application lifecycle management.
+
+
+    Typical use case: Move an app and its dependent components between environments.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: App lifecycle management
+    - id: B
+      label: Power Fx
+    - id: C
+      label: Role-based app access
+    - id: D
+      label: Solutions
+  tags:
+  - pl900
+  - solutions
+  - drop-down
+- uid: FF0328C3-EA99-4490-AE56-D7346BAD7286
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Licensing concepts: ______ extracts structured data from forms and files. {{S1}}
+
+    - Business process flows: ______ guide users through standardized stages in supported apps. {{S2}}
+
+    - Solutions: ______ extracts structured data from forms and files. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use.
+
+    - Business process flows: Business process flows guide users through standardized stages in supported apps.
+
+    - Solutions: Solutions package app and automation components for application lifecycle management.
+
+
+    Typical use case: Move an app and its dependent components between environments.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - solutions
+  - yes-no
+- uid: 895E4770-389D-443C-9B9E-47FF30C89768
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ offers AI capabilities integrated into Power Platform scenarios. {{M1}}
+
+    - ______ package app and automation components for application lifecycle management. {{M2}}
+
+    - ______ provides execution information for diagnosing cloud-flow behavior. {{M3}}
+  answer: >-
+    - AI Builder: AI Builder offers AI capabilities integrated into Power Platform scenarios.
+
+    - Solutions: Solutions package app and automation components for application lifecycle management.
+
+    - Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
+
+
+    Typical use case: Move an app and its dependent components between environments.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Pages
+    - id: B
+      label: AI Builder
+    - id: C
+      label: Solutions
+    - id: D
+      label: Flow run history
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power Pages
+    - id: B
+      label: AI Builder
+    - id: C
+      label: Solutions
+    - id: D
+      label: Flow run history
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Pages
+    - id: B
+      label: AI Builder
+    - id: C
+      label: Solutions
+    - id: D
+      label: Flow run history
+  tags:
+  - pl900
+  - solutions
+  - matching
+- uid: C09DAECB-EE0F-4498-A996-A04ACAFE4D0F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Move an app and its dependent components between environments.
+
+
+    **Proposed solution:** Use Solutions.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Solutions: Solutions package app and automation components for application lifecycle management.
+
+
+    Typical use case: Move an app and its dependent components between environments.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - solutions
+  - solution-evaluation
+- uid: 3A85DD7D-0381-4722-9FED-1DA2B5494AA7
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ are intended for controlled deployment in downstream environments.
+  answer: >-
+    Managed solutions
+
+
+    Typical use case: Deploy a tested solution to production without direct customization.
+  elements: []
+  tags:
+  - pl900
+  - managed-solutions
+  - fill-in-the-blank
+- uid: C834416A-88E3-40AB-AE9F-8702A7C860A6
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Managed solutions is and when you would use it.
+  answer: >-
+    Managed solutions are intended for controlled deployment in downstream environments.
+
+
+    Typical use case: Deploy a tested solution to production without direct customization.
+  elements: []
+  tags:
+  - pl900
+  - managed-solutions
+  - open-question
+- uid: AE4831B6-0ADC-407D-A92C-3A900BDE7E0E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Deploy a tested solution to production without direct customization.
+
+
+    {{CHOICE}}
+  answer: >-
+    Managed solutions: Managed solutions are intended for controlled deployment in downstream environments.
+
+
+    Typical use case: Deploy a tested solution to production without direct customization.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Managed solutions
+    - id: B
+      label: App lifecycle management
+    - id: C
+      label: Power Platform admin center
+    - id: D
+      label: Microsoft Dataverse
+  tags:
+  - pl900
+  - managed-solutions
+  - single-choice
+- uid: 479F619D-3CBF-4918-B376-EC406B71B788
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Managed solutions: Managed solutions are intended for controlled deployment in downstream environments.
+
+    - Agent actions: Actions let an agent invoke approved workflows, APIs, and tools.
+
+
+    Typical use case: Deploy a tested solution to production without direct customization.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power BI reports: ______ provide flexible UI design with screens and controls.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Managed solutions: ______ guide users through standardized stages in supported apps.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Managed solutions: ______ are intended for controlled deployment in downstream environments.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Agent actions: ______ let an agent invoke approved workflows, APIs, and tools.'
+    expected: true
+  tags:
+  - pl900
+  - managed-solutions
+  - multiple-choice
+- uid: 784EBF23-33C7-462A-BDB3-85CDD8B502F0
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data loss prevention policies: ______ connect records across tables. {{S1}}
+
+    - Low-code governance: ______ defines ownership, security, environments, and deployment rules. {{S2}}
+
+    - Managed solutions: ______ connect records across tables. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data loss prevention policies: Power Platform DLP policies govern which connectors can be used together.
+
+    - Low-code governance: Low-code governance defines ownership, security, environments, and deployment rules.
+
+    - Managed solutions: Managed solutions are intended for controlled deployment in downstream environments.
+
+
+    Typical use case: Prevent business data from being sent to disallowed consumer connectors.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - data-loss-prevention-policies
+  - yes-no
+- uid: 8131F18C-DAEA-4743-B07A-4FE950543380
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ provides execution information for diagnosing cloud-flow behavior. {{M1}}
+
+    - ______ provide flexible UI design with screens and controls. {{M2}}
+
+    - Power Platform DLP policies govern which connectors can be used together. {{M3}}
+  answer: >-
+    - Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
+
+    - Canvas apps: Canvas apps provide flexible UI design with screens and controls.
+
+    - Data loss prevention policies: Power Platform DLP policies govern which connectors can be used together.
+
+
+    Typical use case: Prevent business data from being sent to disallowed consumer connectors.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data loss prevention policies
+    - id: B
+      label: Flow run history
+    - id: C
+      label: Canvas apps
+    - id: D
+      label: On-premises data gateway
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Data loss prevention policies
+    - id: B
+      label: Flow run history
+    - id: C
+      label: Canvas apps
+    - id: D
+      label: On-premises data gateway
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Data loss prevention policies
+    - id: B
+      label: Flow run history
+    - id: C
+      label: Canvas apps
+    - id: D
+      label: On-premises data gateway
+  tags:
+  - pl900
+  - data-loss-prevention-policies
+  - matching
+- uid: 4BF7DEAD-988B-4F31-8BEF-BF07CE8B6AD1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Prevent business data from being sent to disallowed consumer connectors.
+
+
+    **Proposed solution:** Use AI Builder.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Data loss prevention policies.
+
+
+    Typical use case: Prevent business data from being sent to disallowed consumer connectors.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - data-loss-prevention-policies
+  - solution-evaluation
+- uid: 41ACB5E8-80FA-41F8-ACE9-78321BA3121F
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Data loss prevention policies?
+
+
+    {{CHOICE}}
+  answer: >-
+    Data loss prevention policies: Power Platform DLP policies govern which connectors can be used together.
+
+
+    Typical use case: Prevent business data from being sent to disallowed consumer connectors.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ separate Power Platform resources, users, and data into managed boundaries.
+    - id: B
+      label: Power Platform DLP policies govern which connectors can be used together.
+    - id: C
+      label: ______ offers AI capabilities integrated into Power Platform scenarios.
+    - id: D
+      label: ______ provides administration of environments, governance, and resources.
+  tags:
+  - pl900
+  - data-loss-prevention-policies
+  - single-choice
+- uid: F3BB8D58-1EA9-43AC-A41D-D3F84F9558B1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Platform admin center is and when you would use it.
+  answer: >-
+    The Power Platform admin center provides administration of environments, governance, and resources.
+
+
+    Typical use case: Review environment settings and capacity.
+  elements: []
+  tags:
+  - pl900
+  - power-platform-admin-center
+  - open-question
+- uid: BD37242D-D148-4555-91B7-50866CFD1108
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Review environment settings and capacity.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform admin center: The Power Platform admin center provides administration of environments, governance, and resources.
+
+
+    Typical use case: Review environment settings and capacity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: AI Builder
+    - id: B
+      label: Low-code governance
+    - id: C
+      label: Licensing concepts
+    - id: D
+      label: Power Platform admin center
+  tags:
+  - pl900
+  - power-platform-admin-center
+  - single-choice
+- uid: 0B90505A-FCE2-4524-B97E-A9C93C25C6FF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Platform admin center: The Power Platform admin center provides administration of environments, governance, and resources.
+
+    - Model-driven apps: Model-driven apps derive a data-oriented UI from Dataverse tables, forms, and views.
+
+
+    Typical use case: Review environment settings and capacity.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power Platform admin center: ______ provides administration of environments, governance, and resources.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Model-driven apps: ______ derive a data-oriented UI from Dataverse tables, forms, and views.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Role-based app access: ______ reduces repetitive work while requiring controls and monitoring.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Platform admin center: ______ extracts structured data from forms and files.'
+    expected: false
+  tags:
+  - pl900
+  - power-platform-admin-center
+  - multiple-choice
+- uid: 03597C99-963A-4925-9E53-63037B2A19F7
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provides administration of environments, governance, and resources."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform admin center: The Power Platform admin center provides administration of environments, governance, and resources.
+
+
+    Typical use case: Review environment settings and capacity.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Automate
+    - id: B
+      label: Power Platform admin center
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Low-code governance
+  tags:
+  - pl900
+  - power-platform-admin-center
+  - drop-down
+- uid: B6547D5C-6E4F-47F1-91C2-5003AE825E99
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Approval actions route a decision to an authorized person. {{M1}}
+
+    - ______ connects to data and creates analytics reports and dashboards. {{M2}}
+
+    - ______ are intended for controlled deployment in downstream environments. {{M3}}
+  answer: >-
+    - Approval flows: Approval actions route a decision to an authorized person.
+
+    - Power BI: Power BI connects to data and creates analytics reports and dashboards.
+
+    - Managed solutions: Managed solutions are intended for controlled deployment in downstream environments.
+
+
+    Typical use case: Visualize operational KPIs for managers.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power BI
+    - id: B
+      label: Low-code governance
+    - id: C
+      label: Approval flows
+    - id: D
+      label: Managed solutions
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Power BI
+    - id: B
+      label: Low-code governance
+    - id: C
+      label: Approval flows
+    - id: D
+      label: Managed solutions
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power BI
+    - id: B
+      label: Low-code governance
+    - id: C
+      label: Approval flows
+    - id: D
+      label: Managed solutions
+  tags:
+  - pl900
+  - power-bi
+  - matching
+- uid: BFF43E8D-58DA-429B-8014-B1D9925CE56C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Visualize operational KPIs for managers.
+
+
+    **Proposed solution:** Use Power BI.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Power BI: Power BI connects to data and creates analytics reports and dashboards.
+
+
+    Typical use case: Visualize operational KPIs for managers.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-bi
+  - solution-evaluation
+- uid: 32451E86-8A01-4ABE-A5A4-0D3C1DF4AE55
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power BI?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI: Power BI connects to data and creates analytics reports and dashboards.
+
+
+    Typical use case: Visualize operational KPIs for managers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ runs supported business apps on phones and tablets.
+    - id: B
+      label: ______ expose supported service actions and triggers to Power Platform components.
+    - id: C
+      label: ______ provide a single-page overview made from pinned tiles in the service.
+    - id: D
+      label: ______ connects to data and creates analytics reports and dashboards.
+  tags:
+  - pl900
+  - power-bi
+  - single-choice
+- uid: 0AE1B44B-0C73-4184-AB20-AC4046F50346
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ connects to data and creates analytics reports and dashboards.
+  answer: >-
+    Power BI
+
+
+    Typical use case: Visualize operational KPIs for managers.
+  elements: []
+  tags:
+  - pl900
+  - power-bi
+  - fill-in-the-blank
+- uid: FA8119DB-1AB9-4566-BF07-672C0E37614E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Analyze performance by date and region.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
+
+
+    Typical use case: Analyze performance by date and region.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Power Pages authentication
+    - id: B
+      label: Power BI reports
+    - id: C
+      label: Power Automate
+    - id: D
+      label: Power Fx
+  tags:
+  - pl900
+  - power-bi-reports
+  - single-choice
+- uid: AF28DEA1-ABCA-4F6A-9E9C-6FEF4E0E5D10
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
+
+    - Instant flow: An instant cloud flow starts through a user-triggered action.
+
+
+    Typical use case: Analyze performance by date and region.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power BI reports: ______ represent business entities and their columns and rows.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Custom connectors: ______ is a managed data platform with tables, relationships, and security for business applications.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Instant flow: An instant cloud flow starts through a user-triggered action.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power BI reports: ______ contain one or more interactive pages of visuals built from data models.'
+    expected: true
+  tags:
+  - pl900
+  - power-bi-reports
+  - multiple-choice
+- uid: 018B3310-9987-4BB2-A27B-EF41DFE5608C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ contain one or more interactive pages of visuals built from data models."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
+
+
+    Typical use case: Analyze performance by date and region.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Power BI reports
+    - id: B
+      label: Power Pages
+    - id: C
+      label: AI Builder
+    - id: D
+      label: Power BI
+  tags:
+  - pl900
+  - power-bi-reports
+  - drop-down
+- uid: 78ACFC51-5E6C-4CFF-9DC6-51C88882CE86
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Solutions: ______ may require additional licensing compared with standard capabilities. {{S1}}
+
+    - Power BI reports: ______ contain one or more interactive pages of visuals built from data models. {{S2}}
+
+    - Business process discovery: ______ identifies repetitive, rules-based tasks suitable for automation. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Solutions: Solutions package app and automation components for application lifecycle management.
+
+    - Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
+
+    - Business process discovery: Process discovery identifies repetitive, rules-based tasks suitable for automation.
+
+
+    Typical use case: Analyze performance by date and region.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-bi-reports
+  - yes-no
+- uid: 9A958E5E-9C64-46C3-957B-5CDDA835106A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Create an executive KPI overview.
+
+
+    **Proposed solution:** Use Power BI.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Power BI dashboards.
+
+
+    Typical use case: Create an executive KPI overview.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-bi-dashboards
+  - solution-evaluation
+- uid: 14BB061E-C8E0-4B78-BCB1-B9D6CB5584FE
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power BI dashboards?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI dashboards: Power BI dashboards provide a single-page overview made from pinned tiles in the service.
+
+
+    Typical use case: Create an executive KPI overview.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+    - id: B
+      label: ______ connects to data and creates analytics reports and dashboards.
+    - id: C
+      label: ______ provide a single-page overview made from pinned tiles in the service.
+    - id: D
+      label: ______ is a formula language used for app logic and data operations.
+  tags:
+  - pl900
+  - power-bi-dashboards
+  - single-choice
+- uid: 4C33EFF1-F810-4EDA-82A3-E5A7142E6BF5
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ provide a single-page overview made from pinned tiles in the service.
+  answer: >-
+    Power BI dashboards
+
+
+    Typical use case: Create an executive KPI overview.
+  elements: []
+  tags:
+  - pl900
+  - power-bi-dashboards
+  - fill-in-the-blank
+- uid: B9DC8288-7D85-44EB-BAC7-EE5710DC5552
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power BI dashboards is and when you would use it.
+  answer: >-
+    Power BI dashboards provide a single-page overview made from pinned tiles in the service.
+
+
+    Typical use case: Create an executive KPI overview.
+  elements: []
+  tags:
+  - pl900
+  - power-bi-dashboards
+  - open-question
+- uid: 1F5B56B3-A0C5-49AC-BCA9-AADA54CB50DF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+    - On-premises data gateway: An on-premises data gateway lets supported cloud services access on-premises data securely.
+
+
+    Typical use case: Create an employee FAQ assistant grounded in internal content.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Copilot Studio: ______ builds and manages conversational and generative agents.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Custom connectors: ______ let an agent invoke approved workflows, APIs, and tools.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'On-premises data gateway: ______ lets supported cloud services access on-premises data securely.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Copilot Studio: ______ provides administration of environments, governance, and resources.'
+    expected: false
+  tags:
+  - pl900
+  - copilot-studio
+  - multiple-choice
+- uid: 137469C8-7872-4229-A163-33DF28211C50
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ builds and manages conversational and generative agents."
+
+
+    {{CHOICE}}
+  answer: >-
+    Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+
+    Typical use case: Create an employee FAQ assistant grounded in internal content.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Copilot Studio
+    - id: B
+      label: Power Apps
+    - id: C
+      label: Copilot capabilities
+    - id: D
+      label: Document processing
+  tags:
+  - pl900
+  - copilot-studio
+  - drop-down
+- uid: 69C55E69-483A-48DB-BBC1-FE2E3C38C44B
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Business value of automation: ______ guide users through standardized stages in supported apps. {{S1}}
+
+    - Power BI reports: ______ provide a single-page overview made from pinned tiles in the service. {{S2}}
+
+    - Copilot Studio: ______ builds and manages conversational and generative agents. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Business value of automation: Automation reduces repetitive work while requiring controls and monitoring.
+
+    - Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+
+    Typical use case: Create an employee FAQ assistant grounded in internal content.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - copilot-studio
+  - yes-no
+- uid: 599CAD21-1052-417A-A71A-9F87DA687F35
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ builds and manages conversational and generative agents. {{M1}}
+
+    - An automated cloud flow starts when a specified event occurs. {{M2}}
+
+    - ______ package app and automation components for application lifecycle management. {{M3}}
+  answer: >-
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+    - Automated flow trigger: An automated cloud flow starts when a specified event occurs.
+
+    - Solutions: Solutions package app and automation components for application lifecycle management.
+
+
+    Typical use case: Create an employee FAQ assistant grounded in internal content.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Copilot Studio
+    - id: B
+      label: Scheduled flow
+    - id: C
+      label: Solutions
+    - id: D
+      label: Automated flow trigger
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Copilot Studio
+    - id: B
+      label: Scheduled flow
+    - id: C
+      label: Solutions
+    - id: D
+      label: Automated flow trigger
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Copilot Studio
+    - id: B
+      label: Scheduled flow
+    - id: C
+      label: Solutions
+    - id: D
+      label: Automated flow trigger
+  tags:
+  - pl900
+  - copilot-studio
+  - matching
+- uid: FF157B76-0D26-4FF6-B547-102A4931AA24
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Agent knowledge sources?
+
+
+    {{CHOICE}}
+  answer: >-
+    Agent knowledge sources: Knowledge sources provide information that Copilot Studio agents can use in their responses.
+
+
+    Typical use case: Connect an approved FAQ repository to an agent.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ builds and manages conversational and generative agents.
+    - id: B
+      label: ______ let an agent invoke approved workflows, APIs, and tools.
+    - id: C
+      label: ______ provide information that Copilot Studio agents can use in their responses.
+    - id: D
+      label: ______ organize defined conversation paths and triggers.
+  tags:
+  - pl900
+  - agent-knowledge-sources
+  - single-choice
+- uid: C102E0BC-E746-4F46-A050-AD56C5EB95F4
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ provide information that Copilot Studio agents can use in their responses.
+  answer: >-
+    Agent knowledge sources
+
+
+    Typical use case: Connect an approved FAQ repository to an agent.
+  elements: []
+  tags:
+  - pl900
+  - agent-knowledge-sources
+  - fill-in-the-blank
+- uid: 9E959FA4-FADE-455B-83D0-59563C753C32
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Agent knowledge sources is and when you would use it.
+  answer: >-
+    Knowledge sources provide information that Copilot Studio agents can use in their responses.
+
+
+    Typical use case: Connect an approved FAQ repository to an agent.
+  elements: []
+  tags:
+  - pl900
+  - agent-knowledge-sources
+  - open-question
+- uid: 3B52E04B-15A4-4A1A-B137-712E8FD40EA4
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Connect an approved FAQ repository to an agent.
+
+
+    {{CHOICE}}
+  answer: >-
+    Agent knowledge sources: Knowledge sources provide information that Copilot Studio agents can use in their responses.
+
+
+    Typical use case: Connect an approved FAQ repository to an agent.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Agent actions
+    - id: B
+      label: Canvas apps
+    - id: C
+      label: Agent knowledge sources
+    - id: D
+      label: Power BI dashboards
+  tags:
+  - pl900
+  - agent-knowledge-sources
+  - single-choice
+- uid: A773CE17-E6AA-4C10-B366-09636F2F3856
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ organize defined conversation paths and triggers."
+
+
+    {{CHOICE}}
+  answer: >-
+    Agent topics: Topics organize defined conversation paths and triggers.
+
+
+    Typical use case: Guide a user through a structured support intake.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Scheduled flow
+    - id: C
+      label: Agent actions
+    - id: D
+      label: Connectors
+  tags:
+  - pl900
+  - agent-topics
+  - drop-down
+- uid: 918B9031-AFB9-40E2-A625-60C3C12AAAC6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Power Automate error handling: Power Pages can authenticate external users and apply site access controls. {{S1}}
+
+    - Agent topics: Power Pages can authenticate external users and apply site access controls. {{S2}}
+
+    - Power BI reports: ______ contain one or more interactive pages of visuals built from data models. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Power Automate error handling: Flow error handling uses conditions and run-after configurations to respond to failures.
+
+    - Agent topics: Topics organize defined conversation paths and triggers.
+
+    - Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
+
+
+    Typical use case: Guide a user through a structured support intake.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - agent-topics
+  - yes-no
+- uid: 5444DE17-437A-40F9-A8BD-8356840F7654
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ organize defined conversation paths and triggers. {{M1}}
+
+    - ______ allows supported query operations to run at the data source instead of downloading all rows. {{M2}}
+
+    - ______ provides execution information for diagnosing cloud-flow behavior. {{M3}}
+  answer: >-
+    - Agent topics: Topics organize defined conversation paths and triggers.
+
+    - Delegation: Delegation allows supported query operations to run at the data source instead of downloading all rows.
+
+    - Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
+
+
+    Typical use case: Guide a user through a structured support intake.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Flow run history
+    - id: C
+      label: Agent topics
+    - id: D
+      label: Power Automate error handling
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Flow run history
+    - id: C
+      label: Agent topics
+    - id: D
+      label: Power Automate error handling
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Flow run history
+    - id: C
+      label: Agent topics
+    - id: D
+      label: Power Automate error handling
+  tags:
+  - pl900
+  - agent-topics
+  - matching
+- uid: 1C113B48-EA46-4C95-BC11-4C5EC05B4A89
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Guide a user through a structured support intake.
+
+
+    **Proposed solution:** Use Scheduled flow.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Agent topics.
+
+
+    Typical use case: Guide a user through a structured support intake.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - agent-topics
+  - solution-evaluation
+- uid: E1FF1E40-FAE3-4525-BD22-0FA53EE61B67
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ let an agent invoke approved workflows, APIs, and tools.
+  answer: >-
+    Agent actions
+
+
+    Typical use case: Enable an agent to look up an order status.
+  elements: []
+  tags:
+  - pl900
+  - agent-actions
+  - fill-in-the-blank
+- uid: 8812876D-AD74-4C89-B03A-A2EE7562785E
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Agent actions is and when you would use it.
+  answer: >-
+    Actions let an agent invoke approved workflows, APIs, and tools.
+
+
+    Typical use case: Enable an agent to look up an order status.
+  elements: []
+  tags:
+  - pl900
+  - agent-actions
+  - open-question
+- uid: E63C22F6-08CE-4F3A-AC75-A8CA954A7886
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Enable an agent to look up an order status.
+
+
+    {{CHOICE}}
+  answer: >-
+    Agent actions: Actions let an agent invoke approved workflows, APIs, and tools.
+
+
+    Typical use case: Enable an agent to look up an order status.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Connectors
+    - id: C
+      label: Agent actions
+    - id: D
+      label: Custom connectors
+  tags:
+  - pl900
+  - agent-actions
+  - single-choice
+- uid: 360C23E4-BAB0-4092-8BC7-D885FED1D9E0
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Agent actions: Actions let an agent invoke approved workflows, APIs, and tools.
+
+    - Delegation: Delegation allows supported query operations to run at the data source instead of downloading all rows.
+
+
+    Typical use case: Enable an agent to look up an order status.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Cloud flows: ______ provide a single-page overview made from pinned tiles in the service.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Delegation: ______ allows supported query operations to run at the data source instead of downloading all rows.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Agent actions: An instant cloud flow starts through a user-triggered action.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Agent actions: ______ let an agent invoke approved workflows, APIs, and tools.'
+    expected: true
+  tags:
+  - pl900
+  - agent-actions
+  - multiple-choice
+- uid: 24399D79-5E59-4580-A10C-3DB63B9A3C07
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - AI Builder: ______ provides execution information for diagnosing cloud-flow behavior. {{S1}}
+
+    - Power Apps mobile: ______ provides execution information for diagnosing cloud-flow behavior. {{S2}}
+
+    - Power Automate error handling: Flow ______ uses conditions and run-after configurations to respond to failures. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - AI Builder: AI Builder offers AI capabilities integrated into Power Platform scenarios.
+
+    - Power Apps mobile: Power Apps mobile runs supported business apps on phones and tablets.
+
+    - Power Automate error handling: Flow error handling uses conditions and run-after configurations to respond to failures.
+
+
+    Typical use case: Extract information from invoices in a workflow.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - ai-builder
+  - yes-no
+- uid: D716E3C2-D6E6-4D5A-9507-E8C60AADD472
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ represent business entities and their columns and rows. {{M1}}
+
+    - ______ offers AI capabilities integrated into Power Platform scenarios. {{M2}}
+
+    - ______ automate processes through connectors and triggers in cloud services. {{M3}}
+  answer: >-
+    - Dataverse tables: Tables represent business entities and their columns and rows.
+
+    - AI Builder: AI Builder offers AI capabilities integrated into Power Platform scenarios.
+
+    - Cloud flows: Cloud flows automate processes through connectors and triggers in cloud services.
+
+
+    Typical use case: Extract information from invoices in a workflow.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Dataverse tables
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: AI Builder
+    - id: D
+      label: Sharing canvas apps
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dataverse tables
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: AI Builder
+    - id: D
+      label: Sharing canvas apps
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dataverse tables
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: AI Builder
+    - id: D
+      label: Sharing canvas apps
+  tags:
+  - pl900
+  - ai-builder
+  - matching
+- uid: 6DE209A6-F233-4137-8A01-0524C414E972
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Extract information from invoices in a workflow.
+
+
+    **Proposed solution:** Use Connectors.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: AI Builder.
+
+
+    Typical use case: Extract information from invoices in a workflow.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - ai-builder
+  - solution-evaluation
+- uid: E4AFA514-6FAC-4E40-BD3C-A5829B18DEA4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes AI Builder?
+
+
+    {{CHOICE}}
+  answer: >-
+    AI Builder: AI Builder offers AI capabilities integrated into Power Platform scenarios.
+
+
+    Typical use case: Extract information from invoices in a workflow.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Power Platform DLP policies govern which connectors can be used together.
+    - id: B
+      label: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+    - id: C
+      label: ______ offers AI capabilities integrated into Power Platform scenarios.
+    - id: D
+      label: ______ provides administration of environments, governance, and resources.
+  tags:
+  - pl900
+  - ai-builder
+  - single-choice
+- uid: C1EB29DD-CC22-4E84-A3C1-8B3DCBC389C0
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Document processing is and when you would use it.
+  answer: >-
+    Document processing extracts structured data from forms and files.
+
+
+    Typical use case: Read invoice fields and route uncertain values to review.
+  elements: []
+  tags:
+  - pl900
+  - document-processing
+  - open-question
+- uid: 191FD957-0486-43F9-9845-8EB094EE473C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Read invoice fields and route uncertain values to review.
+
+
+    {{CHOICE}}
+  answer: >-
+    Document processing: Document processing extracts structured data from forms and files.
+
+
+    Typical use case: Read invoice fields and route uncertain values to review.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Document processing
+    - id: B
+      label: Model-driven apps
+    - id: C
+      label: Business rules
+    - id: D
+      label: Power Automate
+  tags:
+  - pl900
+  - document-processing
+  - single-choice
+- uid: 8E4EEFD9-EFE5-4EEF-8E41-F8CEF97396A4
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Document processing: Document processing extracts structured data from forms and files.
+
+    - Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
+
+
+    Typical use case: Read invoice fields and route uncertain values to review.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Document processing: ______ extracts structured data from forms and files.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Document processing: ______ lets supported cloud services access on-premises data securely.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Environments: ______ separate Power Platform resources, users, and data into managed boundaries.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Automated flow trigger: ______ identifies repetitive, rules-based tasks suitable for automation.'
+    expected: false
+  tags:
+  - pl900
+  - document-processing
+  - multiple-choice
+- uid: 9B9E6599-3159-42B6-A82D-4A1B5B36B183
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ extracts structured data from forms and files."
+
+
+    {{CHOICE}}
+  answer: >-
+    Document processing: Document processing extracts structured data from forms and files.
+
+
+    Typical use case: Read invoice fields and route uncertain values to review.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dataverse security roles
+    - id: B
+      label: Custom connectors
+    - id: C
+      label: Document processing
+    - id: D
+      label: Desktop flows
+  tags:
+  - pl900
+  - document-processing
+  - drop-down
+- uid: EB0A5042-C95F-488B-8DC6-02C62C05154F
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Copilot features assist makers with building or using Power Platform solutions through natural language. {{M1}}
+
+    - ______ let an agent invoke approved workflows, APIs, and tools. {{M2}}
+
+    - ______ builds and manages conversational and generative agents. {{M3}}
+  answer: >-
+    - Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
+
+    - Agent actions: Actions let an agent invoke approved workflows, APIs, and tools.
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+
+    Typical use case: Describe a desired app to start a prototype, then validate its logic.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Copilot Studio
+    - id: C
+      label: Copilot capabilities
+    - id: D
+      label: Agent actions
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Copilot Studio
+    - id: C
+      label: Copilot capabilities
+    - id: D
+      label: Agent actions
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Agent topics
+    - id: B
+      label: Copilot Studio
+    - id: C
+      label: Copilot capabilities
+    - id: D
+      label: Agent actions
+  tags:
+  - pl900
+  - copilot-capabilities
+  - matching
+- uid: 65884703-01B4-424E-9E8C-1832A4506B7E
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Describe a desired app to start a prototype, then validate its logic.
+
+
+    **Proposed solution:** Use Copilot capabilities.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
+
+
+    Typical use case: Describe a desired app to start a prototype, then validate its logic.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - copilot-capabilities
+  - solution-evaluation
+- uid: 794C9BB6-169D-46AE-967C-5480BE1065D8
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Copilot capabilities?
+
+
+    {{CHOICE}}
+  answer: >-
+    Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
+
+
+    Typical use case: Describe a desired app to start a prototype, then validate its logic.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ is a formula language used for app logic and data operations.
+    - id: B
+      label: ______ expose supported service actions and triggers to Power Platform components.
+    - id: C
+      label: ______ separate Power Platform resources, users, and data into managed boundaries.
+    - id: D
+      label: Copilot features assist makers with building or using Power Platform solutions through natural language.
+  tags:
+  - pl900
+  - copilot-capabilities
+  - single-choice
+- uid: F9186B8E-288F-481D-85E6-B9AD6CE52A0A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Copilot features assist makers with building or using Power Platform solutions through natural language.
+  answer: >-
+    Copilot capabilities
+
+
+    Typical use case: Describe a desired app to start a prototype, then validate its logic.
+  elements: []
+  tags:
+  - pl900
+  - copilot-capabilities
+  - fill-in-the-blank
+- uid: 467C7009-AB42-41CE-8356-1078EE71B64B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Check licensing before rolling out a premium-connector workflow.
+
+
+    {{CHOICE}}
+  answer: >-
+    Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use.
+
+
+    Typical use case: Check licensing before rolling out a premium-connector workflow.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Environments
+    - id: B
+      label: Licensing concepts
+    - id: C
+      label: AI Builder
+    - id: D
+      label: Power Platform admin center
+  tags:
+  - pl900
+  - licensing-concepts
+  - single-choice
+- uid: 2ADEB5F2-6D1C-4604-B048-DD718A64B3B5
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use.
+
+    - Approval flows: Approval actions route a decision to an authorized person.
+
+
+    Typical use case: Check licensing before rolling out a premium-connector workflow.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Approval flows: Approval actions route a decision to an authorized person.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Licensing concepts: ______ represent business entities and their columns and rows.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Business process discovery: ______ defines ownership, security, environments, and deployment rules.'
+    expected: false
+  tags:
+  - pl900
+  - licensing-concepts
+  - multiple-choice
+- uid: 9711D641-21BA-475C-9D89-CE8B897B3F42
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Power Platform license requirements depend on products, capabilities, users, and connector use."
+
+
+    {{CHOICE}}
+  answer: >-
+    Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use.
+
+
+    Typical use case: Check licensing before rolling out a premium-connector workflow.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Connectors
+    - id: B
+      label: Data loss prevention policies
+    - id: C
+      label: Licensing concepts
+    - id: D
+      label: Copilot capabilities
+  tags:
+  - pl900
+  - licensing-concepts
+  - drop-down
+- uid: D6C8347F-B213-4998-88C3-B2EF538C931F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}
+
+    - Copilot Studio: ______ builds and manages conversational and generative agents. {{S2}}
+
+    - Automated flow trigger: ______ lets supported cloud services access on-premises data securely. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use.
+
+    - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
+
+    - Automated flow trigger: An automated cloud flow starts when a specified event occurs.
+
+
+    Typical use case: Check licensing before rolling out a premium-connector workflow.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - licensing-concepts
+  - yes-no
+- uid: 968627D5-F8EF-4C84-B687-ED8CE1A7E36D
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Review license needs when integrating a premium SaaS platform.
+
+
+    **Proposed solution:** Use Premium connectors.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
+
+
+    Typical use case: Review license needs when integrating a premium SaaS platform.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - premium-connectors
+  - solution-evaluation
+- uid: AAA19202-340F-40DF-88D9-0E2A80D33651
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Premium connectors?
+
+
+    {{CHOICE}}
+  answer: >-
+    Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
+
+
+    Typical use case: Review license needs when integrating a premium SaaS platform.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ integrate APIs not covered by standard connectors.
+    - id: B
+      label: ______ automate processes through connectors and triggers in cloud services.
+    - id: C
+      label: ______ expose supported service actions and triggers to Power Platform components.
+    - id: D
+      label: ______ may require additional licensing compared with standard capabilities.
+  tags:
+  - pl900
+  - premium-connectors
+  - single-choice
+- uid: A69C3748-F18F-40A8-A1F9-12D44B2E9E8B
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ may require additional licensing compared with standard capabilities.
+  answer: >-
+    Premium connectors
+
+
+    Typical use case: Review license needs when integrating a premium SaaS platform.
+  elements: []
+  tags:
+  - pl900
+  - premium-connectors
+  - fill-in-the-blank
+- uid: BCC077FD-44C5-4584-B790-BA154B9DDB98
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Premium connectors is and when you would use it.
+  answer: >-
+    Premium connectors may require additional licensing compared with standard capabilities.
+
+
+    Typical use case: Review license needs when integrating a premium SaaS platform.
+  elements: []
+  tags:
+  - pl900
+  - premium-connectors
+  - open-question
+- uid: 917B56C2-0E82-4104-BF5C-EB7AA9EDEC6B
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access.
+
+    - Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+
+
+    Typical use case: Share an inspection app with the relevant department.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Agent knowledge sources: Application ______ covers development, testing, deployment, and maintenance of solutions.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Sharing canvas apps: Copilot features assist makers with building or using Power Platform solutions through natural language.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.'
+    expected: true
+  tags:
+  - pl900
+  - sharing-canvas-apps
+  - multiple-choice
+- uid: 36DD34B3-C1AE-41A4-AA17-A51C531833FC
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Sharing an app grants selected users access, subject to permissions and data-source access."
+
+
+    {{CHOICE}}
+  answer: >-
+    Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access.
+
+
+    Typical use case: Share an inspection app with the relevant department.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power Fx
+    - id: B
+      label: Power Automate
+    - id: C
+      label: Sharing canvas apps
+    - id: D
+      label: Power Pages authentication
+  tags:
+  - pl900
+  - sharing-canvas-apps
+  - drop-down
+- uid: C3626F86-B3F5-4C79-90AE-922290B21F2C
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Document processing: ______ identifies repetitive, rules-based tasks suitable for automation. {{S1}}
+
+    - Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access. {{S2}}
+
+    - Approval flows: ______ represent business entities and their columns and rows. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Document processing: Document processing extracts structured data from forms and files.
+
+    - Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access.
+
+    - Approval flows: Approval actions route a decision to an authorized person.
+
+
+    Typical use case: Share an inspection app with the relevant department.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - sharing-canvas-apps
+  - yes-no
+- uid: E9F046A3-033F-449A-869D-DED1C0A5DA14
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ may require additional licensing compared with standard capabilities. {{M1}}
+
+    - Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents. {{M2}}
+
+    - Sharing an app grants selected users access, subject to permissions and data-source access. {{M3}}
+  answer: >-
+    - Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
+
+    - Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+
+    - Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access.
+
+
+    Typical use case: Share an inspection app with the relevant department.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Sharing canvas apps
+    - id: B
+      label: Power Platform overview
+    - id: C
+      label: Premium connectors
+    - id: D
+      label: Power BI dashboards
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Sharing canvas apps
+    - id: B
+      label: Power Platform overview
+    - id: C
+      label: Premium connectors
+    - id: D
+      label: Power BI dashboards
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Sharing canvas apps
+    - id: B
+      label: Power Platform overview
+    - id: C
+      label: Premium connectors
+    - id: D
+      label: Power BI dashboards
+  tags:
+  - pl900
+  - sharing-canvas-apps
+  - matching
+- uid: E90EA1A1-BD7F-4E73-A1A9-519D5D2B9C48
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power Apps mobile?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Apps mobile: Power Apps mobile runs supported business apps on phones and tablets.
+
+
+    Typical use case: Allow technicians to submit reports from the field.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ runs supported business apps on phones and tablets.
+    - id: B
+      label: ______ builds custom business applications with low-code experiences.
+    - id: C
+      label: ______ guide users through standardized stages in supported apps.
+    - id: D
+      label: ______ automates workflows across apps and services.
+  tags:
+  - pl900
+  - power-apps-mobile
+  - single-choice
+- uid: 1E7734D4-1700-412D-ACE7-5127777DA7B3
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ runs supported business apps on phones and tablets.
+  answer: >-
+    Power Apps mobile
+
+
+    Typical use case: Allow technicians to submit reports from the field.
+  elements: []
+  tags:
+  - pl900
+  - power-apps-mobile
+  - fill-in-the-blank
+- uid: 00512349-587B-4259-9BA8-463D7ED68C9D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Apps mobile is and when you would use it.
+  answer: >-
+    Power Apps mobile runs supported business apps on phones and tablets.
+
+
+    Typical use case: Allow technicians to submit reports from the field.
+  elements: []
+  tags:
+  - pl900
+  - power-apps-mobile
+  - open-question
+- uid: 42C59DF4-E9F6-4DAD-9EB7-9ECBD67CEA64
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Allow technicians to submit reports from the field.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Apps mobile: Power Apps mobile runs supported business apps on phones and tablets.
+
+
+    Typical use case: Allow technicians to submit reports from the field.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Business rules
+    - id: B
+      label: Power Pages
+    - id: C
+      label: Power Apps mobile
+    - id: D
+      label: Business process flows
+  tags:
+  - pl900
+  - power-apps-mobile
+  - single-choice
+- uid: 2604FA1C-E54D-45A5-9B59-41CCDC331E9A
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ guide users through standardized stages in supported apps."
+
+
+    {{CHOICE}}
+  answer: >-
+    Business process flows: Business process flows guide users through standardized stages in supported apps.
+
+
+    Typical use case: Guide a sales opportunity from qualification to closure.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Apps
+    - id: B
+      label: Business process flows
+    - id: C
+      label: Cloud flows
+    - id: D
+      label: Business process discovery
+  tags:
+  - pl900
+  - business-process-flows
+  - drop-down
+- uid: CE8EA887-CA75-43DD-803C-04E06E36D577
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Scheduled flow: ______ provides administration of environments, governance, and resources. {{S1}}
+
+    - Agent actions: ______ provides execution information for diagnosing cloud-flow behavior. {{S2}}
+
+    - Business process flows: ______ guide users through standardized stages in supported apps. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Scheduled flow: A scheduled cloud flow runs according to a defined recurrence.
+
+    - Agent actions: Actions let an agent invoke approved workflows, APIs, and tools.
+
+    - Business process flows: Business process flows guide users through standardized stages in supported apps.
+
+
+    Typical use case: Guide a sales opportunity from qualification to closure.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - business-process-flows
+  - yes-no
+- uid: 913AAC92-B418-44F7-9315-6382D51B1D06
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ guide users through standardized stages in supported apps. {{M1}}
+
+    - Application ______ covers development, testing, deployment, and maintenance of solutions. {{M2}}
+
+    - ______ derive a data-oriented UI from Dataverse tables, forms, and views. {{M3}}
+  answer: >-
+    - Business process flows: Business process flows guide users through standardized stages in supported apps.
+
+    - App lifecycle management: Application lifecycle management covers development, testing, deployment, and maintenance of solutions.
+
+    - Model-driven apps: Model-driven apps derive a data-oriented UI from Dataverse tables, forms, and views.
+
+
+    Typical use case: Guide a sales opportunity from qualification to closure.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: App lifecycle management
+    - id: B
+      label: Model-driven apps
+    - id: C
+      label: Business process flows
+    - id: D
+      label: Instant flow
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: App lifecycle management
+    - id: B
+      label: Model-driven apps
+    - id: C
+      label: Business process flows
+    - id: D
+      label: Instant flow
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: App lifecycle management
+    - id: B
+      label: Model-driven apps
+    - id: C
+      label: Business process flows
+    - id: D
+      label: Instant flow
+  tags:
+  - pl900
+  - business-process-flows
+  - matching
+- uid: 1C248EE3-1ED9-4161-B648-C6A7A5FAFFBB
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Guide a sales opportunity from qualification to closure.
+
+
+    **Proposed solution:** Use Business process flows.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Business process flows: Business process flows guide users through standardized stages in supported apps.
+
+
+    Typical use case: Guide a sales opportunity from qualification to closure.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - business-process-flows
+  - solution-evaluation
+- uid: 3E6666B7-22E6-41D6-9741-1A92900B1A89
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    Flow ______ uses conditions and run-after configurations to respond to failures.
+  answer: >-
+    Power Automate error handling
+
+
+    Typical use case: Notify an owner if a critical connector action fails.
+  elements: []
+  tags:
+  - pl900
+  - power-automate-error-handling
+  - fill-in-the-blank
+- uid: 8C878DF9-743D-41C4-AE14-D5841A88DBC1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Automate error handling is and when you would use it.
+  answer: >-
+    Flow error handling uses conditions and run-after configurations to respond to failures.
+
+
+    Typical use case: Notify an owner if a critical connector action fails.
+  elements: []
+  tags:
+  - pl900
+  - power-automate-error-handling
+  - open-question
+- uid: ABD389F3-F84D-4C32-8402-50FC02244E05
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Notify an owner if a critical connector action fails.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Automate error handling: Flow error handling uses conditions and run-after configurations to respond to failures.
+
+
+    Typical use case: Notify an owner if a critical connector action fails.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Power Automate error handling
+    - id: B
+      label: Power Fx
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: AI Builder
+  tags:
+  - pl900
+  - power-automate-error-handling
+  - single-choice
+- uid: EE1C048C-628E-4A21-894C-07FB974E12BC
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Automate error handling: Flow error handling uses conditions and run-after configurations to respond to failures.
+
+    - On-premises data gateway: An on-premises data gateway lets supported cloud services access on-premises data securely.
+
+
+    Typical use case: Notify an owner if a critical connector action fails.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'On-premises data gateway: ______ lets supported cloud services access on-premises data securely.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Premium connectors: Power Platform DLP policies govern which connectors can be used together.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Automate error handling: Approval actions route a decision to an authorized person.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Automate error handling: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    expected: true
+  tags:
+  - pl900
+  - power-automate-error-handling
+  - multiple-choice
+- uid: EBF4CE2D-FEE8-4DBE-BE7A-90F1474C5CAE
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - App lifecycle management: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}
+
+    - Document processing: ______ provide a single-page overview made from pinned tiles in the service. {{S2}}
+
+    - Flow run history: ______ provides execution information for diagnosing cloud-flow behavior. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - App lifecycle management: Application lifecycle management covers development, testing, deployment, and maintenance of solutions.
+
+    - Document processing: Document processing extracts structured data from forms and files.
+
+    - Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
+
+
+    Typical use case: Inspect a failed approval flow and identify the step that errored.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - flow-run-history
+  - yes-no
+- uid: 4D7818D2-7483-4678-A3B3-2B5C94A322E6
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ builds secure external-facing business websites. {{M1}}
+
+    - ______ provide a single-page overview made from pinned tiles in the service. {{M2}}
+
+    - ______ provides execution information for diagnosing cloud-flow behavior. {{M3}}
+  answer: >-
+    - Power Pages: Power Pages builds secure external-facing business websites.
+
+    - Power BI dashboards: Power BI dashboards provide a single-page overview made from pinned tiles in the service.
+
+    - Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
+
+
+    Typical use case: Inspect a failed approval flow and identify the step that errored.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Dataverse
+    - id: B
+      label: Power BI dashboards
+    - id: C
+      label: Power Pages
+    - id: D
+      label: Flow run history
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Dataverse
+    - id: B
+      label: Power BI dashboards
+    - id: C
+      label: Power Pages
+    - id: D
+      label: Flow run history
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Dataverse
+    - id: B
+      label: Power BI dashboards
+    - id: C
+      label: Power Pages
+    - id: D
+      label: Flow run history
+  tags:
+  - pl900
+  - flow-run-history
+  - matching
+- uid: 532BCF5D-E5CA-4DB0-B186-CBFC3EBA2D71
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Inspect a failed approval flow and identify the step that errored.
+
+
+    **Proposed solution:** Use On-premises data gateway.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Flow run history.
+
+
+    Typical use case: Inspect a failed approval flow and identify the step that errored.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - flow-run-history
+  - solution-evaluation
+- uid: 23E5E1E8-A7A4-4F15-A764-31973D8CD06A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Flow run history?
+
+
+    {{CHOICE}}
+  answer: >-
+    Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
+
+
+    Typical use case: Inspect a failed approval flow and identify the step that errored.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: An instant cloud flow starts through a user-triggered action.
+    - id: B
+      label: ______ apply declarative validation and behavior to supported table forms.
+    - id: C
+      label: A scheduled cloud flow runs according to a defined recurrence.
+    - id: D
+      label: ______ provides execution information for diagnosing cloud-flow behavior.
+  tags:
+  - pl900
+  - flow-run-history
+  - single-choice
+- uid: 1513B1A0-FF83-4CF0-BFC9-03C4F0415762
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what On-premises data gateway is and when you would use it.
+  answer: >-
+    An on-premises data gateway lets supported cloud services access on-premises data securely.
+
+
+    Typical use case: Connect a Power BI dataset to an internal SQL Server.
+  elements: []
+  tags:
+  - pl900
+  - on-premises-data-gateway
+  - open-question
+- uid: 4FAC90B0-9401-4BED-AC67-CB158C99ED7D
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Connect a Power BI dataset to an internal SQL Server.
+
+
+    {{CHOICE}}
+  answer: >-
+    On-premises data gateway: An on-premises data gateway lets supported cloud services access on-premises data securely.
+
+
+    Typical use case: Connect a Power BI dataset to an internal SQL Server.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: On-premises data gateway
+    - id: B
+      label: Cloud flows
+    - id: C
+      label: Connectors
+    - id: D
+      label: Role-based app access
+  tags:
+  - pl900
+  - on-premises-data-gateway
+  - single-choice
+- uid: 8A7317F5-4CC3-4E88-B15A-D806EDF127BD
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - On-premises data gateway: An on-premises data gateway lets supported cloud services access on-premises data securely.
+
+    - Power Platform admin center: The Power Platform admin center provides administration of environments, governance, and resources.
+
+
+    Typical use case: Connect a Power BI dataset to an internal SQL Server.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power Platform admin center: ______ provides administration of environments, governance, and resources.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Pages: Application ______ covers development, testing, deployment, and maintenance of solutions.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'On-premises data gateway: ______ lets supported cloud services access on-premises data securely.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'On-premises data gateway: ______ builds custom business applications with low-code experiences.'
+    expected: false
+  tags:
+  - pl900
+  - on-premises-data-gateway
+  - multiple-choice
+- uid: BD37FAB2-E934-4F5B-9A0E-EC85F554AFFB
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ lets supported cloud services access on-premises data securely."
+
+
+    {{CHOICE}}
+  answer: >-
+    On-premises data gateway: An on-premises data gateway lets supported cloud services access on-premises data securely.
+
+
+    Typical use case: Connect a Power BI dataset to an internal SQL Server.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: On-premises data gateway
+    - id: B
+      label: Power Pages authentication
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: Flow run history
+  tags:
+  - pl900
+  - on-premises-data-gateway
+  - drop-down
+- uid: 272A16F2-E6C1-46FF-B87C-3A2B357DEB64
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ apply declarative validation and behavior to supported table forms. {{M1}}
+
+    - Power Pages can authenticate external users and apply site access controls. {{M2}}
+
+    - An instant cloud flow starts through a user-triggered action. {{M3}}
+  answer: >-
+    - Business rules: Business rules apply declarative validation and behavior to supported table forms.
+
+    - Power Pages authentication: Power Pages can authenticate external users and apply site access controls.
+
+    - Instant flow: An instant cloud flow starts through a user-triggered action.
+
+
+    Typical use case: Restrict account information to signed-in portal users.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Business rules
+    - id: B
+      label: Agent knowledge sources
+    - id: C
+      label: Instant flow
+    - id: D
+      label: Power Pages authentication
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Business rules
+    - id: B
+      label: Agent knowledge sources
+    - id: C
+      label: Instant flow
+    - id: D
+      label: Power Pages authentication
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Business rules
+    - id: B
+      label: Agent knowledge sources
+    - id: C
+      label: Instant flow
+    - id: D
+      label: Power Pages authentication
+  tags:
+  - pl900
+  - power-pages-authentication
+  - matching
+- uid: 5E8929FF-F2B8-4759-84B8-D82642D087D1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Restrict account information to signed-in portal users.
+
+
+    **Proposed solution:** Use Licensing concepts.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Power Pages authentication.
+
+
+    Typical use case: Restrict account information to signed-in portal users.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - power-pages-authentication
+  - solution-evaluation
+- uid: 2CB8E3E2-892D-4A93-ACA7-CBB535A2C981
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power Pages authentication?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Pages authentication: Power Pages can authenticate external users and apply site access controls.
+
+
+    Typical use case: Restrict account information to signed-in portal users.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Power Pages can authenticate external users and apply site access controls.
+    - id: B
+      label: ______ connects to data and creates analytics reports and dashboards.
+    - id: C
+      label: ______ automates workflows across apps and services.
+    - id: D
+      label: ______ contain one or more interactive pages of visuals built from data models.
+  tags:
+  - pl900
+  - power-pages-authentication
+  - single-choice
+- uid: 81548B5A-47E1-4119-B4BA-D3A433C2734B
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Power Pages can authenticate external users and apply site access controls.
+  answer: >-
+    Power Pages authentication
+
+
+    Typical use case: Restrict account information to signed-in portal users.
+  elements: []
+  tags:
+  - pl900
+  - power-pages-authentication
+  - fill-in-the-blank
+- uid: 6D8D4866-BA90-4BE1-A750-249B1BBFEFE7
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Restrict administrative forms to a designated role.
+
+
+    {{CHOICE}}
+  answer: >-
+    Role-based app access: Role-based access limits application actions to authorized people.
+
+
+    Typical use case: Restrict administrative forms to a designated role.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Approval flows
+    - id: B
+      label: App lifecycle management
+    - id: C
+      label: Solutions
+    - id: D
+      label: Role-based app access
+  tags:
+  - pl900
+  - role-based-app-access
+  - single-choice
+- uid: E2559307-17E9-4715-A1AC-181F38AAEB59
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Role-based app access: Role-based access limits application actions to authorized people.
+
+    - Power Platform admin center: The Power Platform admin center provides administration of environments, governance, and resources.
+
+
+    Typical use case: Restrict administrative forms to a designated role.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Role-based app access: Role-based access limits application actions to authorized people.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Role-based app access: ______ runs supported business apps on phones and tablets.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Platform admin center: ______ provides administration of environments, governance, and resources.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Automate error handling: ______ may require additional licensing compared with standard capabilities.'
+    expected: false
+  tags:
+  - pl900
+  - role-based-app-access
+  - multiple-choice
+- uid: D2AE75EF-7F5C-477D-8D45-3DDCF5AD1951
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Role-based access limits application actions to authorized people."
+
+
+    {{CHOICE}}
+  answer: >-
+    Role-based app access: Role-based access limits application actions to authorized people.
+
+
+    Typical use case: Restrict administrative forms to a designated role.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: App lifecycle management
+    - id: B
+      label: Approval flows
+    - id: C
+      label: Role-based app access
+    - id: D
+      label: Power Fx
+  tags:
+  - pl900
+  - role-based-app-access
+  - drop-down
+- uid: 9816350F-13BC-4666-9EEF-24098E4D33B0
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Power Apps: ______ builds custom business applications with low-code experiences. {{S1}}
+
+    - Custom connectors: ______ integrate APIs not covered by standard connectors. {{S2}}
+
+    - Role-based app access: ______ determine operations users can perform on Dataverse data. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Power Apps: Power Apps builds custom business applications with low-code experiences.
+
+    - Custom connectors: Custom connectors integrate APIs not covered by standard connectors.
+
+    - Role-based app access: Role-based access limits application actions to authorized people.
+
+
+    Typical use case: Restrict administrative forms to a designated role.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - role-based-app-access
+  - yes-no
+- uid: 36D95BEA-6471-4FBC-9AA2-3A37BCF13048
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Use environment policies to reduce shadow IT risks.
+
+
+    **Proposed solution:** Use Managed solutions.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Low-code governance.
+
+
+    Typical use case: Use environment policies to reduce shadow IT risks.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - low-code-governance
+  - solution-evaluation
+- uid: C2106DB8-CE4F-4298-92FE-C084DFE2D730
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Low-code governance?
+
+
+    {{CHOICE}}
+  answer: >-
+    Low-code governance: Low-code governance defines ownership, security, environments, and deployment rules.
+
+
+    Typical use case: Use environment policies to reduce shadow IT risks.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ provides administration of environments, governance, and resources.
+    - id: B
+      label: ______ defines ownership, security, environments, and deployment rules.
+    - id: C
+      label: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents.
+    - id: D
+      label: ______ are intended for controlled deployment in downstream environments.
+  tags:
+  - pl900
+  - low-code-governance
+  - single-choice
+- uid: E9AFB431-4FE2-41FE-98E9-F40EC8135C69
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ defines ownership, security, environments, and deployment rules.
+  answer: >-
+    Low-code governance
+
+
+    Typical use case: Use environment policies to reduce shadow IT risks.
+  elements: []
+  tags:
+  - pl900
+  - low-code-governance
+  - fill-in-the-blank
+- uid: 89034E1F-FAC5-49F9-B872-3A1DB0F63F40
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Low-code governance is and when you would use it.
+  answer: >-
+    Low-code governance defines ownership, security, environments, and deployment rules.
+
+
+    Typical use case: Use environment policies to reduce shadow IT risks.
+  elements: []
+  tags:
+  - pl900
+  - low-code-governance
+  - open-question
+- uid: 1D7E57B4-1B6F-406B-A5A4-ED5B00FD1471
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Business value of automation: Automation reduces repetitive work while requiring controls and monitoring.
+
+    - Dataverse relationships: Relationships connect records across tables.
+
+
+    Typical use case: Automate routine routing but keep human review for high-impact decisions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Business value of automation: ______ automates workflows across apps and services.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Platform admin center: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Dataverse relationships: ______ connect records across tables.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Business value of automation: ______ reduces repetitive work while requiring controls and monitoring.'
+    expected: true
+  tags:
+  - pl900
+  - business-value-of-automation
+  - multiple-choice
+- uid: 5B3C9D6B-A0E1-4F95-A656-9A3D633F15B3
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ reduces repetitive work while requiring controls and monitoring."
+
+
+    {{CHOICE}}
+  answer: >-
+    Business value of automation: Automation reduces repetitive work while requiring controls and monitoring.
+
+
+    Typical use case: Automate routine routing but keep human review for high-impact decisions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Canvas apps
+    - id: B
+      label: Business value of automation
+    - id: C
+      label: Microsoft Dataverse
+    - id: D
+      label: Dataverse tables
+  tags:
+  - pl900
+  - business-value-of-automation
+  - drop-down
+- uid: ADE25B0B-AAF6-4647-9EE2-97815257B2A6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Automated flow trigger: ______ lets supported cloud services access on-premises data securely. {{S1}}
+
+    - Business value of automation: ______ lets supported cloud services access on-premises data securely. {{S2}}
+
+    - Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Automated flow trigger: An automated cloud flow starts when a specified event occurs.
+
+    - Business value of automation: Automation reduces repetitive work while requiring controls and monitoring.
+
+    - Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
+
+
+    Typical use case: Automate routine routing but keep human review for high-impact decisions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - business-value-of-automation
+  - yes-no
+- uid: 6029D28C-1727-4CB1-9F6B-3647F808C55C
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ separate Power Platform resources, users, and data into managed boundaries. {{M1}}
+
+    - ______ reduces repetitive work while requiring controls and monitoring. {{M2}}
+
+    - An automated cloud flow starts when a specified event occurs. {{M3}}
+  answer: >-
+    - Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
+
+    - Business value of automation: Automation reduces repetitive work while requiring controls and monitoring.
+
+    - Automated flow trigger: An automated cloud flow starts when a specified event occurs.
+
+
+    Typical use case: Automate routine routing but keep human review for high-impact decisions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Connectors
+    - id: B
+      label: Environments
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: Business value of automation
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Connectors
+    - id: B
+      label: Environments
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: Business value of automation
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Connectors
+    - id: B
+      label: Environments
+    - id: C
+      label: Automated flow trigger
+    - id: D
+      label: Business value of automation
+  tags:
+  - pl900
+  - business-value-of-automation
+  - matching
+- uid: 3FEAC0FC-562B-44D2-90B9-A1FB069B08A2
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes App lifecycle management?
+
+
+    {{CHOICE}}
+  answer: >-
+    App lifecycle management: Application lifecycle management covers development, testing, deployment, and maintenance of solutions.
+
+
+    Typical use case: Promote tested components from development through production.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ is a formula language used for app logic and data operations.
+    - id: B
+      label: Role-based access limits application actions to authorized people.
+    - id: C
+      label: Application ______ covers development, testing, deployment, and maintenance of solutions.
+    - id: D
+      label: ______ package app and automation components for application lifecycle management.
+  tags:
+  - pl900
+  - app-lifecycle-management
+  - single-choice
+- uid: 65F7070B-9C2C-4F0B-81C1-CC83ACB83296
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    Application ______ covers development, testing, deployment, and maintenance of solutions.
+  answer: >-
+    App lifecycle management
+
+
+    Typical use case: Promote tested components from development through production.
+  elements: []
+  tags:
+  - pl900
+  - app-lifecycle-management
+  - fill-in-the-blank
+- uid: 4C18E29F-881F-428B-A456-D62AB830372D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what App lifecycle management is and when you would use it.
+  answer: >-
+    Application lifecycle management covers development, testing, deployment, and maintenance of solutions.
+
+
+    Typical use case: Promote tested components from development through production.
+  elements: []
+  tags:
+  - pl900
+  - app-lifecycle-management
+  - open-question
+- uid: 4B142BF0-A53F-47FD-8760-D5F114C42067
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Promote tested components from development through production.
+
+
+    {{CHOICE}}
+  answer: >-
+    App lifecycle management: Application lifecycle management covers development, testing, deployment, and maintenance of solutions.
+
+
+    Typical use case: Promote tested components from development through production.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Solutions
+    - id: B
+      label: Role-based app access
+    - id: C
+      label: Sharing canvas apps
+    - id: D
+      label: App lifecycle management
+  tags:
+  - pl900
+  - app-lifecycle-management
+  - single-choice
+- uid: D585DC66-AD10-4C75-8CD2-BEF82616DC31
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ identifies repetitive, rules-based tasks suitable for automation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Business process discovery: Process discovery identifies repetitive, rules-based tasks suitable for automation.
+
+
+    Typical use case: Select a frequent manual approval process with clear inputs and outcomes.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Business rules
+    - id: B
+      label: Power Apps mobile
+    - id: C
+      label: Business value of automation
+    - id: D
+      label: Business process discovery
+  tags:
+  - pl900
+  - business-process-discovery
+  - drop-down
+- uid: FB6201A6-B855-42A6-975C-3C717D5EA43D
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data loss prevention policies: Application ______ covers development, testing, deployment, and maintenance of solutions. {{S1}}
+
+    - Business process discovery: Application ______ covers development, testing, deployment, and maintenance of solutions. {{S2}}
+
+    - Power Fx: ______ is a formula language used for app logic and data operations. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data loss prevention policies: Power Platform DLP policies govern which connectors can be used together.
+
+    - Business process discovery: Process discovery identifies repetitive, rules-based tasks suitable for automation.
+
+    - Power Fx: Power Fx is a formula language used for app logic and data operations.
+
+
+    Typical use case: Select a frequent manual approval process with clear inputs and outcomes.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - business-process-discovery
+  - yes-no
+- uid: BFF8CAB1-4930-442A-90C7-191C083FE2C6
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ provide a single-page overview made from pinned tiles in the service. {{M1}}
+
+    - Power Platform DLP policies govern which connectors can be used together. {{M2}}
+
+    - ______ identifies repetitive, rules-based tasks suitable for automation. {{M3}}
+  answer: >-
+    - Power BI dashboards: Power BI dashboards provide a single-page overview made from pinned tiles in the service.
+
+    - Data loss prevention policies: Power Platform DLP policies govern which connectors can be used together.
+
+    - Business process discovery: Process discovery identifies repetitive, rules-based tasks suitable for automation.
+
+
+    Typical use case: Select a frequent manual approval process with clear inputs and outcomes.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Platform admin center
+    - id: B
+      label: Power BI dashboards
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Business process discovery
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power Platform admin center
+    - id: B
+      label: Power BI dashboards
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Business process discovery
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Platform admin center
+    - id: B
+      label: Power BI dashboards
+    - id: C
+      label: Data loss prevention policies
+    - id: D
+      label: Business process discovery
+  tags:
+  - pl900
+  - business-process-discovery
+  - matching
+- uid: 8CE42248-CA91-4BB9-9A67-4B066DC70399
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Select a frequent manual approval process with clear inputs and outcomes.
+
+
+    **Proposed solution:** Use Dataverse tables.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Business process discovery.
+
+
+    Typical use case: Select a frequent manual approval process with clear inputs and outcomes.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl900
+  - business-process-discovery
+  - solution-evaluation

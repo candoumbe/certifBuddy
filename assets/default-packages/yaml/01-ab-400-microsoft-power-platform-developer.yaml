@@ -1,0 +1,7028 @@
+schemaVersion: 2
+uid: 8C133333-962B-43EF-B5CD-0382844F4E4B
+title: AB-400 Microsoft Power Platform Developer
+language: en
+cards:
+- uid: 5364B4CA-C7FD-4DB6-B9B0-292AAF8B9519
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A packaging unit for components such as apps and flows."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform solution: A packaging unit for components such as apps and flows.
+
+
+    Solutions support transport and application lifecycle management.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Managed solution
+    - id: B
+      label: Business unit
+    - id: C
+      label: Power Platform solution
+    - id: D
+      label: Delegation
+  tags:
+  - ab400
+  - power-platform-solution
+  - single-choice
+- uid: ADDFEE94-6AD1-4846-87A9-4999228AFFE2
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Platform solution: A packaging unit for components such as apps and flows.
+
+    - Copilot Studio agent: An agent built to interpret requests and take supported actions.
+
+
+    Solutions support transport and application lifecycle management.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Trigger condition: A Power App with precise layout control.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Platform solution: A packaging unit for components such as apps and flows.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Copilot Studio agent: ______ built to interpret requests and take supported actions.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Platform solution: The staged processing of Dataverse messages.'
+    expected: false
+  tags:
+  - ab400
+  - power-platform-solution
+  - multiple-choice
+- uid: 8ADF38E3-10D8-4B3F-AD62-0889E1ADC988
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A packaging unit for components such as apps and flows."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform solution: A packaging unit for components such as apps and flows.
+
+
+    Solutions support transport and application lifecycle management.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Power Fx
+    - id: C
+      label: Power Platform solution
+    - id: D
+      label: Connection reference
+  tags:
+  - ab400
+  - power-platform-solution
+  - drop-down
+- uid: 4159327E-0C1B-4340-8576-E9FD16EC5891
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Pre-validation stage: Application identity used for automation without a user password. {{S1}}
+
+    - Trigger condition: A predicate restricting when a flow trigger starts runs. {{S2}}
+
+    - Power Platform solution: Application identity used for automation without a user password. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Pre-validation stage: An early plug-in pipeline stage for rejecting invalid operations.
+
+    - Trigger condition: A predicate restricting when a flow trigger starts runs.
+
+    - Power Platform solution: A packaging unit for components such as apps and flows.
+
+
+    Solutions support transport and application lifecycle management.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - power-platform-solution
+  - yes-no
+- uid: B520AF7D-4C28-4618-A83F-23BFB3542F2E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A capability that an agent can invoke to perform a defined task. {{M1}}
+
+    - An automated workflow triggered by events or schedules. {{M2}}
+
+    - A packaging unit for components such as apps and flows. {{M3}}
+  answer: >-
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+    - Power Platform solution: A packaging unit for components such as apps and flows.
+
+
+    Solutions support transport and application lifecycle management.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Pre-validation stage
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Power Automate cloud flow
+    - id: D
+      label: Power Platform solution
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Pre-validation stage
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Power Automate cloud flow
+    - id: D
+      label: Power Platform solution
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Pre-validation stage
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Power Automate cloud flow
+    - id: D
+      label: Power Platform solution
+  tags:
+  - ab400
+  - power-platform-solution
+  - matching
+- uid: 4F055390-38C5-43EA-9100-EBA5EE578E80
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A deployed solution designed for controlled downstream use."
+
+
+    **Proposed solution:** Use Managed solution.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Managed solution: A deployed solution designed for controlled downstream use.
+
+
+    Managed solutions are generally preferred for production distribution.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - managed-solution
+  - solution-evaluation
+- uid: E78C968B-B1BA-43DD-AD70-6D0617E899A0
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Managed solution?
+
+
+    {{CHOICE}}
+  answer: >-
+    Managed solution: A deployed solution designed for controlled downstream use.
+
+
+    Managed solutions are generally preferred for production distribution.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A managed data platform used by Power Platform applications.
+    - id: B
+      label: A deployed solution designed for controlled downstream use.
+    - id: C
+      label: An ordering of component customizations.
+    - id: D
+      label: An editable solution intended mainly for development.
+  tags:
+  - ab400
+  - managed-solution
+  - single-choice
+- uid: 21DCA45D-AB1C-4D3E-9BF3-9F246281CB77
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A deployed solution designed for controlled downstream use.
+  answer: >-
+    Managed solution
+
+
+    Managed solutions are generally preferred for production distribution.
+  elements: []
+  tags:
+  - ab400
+  - managed-solution
+  - fill-in-the-blank
+- uid: 538E81A5-C75C-4C54-B6D8-3C008446EBAC
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Managed solution is and when you would use it.
+  answer: >-
+    A deployed solution designed for controlled downstream use.
+
+
+    Managed solutions are generally preferred for production distribution.
+  elements: []
+  tags:
+  - ab400
+  - managed-solution
+  - open-question
+- uid: B9E22DBB-9AB1-4C4C-A9AE-5DC068C18388
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A deployed solution designed for controlled downstream use."
+
+
+    {{CHOICE}}
+  answer: >-
+    Managed solution: A deployed solution designed for controlled downstream use.
+
+
+    Managed solutions are generally preferred for production distribution.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Connection reference
+    - id: B
+      label: Power Platform solution
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Managed solution
+  tags:
+  - ab400
+  - managed-solution
+  - single-choice
+- uid: F360FB04-6A30-4293-8C3D-A190D3BD024D
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Unmanaged solution: An editable solution intended mainly for development.
+
+    - Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+
+    Unmanaged components form a customization layer in an environment.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Unmanaged solution: An editable solution intended mainly for development.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Plug-in execution pipeline: The staged processing of Dataverse messages.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Unmanaged solution: A Dataverse table optimized for certain high-volume scenarios.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Dataverse security role: A defined Dataverse operation exposed for clients.'
+    expected: false
+  tags:
+  - ab400
+  - unmanaged-solution
+  - multiple-choice
+- uid: 3E884416-6F3D-44B2-919D-F97876D51FF7
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An editable solution intended mainly for development."
+
+
+    {{CHOICE}}
+  answer: >-
+    Unmanaged solution: An editable solution intended mainly for development.
+
+
+    Unmanaged components form a customization layer in an environment.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Connection reference
+    - id: C
+      label: Power Platform CLI
+    - id: D
+      label: Managed solution
+  tags:
+  - ab400
+  - unmanaged-solution
+  - drop-down
+- uid: 13203AB5-F69B-4610-9ED7-3169C46A1BE6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Alternate key: A Power App with precise layout control. {{S1}}
+
+    - Plug-in execution pipeline: Permissions controlling access to secured Dataverse columns. {{S2}}
+
+    - Unmanaged solution: An editable solution intended mainly for development. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Alternate key: A uniqueness key based on selected Dataverse columns.
+
+    - Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+    - Unmanaged solution: An editable solution intended mainly for development.
+
+
+    Unmanaged components form a customization layer in an environment.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - unmanaged-solution
+  - yes-no
+- uid: 878DEDC1-D723-43DC-B656-565F5FB781BA
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Diagnostic records emitted by Dataverse plug-ins. {{M1}}
+
+    - An editable solution intended mainly for development. {{M2}}
+
+    - An automated workflow triggered by events or schedules. {{M3}}
+  answer: >-
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+    - Unmanaged solution: An editable solution intended mainly for development.
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+
+    Unmanaged components form a customization layer in an environment.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Plug-in trace log
+    - id: B
+      label: Unmanaged solution
+    - id: C
+      label: PCF control
+    - id: D
+      label: Power Automate cloud flow
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Plug-in trace log
+    - id: B
+      label: Unmanaged solution
+    - id: C
+      label: PCF control
+    - id: D
+      label: Power Automate cloud flow
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Plug-in trace log
+    - id: B
+      label: Unmanaged solution
+    - id: C
+      label: PCF control
+    - id: D
+      label: Power Automate cloud flow
+  tags:
+  - ab400
+  - unmanaged-solution
+  - matching
+- uid: F5B9CF91-79DB-4C4D-81AE-39BEA12F31F5
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An editable solution intended mainly for development."
+
+
+    **Proposed solution:** Use Unmanaged solution.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Unmanaged solution: An editable solution intended mainly for development.
+
+
+    Unmanaged components form a customization layer in an environment.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - unmanaged-solution
+  - solution-evaluation
+- uid: 36FCA1BB-90EF-4AA1-A886-756709F9E253
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Solution layer?
+
+
+    {{CHOICE}}
+  answer: >-
+    Solution layer: An ordering of component customizations.
+
+
+    Layers affect which definition takes effect in an environment.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: An ordering of component customizations.
+    - id: B
+      label: A Power Apps component framework custom interface control.
+    - id: C
+      label: A managed data platform used by Power Platform applications.
+    - id: D
+      label: A deployed solution designed for controlled downstream use.
+  tags:
+  - ab400
+  - solution-layer
+  - single-choice
+- uid: 411AA137-08A6-4D47-94B9-68AA96B225BD
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An ordering of component customizations.
+  answer: >-
+    Solution layer
+
+
+    Layers affect which definition takes effect in an environment.
+  elements: []
+  tags:
+  - ab400
+  - solution-layer
+  - fill-in-the-blank
+- uid: 05FAB04D-C71D-4FC7-9AE7-D3318E510D54
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Solution layer is and when you would use it.
+  answer: >-
+    An ordering of component customizations.
+
+
+    Layers affect which definition takes effect in an environment.
+  elements: []
+  tags:
+  - ab400
+  - solution-layer
+  - open-question
+- uid: 9B3B1266-C396-41C1-9BF5-4B6B2666E1F4
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An ordering of component customizations."
+
+
+    {{CHOICE}}
+  answer: >-
+    Solution layer: An ordering of component customizations.
+
+
+    Layers affect which definition takes effect in an environment.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Solution layer
+    - id: C
+      label: Power Platform solution
+    - id: D
+      label: PCF control
+  tags:
+  - ab400
+  - solution-layer
+  - single-choice
+- uid: AC7049E1-C2C4-4A97-AAD5-EA2E4A62DC20
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Solution layer: An ordering of component customizations.
+
+    - Standard table: A built-in Dataverse table with predefined semantics.
+
+
+    Layers affect which definition takes effect in an environment.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Solution layer: A capability that an agent can invoke to perform a defined task.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Solution layer: An ordering of component customizations.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Alternate key: The staged processing of Dataverse messages.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Standard table: A built-in Dataverse table with predefined semantics.'
+    expected: true
+  tags:
+  - ab400
+  - solution-layer
+  - multiple-choice
+- uid: F7F3476D-0A28-4F46-A152-133267167E3C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Configuration values separated from hard-coded solution logic."
+
+
+    {{CHOICE}}
+  answer: >-
+    Environment variable: Configuration values separated from hard-coded solution logic.
+
+
+    They simplify deployment across development and production.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Automate expression
+    - id: B
+      label: Environment variable
+    - id: C
+      label: Solution layer
+    - id: D
+      label: Unmanaged solution
+  tags:
+  - ab400
+  - environment-variable
+  - drop-down
+- uid: 7AB490AA-4B14-4A4E-8672-49405B94EE9E
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Environment variable: A plug-in stage after the core operation. {{S1}}
+
+    - Business unit: An organizational boundary used by Dataverse security. {{S2}}
+
+    - Agent tool: A plug-in stage after the core operation. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Environment variable: Configuration values separated from hard-coded solution logic.
+
+    - Business unit: An organizational boundary used by Dataverse security.
+
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+
+    They simplify deployment across development and production.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - environment-variable
+  - yes-no
+- uid: 2EBA8FD7-C3B6-40F6-9D8C-9FB1AD3C6337
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A predicate restricting when a flow trigger starts runs. {{M1}}
+
+    - An organizational boundary used by Dataverse security. {{M2}}
+
+    - Configuration values separated from hard-coded solution logic. {{M3}}
+  answer: >-
+    - Trigger condition: A predicate restricting when a flow trigger starts runs.
+
+    - Business unit: An organizational boundary used by Dataverse security.
+
+    - Environment variable: Configuration values separated from hard-coded solution logic.
+
+
+    They simplify deployment across development and production.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Trigger condition
+    - id: B
+      label: Elastic table
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Business unit
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Trigger condition
+    - id: B
+      label: Elastic table
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Business unit
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Trigger condition
+    - id: B
+      label: Elastic table
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Business unit
+  tags:
+  - ab400
+  - environment-variable
+  - matching
+- uid: 05D88EE7-7D2D-475D-80DA-3200367EC655
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Configuration values separated from hard-coded solution logic."
+
+
+    **Proposed solution:** Use Environment variable.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Environment variable: Configuration values separated from hard-coded solution logic.
+
+
+    They simplify deployment across development and production.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - environment-variable
+  - solution-evaluation
+- uid: CFDEF222-6BB1-458F-9E98-C57C6DBD682E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Environment variable?
+
+
+    {{CHOICE}}
+  answer: >-
+    Environment variable: Configuration values separated from hard-coded solution logic.
+
+
+    They simplify deployment across development and production.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A managed data platform used by Power Platform applications.
+    - id: B
+      label: Using Azure Functions to run external custom logic.
+    - id: C
+      label: Configuration values separated from hard-coded solution logic.
+    - id: D
+      label: A packaging unit for components such as apps and flows.
+  tags:
+  - ab400
+  - environment-variable
+  - single-choice
+- uid: 68D9B529-4EEB-47BD-AE09-1497475ED527
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A solution component that references a connector connection.
+  answer: >-
+    Connection reference
+
+
+    It helps manage connectors across deployment environments.
+  elements: []
+  tags:
+  - ab400
+  - connection-reference
+  - fill-in-the-blank
+- uid: B0AA5032-5A5C-4E6F-8B3E-6E6E1FC2669C
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Connection reference is and when you would use it.
+  answer: >-
+    A solution component that references a connector connection.
+
+
+    It helps manage connectors across deployment environments.
+  elements: []
+  tags:
+  - ab400
+  - connection-reference
+  - open-question
+- uid: 3FED816A-86C2-4996-AB8A-C54DBE1DFBA9
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A solution component that references a connector connection."
+
+
+    {{CHOICE}}
+  answer: >-
+    Connection reference: A solution component that references a connector connection.
+
+
+    It helps manage connectors across deployment environments.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Custom connector
+    - id: B
+      label: PCF control
+    - id: C
+      label: Power Fx
+    - id: D
+      label: Connection reference
+  tags:
+  - ab400
+  - connection-reference
+  - single-choice
+- uid: 76713105-2A1A-4362-BBF0-FD66D4419165
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Connection reference: A solution component that references a connector connection.
+
+    - Business unit: An organizational boundary used by Dataverse security.
+
+
+    It helps manage connectors across deployment environments.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Connection reference: A solution component that references a connector connection.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Canvas app: Permissions controlling access to secured Dataverse columns.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Business unit: An organizational boundary used by Dataverse security.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Connection reference: Using Azure Functions to run external custom logic.'
+    expected: false
+  tags:
+  - ab400
+  - connection-reference
+  - multiple-choice
+- uid: 1F5C51DA-5A56-411E-9244-096EDDDF181A
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A solution component that references a connector connection."
+
+
+    {{CHOICE}}
+  answer: >-
+    Connection reference: A solution component that references a connector connection.
+
+
+    It helps manage connectors across deployment environments.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: PCF control
+    - id: C
+      label: Connection reference
+    - id: D
+      label: Custom connector
+  tags:
+  - ab400
+  - connection-reference
+  - drop-down
+- uid: DCB0F0D4-FDA3-4B8D-BEC4-F722A931D7BF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - JavaScript form script: Client-side logic for model-driven forms. {{S1}}
+
+    - Dataverse: An automated workflow triggered by events or schedules. {{S2}}
+
+    - Delegation: Pushing supported Power Apps operations to the data source. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - JavaScript form script: Client-side logic for model-driven forms.
+
+    - Dataverse: A managed data platform used by Power Platform applications.
+
+    - Delegation: Pushing supported Power Apps operations to the data source.
+
+
+    It supports tables, relationships, permissions, and business logic.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - dataverse
+  - yes-no
+- uid: D76BEF3C-B8E9-453F-9A37-5A082F29281E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An automated workflow triggered by events or schedules. {{M1}}
+
+    - An editable solution intended mainly for development. {{M2}}
+
+    - A managed data platform used by Power Platform applications. {{M3}}
+  answer: >-
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+    - Unmanaged solution: An editable solution intended mainly for development.
+
+    - Dataverse: A managed data platform used by Power Platform applications.
+
+
+    It supports tables, relationships, permissions, and business logic.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Child flow
+    - id: B
+      label: Power Automate cloud flow
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Unmanaged solution
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Child flow
+    - id: B
+      label: Power Automate cloud flow
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Unmanaged solution
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Child flow
+    - id: B
+      label: Power Automate cloud flow
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Unmanaged solution
+  tags:
+  - ab400
+  - dataverse
+  - matching
+- uid: A8054EC7-C208-4C46-9F64-DB8B0C384FC9
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A managed data platform used by Power Platform applications."
+
+
+    **Proposed solution:** Use Business unit.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Dataverse.
+
+
+    It supports tables, relationships, permissions, and business logic.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - dataverse
+  - solution-evaluation
+- uid: 5162B9DF-AFEE-4F3D-AD54-71D669DA51BE
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dataverse?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse: A managed data platform used by Power Platform applications.
+
+
+    It supports tables, relationships, permissions, and business logic.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: An organizational boundary used by Dataverse security.
+    - id: B
+      label: A managed data platform used by Power Platform applications.
+    - id: C
+      label: A formula language used throughout Power Platform.
+    - id: D
+      label: A deployed solution designed for controlled downstream use.
+  tags:
+  - ab400
+  - dataverse
+  - single-choice
+- uid: DCE815BA-0780-4853-97E9-FAE46EF6046C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A managed data platform used by Power Platform applications.
+  answer: >-
+    Dataverse
+
+
+    It supports tables, relationships, permissions, and business logic.
+  elements: []
+  tags:
+  - ab400
+  - dataverse
+  - fill-in-the-blank
+- uid: ED901758-53AA-48C2-B434-AC0526D3A1EA
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Standard table is and when you would use it.
+  answer: >-
+    A built-in Dataverse table with predefined semantics.
+
+
+    Standard tables can reduce unnecessary custom schema creation.
+  elements: []
+  tags:
+  - ab400
+  - standard-table
+  - open-question
+- uid: C68293E5-F8C1-4CB6-87E0-0ABE04DC0DFC
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A built-in Dataverse table with predefined semantics."
+
+
+    {{CHOICE}}
+  answer: >-
+    Standard table: A built-in Dataverse table with predefined semantics.
+
+
+    Standard tables can reduce unnecessary custom schema creation.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Standard table
+    - id: B
+      label: Elastic table
+    - id: C
+      label: Custom table
+    - id: D
+      label: Virtual table
+  tags:
+  - ab400
+  - standard-table
+  - single-choice
+- uid: 13BE51D4-317C-4478-8803-1757A2C8D20C
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Standard table: A built-in Dataverse table with predefined semantics.
+
+    - Custom API: A defined Dataverse operation exposed for clients.
+
+
+    Standard tables can reduce unnecessary custom schema creation.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Standard table: A built-in Dataverse table with predefined semantics.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Custom API: A defined Dataverse operation exposed for clients.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Pre-validation stage: Diagnostic records emitted by Dataverse plug-ins.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Standard table: An automated workflow triggered by events or schedules.'
+    expected: false
+  tags:
+  - ab400
+  - standard-table
+  - multiple-choice
+- uid: 749C90F9-7349-4706-A95B-3C064118DBB9
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A built-in Dataverse table with predefined semantics."
+
+
+    {{CHOICE}}
+  answer: >-
+    Standard table: A built-in Dataverse table with predefined semantics.
+
+
+    Standard tables can reduce unnecessary custom schema creation.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Standard table
+    - id: B
+      label: Power Fx
+    - id: C
+      label: Virtual table
+    - id: D
+      label: Custom table
+  tags:
+  - ab400
+  - standard-table
+  - drop-down
+- uid: 321BE883-EBE0-4D28-A48A-12733B0D5287
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Service principal authentication: An early plug-in pipeline stage for rejecting invalid operations. {{S1}}
+
+    - Managed solution: Client-side logic for model-driven forms. {{S2}}
+
+    - Standard table: A built-in Dataverse table with predefined semantics. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Service principal authentication: Application identity used for automation without a user password.
+
+    - Managed solution: A deployed solution designed for controlled downstream use.
+
+    - Standard table: A built-in Dataverse table with predefined semantics.
+
+
+    Standard tables can reduce unnecessary custom schema creation.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - standard-table
+  - yes-no
+- uid: 4275EBB0-1819-47CD-8606-C255AF2688CB
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An automated workflow triggered by events or schedules. {{M1}}
+
+    - Using Azure Functions to run external custom logic. {{M2}}
+
+    - A Dataverse table created for organization-specific data. {{M3}}
+  answer: >-
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+    - Azure Function integration: Using Azure Functions to run external custom logic.
+
+    - Custom table: A Dataverse table created for organization-specific data.
+
+
+    It enables purpose-built data models and relationships.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Azure Function integration
+    - id: C
+      label: Custom table
+    - id: D
+      label: Power Automate cloud flow
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Azure Function integration
+    - id: C
+      label: Custom table
+    - id: D
+      label: Power Automate cloud flow
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Azure Function integration
+    - id: C
+      label: Custom table
+    - id: D
+      label: Power Automate cloud flow
+  tags:
+  - ab400
+  - custom-table
+  - matching
+- uid: E151543C-1B8E-4EA7-94F0-EC08DD30C886
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A Dataverse table created for organization-specific data."
+
+
+    **Proposed solution:** Use Custom API.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Custom table.
+
+
+    It enables purpose-built data models and relationships.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - custom-table
+  - solution-evaluation
+- uid: 7DA9F182-CC35-4709-9C02-F9B0BF0CAFAD
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Custom table?
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom table: A Dataverse table created for organization-specific data.
+
+
+    It enables purpose-built data models and relationships.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A defined Dataverse operation exposed for clients.
+    - id: B
+      label: A Dataverse table created for organization-specific data.
+    - id: C
+      label: A managed data platform used by Power Platform applications.
+    - id: D
+      label: A built-in Dataverse table with predefined semantics.
+  tags:
+  - ab400
+  - custom-table
+  - single-choice
+- uid: 45F3DFB2-6BB9-4786-975B-B197E720748D
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A Dataverse table created for organization-specific data.
+  answer: >-
+    Custom table
+
+
+    It enables purpose-built data models and relationships.
+  elements: []
+  tags:
+  - ab400
+  - custom-table
+  - fill-in-the-blank
+- uid: 06E9AC0D-061C-4CC9-A49B-FDA3CEEDA46F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Custom table is and when you would use it.
+  answer: >-
+    A Dataverse table created for organization-specific data.
+
+
+    It enables purpose-built data models and relationships.
+  elements: []
+  tags:
+  - ab400
+  - custom-table
+  - open-question
+- uid: A2267608-B9F6-4FAA-B97C-EA1252E1AC6B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Dataverse table representing externally stored data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Virtual table: A Dataverse table representing externally stored data.
+
+
+    Virtual tables can expose external records without full replication.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Custom table
+    - id: B
+      label: Virtual table
+    - id: C
+      label: Standard table
+    - id: D
+      label: Business unit
+  tags:
+  - ab400
+  - virtual-table
+  - single-choice
+- uid: F1FA12BF-EE9A-4EFB-80FC-D27D1324D0D1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Virtual table: A Dataverse table representing externally stored data.
+
+    - PCF control: A Power Apps component framework custom interface control.
+
+
+    Virtual tables can expose external records without full replication.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Function integration: ______ to transform and access workflow values.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'PCF control: A Power Apps component framework custom interface control.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Virtual table: An early plug-in pipeline stage for rejecting invalid operations.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Virtual table: A Dataverse table representing externally stored data.'
+    expected: true
+  tags:
+  - ab400
+  - virtual-table
+  - multiple-choice
+- uid: F9F02F8E-E784-4E53-9EA6-37BDA2803D8F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Dataverse table representing externally stored data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Virtual table: A Dataverse table representing externally stored data.
+
+
+    Virtual tables can expose external records without full replication.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Virtual table
+    - id: B
+      label: Business unit
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Elastic table
+  tags:
+  - ab400
+  - virtual-table
+  - drop-down
+- uid: DA90FB74-2739-4514-AE8D-21D169D6B9EF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Virtual table: Pushing supported Power Apps operations to the data source. {{S1}}
+
+    - Canvas app: A Power App with precise layout control. {{S2}}
+
+    - Power Platform solution: A packaging unit for components such as apps and flows. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Virtual table: A Dataverse table representing externally stored data.
+
+    - Canvas app: A Power App with precise layout control.
+
+    - Power Platform solution: A packaging unit for components such as apps and flows.
+
+
+    Virtual tables can expose external records without full replication.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - virtual-table
+  - yes-no
+- uid: E92ECABA-8A47-4EEA-94FB-15E2CAEDBD1A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ definition for a specific API. {{M1}}
+
+    - A capability that an agent can invoke to perform a defined task. {{M2}}
+
+    - A Dataverse table representing externally stored data. {{M3}}
+  answer: >-
+    - Custom connector: A connector definition for a specific API.
+
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+    - Virtual table: A Dataverse table representing externally stored data.
+
+
+    Virtual tables can expose external records without full replication.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Virtual table
+    - id: C
+      label: Agent tool
+    - id: D
+      label: Custom connector
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Virtual table
+    - id: C
+      label: Agent tool
+    - id: D
+      label: Custom connector
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Virtual table
+    - id: C
+      label: Agent tool
+    - id: D
+      label: Custom connector
+  tags:
+  - ab400
+  - virtual-table
+  - matching
+- uid: 734B8B94-FF3E-4EDA-AE36-05A8B3D21F70
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A Dataverse table optimized for certain high-volume scenarios."
+
+
+    **Proposed solution:** Use Elastic table.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Elastic table: A Dataverse table optimized for certain high-volume scenarios.
+
+
+    Its behavior and constraints differ from standard tables.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - elastic-table
+  - solution-evaluation
+- uid: F951D53B-080B-4AF6-951D-5CF00E0607C5
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Elastic table?
+
+
+    {{CHOICE}}
+  answer: >-
+    Elastic table: A Dataverse table optimized for certain high-volume scenarios.
+
+
+    Its behavior and constraints differ from standard tables.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: An OData-based REST interface to Dataverse data.
+    - id: B
+      label: A formula language used throughout Power Platform.
+    - id: C
+      label: A Dataverse table optimized for certain high-volume scenarios.
+    - id: D
+      label: A Dataverse table created for organization-specific data.
+  tags:
+  - ab400
+  - elastic-table
+  - single-choice
+- uid: 296FDD43-F189-409A-9928-855B0324496F
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A Dataverse table optimized for certain high-volume scenarios.
+  answer: >-
+    Elastic table
+
+
+    Its behavior and constraints differ from standard tables.
+  elements: []
+  tags:
+  - ab400
+  - elastic-table
+  - fill-in-the-blank
+- uid: 656FE178-7E9C-4D22-9CAF-CE4DF5954769
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Elastic table is and when you would use it.
+  answer: >-
+    A Dataverse table optimized for certain high-volume scenarios.
+
+
+    Its behavior and constraints differ from standard tables.
+  elements: []
+  tags:
+  - ab400
+  - elastic-table
+  - open-question
+- uid: 954B85DC-BEAA-41B6-8DB1-63721F4304D6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Dataverse table optimized for certain high-volume scenarios."
+
+
+    {{CHOICE}}
+  answer: >-
+    Elastic table: A Dataverse table optimized for certain high-volume scenarios.
+
+
+    Its behavior and constraints differ from standard tables.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Standard table
+    - id: B
+      label: Virtual table
+    - id: C
+      label: Elastic table
+    - id: D
+      label: Dataverse
+  tags:
+  - ab400
+  - elastic-table
+  - single-choice
+- uid: 25F7D545-5AC3-4755-862A-F4A53318A6C1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Dataverse security role: A collection of privileges defining permitted actions.
+
+    - Canvas app: A Power App with precise layout control.
+
+
+    Security roles enforce record and table access decisions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Dataverse security role: A collection of privileges defining permitted actions.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Dataverse security role: ______ built to interpret requests and take supported actions.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Application lifecycle management (ALM): Client-side logic for model-driven forms.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Canvas app: A Power App with precise layout control.'
+    expected: true
+  tags:
+  - ab400
+  - dataverse-security-role
+  - multiple-choice
+- uid: 32055D3B-5A37-435B-B993-F31CE095FA50
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A collection of privileges defining permitted actions."
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse security role: A collection of privileges defining permitted actions.
+
+
+    Security roles enforce record and table access decisions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Dataverse security role
+    - id: B
+      label: Standard table
+    - id: C
+      label: Virtual table
+    - id: D
+      label: Business unit
+  tags:
+  - ab400
+  - dataverse-security-role
+  - drop-down
+- uid: 105D0D50-A6C4-4617-8FFA-E29334176C98
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins. {{S1}}
+
+    - Environment variable: Configuration values separated from hard-coded solution logic. {{S2}}
+
+    - Dataverse security role: An editable solution intended mainly for development. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+    - Environment variable: Configuration values separated from hard-coded solution logic.
+
+    - Dataverse security role: A collection of privileges defining permitted actions.
+
+
+    Security roles enforce record and table access decisions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - dataverse-security-role
+  - yes-no
+- uid: 57528413-F02E-4F53-9E18-38E19B24A09A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A Power Apps component framework custom interface control. {{M1}}
+
+    - A collection of privileges defining permitted actions. {{M2}}
+
+    - Using Azure Functions to run external custom logic. {{M3}}
+  answer: >-
+    - PCF control: A Power Apps component framework custom interface control.
+
+    - Dataverse security role: A collection of privileges defining permitted actions.
+
+    - Azure Function integration: Using Azure Functions to run external custom logic.
+
+
+    Security roles enforce record and table access decisions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Dataverse security role
+    - id: B
+      label: Azure Function integration
+    - id: C
+      label: Application lifecycle management (ALM)
+    - id: D
+      label: PCF control
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Dataverse security role
+    - id: B
+      label: Azure Function integration
+    - id: C
+      label: Application lifecycle management (ALM)
+    - id: D
+      label: PCF control
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dataverse security role
+    - id: B
+      label: Azure Function integration
+    - id: C
+      label: Application lifecycle management (ALM)
+    - id: D
+      label: PCF control
+  tags:
+  - ab400
+  - dataverse-security-role
+  - matching
+- uid: F900B81B-BC9F-4CBB-AA03-6696D09FDCAC
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A collection of privileges defining permitted actions."
+
+
+    **Proposed solution:** Use Dataverse security role.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Dataverse security role: A collection of privileges defining permitted actions.
+
+
+    Security roles enforce record and table access decisions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - dataverse-security-role
+  - solution-evaluation
+- uid: DD74BD35-0D76-4263-8BD1-C60B3E4B20B7
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Business unit?
+
+
+    {{CHOICE}}
+  answer: >-
+    Business unit: An organizational boundary used by Dataverse security.
+
+
+    Business unit design can affect data access and ownership.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: An organizational boundary used by Dataverse security.
+    - id: B
+      label: A Dataverse table representing externally stored data.
+    - id: C
+      label: A built-in Dataverse table with predefined semantics.
+    - id: D
+      label: A packaging unit for components such as apps and flows.
+  tags:
+  - ab400
+  - business-unit
+  - single-choice
+- uid: D5925AA2-F5D8-4870-8AA1-635586834EBD
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An organizational boundary used by Dataverse security.
+  answer: >-
+    Business unit
+
+
+    Business unit design can affect data access and ownership.
+  elements: []
+  tags:
+  - ab400
+  - business-unit
+  - fill-in-the-blank
+- uid: 4AB6D128-3DB5-41BC-B60D-C00DA3031ABA
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Business unit is and when you would use it.
+  answer: >-
+    An organizational boundary used by Dataverse security.
+
+
+    Business unit design can affect data access and ownership.
+  elements: []
+  tags:
+  - ab400
+  - business-unit
+  - open-question
+- uid: E4AD8BA5-23A4-4CE0-871E-ABA869944EA6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An organizational boundary used by Dataverse security."
+
+
+    {{CHOICE}}
+  answer: >-
+    Business unit: An organizational boundary used by Dataverse security.
+
+
+    Business unit design can affect data access and ownership.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Business unit
+    - id: B
+      label: Dataverse security role
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Column security profile
+  tags:
+  - ab400
+  - business-unit
+  - single-choice
+- uid: 0C858A50-5291-4B71-BE4D-8CD483EC29A1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Business unit: An organizational boundary used by Dataverse security.
+
+    - Child flow: A reusable flow invoked by another flow.
+
+
+    Business unit design can affect data access and ownership.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Business unit: An organizational boundary used by Dataverse security.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Unmanaged solution: A solution component that references a connector connection.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Business unit: An OData-based REST interface to Dataverse data.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Child flow: A reusable flow invoked by another flow.'
+    expected: true
+  tags:
+  - ab400
+  - business-unit
+  - multiple-choice
+- uid: 7FDDCBAE-956F-4923-AC31-534DA6C60C49
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Permissions controlling access to secured Dataverse columns."
+
+
+    {{CHOICE}}
+  answer: >-
+    Column security profile: Permissions controlling access to secured Dataverse columns.
+
+
+    It helps restrict sensitive field visibility or modification.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Column security profile
+    - id: C
+      label: Dataverse security role
+    - id: D
+      label: Business unit
+  tags:
+  - ab400
+  - column-security-profile
+  - drop-down
+- uid: B61D13E6-3F4B-4540-BB8E-DC56F12B3856
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Post-operation stage: An OData-based REST interface to Dataverse data. {{S1}}
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM. {{S2}}
+
+    - Column security profile: Permissions controlling access to secured Dataverse columns. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Post-operation stage: A plug-in stage after the core operation.
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+    - Column security profile: Permissions controlling access to secured Dataverse columns.
+
+
+    It helps restrict sensitive field visibility or modification.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - column-security-profile
+  - yes-no
+- uid: 9BD68A2C-9838-4E96-9856-CC01E337A01B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A command-line tool for Power Platform development and ALM. {{M1}}
+
+    - Permissions controlling access to secured Dataverse columns. {{M2}}
+
+    - A formula language used throughout Power Platform. {{M3}}
+  answer: >-
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+    - Column security profile: Permissions controlling access to secured Dataverse columns.
+
+    - Power Fx: A formula language used throughout Power Platform.
+
+
+    It helps restrict sensitive field visibility or modification.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Power Platform CLI
+    - id: B
+      label: Column security profile
+    - id: C
+      label: Dataverse plug-in
+    - id: D
+      label: Power Fx
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Platform CLI
+    - id: B
+      label: Column security profile
+    - id: C
+      label: Dataverse plug-in
+    - id: D
+      label: Power Fx
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Platform CLI
+    - id: B
+      label: Column security profile
+    - id: C
+      label: Dataverse plug-in
+    - id: D
+      label: Power Fx
+  tags:
+  - ab400
+  - column-security-profile
+  - matching
+- uid: 361C58DF-4A41-40EA-BE03-18A79FBE8666
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Permissions controlling access to secured Dataverse columns."
+
+
+    **Proposed solution:** Use Standard table.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Column security profile.
+
+
+    It helps restrict sensitive field visibility or modification.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - column-security-profile
+  - solution-evaluation
+- uid: 993AD2DC-53C7-4B33-ABD4-851FEA9B0542
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Column security profile?
+
+
+    {{CHOICE}}
+  answer: >-
+    Column security profile: Permissions controlling access to secured Dataverse columns.
+
+
+    It helps restrict sensitive field visibility or modification.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A collection of privileges defining permitted actions.
+    - id: B
+      label: An organizational boundary used by Dataverse security.
+    - id: C
+      label: A defined Dataverse operation exposed for clients.
+    - id: D
+      label: Permissions controlling access to secured Dataverse columns.
+  tags:
+  - ab400
+  - column-security-profile
+  - single-choice
+- uid: DC67472E-2403-428D-9239-A1C4E923A14C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A uniqueness key based on selected Dataverse columns.
+  answer: >-
+    Alternate key
+
+
+    Alternate keys can support integration and idempotent lookups.
+  elements: []
+  tags:
+  - ab400
+  - alternate-key
+  - fill-in-the-blank
+- uid: 6AEFC56F-2B2B-4360-9849-62BBDA1D0E93
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Alternate key is and when you would use it.
+  answer: >-
+    A uniqueness key based on selected Dataverse columns.
+
+
+    Alternate keys can support integration and idempotent lookups.
+  elements: []
+  tags:
+  - ab400
+  - alternate-key
+  - open-question
+- uid: 52448CCB-B329-4F41-8347-BE1A5B25BB8C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A uniqueness key based on selected Dataverse columns."
+
+
+    {{CHOICE}}
+  answer: >-
+    Alternate key: A uniqueness key based on selected Dataverse columns.
+
+
+    Alternate keys can support integration and idempotent lookups.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Standard table
+    - id: B
+      label: Dataverse Web API
+    - id: C
+      label: Alternate key
+    - id: D
+      label: Column security profile
+  tags:
+  - ab400
+  - alternate-key
+  - single-choice
+- uid: 148E15C5-9ADD-4C7D-9281-4FA6B4AF7DFC
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Alternate key: A uniqueness key based on selected Dataverse columns.
+
+    - Trigger condition: A predicate restricting when a flow trigger starts runs.
+
+
+    Alternate keys can support integration and idempotent lookups.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Alternate key: Client-side logic for model-driven forms.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Trigger condition: A predicate restricting when a flow trigger starts runs.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Alternate key: A uniqueness key based on selected Dataverse columns.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Unmanaged solution: ______ built to interpret requests and take supported actions.'
+    expected: false
+  tags:
+  - ab400
+  - alternate-key
+  - multiple-choice
+- uid: B8FF67FE-E17D-4DBC-91ED-6D694BAA31E3
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A uniqueness key based on selected Dataverse columns."
+
+
+    {{CHOICE}}
+  answer: >-
+    Alternate key: A uniqueness key based on selected Dataverse columns.
+
+
+    Alternate keys can support integration and idempotent lookups.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Alternate key
+    - id: B
+      label: Dataverse
+    - id: C
+      label: Standard table
+    - id: D
+      label: Dataverse Web API
+  tags:
+  - ab400
+  - alternate-key
+  - drop-down
+- uid: F9A934EC-51AF-480B-8A2F-CF392A5B2AF6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Environment variable: Configuration values separated from hard-coded solution logic. {{S1}}
+
+    - Business unit: A deployed solution designed for controlled downstream use. {{S2}}
+
+    - Dataverse plug-in: A deployed solution designed for controlled downstream use. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Environment variable: Configuration values separated from hard-coded solution logic.
+
+    - Business unit: An organizational boundary used by Dataverse security.
+
+    - Dataverse plug-in: Server-side custom code invoked by platform events.
+
+
+    Plug-ins support complex synchronous or asynchronous business logic.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - dataverse-plug-in
+  - yes-no
+- uid: F101485C-9DB5-4E29-BC69-F1D98802BDAF
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Processes for building, validating, deploying, and maintaining solutions. {{M1}}
+
+    - Server-side custom code invoked by platform events. {{M2}}
+
+    - A Power App with precise layout control. {{M3}}
+  answer: >-
+    - Application lifecycle management (ALM): Processes for building, validating, deploying, and maintaining solutions.
+
+    - Dataverse plug-in: Server-side custom code invoked by platform events.
+
+    - Canvas app: A Power App with precise layout control.
+
+
+    Plug-ins support complex synchronous or asynchronous business logic.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Application lifecycle management (ALM)
+    - id: B
+      label: Dataverse plug-in
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Canvas app
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Application lifecycle management (ALM)
+    - id: B
+      label: Dataverse plug-in
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Canvas app
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Application lifecycle management (ALM)
+    - id: B
+      label: Dataverse plug-in
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Canvas app
+  tags:
+  - ab400
+  - dataverse-plug-in
+  - matching
+- uid: 60A00232-0C26-4E03-8852-AFFF945EA0A4
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Server-side custom code invoked by platform events."
+
+
+    **Proposed solution:** Use Dataverse plug-in.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Dataverse plug-in: Server-side custom code invoked by platform events.
+
+
+    Plug-ins support complex synchronous or asynchronous business logic.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - dataverse-plug-in
+  - solution-evaluation
+- uid: AB44B8BF-0EF0-4EAE-9F74-4B052C82A57E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dataverse plug-in?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse plug-in: Server-side custom code invoked by platform events.
+
+
+    Plug-ins support complex synchronous or asynchronous business logic.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A defined Dataverse operation exposed for clients.
+    - id: B
+      label: A Dataverse table created for organization-specific data.
+    - id: C
+      label: ______ definition for a specific API.
+    - id: D
+      label: Server-side custom code invoked by platform events.
+  tags:
+  - ab400
+  - dataverse-plug-in
+  - single-choice
+- uid: 0A8AB32E-F441-4736-8D6F-EBB83D9CDB89
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Server-side custom code invoked by platform events.
+  answer: >-
+    Dataverse plug-in
+
+
+    Plug-ins support complex synchronous or asynchronous business logic.
+  elements: []
+  tags:
+  - ab400
+  - dataverse-plug-in
+  - fill-in-the-blank
+- uid: 181EFF04-1080-45A8-ACA0-998C896F6DA0
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Plug-in execution pipeline is and when you would use it.
+  answer: >-
+    The staged processing of Dataverse messages.
+
+
+    Choosing a stage impacts validation, transactions, and changes.
+  elements: []
+  tags:
+  - ab400
+  - plug-in-execution-pipeline
+  - open-question
+- uid: 96FAA02E-6A23-4554-AAED-F25EA723A649
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The staged processing of Dataverse messages."
+
+
+    {{CHOICE}}
+  answer: >-
+    Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+
+    Choosing a stage impacts validation, transactions, and changes.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Pre-operation stage
+    - id: B
+      label: Plug-in trace log
+    - id: C
+      label: Plug-in execution pipeline
+    - id: D
+      label: Virtual table
+  tags:
+  - ab400
+  - plug-in-execution-pipeline
+  - single-choice
+- uid: 10C08D49-626B-42FC-B9C7-2953DC78E61F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+    - Power Fx: A formula language used throughout Power Platform.
+
+
+    Choosing a stage impacts validation, transactions, and changes.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Alternate key: A defined Dataverse operation exposed for clients.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Plug-in execution pipeline: The staged processing of Dataverse messages.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Plug-in execution pipeline: Application identity used for automation without a user password.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Fx: A formula language used throughout Power Platform.'
+    expected: true
+  tags:
+  - ab400
+  - plug-in-execution-pipeline
+  - multiple-choice
+- uid: ABD8CD98-3FF5-47BB-A680-5D859F19F1C7
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The staged processing of Dataverse messages."
+
+
+    {{CHOICE}}
+  answer: >-
+    Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+
+    Choosing a stage impacts validation, transactions, and changes.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Pre-validation stage
+    - id: B
+      label: Plug-in execution pipeline
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Pre-operation stage
+  tags:
+  - ab400
+  - plug-in-execution-pipeline
+  - drop-down
+- uid: A34B43FA-FE21-465F-82B9-2F907898F2E7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - PCF control: A Power Apps component framework custom interface control. {{S1}}
+
+    - Plug-in execution pipeline: Configuration values separated from hard-coded solution logic. {{S2}}
+
+    - Elastic table: A Dataverse table optimized for certain high-volume scenarios. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - PCF control: A Power Apps component framework custom interface control.
+
+    - Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+    - Elastic table: A Dataverse table optimized for certain high-volume scenarios.
+
+
+    Choosing a stage impacts validation, transactions, and changes.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - plug-in-execution-pipeline
+  - yes-no
+- uid: EBAB46F8-AA3B-4C94-8236-A0493EFE6C4F
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A Dataverse table representing externally stored data. {{M1}}
+
+    - A capability that an agent can invoke to perform a defined task. {{M2}}
+
+    - An early plug-in pipeline stage for rejecting invalid operations. {{M3}}
+  answer: >-
+    - Virtual table: A Dataverse table representing externally stored data.
+
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+    - Pre-validation stage: An early plug-in pipeline stage for rejecting invalid operations.
+
+
+    It is useful for checks before core processing.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Virtual table
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Pre-validation stage
+    - id: D
+      label: Dataverse security role
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Virtual table
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Pre-validation stage
+    - id: D
+      label: Dataverse security role
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Virtual table
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Pre-validation stage
+    - id: D
+      label: Dataverse security role
+  tags:
+  - ab400
+  - pre-validation-stage
+  - matching
+- uid: 30562FE0-2B97-40DE-AF20-888D65218BF5
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An early plug-in pipeline stage for rejecting invalid operations."
+
+
+    **Proposed solution:** Use Delegation.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Pre-validation stage.
+
+
+    It is useful for checks before core processing.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - pre-validation-stage
+  - solution-evaluation
+- uid: 280A29BE-45FC-4AB7-8E8E-03E06C58F718
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Pre-validation stage?
+
+
+    {{CHOICE}}
+  answer: >-
+    Pre-validation stage: An early plug-in pipeline stage for rejecting invalid operations.
+
+
+    It is useful for checks before core processing.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Diagnostic records emitted by Dataverse plug-ins.
+    - id: B
+      label: A plug-in stage after the core operation.
+    - id: C
+      label: A plug-in stage before the main data operation.
+    - id: D
+      label: An early plug-in pipeline stage for rejecting invalid operations.
+  tags:
+  - ab400
+  - pre-validation-stage
+  - single-choice
+- uid: 418EB6C4-DDD1-41DE-A8C2-D3E0B40C2FC5
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An early plug-in pipeline stage for rejecting invalid operations.
+  answer: >-
+    Pre-validation stage
+
+
+    It is useful for checks before core processing.
+  elements: []
+  tags:
+  - ab400
+  - pre-validation-stage
+  - fill-in-the-blank
+- uid: EBA986CB-4372-4357-8FA1-0AC9219C9B3B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Pre-validation stage is and when you would use it.
+  answer: >-
+    An early plug-in pipeline stage for rejecting invalid operations.
+
+
+    It is useful for checks before core processing.
+  elements: []
+  tags:
+  - ab400
+  - pre-validation-stage
+  - open-question
+- uid: CD214BD8-8179-41EC-9E5C-8EA8410DB303
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A plug-in stage before the main data operation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Pre-operation stage: A plug-in stage before the main data operation.
+
+
+    It can modify target data as part of the operation pipeline.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Dataverse plug-in
+    - id: C
+      label: Pre-operation stage
+    - id: D
+      label: Power Fx
+  tags:
+  - ab400
+  - pre-operation-stage
+  - single-choice
+- uid: B959B5C0-669F-4237-88C8-3E60188B29B9
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Pre-operation stage: A plug-in stage before the main data operation.
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+
+    It can modify target data as part of the operation pipeline.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Pre-operation stage: A plug-in stage before the main data operation.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Pre-operation stage: ______ built to interpret requests and take supported actions.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Automate expression: ______ to transform and access workflow values.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Agent tool: Processes for building, validating, deploying, and maintaining solutions.'
+    expected: false
+  tags:
+  - ab400
+  - pre-operation-stage
+  - multiple-choice
+- uid: A26016F2-97E2-46F7-A20E-94BA695DB925
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A plug-in stage before the main data operation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Pre-operation stage: A plug-in stage before the main data operation.
+
+
+    It can modify target data as part of the operation pipeline.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Plug-in trace log
+    - id: B
+      label: Pre-operation stage
+    - id: C
+      label: Power Fx
+    - id: D
+      label: Plug-in execution pipeline
+  tags:
+  - ab400
+  - pre-operation-stage
+  - drop-down
+- uid: D08F2A5A-7F5F-4FC3-AC29-AF0C374C4B1B
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Alternate key: A Dataverse table representing externally stored data. {{S1}}
+
+    - Pre-operation stage: A Dataverse table representing externally stored data. {{S2}}
+
+    - Connection reference: A solution component that references a connector connection. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Alternate key: A uniqueness key based on selected Dataverse columns.
+
+    - Pre-operation stage: A plug-in stage before the main data operation.
+
+    - Connection reference: A solution component that references a connector connection.
+
+
+    It can modify target data as part of the operation pipeline.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - pre-operation-stage
+  - yes-no
+- uid: 3E51784B-0D5F-4BC5-BCE6-BB73228292C6
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An OData-based REST interface to Dataverse data. {{M1}}
+
+    - A capability that an agent can invoke to perform a defined task. {{M2}}
+
+    - A plug-in stage before the main data operation. {{M3}}
+  answer: >-
+    - Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+    - Pre-operation stage: A plug-in stage before the main data operation.
+
+
+    It can modify target data as part of the operation pipeline.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: PCF control
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Dataverse Web API
+    - id: D
+      label: Pre-operation stage
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: PCF control
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Dataverse Web API
+    - id: D
+      label: Pre-operation stage
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: PCF control
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Dataverse Web API
+    - id: D
+      label: Pre-operation stage
+  tags:
+  - ab400
+  - pre-operation-stage
+  - matching
+- uid: BE99A58F-DD0E-4A3A-A7CC-F476CC6A891F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A plug-in stage after the core operation."
+
+
+    **Proposed solution:** Use Post-operation stage.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Post-operation stage: A plug-in stage after the core operation.
+
+
+    It supports follow-up behavior and transaction-sensitive design.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - post-operation-stage
+  - solution-evaluation
+- uid: D296CE82-0167-47AB-B336-DAE0F57D9C46
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Post-operation stage?
+
+
+    {{CHOICE}}
+  answer: >-
+    Post-operation stage: A plug-in stage after the core operation.
+
+
+    It supports follow-up behavior and transaction-sensitive design.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A plug-in stage before the main data operation.
+    - id: B
+      label: A plug-in stage after the core operation.
+    - id: C
+      label: A Power App with precise layout control.
+    - id: D
+      label: A formula language used throughout Power Platform.
+  tags:
+  - ab400
+  - post-operation-stage
+  - single-choice
+- uid: 0BB312BA-0885-4489-9632-EC0C122FD815
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A plug-in stage after the core operation.
+  answer: >-
+    Post-operation stage
+
+
+    It supports follow-up behavior and transaction-sensitive design.
+  elements: []
+  tags:
+  - ab400
+  - post-operation-stage
+  - fill-in-the-blank
+- uid: 0A216035-FC80-4120-8E10-7A125FD0EE50
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Post-operation stage is and when you would use it.
+  answer: >-
+    A plug-in stage after the core operation.
+
+
+    It supports follow-up behavior and transaction-sensitive design.
+  elements: []
+  tags:
+  - ab400
+  - post-operation-stage
+  - open-question
+- uid: 02EBA490-BC36-4181-9907-71460A880D40
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A plug-in stage after the core operation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Post-operation stage: A plug-in stage after the core operation.
+
+
+    It supports follow-up behavior and transaction-sensitive design.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Post-operation stage
+    - id: C
+      label: Custom API
+    - id: D
+      label: Power Fx
+  tags:
+  - ab400
+  - post-operation-stage
+  - single-choice
+- uid: 7F4E1348-5B3A-4B4E-BFC1-158EAB0278A8
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+
+    Tracing helps troubleshoot faults and performance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Plug-in trace log: Using Azure Functions to run external custom logic.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Platform CLI: An OData-based REST interface to Dataverse data.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Automate expression: ______ to transform and access workflow values.'
+    expected: true
+  tags:
+  - ab400
+  - plug-in-trace-log
+  - multiple-choice
+- uid: 91104FFE-B337-4F79-96D0-C616F7B91B39
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Diagnostic records emitted by Dataverse plug-ins."
+
+
+    {{CHOICE}}
+  answer: >-
+    Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+
+    Tracing helps troubleshoot faults and performance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Plug-in execution pipeline
+    - id: B
+      label: Plug-in trace log
+    - id: C
+      label: Virtual table
+    - id: D
+      label: Dataverse
+  tags:
+  - ab400
+  - plug-in-trace-log
+  - drop-down
+- uid: C1D8AEAE-C2CE-49D3-B491-B25B802C2C24
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Plug-in trace log: A reusable flow invoked by another flow. {{S1}}
+
+    - Dataverse Web API: An OData-based REST interface to Dataverse data. {{S2}}
+
+    - Alternate key: A uniqueness key based on selected Dataverse columns. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+    - Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+    - Alternate key: A uniqueness key based on selected Dataverse columns.
+
+
+    Tracing helps troubleshoot faults and performance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - plug-in-trace-log
+  - yes-no
+- uid: E7BAA114-71D8-4593-9CC5-C1C96D93E2BA
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A Dataverse table optimized for certain high-volume scenarios. {{M1}}
+
+    - Diagnostic records emitted by Dataverse plug-ins. {{M2}}
+
+    - ______ to transform and access workflow values. {{M3}}
+  answer: >-
+    - Elastic table: A Dataverse table optimized for certain high-volume scenarios.
+
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+
+    Tracing helps troubleshoot faults and performance.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Trigger condition
+    - id: B
+      label: Power Automate expression
+    - id: C
+      label: Plug-in trace log
+    - id: D
+      label: Elastic table
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Trigger condition
+    - id: B
+      label: Power Automate expression
+    - id: C
+      label: Plug-in trace log
+    - id: D
+      label: Elastic table
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Trigger condition
+    - id: B
+      label: Power Automate expression
+    - id: C
+      label: Plug-in trace log
+    - id: D
+      label: Elastic table
+  tags:
+  - ab400
+  - plug-in-trace-log
+  - matching
+- uid: DE27B3BF-C6F0-43CF-A4A5-30FD9530654A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Diagnostic records emitted by Dataverse plug-ins."
+
+
+    **Proposed solution:** Use Plug-in trace log.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+
+    Tracing helps troubleshoot faults and performance.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - plug-in-trace-log
+  - solution-evaluation
+- uid: 4D3C42E2-FCEF-4F98-A6AB-972BEE18A741
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dataverse Web API?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+
+    It enables external clients to query and manipulate records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A uniqueness key based on selected Dataverse columns.
+    - id: B
+      label: A defined Dataverse operation exposed for clients.
+    - id: C
+      label: A formula language used throughout Power Platform.
+    - id: D
+      label: An OData-based REST interface to Dataverse data.
+  tags:
+  - ab400
+  - dataverse-web-api
+  - single-choice
+- uid: 7194209C-7D58-463F-9599-7EF5204CD60A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An OData-based REST interface to Dataverse data.
+  answer: >-
+    Dataverse Web API
+
+
+    It enables external clients to query and manipulate records.
+  elements: []
+  tags:
+  - ab400
+  - dataverse-web-api
+  - fill-in-the-blank
+- uid: E5B8B0AB-7E16-4D1D-A3F9-79338DAE5CC1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Dataverse Web API is and when you would use it.
+  answer: >-
+    An OData-based REST interface to Dataverse data.
+
+
+    It enables external clients to query and manipulate records.
+  elements: []
+  tags:
+  - ab400
+  - dataverse-web-api
+  - open-question
+- uid: 79676368-474F-47F1-91BB-31A896DBAEFE
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An OData-based REST interface to Dataverse data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+
+    It enables external clients to query and manipulate records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Standard table
+    - id: B
+      label: Business unit
+    - id: C
+      label: Dataverse Web API
+    - id: D
+      label: Dataverse
+  tags:
+  - ab400
+  - dataverse-web-api
+  - single-choice
+- uid: 10E331E6-9E42-48E0-A641-C0827664FCCF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+    - JavaScript form script: Client-side logic for model-driven forms.
+
+
+    It enables external clients to query and manipulate records.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Post-operation stage: Using Azure Functions to run external custom logic.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'JavaScript form script: Client-side logic for model-driven forms.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Dataverse Web API: An OData-based REST interface to Dataverse data.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Dataverse Web API: Permissions controlling access to secured Dataverse columns.'
+    expected: false
+  tags:
+  - ab400
+  - dataverse-web-api
+  - multiple-choice
+- uid: 47CD8903-25E4-4FF6-8EF5-C8D6CFC39728
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A defined Dataverse operation exposed for clients."
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom API: A defined Dataverse operation exposed for clients.
+
+
+    Custom APIs package callable business logic with a contract.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Custom API
+    - id: B
+      label: Dataverse
+    - id: C
+      label: Custom connector
+    - id: D
+      label: Custom table
+  tags:
+  - ab400
+  - custom-api
+  - drop-down
+- uid: 86199918-CC53-467D-8826-50382CAEBAB8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Delegation: Pushing supported Power Apps operations to the data source. {{S1}}
+
+    - Power Platform solution: A packaging unit for components such as apps and flows. {{S2}}
+
+    - Custom API: Using Azure Functions to run external custom logic. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Delegation: Pushing supported Power Apps operations to the data source.
+
+    - Power Platform solution: A packaging unit for components such as apps and flows.
+
+    - Custom API: A defined Dataverse operation exposed for clients.
+
+
+    Custom APIs package callable business logic with a contract.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - custom-api
+  - yes-no
+- uid: 77AE3799-392D-468C-97C8-57DB0B2591CE
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A defined Dataverse operation exposed for clients. {{M1}}
+
+    - ______ to transform and access workflow values. {{M2}}
+
+    - An editable solution intended mainly for development. {{M3}}
+  answer: >-
+    - Custom API: A defined Dataverse operation exposed for clients.
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+    - Unmanaged solution: An editable solution intended mainly for development.
+
+
+    Custom APIs package callable business logic with a contract.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Power Automate expression
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Custom API
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Power Automate expression
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Custom API
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Power Automate expression
+    - id: C
+      label: Environment variable
+    - id: D
+      label: Custom API
+  tags:
+  - ab400
+  - custom-api
+  - matching
+- uid: 5A39AD41-64BA-4F30-84B6-773DF9A58002
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A defined Dataverse operation exposed for clients."
+
+
+    **Proposed solution:** Use Custom API.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Custom API: A defined Dataverse operation exposed for clients.
+
+
+    Custom APIs package callable business logic with a contract.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - custom-api
+  - solution-evaluation
+- uid: F0692CED-51E8-43FF-A9A3-AFF5089FFB6B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Custom API?
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom API: A defined Dataverse operation exposed for clients.
+
+
+    Custom APIs package callable business logic with a contract.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A managed data platform used by Power Platform applications.
+    - id: B
+      label: A defined Dataverse operation exposed for clients.
+    - id: C
+      label: ______ definition for a specific API.
+    - id: D
+      label: Server-side custom code invoked by platform events.
+  tags:
+  - ab400
+  - custom-api
+  - single-choice
+- uid: E7DA3C86-C82F-46B9-95C7-1668FA90DA3E
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ definition for a specific API.
+  answer: >-
+    Custom connector
+
+
+    It makes external APIs available to Power Apps and flows.
+  elements: []
+  tags:
+  - ab400
+  - custom-connector
+  - fill-in-the-blank
+- uid: C5003553-8D37-4394-AA7E-3EB896EA6129
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Custom connector is and when you would use it.
+  answer: >-
+    A connector definition for a specific API.
+
+
+    It makes external APIs available to Power Apps and flows.
+  elements: []
+  tags:
+  - ab400
+  - custom-connector
+  - open-question
+- uid: 5225EB09-5727-4707-BC7B-F5AAC291E49A
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ definition for a specific API."
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom connector: A connector definition for a specific API.
+
+
+    It makes external APIs available to Power Apps and flows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Power Fx
+    - id: B
+      label: Custom table
+    - id: C
+      label: Azure Function integration
+    - id: D
+      label: Custom connector
+  tags:
+  - ab400
+  - custom-connector
+  - single-choice
+- uid: DD2D48CF-CE90-49C4-8411-96D8EFC6FF43
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Custom connector: A connector definition for a specific API.
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+
+    It makes external APIs available to Power Apps and flows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Custom connector: ______ definition for a specific API.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Application lifecycle management (ALM): An early plug-in pipeline stage for rejecting invalid operations.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Custom connector: The staged processing of Dataverse messages.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Platform CLI: A command-line tool for Power Platform development and ALM.'
+    expected: true
+  tags:
+  - ab400
+  - custom-connector
+  - multiple-choice
+- uid: D6122EC0-8444-4D58-866F-E4BBF23BDB90
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ definition for a specific API."
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom connector: A connector definition for a specific API.
+
+
+    It makes external APIs available to Power Apps and flows.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power Fx
+    - id: B
+      label: PCF control
+    - id: C
+      label: Custom connector
+    - id: D
+      label: Custom table
+  tags:
+  - ab400
+  - custom-connector
+  - drop-down
+- uid: B905CCCB-938D-4314-BF24-DDCF850DA282
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules. {{S1}}
+
+    - Unmanaged solution: A built-in Dataverse table with predefined semantics. {{S2}}
+
+    - Power Platform CLI: Permissions controlling access to secured Dataverse columns. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+    - Unmanaged solution: An editable solution intended mainly for development.
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+
+    Flows coordinate connectors, conditions, and actions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - power-automate-cloud-flow
+  - yes-no
+- uid: A027B4D5-3A9A-42EB-BB47-4CC481A58B64
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ built to interpret requests and take supported actions. {{M1}}
+
+    - A collection of privileges defining permitted actions. {{M2}}
+
+    - An automated workflow triggered by events or schedules. {{M3}}
+  answer: >-
+    - Copilot Studio agent: An agent built to interpret requests and take supported actions.
+
+    - Dataverse security role: A collection of privileges defining permitted actions.
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+
+    Flows coordinate connectors, conditions, and actions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Automate cloud flow
+    - id: B
+      label: Pre-operation stage
+    - id: C
+      label: Dataverse security role
+    - id: D
+      label: Copilot Studio agent
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Power Automate cloud flow
+    - id: B
+      label: Pre-operation stage
+    - id: C
+      label: Dataverse security role
+    - id: D
+      label: Copilot Studio agent
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Power Automate cloud flow
+    - id: B
+      label: Pre-operation stage
+    - id: C
+      label: Dataverse security role
+    - id: D
+      label: Copilot Studio agent
+  tags:
+  - ab400
+  - power-automate-cloud-flow
+  - matching
+- uid: AC6C4378-AE59-4A73-A3DE-A05A499E1A29
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An automated workflow triggered by events or schedules."
+
+
+    **Proposed solution:** Use Child flow.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Power Automate cloud flow.
+
+
+    Flows coordinate connectors, conditions, and actions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - power-automate-cloud-flow
+  - solution-evaluation
+- uid: D8818D88-EFC5-45A0-B3FA-A1C65D6AF137
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power Automate cloud flow?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+
+    Flows coordinate connectors, conditions, and actions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A reusable flow invoked by another flow.
+    - id: B
+      label: A managed data platform used by Power Platform applications.
+    - id: C
+      label: An automated workflow triggered by events or schedules.
+    - id: D
+      label: A formula language used throughout Power Platform.
+  tags:
+  - ab400
+  - power-automate-cloud-flow
+  - single-choice
+- uid: AA794A3A-2DFA-4226-AAAD-AB9194A6E728
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An automated workflow triggered by events or schedules.
+  answer: >-
+    Power Automate cloud flow
+
+
+    Flows coordinate connectors, conditions, and actions.
+  elements: []
+  tags:
+  - ab400
+  - power-automate-cloud-flow
+  - fill-in-the-blank
+- uid: 5B511719-282C-4BF6-99BF-51B58956DA74
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Automate expression is and when you would use it.
+  answer: >-
+    An expression to transform and access workflow values.
+
+
+    Expressions support reusable flow logic and robust transformations.
+  elements: []
+  tags:
+  - ab400
+  - power-automate-expression
+  - open-question
+- uid: 37374A7D-D3E4-4074-B048-97A55B7A82A7
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ to transform and access workflow values."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Automate expression: An expression to transform and access workflow values.
+
+
+    Expressions support reusable flow logic and robust transformations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Power Automate expression
+    - id: B
+      label: Environment variable
+    - id: C
+      label: Dataverse
+    - id: D
+      label: Solution layer
+  tags:
+  - ab400
+  - power-automate-expression
+  - single-choice
+- uid: 52996D01-CFFA-408E-A128-9897309C9D23
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+    - Alternate key: A uniqueness key based on selected Dataverse columns.
+
+
+    Expressions support reusable flow logic and robust transformations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Alternate key: A uniqueness key based on selected Dataverse columns.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Delegation: A Power Apps component framework custom interface control.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Automate expression: ______ to transform and access workflow values.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Automate expression: A built-in Dataverse table with predefined semantics.'
+    expected: false
+  tags:
+  - ab400
+  - power-automate-expression
+  - multiple-choice
+- uid: FB2090D5-859E-43E2-993D-EAEFF1DAA2C4
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ to transform and access workflow values."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Automate expression: An expression to transform and access workflow values.
+
+
+    Expressions support reusable flow logic and robust transformations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Unmanaged solution
+    - id: B
+      label: Power Fx
+    - id: C
+      label: Power Automate cloud flow
+    - id: D
+      label: Power Automate expression
+  tags:
+  - ab400
+  - power-automate-expression
+  - drop-down
+- uid: 8B73B3D4-3528-47CB-9CBD-C57BC2A8777C
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Dataverse Web API: A Dataverse table representing externally stored data. {{S1}}
+
+    - Power Platform solution: Using Azure Functions to run external custom logic. {{S2}}
+
+    - Power Automate expression: ______ to transform and access workflow values. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+    - Power Platform solution: A packaging unit for components such as apps and flows.
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+
+    Expressions support reusable flow logic and robust transformations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - power-automate-expression
+  - yes-no
+- uid: 4D3F3D6F-9799-40BC-A27F-C373468B2CA4
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ built to interpret requests and take supported actions. {{M1}}
+
+    - A Dataverse table optimized for certain high-volume scenarios. {{M2}}
+
+    - A predicate restricting when a flow trigger starts runs. {{M3}}
+  answer: >-
+    - Copilot Studio agent: An agent built to interpret requests and take supported actions.
+
+    - Elastic table: A Dataverse table optimized for certain high-volume scenarios.
+
+    - Trigger condition: A predicate restricting when a flow trigger starts runs.
+
+
+    It can avoid unnecessary executions and loop risks.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Copilot Studio agent
+    - id: B
+      label: Trigger condition
+    - id: C
+      label: Elastic table
+    - id: D
+      label: Dataverse security role
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Copilot Studio agent
+    - id: B
+      label: Trigger condition
+    - id: C
+      label: Elastic table
+    - id: D
+      label: Dataverse security role
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Copilot Studio agent
+    - id: B
+      label: Trigger condition
+    - id: C
+      label: Elastic table
+    - id: D
+      label: Dataverse security role
+  tags:
+  - ab400
+  - trigger-condition
+  - matching
+- uid: FC104431-FE72-46F4-8982-B26C26037D6E
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A predicate restricting when a flow trigger starts runs."
+
+
+    **Proposed solution:** Use Trigger condition.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Trigger condition: A predicate restricting when a flow trigger starts runs.
+
+
+    It can avoid unnecessary executions and loop risks.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - trigger-condition
+  - solution-evaluation
+- uid: B1EBBC3F-7DC9-47EB-A68C-8B2BFE394AC2
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Trigger condition?
+
+
+    {{CHOICE}}
+  answer: >-
+    Trigger condition: A predicate restricting when a flow trigger starts runs.
+
+
+    It can avoid unnecessary executions and loop risks.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ definition for a specific API.
+    - id: B
+      label: A predicate restricting when a flow trigger starts runs.
+    - id: C
+      label: A reusable flow invoked by another flow.
+    - id: D
+      label: A managed data platform used by Power Platform applications.
+  tags:
+  - ab400
+  - trigger-condition
+  - single-choice
+- uid: 48C755E4-E63A-4D25-80DA-0615A7B35D5A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A predicate restricting when a flow trigger starts runs.
+  answer: >-
+    Trigger condition
+
+
+    It can avoid unnecessary executions and loop risks.
+  elements: []
+  tags:
+  - ab400
+  - trigger-condition
+  - fill-in-the-blank
+- uid: EEE00FF3-D070-4A61-A9C9-B6E812996B15
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Trigger condition is and when you would use it.
+  answer: >-
+    A predicate restricting when a flow trigger starts runs.
+
+
+    It can avoid unnecessary executions and loop risks.
+  elements: []
+  tags:
+  - ab400
+  - trigger-condition
+  - open-question
+- uid: 42F916F9-CDB9-4B6F-AFA5-F94CF7479B4B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A reusable flow invoked by another flow."
+
+
+    {{CHOICE}}
+  answer: >-
+    Child flow: A reusable flow invoked by another flow.
+
+
+    Child flows modularize common workflow steps.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Canvas app
+    - id: B
+      label: Child flow
+    - id: C
+      label: Power Fx
+    - id: D
+      label: Custom connector
+  tags:
+  - ab400
+  - child-flow
+  - single-choice
+- uid: C83CD96F-59F4-437A-A05E-BF8CA148F226
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Child flow: A reusable flow invoked by another flow.
+
+    - Environment variable: Configuration values separated from hard-coded solution logic.
+
+
+    Child flows modularize common workflow steps.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Child flow: A reusable flow invoked by another flow.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Environment variable: Configuration values separated from hard-coded solution logic.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Child flow: A Dataverse table optimized for certain high-volume scenarios.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Post-operation stage: An app built around Dataverse data models and components.'
+    expected: false
+  tags:
+  - ab400
+  - child-flow
+  - multiple-choice
+- uid: 4AC14EDE-072A-4DF5-BD09-85231AF2F230
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A reusable flow invoked by another flow."
+
+
+    {{CHOICE}}
+  answer: >-
+    Child flow: A reusable flow invoked by another flow.
+
+
+    Child flows modularize common workflow steps.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Child flow
+    - id: B
+      label: Dataverse plug-in
+    - id: C
+      label: Power Fx
+    - id: D
+      label: Power Automate cloud flow
+  tags:
+  - ab400
+  - child-flow
+  - drop-down
+- uid: 476D9693-A705-4B38-8BBB-F1E938256AFD
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Custom table: A Dataverse table created for organization-specific data. {{S1}}
+
+    - Power Automate expression: ______ to transform and access workflow values. {{S2}}
+
+    - Child flow: A Dataverse table representing externally stored data. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Custom table: A Dataverse table created for organization-specific data.
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+    - Child flow: A reusable flow invoked by another flow.
+
+
+    Child flows modularize common workflow steps.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - child-flow
+  - yes-no
+- uid: 1A2437EA-7E21-4B91-9A20-4BD09E8F016D
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A reusable flow invoked by another flow. {{M1}}
+
+    - Processes for building, validating, deploying, and maintaining solutions. {{M2}}
+
+    - A collection of privileges defining permitted actions. {{M3}}
+  answer: >-
+    - Child flow: A reusable flow invoked by another flow.
+
+    - Application lifecycle management (ALM): Processes for building, validating, deploying, and maintaining solutions.
+
+    - Dataverse security role: A collection of privileges defining permitted actions.
+
+
+    Child flows modularize common workflow steps.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dataverse security role
+    - id: B
+      label: Child flow
+    - id: C
+      label: Application lifecycle management (ALM)
+    - id: D
+      label: Service principal authentication
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dataverse security role
+    - id: B
+      label: Child flow
+    - id: C
+      label: Application lifecycle management (ALM)
+    - id: D
+      label: Service principal authentication
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Dataverse security role
+    - id: B
+      label: Child flow
+    - id: C
+      label: Application lifecycle management (ALM)
+    - id: D
+      label: Service principal authentication
+  tags:
+  - ab400
+  - child-flow
+  - matching
+- uid: 8A12D66A-AF7D-46DC-AC6E-EE3E6C1DD936
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A Power App with precise layout control."
+
+
+    **Proposed solution:** Use Canvas app.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Canvas app: A Power App with precise layout control.
+
+
+    Canvas apps suit tailored user experiences and flexible screens.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - canvas-app
+  - solution-evaluation
+- uid: DC2D84DF-B2C3-48E8-B392-57861BC799D4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Canvas app?
+
+
+    {{CHOICE}}
+  answer: >-
+    Canvas app: A Power App with precise layout control.
+
+
+    Canvas apps suit tailored user experiences and flexible screens.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A managed data platform used by Power Platform applications.
+    - id: B
+      label: A formula language used throughout Power Platform.
+    - id: C
+      label: A solution component that references a connector connection.
+    - id: D
+      label: A Power App with precise layout control.
+  tags:
+  - ab400
+  - canvas-app
+  - single-choice
+- uid: 52FC09C3-A7E9-4E6B-BA80-DB3A1007597F
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A Power App with precise layout control.
+  answer: >-
+    Canvas app
+
+
+    Canvas apps suit tailored user experiences and flexible screens.
+  elements: []
+  tags:
+  - ab400
+  - canvas-app
+  - fill-in-the-blank
+- uid: 8F8C4707-1E37-479C-818C-E186511A6B0B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Canvas app is and when you would use it.
+  answer: >-
+    A Power App with precise layout control.
+
+
+    Canvas apps suit tailored user experiences and flexible screens.
+  elements: []
+  tags:
+  - ab400
+  - canvas-app
+  - open-question
+- uid: B21CA70D-9A5D-4D18-9482-4435A7FF5E00
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Power App with precise layout control."
+
+
+    {{CHOICE}}
+  answer: >-
+    Canvas app: A Power App with precise layout control.
+
+
+    Canvas apps suit tailored user experiences and flexible screens.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Canvas app
+    - id: B
+      label: Pre-operation stage
+    - id: C
+      label: PCF control
+    - id: D
+      label: Power Fx
+  tags:
+  - ab400
+  - canvas-app
+  - single-choice
+- uid: EA33A3EB-8895-48F9-A2F7-D565FD2F538F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Model-driven app: An app built around Dataverse data models and components.
+
+    - Unmanaged solution: An editable solution intended mainly for development.
+
+
+    It is well suited to structured, process-centric interfaces.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Model-driven app: An app built around Dataverse data models and components.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Unmanaged solution: An editable solution intended mainly for development.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Pre-operation stage: Using Azure Functions to run external custom logic.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Model-driven app: A Dataverse table optimized for certain high-volume scenarios.'
+    expected: false
+  tags:
+  - ab400
+  - model-driven-app
+  - multiple-choice
+- uid: 303F1180-4043-4412-95E8-0F75E460F003
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An app built around Dataverse data models and components."
+
+
+    {{CHOICE}}
+  answer: >-
+    Model-driven app: An app built around Dataverse data models and components.
+
+
+    It is well suited to structured, process-centric interfaces.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Model-driven app
+    - id: B
+      label: Dataverse
+    - id: C
+      label: Standard table
+    - id: D
+      label: Virtual table
+  tags:
+  - ab400
+  - model-driven-app
+  - drop-down
+- uid: 185749E8-7C64-4BCE-8A4C-87372AEEE7E6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules. {{S1}}
+
+    - Elastic table: A solution component that references a connector connection. {{S2}}
+
+    - Model-driven app: An app built around Dataverse data models and components. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+    - Elastic table: A Dataverse table optimized for certain high-volume scenarios.
+
+    - Model-driven app: An app built around Dataverse data models and components.
+
+
+    It is well suited to structured, process-centric interfaces.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - model-driven-app
+  - yes-no
+- uid: 5F97E913-55B4-403D-9A67-C06B724CFE0A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An OData-based REST interface to Dataverse data. {{M1}}
+
+    - An app built around Dataverse data models and components. {{M2}}
+
+    - An early plug-in pipeline stage for rejecting invalid operations. {{M3}}
+  answer: >-
+    - Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+    - Model-driven app: An app built around Dataverse data models and components.
+
+    - Pre-validation stage: An early plug-in pipeline stage for rejecting invalid operations.
+
+
+    It is well suited to structured, process-centric interfaces.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Dataverse Web API
+    - id: B
+      label: Power Automate cloud flow
+    - id: C
+      label: Model-driven app
+    - id: D
+      label: Pre-validation stage
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dataverse Web API
+    - id: B
+      label: Power Automate cloud flow
+    - id: C
+      label: Model-driven app
+    - id: D
+      label: Pre-validation stage
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Dataverse Web API
+    - id: B
+      label: Power Automate cloud flow
+    - id: C
+      label: Model-driven app
+    - id: D
+      label: Pre-validation stage
+  tags:
+  - ab400
+  - model-driven-app
+  - matching
+- uid: 7F53833D-BB61-4125-8D32-20C3A21CD119
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An app built around Dataverse data models and components."
+
+
+    **Proposed solution:** Use Model-driven app.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Model-driven app: An app built around Dataverse data models and components.
+
+
+    It is well suited to structured, process-centric interfaces.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - model-driven-app
+  - solution-evaluation
+- uid: 0618D7DE-D1FE-4CD2-83E7-A7CF29C02677
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power Fx?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Fx: A formula language used throughout Power Platform.
+
+
+    Power Fx expresses app behaviors, calculations, and some automation logic.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A Power App with precise layout control.
+    - id: B
+      label: A built-in Dataverse table with predefined semantics.
+    - id: C
+      label: A formula language used throughout Power Platform.
+    - id: D
+      label: A managed data platform used by Power Platform applications.
+  tags:
+  - ab400
+  - power-fx
+  - single-choice
+- uid: 19B8D5BE-9206-40F9-B14C-D5F49B0D1F01
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A formula language used throughout Power Platform.
+  answer: >-
+    Power Fx
+
+
+    Power Fx expresses app behaviors, calculations, and some automation logic.
+  elements: []
+  tags:
+  - ab400
+  - power-fx
+  - fill-in-the-blank
+- uid: 92886972-2C3B-4EAB-8697-8FB58E460110
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Fx is and when you would use it.
+  answer: >-
+    A formula language used throughout Power Platform.
+
+
+    Power Fx expresses app behaviors, calculations, and some automation logic.
+  elements: []
+  tags:
+  - ab400
+  - power-fx
+  - open-question
+- uid: 9655D17D-6799-418A-9D94-6605E66FBD58
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A formula language used throughout Power Platform."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Fx: A formula language used throughout Power Platform.
+
+
+    Power Fx expresses app behaviors, calculations, and some automation logic.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Power Fx
+    - id: C
+      label: Custom table
+    - id: D
+      label: Unmanaged solution
+  tags:
+  - ab400
+  - power-fx
+  - single-choice
+- uid: F2888488-9B3A-4422-9D0C-B31D10CE72F7
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Fx: A formula language used throughout Power Platform.
+
+    - Custom API: A defined Dataverse operation exposed for clients.
+
+
+    Power Fx expresses app behaviors, calculations, and some automation logic.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power Fx: A formula language used throughout Power Platform.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Fx: Server-side custom code invoked by platform events.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Custom API: A defined Dataverse operation exposed for clients.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Business unit: A uniqueness key based on selected Dataverse columns.'
+    expected: false
+  tags:
+  - ab400
+  - power-fx
+  - multiple-choice
+- uid: 3B7ADF60-4EBC-435F-B5BD-9DB348203B12
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Pushing supported Power Apps operations to the data source."
+
+
+    {{CHOICE}}
+  answer: >-
+    Delegation: Pushing supported Power Apps operations to the data source.
+
+
+    Delegable queries avoid local record limits on large datasets.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Canvas app
+    - id: B
+      label: Delegation
+    - id: C
+      label: Solution layer
+    - id: D
+      label: Dataverse
+  tags:
+  - ab400
+  - delegation
+  - drop-down
+- uid: 37DEBCC0-82DA-4286-99C4-F9FFD024A2B0
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Virtual table: A capability that an agent can invoke to perform a defined task. {{S1}}
+
+    - Delegation: Pushing supported Power Apps operations to the data source. {{S2}}
+
+    - JavaScript form script: An editable solution intended mainly for development. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Virtual table: A Dataverse table representing externally stored data.
+
+    - Delegation: Pushing supported Power Apps operations to the data source.
+
+    - JavaScript form script: Client-side logic for model-driven forms.
+
+
+    Delegable queries avoid local record limits on large datasets.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - delegation
+  - yes-no
+- uid: 288C0375-056B-455D-9448-6598D79D7AC2
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Pushing supported Power Apps operations to the data source. {{M1}}
+
+    - The staged processing of Dataverse messages. {{M2}}
+
+    - Configuration values separated from hard-coded solution logic. {{M3}}
+  answer: >-
+    - Delegation: Pushing supported Power Apps operations to the data source.
+
+    - Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+    - Environment variable: Configuration values separated from hard-coded solution logic.
+
+
+    Delegable queries avoid local record limits on large datasets.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Managed solution
+    - id: B
+      label: Environment variable
+    - id: C
+      label: Delegation
+    - id: D
+      label: Plug-in execution pipeline
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Managed solution
+    - id: B
+      label: Environment variable
+    - id: C
+      label: Delegation
+    - id: D
+      label: Plug-in execution pipeline
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Managed solution
+    - id: B
+      label: Environment variable
+    - id: C
+      label: Delegation
+    - id: D
+      label: Plug-in execution pipeline
+  tags:
+  - ab400
+  - delegation
+  - matching
+- uid: DB022566-61F1-49D3-AE1D-B3F4574691F4
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Pushing supported Power Apps operations to the data source."
+
+
+    **Proposed solution:** Use Power Fx.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Delegation.
+
+
+    Delegable queries avoid local record limits on large datasets.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - delegation
+  - solution-evaluation
+- uid: 6ABDD5F4-88D3-4ABD-82D5-B23579BDAD96
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Delegation?
+
+
+    {{CHOICE}}
+  answer: >-
+    Delegation: Pushing supported Power Apps operations to the data source.
+
+
+    Delegable queries avoid local record limits on large datasets.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ definition for a specific API.
+    - id: B
+      label: A managed data platform used by Power Platform applications.
+    - id: C
+      label: A Power Apps component framework custom interface control.
+    - id: D
+      label: Pushing supported Power Apps operations to the data source.
+  tags:
+  - ab400
+  - delegation
+  - single-choice
+- uid: 5B8A47BC-1A88-4E42-93AB-F32A3ECFCB5E
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A Power Apps component framework custom interface control.
+  answer: >-
+    PCF control
+
+
+    PCF supports code-based extension of user experiences.
+  elements: []
+  tags:
+  - ab400
+  - pcf-control
+  - fill-in-the-blank
+- uid: 6AC67BF4-4292-4E02-A2FC-043681712114
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what PCF control is and when you would use it.
+  answer: >-
+    A Power Apps component framework custom interface control.
+
+
+    PCF supports code-based extension of user experiences.
+  elements: []
+  tags:
+  - ab400
+  - pcf-control
+  - open-question
+- uid: 9614A673-3CBD-4E29-A6AE-5B280C218EAE
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Power Apps component framework custom interface control."
+
+
+    {{CHOICE}}
+  answer: >-
+    PCF control: A Power Apps component framework custom interface control.
+
+
+    PCF supports code-based extension of user experiences.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Power Platform solution
+    - id: B
+      label: Azure Function integration
+    - id: C
+      label: Custom table
+    - id: D
+      label: PCF control
+  tags:
+  - ab400
+  - pcf-control
+  - single-choice
+- uid: 66C6804C-1F2D-4309-B613-AEC81BA928C9
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - PCF control: A Power Apps component framework custom interface control.
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+
+    PCF supports code-based extension of user experiences.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'PCF control: ______ built to interpret requests and take supported actions.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'PCF control: A Power Apps component framework custom interface control.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Service principal authentication: A reusable flow invoked by another flow.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Platform CLI: A command-line tool for Power Platform development and ALM.'
+    expected: true
+  tags:
+  - ab400
+  - pcf-control
+  - multiple-choice
+- uid: 512CCBEC-13E6-4874-84F4-00B411D8D3D2
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Power Apps component framework custom interface control."
+
+
+    {{CHOICE}}
+  answer: >-
+    PCF control: A Power Apps component framework custom interface control.
+
+
+    PCF supports code-based extension of user experiences.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: PCF control
+    - id: B
+      label: Custom API
+    - id: C
+      label: Canvas app
+    - id: D
+      label: Solution layer
+  tags:
+  - ab400
+  - pcf-control
+  - drop-down
+- uid: AEF8C3F0-F010-4E04-B443-BF9F27F01800
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - JavaScript form script: A Dataverse table representing externally stored data. {{S1}}
+
+    - Power Automate expression: ______ to transform and access workflow values. {{S2}}
+
+    - Business unit: An organizational boundary used by Dataverse security. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - JavaScript form script: Client-side logic for model-driven forms.
+
+    - Power Automate expression: An expression to transform and access workflow values.
+
+    - Business unit: An organizational boundary used by Dataverse security.
+
+
+    It can respond to form events but does not replace server-side validation.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - javascript-form-script
+  - yes-no
+- uid: 3B141EE8-8DF6-43DB-8D58-E29BF37AFDD4
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A deployed solution designed for controlled downstream use. {{M1}}
+
+    - A built-in Dataverse table with predefined semantics. {{M2}}
+
+    - Client-side logic for model-driven forms. {{M3}}
+  answer: >-
+    - Managed solution: A deployed solution designed for controlled downstream use.
+
+    - Standard table: A built-in Dataverse table with predefined semantics.
+
+    - JavaScript form script: Client-side logic for model-driven forms.
+
+
+    It can respond to form events but does not replace server-side validation.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: JavaScript form script
+    - id: B
+      label: Managed solution
+    - id: C
+      label: Standard table
+    - id: D
+      label: Virtual table
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: JavaScript form script
+    - id: B
+      label: Managed solution
+    - id: C
+      label: Standard table
+    - id: D
+      label: Virtual table
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: JavaScript form script
+    - id: B
+      label: Managed solution
+    - id: C
+      label: Standard table
+    - id: D
+      label: Virtual table
+  tags:
+  - ab400
+  - javascript-form-script
+  - matching
+- uid: 97160594-6505-4301-8F57-D80479EF237C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Client-side logic for model-driven forms."
+
+
+    **Proposed solution:** Use Dataverse plug-in.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: JavaScript form script.
+
+
+    It can respond to form events but does not replace server-side validation.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - javascript-form-script
+  - solution-evaluation
+- uid: DA70EE55-0041-49F3-8410-CE88623D1392
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes JavaScript form script?
+
+
+    {{CHOICE}}
+  answer: >-
+    JavaScript form script: Client-side logic for model-driven forms.
+
+
+    It can respond to form events but does not replace server-side validation.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ definition for a specific API.
+    - id: B
+      label: Client-side logic for model-driven forms.
+    - id: C
+      label: Using Azure Functions to run external custom logic.
+    - id: D
+      label: Configuration values separated from hard-coded solution logic.
+  tags:
+  - ab400
+  - javascript-form-script
+  - single-choice
+- uid: 7871864D-B836-4518-A6E4-18F58D72892A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Client-side logic for model-driven forms.
+  answer: >-
+    JavaScript form script
+
+
+    It can respond to form events but does not replace server-side validation.
+  elements: []
+  tags:
+  - ab400
+  - javascript-form-script
+  - fill-in-the-blank
+- uid: F72F6FE4-D039-48E8-818B-B04BF2F9EAD2
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Function integration is and when you would use it.
+  answer: >-
+    Using Azure Functions to run external custom logic.
+
+
+    Functions can host scalable services invoked by connectors or APIs.
+  elements: []
+  tags:
+  - ab400
+  - azure-function-integration
+  - open-question
+- uid: 23D9BCF3-5E24-4D07-B638-3EFBE03E2927
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Using Azure Functions to run external custom logic."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Function integration: Using Azure Functions to run external custom logic.
+
+
+    Functions can host scalable services invoked by connectors or APIs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Custom API
+    - id: C
+      label: Azure Function integration
+    - id: D
+      label: Custom connector
+  tags:
+  - ab400
+  - azure-function-integration
+  - single-choice
+- uid: DC5664D4-9F53-41A5-A99B-C85D691CAFE3
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Function integration: Using Azure Functions to run external custom logic.
+
+    - Dataverse Web API: An OData-based REST interface to Dataverse data.
+
+
+    Functions can host scalable services invoked by connectors or APIs.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Business unit: A command-line tool for Power Platform development and ALM.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Function integration: Using Azure Functions to run external custom logic.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Dataverse Web API: An OData-based REST interface to Dataverse data.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Function integration: An app built around Dataverse data models and components.'
+    expected: false
+  tags:
+  - ab400
+  - azure-function-integration
+  - multiple-choice
+- uid: 650021A1-8E73-4986-A210-6F56771F1459
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Using Azure Functions to run external custom logic."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Function integration: Using Azure Functions to run external custom logic.
+
+
+    Functions can host scalable services invoked by connectors or APIs.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Function integration
+    - id: B
+      label: Power Fx
+    - id: C
+      label: Custom API
+    - id: D
+      label: Custom table
+  tags:
+  - ab400
+  - azure-function-integration
+  - drop-down
+- uid: 55CCF1E3-FCED-4058-B844-393BEB92D4DC
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Standard table: An early plug-in pipeline stage for rejecting invalid operations. {{S1}}
+
+    - Azure Function integration: Using Azure Functions to run external custom logic. {{S2}}
+
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Standard table: A built-in Dataverse table with predefined semantics.
+
+    - Azure Function integration: Using Azure Functions to run external custom logic.
+
+    - Plug-in trace log: Diagnostic records emitted by Dataverse plug-ins.
+
+
+    Functions can host scalable services invoked by connectors or APIs.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - azure-function-integration
+  - yes-no
+- uid: E0A354B7-9D51-4841-95E6-4FD2C87F82D1
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A capability that an agent can invoke to perform a defined task. {{M1}}
+
+    - Application identity used for automation without a user password. {{M2}}
+
+    - The staged processing of Dataverse messages. {{M3}}
+  answer: >-
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+    - Service principal authentication: Application identity used for automation without a user password.
+
+    - Plug-in execution pipeline: The staged processing of Dataverse messages.
+
+
+    It supports governed workload access where supported.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Service principal authentication
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Column security profile
+    - id: D
+      label: Plug-in execution pipeline
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Service principal authentication
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Column security profile
+    - id: D
+      label: Plug-in execution pipeline
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Service principal authentication
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Column security profile
+    - id: D
+      label: Plug-in execution pipeline
+  tags:
+  - ab400
+  - service-principal-authentication
+  - matching
+- uid: DAD7DC54-02E6-452C-954E-A02FBB737605
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Application identity used for automation without a user password."
+
+
+    **Proposed solution:** Use Power Fx.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Service principal authentication.
+
+
+    It supports governed workload access where supported.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - service-principal-authentication
+  - solution-evaluation
+- uid: 34DE4A22-3A09-4FF5-B2EA-B1C0AB81A05B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Service principal authentication?
+
+
+    {{CHOICE}}
+  answer: >-
+    Service principal authentication: Application identity used for automation without a user password.
+
+
+    It supports governed workload access where supported.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A formula language used throughout Power Platform.
+    - id: B
+      label: A managed data platform used by Power Platform applications.
+    - id: C
+      label: A Dataverse table representing externally stored data.
+    - id: D
+      label: Application identity used for automation without a user password.
+  tags:
+  - ab400
+  - service-principal-authentication
+  - single-choice
+- uid: 0289976F-4157-46E5-AAA0-AEF01579B4D9
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Application identity used for automation without a user password.
+  answer: >-
+    Service principal authentication
+
+
+    It supports governed workload access where supported.
+  elements: []
+  tags:
+  - ab400
+  - service-principal-authentication
+  - fill-in-the-blank
+- uid: 6575E912-CDF1-43C0-8B4E-E501CF56660D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Service principal authentication is and when you would use it.
+  answer: >-
+    Application identity used for automation without a user password.
+
+
+    It supports governed workload access where supported.
+  elements: []
+  tags:
+  - ab400
+  - service-principal-authentication
+  - open-question
+- uid: F29D7791-A5A4-4886-ADC6-59377A5F24DE
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A command-line tool for Power Platform development and ALM."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+
+    It supports automation, solution operations, and developer workflows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Agent tool
+    - id: B
+      label: Unmanaged solution
+    - id: C
+      label: Child flow
+    - id: D
+      label: Power Platform CLI
+  tags:
+  - ab400
+  - power-platform-cli
+  - single-choice
+- uid: FC1609C6-A434-45B2-8806-2D43575DDEB4
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+    - Pre-validation stage: An early plug-in pipeline stage for rejecting invalid operations.
+
+
+    It supports automation, solution operations, and developer workflows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Standard table: Server-side custom code invoked by platform events.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Platform CLI: A command-line tool for Power Platform development and ALM.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Platform CLI: The staged processing of Dataverse messages.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Pre-validation stage: An early plug-in pipeline stage for rejecting invalid operations.'
+    expected: true
+  tags:
+  - ab400
+  - power-platform-cli
+  - multiple-choice
+- uid: EA4AE8F8-1A4A-479D-ABEA-4B124F36AA81
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A command-line tool for Power Platform development and ALM."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+
+    It supports automation, solution operations, and developer workflows.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Power Platform CLI
+    - id: C
+      label: Agent tool
+    - id: D
+      label: Unmanaged solution
+  tags:
+  - ab400
+  - power-platform-cli
+  - drop-down
+- uid: 834BC68D-CEEB-4E3E-A5BA-1F5AEB0C710A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Business unit: An early plug-in pipeline stage for rejecting invalid operations. {{S1}}
+
+    - Custom API: A defined Dataverse operation exposed for clients. {{S2}}
+
+    - Power Platform CLI: An early plug-in pipeline stage for rejecting invalid operations. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Business unit: An organizational boundary used by Dataverse security.
+
+    - Custom API: A defined Dataverse operation exposed for clients.
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+
+    It supports automation, solution operations, and developer workflows.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - power-platform-cli
+  - yes-no
+- uid: 1EF25F50-D7B6-4C28-8872-E81C0072CE4A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A Dataverse table representing externally stored data. {{M1}}
+
+    - A Dataverse table created for organization-specific data. {{M2}}
+
+    - A command-line tool for Power Platform development and ALM. {{M3}}
+  answer: >-
+    - Virtual table: A Dataverse table representing externally stored data.
+
+    - Custom table: A Dataverse table created for organization-specific data.
+
+    - Power Platform CLI: A command-line tool for Power Platform development and ALM.
+
+
+    It supports automation, solution operations, and developer workflows.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Custom table
+    - id: C
+      label: Power Platform CLI
+    - id: D
+      label: Virtual table
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Custom table
+    - id: C
+      label: Power Platform CLI
+    - id: D
+      label: Virtual table
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Delegation
+    - id: B
+      label: Custom table
+    - id: C
+      label: Power Platform CLI
+    - id: D
+      label: Virtual table
+  tags:
+  - ab400
+  - power-platform-cli
+  - matching
+- uid: B8D97545-712E-40A9-9DFA-027FAF33EA92
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "______ built to interpret requests and take supported actions."
+
+
+    **Proposed solution:** Use Custom connector.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Copilot Studio agent.
+
+
+    Developers must design knowledge, tools, authentication, and safeguards.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - copilot-studio-agent
+  - solution-evaluation
+- uid: CE25C5EC-5ABA-41B4-8371-3A788FC96C48
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Copilot Studio agent?
+
+
+    {{CHOICE}}
+  answer: >-
+    Copilot Studio agent: An agent built to interpret requests and take supported actions.
+
+
+    Developers must design knowledge, tools, authentication, and safeguards.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A built-in Dataverse table with predefined semantics.
+    - id: B
+      label: A capability that an agent can invoke to perform a defined task.
+    - id: C
+      label: Pushing supported Power Apps operations to the data source.
+    - id: D
+      label: ______ built to interpret requests and take supported actions.
+  tags:
+  - ab400
+  - copilot-studio-agent
+  - single-choice
+- uid: F0EAA2BC-40CA-4C88-AB7C-0082F54D85E8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ built to interpret requests and take supported actions.
+  answer: >-
+    Copilot Studio agent
+
+
+    Developers must design knowledge, tools, authentication, and safeguards.
+  elements: []
+  tags:
+  - ab400
+  - copilot-studio-agent
+  - fill-in-the-blank
+- uid: CEF319F0-2A50-4C2C-9D89-A21529EDB5DD
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Copilot Studio agent is and when you would use it.
+  answer: >-
+    An agent built to interpret requests and take supported actions.
+
+
+    Developers must design knowledge, tools, authentication, and safeguards.
+  elements: []
+  tags:
+  - ab400
+  - copilot-studio-agent
+  - open-question
+- uid: 81C42C05-7F25-44B7-8772-4627E04D83C0
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ built to interpret requests and take supported actions."
+
+
+    {{CHOICE}}
+  answer: >-
+    Copilot Studio agent: An agent built to interpret requests and take supported actions.
+
+
+    Developers must design knowledge, tools, authentication, and safeguards.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Copilot Studio agent
+    - id: B
+      label: Standard table
+    - id: C
+      label: Model-driven app
+    - id: D
+      label: Agent tool
+  tags:
+  - ab400
+  - copilot-studio-agent
+  - single-choice
+- uid: FA29E610-7E0C-4896-80E5-3B05769FA4C3
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+    - Pre-operation stage: A plug-in stage before the main data operation.
+
+
+    Tool permissions and reliable error handling limit unintended actions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Agent tool: A capability that an agent can invoke to perform a defined task.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Pre-operation stage: A plug-in stage before the main data operation.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Plug-in execution pipeline: An early plug-in pipeline stage for rejecting invalid operations.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Agent tool: Client-side logic for model-driven forms.'
+    expected: false
+  tags:
+  - ab400
+  - agent-tool
+  - multiple-choice
+- uid: F1B913D9-14B6-410F-815F-26C34F815EC0
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A capability that an agent can invoke to perform a defined task."
+
+
+    {{CHOICE}}
+  answer: >-
+    Agent tool: A capability that an agent can invoke to perform a defined task.
+
+
+    Tool permissions and reliable error handling limit unintended actions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Dataverse
+    - id: B
+      label: Custom API
+    - id: C
+      label: Solution layer
+    - id: D
+      label: Agent tool
+  tags:
+  - ab400
+  - agent-tool
+  - drop-down
+- uid: FFE00250-B24A-4663-ABF1-45F05E6524D4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Environment variable: Configuration values separated from hard-coded solution logic. {{S1}}
+
+    - Dataverse security role: A plug-in stage before the main data operation. {{S2}}
+
+    - Agent tool: A plug-in stage before the main data operation. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Environment variable: Configuration values separated from hard-coded solution logic.
+
+    - Dataverse security role: A collection of privileges defining permitted actions.
+
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+
+    Tool permissions and reliable error handling limit unintended actions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - agent-tool
+  - yes-no
+- uid: B85DF553-C798-4817-BEB5-56CB61DF856B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A capability that an agent can invoke to perform a defined task. {{M1}}
+
+    - A Dataverse table created for organization-specific data. {{M2}}
+
+    - A plug-in stage after the core operation. {{M3}}
+  answer: >-
+    - Agent tool: A capability that an agent can invoke to perform a defined task.
+
+    - Custom table: A Dataverse table created for organization-specific data.
+
+    - Post-operation stage: A plug-in stage after the core operation.
+
+
+    Tool permissions and reliable error handling limit unintended actions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Post-operation stage
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Plug-in trace log
+    - id: D
+      label: Custom table
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Post-operation stage
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Plug-in trace log
+    - id: D
+      label: Custom table
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Post-operation stage
+    - id: B
+      label: Agent tool
+    - id: C
+      label: Plug-in trace log
+    - id: D
+      label: Custom table
+  tags:
+  - ab400
+  - agent-tool
+  - matching
+- uid: 4143AFEE-B048-49AF-9A6D-0223B933FE5C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A capability that an agent can invoke to perform a defined task."
+
+
+    **Proposed solution:** Use Copilot Studio agent.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Agent tool.
+
+
+    Tool permissions and reliable error handling limit unintended actions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ab400
+  - agent-tool
+  - solution-evaluation
+- uid: 678EDAB8-8251-4AEB-B31F-82D9E8BE75DA
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Application lifecycle management (ALM)?
+
+
+    {{CHOICE}}
+  answer: >-
+    Application lifecycle management (ALM): Processes for building, validating, deploying, and maintaining solutions.
+
+
+    Version control, environments, and deployment review improve reliability.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ definition for a specific API.
+    - id: B
+      label: Application identity used for automation without a user password.
+    - id: C
+      label: A managed data platform used by Power Platform applications.
+    - id: D
+      label: Processes for building, validating, deploying, and maintaining solutions.
+  tags:
+  - ab400
+  - application-lifecycle-management-alm
+  - single-choice
+- uid: 3840E71A-2461-4B80-ACE2-0A59F80F7944
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Processes for building, validating, deploying, and maintaining solutions.
+  answer: >-
+    Application lifecycle management (ALM)
+
+
+    Version control, environments, and deployment review improve reliability.
+  elements: []
+  tags:
+  - ab400
+  - application-lifecycle-management-alm
+  - fill-in-the-blank
+- uid: 88481767-00B9-493A-AFDB-A506616F8A62
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Application lifecycle management (ALM) is and when you would use it.
+  answer: >-
+    Processes for building, validating, deploying, and maintaining solutions.
+
+
+    Version control, environments, and deployment review improve reliability.
+  elements: []
+  tags:
+  - ab400
+  - application-lifecycle-management-alm
+  - open-question
+- uid: 555AB321-7807-4EE7-A49C-13BC197899EE
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Processes for building, validating, deploying, and maintaining solutions."
+
+
+    {{CHOICE}}
+  answer: >-
+    Application lifecycle management (ALM): Processes for building, validating, deploying, and maintaining solutions.
+
+
+    Version control, environments, and deployment review improve reliability.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Power Fx
+    - id: B
+      label: Dataverse
+    - id: C
+      label: Application lifecycle management (ALM)
+    - id: D
+      label: Service principal authentication
+  tags:
+  - ab400
+  - application-lifecycle-management-alm
+  - single-choice
+- uid: 20D86DB5-C3D5-4482-9921-291527EC4C1D
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Application lifecycle management (ALM): Processes for building, validating, deploying, and maintaining solutions.
+
+    - Power Automate cloud flow: An automated workflow triggered by events or schedules.
+
+
+    Version control, environments, and deployment review improve reliability.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Application lifecycle management (ALM): A Power Apps component framework custom interface control.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Function integration: Pushing supported Power Apps operations to the data source.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Automate cloud flow: An automated workflow triggered by events or schedules.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Application lifecycle management (ALM): Processes for building, validating, deploying, and maintaining solutions.'
+    expected: true
+  tags:
+  - ab400
+  - application-lifecycle-management-alm
+  - multiple-choice

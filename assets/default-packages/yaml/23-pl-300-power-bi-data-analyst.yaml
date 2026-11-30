@@ -1,0 +1,7047 @@
+schemaVersion: 2
+uid: FBAAACF2-663B-4303-B32F-5F2D7976568A
+title: PL-300 Power BI Data Analyst
+language: en
+cards:
+- uid: A0FB3A2F-B004-4DCE-9A83-6033FC219EDB
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Build a local report before publishing to the service.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+
+    Typical use case: Build a local report before publishing to the service.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Power BI service
+    - id: B
+      label: Power BI Desktop
+    - id: C
+      label: Power Query
+    - id: D
+      label: Report performance
+  tags:
+  - pl300
+  - power-bi-desktop
+  - single-choice
+- uid: 4319F545-97B8-4232-A856-5E7F243DE1A6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+    - Drillthrough: Drillthrough navigates to a target detail page with relevant filter context.
+
+
+    Typical use case: Build a local report before publishing to the service.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power BI Desktop: ______ refers to the current row during a DAX row-wise evaluation.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power BI Desktop: ______ supports data connection, preparation, modeling, and report design.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Star schema: ______ stores descriptive attributes used to filter and group facts.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Drillthrough: ______ navigates to a target detail page with relevant filter context.'
+    expected: true
+  tags:
+  - pl300
+  - power-bi-desktop
+  - multiple-choice
+- uid: 217ECD5C-206B-4FE2-871B-6BB89AFE700C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ supports data connection, preparation, modeling, and report design."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+
+    Typical use case: Build a local report before publishing to the service.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Endorsement
+    - id: B
+      label: Power BI Desktop
+    - id: C
+      label: DAX measures
+    - id: D
+      label: Dashboard tiles
+  tags:
+  - pl300
+  - power-bi-desktop
+  - drop-down
+- uid: 94D4F31E-8EEF-467D-BD87-8E963812AECC
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Workspaces: ______ provides a complete calendar for consistent time intelligence. {{S1}}
+
+    - Power BI Desktop: ______ supports data connection, preparation, modeling, and report design. {{S2}}
+
+    - Handling nulls: Missing values need deliberate treatment based on business meaning. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
+
+    - Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+    - Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+
+    Typical use case: Build a local report before publishing to the service.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - power-bi-desktop
+  - yes-no
+- uid: F5CC676C-1CD7-4A1B-B321-73A1BBCFFDBA
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Share a report through a workspace or app.
+
+
+    **Proposed solution:** Use Analyze in Excel.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Power BI service.
+
+
+    Typical use case: Share a report through a workspace or app.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - power-bi-service
+  - solution-evaluation
+- uid: DD8D44D6-1850-4D78-97D5-98D588D8F5E0
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power BI service?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI service: The Power BI service hosts and distributes published semantic models and reports.
+
+
+    Typical use case: Share a report through a workspace or app.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ supports data connection, preparation, modeling, and report design.
+    - id: B
+      label: ______ lets authorized users explore a Power BI semantic model from Excel.
+    - id: C
+      label: ______ updates imported semantic models from their sources.
+    - id: D
+      label: ______ hosts and distributes published semantic models and reports.
+  tags:
+  - pl300
+  - power-bi-service
+  - single-choice
+- uid: 46403A7D-165F-4B07-B5D4-3B030D8E8E0C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ hosts and distributes published semantic models and reports.
+  answer: >-
+    Power BI service
+
+
+    Typical use case: Share a report through a workspace or app.
+  elements: []
+  tags:
+  - pl300
+  - power-bi-service
+  - fill-in-the-blank
+- uid: 54BEB814-C986-4697-99A0-6EA4271F5111
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power BI service is and when you would use it.
+  answer: >-
+    The Power BI service hosts and distributes published semantic models and reports.
+
+
+    Typical use case: Share a report through a workspace or app.
+  elements: []
+  tags:
+  - pl300
+  - power-bi-service
+  - open-question
+- uid: A06BB71B-FCB5-4F99-A78D-87C9090512C6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Import mode: Import mode stores a copy of source data in the semantic model for fast in-memory queries.
+
+    - Measure formatting: Formatting makes measures interpretable as currency, percentages, or other units.
+
+
+    Typical use case: Use Import for high-performance analysis when refresh latency is acceptable.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Bookmarks: ______ includes filters from visuals, slicers, relationships, and DAX.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Import mode: ______ classify and protect supported Power BI content.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Import mode: ______ stores a copy of source data in the semantic model for fast in-memory queries.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Measure formatting: ______ makes measures interpretable as currency, percentages, or other units.'
+    expected: true
+  tags:
+  - pl300
+  - import-mode
+  - multiple-choice
+- uid: 27E92CE2-13BD-455D-BF7E-EBC53FD5B52D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ stores a copy of source data in the semantic model for fast in-memory queries."
+
+
+    {{CHOICE}}
+  answer: >-
+    Import mode: Import mode stores a copy of source data in the semantic model for fast in-memory queries.
+
+
+    Typical use case: Use Import for high-performance analysis when refresh latency is acceptable.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Analyze in Excel
+    - id: B
+      label: Power Query
+    - id: C
+      label: Import mode
+    - id: D
+      label: DirectQuery
+  tags:
+  - pl300
+  - import-mode
+  - drop-down
+- uid: 13F23BC3-C372-4576-B6BE-EC09633E1E89
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data profiling: ______ examines quality, distribution, and values of columns. {{S1}}
+
+    - Row context: ______ refers to the current row during a DAX row-wise evaluation. {{S2}}
+
+    - Import mode: ______ provides a complete calendar for consistent time intelligence. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data profiling: Data profiling examines quality, distribution, and values of columns.
+
+    - Row context: Row context refers to the current row during a DAX row-wise evaluation.
+
+    - Import mode: Import mode stores a copy of source data in the semantic model for fast in-memory queries.
+
+
+    Typical use case: Use Import for high-performance analysis when refresh latency is acceptable.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - import-mode
+  - yes-no
+- uid: BBF7BF41-3D50-421E-B58A-17F6AD8BE613
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}
+
+    - ______ formulas compare measures across calendar periods. {{M2}}
+
+    - ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}
+  answer: >-
+    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+    - Time intelligence: Time intelligence formulas compare measures across calendar periods.
+
+    - Import mode: Import mode stores a copy of source data in the semantic model for fast in-memory queries.
+
+
+    Typical use case: Use Import for high-performance analysis when refresh latency is acceptable.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Accessibility
+    - id: B
+      label: Import mode
+    - id: C
+      label: Time intelligence
+    - id: D
+      label: Publish and share
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Accessibility
+    - id: B
+      label: Import mode
+    - id: C
+      label: Time intelligence
+    - id: D
+      label: Publish and share
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Accessibility
+    - id: B
+      label: Import mode
+    - id: C
+      label: Time intelligence
+    - id: D
+      label: Publish and share
+  tags:
+  - pl300
+  - import-mode
+  - matching
+- uid: 677A60C9-6F7C-4BBF-A5F2-E62FD7E7910C
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes DirectQuery?
+
+
+    {{CHOICE}}
+  answer: >-
+    DirectQuery: DirectQuery issues queries to the underlying data source when users interact with reports.
+
+
+    Typical use case: Use DirectQuery when keeping data at the source is required.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ issues queries to the underlying data source when users interact with reports.
+    - id: B
+      label: ______ hosts and distributes published semantic models and reports.
+    - id: C
+      label: ______ stores a copy of source data in the semantic model for fast in-memory queries.
+    - id: D
+      label: Accessible reports use sufficient contrast, alt text, and logical navigation.
+  tags:
+  - pl300
+  - directquery
+  - single-choice
+- uid: 0436B07E-2919-4A97-BECF-8C76B2CB4836
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ issues queries to the underlying data source when users interact with reports.
+  answer: >-
+    DirectQuery
+
+
+    Typical use case: Use DirectQuery when keeping data at the source is required.
+  elements: []
+  tags:
+  - pl300
+  - directquery
+  - fill-in-the-blank
+- uid: DBC4D0ED-1B03-4605-A16C-39CD8D0819FB
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what DirectQuery is and when you would use it.
+  answer: >-
+    DirectQuery issues queries to the underlying data source when users interact with reports.
+
+
+    Typical use case: Use DirectQuery when keeping data at the source is required.
+  elements: []
+  tags:
+  - pl300
+  - directquery
+  - open-question
+- uid: EC7B687F-011C-4F4D-81AC-B876F9C87B1C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Use DirectQuery when keeping data at the source is required.
+
+
+    {{CHOICE}}
+  answer: >-
+    DirectQuery: DirectQuery issues queries to the underlying data source when users interact with reports.
+
+
+    Typical use case: Use DirectQuery when keeping data at the source is required.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Import mode
+    - id: C
+      label: Merge queries
+    - id: D
+      label: Append queries
+  tags:
+  - pl300
+  - directquery
+  - single-choice
+- uid: 2154034A-C79D-4E34-9EA1-E2123E8E8619
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ uses an existing semantic model or supported analytical engine."
+
+
+    {{CHOICE}}
+  answer: >-
+    Live connection: A live connection uses an existing semantic model or supported analytical engine.
+
+
+    Typical use case: Build a new report over an established organizational model.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Query folding
+    - id: B
+      label: Power Query
+    - id: C
+      label: Calculated tables
+    - id: D
+      label: Live connection
+  tags:
+  - pl300
+  - live-connection
+  - drop-down
+- uid: A9D564F8-E107-42F9-BB17-40F72F0CFBB7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Visual interactions: ______ iterates a table and adds evaluated expressions across its rows. {{S1}}
+
+    - Dimension table: ______ stores descriptive attributes used to filter and group facts. {{S2}}
+
+    - Live connection: ______ iterates a table and adds evaluated expressions across its rows. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Visual interactions: Visual interactions determine how a selection affects other visuals on a page.
+
+    - Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
+
+    - Live connection: A live connection uses an existing semantic model or supported analytical engine.
+
+
+    Typical use case: Build a new report over an established organizational model.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - live-connection
+  - yes-no
+- uid: 84349891-F45B-47C8-9381-A52C1E942F57
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ uses an existing semantic model or supported analytical engine. {{M1}}
+
+    - ______ enable interactive filtering directly on report pages. {{M2}}
+
+    - ______ processes only selected partitions rather than all historical data. {{M3}}
+  answer: >-
+    - Live connection: A live connection uses an existing semantic model or supported analytical engine.
+
+    - Slicers: Slicers enable interactive filtering directly on report pages.
+
+    - Incremental refresh: Incremental refresh processes only selected partitions rather than all historical data.
+
+
+    Typical use case: Build a new report over an established organizational model.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Live connection
+    - id: B
+      label: Incremental refresh
+    - id: C
+      label: Time intelligence
+    - id: D
+      label: Slicers
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Live connection
+    - id: B
+      label: Incremental refresh
+    - id: C
+      label: Time intelligence
+    - id: D
+      label: Slicers
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Live connection
+    - id: B
+      label: Incremental refresh
+    - id: C
+      label: Time intelligence
+    - id: D
+      label: Slicers
+  tags:
+  - pl300
+  - live-connection
+  - matching
+- uid: EFB68525-B6BF-4479-9CE7-C44A3EE2DA36
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Build a new report over an established organizational model.
+
+
+    **Proposed solution:** Use Live connection.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Live connection: A live connection uses an existing semantic model or supported analytical engine.
+
+
+    Typical use case: Build a new report over an established organizational model.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - live-connection
+  - solution-evaluation
+- uid: 62C5BA74-2FE4-4592-8D31-85314106F79D
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ transforms and cleans data before it is loaded into the model.
+  answer: >-
+    Power Query
+
+
+    Typical use case: Remove invalid rows and standardize column values.
+  elements: []
+  tags:
+  - pl300
+  - power-query
+  - fill-in-the-blank
+- uid: 421F2637-2B40-4AB7-A41A-72AD29629F5D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Query is and when you would use it.
+  answer: >-
+    Power Query transforms and cleans data before it is loaded into the model.
+
+
+    Typical use case: Remove invalid rows and standardize column values.
+  elements: []
+  tags:
+  - pl300
+  - power-query
+  - open-question
+- uid: BF89EC2C-8AD8-4F48-A7CD-AECF68A94D9A
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Remove invalid rows and standardize column values.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Query: Power Query transforms and cleans data before it is loaded into the model.
+
+
+    Typical use case: Remove invalid rows and standardize column values.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Report performance
+    - id: B
+      label: Power Query
+    - id: C
+      label: M language
+    - id: D
+      label: Power BI apps
+  tags:
+  - pl300
+  - power-query
+  - single-choice
+- uid: 4CD8CB75-20AD-4279-A711-E10D37DB1B7C
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Query: Power Query transforms and cleans data before it is loaded into the model.
+
+    - Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+
+    Typical use case: Remove invalid rows and standardize column values.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power Query: ______ provides a complete calendar for consistent time intelligence.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Lineage view: ______ evaluate dynamically in report filter context.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Handling nulls: Missing values need deliberate treatment based on business meaning.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power Query: ______ transforms and cleans data before it is loaded into the model.'
+    expected: true
+  tags:
+  - pl300
+  - power-query
+  - multiple-choice
+- uid: B7E7BD2C-EA01-4B80-96DD-CBDD7CC735D2
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data types: Correct ______ ensure accurate calculations, relationships, and visualizations. {{S1}}
+
+    - M language: ______ updates imported semantic models from their sources. {{S2}}
+
+    - DirectQuery: ______ updates imported semantic models from their sources. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
+
+    - M language: Power Query M defines data transformation expressions and steps.
+
+    - DirectQuery: DirectQuery issues queries to the underlying data source when users interact with reports.
+
+
+    Typical use case: Create a custom column transformation in Power Query.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - m-language
+  - yes-no
+- uid: ED19D13F-E36D-428E-A6FC-94E684F483D5
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ includes filters from visuals, slicers, relationships, and DAX. {{M1}}
+
+    - Power Query M defines data transformation expressions and steps. {{M2}}
+
+    - ______ capture report state for navigation and storytelling. {{M3}}
+  answer: >-
+    - Filter context: Filter context includes filters from visuals, slicers, relationships, and DAX.
+
+    - M language: Power Query M defines data transformation expressions and steps.
+
+    - Bookmarks: Bookmarks capture report state for navigation and storytelling.
+
+
+    Typical use case: Create a custom column transformation in Power Query.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Filter direction
+    - id: B
+      label: M language
+    - id: C
+      label: Filter context
+    - id: D
+      label: Bookmarks
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Filter direction
+    - id: B
+      label: M language
+    - id: C
+      label: Filter context
+    - id: D
+      label: Bookmarks
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Filter direction
+    - id: B
+      label: M language
+    - id: C
+      label: Filter context
+    - id: D
+      label: Bookmarks
+  tags:
+  - pl300
+  - m-language
+  - matching
+- uid: 4E33C5DE-6387-4F4E-9026-8BE583185D71
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Create a custom column transformation in Power Query.
+
+
+    **Proposed solution:** Use Power BI service.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: M language.
+
+
+    Typical use case: Create a custom column transformation in Power Query.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - m-language
+  - solution-evaluation
+- uid: 9058CDDE-2F09-4FDE-92E7-3D5862BFE36B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes M language?
+
+
+    {{CHOICE}}
+  answer: >-
+    M language: Power Query M defines data transformation expressions and steps.
+
+
+    Typical use case: Create a custom column transformation in Power Query.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ pushes supported transformation steps back to the source engine.
+    - id: B
+      label: ______ hosts and distributes published semantic models and reports.
+    - id: C
+      label: Power Query M defines data transformation expressions and steps.
+    - id: D
+      label: ______ transforms and cleans data before it is loaded into the model.
+  tags:
+  - pl300
+  - m-language
+  - single-choice
+- uid: F9689846-F208-492D-8AF3-70C6D54D7588
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Query folding is and when you would use it.
+  answer: >-
+    Query folding pushes supported transformation steps back to the source engine.
+
+
+    Typical use case: Keep filter steps foldable to reduce transferred data.
+  elements: []
+  tags:
+  - pl300
+  - query-folding
+  - open-question
+- uid: 4A09EFA9-A091-4ADC-A3AB-6EDD201D7EBF
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Keep filter steps foldable to reduce transferred data.
+
+
+    {{CHOICE}}
+  answer: >-
+    Query folding: Query folding pushes supported transformation steps back to the source engine.
+
+
+    Typical use case: Keep filter steps foldable to reduce transferred data.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Live connection
+    - id: B
+      label: Power Query
+    - id: C
+      label: Query folding
+    - id: D
+      label: M language
+  tags:
+  - pl300
+  - query-folding
+  - single-choice
+- uid: AEC9AADF-6696-44A7-AA21-0ACD33AA302E
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Query folding: Query folding pushes supported transformation steps back to the source engine.
+
+    - Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+
+    Typical use case: Keep filter steps foldable to reduce transferred data.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'CALCULATE: ______ provides a complete calendar for consistent time intelligence.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Handling nulls: Missing values need deliberate treatment based on business meaning.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Query folding: Accessible reports use sufficient contrast, alt text, and logical navigation.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Query folding: ______ pushes supported transformation steps back to the source engine.'
+    expected: true
+  tags:
+  - pl300
+  - query-folding
+  - multiple-choice
+- uid: D7A4EFAD-C88F-44F4-A170-998388287FBC
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ pushes supported transformation steps back to the source engine."
+
+
+    {{CHOICE}}
+  answer: >-
+    Query folding: Query folding pushes supported transformation steps back to the source engine.
+
+
+    Typical use case: Keep filter steps foldable to reduce transferred data.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Query folding
+    - id: C
+      label: Live connection
+    - id: D
+      label: M language
+  tags:
+  - pl300
+  - query-folding
+  - drop-down
+- uid: BFD2590F-8F25-4A78-B11F-860D468635F1
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Publishing sends content to the service, while sharing controls access for consumers. {{M1}}
+
+    - ______ examines quality, distribution, and values of columns. {{M2}}
+
+    - ______ stores descriptive attributes used to filter and group facts. {{M3}}
+  answer: >-
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+    - Data profiling: Data profiling examines quality, distribution, and values of columns.
+
+    - Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
+
+
+    Typical use case: Identify unexpected null rates before modeling.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Data profiling
+    - id: C
+      label: Publish and share
+    - id: D
+      label: DirectQuery
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Data profiling
+    - id: C
+      label: Publish and share
+    - id: D
+      label: DirectQuery
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Data profiling
+    - id: C
+      label: Publish and share
+    - id: D
+      label: DirectQuery
+  tags:
+  - pl300
+  - data-profiling
+  - matching
+- uid: 90B2A9D8-0493-423E-9014-136E2D7D8E72
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Identify unexpected null rates before modeling.
+
+
+    **Proposed solution:** Use Power Query.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Data profiling.
+
+
+    Typical use case: Identify unexpected null rates before modeling.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - data-profiling
+  - solution-evaluation
+- uid: 0FC254A3-D31E-45A1-AE4A-B281AD89A8C8
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Data profiling?
+
+
+    {{CHOICE}}
+  answer: >-
+    Data profiling: Data profiling examines quality, distribution, and values of columns.
+
+
+    Typical use case: Identify unexpected null rates before modeling.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ compute values at data refresh or model processing and store the result.
+    - id: B
+      label: Missing values need deliberate treatment based on business meaning.
+    - id: C
+      label: ______ capture report state for navigation and storytelling.
+    - id: D
+      label: ______ examines quality, distribution, and values of columns.
+  tags:
+  - pl300
+  - data-profiling
+  - single-choice
+- uid: FB87636E-D404-4049-888A-0D09CAE6F423
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ examines quality, distribution, and values of columns.
+  answer: >-
+    Data profiling
+
+
+    Typical use case: Identify unexpected null rates before modeling.
+  elements: []
+  tags:
+  - pl300
+  - data-profiling
+  - fill-in-the-blank
+- uid: 93E06C7E-3487-4DAB-B644-146F2AC2C2D6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Convert text timestamps to date-time columns.
+
+
+    {{CHOICE}}
+  answer: >-
+    Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
+
+
+    Typical use case: Convert text timestamps to date-time columns.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Filter context
+    - id: B
+      label: DAX measures
+    - id: C
+      label: Data types
+    - id: D
+      label: Data profiling
+  tags:
+  - pl300
+  - data-types
+  - single-choice
+- uid: E567BCE0-8B00-4F34-A932-F2548D7AF222
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
+
+    - Calculated columns: Calculated columns compute values at data refresh or model processing and store the result.
+
+
+    Typical use case: Convert text timestamps to date-time columns.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Data types: Correct ______ ensure accurate calculations, relationships, and visualizations.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Date table: ______ changes visual appearance based on values or rules.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Calculated columns: ______ compute values at data refresh or model processing and store the result.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data types: ______ processes only selected partitions rather than all historical data.'
+    expected: false
+  tags:
+  - pl300
+  - data-types
+  - multiple-choice
+- uid: 3E807353-0C2A-4A27-A527-9DFD691C95D9
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Correct ______ ensure accurate calculations, relationships, and visualizations."
+
+
+    {{CHOICE}}
+  answer: >-
+    Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
+
+
+    Typical use case: Convert text timestamps to date-time columns.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Data types
+    - id: B
+      label: DAX measures
+    - id: C
+      label: Bookmarks
+    - id: D
+      label: Row context
+  tags:
+  - pl300
+  - data-types
+  - drop-down
+- uid: 5660F484-7C17-4A04-90EE-91589A86EC0A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Star schema: ______ supports data connection, preparation, modeling, and report design. {{S1}}
+
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers. {{S2}}
+
+    - Data types: ______ supports data connection, preparation, modeling, and report design. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Star schema: A star schema organizes fact tables around descriptive dimension tables.
+
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+    - Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
+
+
+    Typical use case: Convert text timestamps to date-time columns.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - data-types
+  - yes-no
+- uid: 6FB0DF58-7228-4FD9-9BDA-9078AA058561
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Join a product lookup table to a sales extract in Power Query.
+
+
+    **Proposed solution:** Use Cardinality.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Merge queries.
+
+
+    Typical use case: Join a product lookup table to a sales extract in Power Query.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - merge-queries
+  - solution-evaluation
+- uid: F58AB50F-197B-44A2-B83D-C0422FBF8E5D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Merge queries?
+
+
+    {{CHOICE}}
+  answer: >-
+    Merge queries: Merging queries combines rows from different queries using matching keys.
+
+
+    Typical use case: Join a product lookup table to a sales extract in Power Query.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Merging queries combines rows from different queries using matching keys.
+    - id: B
+      label: ______ issues queries to the underlying data source when users interact with reports.
+    - id: C
+      label: Appending queries stacks rows from similarly structured queries.
+    - id: D
+      label: ______ evaluate dynamically in report filter context.
+  tags:
+  - pl300
+  - merge-queries
+  - single-choice
+- uid: DB0FDF7F-9103-43E9-ABCA-3D86FC830369
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Merging queries combines rows from different queries using matching keys.
+  answer: >-
+    Merge queries
+
+
+    Typical use case: Join a product lookup table to a sales extract in Power Query.
+  elements: []
+  tags:
+  - pl300
+  - merge-queries
+  - fill-in-the-blank
+- uid: 3A609A57-1A37-4705-9E44-8C0E14E24FD4
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Merge queries is and when you would use it.
+  answer: >-
+    Merging queries combines rows from different queries using matching keys.
+
+
+    Typical use case: Join a product lookup table to a sales extract in Power Query.
+  elements: []
+  tags:
+  - pl300
+  - merge-queries
+  - open-question
+- uid: 2A0DFCCC-0C43-4E81-8E37-9C86F2491078
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Append queries: Appending queries stacks rows from similarly structured queries.
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+
+    Typical use case: Combine monthly CSV files into one fact table.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Tooltips: ______ provide extra information when users hover over report visuals.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Append queries: Appending queries stacks rows from similarly structured queries.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Append queries: ______ stores descriptive attributes used to filter and group facts.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Measure formatting: Accessible reports use sufficient contrast, alt text, and logical navigation.'
+    expected: false
+  tags:
+  - pl300
+  - append-queries
+  - multiple-choice
+- uid: 0DD96FBD-6AC7-461A-A895-44B97BB2EAEB
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Appending queries stacks rows from similarly structured queries."
+
+
+    {{CHOICE}}
+  answer: >-
+    Append queries: Appending queries stacks rows from similarly structured queries.
+
+
+    Typical use case: Combine monthly CSV files into one fact table.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Merge queries
+    - id: B
+      label: SUMX
+    - id: C
+      label: Append queries
+    - id: D
+      label: Import mode
+  tags:
+  - pl300
+  - append-queries
+  - drop-down
+- uid: 0CB148CF-D551-41CF-A268-B2C9EE7779F6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Gateway: ______ changes visual appearance based on values or rules. {{S1}}
+
+    - Append queries: Appending queries stacks rows from similarly structured queries. {{S2}}
+
+    - Object-level security: ______ highlights trusted or certified Power BI content in an organization. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+    - Append queries: Appending queries stacks rows from similarly structured queries.
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+
+    Typical use case: Combine monthly CSV files into one fact table.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - append-queries
+  - yes-no
+- uid: AC7C83D2-1421-4D33-86C2-86C6E2F34CC7
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Appending queries stacks rows from similarly structured queries. {{M1}}
+
+    - ______ depends on model design, query efficiency, and visual complexity. {{M2}}
+
+    - OLS restricts access to selected model tables or columns. {{M3}}
+  answer: >-
+    - Append queries: Appending queries stacks rows from similarly structured queries.
+
+    - Report performance: Report performance depends on model design, query efficiency, and visual complexity.
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+
+    Typical use case: Combine monthly CSV files into one fact table.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Append queries
+    - id: B
+      label: Report performance
+    - id: C
+      label: Cardinality
+    - id: D
+      label: Object-level security
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Append queries
+    - id: B
+      label: Report performance
+    - id: C
+      label: Cardinality
+    - id: D
+      label: Object-level security
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Append queries
+    - id: B
+      label: Report performance
+    - id: C
+      label: Cardinality
+    - id: D
+      label: Object-level security
+  tags:
+  - pl300
+  - append-queries
+  - matching
+- uid: 3DC6AD3D-9FB9-4C05-9DE2-AF059C4367A2
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Handling nulls?
+
+
+    {{CHOICE}}
+  answer: >-
+    Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+
+    Typical use case: Replace missing categories with an explicit Unknown where appropriate.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ changes visual appearance based on values or rules.
+    - id: B
+      label: ______ capture report state for navigation and storytelling.
+    - id: C
+      label: Missing values need deliberate treatment based on business meaning.
+    - id: D
+      label: ______ performs division while handling zero or blank denominators safely.
+  tags:
+  - pl300
+  - handling-nulls
+  - single-choice
+- uid: 65DB019F-76EF-4018-A81F-7A3E0913AEA3
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Missing values need deliberate treatment based on business meaning.
+  answer: >-
+    Handling nulls
+
+
+    Typical use case: Replace missing categories with an explicit Unknown where appropriate.
+  elements: []
+  tags:
+  - pl300
+  - handling-nulls
+  - fill-in-the-blank
+- uid: 0F0B6DEF-E4BE-4D34-BED2-2CB1F993A333
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Handling nulls is and when you would use it.
+  answer: >-
+    Missing values need deliberate treatment based on business meaning.
+
+
+    Typical use case: Replace missing categories with an explicit Unknown where appropriate.
+  elements: []
+  tags:
+  - pl300
+  - handling-nulls
+  - open-question
+- uid: D6CA9E56-BCC7-4E93-8FD5-F61EAD673520
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Replace missing categories with an explicit Unknown where appropriate.
+
+
+    {{CHOICE}}
+  answer: >-
+    Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+
+    Typical use case: Replace missing categories with an explicit Unknown where appropriate.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Calculated columns
+    - id: B
+      label: Gateway
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: Conditional formatting
+  tags:
+  - pl300
+  - handling-nulls
+  - single-choice
+- uid: 8CAC9915-E503-443E-9BF6-187D7FCF5B7F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ organizes fact tables around descriptive dimension tables."
+
+
+    {{CHOICE}}
+  answer: >-
+    Star schema: A star schema organizes fact tables around descriptive dimension tables.
+
+
+    Typical use case: Model sales facts related to date, customer, and product dimensions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: DAX measures
+    - id: B
+      label: Fact table
+    - id: C
+      label: Object-level security
+    - id: D
+      label: Star schema
+  tags:
+  - pl300
+  - star-schema
+  - drop-down
+- uid: C12F8E6D-1A69-4C49-94FE-947FAFEDD4A7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Sensitivity labels: ______ enable interactive filtering directly on report pages. {{S1}}
+
+    - Tooltips: ______ iterates a table and adds evaluated expressions across its rows. {{S2}}
+
+    - Star schema: ______ organizes fact tables around descriptive dimension tables. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+    - Star schema: A star schema organizes fact tables around descriptive dimension tables.
+
+
+    Typical use case: Model sales facts related to date, customer, and product dimensions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - star-schema
+  - yes-no
+- uid: E40D8A08-B00D-4E55-893A-7284DB4AED46
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ securely bridges supported cloud services to on-premises sources. {{M1}}
+
+    - ______ provide extra information when users hover over report visuals. {{M2}}
+
+    - ______ organizes fact tables around descriptive dimension tables. {{M3}}
+  answer: >-
+    - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+    - Star schema: A star schema organizes fact tables around descriptive dimension tables.
+
+
+    Typical use case: Model sales facts related to date, customer, and product dimensions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Gateway
+    - id: B
+      label: Tooltips
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Star schema
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Gateway
+    - id: B
+      label: Tooltips
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Star schema
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Gateway
+    - id: B
+      label: Tooltips
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Star schema
+  tags:
+  - pl300
+  - star-schema
+  - matching
+- uid: 66C918EB-A03F-45B0-8E65-276F18FE4A37
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Model sales facts related to date, customer, and product dimensions.
+
+
+    **Proposed solution:** Use Calculated tables.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Star schema.
+
+
+    Typical use case: Model sales facts related to date, customer, and product dimensions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - star-schema
+  - solution-evaluation
+- uid: E0352E90-55DB-4447-83A4-3E621595EB09
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ stores measurable events and foreign keys to dimensions.
+  answer: >-
+    Fact table
+
+
+    Typical use case: Store invoice line amounts and quantities in a sales fact.
+  elements: []
+  tags:
+  - pl300
+  - fact-table
+  - fill-in-the-blank
+- uid: C79B27BF-E3F5-4FED-867F-8B0E4CE415D4
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Fact table is and when you would use it.
+  answer: >-
+    A fact table stores measurable events and foreign keys to dimensions.
+
+
+    Typical use case: Store invoice line amounts and quantities in a sales fact.
+  elements: []
+  tags:
+  - pl300
+  - fact-table
+  - open-question
+- uid: 567BF779-7282-486E-B9EA-BAE344008473
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Store invoice line amounts and quantities in a sales fact.
+
+
+    {{CHOICE}}
+  answer: >-
+    Fact table: A fact table stores measurable events and foreign keys to dimensions.
+
+
+    Typical use case: Store invoice line amounts and quantities in a sales fact.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Merge queries
+    - id: B
+      label: Dimension table
+    - id: C
+      label: Date table
+    - id: D
+      label: Fact table
+  tags:
+  - pl300
+  - fact-table
+  - single-choice
+- uid: FCE7BBA4-AF8B-4EE4-BACE-84720AAC2243
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Fact table: A fact table stores measurable events and foreign keys to dimensions.
+
+    - Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+
+    Typical use case: Store invoice line amounts and quantities in a sales fact.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Fact table: ______ stores measurable events and foreign keys to dimensions.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Analyze in Excel: ______ lets authorized users explore a Power BI semantic model from Excel.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Cardinality: ______ changes visual appearance based on values or rules.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Fact table: ______ are pinned visual snapshots or artifacts in the Power BI service.'
+    expected: false
+  tags:
+  - pl300
+  - fact-table
+  - multiple-choice
+- uid: 17FD1F78-EB73-4FBF-8BAC-4A8245A8E2E8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - DIVIDE: ______ performs division while handling zero or blank denominators safely. {{S1}}
+
+    - Dimension table: ______ stores descriptive attributes used to filter and group facts. {{S2}}
+
+    - Workspaces: ______ shows dependencies among datasets, reports, and related artifacts. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - DIVIDE: DIVIDE performs division while handling zero or blank denominators safely.
+
+    - Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
+
+    - Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
+
+
+    Typical use case: Maintain a product dimension with category and brand.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - dimension-table
+  - yes-no
+- uid: 6B0B35DB-68D4-420E-ACFF-6556457A0FFC
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ stores descriptive attributes used to filter and group facts. {{M1}}
+
+    - ______ classify and protect supported Power BI content. {{M2}}
+
+    - Publishing sends content to the service, while sharing controls access for consumers. {{M3}}
+  answer: >-
+    - Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
+
+    - Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
+
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+
+    Typical use case: Maintain a product dimension with category and brand.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Merge queries
+    - id: B
+      label: Sensitivity labels
+    - id: C
+      label: Dimension table
+    - id: D
+      label: Publish and share
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Merge queries
+    - id: B
+      label: Sensitivity labels
+    - id: C
+      label: Dimension table
+    - id: D
+      label: Publish and share
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Merge queries
+    - id: B
+      label: Sensitivity labels
+    - id: C
+      label: Dimension table
+    - id: D
+      label: Publish and share
+  tags:
+  - pl300
+  - dimension-table
+  - matching
+- uid: 9E36E9E4-281D-4C00-A51B-6EE3F111D2F7
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Maintain a product dimension with category and brand.
+
+
+    **Proposed solution:** Use DAX measures.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Dimension table.
+
+
+    Typical use case: Maintain a product dimension with category and brand.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - dimension-table
+  - solution-evaluation
+- uid: 82632E48-0929-4AF3-B482-AFC786410B7D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dimension table?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
+
+
+    Typical use case: Maintain a product dimension with category and brand.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ evaluate dynamically in report filter context.
+    - id: B
+      label: ______ stores descriptive attributes used to filter and group facts.
+    - id: C
+      label: ______ organizes fact tables around descriptive dimension tables.
+    - id: D
+      label: Relationship ______ controls how filters propagate between tables.
+  tags:
+  - pl300
+  - dimension-table
+  - single-choice
+- uid: 679B742F-5F50-428A-ACBB-50E060170802
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Cardinality is and when you would use it.
+  answer: >-
+    Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
+
+
+    Typical use case: Relate a unique customer dimension key to many sales rows.
+  elements: []
+  tags:
+  - pl300
+  - cardinality
+  - open-question
+- uid: 96604AE6-BB87-4090-958D-F4FBE07CC2F8
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Relate a unique customer dimension key to many sales rows.
+
+
+    {{CHOICE}}
+  answer: >-
+    Cardinality: Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
+
+
+    Typical use case: Relate a unique customer dimension key to many sales rows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Date table
+    - id: B
+      label: Cardinality
+    - id: C
+      label: Data types
+    - id: D
+      label: Filter direction
+  tags:
+  - pl300
+  - cardinality
+  - single-choice
+- uid: A402C83F-C4A8-44D2-9D7F-A22BB23323E4
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Cardinality: Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+
+    Typical use case: Relate a unique customer dimension key to many sales rows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Object-level security: OLS restricts access to selected model tables or columns.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Cardinality: ______ are pinned visual snapshots or artifacts in the Power BI service.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Sensitivity labels: ______ determine how a selection affects other visuals on a page.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Cardinality: Relationship ______ describes matching patterns, such as one-to-many or many-to-many.'
+    expected: true
+  tags:
+  - pl300
+  - cardinality
+  - multiple-choice
+- uid: 9F40E350-2611-449C-938E-239D8C7C97FD
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Relationship ______ describes matching patterns, such as one-to-many or many-to-many."
+
+
+    {{CHOICE}}
+  answer: >-
+    Cardinality: Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
+
+
+    Typical use case: Relate a unique customer dimension key to many sales rows.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Filter direction
+    - id: B
+      label: Calculated tables
+    - id: C
+      label: Cardinality
+    - id: D
+      label: Merge queries
+  tags:
+  - pl300
+  - cardinality
+  - drop-down
+- uid: 700C2BA2-1CC2-4C0D-A49A-43708244D6E5
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Relationship ______ controls how filters propagate between tables. {{M1}}
+
+    - Missing values need deliberate treatment based on business meaning. {{M2}}
+
+    - ______ supports data connection, preparation, modeling, and report design. {{M3}}
+  answer: >-
+    - Filter direction: Relationship filter direction controls how filters propagate between tables.
+
+    - Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+    - Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+
+    Typical use case: Prefer clear single-direction filtering where possible to avoid ambiguity.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Handling nulls
+    - id: B
+      label: M language
+    - id: C
+      label: Filter direction
+    - id: D
+      label: Power BI Desktop
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Handling nulls
+    - id: B
+      label: M language
+    - id: C
+      label: Filter direction
+    - id: D
+      label: Power BI Desktop
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Handling nulls
+    - id: B
+      label: M language
+    - id: C
+      label: Filter direction
+    - id: D
+      label: Power BI Desktop
+  tags:
+  - pl300
+  - filter-direction
+  - matching
+- uid: BE83E7CF-B56D-46D7-AC5A-9E3007124500
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Prefer clear single-direction filtering where possible to avoid ambiguity.
+
+
+    **Proposed solution:** Use Filter direction.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Filter direction: Relationship filter direction controls how filters propagate between tables.
+
+
+    Typical use case: Prefer clear single-direction filtering where possible to avoid ambiguity.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - filter-direction
+  - solution-evaluation
+- uid: 30F1A253-EF73-45B5-BB8A-D4F85B46F64E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Filter direction?
+
+
+    {{CHOICE}}
+  answer: >-
+    Filter direction: Relationship filter direction controls how filters propagate between tables.
+
+
+    Typical use case: Prefer clear single-direction filtering where possible to avoid ambiguity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Relationship ______ controls how filters propagate between tables.
+    - id: B
+      label: ______ evaluate dynamically in report filter context.
+    - id: C
+      label: ______ includes filters from visuals, slicers, relationships, and DAX.
+    - id: D
+      label: ______ are model tables defined with DAX expressions.
+  tags:
+  - pl300
+  - filter-direction
+  - single-choice
+- uid: CB8C540B-D6BB-49CD-B413-A05F4BFD11A5
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    Relationship ______ controls how filters propagate between tables.
+  answer: >-
+    Filter direction
+
+
+    Typical use case: Prefer clear single-direction filtering where possible to avoid ambiguity.
+  elements: []
+  tags:
+  - pl300
+  - filter-direction
+  - fill-in-the-blank
+- uid: 1ACE5C11-3ECA-4A58-ACAC-03939B7C949D
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Create a marked date table to support year-to-date measures.
+
+
+    {{CHOICE}}
+  answer: >-
+    Date table: A date table provides a complete calendar for consistent time intelligence.
+
+
+    Typical use case: Create a marked date table to support year-to-date measures.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Data profiling
+    - id: B
+      label: Dimension table
+    - id: C
+      label: Bookmarks
+    - id: D
+      label: Date table
+  tags:
+  - pl300
+  - date-table
+  - single-choice
+- uid: EAFA8569-D5FD-443F-B113-CA0E42FDE3C0
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Date table: A date table provides a complete calendar for consistent time intelligence.
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+
+    Typical use case: Create a marked date table to support year-to-date measures.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Date table: ______ classify and protect supported Power BI content.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Object-level security: OLS restricts access to selected model tables or columns.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Date table: ______ provides a complete calendar for consistent time intelligence.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'CALCULATE: ______ pushes supported transformation steps back to the source engine.'
+    expected: false
+  tags:
+  - pl300
+  - date-table
+  - multiple-choice
+- uid: 0ABFA1B9-6313-4FDE-8746-59B94D8E68D9
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provides a complete calendar for consistent time intelligence."
+
+
+    {{CHOICE}}
+  answer: >-
+    Date table: A date table provides a complete calendar for consistent time intelligence.
+
+
+    Typical use case: Create a marked date table to support year-to-date measures.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Time intelligence
+    - id: B
+      label: Calculated tables
+    - id: C
+      label: Date table
+    - id: D
+      label: SUMX
+  tags:
+  - pl300
+  - date-table
+  - drop-down
+- uid: 566FE22F-676F-45A7-805A-39282989520F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Lineage view: ______ makes measures interpretable as currency, percentages, or other units. {{S1}}
+
+    - DIVIDE: ______ determine how a selection affects other visuals on a page. {{S2}}
+
+    - Date table: ______ provides a complete calendar for consistent time intelligence. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Lineage view: Lineage view shows dependencies among datasets, reports, and related artifacts.
+
+    - DIVIDE: DIVIDE performs division while handling zero or blank denominators safely.
+
+    - Date table: A date table provides a complete calendar for consistent time intelligence.
+
+
+    Typical use case: Create a marked date table to support year-to-date measures.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - date-table
+  - yes-no
+- uid: 76C5741E-5BDD-41F0-B2A4-CD0AFAB88B74
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Define a Total Sales measure using SUM.
+
+
+    **Proposed solution:** Use Calculated tables.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: DAX measures.
+
+
+    Typical use case: Define a Total Sales measure using SUM.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - dax-measures
+  - solution-evaluation
+- uid: C2F5957B-7B0E-411B-B14F-0BD11D77F383
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes DAX measures?
+
+
+    {{CHOICE}}
+  answer: >-
+    DAX measures: DAX measures evaluate dynamically in report filter context.
+
+
+    Typical use case: Define a Total Sales measure using SUM.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ capture report state for navigation and storytelling.
+    - id: B
+      label: Relationship ______ controls how filters propagate between tables.
+    - id: C
+      label: ______ includes filters from visuals, slicers, relationships, and DAX.
+    - id: D
+      label: ______ evaluate dynamically in report filter context.
+  tags:
+  - pl300
+  - dax-measures
+  - single-choice
+- uid: D137C53C-6B7D-41D3-85A7-A7D4A0EFCF3C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ evaluate dynamically in report filter context.
+  answer: >-
+    DAX measures
+
+
+    Typical use case: Define a Total Sales measure using SUM.
+  elements: []
+  tags:
+  - pl300
+  - dax-measures
+  - fill-in-the-blank
+- uid: D9AA1657-5798-484D-A049-796DA1E753AA
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what DAX measures is and when you would use it.
+  answer: >-
+    DAX measures evaluate dynamically in report filter context.
+
+
+    Typical use case: Define a Total Sales measure using SUM.
+  elements: []
+  tags:
+  - pl300
+  - dax-measures
+  - open-question
+- uid: FFB26BD3-2E17-46B9-988C-C25177F4EC1A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Calculated columns: Calculated columns compute values at data refresh or model processing and store the result.
+
+    - DirectQuery: DirectQuery issues queries to the underlying data source when users interact with reports.
+
+
+    Typical use case: Create a persisted classification for each product row when justified.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Visual interactions: ______ stores measurable events and foreign keys to dimensions.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Calculated columns: ______ provides a complete calendar for consistent time intelligence.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Calculated columns: ______ compute values at data refresh or model processing and store the result.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'DirectQuery: ______ issues queries to the underlying data source when users interact with reports.'
+    expected: true
+  tags:
+  - pl300
+  - calculated-columns
+  - multiple-choice
+- uid: 8A17A65A-206A-4C45-906E-3FCA023E4A6D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ compute values at data refresh or model processing and store the result."
+
+
+    {{CHOICE}}
+  answer: >-
+    Calculated columns: Calculated columns compute values at data refresh or model processing and store the result.
+
+
+    Typical use case: Create a persisted classification for each product row when justified.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Conditional formatting
+    - id: B
+      label: Calculated columns
+    - id: C
+      label: Live connection
+    - id: D
+      label: Scheduled refresh
+  tags:
+  - pl300
+  - calculated-columns
+  - drop-down
+- uid: 15C3016C-EA67-48D0-BC15-D0B8B40B66F5
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Calculated columns: ______ compute values at data refresh or model processing and store the result. {{S1}}
+
+    - Workspaces: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}
+
+    - Slicers: ______ pushes supported transformation steps back to the source engine. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Calculated columns: Calculated columns compute values at data refresh or model processing and store the result.
+
+    - Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
+
+    - Slicers: Slicers enable interactive filtering directly on report pages.
+
+
+    Typical use case: Create a persisted classification for each product row when justified.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - calculated-columns
+  - yes-no
+- uid: 40E2913F-27BD-4AF6-9672-CBC452868FAA
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Appending queries stacks rows from similarly structured queries. {{M1}}
+
+    - ______ compute values at data refresh or model processing and store the result. {{M2}}
+
+    - ______ provide extra information when users hover over report visuals. {{M3}}
+  answer: >-
+    - Append queries: Appending queries stacks rows from similarly structured queries.
+
+    - Calculated columns: Calculated columns compute values at data refresh or model processing and store the result.
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+
+    Typical use case: Create a persisted classification for each product row when justified.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Tooltips
+    - id: C
+      label: Calculated columns
+    - id: D
+      label: Append queries
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Tooltips
+    - id: C
+      label: Calculated columns
+    - id: D
+      label: Append queries
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Tooltips
+    - id: C
+      label: Calculated columns
+    - id: D
+      label: Append queries
+  tags:
+  - pl300
+  - calculated-columns
+  - matching
+- uid: 568791E9-54FF-402C-B017-BBBAFE6C8454
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Calculated tables?
+
+
+    {{CHOICE}}
+  answer: >-
+    Calculated tables: Calculated tables are model tables defined with DAX expressions.
+
+
+    Typical use case: Generate a supporting calculated table for modeling needs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ evaluates a DAX expression under modified filter context.
+    - id: B
+      label: ______ compute values at data refresh or model processing and store the result.
+    - id: C
+      label: ______ are model tables defined with DAX expressions.
+    - id: D
+      label: ______ evaluate dynamically in report filter context.
+  tags:
+  - pl300
+  - calculated-tables
+  - single-choice
+- uid: 6DD28737-0B29-490D-9A38-1E4BAD2ED445
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ are model tables defined with DAX expressions.
+  answer: >-
+    Calculated tables
+
+
+    Typical use case: Generate a supporting calculated table for modeling needs.
+  elements: []
+  tags:
+  - pl300
+  - calculated-tables
+  - fill-in-the-blank
+- uid: 50E980A1-DC66-438F-91C9-A4D2C611BF5A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Calculated tables is and when you would use it.
+  answer: >-
+    Calculated tables are model tables defined with DAX expressions.
+
+
+    Typical use case: Generate a supporting calculated table for modeling needs.
+  elements: []
+  tags:
+  - pl300
+  - calculated-tables
+  - open-question
+- uid: 23C96B34-A7F0-4B89-9749-8E70BF1A072B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Generate a supporting calculated table for modeling needs.
+
+
+    {{CHOICE}}
+  answer: >-
+    Calculated tables: Calculated tables are model tables defined with DAX expressions.
+
+
+    Typical use case: Generate a supporting calculated table for modeling needs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Calculated tables
+    - id: B
+      label: Calculated columns
+    - id: C
+      label: DAX measures
+    - id: D
+      label: Power Query
+  tags:
+  - pl300
+  - calculated-tables
+  - single-choice
+- uid: CEED6B60-4718-4560-93AC-B4C75F2B7FEB
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ refers to the current row during a DAX row-wise evaluation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Row context: Row context refers to the current row during a DAX row-wise evaluation.
+
+
+    Typical use case: Use it in a calculated column expression.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: M language
+    - id: B
+      label: Calculated tables
+    - id: C
+      label: Row context
+    - id: D
+      label: CALCULATE
+  tags:
+  - pl300
+  - row-context
+  - drop-down
+- uid: DA216634-B01F-4883-ACAE-AC5D11ACC8D8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Power BI Desktop: ______ performs division while handling zero or blank denominators safely. {{S1}}
+
+    - Row context: ______ performs division while handling zero or blank denominators safely. {{S2}}
+
+    - Cardinality: Relationship ______ describes matching patterns, such as one-to-many or many-to-many. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+    - Row context: Row context refers to the current row during a DAX row-wise evaluation.
+
+    - Cardinality: Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
+
+
+    Typical use case: Use it in a calculated column expression.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - row-context
+  - yes-no
+- uid: A55C4978-5B3C-4815-91B9-249D4C3A9B8A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ securely bridges supported cloud services to on-premises sources. {{M1}}
+
+    - ______ distribute curated content to intended audiences. {{M2}}
+
+    - ______ refers to the current row during a DAX row-wise evaluation. {{M3}}
+  answer: >-
+    - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+    - Power BI apps: Power BI apps distribute curated content to intended audiences.
+
+    - Row context: Row context refers to the current row during a DAX row-wise evaluation.
+
+
+    Typical use case: Use it in a calculated column expression.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Workspaces
+    - id: B
+      label: Power BI apps
+    - id: C
+      label: Gateway
+    - id: D
+      label: Row context
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Workspaces
+    - id: B
+      label: Power BI apps
+    - id: C
+      label: Gateway
+    - id: D
+      label: Row context
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Workspaces
+    - id: B
+      label: Power BI apps
+    - id: C
+      label: Gateway
+    - id: D
+      label: Row context
+  tags:
+  - pl300
+  - row-context
+  - matching
+- uid: 52D95EAA-3E77-4553-A9CA-AAA28C12E33D
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Use it in a calculated column expression.
+
+
+    **Proposed solution:** Use Row context.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Row context: Row context refers to the current row during a DAX row-wise evaluation.
+
+
+    Typical use case: Use it in a calculated column expression.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - row-context
+  - solution-evaluation
+- uid: E1DD9754-3041-4F2A-AAD1-0088223EAF08
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ includes filters from visuals, slicers, relationships, and DAX.
+  answer: >-
+    Filter context
+
+
+    Typical use case: Observe that a sales measure changes when region is selected.
+  elements: []
+  tags:
+  - pl300
+  - filter-context
+  - fill-in-the-blank
+- uid: 4AF68A5D-264A-42FD-9A31-0E00830F19CC
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Filter context is and when you would use it.
+  answer: >-
+    Filter context includes filters from visuals, slicers, relationships, and DAX.
+
+
+    Typical use case: Observe that a sales measure changes when region is selected.
+  elements: []
+  tags:
+  - pl300
+  - filter-context
+  - open-question
+- uid: 074F95DF-8440-4331-B380-93D8885BEED1
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Observe that a sales measure changes when region is selected.
+
+
+    {{CHOICE}}
+  answer: >-
+    Filter context: Filter context includes filters from visuals, slicers, relationships, and DAX.
+
+
+    Typical use case: Observe that a sales measure changes when region is selected.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Filter direction
+    - id: B
+      label: DAX measures
+    - id: C
+      label: Drillthrough
+    - id: D
+      label: Filter context
+  tags:
+  - pl300
+  - filter-context
+  - single-choice
+- uid: A27BF4DC-ED0C-47DB-9B06-81D04762453A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Filter context: Filter context includes filters from visuals, slicers, relationships, and DAX.
+
+    - Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+
+    Typical use case: Observe that a sales measure changes when region is selected.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Filter context: Appending queries stacks rows from similarly structured queries.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Data profiling: OLS restricts access to selected model tables or columns.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Filter context: ______ includes filters from visuals, slicers, relationships, and DAX.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Analyze in Excel: ______ lets authorized users explore a Power BI semantic model from Excel.'
+    expected: true
+  tags:
+  - pl300
+  - filter-context
+  - multiple-choice
+- uid: F05778FA-C351-4378-8997-8823C2150BD1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Analyze in Excel: ______ lets authorized users explore a Power BI semantic model from Excel. {{S1}}
+
+    - CALCULATE: Accessible reports use sufficient contrast, alt text, and logical navigation. {{S2}}
+
+    - Tooltips: ______ provide extra information when users hover over report visuals. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+    - CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+
+    Typical use case: Compute total sales only for the current year's orders.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - calculate
+  - yes-no
+- uid: D41E778E-E7F0-45A7-A49F-4D69D609CF50
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}
+
+    - ______ evaluates a DAX expression under modified filter context. {{M2}}
+
+    - ______ shows dependencies among datasets, reports, and related artifacts. {{M3}}
+  answer: >-
+    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+    - CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
+
+    - Lineage view: Lineage view shows dependencies among datasets, reports, and related artifacts.
+
+
+    Typical use case: Compute total sales only for the current year's orders.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: CALCULATE
+    - id: B
+      label: Lineage view
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Report performance
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: CALCULATE
+    - id: B
+      label: Lineage view
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Report performance
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: CALCULATE
+    - id: B
+      label: Lineage view
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Report performance
+  tags:
+  - pl300
+  - calculate
+  - matching
+- uid: EB03AB84-5729-43B9-A593-35AC0A9E166F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Compute total sales only for the current year's orders.
+
+
+    **Proposed solution:** Use CALCULATE.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
+
+
+    Typical use case: Compute total sales only for the current year's orders.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - calculate
+  - solution-evaluation
+- uid: 1AAC9239-D224-4198-A037-7FC2B36C1EAF
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes CALCULATE?
+
+
+    {{CHOICE}}
+  answer: >-
+    CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
+
+
+    Typical use case: Compute total sales only for the current year's orders.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ evaluate dynamically in report filter context.
+    - id: B
+      label: ______ includes filters from visuals, slicers, relationships, and DAX.
+    - id: C
+      label: ______ evaluates a DAX expression under modified filter context.
+    - id: D
+      label: ______ navigates to a target detail page with relevant filter context.
+  tags:
+  - pl300
+  - calculate
+  - single-choice
+- uid: B307AF4B-E983-4CBF-9571-74D3D698C25F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what SUMX is and when you would use it.
+  answer: >-
+    SUMX iterates a table and adds evaluated expressions across its rows.
+
+
+    Typical use case: Calculate extended amount by summing quantity times price per line.
+  elements: []
+  tags:
+  - pl300
+  - sumx
+  - open-question
+- uid: 8B256FDC-7A19-4315-B27D-52B4007D35EC
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Calculate extended amount by summing quantity times price per line.
+
+
+    {{CHOICE}}
+  answer: >-
+    SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
+
+
+    Typical use case: Calculate extended amount by summing quantity times price per line.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: M language
+    - id: B
+      label: SUMX
+    - id: C
+      label: Calculated tables
+    - id: D
+      label: Append queries
+  tags:
+  - pl300
+  - sumx
+  - single-choice
+- uid: B05566D9-7C24-457E-8481-41D759A2FCAF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
+
+    - Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
+
+
+    Typical use case: Calculate extended amount by summing quantity times price per line.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Object-level security: ______ includes filters from visuals, slicers, relationships, and DAX.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'SUMX: ______ iterates a table and adds evaluated expressions across its rows.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'SUMX: Publishing sends content to the service, while sharing controls access for consumers.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data types: Correct ______ ensure accurate calculations, relationships, and visualizations.'
+    expected: true
+  tags:
+  - pl300
+  - sumx
+  - multiple-choice
+- uid: B42276F9-048C-4104-97D8-3A6C0B81047B
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ iterates a table and adds evaluated expressions across its rows."
+
+
+    {{CHOICE}}
+  answer: >-
+    SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
+
+
+    Typical use case: Calculate extended amount by summing quantity times price per line.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Merge queries
+    - id: B
+      label: Time intelligence
+    - id: C
+      label: Calculated tables
+    - id: D
+      label: SUMX
+  tags:
+  - pl300
+  - sumx
+  - drop-down
+- uid: 7EEC624F-A11B-488E-80D0-FBAC0F23E54D
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ are pinned visual snapshots or artifacts in the Power BI service. {{M1}}
+
+    - ______ performs division while handling zero or blank denominators safely. {{M2}}
+
+    - ______ lets authorized users explore a Power BI semantic model from Excel. {{M3}}
+  answer: >-
+    - Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
+
+    - DIVIDE: DIVIDE performs division while handling zero or blank denominators safely.
+
+    - Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+
+    Typical use case: Compute a profit margin without errors on zero sales.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Visual interactions
+    - id: B
+      label: DIVIDE
+    - id: C
+      label: Dashboard tiles
+    - id: D
+      label: Analyze in Excel
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Visual interactions
+    - id: B
+      label: DIVIDE
+    - id: C
+      label: Dashboard tiles
+    - id: D
+      label: Analyze in Excel
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Visual interactions
+    - id: B
+      label: DIVIDE
+    - id: C
+      label: Dashboard tiles
+    - id: D
+      label: Analyze in Excel
+  tags:
+  - pl300
+  - divide
+  - matching
+- uid: 69534578-E5C8-4B8F-A1FC-B46644F59F28
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Compute a profit margin without errors on zero sales.
+
+
+    **Proposed solution:** Use Dimension table.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: DIVIDE.
+
+
+    Typical use case: Compute a profit margin without errors on zero sales.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - divide
+  - solution-evaluation
+- uid: 5532D9DB-645D-4C74-B10A-247F246B1919
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes DIVIDE?
+
+
+    {{CHOICE}}
+  answer: >-
+    DIVIDE: DIVIDE performs division while handling zero or blank denominators safely.
+
+
+    Typical use case: Compute a profit margin without errors on zero sales.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ hosts and distributes published semantic models and reports.
+    - id: B
+      label: Correct ______ ensure accurate calculations, relationships, and visualizations.
+    - id: C
+      label: ______ performs division while handling zero or blank denominators safely.
+    - id: D
+      label: Missing values need deliberate treatment based on business meaning.
+  tags:
+  - pl300
+  - divide
+  - single-choice
+- uid: F3CFE919-3A45-4F81-A9B6-53FB18D661F7
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ performs division while handling zero or blank denominators safely.
+  answer: >-
+    DIVIDE
+
+
+    Typical use case: Compute a profit margin without errors on zero sales.
+  elements: []
+  tags:
+  - pl300
+  - divide
+  - fill-in-the-blank
+- uid: BDDB6961-AE60-4B50-9927-4F49F5B2F5CE
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Calculate year-to-date revenue and prior-year performance.
+
+
+    {{CHOICE}}
+  answer: >-
+    Time intelligence: Time intelligence formulas compare measures across calendar periods.
+
+
+    Typical use case: Calculate year-to-date revenue and prior-year performance.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Time intelligence
+    - id: B
+      label: SUMX
+    - id: C
+      label: Calculated tables
+    - id: D
+      label: DAX measures
+  tags:
+  - pl300
+  - time-intelligence
+  - single-choice
+- uid: 746ECD02-B425-4A6E-BE86-64DB0CA26CD5
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Time intelligence: Time intelligence formulas compare measures across calendar periods.
+
+    - Power BI apps: Power BI apps distribute curated content to intended audiences.
+
+
+    Typical use case: Calculate year-to-date revenue and prior-year performance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Time intelligence: ______ evaluates a DAX expression under modified filter context.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Object-level security: ______ highlights trusted or certified Power BI content in an organization.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Time intelligence: ______ formulas compare measures across calendar periods.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power BI apps: ______ distribute curated content to intended audiences.'
+    expected: true
+  tags:
+  - pl300
+  - time-intelligence
+  - multiple-choice
+- uid: 9B4BDEBF-0D87-4195-B926-9BF9FDC5A750
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ formulas compare measures across calendar periods."
+
+
+    {{CHOICE}}
+  answer: >-
+    Time intelligence: Time intelligence formulas compare measures across calendar periods.
+
+
+    Typical use case: Calculate year-to-date revenue and prior-year performance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Measure formatting
+    - id: B
+      label: Bookmarks
+    - id: C
+      label: Time intelligence
+    - id: D
+      label: Date table
+  tags:
+  - pl300
+  - time-intelligence
+  - drop-down
+- uid: 326D48EC-B99F-4C1D-8EEF-3B9BFA9D8536
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Power BI Desktop: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S1}}
+
+    - Row-level security: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}
+
+    - Time intelligence: ______ formulas compare measures across calendar periods. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+    - Row-level security: RLS filters model data according to the viewing user's role.
+
+    - Time intelligence: Time intelligence formulas compare measures across calendar periods.
+
+
+    Typical use case: Calculate year-to-date revenue and prior-year performance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - time-intelligence
+  - yes-no
+- uid: 7C0F4D7B-E9B0-4755-B7CA-11D7ABD74E3A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Display a margin measure as a percentage.
+
+
+    **Proposed solution:** Use DAX measures.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Measure formatting.
+
+
+    Typical use case: Display a margin measure as a percentage.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - measure-formatting
+  - solution-evaluation
+- uid: 2778FE31-654D-429F-84DE-8A4198C8E8F3
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Measure formatting?
+
+
+    {{CHOICE}}
+  answer: >-
+    Measure formatting: Formatting makes measures interpretable as currency, percentages, or other units.
+
+
+    Typical use case: Display a margin measure as a percentage.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ determine how a selection affects other visuals on a page.
+    - id: B
+      label: ______ organize collaboration, permissions, reports, and semantic models.
+    - id: C
+      label: ______ makes measures interpretable as currency, percentages, or other units.
+    - id: D
+      label: ______ evaluate dynamically in report filter context.
+  tags:
+  - pl300
+  - measure-formatting
+  - single-choice
+- uid: 08DDCB82-63AE-4B3D-81F0-50FC35510296
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ makes measures interpretable as currency, percentages, or other units.
+  answer: >-
+    Measure formatting
+
+
+    Typical use case: Display a margin measure as a percentage.
+  elements: []
+  tags:
+  - pl300
+  - measure-formatting
+  - fill-in-the-blank
+- uid: 42B19642-A931-4D67-83EF-6EDC49609CE0
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Measure formatting is and when you would use it.
+  answer: >-
+    Formatting makes measures interpretable as currency, percentages, or other units.
+
+
+    Typical use case: Display a margin measure as a percentage.
+  elements: []
+  tags:
+  - pl300
+  - measure-formatting
+  - open-question
+- uid: 0EBCDBAB-B12B-483E-9D10-DBE8930E7E2B
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Slicers: Slicers enable interactive filtering directly on report pages.
+
+    - Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
+
+
+    Typical use case: Let users select a department or date interval.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Slicers: ______ enable interactive filtering directly on report pages.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Slicers: ______ stores measurable events and foreign keys to dimensions.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Append queries: ______ iterates a table and adds evaluated expressions across its rows.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Dimension table: ______ stores descriptive attributes used to filter and group facts.'
+    expected: true
+  tags:
+  - pl300
+  - slicers
+  - multiple-choice
+- uid: BE667F56-DFEF-432D-9CED-C661627A7A22
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ enable interactive filtering directly on report pages."
+
+
+    {{CHOICE}}
+  answer: >-
+    Slicers: Slicers enable interactive filtering directly on report pages.
+
+
+    Typical use case: Let users select a department or date interval.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power BI Desktop
+    - id: B
+      label: Report performance
+    - id: C
+      label: DAX measures
+    - id: D
+      label: Slicers
+  tags:
+  - pl300
+  - slicers
+  - drop-down
+- uid: 87F14285-84A2-4F9A-B86E-BF6AFFABEB65
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Slicers: ______ enable interactive filtering directly on report pages. {{S1}}
+
+    - Handling nulls: ______ issues queries to the underlying data source when users interact with reports. {{S2}}
+
+    - Merge queries: ______ stores descriptive attributes used to filter and group facts. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Slicers: Slicers enable interactive filtering directly on report pages.
+
+    - Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+    - Merge queries: Merging queries combines rows from different queries using matching keys.
+
+
+    Typical use case: Let users select a department or date interval.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - slicers
+  - yes-no
+- uid: FD470B2A-EDD3-4C88-B4BC-400E641AE7EE
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ enable interactive filtering directly on report pages. {{M1}}
+
+    - ______ issues queries to the underlying data source when users interact with reports. {{M2}}
+
+    - ______ stores descriptive attributes used to filter and group facts. {{M3}}
+  answer: >-
+    - Slicers: Slicers enable interactive filtering directly on report pages.
+
+    - DirectQuery: DirectQuery issues queries to the underlying data source when users interact with reports.
+
+    - Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
+
+
+    Typical use case: Let users select a department or date interval.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Slicers
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: DirectQuery
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Slicers
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: DirectQuery
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Slicers
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: DirectQuery
+  tags:
+  - pl300
+  - slicers
+  - matching
+- uid: 1424A25C-2E88-4AD3-ABFF-4CB3AA43EF9A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Drillthrough?
+
+
+    {{CHOICE}}
+  answer: >-
+    Drillthrough: Drillthrough navigates to a target detail page with relevant filter context.
+
+
+    Typical use case: Open a customer detail view from a regional overview.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ determine how a selection affects other visuals on a page.
+    - id: B
+      label: ______ navigates to a target detail page with relevant filter context.
+    - id: C
+      label: Relationship ______ controls how filters propagate between tables.
+    - id: D
+      label: ______ evaluates a DAX expression under modified filter context.
+  tags:
+  - pl300
+  - drillthrough
+  - single-choice
+- uid: 0794CB03-9A27-4645-86B3-22BCFF0A459B
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ navigates to a target detail page with relevant filter context.
+  answer: >-
+    Drillthrough
+
+
+    Typical use case: Open a customer detail view from a regional overview.
+  elements: []
+  tags:
+  - pl300
+  - drillthrough
+  - fill-in-the-blank
+- uid: 6C313EF0-FED5-40F9-A1D6-17F2774663AF
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Drillthrough is and when you would use it.
+  answer: >-
+    Drillthrough navigates to a target detail page with relevant filter context.
+
+
+    Typical use case: Open a customer detail view from a regional overview.
+  elements: []
+  tags:
+  - pl300
+  - drillthrough
+  - open-question
+- uid: 454A8970-286E-4D29-8CCD-7FC3ED013134
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Open a customer detail view from a regional overview.
+
+
+    {{CHOICE}}
+  answer: >-
+    Drillthrough: Drillthrough navigates to a target detail page with relevant filter context.
+
+
+    Typical use case: Open a customer detail view from a regional overview.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Drillthrough
+    - id: B
+      label: Filter direction
+    - id: C
+      label: Dimension table
+    - id: D
+      label: DAX measures
+  tags:
+  - pl300
+  - drillthrough
+  - single-choice
+- uid: 9B050749-4349-4C8E-AAA1-A8035DDDD498
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ capture report state for navigation and storytelling."
+
+
+    {{CHOICE}}
+  answer: >-
+    Bookmarks: Bookmarks capture report state for navigation and storytelling.
+
+
+    Typical use case: Offer a toggle between report views.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Report performance
+    - id: B
+      label: Power BI Desktop
+    - id: C
+      label: Bookmarks
+    - id: D
+      label: Slicers
+  tags:
+  - pl300
+  - bookmarks
+  - drop-down
+- uid: AF3013EF-86F9-4EE1-A912-C5FE7269F2CE
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Append queries: ______ refers to the current row during a DAX row-wise evaluation. {{S1}}
+
+    - Bookmarks: ______ refers to the current row during a DAX row-wise evaluation. {{S2}}
+
+    - Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Append queries: Appending queries stacks rows from similarly structured queries.
+
+    - Bookmarks: Bookmarks capture report state for navigation and storytelling.
+
+    - Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
+
+
+    Typical use case: Offer a toggle between report views.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - bookmarks
+  - yes-no
+- uid: A1E03485-50DB-41AA-8A40-38D08DA3D2F8
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ capture report state for navigation and storytelling. {{M1}}
+
+    - ______ refers to the current row during a DAX row-wise evaluation. {{M2}}
+
+    - ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}
+  answer: >-
+    - Bookmarks: Bookmarks capture report state for navigation and storytelling.
+
+    - Row context: Row context refers to the current row during a DAX row-wise evaluation.
+
+    - Import mode: Import mode stores a copy of source data in the semantic model for fast in-memory queries.
+
+
+    Typical use case: Offer a toggle between report views.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Bookmarks
+    - id: C
+      label: Row context
+    - id: D
+      label: Import mode
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Bookmarks
+    - id: C
+      label: Row context
+    - id: D
+      label: Import mode
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Bookmarks
+    - id: C
+      label: Row context
+    - id: D
+      label: Import mode
+  tags:
+  - pl300
+  - bookmarks
+  - matching
+- uid: 1EF3F5FF-7534-4D05-AF29-FC10F167EA8F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Offer a toggle between report views.
+
+
+    **Proposed solution:** Use Slicers.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Bookmarks.
+
+
+    Typical use case: Offer a toggle between report views.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - bookmarks
+  - solution-evaluation
+- uid: 2A548263-EBB0-400E-9821-AE2DBB3B1FCE
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ provide extra information when users hover over report visuals.
+  answer: >-
+    Tooltips
+
+
+    Typical use case: Show margin and order count while hovering over a data point.
+  elements: []
+  tags:
+  - pl300
+  - tooltips
+  - fill-in-the-blank
+- uid: 978ADA08-790C-450F-A578-D81139E345A7
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Tooltips is and when you would use it.
+  answer: >-
+    Tooltips provide extra information when users hover over report visuals.
+
+
+    Typical use case: Show margin and order count while hovering over a data point.
+  elements: []
+  tags:
+  - pl300
+  - tooltips
+  - open-question
+- uid: CE21024E-F1FE-4122-8336-5BCDB91BD74E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Show margin and order count while hovering over a data point.
+
+
+    {{CHOICE}}
+  answer: >-
+    Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+
+    Typical use case: Show margin and order count while hovering over a data point.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: DAX measures
+    - id: C
+      label: Tooltips
+    - id: D
+      label: Slicers
+  tags:
+  - pl300
+  - tooltips
+  - single-choice
+- uid: 809C8127-4802-4CA8-B072-658D180236B3
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+    - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+
+    Typical use case: Show margin and order count while hovering over a data point.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Tooltips: ______ provide extra information when users hover over report visuals.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Gateway: ______ securely bridges supported cloud services to on-premises sources.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Tooltips: Correct ______ ensure accurate calculations, relationships, and visualizations.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Fact table: ______ pushes supported transformation steps back to the source engine.'
+    expected: false
+  tags:
+  - pl300
+  - tooltips
+  - multiple-choice
+- uid: 6E1D02D9-726E-4FF8-8368-A1261EFFA31E
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation. {{S1}}
+
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers. {{S2}}
+
+    - Filter direction: ______ stores a copy of source data in the semantic model for fast in-memory queries. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+    - Filter direction: Relationship filter direction controls how filters propagate between tables.
+
+
+    Typical use case: Add alt text and avoid relying on color alone.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - accessibility
+  - yes-no
+- uid: 884347EC-1CB4-4A9E-A6B0-95EC3317F53B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}
+
+    - ______ supports data connection, preparation, modeling, and report design. {{M2}}
+
+    - ______ iterates a table and adds evaluated expressions across its rows. {{M3}}
+  answer: >-
+    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+    - Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+    - SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
+
+
+    Typical use case: Add alt text and avoid relying on color alone.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: SUMX
+    - id: B
+      label: Power BI Desktop
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Power BI apps
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: SUMX
+    - id: B
+      label: Power BI Desktop
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Power BI apps
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: SUMX
+    - id: B
+      label: Power BI Desktop
+    - id: C
+      label: Accessibility
+    - id: D
+      label: Power BI apps
+  tags:
+  - pl300
+  - accessibility
+  - matching
+- uid: 886F7BA8-0276-4990-9766-8F04129930EE
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Add alt text and avoid relying on color alone.
+
+
+    **Proposed solution:** Use Accessibility.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+
+    Typical use case: Add alt text and avoid relying on color alone.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - accessibility
+  - solution-evaluation
+- uid: DD8826C1-707A-4F9F-9E68-F8DD188ACAD4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Accessibility?
+
+
+    {{CHOICE}}
+  answer: >-
+    Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+
+    Typical use case: Add alt text and avoid relying on color alone.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Accessible reports use sufficient contrast, alt text, and logical navigation.
+    - id: B
+      label: ______ organize collaboration, permissions, reports, and semantic models.
+    - id: C
+      label: ______ enable interactive filtering directly on report pages.
+    - id: D
+      label: ______ shows dependencies among datasets, reports, and related artifacts.
+  tags:
+  - pl300
+  - accessibility
+  - single-choice
+- uid: C9A6E25D-4C7D-4C14-8A86-A35AA504A884
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Conditional formatting is and when you would use it.
+  answer: >-
+    Conditional formatting changes visual appearance based on values or rules.
+
+
+    Typical use case: Highlight late deliveries in a table.
+  elements: []
+  tags:
+  - pl300
+  - conditional-formatting
+  - open-question
+- uid: 9F0F7196-5BF8-422A-9CDD-5CC9AFBE0A97
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Highlight late deliveries in a table.
+
+
+    {{CHOICE}}
+  answer: >-
+    Conditional formatting: Conditional formatting changes visual appearance based on values or rules.
+
+
+    Typical use case: Highlight late deliveries in a table.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Conditional formatting
+    - id: B
+      label: Dashboard tiles
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: Data profiling
+  tags:
+  - pl300
+  - conditional-formatting
+  - single-choice
+- uid: 54C041BA-C5DD-4723-8747-A9A57D12F7D7
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Conditional formatting: Conditional formatting changes visual appearance based on values or rules.
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+
+    Typical use case: Highlight late deliveries in a table.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'M language: ______ includes filters from visuals, slicers, relationships, and DAX.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Conditional formatting: ______ changes visual appearance based on values or rules.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Conditional formatting: Accessible reports use sufficient contrast, alt text, and logical navigation.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Object-level security: OLS restricts access to selected model tables or columns.'
+    expected: true
+  tags:
+  - pl300
+  - conditional-formatting
+  - multiple-choice
+- uid: 08E84F8F-53AA-4593-AB57-5C18140D94CA
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ changes visual appearance based on values or rules."
+
+
+    {{CHOICE}}
+  answer: >-
+    Conditional formatting: Conditional formatting changes visual appearance based on values or rules.
+
+
+    Typical use case: Highlight late deliveries in a table.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Measure formatting
+    - id: B
+      label: Handling nulls
+    - id: C
+      label: Conditional formatting
+    - id: D
+      label: Dashboard tiles
+  tags:
+  - pl300
+  - conditional-formatting
+  - drop-down
+- uid: 6CF4D941-B84B-4DE3-B722-B199DD159171
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - OLS restricts access to selected model tables or columns. {{M1}}
+
+    - ______ determine how a selection affects other visuals on a page. {{M2}}
+
+    - ______ transforms and cleans data before it is loaded into the model. {{M3}}
+  answer: >-
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+    - Visual interactions: Visual interactions determine how a selection affects other visuals on a page.
+
+    - Power Query: Power Query transforms and cleans data before it is loaded into the model.
+
+
+    Typical use case: Configure a chart to filter rather than highlight another visual.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Query
+    - id: B
+      label: Visual interactions
+    - id: C
+      label: Power BI apps
+    - id: D
+      label: Object-level security
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Query
+    - id: B
+      label: Visual interactions
+    - id: C
+      label: Power BI apps
+    - id: D
+      label: Object-level security
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Power Query
+    - id: B
+      label: Visual interactions
+    - id: C
+      label: Power BI apps
+    - id: D
+      label: Object-level security
+  tags:
+  - pl300
+  - visual-interactions
+  - matching
+- uid: 667CB8E1-C335-416E-81DA-45342F0B2EB4
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Configure a chart to filter rather than highlight another visual.
+
+
+    **Proposed solution:** Use Visual interactions.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Visual interactions: Visual interactions determine how a selection affects other visuals on a page.
+
+
+    Typical use case: Configure a chart to filter rather than highlight another visual.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - visual-interactions
+  - solution-evaluation
+- uid: 93C3B690-3B8E-48E4-B30A-28E7D81D7F16
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Visual interactions?
+
+
+    {{CHOICE}}
+  answer: >-
+    Visual interactions: Visual interactions determine how a selection affects other visuals on a page.
+
+
+    Typical use case: Configure a chart to filter rather than highlight another visual.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ includes filters from visuals, slicers, relationships, and DAX.
+    - id: B
+      label: ______ are pinned visual snapshots or artifacts in the Power BI service.
+    - id: C
+      label: ______ navigates to a target detail page with relevant filter context.
+    - id: D
+      label: ______ determine how a selection affects other visuals on a page.
+  tags:
+  - pl300
+  - visual-interactions
+  - single-choice
+- uid: BE3F2628-34A1-4F9C-94A4-722DDFE64F26
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ determine how a selection affects other visuals on a page.
+  answer: >-
+    Visual interactions
+
+
+    Typical use case: Configure a chart to filter rather than highlight another visual.
+  elements: []
+  tags:
+  - pl300
+  - visual-interactions
+  - fill-in-the-blank
+- uid: C3A38E3D-A538-4835-8429-2A390E2C1E12
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Use Performance Analyzer to investigate slow visuals.
+
+
+    {{CHOICE}}
+  answer: >-
+    Report performance: Report performance depends on model design, query efficiency, and visual complexity.
+
+
+    Typical use case: Use Performance Analyzer to investigate slow visuals.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: DAX measures
+    - id: B
+      label: Conditional formatting
+    - id: C
+      label: Power BI Desktop
+    - id: D
+      label: Report performance
+  tags:
+  - pl300
+  - report-performance
+  - single-choice
+- uid: 7EAFF79B-944E-4A34-82B9-8781FEC15D13
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Report performance: Report performance depends on model design, query efficiency, and visual complexity.
+
+    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+
+    Typical use case: Use Performance Analyzer to investigate slow visuals.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Report performance: ______ depends on model design, query efficiency, and visual complexity.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Report performance: OLS restricts access to selected model tables or columns.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Power BI service: ______ iterates a table and adds evaluated expressions across its rows.'
+    expected: false
+  tags:
+  - pl300
+  - report-performance
+  - multiple-choice
+- uid: 28477DEE-7B3A-4A14-8998-50D3709261F8
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ depends on model design, query efficiency, and visual complexity."
+
+
+    {{CHOICE}}
+  answer: >-
+    Report performance: Report performance depends on model design, query efficiency, and visual complexity.
+
+
+    Typical use case: Use Performance Analyzer to investigate slow visuals.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Report performance
+    - id: B
+      label: Bookmarks
+    - id: C
+      label: Calculated tables
+    - id: D
+      label: Power BI Desktop
+  tags:
+  - pl300
+  - report-performance
+  - drop-down
+- uid: 7D93D59D-8433-41BF-91C6-969FA5A6A83A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Report performance: ______ depends on model design, query efficiency, and visual complexity. {{S1}}
+
+    - Accessibility: ______ organizes fact tables around descriptive dimension tables. {{S2}}
+
+    - SUMX: Merging queries combines rows from different queries using matching keys. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Report performance: Report performance depends on model design, query efficiency, and visual complexity.
+
+    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
+
+    - SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
+
+
+    Typical use case: Use Performance Analyzer to investigate slow visuals.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - report-performance
+  - yes-no
+- uid: 0FF9D89C-91FC-4F9A-83A8-F66057C7D283
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Restrict regional managers to their own region's records.
+
+
+    **Proposed solution:** Use Power Query.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Row-level security.
+
+
+    Typical use case: Restrict regional managers to their own region's records.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - row-level-security
+  - solution-evaluation
+- uid: C7A52831-757D-4983-8263-5255990F1517
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Row-level security?
+
+
+    {{CHOICE}}
+  answer: >-
+    Row-level security: RLS filters model data according to the viewing user's role.
+
+
+    Typical use case: Restrict regional managers to their own region's records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ includes filters from visuals, slicers, relationships, and DAX.
+    - id: B
+      label: ______ uses an existing semantic model or supported analytical engine.
+    - id: C
+      label: RLS filters model data according to the viewing user's role.
+    - id: D
+      label: OLS restricts access to selected model tables or columns.
+  tags:
+  - pl300
+  - row-level-security
+  - single-choice
+- uid: 3707FD33-BF23-4942-B0E8-C7A9642EB1A6
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    RLS filters model data according to the viewing user's role.
+  answer: >-
+    Row-level security
+
+
+    Typical use case: Restrict regional managers to their own region's records.
+  elements: []
+  tags:
+  - pl300
+  - row-level-security
+  - fill-in-the-blank
+- uid: AEB643C0-3AFC-4A50-AA8F-830BE0602A66
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Row-level security is and when you would use it.
+  answer: >-
+    RLS filters model data according to the viewing user's role.
+
+
+    Typical use case: Restrict regional managers to their own region's records.
+  elements: []
+  tags:
+  - pl300
+  - row-level-security
+  - open-question
+- uid: 74A58C33-B441-4EA9-B513-B9DB28207F2E
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+
+    Typical use case: Hide a salary column from unauthorized model consumers.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Visual interactions: ______ refers to the current row during a DAX row-wise evaluation.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Publish and share: Publishing sends content to the service, while sharing controls access for consumers.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Object-level security: ______ supports data connection, preparation, modeling, and report design.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Object-level security: OLS restricts access to selected model tables or columns.'
+    expected: true
+  tags:
+  - pl300
+  - object-level-security
+  - multiple-choice
+- uid: 4299EFB9-BCC1-46C1-AD1D-C61DDEAB767C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "OLS restricts access to selected model tables or columns."
+
+
+    {{CHOICE}}
+  answer: >-
+    Object-level security: OLS restricts access to selected model tables or columns.
+
+
+    Typical use case: Hide a salary column from unauthorized model consumers.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Calculated columns
+    - id: B
+      label: Calculated tables
+    - id: C
+      label: Data profiling
+    - id: D
+      label: Object-level security
+  tags:
+  - pl300
+  - object-level-security
+  - drop-down
+- uid: E47CBAA4-1C37-475C-BCE2-34492BF947E0
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - DAX measures: ______ evaluate dynamically in report filter context. {{S1}}
+
+    - Object-level security: ______ classify and protect supported Power BI content. {{S2}}
+
+    - Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - DAX measures: DAX measures evaluate dynamically in report filter context.
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+    - Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
+
+
+    Typical use case: Hide a salary column from unauthorized model consumers.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - object-level-security
+  - yes-no
+- uid: 115DDA4A-EF77-4D88-A2AD-D898811CCD81
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - OLS restricts access to selected model tables or columns. {{M1}}
+
+    - Appending queries stacks rows from similarly structured queries. {{M2}}
+
+    - ______ iterates a table and adds evaluated expressions across its rows. {{M3}}
+  answer: >-
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+    - Append queries: Appending queries stacks rows from similarly structured queries.
+
+    - SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
+
+
+    Typical use case: Hide a salary column from unauthorized model consumers.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Visual interactions
+    - id: B
+      label: SUMX
+    - id: C
+      label: Append queries
+    - id: D
+      label: Object-level security
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Visual interactions
+    - id: B
+      label: SUMX
+    - id: C
+      label: Append queries
+    - id: D
+      label: Object-level security
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Visual interactions
+    - id: B
+      label: SUMX
+    - id: C
+      label: Append queries
+    - id: D
+      label: Object-level security
+  tags:
+  - pl300
+  - object-level-security
+  - matching
+- uid: 4C9F5B01-A93F-4474-834F-762DDEF58505
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Workspaces?
+
+
+    {{CHOICE}}
+  answer: >-
+    Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
+
+
+    Typical use case: Give contributors a workspace role appropriate to their duties.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ organize collaboration, permissions, reports, and semantic models.
+    - id: B
+      label: Accessible reports use sufficient contrast, alt text, and logical navigation.
+    - id: C
+      label: ______ updates imported semantic models from their sources.
+    - id: D
+      label: ______ shows dependencies among datasets, reports, and related artifacts.
+  tags:
+  - pl300
+  - workspaces
+  - single-choice
+- uid: 6EC4A08A-F876-43B4-9EA4-5F6F48B29A40
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ organize collaboration, permissions, reports, and semantic models.
+  answer: >-
+    Workspaces
+
+
+    Typical use case: Give contributors a workspace role appropriate to their duties.
+  elements: []
+  tags:
+  - pl300
+  - workspaces
+  - fill-in-the-blank
+- uid: 09E4C0AC-A85E-4105-A78A-57D5EA45BCC5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Workspaces is and when you would use it.
+  answer: >-
+    Workspaces organize collaboration, permissions, reports, and semantic models.
+
+
+    Typical use case: Give contributors a workspace role appropriate to their duties.
+  elements: []
+  tags:
+  - pl300
+  - workspaces
+  - open-question
+- uid: 977F4AF9-82B0-4C33-8DAA-D2F58CC1D172
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Give contributors a workspace role appropriate to their duties.
+
+
+    {{CHOICE}}
+  answer: >-
+    Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
+
+
+    Typical use case: Give contributors a workspace role appropriate to their duties.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Accessibility
+    - id: B
+      label: Analyze in Excel
+    - id: C
+      label: Live connection
+    - id: D
+      label: Workspaces
+  tags:
+  - pl300
+  - workspaces
+  - single-choice
+- uid: E59C7865-AE8F-49AC-A9A6-2D82A9D7513C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ distribute curated content to intended audiences."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI apps: Power BI apps distribute curated content to intended audiences.
+
+
+    Typical use case: Publish a stable set of executive reports through an app.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power Query
+    - id: B
+      label: Power BI Desktop
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Power BI apps
+  tags:
+  - pl300
+  - power-bi-apps
+  - drop-down
+- uid: 6B4BB9BE-EE0E-4E31-89C1-A7842ACDDEE4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Slicers: ______ enable interactive filtering directly on report pages. {{S1}}
+
+    - Date table: ______ provides a complete calendar for consistent time intelligence. {{S2}}
+
+    - Power BI apps: ______ determine how a selection affects other visuals on a page. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Slicers: Slicers enable interactive filtering directly on report pages.
+
+    - Date table: A date table provides a complete calendar for consistent time intelligence.
+
+    - Power BI apps: Power BI apps distribute curated content to intended audiences.
+
+
+    Typical use case: Publish a stable set of executive reports through an app.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - power-bi-apps
+  - yes-no
+- uid: DDAFD097-3C0C-45B3-AF07-493395D6A1DF
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ evaluates a DAX expression under modified filter context. {{M1}}
+
+    - Missing values need deliberate treatment based on business meaning. {{M2}}
+
+    - ______ distribute curated content to intended audiences. {{M3}}
+  answer: >-
+    - CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
+
+    - Handling nulls: Missing values need deliberate treatment based on business meaning.
+
+    - Power BI apps: Power BI apps distribute curated content to intended audiences.
+
+
+    Typical use case: Publish a stable set of executive reports through an app.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Slicers
+    - id: B
+      label: CALCULATE
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: Power BI apps
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Slicers
+    - id: B
+      label: CALCULATE
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: Power BI apps
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Slicers
+    - id: B
+      label: CALCULATE
+    - id: C
+      label: Handling nulls
+    - id: D
+      label: Power BI apps
+  tags:
+  - pl300
+  - power-bi-apps
+  - matching
+- uid: CA0135D8-731A-4424-8FAA-491F5C510B01
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Publish a stable set of executive reports through an app.
+
+
+    **Proposed solution:** Use Power BI apps.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Power BI apps: Power BI apps distribute curated content to intended audiences.
+
+
+    Typical use case: Publish a stable set of executive reports through an app.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - power-bi-apps
+  - solution-evaluation
+- uid: 2386E83A-0C3A-4771-8ACB-DB6ED24DA949
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ updates imported semantic models from their sources.
+  answer: >-
+    Scheduled refresh
+
+
+    Typical use case: Refresh an Import model after nightly data loads.
+  elements: []
+  tags:
+  - pl300
+  - scheduled-refresh
+  - fill-in-the-blank
+- uid: 92D46B65-7DA7-48C6-9577-7456F185296A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Scheduled refresh is and when you would use it.
+  answer: >-
+    Scheduled refresh updates imported semantic models from their sources.
+
+
+    Typical use case: Refresh an Import model after nightly data loads.
+  elements: []
+  tags:
+  - pl300
+  - scheduled-refresh
+  - open-question
+- uid: 3BAD1061-DFD5-4D51-9ECB-E0F31BCD5EAB
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Refresh an Import model after nightly data loads.
+
+
+    {{CHOICE}}
+  answer: >-
+    Scheduled refresh: Scheduled refresh updates imported semantic models from their sources.
+
+
+    Typical use case: Refresh an Import model after nightly data loads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Scheduled refresh
+    - id: B
+      label: Analyze in Excel
+    - id: C
+      label: Power BI service
+    - id: D
+      label: Incremental refresh
+  tags:
+  - pl300
+  - scheduled-refresh
+  - single-choice
+- uid: 85547C92-9CE4-4A6E-90A0-D8470CBFEEAD
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Scheduled refresh: Scheduled refresh updates imported semantic models from their sources.
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+
+    Typical use case: Refresh an Import model after nightly data loads.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Tooltips: ______ provide extra information when users hover over report visuals.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Scheduled refresh: ______ updates imported semantic models from their sources.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Scheduled refresh: Merging queries combines rows from different queries using matching keys.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data types: OLS restricts access to selected model tables or columns.'
+    expected: false
+  tags:
+  - pl300
+  - scheduled-refresh
+  - multiple-choice
+- uid: C8707F96-E9A2-4EAD-9EF7-420121D8753E
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Gateway: ______ includes filters from visuals, slicers, relationships, and DAX. {{S1}}
+
+    - Workspaces: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}
+
+    - Power BI Desktop: ______ includes filters from visuals, slicers, relationships, and DAX. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+    - Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
+
+    - Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
+
+
+    Typical use case: Refresh a semantic model based on a private SQL Server.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - gateway
+  - yes-no
+- uid: FA8626AB-5877-4231-8578-CC4F385AF53E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ distribute curated content to intended audiences. {{M1}}
+
+    - ______ securely bridges supported cloud services to on-premises sources. {{M2}}
+
+    - Publishing sends content to the service, while sharing controls access for consumers. {{M3}}
+  answer: >-
+    - Power BI apps: Power BI apps distribute curated content to intended audiences.
+
+    - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+
+    Typical use case: Refresh a semantic model based on a private SQL Server.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Publish and share
+    - id: B
+      label: Gateway
+    - id: C
+      label: Tooltips
+    - id: D
+      label: Power BI apps
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Publish and share
+    - id: B
+      label: Gateway
+    - id: C
+      label: Tooltips
+    - id: D
+      label: Power BI apps
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Publish and share
+    - id: B
+      label: Gateway
+    - id: C
+      label: Tooltips
+    - id: D
+      label: Power BI apps
+  tags:
+  - pl300
+  - gateway
+  - matching
+- uid: 0BA4FC43-1276-4D5A-8D01-F68E8547267A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Refresh a semantic model based on a private SQL Server.
+
+
+    **Proposed solution:** Use Gateway.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+
+    Typical use case: Refresh a semantic model based on a private SQL Server.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - gateway
+  - solution-evaluation
+- uid: 9FAC2DBE-324F-4633-AE16-B4A6D78CE6D0
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Gateway?
+
+
+    {{CHOICE}}
+  answer: >-
+    Gateway: A gateway securely bridges supported cloud services to on-premises sources.
+
+
+    Typical use case: Refresh a semantic model based on a private SQL Server.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ classify and protect supported Power BI content.
+    - id: B
+      label: ______ organize collaboration, permissions, reports, and semantic models.
+    - id: C
+      label: ______ uses an existing semantic model or supported analytical engine.
+    - id: D
+      label: ______ securely bridges supported cloud services to on-premises sources.
+  tags:
+  - pl300
+  - gateway
+  - single-choice
+- uid: D70ABB6F-5A7D-4029-9B90-2A462453BB74
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Incremental refresh is and when you would use it.
+  answer: >-
+    Incremental refresh processes only selected partitions rather than all historical data.
+
+
+    Typical use case: Refresh recent transactions while retaining archived history.
+  elements: []
+  tags:
+  - pl300
+  - incremental-refresh
+  - open-question
+- uid: E009DC46-8154-4EBB-85DB-2353DB47574A
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Refresh recent transactions while retaining archived history.
+
+
+    {{CHOICE}}
+  answer: >-
+    Incremental refresh: Incremental refresh processes only selected partitions rather than all historical data.
+
+
+    Typical use case: Refresh recent transactions while retaining archived history.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Calculated columns
+    - id: B
+      label: Incremental refresh
+    - id: C
+      label: Data types
+    - id: D
+      label: Scheduled refresh
+  tags:
+  - pl300
+  - incremental-refresh
+  - single-choice
+- uid: B250AE27-4667-4383-9245-C1C4524E19DF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Incremental refresh: Incremental refresh processes only selected partitions rather than all historical data.
+
+    - Merge queries: Merging queries combines rows from different queries using matching keys.
+
+
+    Typical use case: Refresh recent transactions while retaining archived history.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Cardinality: ______ evaluates a DAX expression under modified filter context.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Incremental refresh: ______ processes only selected partitions rather than all historical data.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Incremental refresh: ______ makes measures interpretable as currency, percentages, or other units.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Merge queries: Merging queries combines rows from different queries using matching keys.'
+    expected: true
+  tags:
+  - pl300
+  - incremental-refresh
+  - multiple-choice
+- uid: 958AA7ED-400A-4BF7-8B88-62F3829F630C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ processes only selected partitions rather than all historical data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Incremental refresh: Incremental refresh processes only selected partitions rather than all historical data.
+
+
+    Typical use case: Refresh recent transactions while retaining archived history.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Calculated tables
+    - id: B
+      label: Calculated columns
+    - id: C
+      label: Scheduled refresh
+    - id: D
+      label: Incremental refresh
+  tags:
+  - pl300
+  - incremental-refresh
+  - drop-down
+- uid: A8261CFE-F81E-4057-AB26-B969CE2D2D62
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ classify and protect supported Power BI content. {{M1}}
+
+    - ______ shows dependencies among datasets, reports, and related artifacts. {{M2}}
+
+    - ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}
+  answer: >-
+    - Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
+
+    - Lineage view: Lineage view shows dependencies among datasets, reports, and related artifacts.
+
+    - Import mode: Import mode stores a copy of source data in the semantic model for fast in-memory queries.
+
+
+    Typical use case: Label an executive report as confidential.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Lineage view
+    - id: B
+      label: Object-level security
+    - id: C
+      label: Import mode
+    - id: D
+      label: Sensitivity labels
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Lineage view
+    - id: B
+      label: Object-level security
+    - id: C
+      label: Import mode
+    - id: D
+      label: Sensitivity labels
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Lineage view
+    - id: B
+      label: Object-level security
+    - id: C
+      label: Import mode
+    - id: D
+      label: Sensitivity labels
+  tags:
+  - pl300
+  - sensitivity-labels
+  - matching
+- uid: 75C306A6-B7CD-4B7C-AD55-E90C4996404F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Label an executive report as confidential.
+
+
+    **Proposed solution:** Use Sensitivity labels.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
+
+
+    Typical use case: Label an executive report as confidential.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - sensitivity-labels
+  - solution-evaluation
+- uid: 84241EA0-CB00-47D9-8095-CC34BBDB98B8
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Sensitivity labels?
+
+
+    {{CHOICE}}
+  answer: >-
+    Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
+
+
+    Typical use case: Label an executive report as confidential.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ are pinned visual snapshots or artifacts in the Power BI service.
+    - id: B
+      label: ______ securely bridges supported cloud services to on-premises sources.
+    - id: C
+      label: ______ supports data connection, preparation, modeling, and report design.
+    - id: D
+      label: ______ classify and protect supported Power BI content.
+  tags:
+  - pl300
+  - sensitivity-labels
+  - single-choice
+- uid: 3A557D3F-1BDE-4AB6-991E-684034D07720
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ classify and protect supported Power BI content.
+  answer: >-
+    Sensitivity labels
+
+
+    Typical use case: Label an executive report as confidential.
+  elements: []
+  tags:
+  - pl300
+  - sensitivity-labels
+  - fill-in-the-blank
+- uid: 1836D8EC-9EB8-4642-A44D-01EFCB5CAED8
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Mark a validated semantic model as certified.
+
+
+    {{CHOICE}}
+  answer: >-
+    Endorsement: Endorsement highlights trusted or certified Power BI content in an organization.
+
+
+    Typical use case: Mark a validated semantic model as certified.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Sensitivity labels
+    - id: B
+      label: Power BI apps
+    - id: C
+      label: Power Query
+    - id: D
+      label: Endorsement
+  tags:
+  - pl300
+  - endorsement
+  - single-choice
+- uid: 4F7062DD-B8BE-4E9B-838C-AD624A6771E5
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Endorsement: Endorsement highlights trusted or certified Power BI content in an organization.
+
+    - SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
+
+
+    Typical use case: Mark a validated semantic model as certified.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Endorsement: ______ provides a complete calendar for consistent time intelligence.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Lineage view: ______ determine how a selection affects other visuals on a page.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Endorsement: ______ highlights trusted or certified Power BI content in an organization.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'SUMX: ______ iterates a table and adds evaluated expressions across its rows.'
+    expected: true
+  tags:
+  - pl300
+  - endorsement
+  - multiple-choice
+- uid: 879AB308-0340-4CCD-A056-8B3BABC2354C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ highlights trusted or certified Power BI content in an organization."
+
+
+    {{CHOICE}}
+  answer: >-
+    Endorsement: Endorsement highlights trusted or certified Power BI content in an organization.
+
+
+    Typical use case: Mark a validated semantic model as certified.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: M language
+    - id: B
+      label: Power Query
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Dashboard tiles
+  tags:
+  - pl300
+  - endorsement
+  - drop-down
+- uid: 34675C35-86C9-499A-BB62-102C3E207786
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Drillthrough: ______ navigates to a target detail page with relevant filter context. {{S1}}
+
+    - Endorsement: ______ provide extra information when users hover over report visuals. {{S2}}
+
+    - Bookmarks: ______ provide extra information when users hover over report visuals. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Drillthrough: Drillthrough navigates to a target detail page with relevant filter context.
+
+    - Endorsement: Endorsement highlights trusted or certified Power BI content in an organization.
+
+    - Bookmarks: Bookmarks capture report state for navigation and storytelling.
+
+
+    Typical use case: Mark a validated semantic model as certified.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - endorsement
+  - yes-no
+- uid: B5DDA25D-6AA1-4EE2-A728-0F7B3D96CD3B
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Understand which reports may be affected by changing a model.
+
+
+    **Proposed solution:** Use Lineage view.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Lineage view: Lineage view shows dependencies among datasets, reports, and related artifacts.
+
+
+    Typical use case: Understand which reports may be affected by changing a model.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - lineage-view
+  - solution-evaluation
+- uid: 08C4E0A3-EC60-4CF2-9C29-0C916D323138
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Lineage view?
+
+
+    {{CHOICE}}
+  answer: >-
+    Lineage view: Lineage view shows dependencies among datasets, reports, and related artifacts.
+
+
+    Typical use case: Understand which reports may be affected by changing a model.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Accessible reports use sufficient contrast, alt text, and logical navigation.
+    - id: B
+      label: ______ hosts and distributes published semantic models and reports.
+    - id: C
+      label: ______ are pinned visual snapshots or artifacts in the Power BI service.
+    - id: D
+      label: ______ shows dependencies among datasets, reports, and related artifacts.
+  tags:
+  - pl300
+  - lineage-view
+  - single-choice
+- uid: 5B13F358-3036-4E46-A7F6-7EB64CF58EEB
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ shows dependencies among datasets, reports, and related artifacts.
+  answer: >-
+    Lineage view
+
+
+    Typical use case: Understand which reports may be affected by changing a model.
+  elements: []
+  tags:
+  - pl300
+  - lineage-view
+  - fill-in-the-blank
+- uid: AB7FEF50-3EAD-4740-89B0-53EA1EA4C2AF
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Lineage view is and when you would use it.
+  answer: >-
+    Lineage view shows dependencies among datasets, reports, and related artifacts.
+
+
+    Typical use case: Understand which reports may be affected by changing a model.
+  elements: []
+  tags:
+  - pl300
+  - lineage-view
+  - open-question
+- uid: 0B10F1D4-50C1-4FB5-A3A8-C8EEF4A378C8
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+    - Filter context: Filter context includes filters from visuals, slicers, relationships, and DAX.
+
+
+    Typical use case: Create a PivotTable using an organizational semantic model.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Analyze in Excel: ______ changes visual appearance based on values or rules.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Analyze in Excel: ______ lets authorized users explore a Power BI semantic model from Excel.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'CALCULATE: Accessible reports use sufficient contrast, alt text, and logical navigation.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Filter context: ______ includes filters from visuals, slicers, relationships, and DAX.'
+    expected: true
+  tags:
+  - pl300
+  - analyze-in-excel
+  - multiple-choice
+- uid: 0619B865-828F-4DE1-B94B-9A53B59AE1E7
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ lets authorized users explore a Power BI semantic model from Excel."
+
+
+    {{CHOICE}}
+  answer: >-
+    Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+
+    Typical use case: Create a PivotTable using an organizational semantic model.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Live connection
+    - id: B
+      label: Analyze in Excel
+    - id: C
+      label: Power Query
+    - id: D
+      label: Endorsement
+  tags:
+  - pl300
+  - analyze-in-excel
+  - drop-down
+- uid: BBAADCAD-F4F9-4DCD-B478-7B4602137789
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Analyze in Excel: ______ formulas compare measures across calendar periods. {{S1}}
+
+    - Tooltips: ______ provide extra information when users hover over report visuals. {{S2}}
+
+    - Append queries: ______ formulas compare measures across calendar periods. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+    - Tooltips: Tooltips provide extra information when users hover over report visuals.
+
+    - Append queries: Appending queries stacks rows from similarly structured queries.
+
+
+    Typical use case: Create a PivotTable using an organizational semantic model.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - analyze-in-excel
+  - yes-no
+- uid: CD234248-A38F-4DC5-8076-8D2626854AEB
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ makes measures interpretable as currency, percentages, or other units. {{M1}}
+
+    - OLS restricts access to selected model tables or columns. {{M2}}
+
+    - ______ lets authorized users explore a Power BI semantic model from Excel. {{M3}}
+  answer: >-
+    - Measure formatting: Formatting makes measures interpretable as currency, percentages, or other units.
+
+    - Object-level security: OLS restricts access to selected model tables or columns.
+
+    - Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
+
+
+    Typical use case: Create a PivotTable using an organizational semantic model.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Object-level security
+    - id: B
+      label: Report performance
+    - id: C
+      label: Measure formatting
+    - id: D
+      label: Analyze in Excel
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Object-level security
+    - id: B
+      label: Report performance
+    - id: C
+      label: Measure formatting
+    - id: D
+      label: Analyze in Excel
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Object-level security
+    - id: B
+      label: Report performance
+    - id: C
+      label: Measure formatting
+    - id: D
+      label: Analyze in Excel
+  tags:
+  - pl300
+  - analyze-in-excel
+  - matching
+- uid: 8DC34BE4-EF17-45DE-B0EA-34FFF7368F55
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Publish and share?
+
+
+    {{CHOICE}}
+  answer: >-
+    Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+
+    Typical use case: Publish a report and grant access through an approved audience.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Publishing sends content to the service, while sharing controls access for consumers.
+    - id: B
+      label: ______ examines quality, distribution, and values of columns.
+    - id: C
+      label: OLS restricts access to selected model tables or columns.
+    - id: D
+      label: ______ distribute curated content to intended audiences.
+  tags:
+  - pl300
+  - publish-and-share
+  - single-choice
+- uid: 66A9DE9B-529C-45E5-A7A3-059FCB625596
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Publishing sends content to the service, while sharing controls access for consumers.
+  answer: >-
+    Publish and share
+
+
+    Typical use case: Publish a report and grant access through an approved audience.
+  elements: []
+  tags:
+  - pl300
+  - publish-and-share
+  - fill-in-the-blank
+- uid: B8B217E3-3A0F-4802-B9DD-7967CE6EA444
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Publish and share is and when you would use it.
+  answer: >-
+    Publishing sends content to the service, while sharing controls access for consumers.
+
+
+    Typical use case: Publish a report and grant access through an approved audience.
+  elements: []
+  tags:
+  - pl300
+  - publish-and-share
+  - open-question
+- uid: A9A4ED68-FDD7-4669-A6E8-E912C5DDAFC7
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Publish a report and grant access through an approved audience.
+
+
+    {{CHOICE}}
+  answer: >-
+    Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
+
+
+    Typical use case: Publish a report and grant access through an approved audience.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Sensitivity labels
+    - id: B
+      label: DIVIDE
+    - id: C
+      label: Calculated tables
+    - id: D
+      label: Publish and share
+  tags:
+  - pl300
+  - publish-and-share
+  - single-choice
+- uid: 15059A41-C858-4A12-BCBE-55D6E5F1312D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ are pinned visual snapshots or artifacts in the Power BI service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
+
+
+    Typical use case: Pin a key KPI to a management dashboard.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Power BI apps
+    - id: B
+      label: Power Query
+    - id: C
+      label: Power BI service
+    - id: D
+      label: Dashboard tiles
+  tags:
+  - pl300
+  - dashboard-tiles
+  - drop-down
+- uid: E5F87020-F0DF-4BB6-A40D-CCF6B0D61296
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S1}}
+
+    - Slicers: ______ provides a complete calendar for consistent time intelligence. {{S2}}
+
+    - DIVIDE: ______ performs division while handling zero or blank denominators safely. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
+
+    - Slicers: Slicers enable interactive filtering directly on report pages.
+
+    - DIVIDE: DIVIDE performs division while handling zero or blank denominators safely.
+
+
+    Typical use case: Pin a key KPI to a management dashboard.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - dashboard-tiles
+  - yes-no
+- uid: 02F0EEB5-BC63-461B-A5C4-DC9016E87820
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ stores measurable events and foreign keys to dimensions. {{M1}}
+
+    - ______ organize collaboration, permissions, reports, and semantic models. {{M2}}
+
+    - ______ are pinned visual snapshots or artifacts in the Power BI service. {{M3}}
+  answer: >-
+    - Fact table: A fact table stores measurable events and foreign keys to dimensions.
+
+    - Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
+
+    - Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
+
+
+    Typical use case: Pin a key KPI to a management dashboard.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Workspaces
+    - id: B
+      label: Measure formatting
+    - id: C
+      label: Dashboard tiles
+    - id: D
+      label: Fact table
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Workspaces
+    - id: B
+      label: Measure formatting
+    - id: C
+      label: Dashboard tiles
+    - id: D
+      label: Fact table
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Workspaces
+    - id: B
+      label: Measure formatting
+    - id: C
+      label: Dashboard tiles
+    - id: D
+      label: Fact table
+  tags:
+  - pl300
+  - dashboard-tiles
+  - matching
+- uid: 15DC0A25-57B2-453F-9B9F-50D7CF45DBE5
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Pin a key KPI to a management dashboard.
+
+
+    **Proposed solution:** Use Dashboard tiles.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
+
+
+    Typical use case: Pin a key KPI to a management dashboard.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - pl300
+  - dashboard-tiles
+  - solution-evaluation

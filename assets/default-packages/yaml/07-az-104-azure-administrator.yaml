@@ -1,0 +1,7047 @@
+schemaVersion: 2
+uid: 137893E2-BB10-476B-8686-97738D49AAD6
+title: AZ-104 Azure Administrator
+language: en
+cards:
+- uid: 84A6FDEF-DC56-46E2-ACD4-23C2EEAF175D
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Separate production and development subscriptions.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
+
+
+    Typical use case: Separate production and development subscriptions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Shared access signatures
+    - id: B
+      label: Azure subscriptions
+    - id: C
+      label: Azure Storage accounts
+    - id: D
+      label: Conditional Access
+  tags:
+  - az104
+  - azure-subscriptions
+  - single-choice
+- uid: 11E07545-B908-4790-B8A3-7B9038D58414
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
+
+
+    Typical use case: Separate production and development subscriptions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure subscriptions: ______ provide billing and access boundaries for Azure resources.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Role assignment scope: AKS provides managed Kubernetes control-plane functionality for container orchestration.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure subscriptions: ______ hosts and resolves DNS zones and records.'
+    expected: false
+  tags:
+  - az104
+  - azure-subscriptions
+  - multiple-choice
+- uid: 07351BD9-D201-4FA1-ABCC-CDA4F2CA108D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provide billing and access boundaries for Azure resources."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
+
+
+    Typical use case: Separate production and development subscriptions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Resource groups
+    - id: B
+      label: Azure Monitor
+    - id: C
+      label: Azure subscriptions
+    - id: D
+      label: Conditional Access
+  tags:
+  - az104
+  - azure-subscriptions
+  - drop-down
+- uid: 60921210-70B3-42F4-A311-96FB0C8D4689
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Metrics: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S1}}
+
+    - Blob access tiers: ______ balance storage price against retrieval patterns and costs. {{S2}}
+
+    - Azure subscriptions: A public IP address enables supported Azure resources to communicate over the internet. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+    - Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
+
+    - Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
+
+
+    Typical use case: Separate production and development subscriptions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-subscriptions
+  - yes-no
+- uid: 227DF63F-2B48-481F-AB01-AE87C352AA67
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Apply shared governance across several subscriptions.
+
+
+    **Proposed solution:** Use Role assignment scope.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Management groups.
+
+
+    Typical use case: Apply shared governance across several subscriptions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - management-groups
+  - solution-evaluation
+- uid: 415DE85A-F045-408C-8FC7-162B1445A2D4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Management groups?
+
+
+    {{CHOICE}}
+  answer: >-
+    Management groups: Management groups organize subscriptions for inherited governance and policy assignment.
+
+
+    Typical use case: Apply shared governance across several subscriptions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ organize subscriptions for inherited governance and policy assignment.
+    - id: B
+      label: RBAC scope can be management group, subscription, resource group, or resource.
+    - id: C
+      label: ______ simplify bulk access administration.
+    - id: D
+      label: Lifecycle rules automatically transition or delete blobs based on policy.
+  tags:
+  - az104
+  - management-groups
+  - single-choice
+- uid: 51DECBAA-8278-4042-9D18-FD2FA7AAC1D8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ organize subscriptions for inherited governance and policy assignment.
+  answer: >-
+    Management groups
+
+
+    Typical use case: Apply shared governance across several subscriptions.
+  elements: []
+  tags:
+  - az104
+  - management-groups
+  - fill-in-the-blank
+- uid: AC218ACE-848B-4A81-8793-60B51A49F661
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Management groups is and when you would use it.
+  answer: >-
+    Management groups organize subscriptions for inherited governance and policy assignment.
+
+
+    Typical use case: Apply shared governance across several subscriptions.
+  elements: []
+  tags:
+  - az104
+  - management-groups
+  - open-question
+- uid: D9903FB8-55EC-414B-93C6-F42620D28BAE
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Resource groups: Resource groups provide logical containers for managing resources with a common lifecycle.
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+
+    Typical use case: Place related application resources in the same deployment group.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Application Gateway: ______ is a layer 7 web traffic load balancer with optional WAF functionality.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Entra users: Azure Resource Manager templates ______ declaratively describe Azure infrastructure.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Resource groups: ______ provide logical containers for managing resources with a common lifecycle.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Resource groups: ______ provides private connectivity between on-premises environments and Microsoft cloud services.'
+    expected: false
+  tags:
+  - az104
+  - resource-groups
+  - multiple-choice
+- uid: BD9921D6-12FD-452F-A541-30EC2E4087AF
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provide logical containers for managing resources with a common lifecycle."
+
+
+    {{CHOICE}}
+  answer: >-
+    Resource groups: Resource groups provide logical containers for managing resources with a common lifecycle.
+
+
+    Typical use case: Place related application resources in the same deployment group.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Resource groups
+    - id: B
+      label: Resource locks
+    - id: C
+      label: Azure Container Instances
+    - id: D
+      label: Azure Storage accounts
+  tags:
+  - az104
+  - resource-groups
+  - drop-down
+- uid: 64784958-B52F-4AB0-9432-AD7106595E24
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Resource groups: ______ provide logical containers for managing resources with a common lifecycle. {{S1}}
+
+    - Application Gateway: ______ controls resource access through role assignments at specific scopes. {{S2}}
+
+    - User-defined routes: ______ override default routing for selected traffic. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Resource groups: Resource groups provide logical containers for managing resources with a common lifecycle.
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+    - User-defined routes: User-defined routes override default routing for selected traffic.
+
+
+    Typical use case: Place related application resources in the same deployment group.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - resource-groups
+  - yes-no
+- uid: 69D96BB8-E39B-4665-8339-B2BF441DD197
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ override default routing for selected traffic. {{M1}}
+
+    - ______ provide logical containers for managing resources with a common lifecycle. {{M2}}
+
+    - Lifecycle rules automatically transition or delete blobs based on policy. {{M3}}
+  answer: >-
+    - User-defined routes: User-defined routes override default routing for selected traffic.
+
+    - Resource groups: Resource groups provide logical containers for managing resources with a common lifecycle.
+
+    - Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
+
+
+    Typical use case: Place related application resources in the same deployment group.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Blob lifecycle management
+    - id: B
+      label: User-defined routes
+    - id: C
+      label: Resource groups
+    - id: D
+      label: Microsoft Entra users
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Blob lifecycle management
+    - id: B
+      label: User-defined routes
+    - id: C
+      label: Resource groups
+    - id: D
+      label: Microsoft Entra users
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Blob lifecycle management
+    - id: B
+      label: User-defined routes
+    - id: C
+      label: Resource groups
+    - id: D
+      label: Microsoft Entra users
+  tags:
+  - az104
+  - resource-groups
+  - matching
+- uid: F6E1C274-3969-4779-B058-5DDEE957AF94
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure RBAC?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure RBAC: Azure RBAC controls resource access through role assignments at specific scopes.
+
+
+    Typical use case: Assign Reader on a resource group to an auditor.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ expose supported PaaS services through private IP addresses in a VNet.
+    - id: B
+      label: RBAC scope can be management group, subscription, resource group, or resource.
+    - id: C
+      label: Storage network rules restrict access from public networks and allowed sources.
+    - id: D
+      label: ______ controls resource access through role assignments at specific scopes.
+  tags:
+  - az104
+  - azure-rbac
+  - single-choice
+- uid: A3A94E65-7418-4F1B-8A6F-B660AEF75403
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ controls resource access through role assignments at specific scopes.
+  answer: >-
+    Azure RBAC
+
+
+    Typical use case: Assign Reader on a resource group to an auditor.
+  elements: []
+  tags:
+  - az104
+  - azure-rbac
+  - fill-in-the-blank
+- uid: 94BACE20-2608-4D41-95B8-FEB2C3DBBC13
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure RBAC is and when you would use it.
+  answer: >-
+    Azure RBAC controls resource access through role assignments at specific scopes.
+
+
+    Typical use case: Assign Reader on a resource group to an auditor.
+  elements: []
+  tags:
+  - az104
+  - azure-rbac
+  - open-question
+- uid: 83FACD70-BB58-4E4F-9838-47C84F3B493A
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Assign Reader on a resource group to an auditor.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure RBAC: Azure RBAC controls resource access through role assignments at specific scopes.
+
+
+    Typical use case: Assign Reader on a resource group to an auditor.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure subscriptions
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Microsoft Entra groups
+    - id: D
+      label: Conditional Access
+  tags:
+  - az104
+  - azure-rbac
+  - single-choice
+- uid: 3FFD7532-3DC5-45EB-A0AB-42A12ECE7C50
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "RBAC scope can be management group, subscription, resource group, or resource."
+
+
+    {{CHOICE}}
+  answer: >-
+    Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+
+    Typical use case: Grant minimum required permissions at the narrowest appropriate scope.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Policy
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Management groups
+    - id: D
+      label: Resource locks
+  tags:
+  - az104
+  - role-assignment-scope
+  - drop-down
+- uid: 5D5F082E-E0E2-4C19-BFA2-FFCA22D64DE8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Container Instances: ______ runs containers without managing an orchestrator. {{S1}}
+
+    - Role assignment scope: ______ attach metadata to resources for organization and cost analysis. {{S2}}
+
+    - Storage redundancy: ______ choices determine how storage data is replicated across facilities or regions. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+    - Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
+
+
+    Typical use case: Grant minimum required permissions at the narrowest appropriate scope.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - role-assignment-scope
+  - yes-no
+- uid: 9F2F8877-04A9-41A4-9663-F9F0226BF489
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - RBAC scope can be management group, subscription, resource group, or resource. {{M1}}
+
+    - ______ override default routing for selected traffic. {{M2}}
+
+    - ______ resolve names inside associated virtual networks. {{M3}}
+  answer: >-
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+    - User-defined routes: User-defined routes override default routing for selected traffic.
+
+    - Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
+
+
+    Typical use case: Grant minimum required permissions at the narrowest appropriate scope.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Kubernetes Service
+    - id: B
+      label: Private DNS zones
+    - id: C
+      label: User-defined routes
+    - id: D
+      label: Role assignment scope
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Kubernetes Service
+    - id: B
+      label: Private DNS zones
+    - id: C
+      label: User-defined routes
+    - id: D
+      label: Role assignment scope
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Kubernetes Service
+    - id: B
+      label: Private DNS zones
+    - id: C
+      label: User-defined routes
+    - id: D
+      label: Role assignment scope
+  tags:
+  - az104
+  - role-assignment-scope
+  - matching
+- uid: D7E8A39B-1F04-4EF1-8F1E-02DF422489E8
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Grant minimum required permissions at the narrowest appropriate scope.
+
+
+    **Proposed solution:** Use Role assignment scope.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+
+    Typical use case: Grant minimum required permissions at the narrowest appropriate scope.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - role-assignment-scope
+  - solution-evaluation
+- uid: 2A005655-3DD2-4E61-82FF-0B0E5B8E06F6
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Microsoft Entra ID manages cloud users and their directory identities.
+  answer: >-
+    Microsoft Entra users
+
+
+    Typical use case: Create a workforce account and assign group membership.
+  elements: []
+  tags:
+  - az104
+  - microsoft-entra-users
+  - fill-in-the-blank
+- uid: F71752E6-00BA-40A7-A619-02DB6D47A4A8
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Entra users is and when you would use it.
+  answer: >-
+    Microsoft Entra ID manages cloud users and their directory identities.
+
+
+    Typical use case: Create a workforce account and assign group membership.
+  elements: []
+  tags:
+  - az104
+  - microsoft-entra-users
+  - open-question
+- uid: 34C85DBD-40D3-441F-9229-B1F612F92058
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Create a workforce account and assign group membership.
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.
+
+
+    Typical use case: Create a workforce account and assign group membership.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Entra groups
+    - id: B
+      label: Managed identities
+    - id: C
+      label: ExpressRoute
+    - id: D
+      label: Microsoft Entra users
+  tags:
+  - az104
+  - microsoft-entra-users
+  - single-choice
+- uid: E72C3142-EE44-45DB-A5CF-14E27D1B747A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.
+
+    - Tags: Tags attach metadata to resources for organization and cost analysis.
+
+
+    Typical use case: Create a workforce account and assign group membership.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Tags: ______ attach metadata to resources for organization and cost analysis.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Resource groups: ______ resolve names inside associated virtual networks.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft Entra users: ______ are separate datacenter groups in an Azure region designed for isolation.'
+    expected: false
+  tags:
+  - az104
+  - microsoft-entra-users
+  - multiple-choice
+- uid: 955828BA-DF6E-4C0A-A5EF-A07FA2FDDC81
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities. {{S1}}
+
+    - Microsoft Entra groups: ______ simplify bulk access administration. {{S2}}
+
+    - ARM and Bicep: ______ provide private networking and segmentation for Azure workloads. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
+
+    - Microsoft Entra groups: Groups simplify bulk access administration.
+
+    - ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
+
+
+    Typical use case: Assign a role to a group rather than individually to each user.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - microsoft-entra-groups
+  - yes-no
+- uid: D79D9152-E4EE-4906-8FFD-7EFBF770A28C
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Azure Monitor ______ store numeric time-series measurements for monitoring. {{M1}}
+
+    - ______ choices determine how storage data is replicated across facilities or regions. {{M2}}
+
+    - ______ simplify bulk access administration. {{M3}}
+  answer: >-
+    - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+    - Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
+
+    - Microsoft Entra groups: Groups simplify bulk access administration.
+
+
+    Typical use case: Assign a role to a group rather than individually to each user.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Resource locks
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Microsoft Entra groups
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Resource locks
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Microsoft Entra groups
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Resource locks
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Microsoft Entra groups
+  tags:
+  - az104
+  - microsoft-entra-groups
+  - matching
+- uid: 15FF542C-4B62-400E-8296-23462090D441
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Assign a role to a group rather than individually to each user.
+
+
+    **Proposed solution:** Use Availability zones.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Microsoft Entra groups.
+
+
+    Typical use case: Assign a role to a group rather than individually to each user.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - microsoft-entra-groups
+  - solution-evaluation
+- uid: 4914DA88-6849-49D9-A954-06B6C7E829A4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Entra groups?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Entra groups: Groups simplify bulk access administration.
+
+
+    Typical use case: Assign a role to a group rather than individually to each user.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ provide billing and access boundaries for Azure resources.
+    - id: B
+      label: ______ simplify bulk access administration.
+    - id: C
+      label: ______ provide logical containers for managing resources with a common lifecycle.
+    - id: D
+      label: ______ simplify NSG rules by grouping VM network interfaces.
+  tags:
+  - az104
+  - microsoft-entra-groups
+  - single-choice
+- uid: 3D5EF183-A05D-4D57-839C-C317AFA09771
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Managed identities is and when you would use it.
+  answer: >-
+    Managed identities let Azure resources authenticate to supported services without application-managed secrets.
+
+
+    Typical use case: Allow a VM to retrieve a secret from Key Vault securely.
+  elements: []
+  tags:
+  - az104
+  - managed-identities
+  - open-question
+- uid: 6D3E6D26-D842-4B57-8166-450F6E86BC2B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Allow a VM to retrieve a secret from Key Vault securely.
+
+
+    {{CHOICE}}
+  answer: >-
+    Managed identities: Managed identities let Azure resources authenticate to supported services without application-managed secrets.
+
+
+    Typical use case: Allow a VM to retrieve a secret from Key Vault securely.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Entra users
+    - id: B
+      label: Azure Files
+    - id: C
+      label: Managed identities
+    - id: D
+      label: Public IP addresses
+  tags:
+  - az104
+  - managed-identities
+  - single-choice
+- uid: D12EB7B2-0F04-463F-9043-7BB48B8E72A8
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Managed identities: Managed identities let Azure resources authenticate to supported services without application-managed secrets.
+
+    - Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
+
+
+    Typical use case: Allow a VM to retrieve a secret from Key Vault securely.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Managed identities: Azure VMs provide infrastructure compute with guest OS management responsibility.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Managed identities: ______ let Azure resources authenticate to supported services without application-managed secrets.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'VM size selection: ______ balance storage price against retrieval patterns and costs.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.'
+    expected: true
+  tags:
+  - az104
+  - managed-identities
+  - multiple-choice
+- uid: ABD9EEE8-5848-44EA-A6A3-BC2CBFBD583F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ let Azure resources authenticate to supported services without application-managed secrets."
+
+
+    {{CHOICE}}
+  answer: >-
+    Managed identities: Managed identities let Azure resources authenticate to supported services without application-managed secrets.
+
+
+    Typical use case: Allow a VM to retrieve a secret from Key Vault securely.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Resource groups
+    - id: B
+      label: Managed identities
+    - id: C
+      label: Azure Container Instances
+    - id: D
+      label: Public IP addresses
+  tags:
+  - az104
+  - managed-identities
+  - drop-down
+- uid: 0FC2011F-54BE-432B-83A2-B5BF8081DCE2
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ distributes TCP and UDP traffic at layer 4. {{M1}}
+
+    - ______ applies access policies using risk and context signals. {{M2}}
+
+    - VM ______ manage scalable groups of VMs with common configuration. {{M3}}
+  answer: >-
+    - Azure Load Balancer: Azure Load Balancer distributes TCP and UDP traffic at layer 4.
+
+    - Conditional Access: Conditional Access applies access policies using risk and context signals.
+
+    - Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+
+    Typical use case: Require MFA before portal access from untrusted devices.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Conditional Access
+    - id: C
+      label: Azure Load Balancer
+    - id: D
+      label: Log Analytics
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Conditional Access
+    - id: C
+      label: Azure Load Balancer
+    - id: D
+      label: Log Analytics
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Conditional Access
+    - id: C
+      label: Azure Load Balancer
+    - id: D
+      label: Log Analytics
+  tags:
+  - az104
+  - conditional-access
+  - matching
+- uid: 5A977CC3-19CB-46DF-BFFF-9E64F004250E
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Require MFA before portal access from untrusted devices.
+
+
+    **Proposed solution:** Use Conditional Access.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Conditional Access: Conditional Access applies access policies using risk and context signals.
+
+
+    Typical use case: Require MFA before portal access from untrusted devices.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - conditional-access
+  - solution-evaluation
+- uid: 4F4281BC-775A-415A-AB11-7D0CF81F4999
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Conditional Access?
+
+
+    {{CHOICE}}
+  answer: >-
+    Conditional Access: Conditional Access applies access policies using risk and context signals.
+
+
+    Typical use case: Require MFA before portal access from untrusted devices.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ simplify bulk access administration.
+    - id: B
+      label: ______ applies access policies using risk and context signals.
+    - id: C
+      label: ______ protects supported workloads using backup policies and recovery points.
+    - id: D
+      label: ______ balance storage price against retrieval patterns and costs.
+  tags:
+  - az104
+  - conditional-access
+  - single-choice
+- uid: 4C6576AD-CC72-4429-815A-4D1CF7B38D1E
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ applies access policies using risk and context signals.
+  answer: >-
+    Conditional Access
+
+
+    Typical use case: Require MFA before portal access from untrusted devices.
+  elements: []
+  tags:
+  - az104
+  - conditional-access
+  - fill-in-the-blank
+- uid: 499DF897-9186-42A9-842C-09FFABEE7A25
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Deny resource creation in disallowed locations.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Policy: Azure Policy evaluates resource configuration against organizational rules.
+
+
+    Typical use case: Deny resource creation in disallowed locations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Role assignment scope
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure RBAC
+    - id: D
+      label: Blob lifecycle management
+  tags:
+  - az104
+  - azure-policy
+  - single-choice
+- uid: DEB0DDCC-F7B0-40E1-A8BB-8B06F5E28117
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Policy: Azure Policy evaluates resource configuration against organizational rules.
+
+    - Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
+
+
+    Typical use case: Deny resource creation in disallowed locations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Policy: ______ provide namespaces and settings for Azure storage services.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Policy: ______ evaluates resource configuration against organizational rules.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'VM size selection: ______ is a layer 7 web traffic load balancer with optional WAF functionality.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure subscriptions: ______ provide billing and access boundaries for Azure resources.'
+    expected: true
+  tags:
+  - az104
+  - azure-policy
+  - multiple-choice
+- uid: 03B06505-69F5-4885-A554-4562D4EA16E6
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ evaluates resource configuration against organizational rules."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Policy: Azure Policy evaluates resource configuration against organizational rules.
+
+
+    Typical use case: Deny resource creation in disallowed locations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: ARM and Bicep
+    - id: B
+      label: Management groups
+    - id: C
+      label: Resource locks
+    - id: D
+      label: Azure Policy
+  tags:
+  - az104
+  - azure-policy
+  - drop-down
+- uid: 2B834F6D-3A8B-4F11-8D70-AE9A33B3B8F4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Kubernetes Service: ______ connects Azure virtual networks through Microsoft's backbone. {{S1}}
+
+    - Azure Policy: ______ evaluates resource configuration against organizational rules. {{S2}}
+
+    - Metrics: ______ attach metadata to resources for organization and cost analysis. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Kubernetes Service: AKS provides managed Kubernetes control-plane functionality for container orchestration.
+
+    - Azure Policy: Azure Policy evaluates resource configuration against organizational rules.
+
+    - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+
+    Typical use case: Deny resource creation in disallowed locations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-policy
+  - yes-no
+- uid: 54989814-4AEC-4265-ACE9-00CD15986C7F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Apply a CanNotDelete lock to a critical resource.
+
+
+    **Proposed solution:** Use Tags.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Resource locks.
+
+
+    Typical use case: Apply a CanNotDelete lock to a critical resource.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - resource-locks
+  - solution-evaluation
+- uid: 87EAF7E8-E1B9-4D96-890B-E771D51E5C38
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Resource locks?
+
+
+    {{CHOICE}}
+  answer: >-
+    Resource locks: Resource locks help prevent accidental deletion or modification of Azure resources.
+
+
+    Typical use case: Apply a CanNotDelete lock to a critical resource.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ provide billing and access boundaries for Azure resources.
+    - id: B
+      label: ______ help prevent accidental deletion or modification of Azure resources.
+    - id: C
+      label: ______ provide logical containers for managing resources with a common lifecycle.
+    - id: D
+      label: ______ collects and analyzes telemetry from Azure resources and applications.
+  tags:
+  - az104
+  - resource-locks
+  - single-choice
+- uid: 9F38B224-B828-4314-8439-DB82014B12DD
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ help prevent accidental deletion or modification of Azure resources.
+  answer: >-
+    Resource locks
+
+
+    Typical use case: Apply a CanNotDelete lock to a critical resource.
+  elements: []
+  tags:
+  - az104
+  - resource-locks
+  - fill-in-the-blank
+- uid: 4E0906BD-D3FD-4085-BD54-CA49B5EFA5A4
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Resource locks is and when you would use it.
+  answer: >-
+    Resource locks help prevent accidental deletion or modification of Azure resources.
+
+
+    Typical use case: Apply a CanNotDelete lock to a critical resource.
+  elements: []
+  tags:
+  - az104
+  - resource-locks
+  - open-question
+- uid: E090AD0F-F633-49B3-985A-74AFC3B66A14
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Tags: Tags attach metadata to resources for organization and cost analysis.
+
+    - Storage firewalls: Storage network rules restrict access from public networks and allowed sources.
+
+
+    Typical use case: Tag resources with cost center and owner.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'VM size selection: ______ protects supported workloads using backup policies and recovery points.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Tags: ______ attach metadata to resources for organization and cost analysis.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Tags: ______ resolve names inside associated virtual networks.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Storage firewalls: Storage network rules restrict access from public networks and allowed sources.'
+    expected: true
+  tags:
+  - az104
+  - tags
+  - multiple-choice
+- uid: 865717E8-7EDE-4935-AEB2-229D3C9F78E9
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ attach metadata to resources for organization and cost analysis."
+
+
+    {{CHOICE}}
+  answer: >-
+    Tags: Tags attach metadata to resources for organization and cost analysis.
+
+
+    Typical use case: Tag resources with cost center and owner.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Public IP addresses
+    - id: B
+      label: Resource groups
+    - id: C
+      label: Tags
+    - id: D
+      label: Azure subscriptions
+  tags:
+  - az104
+  - tags
+  - drop-down
+- uid: A802A891-1ECB-42D2-BECA-8A8C588CCB99
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility. {{S1}}
+
+    - Tags: ______ provide private networking and segmentation for Azure workloads. {{S2}}
+
+    - Application Gateway: ______ provide private networking and segmentation for Azure workloads. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility.
+
+    - Tags: Tags attach metadata to resources for organization and cost analysis.
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+
+    Typical use case: Tag resources with cost center and owner.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - tags
+  - yes-no
+- uid: D3C2A759-883F-4F71-A71A-8A14468408F1
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - RBAC scope can be management group, subscription, resource group, or resource. {{M1}}
+
+    - VM ______ manage scalable groups of VMs with common configuration. {{M2}}
+
+    - ______ attach metadata to resources for organization and cost analysis. {{M3}}
+  answer: >-
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+    - Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+    - Tags: Tags attach metadata to resources for organization and cost analysis.
+
+
+    Typical use case: Tag resources with cost center and owner.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Role assignment scope
+    - id: B
+      label: Virtual networks
+    - id: C
+      label: Virtual machine scale sets
+    - id: D
+      label: Tags
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Role assignment scope
+    - id: B
+      label: Virtual networks
+    - id: C
+      label: Virtual machine scale sets
+    - id: D
+      label: Tags
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Role assignment scope
+    - id: B
+      label: Virtual networks
+    - id: C
+      label: Virtual machine scale sets
+    - id: D
+      label: Tags
+  tags:
+  - az104
+  - tags
+  - matching
+- uid: 6F0BA605-FF19-42C4-A75D-03B3581BE243
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Cost Management?
+
+
+    {{CHOICE}}
+  answer: >-
+    Cost Management: Azure Cost Management provides cost analysis and budget capabilities.
+
+
+    Typical use case: Configure a budget alert for a subscription.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: AKS provides managed Kubernetes control-plane functionality for container orchestration.
+    - id: B
+      label: ______ provides cost analysis and budget capabilities.
+    - id: C
+      label: ______ attach metadata to resources for organization and cost analysis.
+    - id: D
+      label: VM sizes determine CPU, memory, networking, and other capabilities.
+  tags:
+  - az104
+  - cost-management
+  - single-choice
+- uid: 2B4F51E2-4154-433E-A8A9-8077C17A8E6A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ provides cost analysis and budget capabilities.
+  answer: >-
+    Cost Management
+
+
+    Typical use case: Configure a budget alert for a subscription.
+  elements: []
+  tags:
+  - az104
+  - cost-management
+  - fill-in-the-blank
+- uid: FA045D38-913E-4699-88FB-B866AFC80D4A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Cost Management is and when you would use it.
+  answer: >-
+    Azure Cost Management provides cost analysis and budget capabilities.
+
+
+    Typical use case: Configure a budget alert for a subscription.
+  elements: []
+  tags:
+  - az104
+  - cost-management
+  - open-question
+- uid: 3BC9B5EB-72D4-4923-BBB9-5A9BBFD99DEA
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Configure a budget alert for a subscription.
+
+
+    {{CHOICE}}
+  answer: >-
+    Cost Management: Azure Cost Management provides cost analysis and budget capabilities.
+
+
+    Typical use case: Configure a budget alert for a subscription.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Cost Management
+    - id: B
+      label: ExpressRoute
+    - id: C
+      label: Tags
+    - id: D
+      label: Management groups
+  tags:
+  - az104
+  - cost-management
+  - single-choice
+- uid: 372BA8EA-321B-4BE0-8F71-D99FF4445F41
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ collects and analyzes telemetry from Azure resources and applications."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Monitor: Azure Monitor collects and analyzes telemetry from Azure resources and applications.
+
+
+    Typical use case: Track VM health and configure alert rules.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Alerts
+    - id: B
+      label: Public IP addresses
+    - id: C
+      label: Metrics
+    - id: D
+      label: Azure Monitor
+  tags:
+  - az104
+  - azure-monitor
+  - drop-down
+- uid: 9ED4060E-7C45-401D-9883-EEA12982DEC6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy. {{S1}}
+
+    - Azure Monitor: ______ collects and analyzes telemetry from Azure resources and applications. {{S2}}
+
+    - Azure Bastion: ______ hosts web apps and APIs as a managed platform. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
+
+    - Azure Monitor: Azure Monitor collects and analyzes telemetry from Azure resources and applications.
+
+    - Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
+
+
+    Typical use case: Track VM health and configure alert rules.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-monitor
+  - yes-no
+- uid: 0A4BB944-4DC7-47AB-8B7A-DE4FB911FAE4
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ protects supported workloads using backup policies and recovery points. {{M1}}
+
+    - VM ______ manage scalable groups of VMs with common configuration. {{M2}}
+
+    - ______ collects and analyzes telemetry from Azure resources and applications. {{M3}}
+  answer: >-
+    - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
+
+    - Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+    - Azure Monitor: Azure Monitor collects and analyzes telemetry from Azure resources and applications.
+
+
+    Typical use case: Track VM health and configure alert rules.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure Monitor
+    - id: D
+      label: Azure Backup
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure Monitor
+    - id: D
+      label: Azure Backup
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure Monitor
+    - id: D
+      label: Azure Backup
+  tags:
+  - az104
+  - azure-monitor
+  - matching
+- uid: BC12CE88-0EC3-41F7-ABE0-FCACBF0FD487
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Track VM health and configure alert rules.
+
+
+    **Proposed solution:** Use Metrics.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure Monitor.
+
+
+    Typical use case: Track VM health and configure alert rules.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-monitor
+  - solution-evaluation
+- uid: AA77E324-4A30-4549-8517-430FCFFB7E15
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ queries collected log data in a workspace using KQL.
+  answer: >-
+    Log Analytics
+
+
+    Typical use case: Search application failure patterns across collected logs.
+  elements: []
+  tags:
+  - az104
+  - log-analytics
+  - fill-in-the-blank
+- uid: FB7E698A-DD26-45BB-8015-CF528942AACE
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Log Analytics is and when you would use it.
+  answer: >-
+    Log Analytics queries collected log data in a workspace using KQL.
+
+
+    Typical use case: Search application failure patterns across collected logs.
+  elements: []
+  tags:
+  - az104
+  - log-analytics
+  - open-question
+- uid: A4CF0F92-7A7E-4F9B-A2A5-2E23C2663F2D
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Search application failure patterns across collected logs.
+
+
+    {{CHOICE}}
+  answer: >-
+    Log Analytics: Log Analytics queries collected log data in a workspace using KQL.
+
+
+    Typical use case: Search application failure patterns across collected logs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Log Analytics
+    - id: B
+      label: Azure Monitor
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: Subnets
+  tags:
+  - az104
+  - log-analytics
+  - single-choice
+- uid: DCCD2B44-CCA2-4904-93F3-0E2A1E07A6BB
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Log Analytics: Log Analytics queries collected log data in a workspace using KQL.
+
+    - Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+
+    Typical use case: Search application failure patterns across collected logs.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Container Instances: ______ runs containers without managing an orchestrator.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Log Analytics: ______ distributes TCP and UDP traffic at layer 4.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Log Analytics: ______ queries collected log data in a workspace using KQL.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Blob access tiers: ______ support staging and controlled swaps for web apps on eligible plans.'
+    expected: false
+  tags:
+  - az104
+  - log-analytics
+  - multiple-choice
+- uid: CD5A1C33-1C62-407F-844D-7D439052CAC8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Network security groups: ______ runs containers without managing an orchestrator. {{S1}}
+
+    - Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility. {{S2}}
+
+    - Metrics: ______ runs containers without managing an orchestrator. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+    - Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility.
+
+    - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+
+    Typical use case: Alert when VM CPU remains high.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - metrics
+  - yes-no
+- uid: B4336C29-D5CD-46A9-99B0-9857CF46106E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - AKS provides managed Kubernetes control-plane functionality for container orchestration. {{M1}}
+
+    - ______ enables secure remote administration of virtual machines without their public IPs. {{M2}}
+
+    - Azure Monitor ______ store numeric time-series measurements for monitoring. {{M3}}
+  answer: >-
+    - Azure Kubernetes Service: AKS provides managed Kubernetes control-plane functionality for container orchestration.
+
+    - Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
+
+    - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+
+    Typical use case: Alert when VM CPU remains high.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Azure Kubernetes Service
+    - id: C
+      label: Azure Bastion
+    - id: D
+      label: User-defined routes
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Azure Kubernetes Service
+    - id: C
+      label: Azure Bastion
+    - id: D
+      label: User-defined routes
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Azure Kubernetes Service
+    - id: C
+      label: Azure Bastion
+    - id: D
+      label: User-defined routes
+  tags:
+  - az104
+  - metrics
+  - matching
+- uid: 9302611B-F191-4E15-B507-121469340834
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Alert when VM CPU remains high.
+
+
+    **Proposed solution:** Use Metrics.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+
+    Typical use case: Alert when VM CPU remains high.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - metrics
+  - solution-evaluation
+- uid: 02E59C6A-5D40-4935-AFDD-6A7067B2515B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Metrics?
+
+
+    {{CHOICE}}
+  answer: >-
+    Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+
+    Typical use case: Alert when VM CPU remains high.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ protects supported workloads using backup policies and recovery points.
+    - id: B
+      label: ______ queries collected log data in a workspace using KQL.
+    - id: C
+      label: ______ connects Azure virtual networks through Microsoft's backbone.
+    - id: D
+      label: Azure Monitor ______ store numeric time-series measurements for monitoring.
+  tags:
+  - az104
+  - metrics
+  - single-choice
+- uid: 5D23F1BC-9790-4C7D-A8E9-F9E3B10DB144
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Alerts is and when you would use it.
+  answer: >-
+    Azure Monitor alerts notify or trigger actions when defined conditions are met.
+
+
+    Typical use case: Notify operators when error rates cross a threshold.
+  elements: []
+  tags:
+  - az104
+  - alerts
+  - open-question
+- uid: 989A7377-7C37-44C8-A7BA-3C5ACC4850ED
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Notify operators when error rates cross a threshold.
+
+
+    {{CHOICE}}
+  answer: >-
+    Alerts: Azure Monitor alerts notify or trigger actions when defined conditions are met.
+
+
+    Typical use case: Notify operators when error rates cross a threshold.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure subscriptions
+    - id: B
+      label: Alerts
+    - id: C
+      label: Metrics
+    - id: D
+      label: Storage redundancy
+  tags:
+  - az104
+  - alerts
+  - single-choice
+- uid: 919C667F-ABD0-4ECD-B97D-589528982EC0
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Alerts: Azure Monitor alerts notify or trigger actions when defined conditions are met.
+
+    - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
+
+
+    Typical use case: Notify operators when error rates cross a threshold.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Load Balancer: ______ are separate datacenter groups in an Azure region designed for isolation.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Alerts: Azure Monitor ______ notify or trigger actions when defined conditions are met.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Backup: ______ protects supported workloads using backup policies and recovery points.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Alerts: Storage network rules restrict access from public networks and allowed sources.'
+    expected: false
+  tags:
+  - az104
+  - alerts
+  - multiple-choice
+- uid: 27FE1DC4-66C8-4F7B-BC29-99D726780C4B
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Azure Monitor ______ notify or trigger actions when defined conditions are met."
+
+
+    {{CHOICE}}
+  answer: >-
+    Alerts: Azure Monitor alerts notify or trigger actions when defined conditions are met.
+
+
+    Typical use case: Notify operators when error rates cross a threshold.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Microsoft Entra groups
+    - id: C
+      label: Alerts
+    - id: D
+      label: Azure Monitor
+  tags:
+  - az104
+  - alerts
+  - drop-down
+- uid: FFF475E6-9C57-452D-A59E-656E00B3F461
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - NSGs filter inbound and outbound network traffic with rules. {{M1}}
+
+    - AKS provides managed Kubernetes control-plane functionality for container orchestration. {{M2}}
+
+    - ______ provide private networking and segmentation for Azure workloads. {{M3}}
+  answer: >-
+    - Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+    - Azure Kubernetes Service: AKS provides managed Kubernetes control-plane functionality for container orchestration.
+
+    - Virtual networks: Azure virtual networks provide private networking and segmentation for Azure workloads.
+
+
+    Typical use case: Put application servers in a dedicated VNet.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Virtual networks
+    - id: B
+      label: Alerts
+    - id: C
+      label: Azure Kubernetes Service
+    - id: D
+      label: Network security groups
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Virtual networks
+    - id: B
+      label: Alerts
+    - id: C
+      label: Azure Kubernetes Service
+    - id: D
+      label: Network security groups
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Virtual networks
+    - id: B
+      label: Alerts
+    - id: C
+      label: Azure Kubernetes Service
+    - id: D
+      label: Network security groups
+  tags:
+  - az104
+  - virtual-networks
+  - matching
+- uid: 51264461-1D69-4DFC-BEA8-A53521E23868
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Put application servers in a dedicated VNet.
+
+
+    **Proposed solution:** Use Virtual networks.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Virtual networks: Azure virtual networks provide private networking and segmentation for Azure workloads.
+
+
+    Typical use case: Put application servers in a dedicated VNet.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - virtual-networks
+  - solution-evaluation
+- uid: 4888FFCB-BA96-49B3-8A97-321F8284ED16
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Virtual networks?
+
+
+    {{CHOICE}}
+  answer: >-
+    Virtual networks: Azure virtual networks provide private networking and segmentation for Azure workloads.
+
+
+    Typical use case: Put application servers in a dedicated VNet.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ connects Azure virtual networks through Microsoft's backbone.
+    - id: B
+      label: ______ orchestrates replication and disaster recovery for supported workloads.
+    - id: C
+      label: ______ provide private networking and segmentation for Azure workloads.
+    - id: D
+      label: ______ provide namespaces and settings for Azure storage services.
+  tags:
+  - az104
+  - virtual-networks
+  - single-choice
+- uid: C3799910-28D5-4703-ADBC-4749DCF343BB
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ provide private networking and segmentation for Azure workloads.
+  answer: >-
+    Virtual networks
+
+
+    Typical use case: Put application servers in a dedicated VNet.
+  elements: []
+  tags:
+  - az104
+  - virtual-networks
+  - fill-in-the-blank
+- uid: 1C953F9C-C6AA-4987-B9DF-E3E3AD6312D7
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Separate front-end and back-end workloads into subnets.
+
+
+    {{CHOICE}}
+  answer: >-
+    Subnets: Subnets partition a virtual network's address space.
+
+
+    Typical use case: Separate front-end and back-end workloads into subnets.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: VNet peering
+    - id: B
+      label: Subnets
+    - id: C
+      label: Virtual machine scale sets
+    - id: D
+      label: Virtual networks
+  tags:
+  - az104
+  - subnets
+  - single-choice
+- uid: CA5BD7F1-AFC3-401E-AD8F-F262D9F3B74B
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Subnets: Subnets partition a virtual network's address space.
+
+    - Cost Management: Azure Cost Management provides cost analysis and budget capabilities.
+
+
+    Typical use case: Separate front-end and back-end workloads into subnets.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Tags: Azure Monitor ______ store numeric time-series measurements for monitoring.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Subnets: ______ are separate datacenter groups in an Azure region designed for isolation.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Cost Management: ______ provides cost analysis and budget capabilities.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: "Subnets: ______ partition a virtual network's address space."
+    expected: true
+  tags:
+  - az104
+  - subnets
+  - multiple-choice
+- uid: 84E599F6-EE83-450E-8920-13ACF989761F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ partition a virtual network's address space."
+
+
+    {{CHOICE}}
+  answer: >-
+    Subnets: Subnets partition a virtual network's address space.
+
+
+    Typical use case: Separate front-end and back-end workloads into subnets.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Bastion
+    - id: B
+      label: VNet peering
+    - id: C
+      label: Application security groups
+    - id: D
+      label: Subnets
+  tags:
+  - az104
+  - subnets
+  - drop-down
+- uid: 5EDAD752-DDC8-426D-92DB-F9CD9882D3F4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Site Recovery: ______ orchestrates replication and disaster recovery for supported workloads. {{S1}}
+
+    - Subnets: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S2}}
+
+    - Microsoft Entra groups: ______ simplify bulk access administration. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Site Recovery: Azure Site Recovery orchestrates replication and disaster recovery for supported workloads.
+
+    - Subnets: Subnets partition a virtual network's address space.
+
+    - Microsoft Entra groups: Groups simplify bulk access administration.
+
+
+    Typical use case: Separate front-end and back-end workloads into subnets.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - subnets
+  - yes-no
+- uid: 1DABD873-519A-4E38-825D-4E3F46022602
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Allow inbound HTTPS only to the web tier.
+
+
+    **Proposed solution:** Use Network security groups.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+
+    Typical use case: Allow inbound HTTPS only to the web tier.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - network-security-groups
+  - solution-evaluation
+- uid: AB2300D7-F43B-407E-94AB-A677EC224085
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Network security groups?
+
+
+    {{CHOICE}}
+  answer: >-
+    Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+
+    Typical use case: Allow inbound HTTPS only to the web tier.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ evaluates resource configuration against organizational rules.
+    - id: B
+      label: NSGs filter inbound and outbound network traffic with rules.
+    - id: C
+      label: ______ simplify NSG rules by grouping VM network interfaces.
+    - id: D
+      label: Storage network rules restrict access from public networks and allowed sources.
+  tags:
+  - az104
+  - network-security-groups
+  - single-choice
+- uid: 32631704-70F6-4F21-83BB-F79C3887159E
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    NSGs filter inbound and outbound network traffic with rules.
+  answer: >-
+    Network security groups
+
+
+    Typical use case: Allow inbound HTTPS only to the web tier.
+  elements: []
+  tags:
+  - az104
+  - network-security-groups
+  - fill-in-the-blank
+- uid: 7CDBFDE8-1994-4CA7-93B9-18EBE9407CAD
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Network security groups is and when you would use it.
+  answer: >-
+    NSGs filter inbound and outbound network traffic with rules.
+
+
+    Typical use case: Allow inbound HTTPS only to the web tier.
+  elements: []
+  tags:
+  - az104
+  - network-security-groups
+  - open-question
+- uid: A02617F4-1357-4749-B6CC-A03A10445F44
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Application security groups: Application security groups simplify NSG rules by grouping VM network interfaces.
+
+    - Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.
+
+
+    Typical use case: Write network rules by workload role rather than fixed IP addresses.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Application security groups: ______ provides cost analysis and budget capabilities.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Application security groups: ______ simplify NSG rules by grouping VM network interfaces.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Virtual machine scale sets: ______ provide billing and access boundaries for Azure resources.'
+    expected: false
+  tags:
+  - az104
+  - application-security-groups
+  - multiple-choice
+- uid: E2B8F920-7A72-43EA-9A33-035F3B4C9F3E
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ simplify NSG rules by grouping VM network interfaces."
+
+
+    {{CHOICE}}
+  answer: >-
+    Application security groups: Application security groups simplify NSG rules by grouping VM network interfaces.
+
+
+    Typical use case: Write network rules by workload role rather than fixed IP addresses.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Storage firewalls
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Network security groups
+    - id: D
+      label: Application security groups
+  tags:
+  - az104
+  - application-security-groups
+  - drop-down
+- uid: 1558D15A-41E2-4947-880D-4120206A49DE
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Application security groups: Azure Monitor ______ notify or trigger actions when defined conditions are met. {{S1}}
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities. {{S2}}
+
+    - VNet peering: Azure Monitor ______ notify or trigger actions when defined conditions are met. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Application security groups: Application security groups simplify NSG rules by grouping VM network interfaces.
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
+
+    - VNet peering: VNet peering connects Azure virtual networks through Microsoft's backbone.
+
+
+    Typical use case: Write network rules by workload role rather than fixed IP addresses.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - application-security-groups
+  - yes-no
+- uid: 9C1EEBCA-D9AC-420E-973C-01995DCE57EC
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ choices determine how storage data is replicated across facilities or regions. {{M1}}
+
+    - ______ support staging and controlled swaps for web apps on eligible plans. {{M2}}
+
+    - ______ simplify NSG rules by grouping VM network interfaces. {{M3}}
+  answer: >-
+    - Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
+
+    - App Service deployment slots: Deployment slots support staging and controlled swaps for web apps on eligible plans.
+
+    - Application security groups: Application security groups simplify NSG rules by grouping VM network interfaces.
+
+
+    Typical use case: Write network rules by workload role rather than fixed IP addresses.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Storage redundancy
+    - id: B
+      label: App Service deployment slots
+    - id: C
+      label: Shared access signatures
+    - id: D
+      label: Application security groups
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Storage redundancy
+    - id: B
+      label: App Service deployment slots
+    - id: C
+      label: Shared access signatures
+    - id: D
+      label: Application security groups
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Storage redundancy
+    - id: B
+      label: App Service deployment slots
+    - id: C
+      label: Shared access signatures
+    - id: D
+      label: Application security groups
+  tags:
+  - az104
+  - application-security-groups
+  - matching
+- uid: AEE6CCD5-7C33-4286-8728-BE687AA017F3
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes VNet peering?
+
+
+    {{CHOICE}}
+  answer: >-
+    VNet peering: VNet peering connects Azure virtual networks through Microsoft's backbone.
+
+
+    Typical use case: Connect two application VNets without traversing the public internet.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ provide private networking and segmentation for Azure workloads.
+    - id: B
+      label: ______ expose supported PaaS services through private IP addresses in a VNet.
+    - id: C
+      label: ______ connects Azure virtual networks through Microsoft's backbone.
+    - id: D
+      label: ______ partition a virtual network's address space.
+  tags:
+  - az104
+  - vnet-peering
+  - single-choice
+- uid: 9AA341AC-5CC3-4001-85E2-8277CF127F33
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ connects Azure virtual networks through Microsoft's backbone.
+  answer: >-
+    VNet peering
+
+
+    Typical use case: Connect two application VNets without traversing the public internet.
+  elements: []
+  tags:
+  - az104
+  - vnet-peering
+  - fill-in-the-blank
+- uid: 4F02092A-5B92-4939-ABC1-B5833D6FF91F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what VNet peering is and when you would use it.
+  answer: >-
+    VNet peering connects Azure virtual networks through Microsoft's backbone.
+
+
+    Typical use case: Connect two application VNets without traversing the public internet.
+  elements: []
+  tags:
+  - az104
+  - vnet-peering
+  - open-question
+- uid: B0E36E68-E666-435C-88A2-0953A9F05A30
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Connect two application VNets without traversing the public internet.
+
+
+    {{CHOICE}}
+  answer: >-
+    VNet peering: VNet peering connects Azure virtual networks through Microsoft's backbone.
+
+
+    Typical use case: Connect two application VNets without traversing the public internet.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Private endpoints
+    - id: B
+      label: Storage firewalls
+    - id: C
+      label: Subnets
+    - id: D
+      label: VNet peering
+  tags:
+  - az104
+  - vnet-peering
+  - single-choice
+- uid: 2E7CA8F9-808E-492C-BEF2-A1F8146213C5
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ override default routing for selected traffic."
+
+
+    {{CHOICE}}
+  answer: >-
+    User-defined routes: User-defined routes override default routing for selected traffic.
+
+
+    Typical use case: Send outbound subnet traffic through a network virtual appliance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Network security groups
+    - id: C
+      label: User-defined routes
+    - id: D
+      label: Azure Load Balancer
+  tags:
+  - az104
+  - user-defined-routes
+  - drop-down
+- uid: CC18E43A-96EA-40F7-AB04-210AC1E45CE7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Files: ______ provides managed cloud file shares using supported protocols. {{S1}}
+
+    - User-defined routes: A public IP address enables supported Azure resources to communicate over the internet. {{S2}}
+
+    - Private endpoints: ______ expose supported PaaS services through private IP addresses in a VNet. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Files: Azure Files provides managed cloud file shares using supported protocols.
+
+    - User-defined routes: User-defined routes override default routing for selected traffic.
+
+    - Private endpoints: Private endpoints expose supported PaaS services through private IP addresses in a VNet.
+
+
+    Typical use case: Send outbound subnet traffic through a network virtual appliance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - user-defined-routes
+  - yes-no
+- uid: 7E0436A2-6F00-4CC5-AF34-A5A9206EF13C
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ override default routing for selected traffic. {{M1}}
+
+    - ______ help prevent accidental deletion or modification of Azure resources. {{M2}}
+
+    - ______ connects Azure virtual networks through Microsoft's backbone. {{M3}}
+  answer: >-
+    - User-defined routes: User-defined routes override default routing for selected traffic.
+
+    - Resource locks: Resource locks help prevent accidental deletion or modification of Azure resources.
+
+    - VNet peering: VNet peering connects Azure virtual networks through Microsoft's backbone.
+
+
+    Typical use case: Send outbound subnet traffic through a network virtual appliance.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: User-defined routes
+    - id: B
+      label: Private endpoints
+    - id: C
+      label: Resource locks
+    - id: D
+      label: VNet peering
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: User-defined routes
+    - id: B
+      label: Private endpoints
+    - id: C
+      label: Resource locks
+    - id: D
+      label: VNet peering
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: User-defined routes
+    - id: B
+      label: Private endpoints
+    - id: C
+      label: Resource locks
+    - id: D
+      label: VNet peering
+  tags:
+  - az104
+  - user-defined-routes
+  - matching
+- uid: CD64995B-EB36-47EF-8A11-0B0499B551D2
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Send outbound subnet traffic through a network virtual appliance.
+
+
+    **Proposed solution:** Use User-defined routes.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. User-defined routes: User-defined routes override default routing for selected traffic.
+
+
+    Typical use case: Send outbound subnet traffic through a network virtual appliance.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - user-defined-routes
+  - solution-evaluation
+- uid: 93A9A2DB-5615-45BD-BA65-2F97E8D56BA3
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ hosts and resolves DNS zones and records.
+  answer: >-
+    Azure DNS
+
+
+    Typical use case: Maintain public DNS records for an application domain.
+  elements: []
+  tags:
+  - az104
+  - azure-dns
+  - fill-in-the-blank
+- uid: E1C73BBB-E669-4FB6-9585-5846C3B1BC6F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure DNS is and when you would use it.
+  answer: >-
+    Azure DNS hosts and resolves DNS zones and records.
+
+
+    Typical use case: Maintain public DNS records for an application domain.
+  elements: []
+  tags:
+  - az104
+  - azure-dns
+  - open-question
+- uid: 717A2239-E019-4AB0-BA90-97BF27FCDD24
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Maintain public DNS records for an application domain.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure DNS: Azure DNS hosts and resolves DNS zones and records.
+
+
+    Typical use case: Maintain public DNS records for an application domain.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Cost Management
+    - id: B
+      label: Availability zones
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Azure App Service
+  tags:
+  - az104
+  - azure-dns
+  - single-choice
+- uid: 9E8A6D23-569F-4BF3-A465-999DC53E22C9
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure DNS: Azure DNS hosts and resolves DNS zones and records.
+
+    - Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
+
+
+    Typical use case: Maintain public DNS records for an application domain.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Blob access tiers: ______ balance storage price against retrieval patterns and costs.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure DNS: ______ hosts and resolves DNS zones and records.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Public IP addresses: SAS tokens grant scoped, time-limited access to storage resources.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure DNS: ______ expose supported PaaS services through private IP addresses in a VNet.'
+    expected: false
+  tags:
+  - az104
+  - azure-dns
+  - multiple-choice
+- uid: C94D1455-47C9-45CB-BE54-E6F2513D7FD8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure subscriptions: ______ override default routing for selected traffic. {{S1}}
+
+    - Conditional Access: ______ applies access policies using risk and context signals. {{S2}}
+
+    - Private DNS zones: ______ resolve names inside associated virtual networks. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
+
+    - Conditional Access: Conditional Access applies access policies using risk and context signals.
+
+    - Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
+
+
+    Typical use case: Resolve a private service endpoint hostname inside a VNet.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - private-dns-zones
+  - yes-no
+- uid: 6E692EF7-0A07-4738-89B6-F92D5F880219
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ applies access policies using risk and context signals. {{M1}}
+
+    - ______ resolve names inside associated virtual networks. {{M2}}
+
+    - ______ provide billing and access boundaries for Azure resources. {{M3}}
+  answer: >-
+    - Conditional Access: Conditional Access applies access policies using risk and context signals.
+
+    - Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
+
+    - Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
+
+
+    Typical use case: Resolve a private service endpoint hostname inside a VNet.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Private DNS zones
+    - id: B
+      label: Conditional Access
+    - id: C
+      label: Azure subscriptions
+    - id: D
+      label: Azure Storage accounts
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Private DNS zones
+    - id: B
+      label: Conditional Access
+    - id: C
+      label: Azure subscriptions
+    - id: D
+      label: Azure Storage accounts
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Private DNS zones
+    - id: B
+      label: Conditional Access
+    - id: C
+      label: Azure subscriptions
+    - id: D
+      label: Azure Storage accounts
+  tags:
+  - az104
+  - private-dns-zones
+  - matching
+- uid: 3E107D96-22E7-4983-8DF3-B5FFD27545F6
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Resolve a private service endpoint hostname inside a VNet.
+
+
+    **Proposed solution:** Use Private DNS zones.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
+
+
+    Typical use case: Resolve a private service endpoint hostname inside a VNet.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - private-dns-zones
+  - solution-evaluation
+- uid: 5E7EE6A6-0069-496F-B6C9-FA139DB97EF9
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Private DNS zones?
+
+
+    {{CHOICE}}
+  answer: >-
+    Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
+
+
+    Typical use case: Resolve a private service endpoint hostname inside a VNet.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ connects Azure virtual networks through Microsoft's backbone.
+    - id: B
+      label: ______ supports encrypted network connections between Azure and external networks.
+    - id: C
+      label: ______ resolve names inside associated virtual networks.
+    - id: D
+      label: ______ provide private networking and segmentation for Azure workloads.
+  tags:
+  - az104
+  - private-dns-zones
+  - single-choice
+- uid: 0DFFA25E-EF91-4DA9-80A2-C0EB3D4512A0
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what VPN Gateway is and when you would use it.
+  answer: >-
+    VPN Gateway supports encrypted network connections between Azure and external networks.
+
+
+    Typical use case: Connect a branch office to an Azure VNet over IPsec.
+  elements: []
+  tags:
+  - az104
+  - vpn-gateway
+  - open-question
+- uid: 6F892CDA-CAF8-404E-962B-D567FBE907F5
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Connect a branch office to an Azure VNet over IPsec.
+
+
+    {{CHOICE}}
+  answer: >-
+    VPN Gateway: VPN Gateway supports encrypted network connections between Azure and external networks.
+
+
+    Typical use case: Connect a branch office to an Azure VNet over IPsec.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: VPN Gateway
+    - id: B
+      label: ExpressRoute
+    - id: C
+      label: Storage firewalls
+    - id: D
+      label: VNet peering
+  tags:
+  - az104
+  - vpn-gateway
+  - single-choice
+- uid: FC837E4B-2B09-4ED8-913A-37724A93A8AF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - VPN Gateway: VPN Gateway supports encrypted network connections between Azure and external networks.
+
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+
+    Typical use case: Connect a branch office to an Azure VNet over IPsec.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'VPN Gateway: Azure Resource Manager templates ______ declaratively describe Azure infrastructure.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Entra users: VM sizes determine CPU, memory, networking, and other capabilities.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'VPN Gateway: ______ supports encrypted network connections between Azure and external networks.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.'
+    expected: true
+  tags:
+  - az104
+  - vpn-gateway
+  - multiple-choice
+- uid: 58B07C94-CBCC-46DD-8758-214220C25193
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ supports encrypted network connections between Azure and external networks."
+
+
+    {{CHOICE}}
+  answer: >-
+    VPN Gateway: VPN Gateway supports encrypted network connections between Azure and external networks.
+
+
+    Typical use case: Connect a branch office to an Azure VNet over IPsec.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Subnets
+    - id: B
+      label: Application security groups
+    - id: C
+      label: VPN Gateway
+    - id: D
+      label: Private DNS zones
+  tags:
+  - az104
+  - vpn-gateway
+  - drop-down
+- uid: 3F2B6ED9-A075-41DA-861D-0E53FBFD22AD
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ provides private connectivity between on-premises environments and Microsoft cloud services. {{M1}}
+
+    - NSGs filter inbound and outbound network traffic with rules. {{M2}}
+
+    - RBAC scope can be management group, subscription, resource group, or resource. {{M3}}
+  answer: >-
+    - ExpressRoute: ExpressRoute provides private connectivity between on-premises environments and Microsoft cloud services.
+
+    - Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+
+    Typical use case: Use a private circuit for predictable enterprise connectivity.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: ExpressRoute
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Network security groups
+    - id: D
+      label: Resource locks
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: ExpressRoute
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Network security groups
+    - id: D
+      label: Resource locks
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: ExpressRoute
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Network security groups
+    - id: D
+      label: Resource locks
+  tags:
+  - az104
+  - expressroute
+  - matching
+- uid: 94C05DFE-BCB5-4067-8024-13CC605BA912
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Use a private circuit for predictable enterprise connectivity.
+
+
+    **Proposed solution:** Use Azure Files.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: ExpressRoute.
+
+
+    Typical use case: Use a private circuit for predictable enterprise connectivity.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - expressroute
+  - solution-evaluation
+- uid: BD07CBB1-C6B4-4C49-AB96-F5F324793A82
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes ExpressRoute?
+
+
+    {{CHOICE}}
+  answer: >-
+    ExpressRoute: ExpressRoute provides private connectivity between on-premises environments and Microsoft cloud services.
+
+
+    Typical use case: Use a private circuit for predictable enterprise connectivity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ resolve names inside associated virtual networks.
+    - id: B
+      label: ______ provides private connectivity between on-premises environments and Microsoft cloud services.
+    - id: C
+      label: ______ provides cost analysis and budget capabilities.
+    - id: D
+      label: ______ provides managed cloud file shares using supported protocols.
+  tags:
+  - az104
+  - expressroute
+  - single-choice
+- uid: F29263D4-98FF-49D8-B236-E0937BC0F662
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ provides private connectivity between on-premises environments and Microsoft cloud services.
+  answer: >-
+    ExpressRoute
+
+
+    Typical use case: Use a private circuit for predictable enterprise connectivity.
+  elements: []
+  tags:
+  - az104
+  - expressroute
+  - fill-in-the-blank
+- uid: 46DDA108-3F10-4E99-8243-03722E8D02F7
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Connect to an Azure VM over RDP or SSH without public inbound ports.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
+
+
+    Typical use case: Connect to an Azure VM over RDP or SSH without public inbound ports.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Entra groups
+    - id: B
+      label: VNet peering
+    - id: C
+      label: Azure Bastion
+    - id: D
+      label: Azure Container Instances
+  tags:
+  - az104
+  - azure-bastion
+  - single-choice
+- uid: 3E48AAD4-5240-437B-8A61-03E6C6A837EA
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
+
+    - Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.
+
+
+    Typical use case: Connect to an Azure VM over RDP or SSH without public inbound ports.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Bastion: ______ protects supported workloads using backup policies and recovery points.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Bastion: ______ enables secure remote administration of virtual machines without their public IPs.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure App Service: ______ provide namespaces and settings for Azure storage services.'
+    expected: false
+  tags:
+  - az104
+  - azure-bastion
+  - multiple-choice
+- uid: 3D912357-75CE-42E5-B9D6-94531F214B17
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ enables secure remote administration of virtual machines without their public IPs."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
+
+
+    Typical use case: Connect to an Azure VM over RDP or SSH without public inbound ports.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Bastion
+    - id: B
+      label: Public IP addresses
+    - id: C
+      label: Virtual networks
+    - id: D
+      label: Microsoft Entra groups
+  tags:
+  - az104
+  - azure-bastion
+  - drop-down
+- uid: 76BD385C-FF46-45AD-82CC-4B3298728FA5
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Availability zones: NSGs filter inbound and outbound network traffic with rules. {{S1}}
+
+    - Azure Bastion: ______ enables secure remote administration of virtual machines without their public IPs. {{S2}}
+
+    - Tags: ______ provides cost analysis and budget capabilities. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Availability zones: Availability zones are separate datacenter groups in an Azure region designed for isolation.
+
+    - Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
+
+    - Tags: Tags attach metadata to resources for organization and cost analysis.
+
+
+    Typical use case: Connect to an Azure VM over RDP or SSH without public inbound ports.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-bastion
+  - yes-no
+- uid: 9A04ED55-E525-490A-9B95-96108157BFCF
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Balance internal traffic between application VMs.
+
+
+    **Proposed solution:** Use User-defined routes.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure Load Balancer.
+
+
+    Typical use case: Balance internal traffic between application VMs.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-load-balancer
+  - solution-evaluation
+- uid: B2C6AD90-489D-4B40-875C-DED78E252B9A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Load Balancer?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Load Balancer: Azure Load Balancer distributes TCP and UDP traffic at layer 4.
+
+
+    Typical use case: Balance internal traffic between application VMs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ distributes TCP and UDP traffic at layer 4.
+    - id: B
+      label: ______ is a layer 7 web traffic load balancer with optional WAF functionality.
+    - id: C
+      label: ______ simplify bulk access administration.
+    - id: D
+      label: ______ attach metadata to resources for organization and cost analysis.
+  tags:
+  - az104
+  - azure-load-balancer
+  - single-choice
+- uid: 4B6F8A5B-0BA8-48C5-AAA0-1FA0E9BF8A1C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ distributes TCP and UDP traffic at layer 4.
+  answer: >-
+    Azure Load Balancer
+
+
+    Typical use case: Balance internal traffic between application VMs.
+  elements: []
+  tags:
+  - az104
+  - azure-load-balancer
+  - fill-in-the-blank
+- uid: 1937DC95-D64F-45C1-B7FE-292E25A3730D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Load Balancer is and when you would use it.
+  answer: >-
+    Azure Load Balancer distributes TCP and UDP traffic at layer 4.
+
+
+    Typical use case: Balance internal traffic between application VMs.
+  elements: []
+  tags:
+  - az104
+  - azure-load-balancer
+  - open-question
+- uid: C9EC7D84-9E81-4BFE-8A06-9999DFEFEBE4
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+    - Storage firewalls: Storage network rules restrict access from public networks and allowed sources.
+
+
+    Typical use case: Route requests by URL path to different backend pools.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Application Gateway: ______ is a layer 7 web traffic load balancer with optional WAF functionality.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Storage firewalls: Storage network rules restrict access from public networks and allowed sources.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: "Public IP addresses: ______ partition a virtual network's address space."
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Application Gateway: RBAC scope can be management group, subscription, resource group, or resource.'
+    expected: false
+  tags:
+  - az104
+  - application-gateway
+  - multiple-choice
+- uid: 52578D26-4C52-42A6-998E-CE3824B39E56
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ is a layer 7 web traffic load balancer with optional WAF functionality."
+
+
+    {{CHOICE}}
+  answer: >-
+    Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+
+    Typical use case: Route requests by URL path to different backend pools.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: User-defined routes
+    - id: B
+      label: Application Gateway
+    - id: C
+      label: Azure Kubernetes Service
+    - id: D
+      label: Network security groups
+  tags:
+  - az104
+  - application-gateway
+  - drop-down
+- uid: DB8CFE3D-CC82-41FD-9E12-37A6B92F8DAA
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource. {{S1}}
+
+    - Application Gateway: A public IP address enables supported Azure resources to communicate over the internet. {{S2}}
+
+    - Conditional Access: ______ applies access policies using risk and context signals. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+    - Conditional Access: Conditional Access applies access policies using risk and context signals.
+
+
+    Typical use case: Route requests by URL path to different backend pools.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - application-gateway
+  - yes-no
+- uid: A1051E1D-80AA-4387-B8C6-213F5C8277E0
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Microsoft Entra ID manages cloud users and their directory identities. {{M1}}
+
+    - SAS tokens grant scoped, time-limited access to storage resources. {{M2}}
+
+    - ______ is a layer 7 web traffic load balancer with optional WAF functionality. {{M3}}
+  answer: >-
+    - Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.
+
+    - Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+
+    Typical use case: Route requests by URL path to different backend pools.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Subnets
+    - id: B
+      label: Shared access signatures
+    - id: C
+      label: Microsoft Entra users
+    - id: D
+      label: Application Gateway
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Subnets
+    - id: B
+      label: Shared access signatures
+    - id: C
+      label: Microsoft Entra users
+    - id: D
+      label: Application Gateway
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Subnets
+    - id: B
+      label: Shared access signatures
+    - id: C
+      label: Microsoft Entra users
+    - id: D
+      label: Application Gateway
+  tags:
+  - az104
+  - application-gateway
+  - matching
+- uid: EB7270F1-7E7F-4B89-AA8C-2AD85B8B43E5
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Public IP addresses?
+
+
+    {{CHOICE}}
+  answer: >-
+    Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.
+
+
+    Typical use case: Give an internet-facing load balancer a public endpoint.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A public IP address enables supported Azure resources to communicate over the internet.
+    - id: B
+      label: ______ let Azure resources authenticate to supported services without application-managed secrets.
+    - id: C
+      label: ______ enables secure remote administration of virtual machines without their public IPs.
+    - id: D
+      label: ______ attach metadata to resources for organization and cost analysis.
+  tags:
+  - az104
+  - public-ip-addresses
+  - single-choice
+- uid: 6375AD69-88F3-470D-966E-8374341913E5
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A public IP address enables supported Azure resources to communicate over the internet.
+  answer: >-
+    Public IP addresses
+
+
+    Typical use case: Give an internet-facing load balancer a public endpoint.
+  elements: []
+  tags:
+  - az104
+  - public-ip-addresses
+  - fill-in-the-blank
+- uid: D91C1A8D-1942-4ACF-B72F-1A38538A254A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Public IP addresses is and when you would use it.
+  answer: >-
+    A public IP address enables supported Azure resources to communicate over the internet.
+
+
+    Typical use case: Give an internet-facing load balancer a public endpoint.
+  elements: []
+  tags:
+  - az104
+  - public-ip-addresses
+  - open-question
+- uid: B1364251-6BBC-451B-ADB9-4D5AA60DDB7C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Give an internet-facing load balancer a public endpoint.
+
+
+    {{CHOICE}}
+  answer: >-
+    Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.
+
+
+    Typical use case: Give an internet-facing load balancer a public endpoint.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Public IP addresses
+    - id: B
+      label: Managed identities
+    - id: C
+      label: Subnets
+    - id: D
+      label: Azure subscriptions
+  tags:
+  - az104
+  - public-ip-addresses
+  - single-choice
+- uid: B44D4402-2281-409B-B689-BB34979EBCEA
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ expose supported PaaS services through private IP addresses in a VNet."
+
+
+    {{CHOICE}}
+  answer: >-
+    Private endpoints: Private endpoints expose supported PaaS services through private IP addresses in a VNet.
+
+
+    Typical use case: Access an Azure Storage account privately from a subnet.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Private endpoints
+    - id: B
+      label: Virtual networks
+    - id: C
+      label: Public IP addresses
+    - id: D
+      label: ExpressRoute
+  tags:
+  - az104
+  - private-endpoints
+  - drop-down
+- uid: B6C54BBD-DE98-4C42-98C3-EAF11263BC4F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Application Gateway: ______ evaluates resource configuration against organizational rules. {{S1}}
+
+    - Subnets: ______ partition a virtual network's address space. {{S2}}
+
+    - Private endpoints: ______ expose supported PaaS services through private IP addresses in a VNet. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+    - Subnets: Subnets partition a virtual network's address space.
+
+    - Private endpoints: Private endpoints expose supported PaaS services through private IP addresses in a VNet.
+
+
+    Typical use case: Access an Azure Storage account privately from a subnet.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - private-endpoints
+  - yes-no
+- uid: 3A93C71E-9A62-46C4-BC47-B65075EC88FE
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{M1}}
+
+    - ______ expose supported PaaS services through private IP addresses in a VNet. {{M2}}
+
+    - RBAC scope can be management group, subscription, resource group, or resource. {{M3}}
+  answer: >-
+    - ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
+
+    - Private endpoints: Private endpoints expose supported PaaS services through private IP addresses in a VNet.
+
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+
+    Typical use case: Access an Azure Storage account privately from a subnet.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Private endpoints
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Azure virtual machines
+    - id: D
+      label: ARM and Bicep
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Private endpoints
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Azure virtual machines
+    - id: D
+      label: ARM and Bicep
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Private endpoints
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Azure virtual machines
+    - id: D
+      label: ARM and Bicep
+  tags:
+  - az104
+  - private-endpoints
+  - matching
+- uid: C9014BE7-8B51-4181-B2FC-2180364D272F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Access an Azure Storage account privately from a subnet.
+
+
+    **Proposed solution:** Use Azure Files.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Private endpoints.
+
+
+    Typical use case: Access an Azure Storage account privately from a subnet.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - private-endpoints
+  - solution-evaluation
+- uid: 8CC245AD-2428-4A92-A47D-70017B21C0BA
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ provide namespaces and settings for Azure storage services.
+  answer: >-
+    Azure Storage accounts
+
+
+    Typical use case: Create a storage account for blobs and file shares.
+  elements: []
+  tags:
+  - az104
+  - azure-storage-accounts
+  - fill-in-the-blank
+- uid: AAA2ADF2-2B62-4D10-B6FA-1104F5019565
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Storage accounts is and when you would use it.
+  answer: >-
+    Storage accounts provide namespaces and settings for Azure storage services.
+
+
+    Typical use case: Create a storage account for blobs and file shares.
+  elements: []
+  tags:
+  - az104
+  - azure-storage-accounts
+  - open-question
+- uid: 78A7FF4F-8A5B-4D51-8A92-9E0EE084008B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Create a storage account for blobs and file shares.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Storage accounts: Storage accounts provide namespaces and settings for Azure storage services.
+
+
+    Typical use case: Create a storage account for blobs and file shares.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Blob access tiers
+    - id: B
+      label: Storage firewalls
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Azure Storage accounts
+  tags:
+  - az104
+  - azure-storage-accounts
+  - single-choice
+- uid: 0ABF96D2-C71E-4961-A927-E493D1BC6239
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Storage accounts: Storage accounts provide namespaces and settings for Azure storage services.
+
+    - Private endpoints: Private endpoints expose supported PaaS services through private IP addresses in a VNet.
+
+
+    Typical use case: Create a storage account for blobs and file shares.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Alerts: ______ controls resource access through role assignments at specific scopes.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Private endpoints: ______ expose supported PaaS services through private IP addresses in a VNet.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Storage accounts: ______ protects supported workloads using backup policies and recovery points.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Storage accounts: ______ provide namespaces and settings for Azure storage services.'
+    expected: true
+  tags:
+  - az104
+  - azure-storage-accounts
+  - multiple-choice
+- uid: E5212D43-E1E4-4208-8962-E1A21341E18A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Network security groups: NSGs filter inbound and outbound network traffic with rules. {{S1}}
+
+    - Blob access tiers: ______ balance storage price against retrieval patterns and costs. {{S2}}
+
+    - Azure Kubernetes Service: A public IP address enables supported Azure resources to communicate over the internet. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+    - Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
+
+    - Azure Kubernetes Service: AKS provides managed Kubernetes control-plane functionality for container orchestration.
+
+
+    Typical use case: Use cool or archive tier for infrequently accessed data when appropriate.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - blob-access-tiers
+  - yes-no
+- uid: 7183461B-5C22-43BB-A277-77BF771B961B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Azure Monitor ______ store numeric time-series measurements for monitoring. {{M1}}
+
+    - ______ enables secure remote administration of virtual machines without their public IPs. {{M2}}
+
+    - ______ balance storage price against retrieval patterns and costs. {{M3}}
+  answer: >-
+    - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
+
+    - Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
+
+    - Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
+
+
+    Typical use case: Use cool or archive tier for infrequently accessed data when appropriate.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Blob access tiers
+    - id: C
+      label: Azure Bastion
+    - id: D
+      label: Managed identities
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Blob access tiers
+    - id: C
+      label: Azure Bastion
+    - id: D
+      label: Managed identities
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Metrics
+    - id: B
+      label: Blob access tiers
+    - id: C
+      label: Azure Bastion
+    - id: D
+      label: Managed identities
+  tags:
+  - az104
+  - blob-access-tiers
+  - matching
+- uid: 91E3D2EE-50DB-4FAE-A7EF-C3DD93D9AC74
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Use cool or archive tier for infrequently accessed data when appropriate.
+
+
+    **Proposed solution:** Use Blob access tiers.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
+
+
+    Typical use case: Use cool or archive tier for infrequently accessed data when appropriate.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - blob-access-tiers
+  - solution-evaluation
+- uid: BCF4703C-E61C-4ED5-8440-5C9EF414679B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Blob access tiers?
+
+
+    {{CHOICE}}
+  answer: >-
+    Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
+
+
+    Typical use case: Use cool or archive tier for infrequently accessed data when appropriate.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: SAS tokens grant scoped, time-limited access to storage resources.
+    - id: B
+      label: ______ controls resource access through role assignments at specific scopes.
+    - id: C
+      label: ______ provide billing and access boundaries for Azure resources.
+    - id: D
+      label: ______ balance storage price against retrieval patterns and costs.
+  tags:
+  - az104
+  - blob-access-tiers
+  - single-choice
+- uid: 1B8BE3D4-97D5-453D-9EA8-BA1CC3B7DFE5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Blob lifecycle management is and when you would use it.
+  answer: >-
+    Lifecycle rules automatically transition or delete blobs based on policy.
+
+
+    Typical use case: Move old logs to cooler storage after a defined age.
+  elements: []
+  tags:
+  - az104
+  - blob-lifecycle-management
+  - open-question
+- uid: ED6DB9D6-6FD9-4A89-A9E9-779276E26765
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Move old logs to cooler storage after a defined age.
+
+
+    {{CHOICE}}
+  answer: >-
+    Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
+
+
+    Typical use case: Move old logs to cooler storage after a defined age.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Role assignment scope
+    - id: B
+      label: Blob lifecycle management
+    - id: C
+      label: Cost Management
+    - id: D
+      label: Azure Policy
+  tags:
+  - az104
+  - blob-lifecycle-management
+  - single-choice
+- uid: 365FB1CD-7C70-47B4-9EB3-600762E718B5
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
+
+    - VNet peering: VNet peering connects Azure virtual networks through Microsoft's backbone.
+
+
+    Typical use case: Move old logs to cooler storage after a defined age.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Private DNS zones: ______ help prevent accidental deletion or modification of Azure resources.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: "VNet peering: ______ connects Azure virtual networks through Microsoft's backbone."
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Blob lifecycle management: Azure Resource Manager templates ______ declaratively describe Azure infrastructure.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.'
+    expected: true
+  tags:
+  - az104
+  - blob-lifecycle-management
+  - multiple-choice
+- uid: 806C9035-0673-4CCE-8579-B4A3D3E4763D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Lifecycle rules automatically transition or delete blobs based on policy."
+
+
+    {{CHOICE}}
+  answer: >-
+    Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
+
+
+    Typical use case: Move old logs to cooler storage after a defined age.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure virtual machines
+    - id: B
+      label: Storage firewalls
+    - id: C
+      label: Network security groups
+    - id: D
+      label: Blob lifecycle management
+  tags:
+  - az104
+  - blob-lifecycle-management
+  - drop-down
+- uid: B643A510-E0C2-477B-B545-60EF5707A8DD
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ protects supported workloads using backup policies and recovery points. {{M1}}
+
+    - NSGs filter inbound and outbound network traffic with rules. {{M2}}
+
+    - ______ choices determine how storage data is replicated across facilities or regions. {{M3}}
+  answer: >-
+    - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
+
+    - Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+    - Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
+
+
+    Typical use case: Choose zone or geo redundancy according to recovery objectives.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Backup
+    - id: B
+      label: Network security groups
+    - id: C
+      label: Private DNS zones
+    - id: D
+      label: Storage redundancy
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Backup
+    - id: B
+      label: Network security groups
+    - id: C
+      label: Private DNS zones
+    - id: D
+      label: Storage redundancy
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Backup
+    - id: B
+      label: Network security groups
+    - id: C
+      label: Private DNS zones
+    - id: D
+      label: Storage redundancy
+  tags:
+  - az104
+  - storage-redundancy
+  - matching
+- uid: 193A1F41-205E-4352-9DBF-56A4929A7061
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Choose zone or geo redundancy according to recovery objectives.
+
+
+    **Proposed solution:** Use Storage redundancy.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
+
+
+    Typical use case: Choose zone or geo redundancy according to recovery objectives.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - storage-redundancy
+  - solution-evaluation
+- uid: 2D2E898D-A672-4DF9-9878-0CD7AA8A36B3
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Storage redundancy?
+
+
+    {{CHOICE}}
+  answer: >-
+    Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
+
+
+    Typical use case: Choose zone or geo redundancy according to recovery objectives.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ hosts and resolves DNS zones and records.
+    - id: B
+      label: ______ choices determine how storage data is replicated across facilities or regions.
+    - id: C
+      label: VM sizes determine CPU, memory, networking, and other capabilities.
+    - id: D
+      label: ______ provide namespaces and settings for Azure storage services.
+  tags:
+  - az104
+  - storage-redundancy
+  - single-choice
+- uid: 6961F09E-95EA-4AF6-A686-B6E851FA367C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ choices determine how storage data is replicated across facilities or regions.
+  answer: >-
+    Storage redundancy
+
+
+    Typical use case: Choose zone or geo redundancy according to recovery objectives.
+  elements: []
+  tags:
+  - az104
+  - storage-redundancy
+  - fill-in-the-blank
+- uid: 7F4C0D4F-2473-495B-9795-229C1E59905C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Allow temporary read access to a specific blob.
+
+
+    {{CHOICE}}
+  answer: >-
+    Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
+
+
+    Typical use case: Allow temporary read access to a specific blob.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Shared access signatures
+    - id: B
+      label: Azure subscriptions
+    - id: C
+      label: Blob access tiers
+    - id: D
+      label: Azure Storage accounts
+  tags:
+  - az104
+  - shared-access-signatures
+  - single-choice
+- uid: A4C0B75D-3911-439E-B6A1-19D173A529FB
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
+
+    - Subnets: Subnets partition a virtual network's address space.
+
+
+    Typical use case: Allow temporary read access to a specific blob.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'App Service deployment slots: ______ hosts and resolves DNS zones and records.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Shared access signatures: ______ provides cost analysis and budget capabilities.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: "Subnets: ______ partition a virtual network's address space."
+    expected: true
+  tags:
+  - az104
+  - shared-access-signatures
+  - multiple-choice
+- uid: D1D079FF-7CA1-4BB8-B0E3-7D68F581AF58
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "SAS tokens grant scoped, time-limited access to storage resources."
+
+
+    {{CHOICE}}
+  answer: >-
+    Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
+
+
+    Typical use case: Allow temporary read access to a specific blob.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Tags
+    - id: C
+      label: Blob access tiers
+    - id: D
+      label: Shared access signatures
+  tags:
+  - az104
+  - shared-access-signatures
+  - drop-down
+- uid: A3115C06-C6E2-4A90-943B-1D5DADD0CB7D
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Container Instances: ______ runs containers without managing an orchestrator. {{S1}}
+
+    - Application Gateway: ______ is a layer 7 web traffic load balancer with optional WAF functionality. {{S2}}
+
+    - Shared access signatures: Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+    - Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
+
+    - Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
+
+
+    Typical use case: Allow temporary read access to a specific blob.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - shared-access-signatures
+  - yes-no
+- uid: AF79687A-E02A-4663-8B49-D3D19EC740DF
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Limit storage account traffic to approved networks.
+
+
+    **Proposed solution:** Use Application security groups.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Storage firewalls.
+
+
+    Typical use case: Limit storage account traffic to approved networks.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - storage-firewalls
+  - solution-evaluation
+- uid: 3472ABC4-CEA4-4480-B9C4-AF75BE09DC42
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Storage firewalls?
+
+
+    {{CHOICE}}
+  answer: >-
+    Storage firewalls: Storage network rules restrict access from public networks and allowed sources.
+
+
+    Typical use case: Limit storage account traffic to approved networks.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ supports encrypted network connections between Azure and external networks.
+    - id: B
+      label: ______ provide billing and access boundaries for Azure resources.
+    - id: C
+      label: ______ connects Azure virtual networks through Microsoft's backbone.
+    - id: D
+      label: Storage network rules restrict access from public networks and allowed sources.
+  tags:
+  - az104
+  - storage-firewalls
+  - single-choice
+- uid: 60014C51-DCA6-45CB-AA8D-11DE2088AABF
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Storage network rules restrict access from public networks and allowed sources.
+  answer: >-
+    Storage firewalls
+
+
+    Typical use case: Limit storage account traffic to approved networks.
+  elements: []
+  tags:
+  - az104
+  - storage-firewalls
+  - fill-in-the-blank
+- uid: 25A89063-45C1-432C-933E-AD8F23DA9A46
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Storage firewalls is and when you would use it.
+  answer: >-
+    Storage network rules restrict access from public networks and allowed sources.
+
+
+    Typical use case: Limit storage account traffic to approved networks.
+  elements: []
+  tags:
+  - az104
+  - storage-firewalls
+  - open-question
+- uid: D6190106-3FF3-4DEE-8284-C1229AFFDC4F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Files: Azure Files provides managed cloud file shares using supported protocols.
+
+    - Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+
+    Typical use case: Mount a file share from Azure virtual machines.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Files: ______ provides managed cloud file shares using supported protocols.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Files: ______ resolve names inside associated virtual networks.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Application Gateway: ______ override default routing for selected traffic.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Container Instances: ______ runs containers without managing an orchestrator.'
+    expected: true
+  tags:
+  - az104
+  - azure-files
+  - multiple-choice
+- uid: 7592949D-8642-4316-B26C-4C88B45A012F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provides managed cloud file shares using supported protocols."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Files: Azure Files provides managed cloud file shares using supported protocols.
+
+
+    Typical use case: Mount a file share from Azure virtual machines.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Kubernetes Service
+    - id: B
+      label: Managed identities
+    - id: C
+      label: Cost Management
+    - id: D
+      label: Azure Files
+  tags:
+  - az104
+  - azure-files
+  - drop-down
+- uid: FEAEE677-1D3F-45F3-8D0F-19DA44B5DDAE
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Log Analytics: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S1}}
+
+    - Blob access tiers: ______ choices determine how storage data is replicated across facilities or regions. {{S2}}
+
+    - Azure Files: ______ provides managed cloud file shares using supported protocols. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Log Analytics: Log Analytics queries collected log data in a workspace using KQL.
+
+    - Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
+
+    - Azure Files: Azure Files provides managed cloud file shares using supported protocols.
+
+
+    Typical use case: Mount a file share from Azure virtual machines.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-files
+  - yes-no
+- uid: 168CD03C-FA75-479C-A8C8-394F0EF4246B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ provides managed cloud file shares using supported protocols. {{M1}}
+
+    - ______ simplify bulk access administration. {{M2}}
+
+    - SAS tokens grant scoped, time-limited access to storage resources. {{M3}}
+  answer: >-
+    - Azure Files: Azure Files provides managed cloud file shares using supported protocols.
+
+    - Microsoft Entra groups: Groups simplify bulk access administration.
+
+    - Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
+
+
+    Typical use case: Mount a file share from Azure virtual machines.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Files
+    - id: B
+      label: Microsoft Entra groups
+    - id: C
+      label: Shared access signatures
+    - id: D
+      label: VNet peering
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Files
+    - id: B
+      label: Microsoft Entra groups
+    - id: C
+      label: Shared access signatures
+    - id: D
+      label: VNet peering
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Files
+    - id: B
+      label: Microsoft Entra groups
+    - id: C
+      label: Shared access signatures
+    - id: D
+      label: VNet peering
+  tags:
+  - az104
+  - azure-files
+  - matching
+- uid: D6AE1F1E-3508-487C-BC58-59E328136F40
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure virtual machines?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility.
+
+
+    Typical use case: Deploy a Linux VM requiring custom OS packages.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Azure VMs provide infrastructure compute with guest OS management responsibility.
+    - id: B
+      label: VM ______ manage scalable groups of VMs with common configuration.
+    - id: C
+      label: ______ enables secure remote administration of virtual machines without their public IPs.
+    - id: D
+      label: ______ provide private networking and segmentation for Azure workloads.
+  tags:
+  - az104
+  - azure-virtual-machines
+  - single-choice
+- uid: 2786C9E8-228E-4C1E-8F10-4D6F9319A4C4
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Azure VMs provide infrastructure compute with guest OS management responsibility.
+  answer: >-
+    Azure virtual machines
+
+
+    Typical use case: Deploy a Linux VM requiring custom OS packages.
+  elements: []
+  tags:
+  - az104
+  - azure-virtual-machines
+  - fill-in-the-blank
+- uid: 70820294-25FE-4450-9F2C-970E18C1B0EC
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure virtual machines is and when you would use it.
+  answer: >-
+    Azure VMs provide infrastructure compute with guest OS management responsibility.
+
+
+    Typical use case: Deploy a Linux VM requiring custom OS packages.
+  elements: []
+  tags:
+  - az104
+  - azure-virtual-machines
+  - open-question
+- uid: DD5321B5-372C-4FC5-BFD2-4737A86A2589
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Deploy a Linux VM requiring custom OS packages.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility.
+
+
+    Typical use case: Deploy a Linux VM requiring custom OS packages.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Virtual networks
+    - id: B
+      label: Subnets
+    - id: C
+      label: VNet peering
+    - id: D
+      label: Azure virtual machines
+  tags:
+  - az104
+  - azure-virtual-machines
+  - single-choice
+- uid: 300DA5D4-3791-40FE-B763-1D50BEA037FD
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "VM sizes determine CPU, memory, networking, and other capabilities."
+
+
+    {{CHOICE}}
+  answer: >-
+    VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
+
+
+    Typical use case: Choose a memory-optimized VM for a memory-heavy database.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: VM size selection
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Virtual networks
+  tags:
+  - az104
+  - vm-size-selection
+  - drop-down
+- uid: D88AB434-87A9-4652-8B9C-2D73605EDE87
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure App Service: ______ hosts web apps and APIs as a managed platform. {{S1}}
+
+    - Private DNS zones: ______ resolve names inside associated virtual networks. {{S2}}
+
+    - VM size selection: ______ evaluates resource configuration against organizational rules. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure App Service: Azure App Service hosts web apps and APIs as a managed platform.
+
+    - Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
+
+
+    Typical use case: Choose a memory-optimized VM for a memory-heavy database.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - vm-size-selection
+  - yes-no
+- uid: 7C71999F-BB35-4F00-9D51-414F0CB768E3
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - RBAC scope can be management group, subscription, resource group, or resource. {{M1}}
+
+    - ______ evaluates resource configuration against organizational rules. {{M2}}
+
+    - VM sizes determine CPU, memory, networking, and other capabilities. {{M3}}
+  answer: >-
+    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
+
+    - Azure Policy: Azure Policy evaluates resource configuration against organizational rules.
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
+
+
+    Typical use case: Choose a memory-optimized VM for a memory-heavy database.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: VM size selection
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Azure Policy
+    - id: D
+      label: Private DNS zones
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: VM size selection
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Azure Policy
+    - id: D
+      label: Private DNS zones
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: VM size selection
+    - id: B
+      label: Role assignment scope
+    - id: C
+      label: Azure Policy
+    - id: D
+      label: Private DNS zones
+  tags:
+  - az104
+  - vm-size-selection
+  - matching
+- uid: B116966E-ABC7-4C4C-B38F-F2CEB2B0A580
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Choose a memory-optimized VM for a memory-heavy database.
+
+
+    **Proposed solution:** Use Azure Backup.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: VM size selection.
+
+
+    Typical use case: Choose a memory-optimized VM for a memory-heavy database.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - vm-size-selection
+  - solution-evaluation
+- uid: 44671921-7BCB-4FC9-9535-4FC7E5972235
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ are separate datacenter groups in an Azure region designed for isolation.
+  answer: >-
+    Availability zones
+
+
+    Typical use case: Deploy redundant VMs across zones to reduce datacenter outage risk.
+  elements: []
+  tags:
+  - az104
+  - availability-zones
+  - fill-in-the-blank
+- uid: B3A323D5-4E6E-4207-8F90-9B2AA28A3DE5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Availability zones is and when you would use it.
+  answer: >-
+    Availability zones are separate datacenter groups in an Azure region designed for isolation.
+
+
+    Typical use case: Deploy redundant VMs across zones to reduce datacenter outage risk.
+  elements: []
+  tags:
+  - az104
+  - availability-zones
+  - open-question
+- uid: D94B2788-0071-4426-BB92-979FEF3BCE3B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Deploy redundant VMs across zones to reduce datacenter outage risk.
+
+
+    {{CHOICE}}
+  answer: >-
+    Availability zones: Availability zones are separate datacenter groups in an Azure region designed for isolation.
+
+
+    Typical use case: Deploy redundant VMs across zones to reduce datacenter outage risk.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Management groups
+    - id: B
+      label: Availability zones
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Virtual machine scale sets
+  tags:
+  - az104
+  - availability-zones
+  - single-choice
+- uid: 7F7BB1EF-EFE4-4F67-994B-ABBA5022239E
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Availability zones: Availability zones are separate datacenter groups in an Azure region designed for isolation.
+
+    - Log Analytics: Log Analytics queries collected log data in a workspace using KQL.
+
+
+    Typical use case: Deploy redundant VMs across zones to reduce datacenter outage risk.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Log Analytics: ______ queries collected log data in a workspace using KQL.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Managed identities: Azure Monitor ______ store numeric time-series measurements for monitoring.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Availability zones: ______ provide private networking and segmentation for Azure workloads.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Availability zones: ______ are separate datacenter groups in an Azure region designed for isolation.'
+    expected: true
+  tags:
+  - az104
+  - availability-zones
+  - multiple-choice
+- uid: 93A08E93-248A-402B-8E95-4FB249C245F9
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - App Service deployment slots: A public IP address enables supported Azure resources to communicate over the internet. {{S1}}
+
+    - Virtual machine scale sets: VM ______ manage scalable groups of VMs with common configuration. {{S2}}
+
+    - Alerts: ______ attach metadata to resources for organization and cost analysis. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - App Service deployment slots: Deployment slots support staging and controlled swaps for web apps on eligible plans.
+
+    - Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+    - Alerts: Azure Monitor alerts notify or trigger actions when defined conditions are met.
+
+
+    Typical use case: Automatically scale stateless worker instances with load.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - virtual-machine-scale-sets
+  - yes-no
+- uid: 9890872E-0D3A-4E3A-A159-D679E5ADA398
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ attach metadata to resources for organization and cost analysis. {{M1}}
+
+    - VM ______ manage scalable groups of VMs with common configuration. {{M2}}
+
+    - A public IP address enables supported Azure resources to communicate over the internet. {{M3}}
+  answer: >-
+    - Tags: Tags attach metadata to resources for organization and cost analysis.
+
+    - Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+    - Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.
+
+
+    Typical use case: Automatically scale stateless worker instances with load.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Tags
+    - id: C
+      label: ARM and Bicep
+    - id: D
+      label: Public IP addresses
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Tags
+    - id: C
+      label: ARM and Bicep
+    - id: D
+      label: Public IP addresses
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Virtual machine scale sets
+    - id: B
+      label: Tags
+    - id: C
+      label: ARM and Bicep
+    - id: D
+      label: Public IP addresses
+  tags:
+  - az104
+  - virtual-machine-scale-sets
+  - matching
+- uid: 5D613110-09DB-4F1E-AFFC-398356A0E103
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Automatically scale stateless worker instances with load.
+
+
+    **Proposed solution:** Use Virtual networks.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Virtual machine scale sets.
+
+
+    Typical use case: Automatically scale stateless worker instances with load.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - virtual-machine-scale-sets
+  - solution-evaluation
+- uid: F41C3D15-606E-4AC8-A3B7-5F951F1EFC61
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Virtual machine scale sets?
+
+
+    {{CHOICE}}
+  answer: >-
+    Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+
+    Typical use case: Automatically scale stateless worker instances with load.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure VMs provide infrastructure compute with guest OS management responsibility.
+    - id: B
+      label: VM ______ manage scalable groups of VMs with common configuration.
+    - id: C
+      label: ______ partition a virtual network's address space.
+    - id: D
+      label: ______ provide logical containers for managing resources with a common lifecycle.
+  tags:
+  - az104
+  - virtual-machine-scale-sets
+  - single-choice
+- uid: 7255A65A-2984-4CEC-892E-2E2044A8D9F8
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure App Service is and when you would use it.
+  answer: >-
+    Azure App Service hosts web apps and APIs as a managed platform.
+
+
+    Typical use case: Deploy a web application without managing server patching.
+  elements: []
+  tags:
+  - az104
+  - azure-app-service
+  - open-question
+- uid: FC73B8A0-96C9-47E0-BFE3-D2C4B6DF95FB
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Deploy a web application without managing server patching.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure App Service: Azure App Service hosts web apps and APIs as a managed platform.
+
+
+    Typical use case: Deploy a web application without managing server patching.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: App Service deployment slots
+    - id: B
+      label: Azure Files
+    - id: C
+      label: Log Analytics
+    - id: D
+      label: Azure App Service
+  tags:
+  - az104
+  - azure-app-service
+  - single-choice
+- uid: 73BD628B-E9D5-412A-BBBC-09F37BFB0EE8
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure App Service: Azure App Service hosts web apps and APIs as a managed platform.
+
+    - Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.
+
+
+    Typical use case: Deploy a web application without managing server patching.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure App Service: ______ hosts web apps and APIs as a managed platform.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure App Service: ______ queries collected log data in a workspace using KQL.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'VNet peering: ______ orchestrates replication and disaster recovery for supported workloads.'
+    expected: false
+  tags:
+  - az104
+  - azure-app-service
+  - multiple-choice
+- uid: CD0025A4-721C-4689-A149-48BA460E7733
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ hosts web apps and APIs as a managed platform."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure App Service: Azure App Service hosts web apps and APIs as a managed platform.
+
+
+    Typical use case: Deploy a web application without managing server patching.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Managed identities
+    - id: B
+      label: Azure Kubernetes Service
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Application Gateway
+  tags:
+  - az104
+  - azure-app-service
+  - drop-down
+- uid: 1F98D82A-811F-4561-9682-922C397CCF69
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ choices determine how storage data is replicated across facilities or regions. {{M1}}
+
+    - SAS tokens grant scoped, time-limited access to storage resources. {{M2}}
+
+    - ______ support staging and controlled swaps for web apps on eligible plans. {{M3}}
+  answer: >-
+    - Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
+
+    - Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
+
+    - App Service deployment slots: Deployment slots support staging and controlled swaps for web apps on eligible plans.
+
+
+    Typical use case: Validate a new release in staging before swapping into production.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Shared access signatures
+    - id: B
+      label: App Service deployment slots
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Virtual machine scale sets
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Shared access signatures
+    - id: B
+      label: App Service deployment slots
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Virtual machine scale sets
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Shared access signatures
+    - id: B
+      label: App Service deployment slots
+    - id: C
+      label: Storage redundancy
+    - id: D
+      label: Virtual machine scale sets
+  tags:
+  - az104
+  - app-service-deployment-slots
+  - matching
+- uid: 3CD457E3-1F6D-4DFA-8B0B-918D1C117C79
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Validate a new release in staging before swapping into production.
+
+
+    **Proposed solution:** Use App Service deployment slots.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. App Service deployment slots: Deployment slots support staging and controlled swaps for web apps on eligible plans.
+
+
+    Typical use case: Validate a new release in staging before swapping into production.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - app-service-deployment-slots
+  - solution-evaluation
+- uid: AF9DB70C-ADE8-4384-B7E8-BA4309AAD9EC
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes App Service deployment slots?
+
+
+    {{CHOICE}}
+  answer: >-
+    App Service deployment slots: Deployment slots support staging and controlled swaps for web apps on eligible plans.
+
+
+    Typical use case: Validate a new release in staging before swapping into production.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ hosts web apps and APIs as a managed platform.
+    - id: B
+      label: ______ provide namespaces and settings for Azure storage services.
+    - id: C
+      label: ______ support staging and controlled swaps for web apps on eligible plans.
+    - id: D
+      label: ______ partition a virtual network's address space.
+  tags:
+  - az104
+  - app-service-deployment-slots
+  - single-choice
+- uid: AA74F932-C652-4431-8010-FA32E9CEDAAC
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ support staging and controlled swaps for web apps on eligible plans.
+  answer: >-
+    App Service deployment slots
+
+
+    Typical use case: Validate a new release in staging before swapping into production.
+  elements: []
+  tags:
+  - az104
+  - app-service-deployment-slots
+  - fill-in-the-blank
+- uid: 75F05D5B-593D-4C4A-921B-AAB3B54603A8
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Run a short-lived containerized batch task.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+
+    Typical use case: Run a short-lived containerized batch task.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Entra groups
+    - id: B
+      label: Azure Container Instances
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Azure Policy
+  tags:
+  - az104
+  - azure-container-instances
+  - single-choice
+- uid: A6035B72-C080-4074-847B-2DA8E48B71D6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+    - Availability zones: Availability zones are separate datacenter groups in an Azure region designed for isolation.
+
+
+    Typical use case: Run a short-lived containerized batch task.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Container Instances: Azure VMs provide infrastructure compute with guest OS management responsibility.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Application Gateway: NSGs filter inbound and outbound network traffic with rules.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Container Instances: ______ runs containers without managing an orchestrator.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Availability zones: ______ are separate datacenter groups in an Azure region designed for isolation.'
+    expected: true
+  tags:
+  - az104
+  - azure-container-instances
+  - multiple-choice
+- uid: 5A8AFFA4-1AB8-477D-80A2-7F52D2267829
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ runs containers without managing an orchestrator."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+
+    Typical use case: Run a short-lived containerized batch task.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure DNS
+    - id: B
+      label: VNet peering
+    - id: C
+      label: Azure Container Instances
+    - id: D
+      label: Azure Kubernetes Service
+  tags:
+  - az104
+  - azure-container-instances
+  - drop-down
+- uid: BECC76B9-EAD0-4C1F-B355-3BD24FFED04E
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Container Instances: ______ are separate datacenter groups in an Azure region designed for isolation. {{S1}}
+
+    - VPN Gateway: ______ supports encrypted network connections between Azure and external networks. {{S2}}
+
+    - Tags: ______ attach metadata to resources for organization and cost analysis. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
+
+    - VPN Gateway: VPN Gateway supports encrypted network connections between Azure and external networks.
+
+    - Tags: Tags attach metadata to resources for organization and cost analysis.
+
+
+    Typical use case: Run a short-lived containerized batch task.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-container-instances
+  - yes-no
+- uid: E8EF03ED-542D-4382-8946-DCB3E2CB9A3D
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Run a multi-service container platform requiring Kubernetes scheduling.
+
+
+    **Proposed solution:** Use Managed identities.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure Kubernetes Service.
+
+
+    Typical use case: Run a multi-service container platform requiring Kubernetes scheduling.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-kubernetes-service
+  - solution-evaluation
+- uid: 89D193EC-A21C-44E7-9C18-AB14C7DBC7F5
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Kubernetes Service?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Kubernetes Service: AKS provides managed Kubernetes control-plane functionality for container orchestration.
+
+
+    Typical use case: Run a multi-service container platform requiring Kubernetes scheduling.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ hosts web apps and APIs as a managed platform.
+    - id: B
+      label: AKS provides managed Kubernetes control-plane functionality for container orchestration.
+    - id: C
+      label: ______ let Azure resources authenticate to supported services without application-managed secrets.
+    - id: D
+      label: ______ provides cost analysis and budget capabilities.
+  tags:
+  - az104
+  - azure-kubernetes-service
+  - single-choice
+- uid: AE34FABD-3082-4485-9B82-4D16201EE6B7
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    AKS provides managed Kubernetes control-plane functionality for container orchestration.
+  answer: >-
+    Azure Kubernetes Service
+
+
+    Typical use case: Run a multi-service container platform requiring Kubernetes scheduling.
+  elements: []
+  tags:
+  - az104
+  - azure-kubernetes-service
+  - fill-in-the-blank
+- uid: 0E935C3B-26BE-4787-917B-74A6FF65F4CE
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Kubernetes Service is and when you would use it.
+  answer: >-
+    AKS provides managed Kubernetes control-plane functionality for container orchestration.
+
+
+    Typical use case: Run a multi-service container platform requiring Kubernetes scheduling.
+  elements: []
+  tags:
+  - az104
+  - azure-kubernetes-service
+  - open-question
+- uid: 0220E9C5-3728-4180-893C-BC18D763BEF8
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
+
+    - Resource locks: Resource locks help prevent accidental deletion or modification of Azure resources.
+
+
+    Typical use case: Schedule VM backups and test restoration.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Backup: ______ protects supported workloads using backup policies and recovery points.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Resource locks: ______ help prevent accidental deletion or modification of Azure resources.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Backup: VM sizes determine CPU, memory, networking, and other capabilities.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure virtual machines: ______ override default routing for selected traffic.'
+    expected: false
+  tags:
+  - az104
+  - azure-backup
+  - multiple-choice
+- uid: 20FF8DFD-920B-49A9-92C3-FD07FA2F835D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ protects supported workloads using backup policies and recovery points."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
+
+
+    Typical use case: Schedule VM backups and test restoration.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Azure DNS
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: Public IP addresses
+  tags:
+  - az104
+  - azure-backup
+  - drop-down
+- uid: 7ABA64DB-D7DC-40C1-908B-5840EA6320AA
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Backup: ______ protects supported workloads using backup policies and recovery points. {{S1}}
+
+    - VM size selection: ______ enables secure remote administration of virtual machines without their public IPs. {{S2}}
+
+    - Azure Load Balancer: ______ distributes TCP and UDP traffic at layer 4. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
+
+    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
+
+    - Azure Load Balancer: Azure Load Balancer distributes TCP and UDP traffic at layer 4.
+
+
+    Typical use case: Schedule VM backups and test restoration.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - azure-backup
+  - yes-no
+- uid: 20AAD128-B8F0-4F20-B9BD-E55D5A0F5D67
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - NSGs filter inbound and outbound network traffic with rules. {{M1}}
+
+    - ______ protects supported workloads using backup policies and recovery points. {{M2}}
+
+    - VM ______ manage scalable groups of VMs with common configuration. {{M3}}
+  answer: >-
+    - Network security groups: NSGs filter inbound and outbound network traffic with rules.
+
+    - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
+
+    - Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+
+    Typical use case: Schedule VM backups and test restoration.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Network security groups
+    - id: B
+      label: Virtual machine scale sets
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: ARM and Bicep
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Network security groups
+    - id: B
+      label: Virtual machine scale sets
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: ARM and Bicep
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Network security groups
+    - id: B
+      label: Virtual machine scale sets
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: ARM and Bicep
+  tags:
+  - az104
+  - azure-backup
+  - matching
+- uid: F06742C9-BAAA-4336-8BB0-3648B4D64A73
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Site Recovery?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Site Recovery: Azure Site Recovery orchestrates replication and disaster recovery for supported workloads.
+
+
+    Typical use case: Fail over replicated VMs to a recovery location after an outage.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ orchestrates replication and disaster recovery for supported workloads.
+    - id: B
+      label: ______ provide private networking and segmentation for Azure workloads.
+    - id: C
+      label: ______ protects supported workloads using backup policies and recovery points.
+    - id: D
+      label: ______ let Azure resources authenticate to supported services without application-managed secrets.
+  tags:
+  - az104
+  - azure-site-recovery
+  - single-choice
+- uid: A7D12D94-3C76-46A9-B716-1F94591A63B4
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ orchestrates replication and disaster recovery for supported workloads.
+  answer: >-
+    Azure Site Recovery
+
+
+    Typical use case: Fail over replicated VMs to a recovery location after an outage.
+  elements: []
+  tags:
+  - az104
+  - azure-site-recovery
+  - fill-in-the-blank
+- uid: 07AEC37B-D79B-4248-B251-7ADE14BBFEF5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Site Recovery is and when you would use it.
+  answer: >-
+    Azure Site Recovery orchestrates replication and disaster recovery for supported workloads.
+
+
+    Typical use case: Fail over replicated VMs to a recovery location after an outage.
+  elements: []
+  tags:
+  - az104
+  - azure-site-recovery
+  - open-question
+- uid: 6B4AE382-87FA-455E-ADFC-427623F91D8A
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Fail over replicated VMs to a recovery location after an outage.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Site Recovery: Azure Site Recovery orchestrates replication and disaster recovery for supported workloads.
+
+
+    Typical use case: Fail over replicated VMs to a recovery location after an outage.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Private endpoints
+    - id: C
+      label: Public IP addresses
+    - id: D
+      label: Azure Backup
+  tags:
+  - az104
+  - azure-site-recovery
+  - single-choice
+- uid: D3B92FA2-1F02-4D58-B15E-F6F4BD09DF2E
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Azure Resource Manager templates ______ declaratively describe Azure infrastructure."
+
+
+    {{CHOICE}}
+  answer: >-
+    ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
+
+
+    Typical use case: Repeatably deploy a network and VMs through infrastructure as code.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Role assignment scope
+    - id: B
+      label: ARM and Bicep
+    - id: C
+      label: Azure RBAC
+    - id: D
+      label: Azure Policy
+  tags:
+  - az104
+  - arm-and-bicep
+  - drop-down
+- uid: CFAEB423-C092-473F-8D13-A64CEB1181F4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - ExpressRoute: ______ queries collected log data in a workspace using KQL. {{S1}}
+
+    - ARM and Bicep: Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{S2}}
+
+    - Virtual machine scale sets: ______ support staging and controlled swaps for web apps on eligible plans. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - ExpressRoute: ExpressRoute provides private connectivity between on-premises environments and Microsoft cloud services.
+
+    - ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
+
+    - Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
+
+
+    Typical use case: Repeatably deploy a network and VMs through infrastructure as code.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - arm-and-bicep
+  - yes-no
+- uid: 5AA75ED8-0AC4-4A6D-A47A-78B07E5E9BFF
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{M1}}
+
+    - ______ let Azure resources authenticate to supported services without application-managed secrets. {{M2}}
+
+    - ______ provide private networking and segmentation for Azure workloads. {{M3}}
+  answer: >-
+    - ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
+
+    - Managed identities: Managed identities let Azure resources authenticate to supported services without application-managed secrets.
+
+    - Virtual networks: Azure virtual networks provide private networking and segmentation for Azure workloads.
+
+
+    Typical use case: Repeatably deploy a network and VMs through infrastructure as code.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Virtual networks
+    - id: B
+      label: Managed identities
+    - id: C
+      label: ARM and Bicep
+    - id: D
+      label: Storage firewalls
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Virtual networks
+    - id: B
+      label: Managed identities
+    - id: C
+      label: ARM and Bicep
+    - id: D
+      label: Storage firewalls
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Virtual networks
+    - id: B
+      label: Managed identities
+    - id: C
+      label: ARM and Bicep
+    - id: D
+      label: Storage firewalls
+  tags:
+  - az104
+  - arm-and-bicep
+  - matching
+- uid: 685383A9-1E6B-4939-8D4F-F3DCFDC221CB
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Repeatably deploy a network and VMs through infrastructure as code.
+
+
+    **Proposed solution:** Use Resource groups.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: ARM and Bicep.
+
+
+    Typical use case: Repeatably deploy a network and VMs through infrastructure as code.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az104
+  - arm-and-bicep
+  - solution-evaluation

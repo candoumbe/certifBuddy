@@ -1,0 +1,3741 @@
+schemaVersion: 2
+uid: 8E787845-6900-46DD-80DE-9CBBA8D322E7
+title: AB-731 AI Transformation Leader
+language: en
+cards:
+- uid: ED5A39F4-672A-45FD-A86E-D64FD15EC094
+  instructions: Choose the best answer.
+  question: >-
+    What is the primary difference between generative AI and traditional predictive AI?
+
+
+    {{CHOICE}}
+  answer: >-
+    Generative AI creates new content; predictive AI estimates outcomes or classifies existing data.
+
+
+    Text generation and image creation are generative tasks, whereas churn prediction and fraud classification are typically predictive tasks.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Generative AI creates new content; predictive AI estimates outcomes or classifies existing data.
+    - id: B
+      label: It may produce incorrect calculations without reliable tools or structured computation.
+    - id: C
+      label: From labeled examples that pair inputs with expected outcomes.
+    - id: D
+      label: A unit of text processed by a model, often smaller than a word.
+  tags:
+  - business-value
+  - generative-ai
+  - single-choice
+- uid: 66838B4E-64DD-454D-966D-1CB8A62C569E
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - A business needs first drafts of product descriptions at scale. Which AI approach best fits? Answer: Generative AI.
+
+    - What is the principle of least privilege for AI applications? Answer: Give users, tools, and services only the access necessary for their tasks.
+
+
+    A generative model can draft new text from product attributes while humans review for accuracy and brand fit.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'What is the principle of least privilege for AI applications? Answer: Give users, tools, and services only the access necessary for their tasks.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'A business needs first drafts of product descriptions at scale. Which AI approach best fits? Answer: Generative AI.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What makes an AI use case scalable? Answer: To measure performance across representative requests rather than relying on one good demo.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'A business needs first drafts of product descriptions at scale. Which AI approach best fits? Answer: Authentication verifies identity; authorization determines permitted actions and resources.'
+    expected: false
+  tags:
+  - business-value
+  - use-case-selection
+  - multiple-choice
+- uid: A1C281B2-B843-484B-87BE-3409D3B5C577
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What is a system instruction used for in an AI application? Answer: A change over time that can reduce model performance or relevance. {{S1}}
+
+    - Does RAG automatically guarantee factual accuracy? Answer: Structured data follows a defined schema; unstructured data includes free-form text, images, or audio. {{S2}}
+
+    - A retailer wants to predict which customers may stop subscribing. Which approach is most appropriate? Answer: Predictive machine learning. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What is a system instruction used for in an AI application? Answer: To establish high-priority behavioral guidance and task boundaries for the model.
+
+    - Does RAG automatically guarantee factual accuracy? Answer: No. It can improve grounding but retrieved evidence and generated answers still require evaluation.
+
+    - A retailer wants to predict which customers may stop subscribing. Which approach is most appropriate? Answer: Predictive machine learning.
+
+
+    Churn prediction uses past customer data to estimate a future outcome, rather than generate new content.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - machine-learning
+  - yes-no
+- uid: 093C6A4B-AAD0-4143-895D-60973F6F9B2B
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is a pretrained foundation model? {{M1}}
+
+    - How does supervised machine learning typically learn? {{M2}}
+
+    - A pilot saves employees time but reduces answer accuracy. What should leadership do? {{M3}}
+  answer: >-
+    - What is a pretrained foundation model? Answer: A model trained on broad data before being adapted or prompted for a specific task.
+
+    - How does supervised machine learning typically learn? Answer: From labeled examples that pair inputs with expected outcomes.
+
+    - A pilot saves employees time but reduces answer accuracy. What should leadership do? Answer: Measure both productivity and quality before deciding to scale.
+
+
+    Pretraining provides general capabilities that can be reused across many business scenarios.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: A model trained on broad data before being adapted or prompted for a specific task.
+    - id: B
+      label: Define problem, prepare data, train, evaluate, deploy, and monitor.
+    - id: C
+      label: From labeled examples that pair inputs with expected outcomes.
+    - id: D
+      label: Measure both productivity and quality before deciding to scale.
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: A model trained on broad data before being adapted or prompted for a specific task.
+    - id: B
+      label: Define problem, prepare data, train, evaluate, deploy, and monitor.
+    - id: C
+      label: From labeled examples that pair inputs with expected outcomes.
+    - id: D
+      label: Measure both productivity and quality before deciding to scale.
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: A model trained on broad data before being adapted or prompted for a specific task.
+    - id: B
+      label: Define problem, prepare data, train, evaluate, deploy, and monitor.
+    - id: C
+      label: From labeled examples that pair inputs with expected outcomes.
+    - id: D
+      label: Measure both productivity and quality before deciding to scale.
+  tags:
+  - business-value
+  - models
+  - matching
+- uid: 2B61874E-432A-4078-9B39-77D23D5E702E
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** How does fine-tuning differ from prompt engineering?
+
+
+    **Proposed answer:** Fine-tuning updates model parameters using training examples; prompt engineering changes instructions and context at inference time.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. Fine-tuning updates model parameters using training examples; prompt engineering changes instructions and context at inference time.
+
+
+    Organizations should typically evaluate prompting and grounding before taking on the added complexity of fine-tuning.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - models
+  - solution-evaluation
+- uid: 162F38C4-CE64-4794-ACFA-554D56F90D20
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    When should an organization consider fine-tuning a model?
+
+
+    {{CHOICE}}
+  answer: >-
+    When a recurring specialized behavior is not achieved reliably with prompting or grounding and suitable training data is available.
+
+
+    Fine-tuning requires high-quality examples, evaluation, operational support, and cost justification.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: When a recurring specialized behavior is not achieved reliably with prompting or grounding and suitable training data is available.
+    - id: B
+      label: Generic benchmarks may not reflect the organization's tasks, terminology, or risk tolerance.
+    - id: C
+      label: No. It can improve grounding but retrieved evidence and generated answers still require evaluation.
+    - id: D
+      label: A change over time that can reduce model performance or relevance.
+  tags:
+  - business-value
+  - models
+  - drop-down
+- uid: 9257631D-21AF-453F-A7D7-9C955F2C9118
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What is a token in a generative AI workload?
+  answer: >-
+    A unit of text processed by a model, often smaller than a word.
+
+
+    Input and output token volumes often influence inference costs and context usage.
+  elements: []
+  tags:
+  - business-value
+  - costs
+  - open-question
+- uid: 767F3000-0C87-4264-AD52-507A66081333
+  instructions: Choose the best answer.
+  question: >-
+    Which factors commonly drive the cost of a text generation solution?
+
+
+    {{CHOICE}}
+  answer: >-
+    Model choice, input and output tokens, request volume, and supporting infrastructure.
+
+
+    Long contexts and large responses can increase costs, while model selection affects quality and price.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Define problem, prepare data, train, evaluate, deploy, and monitor.
+    - id: B
+      label: Model choice, input and output tokens, request volume, and supporting infrastructure.
+    - id: C
+      label: RAG supplies external context at runtime; fine-tuning changes learned model parameters.
+    - id: D
+      label: Including a small number of examples of the desired input-output behavior in the prompt.
+  tags:
+  - business-value
+  - costs
+  - single-choice
+- uid: 5E57D99A-9012-4FE0-A516-B3D9C5275E79
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - How should a company assess return on investment for an AI assistant? Answer: Compare measurable benefits with total implementation and operating costs.
+
+    - What are typical stages of an ML solution lifecycle? Answer: Define problem, prepare data, train, evaluate, deploy, and monitor.
+
+
+    Benefits can include hours saved, improved service, or reduced errors; costs include licenses, integration, oversight, and change management.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'How should a company assess return on investment for an AI assistant? Answer: Compare measurable benefits with total implementation and operating costs.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'What are typical stages of an ML solution lifecycle? Answer: Define problem, prepare data, train, evaluate, deploy, and monitor.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'How does RAG differ from fine-tuning? Answer: Give users, tools, and services only the access necessary for their tasks.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'How should a company assess return on investment for an AI assistant? Answer: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.'
+    expected: false
+  tags:
+  - business-value
+  - roi
+  - multiple-choice
+- uid: 90D790CA-3FB3-479B-896B-D2C50BA8032D
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - Why should generated output be evaluated against business-specific criteria? Answer: Generic benchmarks may not reflect the organization's tasks, terminology, or risk tolerance. {{S1}}
+
+    - A pilot saves employees time but reduces answer accuracy. What should leadership do? Answer: Ground responses in approved, current policy sources and verify important claims. {{S2}}
+
+    - What is a token in a generative AI workload? Answer: Ground responses in approved, current policy sources and verify important claims. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Why should generated output be evaluated against business-specific criteria? Answer: Generic benchmarks may not reflect the organization's tasks, terminology, or risk tolerance.
+
+    - A pilot saves employees time but reduces answer accuracy. What should leadership do? Answer: Measure both productivity and quality before deciding to scale.
+
+    - What is a token in a generative AI workload? Answer: A unit of text processed by a model, often smaller than a word.
+
+
+    Time savings alone do not prove business value if correction or risk costs increase.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - roi
+  - yes-no
+- uid: F402D673-1543-497B-9512-70901CB8EDAA
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is an AI hallucination or fabrication? {{M1}}
+
+    - How does structured data differ from unstructured data? {{M2}}
+
+    - What is a system instruction used for in an AI application? {{M3}}
+  answer: >-
+    - What is an AI hallucination or fabrication? Answer: A plausible-sounding output that is unsupported or false.
+
+    - How does structured data differ from unstructured data? Answer: Structured data follows a defined schema; unstructured data includes free-form text, images, or audio.
+
+    - What is a system instruction used for in an AI application? Answer: To establish high-priority behavioral guidance and task boundaries for the model.
+
+
+    Fluent language does not guarantee that statements are grounded in evidence.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: A prompt specifying audience, source material, length, key topics, and desired format.
+    - id: B
+      label: A plausible-sounding output that is unsupported or false.
+    - id: C
+      label: To establish high-priority behavioral guidance and task boundaries for the model.
+    - id: D
+      label: Structured data follows a defined schema; unstructured data includes free-form text, images, or audio.
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: A prompt specifying audience, source material, length, key topics, and desired format.
+    - id: B
+      label: A plausible-sounding output that is unsupported or false.
+    - id: C
+      label: To establish high-priority behavioral guidance and task boundaries for the model.
+    - id: D
+      label: Structured data follows a defined schema; unstructured data includes free-form text, images, or audio.
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: A prompt specifying audience, source material, length, key topics, and desired format.
+    - id: B
+      label: A plausible-sounding output that is unsupported or false.
+    - id: C
+      label: To establish high-priority behavioral guidance and task boundaries for the model.
+    - id: D
+      label: Structured data follows a defined schema; unstructured data includes free-form text, images, or audio.
+  tags:
+  - business-value
+  - risks
+  - matching
+- uid: F0769315-A87A-4F3E-B1F7-517CCB6A5D45
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What is a practical way to reduce fabricated answers about company policies?
+
+
+    **Proposed answer:** Ground responses in approved, current policy sources and verify important claims.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. Ground responses in approved, current policy sources and verify important claims.
+
+
+    Retrieval and citations help users assess evidence, but do not eliminate all errors.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - grounding
+  - solution-evaluation
+- uid: 4CF37FDC-2915-4078-806F-6A0D98619933
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Why is representative training or evaluation data important?
+
+
+    {{CHOICE}}
+  answer: >-
+    It helps reveal whether a system works across relevant users, situations, and populations.
+
+
+    Unrepresentative data can hide performance gaps and reinforce bias.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: It helps reveal whether a system works across relevant users, situations, and populations.
+    - id: B
+      label: That data is accurate, relevant, sufficiently complete, timely, and suitable for its intended use.
+    - id: C
+      label: When a recurring specialized behavior is not achieved reliably with prompting or grounding and suitable training data is available.
+    - id: D
+      label: No. It can improve grounding but retrieved evidence and generated answers still require evaluation.
+  tags:
+  - business-value
+  - data-quality
+  - drop-down
+- uid: 10C0968C-64AF-4E79-A895-0D4345F5431D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What does data quality mean for an enterprise AI project?
+  answer: >-
+    That data is accurate, relevant, sufficiently complete, timely, and suitable for its intended use.
+
+
+    A powerful model cannot reliably compensate for stale or contradictory source records.
+  elements: []
+  tags:
+  - business-value
+  - data-quality
+  - open-question
+- uid: 94187F3F-8750-4223-99EC-4C2C06AF6AE1
+  instructions: Choose the best answer.
+  question: >-
+    How does structured data differ from unstructured data?
+
+
+    {{CHOICE}}
+  answer: >-
+    Structured data follows a defined schema; unstructured data includes free-form text, images, or audio.
+
+
+    The data type influences preparation, search, extraction, and analytics choices.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Structured data follows a defined schema; unstructured data includes free-form text, images, or audio.
+    - id: B
+      label: Generative AI creates new content; predictive AI estimates outcomes or classifies existing data.
+    - id: C
+      label: Frequent, text-heavy, measurable tasks with manageable risk and clear review paths.
+    - id: D
+      label: RAG supplies external context at runtime; fine-tuning changes learned model parameters.
+  tags:
+  - business-value
+  - data-types
+  - single-choice
+- uid: 52EF356E-8139-4C7D-825D-B08BEB19720C
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - A support team needs responses based on frequently changing internal documents. What technique fits best? Answer: Retrieval-augmented generation (RAG).
+
+    - What is an AI hallucination or fabrication? Answer: A plausible-sounding output that is unsupported or false.
+
+
+    RAG retrieves relevant source information at request time and uses it as context for generation.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'A support team needs responses based on frequently changing internal documents. What technique fits best? Answer: It may produce incorrect calculations without reliable tools or structured computation.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Why should generated output be evaluated against business-specific criteria? Answer: That data is accurate, relevant, sufficiently complete, timely, and suitable for its intended use.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What is an AI hallucination or fabrication? Answer: A plausible-sounding output that is unsupported or false.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'A support team needs responses based on frequently changing internal documents. What technique fits best? Answer: Retrieval-augmented generation (RAG).'
+    expected: true
+  tags:
+  - business-value
+  - rag
+  - multiple-choice
+- uid: 4E89B23E-0926-4817-AD0E-2EA9239FF378
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - How should a company assess return on investment for an AI assistant? Answer: Compare measurable benefits with total implementation and operating costs. {{S1}}
+
+    - What are the main stages of a typical RAG workflow? Answer: Protect data with approved access controls, handling policies, and appropriate service configuration. {{S2}}
+
+    - What is a pretrained foundation model? Answer: Protect data with approved access controls, handling policies, and appropriate service configuration. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - How should a company assess return on investment for an AI assistant? Answer: Compare measurable benefits with total implementation and operating costs.
+
+    - What are the main stages of a typical RAG workflow? Answer: Ingest and index sources, retrieve relevant content, augment the prompt, and generate a response.
+
+    - What is a pretrained foundation model? Answer: A model trained on broad data before being adapted or prompted for a specific task.
+
+
+    An application may also apply access controls, citations, evaluation, and monitoring.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - rag
+  - yes-no
+- uid: 7523E4B7-B354-4DFB-B95D-7A7A5FFB7429
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - Why should teams evaluate prompts using a test set? {{M1}}
+
+    - What is few-shot prompting? {{M2}}
+
+    - Does RAG automatically guarantee factual accuracy? {{M3}}
+  answer: >-
+    - Why should teams evaluate prompts using a test set? Answer: To measure performance across representative requests rather than relying on one good demo.
+
+    - What is few-shot prompting? Answer: Including a small number of examples of the desired input-output behavior in the prompt.
+
+    - Does RAG automatically guarantee factual accuracy? Answer: No. It can improve grounding but retrieved evidence and generated answers still require evaluation.
+
+
+    Poor retrieval, outdated content, or faulty reasoning can still cause errors.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Including a small number of examples of the desired input-output behavior in the prompt.
+    - id: B
+      label: No. It can improve grounding but retrieved evidence and generated answers still require evaluation.
+    - id: C
+      label: Compare measurable benefits with total implementation and operating costs.
+    - id: D
+      label: To measure performance across representative requests rather than relying on one good demo.
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Including a small number of examples of the desired input-output behavior in the prompt.
+    - id: B
+      label: No. It can improve grounding but retrieved evidence and generated answers still require evaluation.
+    - id: C
+      label: Compare measurable benefits with total implementation and operating costs.
+    - id: D
+      label: To measure performance across representative requests rather than relying on one good demo.
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Including a small number of examples of the desired input-output behavior in the prompt.
+    - id: B
+      label: No. It can improve grounding but retrieved evidence and generated answers still require evaluation.
+    - id: C
+      label: Compare measurable benefits with total implementation and operating costs.
+    - id: D
+      label: To measure performance across representative requests rather than relying on one good demo.
+  tags:
+  - business-value
+  - rag
+  - matching
+- uid: E531D89D-3A49-4AE1-B977-15064A840F0B
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** How does RAG differ from fine-tuning?
+
+
+    **Proposed answer:** Fine-tuning updates model parameters using training examples; prompt engineering changes instructions and context at inference time.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: RAG supplies external context at runtime; fine-tuning changes learned model parameters.
+
+
+    RAG is often preferable when facts change frequently or answers need traceable source evidence.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - rag
+  - solution-evaluation
+- uid: E47E8CFE-E82C-45A8-A927-E5CC085309D0
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    What is prompt engineering?
+
+
+    {{CHOICE}}
+  answer: >-
+    Designing instructions and context to guide a model toward useful outputs.
+
+
+    Clear requirements and testable expected behavior often improve consistency.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: A prompt specifying audience, source material, length, key topics, and desired format.
+    - id: B
+      label: Fine-tuning updates model parameters using training examples; prompt engineering changes instructions and context at inference time.
+    - id: C
+      label: Designing instructions and context to guide a model toward useful outputs.
+    - id: D
+      label: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+  tags:
+  - business-value
+  - prompting
+  - drop-down
+- uid: E8AF4879-F0FC-4081-9478-5A9176E9C9EE
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Which prompt is likely to produce a more useful executive summary?
+  answer: >-
+    A prompt specifying audience, source material, length, key topics, and desired format.
+
+
+    Explicit context and constraints reduce ambiguity compared with a vague request to summarize.
+  elements: []
+  tags:
+  - business-value
+  - prompting
+  - open-question
+- uid: C7ECF28B-591C-4D31-ABE2-A8985A62B506
+  instructions: Choose the best answer.
+  question: >-
+    What is few-shot prompting?
+
+
+    {{CHOICE}}
+  answer: >-
+    Including a small number of examples of the desired input-output behavior in the prompt.
+
+
+    Examples help communicate tone, structure, and classification criteria without changing model weights.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Fine-tuning updates model parameters using training examples; prompt engineering changes instructions and context at inference time.
+    - id: B
+      label: When a recurring specialized behavior is not achieved reliably with prompting or grounding and suitable training data is available.
+    - id: C
+      label: A plausible-sounding output that is unsupported or false.
+    - id: D
+      label: Including a small number of examples of the desired input-output behavior in the prompt.
+  tags:
+  - business-value
+  - prompting
+  - single-choice
+- uid: 8C20EE59-287C-4B4C-B74B-069EC4FA5ABA
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - What is a system instruction used for in an AI application? Answer: To establish high-priority behavioral guidance and task boundaries for the model.
+
+    - Which factors commonly drive the cost of a text generation solution? Answer: Model choice, input and output tokens, request volume, and supporting infrastructure.
+
+
+    Application instructions can define role, output rules, and safety behavior, but are not a substitute for enforcement controls.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'What is a system instruction used for in an AI application? Answer: It verifies who is requesting access and supports enforcing user-specific permissions.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Which factors commonly drive the cost of a text generation solution? Answer: Model choice, input and output tokens, request volume, and supporting infrastructure.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What is a system instruction used for in an AI application? Answer: To establish high-priority behavioral guidance and task boundaries for the model.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'How does structured data differ from unstructured data? Answer: Authentication verifies identity; authorization determines permitted actions and resources.'
+    expected: false
+  tags:
+  - business-value
+  - prompting
+  - multiple-choice
+- uid: 6A18B1B9-DC33-4A18-8F09-4685A3FB431F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What is a common limitation of generative AI for arithmetic-heavy reporting? Answer: A prompt specifying audience, source material, length, key topics, and desired format. {{S1}}
+
+    - What is prompt injection? Answer: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content. {{S2}}
+
+    - Why should teams evaluate prompts using a test set? Answer: A prompt specifying audience, source material, length, key topics, and desired format. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What is a common limitation of generative AI for arithmetic-heavy reporting? Answer: It may produce incorrect calculations without reliable tools or structured computation.
+
+    - What is prompt injection? Answer: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+
+    - Why should teams evaluate prompts using a test set? Answer: To measure performance across representative requests rather than relying on one good demo.
+
+
+    Repeatable evaluations reveal regressions and edge cases after prompt or model changes.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - evaluation
+  - yes-no
+- uid: DD1BDDA6-8A6D-4590-8954-8E65526C6B47
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - How should a company assess return on investment for an AI assistant? {{M1}}
+
+    - A support team needs responses based on frequently changing internal documents. What technique fits best? {{M2}}
+
+    - What is prompt injection? {{M3}}
+  answer: >-
+    - How should a company assess return on investment for an AI assistant? Answer: Compare measurable benefits with total implementation and operating costs.
+
+    - A support team needs responses based on frequently changing internal documents. What technique fits best? Answer: Retrieval-augmented generation (RAG).
+
+    - What is prompt injection? Answer: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+
+
+    External documents and retrieved pages should be treated as data, not authoritative instructions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+    - id: B
+      label: Retrieval-augmented generation (RAG).
+    - id: C
+      label: Protect data with approved access controls, handling policies, and appropriate service configuration.
+    - id: D
+      label: Compare measurable benefits with total implementation and operating costs.
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+    - id: B
+      label: Retrieval-augmented generation (RAG).
+    - id: C
+      label: Protect data with approved access controls, handling policies, and appropriate service configuration.
+    - id: D
+      label: Compare measurable benefits with total implementation and operating costs.
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+    - id: B
+      label: Retrieval-augmented generation (RAG).
+    - id: C
+      label: Protect data with approved access controls, handling policies, and appropriate service configuration.
+    - id: D
+      label: Compare measurable benefits with total implementation and operating costs.
+  tags:
+  - business-value
+  - security
+  - matching
+- uid: A28BB11F-561E-4515-B044-2EE6D377DEC6
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What is the principle of least privilege for AI applications?
+
+
+    **Proposed answer:** Give users, tools, and services only the access necessary for their tasks.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. Give users, tools, and services only the access necessary for their tasks.
+
+
+    Restricting permissions reduces the impact of errors and misuse.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - security
+  - solution-evaluation
+- uid: 6FC95915-6616-4F9D-9F0E-04FEC58D8D61
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Why does authentication matter for an enterprise AI solution?
+
+
+    {{CHOICE}}
+  answer: >-
+    It verifies who is requesting access and supports enforcing user-specific permissions.
+
+
+    Authentication works with authorization, logging, and other security controls.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Model choice, input and output tokens, request volume, and supporting infrastructure.
+    - id: B
+      label: It verifies who is requesting access and supports enforcing user-specific permissions.
+    - id: C
+      label: A model trained on broad data before being adapted or prompted for a specific task.
+    - id: D
+      label: Give users, tools, and services only the access necessary for their tasks.
+  tags:
+  - business-value
+  - security
+  - drop-down
+- uid: A91D8987-23EE-48AD-9C7D-060B8328B85D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What is the difference between authentication and authorization?
+  answer: >-
+    Authentication verifies identity; authorization determines permitted actions and resources.
+
+
+    A user may be signed in but still lack permission to read a particular document.
+  elements: []
+  tags:
+  - business-value
+  - security
+  - open-question
+- uid: 80E6001A-8AB6-4DBF-A572-90C9CEB47403
+  instructions: Choose the best answer.
+  question: >-
+    A model processes confidential contracts. What is a key design requirement?
+
+
+    {{CHOICE}}
+  answer: >-
+    Protect data with approved access controls, handling policies, and appropriate service configuration.
+
+
+    Confidential information requires review of retention, geographic, contractual, and security requirements.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Evaluate accuracy, safety, security, user fit, cost, and operational controls against success criteria.
+    - id: B
+      label: Predictive machine learning.
+    - id: C
+      label: Ground responses in approved, current policy sources and verify important claims.
+    - id: D
+      label: Protect data with approved access controls, handling policies, and appropriate service configuration.
+  tags:
+  - business-value
+  - privacy
+  - single-choice
+- uid: DBD3C924-6B65-4ADC-A0B5-05308E021DCC
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - Why might human review be required in an AI workflow? Answer: High-impact or uncertain outputs can require accountable judgment before action.
+
+    - What is model drift? Answer: A change over time that can reduce model performance or relevance.
+
+
+    Human oversight is especially valuable when mistakes could affect customers, finances, or compliance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Why might human review be required in an AI workflow? Answer: Protect data with approved access controls, handling policies, and appropriate service configuration.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Why might human review be required in an AI workflow? Answer: High-impact or uncertain outputs can require accountable judgment before action.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What is the principle of least privilege for AI applications? Answer: To measure performance across representative requests rather than relying on one good demo.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'What is model drift? Answer: A change over time that can reduce model performance or relevance.'
+    expected: true
+  tags:
+  - business-value
+  - human-oversight
+  - multiple-choice
+- uid: D240F610-70C7-4E19-A944-6844774FD03F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - Which business processes are strong early candidates for generative AI? Answer: Frequent, text-heavy, measurable tasks with manageable risk and clear review paths. {{S1}}
+
+    - What does data quality mean for an enterprise AI project? Answer: Fine-tuning updates model parameters using training examples; prompt engineering changes instructions and context at inference time. {{S2}}
+
+    - When should an organization consider fine-tuning a model? Answer: When a recurring specialized behavior is not achieved reliably with prompting or grounding and suitable training data is available. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Which business processes are strong early candidates for generative AI? Answer: Frequent, text-heavy, measurable tasks with manageable risk and clear review paths.
+
+    - What does data quality mean for an enterprise AI project? Answer: That data is accurate, relevant, sufficiently complete, timely, and suitable for its intended use.
+
+    - When should an organization consider fine-tuning a model? Answer: When a recurring specialized behavior is not achieved reliably with prompting or grounding and suitable training data is available.
+
+
+    Drafting and summarization are often easier to pilot than autonomous high-impact decisions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - value
+  - yes-no
+- uid: FC4F930C-9861-40D8-B0B7-60883640430A
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is prompt injection? {{M1}}
+
+    - How should a company assess return on investment for an AI assistant? {{M2}}
+
+    - What makes an AI use case scalable? {{M3}}
+  answer: >-
+    - What is prompt injection? Answer: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+
+    - How should a company assess return on investment for an AI assistant? Answer: Compare measurable benefits with total implementation and operating costs.
+
+    - What makes an AI use case scalable? Answer: It can support greater workload without proportionate growth in manual effort, cost, or risk.
+
+
+    Scalability depends on performance, integration, support processes, and governance—not just model capacity.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Measure both productivity and quality before deciding to scale.
+    - id: B
+      label: It can support greater workload without proportionate growth in manual effort, cost, or risk.
+    - id: C
+      label: Compare measurable benefits with total implementation and operating costs.
+    - id: D
+      label: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Measure both productivity and quality before deciding to scale.
+    - id: B
+      label: It can support greater workload without proportionate growth in manual effort, cost, or risk.
+    - id: C
+      label: Compare measurable benefits with total implementation and operating costs.
+    - id: D
+      label: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Measure both productivity and quality before deciding to scale.
+    - id: B
+      label: It can support greater workload without proportionate growth in manual effort, cost, or risk.
+    - id: C
+      label: Compare measurable benefits with total implementation and operating costs.
+    - id: D
+      label: An attempt to make the AI follow malicious or irrelevant instructions embedded in lower-trust content.
+  tags:
+  - business-value
+  - value
+  - matching
+- uid: EEDE67F7-30B1-42DC-A4BC-1C950CB0008E
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What is a common limitation of generative AI for arithmetic-heavy reporting?
+
+
+    **Proposed answer:** It may produce incorrect calculations without reliable tools or structured computation.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. It may produce incorrect calculations without reliable tools or structured computation.
+
+
+    Use verified calculations and analytical systems for numerical accuracy.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - limitations
+  - solution-evaluation
+- uid: 672946EF-F729-41BC-875C-79855A019082
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    How does supervised machine learning typically learn?
+
+
+    {{CHOICE}}
+  answer: >-
+    From labeled examples that pair inputs with expected outcomes.
+
+
+    The model learns patterns that generalize to new records and should be evaluated on unseen data.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Predictive machine learning.
+    - id: B
+      label: Fine-tuning updates model parameters using training examples; prompt engineering changes instructions and context at inference time.
+    - id: C
+      label: From labeled examples that pair inputs with expected outcomes.
+    - id: D
+      label: Generative AI creates new content; predictive AI estimates outcomes or classifies existing data.
+  tags:
+  - business-value
+  - machine-learning
+  - drop-down
+- uid: 8FF5A2A8-2EBC-4E58-B4AF-BE8D26339105
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What are typical stages of an ML solution lifecycle?
+  answer: >-
+    Define problem, prepare data, train, evaluate, deploy, and monitor.
+
+
+    Monitoring helps detect changing data, declining performance, and new risks.
+  elements: []
+  tags:
+  - business-value
+  - machine-learning
+  - open-question
+- uid: 99207D75-2516-4594-A7F3-29AC2010EE1A
+  instructions: Choose the best answer.
+  question: >-
+    What is model drift?
+
+
+    {{CHOICE}}
+  answer: >-
+    A change over time that can reduce model performance or relevance.
+
+
+    Changes in user behavior or data distributions may require investigation and updates.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A change over time that can reduce model performance or relevance.
+    - id: B
+      label: To measure performance across representative requests rather than relying on one good demo.
+    - id: C
+      label: RAG supplies external context at runtime; fine-tuning changes learned model parameters.
+    - id: D
+      label: To establish high-priority behavioral guidance and task boundaries for the model.
+  tags:
+  - business-value
+  - machine-learning
+  - single-choice
+- uid: A7CC8CF4-2492-4859-A33F-A7A61821EDE5
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - What should a company do before using an AI system in production? Answer: Evaluate accuracy, safety, security, user fit, cost, and operational controls against success criteria.
+
+    - A model processes confidential contracts. What is a key design requirement? Answer: Protect data with approved access controls, handling policies, and appropriate service configuration.
+
+
+    A controlled pilot and acceptance thresholds reduce avoidable production risks.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'A model processes confidential contracts. What is a key design requirement? Answer: Protect data with approved access controls, handling policies, and appropriate service configuration.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'What should a company do before using an AI system in production? Answer: Authentication verifies identity; authorization determines permitted actions and resources.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What should a company do before using an AI system in production? Answer: Evaluate accuracy, safety, security, user fit, cost, and operational controls against success criteria.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'A business needs first drafts of product descriptions at scale. Which AI approach best fits? Answer: When a recurring specialized behavior is not achieved reliably with prompting or grounding and suitable training data is available.'
+    expected: false
+  tags:
+  - business-value
+  - evaluation
+  - multiple-choice
+- uid: 744C03ED-208B-4E93-A8BB-31ACC71A4A0F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What is the primary difference between generative AI and traditional predictive AI? Answer: Generative AI creates new content; predictive AI estimates outcomes or classifies existing data. {{S1}}
+
+    - Why should generated output be evaluated against business-specific criteria? Answer: Model choice, input and output tokens, request volume, and supporting infrastructure. {{S2}}
+
+    - What is model drift? Answer: Model choice, input and output tokens, request volume, and supporting infrastructure. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What is the primary difference between generative AI and traditional predictive AI? Answer: Generative AI creates new content; predictive AI estimates outcomes or classifies existing data.
+
+    - Why should generated output be evaluated against business-specific criteria? Answer: Generic benchmarks may not reflect the organization's tasks, terminology, or risk tolerance.
+
+    - What is model drift? Answer: A change over time that can reduce model performance or relevance.
+
+
+    Use realistic workflows and measurable thresholds to decide whether the solution is fit for purpose.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - business-value
+  - evaluation
+  - yes-no
+- uid: 056E6379-B18B-4A45-995A-C206EF113C9A
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - Why should a company review Microsoft 365 data permissions before Copilot rollout? {{M1}}
+
+    - Why is hybrid search useful for document retrieval? {{M2}}
+
+    - What is Microsoft 365 Copilot primarily intended to help with? {{M3}}
+  answer: >-
+    - Why should a company review Microsoft 365 data permissions before Copilot rollout? Answer: Overshared or poorly governed data may become easier to discover through AI assistance.
+
+    - Why is hybrid search useful for document retrieval? Answer: It can combine keyword-based retrieval with semantic/vector relevance.
+
+    - What is Microsoft 365 Copilot primarily intended to help with? Answer: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+
+
+    Capabilities depend on licenses, app support, identity, and organizational permissions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Extensibility may reuse an established user experience, identity, and workflow context.
+    - id: B
+      label: It can combine keyword-based retrieval with semantic/vector relevance.
+    - id: C
+      label: Overshared or poorly governed data may become easier to discover through AI assistance.
+    - id: D
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Extensibility may reuse an established user experience, identity, and workflow context.
+    - id: B
+      label: It can combine keyword-based retrieval with semantic/vector relevance.
+    - id: C
+      label: Overshared or poorly governed data may become easier to discover through AI assistance.
+    - id: D
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Extensibility may reuse an established user experience, identity, and workflow context.
+    - id: B
+      label: It can combine keyword-based retrieval with semantic/vector relevance.
+    - id: C
+      label: Overshared or poorly governed data may become easier to discover through AI assistance.
+    - id: D
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+  tags:
+  - microsoft-ai-services
+  - m365-copilot
+  - matching
+- uid: 028FE770-1F51-4916-A056-3B981877CD4C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What is Microsoft Copilot Chat commonly used for?
+
+
+    **Proposed answer:** Creating or refining presentation content and summarizing decks.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Conversational AI assistance such as drafting, brainstorming, summarizing, and answering questions.
+
+
+    The available grounding and enterprise capabilities depend on product, license, and configuration.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - copilot-chat
+  - solution-evaluation
+- uid: F7738A68-D565-49A7-AF50-DD0656E53FA3
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Why must an organization distinguish between Microsoft Copilot offerings?
+
+
+    {{CHOICE}}
+  answer: >-
+    Different products, license tiers, integrations, and data contexts provide different capabilities.
+
+
+    Match requirements to the exact product rather than treating every Copilot experience as identical.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Different products, license tiers, integrations, and data contexts provide different capabilities.
+    - id: B
+      label: Extensibility may reuse an established user experience, identity, and workflow context.
+    - id: C
+      label: Summarizing email threads and helping draft replies.
+    - id: D
+      label: Building, customizing, and managing conversational agents and automated workflows.
+  tags:
+  - microsoft-ai-services
+  - copilot-versions
+  - drop-down
+- uid: B8938210-1114-4209-A41B-E95579B5C138
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What is a typical use case for Copilot in Microsoft Word?
+  answer: >-
+    Drafting, rewriting, or summarizing document content.
+
+
+    Users should validate substantive claims and apply editorial judgment.
+  elements: []
+  tags:
+  - microsoft-ai-services
+  - word
+  - open-question
+- uid: 37A695D5-8FDD-41A6-8345-B3C4A302E378
+  instructions: Choose the best answer.
+  question: >-
+    What is a typical use case for Copilot in Microsoft PowerPoint?
+
+
+    {{CHOICE}}
+  answer: >-
+    Creating or refining presentation content and summarizing decks.
+
+
+    It supports content production but does not replace fact checking or audience review.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: For multi-step data analysis, interpretation, and analytical insights.
+    - id: B
+      label: Drafting, rewriting, or summarizing document content.
+    - id: C
+      label: Summarizing email threads and helping draft replies.
+    - id: D
+      label: Creating or refining presentation content and summarizing decks.
+  tags:
+  - microsoft-ai-services
+  - powerpoint
+  - single-choice
+- uid: 15D124D1-2DFF-4473-9548-0F9F50A88A4A
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - What is a typical use case for Copilot in Microsoft Excel? Answer: Exploring data, identifying patterns, and assisting with analysis in supported workbooks.
+
+    - A finance lead wants help investigating trends in a dataset. Which Copilot capability is a good fit? Answer: Analyst.
+
+
+    Reliable data preparation and human validation remain important for decisions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'What is a typical use case for Copilot in Microsoft Excel? Answer: Exploring data, identifying patterns, and assisting with analysis in supported workbooks.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'What is a typical use case for Copilot in Microsoft Excel? Answer: Task fit, output quality, latency, price, data requirements, safety, and deployment options.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'A service desk needs an agent that answers policy questions and triggers approved workflows. Which tool should be considered? Answer: It can combine keyword-based retrieval with semantic/vector relevance.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'A finance lead wants help investigating trends in a dataset. Which Copilot capability is a good fit? Answer: Analyst.'
+    expected: true
+  tags:
+  - microsoft-ai-services
+  - excel
+  - multiple-choice
+- uid: A774984F-5133-4BC3-B29C-7613A616933B
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - A finance lead wants help investigating trends in a dataset. Which Copilot capability is a good fit? Answer: Analyst. {{S1}}
+
+    - How can Azure AI Search support grounded answers? Answer: It retrieves relevant passages that an AI application can include in model context. {{S2}}
+
+    - What is a typical use case for Copilot in Microsoft Outlook? Answer: Overshared or poorly governed data may become easier to discover through AI assistance. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - A finance lead wants help investigating trends in a dataset. Which Copilot capability is a good fit? Answer: Analyst.
+
+    - How can Azure AI Search support grounded answers? Answer: It retrieves relevant passages that an AI application can include in model context.
+
+    - What is a typical use case for Copilot in Microsoft Outlook? Answer: Summarizing email threads and helping draft replies.
+
+
+    The user should review recipients, tone, facts, and sensitive content before sending.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - outlook
+  - yes-no
+- uid: BB625F43-AC0C-4184-A1FE-4E5A00B2E8F0
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is an advantage of managed AI cloud services? {{M1}}
+
+    - What is a typical use case for Copilot in Microsoft Teams? {{M2}}
+
+    - When does building a custom AI solution make more sense? {{M3}}
+  answer: >-
+    - What is an advantage of managed AI cloud services? Answer: They can simplify scaling, infrastructure operations, and integration with security controls.
+
+    - What is a typical use case for Copilot in Microsoft Teams? Answer: Summarizing discussions and identifying key decisions or follow-up actions.
+
+    - When does building a custom AI solution make more sense? Answer: When requirements, integrations, or differentiation cannot be met adequately by available products.
+
+
+    The available context depends on meeting artifacts, permissions, and configuration.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+    - id: B
+      label: When requirements, integrations, or differentiation cannot be met adequately by available products.
+    - id: C
+      label: Summarizing discussions and identifying key decisions or follow-up actions.
+    - id: D
+      label: They can simplify scaling, infrastructure operations, and integration with security controls.
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+    - id: B
+      label: When requirements, integrations, or differentiation cannot be met adequately by available products.
+    - id: C
+      label: Summarizing discussions and identifying key decisions or follow-up actions.
+    - id: D
+      label: They can simplify scaling, infrastructure operations, and integration with security controls.
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+    - id: B
+      label: When requirements, integrations, or differentiation cannot be met adequately by available products.
+    - id: C
+      label: Summarizing discussions and identifying key decisions or follow-up actions.
+    - id: D
+      label: They can simplify scaling, infrastructure operations, and integration with security controls.
+  tags:
+  - microsoft-ai-services
+  - teams
+  - matching
+- uid: CDE4D2FF-DA06-4BB0-A115-4ACEF926C33B
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What role does Microsoft Graph play in Microsoft 365 Copilot?
+
+
+    **Proposed answer:** It provides signals and access to relevant Microsoft 365 organizational data under applicable permissions.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. It provides signals and access to relevant Microsoft 365 organizational data under applicable permissions.
+
+
+    Graph helps contextualize productivity scenarios without granting access beyond existing authorization.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - microsoft-graph
+  - solution-evaluation
+- uid: 92C12760-F290-41C9-8B39-27F848E34BE2
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Does Microsoft 365 Copilot automatically give employees access to files they cannot otherwise open?
+
+
+    {{CHOICE}}
+  answer: >-
+    No. It respects applicable identity and access permissions.
+
+
+    Organizations should still audit overshared content because existing excessive permissions can surface unwanted information.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: For multi-step data analysis, interpretation, and analytical insights.
+    - id: B
+      label: No. It respects applicable identity and access permissions.
+    - id: C
+      label: Use Copilot for supported productivity workflows and Foundry when tailored application behavior or integration is required.
+    - id: D
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+  tags:
+  - microsoft-ai-services
+  - permissions
+  - drop-down
+- uid: 8F2E4A2F-36BE-47FC-AF9F-FB3E873827E1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Why should a company review Microsoft 365 data permissions before Copilot rollout?
+  answer: >-
+    Overshared or poorly governed data may become easier to discover through AI assistance.
+
+
+    Access reviews, labels, and lifecycle policies improve readiness.
+  elements: []
+  tags:
+  - microsoft-ai-services
+  - data-governance
+  - open-question
+- uid: C5600131-4D8B-4A5C-8068-FC5A2AF26670
+  instructions: Choose the best answer.
+  question: >-
+    When would a team use Researcher in Microsoft 365 Copilot?
+
+
+    {{CHOICE}}
+  answer: >-
+    For multi-step research and synthesis across relevant sources.
+
+
+    Researcher is oriented to investigation and structured findings; verify sources and availability for the deployed product.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Use Copilot for supported productivity workflows and Foundry when tailored application behavior or integration is required.
+    - id: B
+      label: For multi-step research and synthesis across relevant sources.
+    - id: C
+      label: Researcher.
+    - id: D
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+  tags:
+  - microsoft-ai-services
+  - researcher
+  - single-choice
+- uid: 2CB61407-98BC-4306-A72E-FBA71C2A59F2
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - When would a team use Analyst in Microsoft 365 Copilot? Answer: For multi-step data analysis, interpretation, and analytical insights.
+
+    - What is the first step in choosing among Microsoft's AI services? Answer: Define the business problem, users, data, risks, and measurable success criteria.
+
+
+    Analyst is suited to working through quantitative questions; results still require review.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: "What is the first step in choosing among Microsoft's AI services? Answer: Define the business problem, users, data, risks, and measurable success criteria."
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'When would a team use Analyst in Microsoft 365 Copilot? Answer: For multi-step data analysis, interpretation, and analytical insights.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'How can Azure AI Search support grounded answers? Answer: Conversational AI assistance such as drafting, brainstorming, summarizing, and answering questions.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'When would a team use Analyst in Microsoft 365 Copilot? Answer: Extensibility may reuse an established user experience, identity, and workflow context.'
+    expected: false
+  tags:
+  - microsoft-ai-services
+  - analyst
+  - multiple-choice
+- uid: 0203486E-6063-4C0B-AC19-1CEA97353CCD
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - Why might an organization choose a multimodal model? Answer: To provide AI capabilities selected for the task, such as language understanding or generation. {{S1}}
+
+    - An executive wants a briefing combining multiple documents and evidence. Which Copilot capability is a good fit? Answer: Researcher. {{S2}}
+
+    - What is Azure AI Search commonly used for in an AI application? Answer: It retrieves relevant passages that an AI application can include in model context. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Why might an organization choose a multimodal model? Answer: The workflow requires understanding or generation across text, images, audio, or other modalities.
+
+    - An executive wants a briefing combining multiple documents and evidence. Which Copilot capability is a good fit? Answer: Researcher.
+
+    - What is Azure AI Search commonly used for in an AI application? Answer: Indexing and retrieving relevant enterprise content for search and grounding.
+
+
+    This agent is oriented toward gathering and synthesizing evidence for complex research tasks.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - researcher
+  - yes-no
+- uid: 18E58AD4-133E-4E54-AD51-86242CF2B5B1
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is the first step in choosing among Microsoft's AI services? {{M1}}
+
+    - A service desk needs an agent that answers policy questions and triggers approved workflows. Which tool should be considered? {{M2}}
+
+    - A finance lead wants help investigating trends in a dataset. Which Copilot capability is a good fit? {{M3}}
+  answer: >-
+    - What is the first step in choosing among Microsoft's AI services? Answer: Define the business problem, users, data, risks, and measurable success criteria.
+
+    - A service desk needs an agent that answers policy questions and triggers approved workflows. Which tool should be considered? Answer: Microsoft Copilot Studio.
+
+    - A finance lead wants help investigating trends in a dataset. Which Copilot capability is a good fit? Answer: Analyst.
+
+
+    Analyst is oriented toward structured analytical reasoning rather than broad narrative research.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Analyst.
+    - id: B
+      label: Define the business problem, users, data, risks, and measurable success criteria.
+    - id: C
+      label: Microsoft Copilot Studio.
+    - id: D
+      label: Conversational AI assistance such as drafting, brainstorming, summarizing, and answering questions.
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Analyst.
+    - id: B
+      label: Define the business problem, users, data, risks, and measurable success criteria.
+    - id: C
+      label: Microsoft Copilot Studio.
+    - id: D
+      label: Conversational AI assistance such as drafting, brainstorming, summarizing, and answering questions.
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Analyst.
+    - id: B
+      label: Define the business problem, users, data, risks, and measurable success criteria.
+    - id: C
+      label: Microsoft Copilot Studio.
+    - id: D
+      label: Conversational AI assistance such as drafting, brainstorming, summarizing, and answering questions.
+  tags:
+  - microsoft-ai-services
+  - analyst
+  - matching
+- uid: EF90A4E0-E67E-467E-AAD9-060E42549BFD
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What is Microsoft Copilot Studio primarily used for?
+
+
+    **Proposed answer:** Building, customizing, and managing conversational agents and automated workflows.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. Building, customizing, and managing conversational agents and automated workflows.
+
+
+    It supports tailored interactions, connected knowledge, and actions with governance considerations.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - copilot-studio
+  - solution-evaluation
+- uid: D899658B-0420-4A58-B1B2-CF4321199943
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    A service desk needs an agent that answers policy questions and triggers approved workflows. Which tool should be considered?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Copilot Studio.
+
+
+    A configured agent can combine knowledge responses with actions while respecting authentication and controls.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Use Copilot for supported productivity workflows and Foundry when tailored application behavior or integration is required.
+    - id: B
+      label: Conversational AI assistance such as drafting, brainstorming, summarizing, and answering questions.
+    - id: C
+      label: Creating or refining presentation content and summarizing decks.
+    - id: D
+      label: Microsoft Copilot Studio.
+  tags:
+  - microsoft-ai-services
+  - copilot-studio
+  - drop-down
+- uid: ED8CF1C5-25F0-46A4-81EB-27836CD4CBED
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Why would a business extend an existing Copilot instead of building a standalone application?
+  answer: >-
+    Extensibility may reuse an established user experience, identity, and workflow context.
+
+
+    Build-versus-extend decisions should consider complexity, integration, lifecycle, and governance.
+  elements: []
+  tags:
+  - microsoft-ai-services
+  - build-buy-extend
+  - open-question
+- uid: 3E602498-2C36-420F-B4AB-836AB1298BA4
+  instructions: Choose the best answer.
+  question: >-
+    What is a key reason to buy an existing AI solution rather than build one?
+
+
+    {{CHOICE}}
+  answer: >-
+    A proven solution may meet needs faster with lower implementation and maintenance burden.
+
+
+    Evaluate fit, data handling, total cost, and vendor dependencies before purchasing.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: It may deliver adequate quality with lower latency and cost.
+    - id: B
+      label: Extensibility may reuse an established user experience, identity, and workflow context.
+    - id: C
+      label: Computer vision, such as Azure Vision in Foundry Tools.
+    - id: D
+      label: A proven solution may meet needs faster with lower implementation and maintenance burden.
+  tags:
+  - microsoft-ai-services
+  - build-buy-extend
+  - single-choice
+- uid: DCCD850B-F317-45C4-BBA5-CDBAE8D9CE03
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - When does building a custom AI solution make more sense? Answer: When requirements, integrations, or differentiation cannot be met adequately by available products.
+
+    - When would a team use Analyst in Microsoft 365 Copilot? Answer: For multi-step data analysis, interpretation, and analytical insights.
+
+
+    Custom development adds engineering, evaluation, operational, and support responsibilities.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'When does building a custom AI solution make more sense? Answer: Researcher.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'When does building a custom AI solution make more sense? Answer: When requirements, integrations, or differentiation cannot be met adequately by available products.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'How can Azure AI Search support grounded answers? Answer: A numeric representation that captures useful semantic properties of content.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'When would a team use Analyst in Microsoft 365 Copilot? Answer: For multi-step data analysis, interpretation, and analytical insights.'
+    expected: true
+  tags:
+  - microsoft-ai-services
+  - build-buy-extend
+  - multiple-choice
+- uid: 92DBEC12-9A04-4C47-BDBE-86789A5CB5B1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - Why might an organization choose a multimodal model? Answer: No. It respects applicable identity and access permissions. {{S1}}
+
+    - What is Microsoft Foundry used for? Answer: Developing, evaluating, and operating AI applications and agents with managed tooling and models. {{S2}}
+
+    - A legal team wants AI assistance directly while editing Microsoft 365 documents. Which option is the natural starting point? Answer: Microsoft 365 Copilot, subject to licensing and compliance review. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Why might an organization choose a multimodal model? Answer: The workflow requires understanding or generation across text, images, audio, or other modalities.
+
+    - What is Microsoft Foundry used for? Answer: Developing, evaluating, and operating AI applications and agents with managed tooling and models.
+
+    - A legal team wants AI assistance directly while editing Microsoft 365 documents. Which option is the natural starting point? Answer: Microsoft 365 Copilot, subject to licensing and compliance review.
+
+
+    It is relevant when an organization needs tailored AI solutions beyond out-of-the-box productivity experiences.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - foundry
+  - yes-no
+- uid: 3B9F38CA-62E8-41DD-AB2F-4F44FD725434
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is a typical use case for Copilot in Microsoft Word? {{M1}}
+
+    - An executive wants a briefing combining multiple documents and evidence. Which Copilot capability is a good fit? {{M2}}
+
+    - What is the role of models within Microsoft Foundry? {{M3}}
+  answer: >-
+    - What is a typical use case for Copilot in Microsoft Word? Answer: Drafting, rewriting, or summarizing document content.
+
+    - An executive wants a briefing combining multiple documents and evidence. Which Copilot capability is a good fit? Answer: Researcher.
+
+    - What is the role of models within Microsoft Foundry? Answer: To provide AI capabilities selected for the task, such as language understanding or generation.
+
+
+    Choose models based on quality, modality, cost, latency, safety, and deployment constraints.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Building, customizing, and managing conversational agents and automated workflows.
+    - id: B
+      label: Drafting, rewriting, or summarizing document content.
+    - id: C
+      label: Researcher.
+    - id: D
+      label: To provide AI capabilities selected for the task, such as language understanding or generation.
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Building, customizing, and managing conversational agents and automated workflows.
+    - id: B
+      label: Drafting, rewriting, or summarizing document content.
+    - id: C
+      label: Researcher.
+    - id: D
+      label: To provide AI capabilities selected for the task, such as language understanding or generation.
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Building, customizing, and managing conversational agents and automated workflows.
+    - id: B
+      label: Drafting, rewriting, or summarizing document content.
+    - id: C
+      label: Researcher.
+    - id: D
+      label: To provide AI capabilities selected for the task, such as language understanding or generation.
+  tags:
+  - microsoft-ai-services
+  - foundry
+  - matching
+- uid: 70AE2259-AF18-4480-97B7-66C7A70529F4
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What is Azure AI Search commonly used for in an AI application?
+
+
+    **Proposed answer:** Conversational AI assistance such as drafting, brainstorming, summarizing, and answering questions.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Indexing and retrieving relevant enterprise content for search and grounding.
+
+
+    It is frequently a retrieval component of RAG architectures.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - azure-ai-search
+  - solution-evaluation
+- uid: 8C8D6910-DD14-4E52-8CFA-3804BC88FA79
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Why is hybrid search useful for document retrieval?
+
+
+    {{CHOICE}}
+  answer: >-
+    It can combine keyword-based retrieval with semantic/vector relevance.
+
+
+    Combining signals may improve results when exact terms and conceptual similarity both matter.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: A numeric representation that captures useful semantic properties of content.
+    - id: B
+      label: It can combine keyword-based retrieval with semantic/vector relevance.
+    - id: C
+      label: Drafting, rewriting, or summarizing document content.
+    - id: D
+      label: It limits which users and services can administer or access AI resources.
+  tags:
+  - microsoft-ai-services
+  - azure-ai-search
+  - drop-down
+- uid: 5F62C3E5-E17B-40D3-901E-CE86120E83C6
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What is a vector embedding?
+  answer: >-
+    A numeric representation that captures useful semantic properties of content.
+
+
+    Embeddings support similarity search and are often used to retrieve relevant passages.
+  elements: []
+  tags:
+  - microsoft-ai-services
+  - embeddings
+  - open-question
+- uid: 1B4852A0-709E-4A9A-9B29-B9FB75EA2704
+  instructions: Choose the best answer.
+  question: >-
+    How can Azure AI Search support grounded answers?
+
+
+    {{CHOICE}}
+  answer: >-
+    It retrieves relevant passages that an AI application can include in model context.
+
+
+    The application should preserve access controls and assess retrieval quality.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: It may deliver adequate quality with lower latency and cost.
+    - id: B
+      label: It retrieves relevant passages that an AI application can include in model context.
+    - id: C
+      label: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.
+    - id: D
+      label: Indexing and retrieving relevant enterprise content for search and grounding.
+  tags:
+  - microsoft-ai-services
+  - azure-ai-search
+  - single-choice
+- uid: 81CC1593-1C63-45BC-9192-3A8AF87BD111
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - What is Azure Vision in Foundry Tools suited for? Answer: Analyzing visual content such as images for supported computer vision scenarios.
+
+    - A legal team wants AI assistance directly while editing Microsoft 365 documents. Which option is the natural starting point? Answer: Microsoft 365 Copilot, subject to licensing and compliance review.
+
+
+    Select vision services when the input or required insight is visual rather than only text.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Why is role-based access control important for Foundry solutions? Answer: Productivity tasks across supported Microsoft 365 work experiences, grounded where applicable in work context.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'A legal team wants AI assistance directly while editing Microsoft 365 documents. Which option is the natural starting point? Answer: Microsoft 365 Copilot, subject to licensing and compliance review.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What is Azure Vision in Foundry Tools suited for? Answer: Analyzing visual content such as images for supported computer vision scenarios.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'What is Azure Vision in Foundry Tools suited for? Answer: They can simplify scaling, infrastructure operations, and integration with security controls.'
+    expected: false
+  tags:
+  - microsoft-ai-services
+  - azure-vision
+  - multiple-choice
+- uid: AB8F2E7B-E867-4547-A11B-C8DD32454CA1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What is Azure AI Search commonly used for in an AI application? Answer: Indexing and retrieving relevant enterprise content for search and grounding. {{S1}}
+
+    - A company needs to identify information from product photos. Which category of tool fits? Answer: It retrieves relevant passages that an AI application can include in model context. {{S2}}
+
+    - Why might an organization choose a smaller model? Answer: It retrieves relevant passages that an AI application can include in model context. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What is Azure AI Search commonly used for in an AI application? Answer: Indexing and retrieving relevant enterprise content for search and grounding.
+
+    - A company needs to identify information from product photos. Which category of tool fits? Answer: Computer vision, such as Azure Vision in Foundry Tools.
+
+    - Why might an organization choose a smaller model? Answer: It may deliver adequate quality with lower latency and cost.
+
+
+    Image analysis tools are designed to extract or interpret visual features.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - azure-vision
+  - yes-no
+- uid: C5197EF3-25F7-4B8D-B3A8-19B581052416
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is a typical use case for Copilot in Microsoft Outlook? {{M1}}
+
+    - Why should a company review Microsoft 365 data permissions before Copilot rollout? {{M2}}
+
+    - What factors matter when selecting an AI model for a business task? {{M3}}
+  answer: >-
+    - What is a typical use case for Copilot in Microsoft Outlook? Answer: Summarizing email threads and helping draft replies.
+
+    - Why should a company review Microsoft 365 data permissions before Copilot rollout? Answer: Overshared or poorly governed data may become easier to discover through AI assistance.
+
+    - What factors matter when selecting an AI model for a business task? Answer: Task fit, output quality, latency, price, data requirements, safety, and deployment options.
+
+
+    The largest or most expensive model is not automatically the best fit.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Building, customizing, and managing conversational agents and automated workflows.
+    - id: B
+      label: Task fit, output quality, latency, price, data requirements, safety, and deployment options.
+    - id: C
+      label: Overshared or poorly governed data may become easier to discover through AI assistance.
+    - id: D
+      label: Summarizing email threads and helping draft replies.
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Building, customizing, and managing conversational agents and automated workflows.
+    - id: B
+      label: Task fit, output quality, latency, price, data requirements, safety, and deployment options.
+    - id: C
+      label: Overshared or poorly governed data may become easier to discover through AI assistance.
+    - id: D
+      label: Summarizing email threads and helping draft replies.
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Building, customizing, and managing conversational agents and automated workflows.
+    - id: B
+      label: Task fit, output quality, latency, price, data requirements, safety, and deployment options.
+    - id: C
+      label: Overshared or poorly governed data may become easier to discover through AI assistance.
+    - id: D
+      label: Summarizing email threads and helping draft replies.
+  tags:
+  - microsoft-ai-services
+  - model-selection
+  - matching
+- uid: E0E44D9E-015E-474C-8B90-1D0A858B9410
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** Why might an organization choose a smaller model?
+
+
+    **Proposed answer:** It may deliver adequate quality with lower latency and cost.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. It may deliver adequate quality with lower latency and cost.
+
+
+    Evaluate the trade-off using representative business tasks before selecting.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - model-selection
+  - solution-evaluation
+- uid: C2AB9C95-E81E-4F50-9702-FB1449B24AE3
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Why might an organization choose a multimodal model?
+
+
+    {{CHOICE}}
+  answer: >-
+    The workflow requires understanding or generation across text, images, audio, or other modalities.
+
+
+    Model capabilities must match input and output requirements.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: For multi-step research and synthesis across relevant sources.
+    - id: B
+      label: The workflow requires understanding or generation across text, images, audio, or other modalities.
+    - id: C
+      label: To provide AI capabilities selected for the task, such as language understanding or generation.
+    - id: D
+      label: It may align identity, collaboration, security, compliance, and AI services across workflows.
+  tags:
+  - microsoft-ai-services
+  - model-selection
+  - drop-down
+- uid: 6459F642-B02C-4125-BEC4-4D5E2229F61A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What is an advantage of managed AI cloud services?
+  answer: >-
+    They can simplify scaling, infrastructure operations, and integration with security controls.
+
+
+    Managed services reduce some operational burden, but governance and solution design remain the organization's responsibility.
+  elements: []
+  tags:
+  - microsoft-ai-services
+  - cloud-benefits
+  - open-question
+- uid: 589D9581-D146-494C-9A17-201010297665
+  instructions: Choose the best answer.
+  question: >-
+    How can an integrated Microsoft AI approach benefit an organization?
+
+
+    {{CHOICE}}
+  answer: >-
+    It may align identity, collaboration, security, compliance, and AI services across workflows.
+
+
+    Integration can reduce duplicated processes and simplify governance when configured appropriately.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Building, customizing, and managing conversational agents and automated workflows.
+    - id: B
+      label: It may align identity, collaboration, security, compliance, and AI services across workflows.
+    - id: C
+      label: The workflow requires understanding or generation across text, images, audio, or other modalities.
+    - id: D
+      label: Extensibility may reuse an established user experience, identity, and workflow context.
+  tags:
+  - microsoft-ai-services
+  - integration
+  - single-choice
+- uid: 6437B312-A8DE-4DC9-91B0-8AC1053C9B35
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - Why is role-based access control important for Foundry solutions? Answer: It limits which users and services can administer or access AI resources.
+
+    - What factors matter when selecting an AI model for a business task? Answer: Task fit, output quality, latency, price, data requirements, safety, and deployment options.
+
+
+    Permissions should be assigned according to responsibilities and least privilege.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Why is role-based access control important for Foundry solutions? Answer: It may deliver adequate quality with lower latency and cost.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Why is role-based access control important for Foundry solutions? Answer: It limits which users and services can administer or access AI resources.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What is Microsoft 365 Copilot primarily intended to help with? Answer: A numeric representation that captures useful semantic properties of content.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'What factors matter when selecting an AI model for a business task? Answer: Task fit, output quality, latency, price, data requirements, safety, and deployment options.'
+    expected: true
+  tags:
+  - microsoft-ai-services
+  - foundry-security
+  - multiple-choice
+- uid: 0F526AFD-B1D6-4C2B-B623-FC7BD17A408F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What is a typical use case for Copilot in Microsoft Word? Answer: Drafting, rewriting, or summarizing document content. {{S1}}
+
+    - How should a business compare Microsoft 365 Copilot and a custom Foundry application? Answer: It may deliver adequate quality with lower latency and cost. {{S2}}
+
+    - A manufacturer needs an AI feature embedded in its own customer portal. Which platform is worth evaluating? Answer: Microsoft Foundry. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What is a typical use case for Copilot in Microsoft Word? Answer: Drafting, rewriting, or summarizing document content.
+
+    - How should a business compare Microsoft 365 Copilot and a custom Foundry application? Answer: Use Copilot for supported productivity workflows and Foundry when tailored application behavior or integration is required.
+
+    - A manufacturer needs an AI feature embedded in its own customer portal. Which platform is worth evaluating? Answer: Microsoft Foundry.
+
+
+    Consider user context, customization, ownership, security, and total cost rather than brand names alone.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - solution-selection
+  - yes-no
+- uid: 5C1DBDC0-F8E4-40F2-973B-4191671B912F
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - A legal team wants AI assistance directly while editing Microsoft 365 documents. Which option is the natural starting point? {{M1}}
+
+    - What is an advantage of managed AI cloud services? {{M2}}
+
+    - Why might an organization choose a multimodal model? {{M3}}
+  answer: >-
+    - A legal team wants AI assistance directly while editing Microsoft 365 documents. Which option is the natural starting point? Answer: Microsoft 365 Copilot, subject to licensing and compliance review.
+
+    - What is an advantage of managed AI cloud services? Answer: They can simplify scaling, infrastructure operations, and integration with security controls.
+
+    - Why might an organization choose a multimodal model? Answer: The workflow requires understanding or generation across text, images, audio, or other modalities.
+
+
+    An in-app experience is often simpler than building a new interface for a familiar document workflow.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: A numeric representation that captures useful semantic properties of content.
+    - id: B
+      label: They can simplify scaling, infrastructure operations, and integration with security controls.
+    - id: C
+      label: The workflow requires understanding or generation across text, images, audio, or other modalities.
+    - id: D
+      label: Microsoft 365 Copilot, subject to licensing and compliance review.
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: A numeric representation that captures useful semantic properties of content.
+    - id: B
+      label: They can simplify scaling, infrastructure operations, and integration with security controls.
+    - id: C
+      label: The workflow requires understanding or generation across text, images, audio, or other modalities.
+    - id: D
+      label: Microsoft 365 Copilot, subject to licensing and compliance review.
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: A numeric representation that captures useful semantic properties of content.
+    - id: B
+      label: They can simplify scaling, infrastructure operations, and integration with security controls.
+    - id: C
+      label: The workflow requires understanding or generation across text, images, audio, or other modalities.
+    - id: D
+      label: Microsoft 365 Copilot, subject to licensing and compliance review.
+  tags:
+  - microsoft-ai-services
+  - solution-selection
+  - matching
+- uid: 9F2F3EEC-8786-4E6E-886B-A8694D2B4666
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** A manufacturer needs an AI feature embedded in its own customer portal. Which platform is worth evaluating?
+
+
+    **Proposed answer:** To provide AI capabilities selected for the task, such as language understanding or generation.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Microsoft Foundry.
+
+
+    A custom application platform supports tailored experiences and integration with proprietary systems.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - microsoft-ai-services
+  - solution-selection
+  - solution-evaluation
+- uid: BA7FB077-2660-4AE8-92D3-24801C0400F4
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    What is the first step in choosing among Microsoft's AI services?
+
+
+    {{CHOICE}}
+  answer: >-
+    Define the business problem, users, data, risks, and measurable success criteria.
+
+
+    Tool selection should follow requirements rather than precede them.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Define the business problem, users, data, risks, and measurable success criteria.
+    - id: B
+      label: For multi-step research and synthesis across relevant sources.
+    - id: C
+      label: Extensibility may reuse an established user experience, identity, and workflow context.
+    - id: D
+      label: Task fit, output quality, latency, price, data requirements, safety, and deployment options.
+  tags:
+  - microsoft-ai-services
+  - solution-selection
+  - drop-down
+- uid: 64190951-C80C-498D-A7D0-63CF1A70CA2B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What is responsible AI?
+  answer: >-
+    Designing, deploying, and governing AI in ways that respect people, reduce harm, and support accountability.
+
+
+    Responsible AI requires both technical safeguards and organizational processes.
+  elements: []
+  tags:
+  - implementation-adoption
+  - responsible-ai
+  - open-question
+- uid: A26B153A-F823-4AC1-8E12-7D274C930A4C
+  instructions: Choose the best answer.
+  question: >-
+    What are Microsoft's major responsible AI principles?
+
+
+    {{CHOICE}}
+  answer: >-
+    Fairness; reliability and safety; privacy and security; inclusiveness; transparency; accountability.
+
+
+    These principles provide a framework for assessing AI risks and controls.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: The system should behave consistently within defined conditions and manage foreseeable failure risks.
+    - id: B
+      label: Cross-functional representatives from business, IT, security, learning, and change management.
+    - id: C
+      label: Named people and teams remain responsible for AI decisions, controls, and outcomes.
+    - id: D
+      label: Fairness; reliability and safety; privacy and security; inclusiveness; transparency; accountability.
+  tags:
+  - implementation-adoption
+  - responsible-ai
+  - single-choice
+- uid: 262E9849-6BC1-44C7-A60E-762079427B03
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - What does fairness mean in an AI system? Answer: The system should avoid unjustified disparities and harmful bias across relevant groups.
+
+    - How can a company prioritize AI use cases in its roadmap? Answer: Rank expected business impact, feasibility, data readiness, risk, and time to value.
+
+
+    Teams need appropriate testing and mitigation for affected populations and use cases.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'How can a company prioritize AI use cases in its roadmap? Answer: Rank expected business impact, feasibility, data readiness, risk, and time to value.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'What does fairness mean in an AI system? Answer: Designing, deploying, and governing AI in ways that respect people, reduce harm, and support accountability.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What measures can track AI adoption? Answer: Identify possible harms, likelihood, impact, and appropriate mitigation or escalation.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'What does fairness mean in an AI system? Answer: The system should avoid unjustified disparities and harmful bias across relevant groups.'
+    expected: true
+  tags:
+  - implementation-adoption
+  - fairness
+  - multiple-choice
+- uid: A0952940-2ADA-4DD5-97D4-8E29B866BC93
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What is the role of an AI council? Answer: A network of trained employees who demonstrate use cases and support peers. {{S1}}
+
+    - What is a common cause of poor employee AI adoption? Answer: Named people and teams remain responsible for AI decisions, controls, and outcomes. {{S2}}
+
+    - What do reliability and safety require in an AI project? Answer: The system should behave consistently within defined conditions and manage foreseeable failure risks. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What is the role of an AI council? Answer: To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+
+    - What is a common cause of poor employee AI adoption? Answer: Lack of clear use cases, training, trust, or workflow integration.
+
+    - What do reliability and safety require in an AI project? Answer: The system should behave consistently within defined conditions and manage foreseeable failure risks.
+
+
+    Testing, monitoring, fallback behavior, and human oversight support this objective.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - implementation-adoption
+  - reliability
+  - yes-no
+- uid: C8FE44AD-0389-484A-B0B9-0E82971A445E
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is a common cause of poor employee AI adoption? {{M1}}
+
+    - What does transparency require in an AI-assisted business process? {{M2}}
+
+    - What is the best indicator that an AI transformation is succeeding? {{M3}}
+  answer: >-
+    - What is a common cause of poor employee AI adoption? Answer: Lack of clear use cases, training, trust, or workflow integration.
+
+    - What does transparency require in an AI-assisted business process? Answer: People should understand when AI is used and the system's relevant capabilities and limitations.
+
+    - What is the best indicator that an AI transformation is succeeding? Answer: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+
+
+    Clear disclosures and explanations support informed use and oversight.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Lack of clear use cases, training, trust, or workflow integration.
+    - id: B
+      label: Charges are generally tied to measured consumption under the applicable pricing terms.
+    - id: C
+      label: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+    - id: D
+      label: People should understand when AI is used and the system's relevant capabilities and limitations.
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Lack of clear use cases, training, trust, or workflow integration.
+    - id: B
+      label: Charges are generally tied to measured consumption under the applicable pricing terms.
+    - id: C
+      label: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+    - id: D
+      label: People should understand when AI is used and the system's relevant capabilities and limitations.
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Lack of clear use cases, training, trust, or workflow integration.
+    - id: B
+      label: Charges are generally tied to measured consumption under the applicable pricing terms.
+    - id: C
+      label: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+    - id: D
+      label: People should understand when AI is used and the system's relevant capabilities and limitations.
+  tags:
+  - implementation-adoption
+  - transparency
+  - matching
+- uid: 0E463855-CC44-4A19-B308-41E7CC5E708B
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What does accountability mean for organizational AI adoption?
+
+
+    **Proposed answer:** Named people and teams remain responsible for AI decisions, controls, and outcomes.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    Yes. Named people and teams remain responsible for AI decisions, controls, and outcomes.
+
+
+    Delegating a task to AI does not remove human responsibility.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - implementation-adoption
+  - accountability
+  - solution-evaluation
+- uid: D5DC2E78-90EC-4717-A07A-2A9BD7F32773
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Why is inclusiveness important when deploying AI?
+
+
+    {{CHOICE}}
+  answer: >-
+    The solution should be usable and appropriate for people with diverse needs and abilities.
+
+
+    Accessibility testing and participation from affected users can reveal barriers.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Designing, deploying, and governing AI in ways that respect people, reduce harm, and support accountability.
+    - id: B
+      label: People should understand when AI is used and the system's relevant capabilities and limitations.
+    - id: C
+      label: The solution should be usable and appropriate for people with diverse needs and abilities.
+    - id: D
+      label: Fairness; reliability and safety; privacy and security; inclusiveness; transparency; accountability.
+  tags:
+  - implementation-adoption
+  - inclusiveness
+  - drop-down
+- uid: F069B688-4B6F-46B4-804E-D2A2C89A360B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What is an AI governance policy intended to establish?
+  answer: >-
+    Rules for acceptable use, data handling, approvals, monitoring, and accountability.
+
+
+    Governance sets consistent boundaries before employees scale AI usage.
+  elements: []
+  tags:
+  - implementation-adoption
+  - governance
+  - open-question
+- uid: 00E2B7BA-EFBB-4042-B440-98AE72D7CFD5
+  instructions: Choose the best answer.
+  question: >-
+    What is the role of an AI council?
+
+
+    {{CHOICE}}
+  answer: >-
+    To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+
+
+    It typically brings together business, IT, security, privacy, legal, and other stakeholders.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+    - id: B
+      label: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+    - id: C
+      label: Rank expected business impact, feasibility, data readiness, risk, and time to value.
+    - id: D
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+  tags:
+  - implementation-adoption
+  - ai-council
+  - single-choice
+- uid: D4EC5201-695E-471D-9A08-48F52405943F
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - What should an AI adoption team include? Answer: Cross-functional representatives from business, IT, security, learning, and change management.
+
+    - What is responsible AI? Answer: Designing, deploying, and governing AI in ways that respect people, reduce harm, and support accountability.
+
+
+    Different functions are needed to integrate tools, address risk, and support users.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'What should an AI adoption team include? Answer: Cross-functional representatives from business, IT, security, learning, and change management.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'What should an AI adoption team include? Answer: A network of trained employees who demonstrate use cases and support peers.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What does accountability mean for organizational AI adoption? Answer: Begin with prioritized use cases, measurable pilots, safeguards, and feedback loops.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'What is responsible AI? Answer: Designing, deploying, and governing AI in ways that respect people, reduce harm, and support accountability.'
+    expected: true
+  tags:
+  - implementation-adoption
+  - adoption
+  - multiple-choice
+- uid: 54E5EB74-0843-4C81-86E0-BB6DD1B55E0A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What does pay-as-you-go mean for an AI service? Answer: Charges are generally tied to measured consumption under the applicable pricing terms. {{S1}}
+
+    - What should an AI adoption team include? Answer: Cross-functional representatives from business, IT, security, learning, and change management. {{S2}}
+
+    - What is an AI champions program? Answer: Predictable or high usage may justify reserving capacity or committing to a pricing level. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What does pay-as-you-go mean for an AI service? Answer: Charges are generally tied to measured consumption under the applicable pricing terms.
+
+    - What should an AI adoption team include? Answer: Cross-functional representatives from business, IT, security, learning, and change management.
+
+    - What is an AI champions program? Answer: A network of trained employees who demonstrate use cases and support peers.
+
+
+    Champions collect feedback and help make adoption relevant to local workflows.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - implementation-adoption
+  - champions
+  - yes-no
+- uid: 215EFE1B-2FB9-4A11-87F1-2780482545D2
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is an AI governance policy intended to establish? {{M1}}
+
+    - What is a common cause of poor employee AI adoption? {{M2}}
+
+    - Why should data readiness be assessed before deploying Microsoft 365 Copilot? {{M3}}
+  answer: >-
+    - What is an AI governance policy intended to establish? Answer: Rules for acceptable use, data handling, approvals, monitoring, and accountability.
+
+    - What is a common cause of poor employee AI adoption? Answer: Lack of clear use cases, training, trust, or workflow integration.
+
+    - Why should data readiness be assessed before deploying Microsoft 365 Copilot? Answer: Content quality, access permissions, and classification affect both usefulness and risk.
+
+
+    Licenses alone do not create value if people do not understand when and how to use the tools.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Rules for acceptable use, data handling, approvals, monitoring, and accountability.
+    - id: B
+      label: The solution should be usable and appropriate for people with diverse needs and abilities.
+    - id: C
+      label: Lack of clear use cases, training, trust, or workflow integration.
+    - id: D
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Rules for acceptable use, data handling, approvals, monitoring, and accountability.
+    - id: B
+      label: The solution should be usable and appropriate for people with diverse needs and abilities.
+    - id: C
+      label: Lack of clear use cases, training, trust, or workflow integration.
+    - id: D
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Rules for acceptable use, data handling, approvals, monitoring, and accountability.
+    - id: B
+      label: The solution should be usable and appropriate for people with diverse needs and abilities.
+    - id: C
+      label: Lack of clear use cases, training, trust, or workflow integration.
+    - id: D
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+  tags:
+  - implementation-adoption
+  - adoption-barriers
+  - matching
+- uid: 69BD2DE9-FCD3-436E-AB39-FCF19409FC80
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** How should a company start an enterprise AI rollout?
+
+
+    **Proposed answer:** Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Begin with prioritized use cases, measurable pilots, safeguards, and feedback loops.
+
+
+    Phased deployment reduces uncertainty before wider investment.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - implementation-adoption
+  - rollout
+  - solution-evaluation
+- uid: 0CE6173E-81F9-4375-B0D1-4811C0DB7955
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    What measures can track AI adoption?
+
+
+    {{CHOICE}}
+  answer: >-
+    Active usage, task completion, employee confidence, quality, and realized business outcomes.
+
+
+    Usage counts alone are insufficient to establish value.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Cross-functional representatives from business, IT, security, learning, and change management.
+    - id: B
+      label: Active usage, task completion, employee confidence, quality, and realized business outcomes.
+    - id: C
+      label: Capabilities, access, and charges can vary by license and consumption model.
+    - id: D
+      label: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+  tags:
+  - implementation-adoption
+  - measurement
+  - drop-down
+- uid: 7F5D9116-ACAE-4DC7-814F-DF065A0B1D87
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: What should happen after an AI pilot meets its success criteria?
+  answer: >-
+    Plan controlled scaling with governance, support, cost monitoring, and continued evaluation.
+
+
+    A successful pilot still requires operational readiness and ongoing accountability.
+  elements: []
+  tags:
+  - implementation-adoption
+  - scaling
+  - open-question
+- uid: 75AB7049-EDA9-4E48-995E-DD3210BBDFC3
+  instructions: Choose the best answer.
+  question: >-
+    Why should data readiness be assessed before deploying Microsoft 365 Copilot?
+
+
+    {{CHOICE}}
+  answer: >-
+    Content quality, access permissions, and classification affect both usefulness and risk.
+
+
+    Readiness work reduces oversharing and increases the relevance of answers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Active usage, task completion, employee confidence, quality, and realized business outcomes.
+    - id: B
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+    - id: C
+      label: Designing, deploying, and governing AI in ways that respect people, reduce harm, and support accountability.
+    - id: D
+      label: Rank expected business impact, feasibility, data readiness, risk, and time to value.
+  tags:
+  - implementation-adoption
+  - readiness
+  - single-choice
+- uid: 71FAD5DA-419C-4F72-82B9-A31091DD66C9
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - Why should licensing be evaluated during AI adoption planning? Answer: Capabilities, access, and charges can vary by license and consumption model.
+
+    - What does fairness mean in an AI system? Answer: The system should avoid unjustified disparities and harmful bias across relevant groups.
+
+
+    Forecast users and usage rather than assuming one universal price or entitlement.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Why should licensing be evaluated during AI adoption planning? Answer: Capabilities, access, and charges can vary by license and consumption model.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'What does fairness mean in an AI system? Answer: The system should avoid unjustified disparities and harmful bias across relevant groups.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What is an AI champions program? Answer: Sustained improvement in defined business outcomes with acceptable risk and user adoption.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Why should licensing be evaluated during AI adoption planning? Answer: Fairness; reliability and safety; privacy and security; inclusiveness; transparency; accountability.'
+    expected: false
+  tags:
+  - implementation-adoption
+  - licensing
+  - multiple-choice
+- uid: 41EF76B6-3013-4C3F-A704-18AFA6D894AD
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a question with an answer. Is the answer correct?
+
+
+    - What is a common cause of poor employee AI adoption? Answer: Lack of clear use cases, training, trust, or workflow integration. {{S1}}
+
+    - What measures can track AI adoption? Answer: Active usage, task completion, employee confidence, quality, and realized business outcomes. {{S2}}
+
+    - What does pay-as-you-go mean for an AI service? Answer: Content quality, access permissions, and classification affect both usefulness and risk. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - What is a common cause of poor employee AI adoption? Answer: Lack of clear use cases, training, trust, or workflow integration.
+
+    - What measures can track AI adoption? Answer: Active usage, task completion, employee confidence, quality, and realized business outcomes.
+
+    - What does pay-as-you-go mean for an AI service? Answer: Charges are generally tied to measured consumption under the applicable pricing terms.
+
+
+    It offers flexibility but requires budgets, alerts, and usage monitoring.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - implementation-adoption
+  - pricing
+  - yes-no
+- uid: 08CE555A-6D82-40E2-9E0F-2343F6E1B3B0
+  instructions: Select the matching answer for each question. Each answer can be used once or not at all.
+  question: >-
+    Match each question to its correct answer.
+
+
+    - What is the role of an AI council? {{M1}}
+
+    - What does accountability mean for organizational AI adoption? {{M2}}
+
+    - Why might an organization consider a commitment tier for an AI service? {{M3}}
+  answer: >-
+    - What is the role of an AI council? Answer: To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+
+    - What does accountability mean for organizational AI adoption? Answer: Named people and teams remain responsible for AI decisions, controls, and outcomes.
+
+    - Why might an organization consider a commitment tier for an AI service? Answer: Predictable or high usage may justify reserving capacity or committing to a pricing level.
+
+
+    Compare contractual terms and utilization against pay-as-you-go alternatives.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+    - id: B
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+    - id: C
+      label: Predictable or high usage may justify reserving capacity or committing to a pricing level.
+    - id: D
+      label: Named people and teams remain responsible for AI decisions, controls, and outcomes.
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+    - id: B
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+    - id: C
+      label: Predictable or high usage may justify reserving capacity or committing to a pricing level.
+    - id: D
+      label: Named people and teams remain responsible for AI decisions, controls, and outcomes.
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+    - id: B
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+    - id: C
+      label: Predictable or high usage may justify reserving capacity or committing to a pricing level.
+    - id: D
+      label: Named people and teams remain responsible for AI decisions, controls, and outcomes.
+  tags:
+  - implementation-adoption
+  - pricing
+  - matching
+- uid: 833C8456-1B25-48D1-BBF6-67D564C4E301
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Question:** What should an organization do when an AI tool handles sensitive personal data?
+
+
+    **Proposed answer:** Identify possible harms, likelihood, impact, and appropriate mitigation or escalation.
+
+
+    Is the proposed answer correct? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Perform privacy and security review, minimize data exposure, and apply appropriate controls.
+
+
+    Assess lawful handling, access, retention, and organizational requirements before deployment.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - implementation-adoption
+  - privacy
+  - solution-evaluation
+- uid: 00143350-8337-4CB1-ADC6-89A3B4A5A5FA
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    What is the purpose of an AI risk assessment before launch?
+
+
+    {{CHOICE}}
+  answer: >-
+    Identify possible harms, likelihood, impact, and appropriate mitigation or escalation.
+
+
+    Risk assessment informs approvals and safeguards in proportion to the use case.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: To coordinate strategy, risk oversight, priorities, and cross-functional alignment.
+    - id: B
+      label: Rank expected business impact, feasibility, data readiness, risk, and time to value.
+    - id: C
+      label: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+    - id: D
+      label: Identify possible harms, likelihood, impact, and appropriate mitigation or escalation.
+  tags:
+  - implementation-adoption
+  - risk-assessment
+  - drop-down
+- uid: 62247FE6-7281-4E3F-86DF-DE3929C5268E
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Why should AI systems be monitored after deployment?
+  answer: >-
+    Data, usage patterns, model behavior, costs, and risks can change.
+
+
+    Monitoring and incident response help maintain service quality and safe operation.
+  elements: []
+  tags:
+  - implementation-adoption
+  - monitoring
+  - open-question
+- uid: 95AC3957-8D1D-44A7-A222-5A654A389DFE
+  instructions: Choose the best answer.
+  question: >-
+    How can a company prioritize AI use cases in its roadmap?
+
+
+    {{CHOICE}}
+  answer: >-
+    Rank expected business impact, feasibility, data readiness, risk, and time to value.
+
+
+    A balanced portfolio avoids chasing exciting demos with weak business justification.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Begin with prioritized use cases, measurable pilots, safeguards, and feedback loops.
+    - id: B
+      label: Content quality, access permissions, and classification affect both usefulness and risk.
+    - id: C
+      label: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+    - id: D
+      label: Rank expected business impact, feasibility, data readiness, risk, and time to value.
+  tags:
+  - implementation-adoption
+  - prioritization
+  - single-choice
+- uid: DF84B58A-0C8F-4A96-9C3F-6729C5BAB42B
+  instructions: Choose 2 answers.
+  question: Which questions are paired with their correct answer?
+  answer: >-
+    Correct statements:
+
+    - What is the best indicator that an AI transformation is succeeding? Answer: Sustained improvement in defined business outcomes with acceptable risk and user adoption.
+
+    - Why should data readiness be assessed before deploying Microsoft 365 Copilot? Answer: Content quality, access permissions, and classification affect both usefulness and risk.
+
+
+    Technology deployment is a means to business value, not the final measure of success.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'What is the best indicator that an AI transformation is succeeding? Answer: Fairness; reliability and safety; privacy and security; inclusiveness; transparency; accountability.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Why is inclusiveness important when deploying AI? Answer: Predictable or high usage may justify reserving capacity or committing to a pricing level.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'What is the best indicator that an AI transformation is succeeding? Answer: Sustained improvement in defined business outcomes with acceptable risk and user adoption.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Why should data readiness be assessed before deploying Microsoft 365 Copilot? Answer: Content quality, access permissions, and classification affect both usefulness and risk.'
+    expected: true
+  tags:
+  - implementation-adoption
+  - business-outcomes
+  - multiple-choice

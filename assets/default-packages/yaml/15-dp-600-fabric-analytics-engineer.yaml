@@ -1,0 +1,7028 @@
+schemaVersion: 2
+uid: 7ED35549-2BD6-4655-B369-1A43A3124CB5
+title: DP-600 Fabric Analytics Engineer
+language: en
+cards:
+- uid: 281FEB6C-D749-416E-ADCE-36B32DC53E09
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A unified analytics platform spanning data engineering and BI."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Fabric: A unified analytics platform spanning data engineering and BI.
+
+
+    Fabric integrates multiple analytics experiences with shared governance.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Filter context
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: Spark
+    - id: D
+      label: OneLake
+  tags:
+  - dp600
+  - microsoft-fabric
+  - single-choice
+- uid: 92305DF1-C94F-4617-AEEF-A99B2EA7F6D8
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Fabric: A unified analytics platform spanning data engineering and BI.
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+
+    Fabric integrates multiple analytics experiences with shared governance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Relationship direction: ______ calculating results over related rows.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Fabric: An analytics architecture combining lake storage with table management.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Fabric: A unified analytics platform spanning data engineering and BI.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Aggregation: Precomputed summary data used to speed analytical queries.'
+    expected: true
+  tags:
+  - dp600
+  - microsoft-fabric
+  - multiple-choice
+- uid: EB544469-8E38-48E9-9475-BE2226F042DE
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A unified analytics platform spanning data engineering and BI."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Fabric: A unified analytics platform spanning data engineering and BI.
+
+
+    Fabric integrates multiple analytics experiences with shared governance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Microsoft Fabric
+    - id: B
+      label: Spark
+    - id: C
+      label: Warehouse
+    - id: D
+      label: Shortcut
+  tags:
+  - dp600
+  - microsoft-fabric
+  - drop-down
+- uid: 112AF32A-EE08-4AE8-85E6-0F6823EF74F1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - PBIP project: A Power BI project format suited to source control. {{S1}}
+
+    - Microsoft Fabric: A unified analytics platform spanning data engineering and BI. {{S2}}
+
+    - Semantic model: ______ for managing supported semantic model metadata. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - PBIP project: A Power BI project format suited to source control.
+
+    - Microsoft Fabric: A unified analytics platform spanning data engineering and BI.
+
+    - Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+
+    Fabric integrates multiple analytics experiences with shared governance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - microsoft-fabric
+  - yes-no
+- uid: DE22FA63-8563-4EB1-9E89-D1C301876EFF
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A managed Power Query-based data preparation experience. {{M1}}
+
+    - A unified analytics platform spanning data engineering and BI. {{M2}}
+
+    - An interactive environment for code-based analytics and Spark. {{M3}}
+  answer: >-
+    - Dataflow Gen2: A managed Power Query-based data preparation experience.
+
+    - Microsoft Fabric: A unified analytics platform spanning data engineering and BI.
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    Fabric integrates multiple analytics experiences with shared governance.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Notebook
+    - id: B
+      label: Dataflow Gen2
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Delta table
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Notebook
+    - id: B
+      label: Dataflow Gen2
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Delta table
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Notebook
+    - id: B
+      label: Dataflow Gen2
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Delta table
+  tags:
+  - dp600
+  - microsoft-fabric
+  - matching
+- uid: 825B3CFC-7076-4BC5-88CD-6C476BCFBBA7
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "The unified logical data lake for Microsoft Fabric."
+
+
+    **Proposed solution:** Use OneLake.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. OneLake: The unified logical data lake for Microsoft Fabric.
+
+
+    It provides a common storage foundation for many Fabric workloads.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - onelake
+  - solution-evaluation
+- uid: 3BD43660-2999-43A9-8A6B-12BDD8534F81
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes OneLake?
+
+
+    {{CHOICE}}
+  answer: >-
+    OneLake: The unified logical data lake for Microsoft Fabric.
+
+
+    It provides a common storage foundation for many Fabric workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: An analytics architecture combining lake storage with table management.
+    - id: B
+      label: A semantic model storage mode optimized for data in OneLake.
+    - id: C
+      label: A distributed data processing engine.
+    - id: D
+      label: The unified logical data lake for Microsoft Fabric.
+  tags:
+  - dp600
+  - onelake
+  - single-choice
+- uid: D95A3DB3-E37B-4F50-82B7-7AC8FFE1E0FE
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    The unified logical data lake for Microsoft Fabric.
+  answer: >-
+    OneLake
+
+
+    It provides a common storage foundation for many Fabric workloads.
+  elements: []
+  tags:
+  - dp600
+  - onelake
+  - fill-in-the-blank
+- uid: 4285036E-C015-439B-A924-7F12AA52A6C9
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what OneLake is and when you would use it.
+  answer: >-
+    The unified logical data lake for Microsoft Fabric.
+
+
+    It provides a common storage foundation for many Fabric workloads.
+  elements: []
+  tags:
+  - dp600
+  - onelake
+  - open-question
+- uid: D343B848-1360-4349-923A-A3B2956D3950
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The unified logical data lake for Microsoft Fabric."
+
+
+    {{CHOICE}}
+  answer: >-
+    OneLake: The unified logical data lake for Microsoft Fabric.
+
+
+    It provides a common storage foundation for many Fabric workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Endorsement
+    - id: B
+      label: OneLake
+    - id: C
+      label: Direct Lake
+    - id: D
+      label: Shortcut
+  tags:
+  - dp600
+  - onelake
+  - single-choice
+- uid: 8FB1A55D-A69E-43AB-AA13-9B7E6071E2A3
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Lakehouse: An analytics architecture combining lake storage with table management.
+
+    - SQL window function: A function calculating results over related rows.
+
+
+    It supports Spark processing alongside structured analytics use cases.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'SQL window function: ______ calculating results over related rows.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Lakehouse: The filter propagation setting between model tables.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Lakehouse: An analytics architecture combining lake storage with table management.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Performance Analyzer: Classification metadata describing data sensitivity.'
+    expected: false
+  tags:
+  - dp600
+  - lakehouse
+  - multiple-choice
+- uid: E42AD858-7566-4EBA-ACB4-49E702B0CDC0
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An analytics architecture combining lake storage with table management."
+
+
+    {{CHOICE}}
+  answer: >-
+    Lakehouse: An analytics architecture combining lake storage with table management.
+
+
+    It supports Spark processing alongside structured analytics use cases.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: Direct Lake
+    - id: C
+      label: Lakehouse
+    - id: D
+      label: Dimension table
+  tags:
+  - dp600
+  - lakehouse
+  - drop-down
+- uid: DD58C30A-381D-4AD6-A60F-AFF0B02691B1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Lakehouse: ______ calculating results over related rows. {{S1}}
+
+    - CALCULATE function: A DAX function that evaluates an expression in modified filter context. {{S2}}
+
+    - Git integration: ______ calculating results over related rows. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Lakehouse: An analytics architecture combining lake storage with table management.
+
+    - CALCULATE function: A DAX function that evaluates an expression in modified filter context.
+
+    - Git integration: Version-control connection for supported Fabric items.
+
+
+    It supports Spark processing alongside structured analytics use cases.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - lakehouse
+  - yes-no
+- uid: DEB2FE70-925B-4601-BDE6-CD61480458CD
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Precomputed summary data used to speed analytical queries. {{M1}}
+
+    - An analytics architecture combining lake storage with table management. {{M2}}
+
+    - A modeling approach with fact and dimension tables. {{M3}}
+  answer: >-
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+    - Lakehouse: An analytics architecture combining lake storage with table management.
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+
+    It supports Spark processing alongside structured analytics use cases.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Lakehouse
+    - id: B
+      label: Dataflow Gen2
+    - id: C
+      label: Star schema
+    - id: D
+      label: Aggregation
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Lakehouse
+    - id: B
+      label: Dataflow Gen2
+    - id: C
+      label: Star schema
+    - id: D
+      label: Aggregation
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Lakehouse
+    - id: B
+      label: Dataflow Gen2
+    - id: C
+      label: Star schema
+    - id: D
+      label: Aggregation
+  tags:
+  - dp600
+  - lakehouse
+  - matching
+- uid: 5A53623D-14C5-484F-A76F-41713F8A34E2
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An analytics architecture combining lake storage with table management."
+
+
+    **Proposed solution:** Use Lakehouse.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Lakehouse: An analytics architecture combining lake storage with table management.
+
+
+    It supports Spark processing alongside structured analytics use cases.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - lakehouse
+  - solution-evaluation
+- uid: 5DC94F63-48DB-4202-99ED-8B6B62464784
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Warehouse?
+
+
+    {{CHOICE}}
+  answer: >-
+    Warehouse: A SQL-oriented analytical data store in Fabric.
+
+
+    Warehouses target relational modeling and SQL analytics workflows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: The number of distinct values in a column.
+    - id: B
+      label: A governed analytical model exposing measures, relationships, and data.
+    - id: C
+      label: A SQL query interface to supported lakehouse tables.
+    - id: D
+      label: A SQL-oriented analytical data store in Fabric.
+  tags:
+  - dp600
+  - warehouse
+  - single-choice
+- uid: DE029D29-A682-42D1-B3C5-4A6A66695DEE
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A SQL-oriented analytical data store in Fabric.
+  answer: >-
+    Warehouse
+
+
+    Warehouses target relational modeling and SQL analytics workflows.
+  elements: []
+  tags:
+  - dp600
+  - warehouse
+  - fill-in-the-blank
+- uid: 580F0ECF-A4F6-449D-9A03-9B93E2077C9A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Warehouse is and when you would use it.
+  answer: >-
+    A SQL-oriented analytical data store in Fabric.
+
+
+    Warehouses target relational modeling and SQL analytics workflows.
+  elements: []
+  tags:
+  - dp600
+  - warehouse
+  - open-question
+- uid: 613717A4-1242-402E-BCB6-6FE2E637F3E2
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A SQL-oriented analytical data store in Fabric."
+
+
+    {{CHOICE}}
+  answer: >-
+    Warehouse: A SQL-oriented analytical data store in Fabric.
+
+
+    Warehouses target relational modeling and SQL analytics workflows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Warehouse
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Semantic model
+  tags:
+  - dp600
+  - warehouse
+  - single-choice
+- uid: A4766CE1-4C72-453C-B932-8979A395D01E
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Warehouse: A SQL-oriented analytical data store in Fabric.
+
+    - Direct Lake: A semantic model storage mode optimized for data in OneLake.
+
+
+    Warehouses target relational modeling and SQL analytics workflows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Warehouse: A controlled path to promote assets through environments.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Direct Lake: A semantic model storage mode optimized for data in OneLake.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Object-level security (OLS): A permission grouping for managing Fabric workspace content.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Warehouse: A SQL-oriented analytical data store in Fabric.'
+    expected: true
+  tags:
+  - dp600
+  - warehouse
+  - multiple-choice
+- uid: 15B860CD-ECB6-4F75-8C13-967EE0FFB21C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A governed analytical model exposing measures, relationships, and data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+
+    Well-designed semantic models make reusable reporting consistent.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Semantic model
+    - id: B
+      label: Direct Lake
+    - id: C
+      label: XMLA endpoint
+    - id: D
+      label: Dimension table
+  tags:
+  - dp600
+  - semantic-model
+  - drop-down
+- uid: 0484BC68-7D59-4A11-B21D-1B8F44B8BE15
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - DirectQuery: A query mode that sends queries to the underlying data source. {{S1}}
+
+    - Impact analysis: Determining what downstream items depend on a changed asset. {{S2}}
+
+    - Semantic model: A designation promoting trustworthy Fabric items. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - DirectQuery: A query mode that sends queries to the underlying data source.
+
+    - Impact analysis: Determining what downstream items depend on a changed asset.
+
+    - Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+
+    Well-designed semantic models make reusable reporting consistent.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - semantic-model
+  - yes-no
+- uid: 86918E3D-5824-42AC-BC1F-22C7A3857197
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A tool for examining Power BI visual performance. {{M1}}
+
+    - A governed analytical model exposing measures, relationships, and data. {{M2}}
+
+    - ______ containing events or measurable business activities. {{M3}}
+  answer: >-
+    - Performance Analyzer: A tool for examining Power BI visual performance.
+
+    - Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+    - Fact table: A table containing events or measurable business activities.
+
+
+    Well-designed semantic models make reusable reporting consistent.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Semantic model
+    - id: B
+      label: Fact table
+    - id: C
+      label: Performance Analyzer
+    - id: D
+      label: DAX time intelligence
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Semantic model
+    - id: B
+      label: Fact table
+    - id: C
+      label: Performance Analyzer
+    - id: D
+      label: DAX time intelligence
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Semantic model
+    - id: B
+      label: Fact table
+    - id: C
+      label: Performance Analyzer
+    - id: D
+      label: DAX time intelligence
+  tags:
+  - dp600
+  - semantic-model
+  - matching
+- uid: A301C5FD-F09E-48C4-880E-7E1BEB68B405
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A governed analytical model exposing measures, relationships, and data."
+
+
+    **Proposed solution:** Use Semantic model.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+
+    Well-designed semantic models make reusable reporting consistent.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - semantic-model
+  - solution-evaluation
+- uid: 4B90A3B3-6027-48CC-BAF8-6BE4FB95FC66
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Semantic model?
+
+
+    {{CHOICE}}
+  answer: >-
+    Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+
+    Well-designed semantic models make reusable reporting consistent.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A governed analytical model exposing measures, relationships, and data.
+    - id: B
+      label: A SQL-oriented analytical data store in Fabric.
+    - id: C
+      label: ______ that loads data into an in-memory semantic model.
+    - id: D
+      label: ______ for managing supported semantic model metadata.
+  tags:
+  - dp600
+  - semantic-model
+  - single-choice
+- uid: 3FFA88EA-8C99-47E6-BB51-E10D07564510
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A semantic model storage mode optimized for data in OneLake.
+  answer: >-
+    Direct Lake
+
+
+    It reduces the need for traditional imported copies in eligible designs.
+  elements: []
+  tags:
+  - dp600
+  - direct-lake
+  - fill-in-the-blank
+- uid: EE820FA2-7E6A-480B-9155-845657EEADB3
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Direct Lake is and when you would use it.
+  answer: >-
+    A semantic model storage mode optimized for data in OneLake.
+
+
+    It reduces the need for traditional imported copies in eligible designs.
+  elements: []
+  tags:
+  - dp600
+  - direct-lake
+  - open-question
+- uid: 6BE3A948-C6DE-441D-91F6-F7E5A0DDEC4F
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A semantic model storage mode optimized for data in OneLake."
+
+
+    {{CHOICE}}
+  answer: >-
+    Direct Lake: A semantic model storage mode optimized for data in OneLake.
+
+
+    It reduces the need for traditional imported copies in eligible designs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Semantic model
+    - id: B
+      label: DirectQuery
+    - id: C
+      label: Direct Lake
+    - id: D
+      label: XMLA endpoint
+  tags:
+  - dp600
+  - direct-lake
+  - single-choice
+- uid: 870D17A5-CDD6-445D-9361-202A0EF6D23C
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Direct Lake: A semantic model storage mode optimized for data in OneLake.
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    It reduces the need for traditional imported copies in eligible designs.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Direct Lake: A descriptive table used to slice and group measures.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Delta table: Refreshing only selected changing data partitions.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Notebook: An interactive environment for code-based analytics and Spark.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Direct Lake: A semantic model storage mode optimized for data in OneLake.'
+    expected: true
+  tags:
+  - dp600
+  - direct-lake
+  - multiple-choice
+- uid: 119F17F7-6831-4E5B-8427-CE4390D20A11
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A semantic model storage mode optimized for data in OneLake."
+
+
+    {{CHOICE}}
+  answer: >-
+    Direct Lake: A semantic model storage mode optimized for data in OneLake.
+
+
+    It reduces the need for traditional imported copies in eligible designs.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Import mode
+    - id: B
+      label: OneLake
+    - id: C
+      label: Lakehouse
+    - id: D
+      label: Direct Lake
+  tags:
+  - dp600
+  - direct-lake
+  - drop-down
+- uid: 6EE58CB5-3539-4A88-9918-3A428BC61E78
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Import mode: ______ that loads data into an in-memory semantic model. {{S1}}
+
+    - SQL analytics endpoint: Data access control that filters rows for users or roles. {{S2}}
+
+    - Deployment pipeline: A tool for examining Power BI visual performance. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Import mode: A mode that loads data into an in-memory semantic model.
+
+    - SQL analytics endpoint: A SQL query interface to supported lakehouse tables.
+
+    - Deployment pipeline: A controlled path to promote assets through environments.
+
+
+    Imports usually require refresh to reflect source updates.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - import-mode
+  - yes-no
+- uid: E084A61B-33A8-4D1B-832D-450A52005D61
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Version-control connection for supported Fabric items. {{M1}}
+
+    - ______ that loads data into an in-memory semantic model. {{M2}}
+
+    - ______ format with transaction log and scalable analytics capabilities. {{M3}}
+  answer: >-
+    - Git integration: Version-control connection for supported Fabric items.
+
+    - Import mode: A mode that loads data into an in-memory semantic model.
+
+    - Delta table: A table format with transaction log and scalable analytics capabilities.
+
+
+    Imports usually require refresh to reflect source updates.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Git integration
+    - id: B
+      label: Import mode
+    - id: C
+      label: Star schema
+    - id: D
+      label: Delta table
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Git integration
+    - id: B
+      label: Import mode
+    - id: C
+      label: Star schema
+    - id: D
+      label: Delta table
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Git integration
+    - id: B
+      label: Import mode
+    - id: C
+      label: Star schema
+    - id: D
+      label: Delta table
+  tags:
+  - dp600
+  - import-mode
+  - matching
+- uid: 8D9B58E3-BF97-4D5F-A881-4AFE06F4ED17
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "______ that loads data into an in-memory semantic model."
+
+
+    **Proposed solution:** Use Import mode.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Import mode: A mode that loads data into an in-memory semantic model.
+
+
+    Imports usually require refresh to reflect source updates.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - import-mode
+  - solution-evaluation
+- uid: 73D93DD7-A4A9-4495-8E67-3549A569E2A1
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Import mode?
+
+
+    {{CHOICE}}
+  answer: >-
+    Import mode: A mode that loads data into an in-memory semantic model.
+
+
+    Imports usually require refresh to reflect source updates.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ that loads data into an in-memory semantic model.
+    - id: B
+      label: A governed analytical model exposing measures, relationships, and data.
+    - id: C
+      label: ______ for managing supported semantic model metadata.
+    - id: D
+      label: The unified logical data lake for Microsoft Fabric.
+  tags:
+  - dp600
+  - import-mode
+  - single-choice
+- uid: D22A586D-F0FA-4EEF-A07E-4868D079F25C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ that loads data into an in-memory semantic model.
+  answer: >-
+    Import mode
+
+
+    Imports usually require refresh to reflect source updates.
+  elements: []
+  tags:
+  - dp600
+  - import-mode
+  - fill-in-the-blank
+- uid: 4916AB86-2583-4ECE-9F3C-DBA709EA92F5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what DirectQuery is and when you would use it.
+  answer: >-
+    A query mode that sends queries to the underlying data source.
+
+
+    Performance and behavior depend on the underlying source and query design.
+  elements: []
+  tags:
+  - dp600
+  - directquery
+  - open-question
+- uid: FA2B3AFB-FD95-4D25-9C81-E8CEB7D5BBC7
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A query mode that sends queries to the underlying data source."
+
+
+    {{CHOICE}}
+  answer: >-
+    DirectQuery: A query mode that sends queries to the underlying data source.
+
+
+    Performance and behavior depend on the underlying source and query design.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: PBIP project
+    - id: C
+      label: DAX measure
+    - id: D
+      label: Import mode
+  tags:
+  - dp600
+  - directquery
+  - single-choice
+- uid: 6DC40FDE-06E7-4DDE-BDB9-D8B5B85355A6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - DirectQuery: A query mode that sends queries to the underlying data source.
+
+    - Direct Lake: A semantic model storage mode optimized for data in OneLake.
+
+
+    Performance and behavior depend on the underlying source and query design.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'DirectQuery: ______ format with transaction log and scalable analytics capabilities.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'DirectQuery: A query mode that sends queries to the underlying data source.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Direct Lake: A semantic model storage mode optimized for data in OneLake.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'SQL window function: Date-aware calculations such as prior-period comparisons.'
+    expected: false
+  tags:
+  - dp600
+  - directquery
+  - multiple-choice
+- uid: 3200F5B7-4022-48BD-AEB4-E48A2C8B0DFA
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A query mode that sends queries to the underlying data source."
+
+
+    {{CHOICE}}
+  answer: >-
+    DirectQuery: A query mode that sends queries to the underlying data source.
+
+
+    Performance and behavior depend on the underlying source and query design.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: DAX measure
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: DirectQuery
+    - id: D
+      label: OneLake
+  tags:
+  - dp600
+  - directquery
+  - drop-down
+- uid: D3350030-6ADA-4E0E-BAB7-25EFA4459F99
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - XMLA endpoint: ______ for managing supported semantic model metadata. {{S1}}
+
+    - DirectQuery: A query mode that sends queries to the underlying data source. {{S2}}
+
+    - Spark: A modeling approach with fact and dimension tables. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - XMLA endpoint: An endpoint for managing supported semantic model metadata.
+
+    - DirectQuery: A query mode that sends queries to the underlying data source.
+
+    - Spark: A distributed data processing engine.
+
+
+    Performance and behavior depend on the underlying source and query design.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - directquery
+  - yes-no
+- uid: 0D8B05F6-2828-4883-A7F8-1819C3A95F0C
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A DAX expression computed for rows during processing. {{M1}}
+
+    - A modeling approach with fact and dimension tables. {{M2}}
+
+    - A designation promoting trustworthy Fabric items. {{M3}}
+  answer: >-
+    - Calculated column: A DAX expression computed for rows during processing.
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+    - Endorsement: A designation promoting trustworthy Fabric items.
+
+
+    It usually simplifies filters, relationships, and analytics expressions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: DirectQuery
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Star schema
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: DirectQuery
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Star schema
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: DirectQuery
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Star schema
+  tags:
+  - dp600
+  - star-schema
+  - matching
+- uid: BFC22B7A-2DFE-4036-9498-A75AD3818559
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A modeling approach with fact and dimension tables."
+
+
+    **Proposed solution:** Use Fact table.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Star schema.
+
+
+    It usually simplifies filters, relationships, and analytics expressions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - star-schema
+  - solution-evaluation
+- uid: 9A4F6673-B859-48E8-8BF3-C1F855BECEB2
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Star schema?
+
+
+    {{CHOICE}}
+  answer: >-
+    Star schema: A modeling approach with fact and dimension tables.
+
+
+    It usually simplifies filters, relationships, and analytics expressions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Classification metadata describing data sensitivity.
+    - id: B
+      label: A descriptive table used to slice and group measures.
+    - id: C
+      label: The unified logical data lake for Microsoft Fabric.
+    - id: D
+      label: A modeling approach with fact and dimension tables.
+  tags:
+  - dp600
+  - star-schema
+  - single-choice
+- uid: 91AF907D-2D4F-497B-91B0-6DFFB07184D8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A modeling approach with fact and dimension tables.
+  answer: >-
+    Star schema
+
+
+    It usually simplifies filters, relationships, and analytics expressions.
+  elements: []
+  tags:
+  - dp600
+  - star-schema
+  - fill-in-the-blank
+- uid: DF8DDD7F-5A83-413A-BA0B-C2F9E0F13E2D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Star schema is and when you would use it.
+  answer: >-
+    A modeling approach with fact and dimension tables.
+
+
+    It usually simplifies filters, relationships, and analytics expressions.
+  elements: []
+  tags:
+  - dp600
+  - star-schema
+  - open-question
+- uid: D6CD461F-0AEA-4FB0-A957-48C425AC03F1
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ containing events or measurable business activities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Fact table: A table containing events or measurable business activities.
+
+
+    Facts carry keys and measures such as sales amount or quantity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Fabric
+    - id: B
+      label: Star schema
+    - id: C
+      label: Lakehouse
+    - id: D
+      label: Fact table
+  tags:
+  - dp600
+  - fact-table
+  - single-choice
+- uid: 71C4A4CB-752B-49C9-8C8A-0ACF2F36F90B
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Fact table: A table containing events or measurable business activities.
+
+    - Power Query: A transformation engine used for shaping and cleansing data.
+
+
+    Facts carry keys and measures such as sales amount or quantity.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Fact table: Date-aware calculations such as prior-period comparisons.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power Query: A transformation engine used for shaping and cleansing data.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Fact table: ______ containing events or measurable business activities.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Deployment pipeline: A semantic model storage mode optimized for data in OneLake.'
+    expected: false
+  tags:
+  - dp600
+  - fact-table
+  - multiple-choice
+- uid: DE5D1284-2F79-4B04-B8C8-EB4A6F29EF02
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ containing events or measurable business activities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Fact table: A table containing events or measurable business activities.
+
+
+    Facts carry keys and measures such as sales amount or quantity.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Fact table
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Star schema
+  tags:
+  - dp600
+  - fact-table
+  - drop-down
+- uid: AAA7FA98-9F8B-4327-A799-819C1731FF7D
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Fact table: ______ containing events or measurable business activities. {{S1}}
+
+    - XMLA endpoint: ______ for managing supported semantic model metadata. {{S2}}
+
+    - Import mode: A logical reference to data without necessarily copying it. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Fact table: A table containing events or measurable business activities.
+
+    - XMLA endpoint: An endpoint for managing supported semantic model metadata.
+
+    - Import mode: A mode that loads data into an in-memory semantic model.
+
+
+    Facts carry keys and measures such as sales amount or quantity.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - fact-table
+  - yes-no
+- uid: 235CF466-07F2-47DC-8CAE-2D4874C85631
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Precomputed summary data used to speed analytical queries. {{M1}}
+
+    - Data access control that filters rows for users or roles. {{M2}}
+
+    - ______ containing events or measurable business activities. {{M3}}
+  answer: >-
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+    - Row-level security (RLS): Data access control that filters rows for users or roles.
+
+    - Fact table: A table containing events or measurable business activities.
+
+
+    Facts carry keys and measures such as sales amount or quantity.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Aggregation
+    - id: B
+      label: Fact table
+    - id: C
+      label: Row-level security (RLS)
+    - id: D
+      label: Shortcut
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Aggregation
+    - id: B
+      label: Fact table
+    - id: C
+      label: Row-level security (RLS)
+    - id: D
+      label: Shortcut
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Aggregation
+    - id: B
+      label: Fact table
+    - id: C
+      label: Row-level security (RLS)
+    - id: D
+      label: Shortcut
+  tags:
+  - dp600
+  - fact-table
+  - matching
+- uid: 9454E8BA-DD6D-4CB5-ACC2-B965CD209FAC
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A descriptive table used to slice and group measures."
+
+
+    **Proposed solution:** Use Lakehouse.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Dimension table.
+
+
+    Dimensions hold attributes such as product, customer, or date.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - dimension-table
+  - solution-evaluation
+- uid: BBF62C93-D26B-426D-98AE-45777363BE28
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dimension table?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dimension table: A descriptive table used to slice and group measures.
+
+
+    Dimensions hold attributes such as product, customer, or date.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ format with transaction log and scalable analytics capabilities.
+    - id: B
+      label: A descriptive table used to slice and group measures.
+    - id: C
+      label: A unified analytics platform spanning data engineering and BI.
+    - id: D
+      label: A distributed data processing engine.
+  tags:
+  - dp600
+  - dimension-table
+  - single-choice
+- uid: 9D51DEC1-F688-4BFB-B780-DF6AACFA6BCC
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A descriptive table used to slice and group measures.
+  answer: >-
+    Dimension table
+
+
+    Dimensions hold attributes such as product, customer, or date.
+  elements: []
+  tags:
+  - dp600
+  - dimension-table
+  - fill-in-the-blank
+- uid: 9D54BBF0-A3E3-4071-97DE-86FD7123A04B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Dimension table is and when you would use it.
+  answer: >-
+    A descriptive table used to slice and group measures.
+
+
+    Dimensions hold attributes such as product, customer, or date.
+  elements: []
+  tags:
+  - dp600
+  - dimension-table
+  - open-question
+- uid: 023300D3-36DE-496A-A036-161200BE0567
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A descriptive table used to slice and group measures."
+
+
+    {{CHOICE}}
+  answer: >-
+    Dimension table: A descriptive table used to slice and group measures.
+
+
+    Dimensions hold attributes such as product, customer, or date.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Dimension table
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: Lakehouse
+    - id: D
+      label: Delta table
+  tags:
+  - dp600
+  - dimension-table
+  - single-choice
+- uid: 435AE130-5A11-49AF-BAF4-C3BDF8597BF9
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - DAX measure: A reusable calculation evaluated in query filter context.
+
+    - Fact table: A table containing events or measurable business activities.
+
+
+    Measures drive dynamic KPIs and aggregations in reports.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Fact table: ______ containing events or measurable business activities.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'DAX measure: A reusable calculation evaluated in query filter context.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'DAX measure: An analytics architecture combining lake storage with table management.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Sensitivity label: A semantic model storage mode optimized for data in OneLake.'
+    expected: false
+  tags:
+  - dp600
+  - dax-measure
+  - multiple-choice
+- uid: 00E15350-1B85-4A41-9A66-6BEC323A6F9C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A reusable calculation evaluated in query filter context."
+
+
+    {{CHOICE}}
+  answer: >-
+    DAX measure: A reusable calculation evaluated in query filter context.
+
+
+    Measures drive dynamic KPIs and aggregations in reports.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Power Query
+    - id: B
+      label: DAX measure
+    - id: C
+      label: CALCULATE function
+    - id: D
+      label: Spark
+  tags:
+  - dp600
+  - dax-measure
+  - drop-down
+- uid: 80474CC9-26C8-48C7-9E62-C2E8CBA2364F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Direct Lake: A semantic model storage mode optimized for data in OneLake. {{S1}}
+
+    - Performance Analyzer: An interactive environment for code-based analytics and Spark. {{S2}}
+
+    - DAX measure: An interactive environment for code-based analytics and Spark. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Direct Lake: A semantic model storage mode optimized for data in OneLake.
+
+    - Performance Analyzer: A tool for examining Power BI visual performance.
+
+    - DAX measure: A reusable calculation evaluated in query filter context.
+
+
+    Measures drive dynamic KPIs and aggregations in reports.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - dax-measure
+  - yes-no
+- uid: 411F6A57-6E73-491B-B98E-F8E6AF376974
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A Power BI project format suited to source control. {{M1}}
+
+    - Refreshing only selected changing data partitions. {{M2}}
+
+    - A reusable calculation evaluated in query filter context. {{M3}}
+  answer: >-
+    - PBIP project: A Power BI project format suited to source control.
+
+    - Incremental refresh: Refreshing only selected changing data partitions.
+
+    - DAX measure: A reusable calculation evaluated in query filter context.
+
+
+    Measures drive dynamic KPIs and aggregations in reports.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: XMLA endpoint
+    - id: B
+      label: DAX measure
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: PBIP project
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: XMLA endpoint
+    - id: B
+      label: DAX measure
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: PBIP project
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: XMLA endpoint
+    - id: B
+      label: DAX measure
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: PBIP project
+  tags:
+  - dp600
+  - dax-measure
+  - matching
+- uid: 0F78AD69-F014-4AE3-9A0F-25ED1ED76B79
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A reusable calculation evaluated in query filter context."
+
+
+    **Proposed solution:** Use DAX measure.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. DAX measure: A reusable calculation evaluated in query filter context.
+
+
+    Measures drive dynamic KPIs and aggregations in reports.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - dax-measure
+  - solution-evaluation
+- uid: 4DDED4BE-1627-465B-ABE3-1A7CF3884719
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Calculated column?
+
+
+    {{CHOICE}}
+  answer: >-
+    Calculated column: A DAX expression computed for rows during processing.
+
+
+    Calculated columns behave differently from measures and can increase model size.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A distributed data processing engine.
+    - id: B
+      label: The number of distinct values in a column.
+    - id: C
+      label: A DAX expression computed for rows during processing.
+    - id: D
+      label: A unified analytics platform spanning data engineering and BI.
+  tags:
+  - dp600
+  - calculated-column
+  - single-choice
+- uid: B40216BD-7648-4E71-8292-8754ACF4D08E
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A DAX expression computed for rows during processing.
+  answer: >-
+    Calculated column
+
+
+    Calculated columns behave differently from measures and can increase model size.
+  elements: []
+  tags:
+  - dp600
+  - calculated-column
+  - fill-in-the-blank
+- uid: DCE37D7A-F156-4538-A432-42D6AADA6750
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Calculated column is and when you would use it.
+  answer: >-
+    A DAX expression computed for rows during processing.
+
+
+    Calculated columns behave differently from measures and can increase model size.
+  elements: []
+  tags:
+  - dp600
+  - calculated-column
+  - open-question
+- uid: 3C1E62E3-B132-43E8-8B57-AF5C3C547E6B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A DAX expression computed for rows during processing."
+
+
+    {{CHOICE}}
+  answer: >-
+    Calculated column: A DAX expression computed for rows during processing.
+
+
+    Calculated columns behave differently from measures and can increase model size.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: CALCULATE function
+    - id: C
+      label: Spark
+    - id: D
+      label: DAX measure
+  tags:
+  - dp600
+  - calculated-column
+  - single-choice
+- uid: D1CC9C08-AF57-4D67-8432-FDD40C76AF7A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Calculated column: A DAX expression computed for rows during processing.
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    Calculated columns behave differently from measures and can increase model size.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Calculated column: A designation promoting trustworthy Fabric items.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Object-level security (OLS): A descriptive table used to slice and group measures.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Calculated column: A DAX expression computed for rows during processing.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Notebook: An interactive environment for code-based analytics and Spark.'
+    expected: true
+  tags:
+  - dp600
+  - calculated-column
+  - multiple-choice
+- uid: E615B659-D92A-4790-A494-71F745D9F53F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The set of filters affecting expression evaluation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Filter context: The set of filters affecting expression evaluation.
+
+
+    Visuals, slicers, and CALCULATE can influence filter context.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Filter context
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: DAX measure
+    - id: D
+      label: Endorsement
+  tags:
+  - dp600
+  - filter-context
+  - drop-down
+- uid: 1243A52E-F92E-4121-84D9-F313A6CA05D3
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Notebook: An interactive environment for code-based analytics and Spark. {{S1}}
+
+    - Filter context: ______ that loads data into an in-memory semantic model. {{S2}}
+
+    - DAX time intelligence: Date-aware calculations such as prior-period comparisons. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+    - Filter context: The set of filters affecting expression evaluation.
+
+    - DAX time intelligence: Date-aware calculations such as prior-period comparisons.
+
+
+    Visuals, slicers, and CALCULATE can influence filter context.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - filter-context
+  - yes-no
+- uid: 8DC03732-B168-4E6A-96DE-BE15128E7CD1
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Version-control connection for supported Fabric items. {{M1}}
+
+    - A designation promoting trustworthy Fabric items. {{M2}}
+
+    - The set of filters affecting expression evaluation. {{M3}}
+  answer: >-
+    - Git integration: Version-control connection for supported Fabric items.
+
+    - Endorsement: A designation promoting trustworthy Fabric items.
+
+    - Filter context: The set of filters affecting expression evaluation.
+
+
+    Visuals, slicers, and CALCULATE can influence filter context.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Git integration
+    - id: B
+      label: Row-level security (RLS)
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Filter context
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Git integration
+    - id: B
+      label: Row-level security (RLS)
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Filter context
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Git integration
+    - id: B
+      label: Row-level security (RLS)
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Filter context
+  tags:
+  - dp600
+  - filter-context
+  - matching
+- uid: EF0E89C4-84EA-474C-B1FB-0358D1716D54
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "The set of filters affecting expression evaluation."
+
+
+    **Proposed solution:** Use CALCULATE function.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Filter context.
+
+
+    Visuals, slicers, and CALCULATE can influence filter context.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - filter-context
+  - solution-evaluation
+- uid: 27B2CE0B-40D9-4DF1-94E2-F9ADB48425FD
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Filter context?
+
+
+    {{CHOICE}}
+  answer: >-
+    Filter context: The set of filters affecting expression evaluation.
+
+
+    Visuals, slicers, and CALCULATE can influence filter context.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: The number of distinct values in a column.
+    - id: B
+      label: A DAX function that evaluates an expression in modified filter context.
+    - id: C
+      label: A distributed data processing engine.
+    - id: D
+      label: The set of filters affecting expression evaluation.
+  tags:
+  - dp600
+  - filter-context
+  - single-choice
+- uid: 05B51BBF-EAF1-440F-AF81-D1AA43E306B3
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A DAX function that evaluates an expression in modified filter context.
+  answer: >-
+    CALCULATE function
+
+
+    It is central for time intelligence and conditional measures.
+  elements: []
+  tags:
+  - dp600
+  - calculate-function
+  - fill-in-the-blank
+- uid: E7B7740A-CA4C-4687-B100-01F509C6228F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what CALCULATE function is and when you would use it.
+  answer: >-
+    A DAX function that evaluates an expression in modified filter context.
+
+
+    It is central for time intelligence and conditional measures.
+  elements: []
+  tags:
+  - dp600
+  - calculate-function
+  - open-question
+- uid: 5042F074-D594-45B7-85B9-A2E23533F61C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A DAX function that evaluates an expression in modified filter context."
+
+
+    {{CHOICE}}
+  answer: >-
+    CALCULATE function: A DAX function that evaluates an expression in modified filter context.
+
+
+    It is central for time intelligence and conditional measures.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: CALCULATE function
+    - id: B
+      label: Filter context
+    - id: C
+      label: Calculated column
+    - id: D
+      label: Relationship direction
+  tags:
+  - dp600
+  - calculate-function
+  - single-choice
+- uid: D43E5504-80AF-4A5E-B603-9C43094EF22D
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - CALCULATE function: A DAX function that evaluates an expression in modified filter context.
+
+    - Deployment pipeline: A controlled path to promote assets through environments.
+
+
+    It is central for time intelligence and conditional measures.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Row-level security (RLS): Version-control connection for supported Fabric items.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'CALCULATE function: Refreshing only selected changing data partitions.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'CALCULATE function: A DAX function that evaluates an expression in modified filter context.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Deployment pipeline: A controlled path to promote assets through environments.'
+    expected: true
+  tags:
+  - dp600
+  - calculate-function
+  - multiple-choice
+- uid: 4B141EAB-CE1A-4912-A8B4-F3516C8AEF16
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A DAX function that evaluates an expression in modified filter context."
+
+
+    {{CHOICE}}
+  answer: >-
+    CALCULATE function: A DAX function that evaluates an expression in modified filter context.
+
+
+    It is central for time intelligence and conditional measures.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Relationship direction
+    - id: B
+      label: Warehouse
+    - id: C
+      label: DAX measure
+    - id: D
+      label: CALCULATE function
+  tags:
+  - dp600
+  - calculate-function
+  - drop-down
+- uid: 3FD2409B-87D6-4BAE-92BA-02C860F92EDC
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Deployment pipeline: ______ that loads data into an in-memory semantic model. {{S1}}
+
+    - Row-level security (RLS): Data access control that filters rows for users or roles. {{S2}}
+
+    - Sensitivity label: Classification metadata describing data sensitivity. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Deployment pipeline: A controlled path to promote assets through environments.
+
+    - Row-level security (RLS): Data access control that filters rows for users or roles.
+
+    - Sensitivity label: Classification metadata describing data sensitivity.
+
+
+    RLS enforces per-user visibility within supported models.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - row-level-security-rls
+  - yes-no
+- uid: C8D0C31A-4424-49B9-81B3-969221CBCB10
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Data access control that filters rows for users or roles. {{M1}}
+
+    - Date-aware calculations such as prior-period comparisons. {{M2}}
+
+    - ______ format with transaction log and scalable analytics capabilities. {{M3}}
+  answer: >-
+    - Row-level security (RLS): Data access control that filters rows for users or roles.
+
+    - DAX time intelligence: Date-aware calculations such as prior-period comparisons.
+
+    - Delta table: A table format with transaction log and scalable analytics capabilities.
+
+
+    RLS enforces per-user visibility within supported models.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: Star schema
+    - id: C
+      label: DAX time intelligence
+    - id: D
+      label: Row-level security (RLS)
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: Star schema
+    - id: C
+      label: DAX time intelligence
+    - id: D
+      label: Row-level security (RLS)
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: Star schema
+    - id: C
+      label: DAX time intelligence
+    - id: D
+      label: Row-level security (RLS)
+  tags:
+  - dp600
+  - row-level-security-rls
+  - matching
+- uid: CCE029AF-63DA-417F-86C9-4ECDF598BC1F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Data access control that filters rows for users or roles."
+
+
+    **Proposed solution:** Use Row-level security (RLS).
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Row-level security (RLS): Data access control that filters rows for users or roles.
+
+
+    RLS enforces per-user visibility within supported models.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - row-level-security-rls
+  - solution-evaluation
+- uid: E8F48DDA-D94A-4FFC-8A80-5C18521BD8ED
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Row-level security (RLS)?
+
+
+    {{CHOICE}}
+  answer: >-
+    Row-level security (RLS): Data access control that filters rows for users or roles.
+
+
+    RLS enforces per-user visibility within supported models.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Version-control connection for supported Fabric items.
+    - id: B
+      label: Control limiting access to selected model objects.
+    - id: C
+      label: The unified logical data lake for Microsoft Fabric.
+    - id: D
+      label: Data access control that filters rows for users or roles.
+  tags:
+  - dp600
+  - row-level-security-rls
+  - single-choice
+- uid: 2A33F360-DCD0-4F58-A7D8-5182521B760B
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Data access control that filters rows for users or roles.
+  answer: >-
+    Row-level security (RLS)
+
+
+    RLS enforces per-user visibility within supported models.
+  elements: []
+  tags:
+  - dp600
+  - row-level-security-rls
+  - fill-in-the-blank
+- uid: 5FFBD365-80ED-477B-95D6-B0F0881C6013
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Object-level security (OLS) is and when you would use it.
+  answer: >-
+    Control limiting access to selected model objects.
+
+
+    OLS can hide protected tables or columns from unauthorized roles.
+  elements: []
+  tags:
+  - dp600
+  - object-level-security-ols
+  - open-question
+- uid: 2AD8F0F1-BAEC-4DF7-81CD-CB82766A9E3C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Control limiting access to selected model objects."
+
+
+    {{CHOICE}}
+  answer: >-
+    Object-level security (OLS): Control limiting access to selected model objects.
+
+
+    OLS can hide protected tables or columns from unauthorized roles.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Fabric
+    - id: B
+      label: Row-level security (RLS)
+    - id: C
+      label: Object-level security (OLS)
+    - id: D
+      label: Incremental refresh
+  tags:
+  - dp600
+  - object-level-security-ols
+  - single-choice
+- uid: 5A307A22-AB41-4FC3-874F-6EF2F87F70F9
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Object-level security (OLS): Control limiting access to selected model objects.
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    OLS can hide protected tables or columns from unauthorized roles.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Object-level security (OLS): A logical reference to data without necessarily copying it.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Notebook: An interactive environment for code-based analytics and Spark.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Cardinality: A controlled path to promote assets through environments.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Object-level security (OLS): Control limiting access to selected model objects.'
+    expected: true
+  tags:
+  - dp600
+  - object-level-security-ols
+  - multiple-choice
+- uid: C07EC6C1-D055-4F02-BD0E-24F503275640
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Control limiting access to selected model objects."
+
+
+    {{CHOICE}}
+  answer: >-
+    Object-level security (OLS): Control limiting access to selected model objects.
+
+
+    OLS can hide protected tables or columns from unauthorized roles.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Incremental refresh
+    - id: B
+      label: Object-level security (OLS)
+    - id: C
+      label: Semantic model
+    - id: D
+      label: Row-level security (RLS)
+  tags:
+  - dp600
+  - object-level-security-ols
+  - drop-down
+- uid: 2EC9B942-2B2E-4ED5-8DD1-5DC88706BDCD
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Dimension table: A descriptive table used to slice and group measures. {{S1}}
+
+    - Object-level security (OLS): A unified analytics platform spanning data engineering and BI. {{S2}}
+
+    - Performance Analyzer: A tool for examining Power BI visual performance. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Dimension table: A descriptive table used to slice and group measures.
+
+    - Object-level security (OLS): Control limiting access to selected model objects.
+
+    - Performance Analyzer: A tool for examining Power BI visual performance.
+
+
+    OLS can hide protected tables or columns from unauthorized roles.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - object-level-security-ols
+  - yes-no
+- uid: 2E07FFD3-FA44-44C2-8CCD-E32A6974B412
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A DAX expression computed for rows during processing. {{M1}}
+
+    - Classification metadata describing data sensitivity. {{M2}}
+
+    - A transformation engine used for shaping and cleansing data. {{M3}}
+  answer: >-
+    - Calculated column: A DAX expression computed for rows during processing.
+
+    - Sensitivity label: Classification metadata describing data sensitivity.
+
+    - Power Query: A transformation engine used for shaping and cleansing data.
+
+
+    Labels help apply governance and protection across supported items.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Sensitivity label
+    - id: B
+      label: Delta table
+    - id: C
+      label: Calculated column
+    - id: D
+      label: Power Query
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Sensitivity label
+    - id: B
+      label: Delta table
+    - id: C
+      label: Calculated column
+    - id: D
+      label: Power Query
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Sensitivity label
+    - id: B
+      label: Delta table
+    - id: C
+      label: Calculated column
+    - id: D
+      label: Power Query
+  tags:
+  - dp600
+  - sensitivity-label
+  - matching
+- uid: 19635941-BBAD-4173-A397-00D15CA4876F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Classification metadata describing data sensitivity."
+
+
+    **Proposed solution:** Use Sensitivity label.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Sensitivity label: Classification metadata describing data sensitivity.
+
+
+    Labels help apply governance and protection across supported items.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - sensitivity-label
+  - solution-evaluation
+- uid: C6341FF5-3017-4C09-9D57-218BE1633BDA
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Sensitivity label?
+
+
+    {{CHOICE}}
+  answer: >-
+    Sensitivity label: Classification metadata describing data sensitivity.
+
+
+    Labels help apply governance and protection across supported items.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Classification metadata describing data sensitivity.
+    - id: B
+      label: A unified analytics platform spanning data engineering and BI.
+    - id: C
+      label: ______ for managing supported semantic model metadata.
+    - id: D
+      label: The number of distinct values in a column.
+  tags:
+  - dp600
+  - sensitivity-label
+  - single-choice
+- uid: 7773347D-0D2D-4A9C-B88A-0F4F423D8C49
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Classification metadata describing data sensitivity.
+  answer: >-
+    Sensitivity label
+
+
+    Labels help apply governance and protection across supported items.
+  elements: []
+  tags:
+  - dp600
+  - sensitivity-label
+  - fill-in-the-blank
+- uid: 916B5B1F-B890-447D-B6E7-EB9E703D984C
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Sensitivity label is and when you would use it.
+  answer: >-
+    Classification metadata describing data sensitivity.
+
+
+    Labels help apply governance and protection across supported items.
+  elements: []
+  tags:
+  - dp600
+  - sensitivity-label
+  - open-question
+- uid: B15AEF4B-A21B-478E-B79F-01320418383E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A designation promoting trustworthy Fabric items."
+
+
+    {{CHOICE}}
+  answer: >-
+    Endorsement: A designation promoting trustworthy Fabric items.
+
+
+    Promoted and certified items assist users in finding governed assets.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Cardinality
+    - id: B
+      label: Endorsement
+    - id: C
+      label: OneLake
+    - id: D
+      label: Spark
+  tags:
+  - dp600
+  - endorsement
+  - single-choice
+- uid: F4C6A945-ECFF-4841-BE08-0C1CCC68EFBD
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Endorsement: A designation promoting trustworthy Fabric items.
+
+    - Row-level security (RLS): Data access control that filters rows for users or roles.
+
+
+    Promoted and certified items assist users in finding governed assets.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Endorsement: A designation promoting trustworthy Fabric items.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Object-level security (OLS): A query mode that sends queries to the underlying data source.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Row-level security (RLS): Data access control that filters rows for users or roles.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Endorsement: A managed Power Query-based data preparation experience.'
+    expected: false
+  tags:
+  - dp600
+  - endorsement
+  - multiple-choice
+- uid: 9A344118-CDC5-4A4D-8AF4-C67A854CF6DA
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A designation promoting trustworthy Fabric items."
+
+
+    {{CHOICE}}
+  answer: >-
+    Endorsement: A designation promoting trustworthy Fabric items.
+
+
+    Promoted and certified items assist users in finding governed assets.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Git integration
+    - id: B
+      label: Warehouse
+    - id: C
+      label: Spark
+    - id: D
+      label: Endorsement
+  tags:
+  - dp600
+  - endorsement
+  - drop-down
+- uid: 17AA4621-C82E-4E51-9007-E98F72D68D9D
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Performance Analyzer: ______ for managing supported semantic model metadata. {{S1}}
+
+    - Endorsement: A designation promoting trustworthy Fabric items. {{S2}}
+
+    - Filter context: A managed Power Query-based data preparation experience. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Performance Analyzer: A tool for examining Power BI visual performance.
+
+    - Endorsement: A designation promoting trustworthy Fabric items.
+
+    - Filter context: The set of filters affecting expression evaluation.
+
+
+    Promoted and certified items assist users in finding governed assets.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - endorsement
+  - yes-no
+- uid: 6B7C0415-3455-4517-A597-6DB9667F2610
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A DAX expression computed for rows during processing. {{M1}}
+
+    - A designation promoting trustworthy Fabric items. {{M2}}
+
+    - ______ for managing supported semantic model metadata. {{M3}}
+  answer: >-
+    - Calculated column: A DAX expression computed for rows during processing.
+
+    - Endorsement: A designation promoting trustworthy Fabric items.
+
+    - XMLA endpoint: An endpoint for managing supported semantic model metadata.
+
+
+    Promoted and certified items assist users in finding governed assets.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: Endorsement
+    - id: C
+      label: CALCULATE function
+    - id: D
+      label: XMLA endpoint
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: Endorsement
+    - id: C
+      label: CALCULATE function
+    - id: D
+      label: XMLA endpoint
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: Endorsement
+    - id: C
+      label: CALCULATE function
+    - id: D
+      label: XMLA endpoint
+  tags:
+  - dp600
+  - endorsement
+  - matching
+- uid: 1EB66EE1-5CB3-4F8B-9920-C7FC73B9ECC1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A permission grouping for managing Fabric workspace content."
+
+
+    **Proposed solution:** Use Sensitivity label.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Workspace role.
+
+
+    Workspace roles should align with creator and consumer responsibilities.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - workspace-role
+  - solution-evaluation
+- uid: 76AC28F1-FA7C-4848-B882-8FF327E7FD51
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Workspace role?
+
+
+    {{CHOICE}}
+  answer: >-
+    Workspace role: A permission grouping for managing Fabric workspace content.
+
+
+    Workspace roles should align with creator and consumer responsibilities.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: The number of distinct values in a column.
+    - id: B
+      label: A unified analytics platform spanning data engineering and BI.
+    - id: C
+      label: A permission grouping for managing Fabric workspace content.
+    - id: D
+      label: A designation promoting trustworthy Fabric items.
+  tags:
+  - dp600
+  - workspace-role
+  - single-choice
+- uid: E10E23F2-31DB-4853-9275-29AC1702D1F8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A permission grouping for managing Fabric workspace content.
+  answer: >-
+    Workspace role
+
+
+    Workspace roles should align with creator and consumer responsibilities.
+  elements: []
+  tags:
+  - dp600
+  - workspace-role
+  - fill-in-the-blank
+- uid: E801328A-FD0D-4F09-92D9-AB03455B3283
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Workspace role is and when you would use it.
+  answer: >-
+    A permission grouping for managing Fabric workspace content.
+
+
+    Workspace roles should align with creator and consumer responsibilities.
+  elements: []
+  tags:
+  - dp600
+  - workspace-role
+  - open-question
+- uid: 14AFFBBF-43C2-47E0-A8AA-10A1AC7685F5
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A permission grouping for managing Fabric workspace content."
+
+
+    {{CHOICE}}
+  answer: >-
+    Workspace role: A permission grouping for managing Fabric workspace content.
+
+
+    Workspace roles should align with creator and consumer responsibilities.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: XMLA endpoint
+    - id: B
+      label: Workspace role
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Warehouse
+  tags:
+  - dp600
+  - workspace-role
+  - single-choice
+- uid: B343A80F-921A-4865-9AAB-1BCD4ECA543E
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Deployment pipeline: A controlled path to promote assets through environments.
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+
+    Pipelines reduce unmanaged production changes.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Deployment pipeline: A controlled path to promote assets through environments.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Deployment pipeline: The filter propagation setting between model tables.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Star schema: A modeling approach with fact and dimension tables.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Row-level security (RLS): Version-control connection for supported Fabric items.'
+    expected: false
+  tags:
+  - dp600
+  - deployment-pipeline
+  - multiple-choice
+- uid: E141D0E5-E6E0-403B-AB0E-0ED69F1FB253
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A controlled path to promote assets through environments."
+
+
+    {{CHOICE}}
+  answer: >-
+    Deployment pipeline: A controlled path to promote assets through environments.
+
+
+    Pipelines reduce unmanaged production changes.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Notebook
+    - id: B
+      label: Endorsement
+    - id: C
+      label: Deployment pipeline
+    - id: D
+      label: OneLake
+  tags:
+  - dp600
+  - deployment-pipeline
+  - drop-down
+- uid: 87469029-AFF6-4ABF-A2FB-E16BAB215168
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Deployment pipeline: A managed Power Query-based data preparation experience. {{S1}}
+
+    - Calculated column: A DAX expression computed for rows during processing. {{S2}}
+
+    - Direct Lake: A managed Power Query-based data preparation experience. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Deployment pipeline: A controlled path to promote assets through environments.
+
+    - Calculated column: A DAX expression computed for rows during processing.
+
+    - Direct Lake: A semantic model storage mode optimized for data in OneLake.
+
+
+    Pipelines reduce unmanaged production changes.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - deployment-pipeline
+  - yes-no
+- uid: 39172054-EAD1-4A0A-8A14-3C94930CE210
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An interactive environment for code-based analytics and Spark. {{M1}}
+
+    - Version-control connection for supported Fabric items. {{M2}}
+
+    - A controlled path to promote assets through environments. {{M3}}
+  answer: >-
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+    - Git integration: Version-control connection for supported Fabric items.
+
+    - Deployment pipeline: A controlled path to promote assets through environments.
+
+
+    Pipelines reduce unmanaged production changes.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Direct Lake
+    - id: B
+      label: Deployment pipeline
+    - id: C
+      label: Notebook
+    - id: D
+      label: Git integration
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Direct Lake
+    - id: B
+      label: Deployment pipeline
+    - id: C
+      label: Notebook
+    - id: D
+      label: Git integration
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Direct Lake
+    - id: B
+      label: Deployment pipeline
+    - id: C
+      label: Notebook
+    - id: D
+      label: Git integration
+  tags:
+  - dp600
+  - deployment-pipeline
+  - matching
+- uid: 1B57EA56-0EA2-4822-A81C-EF855E2232AE
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A controlled path to promote assets through environments."
+
+
+    **Proposed solution:** Use Deployment pipeline.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Deployment pipeline: A controlled path to promote assets through environments.
+
+
+    Pipelines reduce unmanaged production changes.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - deployment-pipeline
+  - solution-evaluation
+- uid: 8C09A5A4-C27D-4BF4-B243-4E925A5BCDB2
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Git integration?
+
+
+    {{CHOICE}}
+  answer: >-
+    Git integration: Version-control connection for supported Fabric items.
+
+
+    Source control enables collaboration and change tracking.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Version-control connection for supported Fabric items.
+    - id: B
+      label: A SQL query interface to supported lakehouse tables.
+    - id: C
+      label: A distributed data processing engine.
+    - id: D
+      label: A designation promoting trustworthy Fabric items.
+  tags:
+  - dp600
+  - git-integration
+  - single-choice
+- uid: B2520E40-94C0-46B0-B962-C8819C6D4D46
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Version-control connection for supported Fabric items.
+  answer: >-
+    Git integration
+
+
+    Source control enables collaboration and change tracking.
+  elements: []
+  tags:
+  - dp600
+  - git-integration
+  - fill-in-the-blank
+- uid: 21FB37FD-B268-44CC-AEAE-A9A3C21C3FD1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Git integration is and when you would use it.
+  answer: >-
+    Version-control connection for supported Fabric items.
+
+
+    Source control enables collaboration and change tracking.
+  elements: []
+  tags:
+  - dp600
+  - git-integration
+  - open-question
+- uid: 301B5662-F667-44DA-955B-303879AC5996
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Version-control connection for supported Fabric items."
+
+
+    {{CHOICE}}
+  answer: >-
+    Git integration: Version-control connection for supported Fabric items.
+
+
+    Source control enables collaboration and change tracking.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: PBIP project
+    - id: B
+      label: Spark
+    - id: C
+      label: XMLA endpoint
+    - id: D
+      label: Git integration
+  tags:
+  - dp600
+  - git-integration
+  - single-choice
+- uid: E272B0E5-5890-4719-9359-A68FDE00EFC6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Git integration: Version-control connection for supported Fabric items.
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+
+    Source control enables collaboration and change tracking.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Aggregation: Precomputed summary data used to speed analytical queries.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Notebook: Pushing eligible transformations back to a data source.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Git integration: Version-control connection for supported Fabric items.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Git integration: A DAX expression computed for rows during processing.'
+    expected: false
+  tags:
+  - dp600
+  - git-integration
+  - multiple-choice
+- uid: 1FB0154F-4B2A-4E57-B1FB-AC5E5CE7CD2C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Power BI project format suited to source control."
+
+
+    {{CHOICE}}
+  answer: >-
+    PBIP project: A Power BI project format suited to source control.
+
+
+    Projects make report and model files more development-friendly.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Performance Analyzer
+    - id: B
+      label: Git integration
+    - id: C
+      label: PBIP project
+    - id: D
+      label: Power Query
+  tags:
+  - dp600
+  - pbip-project
+  - drop-down
+- uid: 566D33FC-4925-4EC2-86E0-3475D048F405
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Star schema: A modeling approach with fact and dimension tables. {{S1}}
+
+    - Aggregation: A SQL-oriented analytical data store in Fabric. {{S2}}
+
+    - PBIP project: A Power BI project format suited to source control. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+    - PBIP project: A Power BI project format suited to source control.
+
+
+    Projects make report and model files more development-friendly.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - pbip-project
+  - yes-no
+- uid: F85659D4-18CD-4507-A53B-ADB968439B1F
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A DAX expression computed for rows during processing. {{M1}}
+
+    - An analytics architecture combining lake storage with table management. {{M2}}
+
+    - A Power BI project format suited to source control. {{M3}}
+  answer: >-
+    - Calculated column: A DAX expression computed for rows during processing.
+
+    - Lakehouse: An analytics architecture combining lake storage with table management.
+
+    - PBIP project: A Power BI project format suited to source control.
+
+
+    Projects make report and model files more development-friendly.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: XMLA endpoint
+    - id: B
+      label: Calculated column
+    - id: C
+      label: Lakehouse
+    - id: D
+      label: PBIP project
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: XMLA endpoint
+    - id: B
+      label: Calculated column
+    - id: C
+      label: Lakehouse
+    - id: D
+      label: PBIP project
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: XMLA endpoint
+    - id: B
+      label: Calculated column
+    - id: C
+      label: Lakehouse
+    - id: D
+      label: PBIP project
+  tags:
+  - dp600
+  - pbip-project
+  - matching
+- uid: 1C365D2A-0771-4DBD-A6FD-F8AFEDAC74C1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A Power BI project format suited to source control."
+
+
+    **Proposed solution:** Use PBIP project.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. PBIP project: A Power BI project format suited to source control.
+
+
+    Projects make report and model files more development-friendly.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - pbip-project
+  - solution-evaluation
+- uid: FA892E8F-7146-46D4-85EE-DA8AEFE11017
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes PBIP project?
+
+
+    {{CHOICE}}
+  answer: >-
+    PBIP project: A Power BI project format suited to source control.
+
+
+    Projects make report and model files more development-friendly.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A tool for examining Power BI visual performance.
+    - id: B
+      label: A distributed data processing engine.
+    - id: C
+      label: A transformation engine used for shaping and cleansing data.
+    - id: D
+      label: A Power BI project format suited to source control.
+  tags:
+  - dp600
+  - pbip-project
+  - single-choice
+- uid: D5CA190D-BC00-446E-A02E-A6974B772AF2
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ for managing supported semantic model metadata.
+  answer: >-
+    XMLA endpoint
+
+
+    XMLA can enable external tools and advanced model management.
+  elements: []
+  tags:
+  - dp600
+  - xmla-endpoint
+  - fill-in-the-blank
+- uid: 571C2B3C-96FC-446F-89E8-2B40277B37CC
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what XMLA endpoint is and when you would use it.
+  answer: >-
+    An endpoint for managing supported semantic model metadata.
+
+
+    XMLA can enable external tools and advanced model management.
+  elements: []
+  tags:
+  - dp600
+  - xmla-endpoint
+  - open-question
+- uid: 3CEB546B-F1D6-4984-854D-5D523BB46916
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ for managing supported semantic model metadata."
+
+
+    {{CHOICE}}
+  answer: >-
+    XMLA endpoint: An endpoint for managing supported semantic model metadata.
+
+
+    XMLA can enable external tools and advanced model management.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Direct Lake
+    - id: B
+      label: SQL analytics endpoint
+    - id: C
+      label: XMLA endpoint
+    - id: D
+      label: Workspace role
+  tags:
+  - dp600
+  - xmla-endpoint
+  - single-choice
+- uid: C4AAAC3E-F738-42DB-B8D0-F8D5BE7DA8DE
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - XMLA endpoint: An endpoint for managing supported semantic model metadata.
+
+    - Fact table: A table containing events or measurable business activities.
+
+
+    XMLA can enable external tools and advanced model management.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'XMLA endpoint: ______ for managing supported semantic model metadata.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Relationship direction: A reusable calculation evaluated in query filter context.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'XMLA endpoint: Date-aware calculations such as prior-period comparisons.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Fact table: ______ containing events or measurable business activities.'
+    expected: true
+  tags:
+  - dp600
+  - xmla-endpoint
+  - multiple-choice
+- uid: 5158CD9B-6B0F-4FD4-8785-5E3AAE49D4F5
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ for managing supported semantic model metadata."
+
+
+    {{CHOICE}}
+  answer: >-
+    XMLA endpoint: An endpoint for managing supported semantic model metadata.
+
+
+    XMLA can enable external tools and advanced model management.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Direct Lake
+    - id: B
+      label: XMLA endpoint
+    - id: C
+      label: SQL analytics endpoint
+    - id: D
+      label: Sensitivity label
+  tags:
+  - dp600
+  - xmla-endpoint
+  - drop-down
+- uid: F914FEED-6601-423E-848D-304659672610
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - OneLake: The unified logical data lake for Microsoft Fabric. {{S1}}
+
+    - Dataflow Gen2: A designation promoting trustworthy Fabric items. {{S2}}
+
+    - Calculated column: A DAX expression computed for rows during processing. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - OneLake: The unified logical data lake for Microsoft Fabric.
+
+    - Dataflow Gen2: A managed Power Query-based data preparation experience.
+
+    - Calculated column: A DAX expression computed for rows during processing.
+
+
+    It supports reusable extraction, cleaning, and loading workflows.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - dataflow-gen2
+  - yes-no
+- uid: 9CAA78EE-A7DC-49F9-8FCF-D39EB090A7E3
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - The filter propagation setting between model tables. {{M1}}
+
+    - A managed Power Query-based data preparation experience. {{M2}}
+
+    - Precomputed summary data used to speed analytical queries. {{M3}}
+  answer: >-
+    - Relationship direction: The filter propagation setting between model tables.
+
+    - Dataflow Gen2: A managed Power Query-based data preparation experience.
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+
+    It supports reusable extraction, cleaning, and loading workflows.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Relationship direction
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Dataflow Gen2
+    - id: D
+      label: Incremental refresh
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Relationship direction
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Dataflow Gen2
+    - id: D
+      label: Incremental refresh
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Relationship direction
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Dataflow Gen2
+    - id: D
+      label: Incremental refresh
+  tags:
+  - dp600
+  - dataflow-gen2
+  - matching
+- uid: D25E9C27-39E1-4F15-A7C9-E06B9C722584
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A managed Power Query-based data preparation experience."
+
+
+    **Proposed solution:** Use Dataflow Gen2.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Dataflow Gen2: A managed Power Query-based data preparation experience.
+
+
+    It supports reusable extraction, cleaning, and loading workflows.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - dataflow-gen2
+  - solution-evaluation
+- uid: 7A550420-E0EB-4F37-B6E0-63945B96D23A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Dataflow Gen2?
+
+
+    {{CHOICE}}
+  answer: >-
+    Dataflow Gen2: A managed Power Query-based data preparation experience.
+
+
+    It supports reusable extraction, cleaning, and loading workflows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A transformation engine used for shaping and cleansing data.
+    - id: B
+      label: A managed Power Query-based data preparation experience.
+    - id: C
+      label: Pushing eligible transformations back to a data source.
+    - id: D
+      label: An interactive environment for code-based analytics and Spark.
+  tags:
+  - dp600
+  - dataflow-gen2
+  - single-choice
+- uid: B3F9E17F-713E-4720-BAD3-08080E755AA8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A managed Power Query-based data preparation experience.
+  answer: >-
+    Dataflow Gen2
+
+
+    It supports reusable extraction, cleaning, and loading workflows.
+  elements: []
+  tags:
+  - dp600
+  - dataflow-gen2
+  - fill-in-the-blank
+- uid: 0FEE404E-0091-41D8-8648-34046F38CC22
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power Query is and when you would use it.
+  answer: >-
+    A transformation engine used for shaping and cleansing data.
+
+
+    Folding supported transformations can improve source-side performance.
+  elements: []
+  tags:
+  - dp600
+  - power-query
+  - open-question
+- uid: E3A24613-3B1A-4B19-9252-ED4C6DB20091
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A transformation engine used for shaping and cleansing data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Query: A transformation engine used for shaping and cleansing data.
+
+
+    Folding supported transformations can improve source-side performance.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Spark
+    - id: B
+      label: DAX measure
+    - id: C
+      label: Dataflow Gen2
+    - id: D
+      label: Power Query
+  tags:
+  - dp600
+  - power-query
+  - single-choice
+- uid: 4FA884C2-BEE3-4E9C-A39C-BB1724B4953F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Power Query: A transformation engine used for shaping and cleansing data.
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+
+    Folding supported transformations can improve source-side performance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Power Query: A descriptive table used to slice and group measures.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'XMLA endpoint: A designation promoting trustworthy Fabric items.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power Query: A transformation engine used for shaping and cleansing data.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Star schema: A modeling approach with fact and dimension tables.'
+    expected: true
+  tags:
+  - dp600
+  - power-query
+  - multiple-choice
+- uid: 77EA80FF-EE4C-4727-B541-B827AC610AC5
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A transformation engine used for shaping and cleansing data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Power Query: A transformation engine used for shaping and cleansing data.
+
+
+    Folding supported transformations can improve source-side performance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Spark
+    - id: B
+      label: PBIP project
+    - id: C
+      label: Dataflow Gen2
+    - id: D
+      label: Power Query
+  tags:
+  - dp600
+  - power-query
+  - drop-down
+- uid: 0BD726A4-B318-408D-B407-49D549FD88AF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Incremental refresh: Version-control connection for supported Fabric items. {{S1}}
+
+    - Power Query: Version-control connection for supported Fabric items. {{S2}}
+
+    - Cardinality: The number of distinct values in a column. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Incremental refresh: Refreshing only selected changing data partitions.
+
+    - Power Query: A transformation engine used for shaping and cleansing data.
+
+    - Cardinality: The number of distinct values in a column.
+
+
+    Folding supported transformations can improve source-side performance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - power-query
+  - yes-no
+- uid: 0B6E15E6-6833-4634-BB4A-F7EAB99EF0EF
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Pushing eligible transformations back to a data source. {{M1}}
+
+    - The number of distinct values in a column. {{M2}}
+
+    - Data access control that filters rows for users or roles. {{M3}}
+  answer: >-
+    - Query folding: Pushing eligible transformations back to a data source.
+
+    - Cardinality: The number of distinct values in a column.
+
+    - Row-level security (RLS): Data access control that filters rows for users or roles.
+
+
+    It can reduce local processing and data movement.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Cardinality
+    - id: B
+      label: Row-level security (RLS)
+    - id: C
+      label: Query folding
+    - id: D
+      label: Import mode
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Cardinality
+    - id: B
+      label: Row-level security (RLS)
+    - id: C
+      label: Query folding
+    - id: D
+      label: Import mode
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Cardinality
+    - id: B
+      label: Row-level security (RLS)
+    - id: C
+      label: Query folding
+    - id: D
+      label: Import mode
+  tags:
+  - dp600
+  - query-folding
+  - matching
+- uid: 8E7091DF-D4F8-4B0A-962B-C0ECF6FEF7FA
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Pushing eligible transformations back to a data source."
+
+
+    **Proposed solution:** Use PBIP project.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Query folding.
+
+
+    It can reduce local processing and data movement.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - query-folding
+  - solution-evaluation
+- uid: A58D19D7-A848-473E-99CE-42B0B155E039
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Query folding?
+
+
+    {{CHOICE}}
+  answer: >-
+    Query folding: Pushing eligible transformations back to a data source.
+
+
+    It can reduce local processing and data movement.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A distributed data processing engine.
+    - id: B
+      label: A Power BI project format suited to source control.
+    - id: C
+      label: A transformation engine used for shaping and cleansing data.
+    - id: D
+      label: Pushing eligible transformations back to a data source.
+  tags:
+  - dp600
+  - query-folding
+  - single-choice
+- uid: EEF1DF05-52E1-4B4E-BBF2-20ED2A00F29D
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Pushing eligible transformations back to a data source.
+  answer: >-
+    Query folding
+
+
+    It can reduce local processing and data movement.
+  elements: []
+  tags:
+  - dp600
+  - query-folding
+  - fill-in-the-blank
+- uid: 010D7C76-B93A-43EC-AB2D-FCE3B8F4E2C5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Query folding is and when you would use it.
+  answer: >-
+    Pushing eligible transformations back to a data source.
+
+
+    It can reduce local processing and data movement.
+  elements: []
+  tags:
+  - dp600
+  - query-folding
+  - open-question
+- uid: 53659EA8-1988-4C61-A13A-C3E135528F80
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An interactive environment for code-based analytics and Spark."
+
+
+    {{CHOICE}}
+  answer: >-
+    Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    Notebooks support exploration and repeatable transformations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Notebook
+    - id: B
+      label: Filter context
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Spark
+  tags:
+  - dp600
+  - notebook
+  - single-choice
+- uid: 4EC07A3A-4E63-46FC-8DF9-3D50C57119E2
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+    - Impact analysis: Determining what downstream items depend on a changed asset.
+
+
+    Notebooks support exploration and repeatable transformations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Notebook: ______ format with transaction log and scalable analytics capabilities.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Semantic model: ______ calculating results over related rows.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Notebook: An interactive environment for code-based analytics and Spark.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Impact analysis: Determining what downstream items depend on a changed asset.'
+    expected: true
+  tags:
+  - dp600
+  - notebook
+  - multiple-choice
+- uid: E226CC1C-FB92-4CB8-869B-E99630ABA956
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An interactive environment for code-based analytics and Spark."
+
+
+    {{CHOICE}}
+  answer: >-
+    Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    Notebooks support exploration and repeatable transformations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Fabric
+    - id: B
+      label: Dataflow Gen2
+    - id: C
+      label: Sensitivity label
+    - id: D
+      label: Notebook
+  tags:
+  - dp600
+  - notebook
+  - drop-down
+- uid: 63FA7314-0D2A-4F01-BFE9-EEE3D841E3C5
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - DAX measure: A reusable calculation evaluated in query filter context. {{S1}}
+
+    - Notebook: An interactive environment for code-based analytics and Spark. {{S2}}
+
+    - Star schema: Version-control connection for supported Fabric items. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - DAX measure: A reusable calculation evaluated in query filter context.
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+
+    Notebooks support exploration and repeatable transformations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - notebook
+  - yes-no
+- uid: F40B21A0-0DD1-4BBE-8263-4779E5CD0A69
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - The filter propagation setting between model tables. {{M1}}
+
+    - A modeling approach with fact and dimension tables. {{M2}}
+
+    - An interactive environment for code-based analytics and Spark. {{M3}}
+  answer: >-
+    - Relationship direction: The filter propagation setting between model tables.
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    Notebooks support exploration and repeatable transformations.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Deployment pipeline
+    - id: B
+      label: Star schema
+    - id: C
+      label: Notebook
+    - id: D
+      label: Relationship direction
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Deployment pipeline
+    - id: B
+      label: Star schema
+    - id: C
+      label: Notebook
+    - id: D
+      label: Relationship direction
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Deployment pipeline
+    - id: B
+      label: Star schema
+    - id: C
+      label: Notebook
+    - id: D
+      label: Relationship direction
+  tags:
+  - dp600
+  - notebook
+  - matching
+- uid: 3AA9801B-21B4-498B-9768-EDFEFB5CCD60
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A distributed data processing engine."
+
+
+    **Proposed solution:** Use Spark.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Spark: A distributed data processing engine.
+
+
+    Spark is useful for large-scale transformation and analytics pipelines.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - spark
+  - solution-evaluation
+- uid: E99A75DE-79B0-41F4-88DF-3BDD3D3D8DC4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Spark?
+
+
+    {{CHOICE}}
+  answer: >-
+    Spark: A distributed data processing engine.
+
+
+    Spark is useful for large-scale transformation and analytics pipelines.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A transformation engine used for shaping and cleansing data.
+    - id: B
+      label: A designation promoting trustworthy Fabric items.
+    - id: C
+      label: A unified analytics platform spanning data engineering and BI.
+    - id: D
+      label: A distributed data processing engine.
+  tags:
+  - dp600
+  - spark
+  - single-choice
+- uid: AA9F2460-921E-4B6E-A464-3660FFCA4A54
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A distributed data processing engine.
+  answer: >-
+    Spark
+
+
+    Spark is useful for large-scale transformation and analytics pipelines.
+  elements: []
+  tags:
+  - dp600
+  - spark
+  - fill-in-the-blank
+- uid: 3A35477E-78F2-41B2-8D5F-A3F754ADAB9E
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Spark is and when you would use it.
+  answer: >-
+    A distributed data processing engine.
+
+
+    Spark is useful for large-scale transformation and analytics pipelines.
+  elements: []
+  tags:
+  - dp600
+  - spark
+  - open-question
+- uid: C1BA1DB9-183C-4635-8669-4732C00EDD56
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A distributed data processing engine."
+
+
+    {{CHOICE}}
+  answer: >-
+    Spark: A distributed data processing engine.
+
+
+    Spark is useful for large-scale transformation and analytics pipelines.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Spark
+    - id: B
+      label: Sensitivity label
+    - id: C
+      label: OneLake
+    - id: D
+      label: Power Query
+  tags:
+  - dp600
+  - spark
+  - single-choice
+- uid: C528EF33-959D-4F86-B27E-E37ADA58F9BF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - SQL analytics endpoint: A SQL query interface to supported lakehouse tables.
+
+    - Workspace role: A permission grouping for managing Fabric workspace content.
+
+
+    It enables SQL consumption of lakehouse data where supported.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'SQL analytics endpoint: ______ containing events or measurable business activities.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Workspace role: A permission grouping for managing Fabric workspace content.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'SQL analytics endpoint: A SQL query interface to supported lakehouse tables.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'OneLake: ______ calculating results over related rows.'
+    expected: false
+  tags:
+  - dp600
+  - sql-analytics-endpoint
+  - multiple-choice
+- uid: 8D2AE880-4E84-49E4-810F-1373BFAE0827
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A SQL query interface to supported lakehouse tables."
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL analytics endpoint: A SQL query interface to supported lakehouse tables.
+
+
+    It enables SQL consumption of lakehouse data where supported.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: SQL analytics endpoint
+    - id: B
+      label: Query folding
+    - id: C
+      label: XMLA endpoint
+    - id: D
+      label: DAX measure
+  tags:
+  - dp600
+  - sql-analytics-endpoint
+  - drop-down
+- uid: C9C064DA-1A51-47BE-A51D-CF3004AA702A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Cardinality: Data access control that filters rows for users or roles. {{S1}}
+
+    - SQL analytics endpoint: A SQL query interface to supported lakehouse tables. {{S2}}
+
+    - Filter context: The set of filters affecting expression evaluation. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Cardinality: The number of distinct values in a column.
+
+    - SQL analytics endpoint: A SQL query interface to supported lakehouse tables.
+
+    - Filter context: The set of filters affecting expression evaluation.
+
+
+    It enables SQL consumption of lakehouse data where supported.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - sql-analytics-endpoint
+  - yes-no
+- uid: CAF2C5B9-AB03-4F5F-9F44-446D170293B6
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A SQL query interface to supported lakehouse tables. {{M1}}
+
+    - The set of filters affecting expression evaluation. {{M2}}
+
+    - A governed analytical model exposing measures, relationships, and data. {{M3}}
+  answer: >-
+    - SQL analytics endpoint: A SQL query interface to supported lakehouse tables.
+
+    - Filter context: The set of filters affecting expression evaluation.
+
+    - Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+
+    It enables SQL consumption of lakehouse data where supported.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: SQL analytics endpoint
+    - id: B
+      label: Filter context
+    - id: C
+      label: Workspace role
+    - id: D
+      label: Semantic model
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: SQL analytics endpoint
+    - id: B
+      label: Filter context
+    - id: C
+      label: Workspace role
+    - id: D
+      label: Semantic model
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: SQL analytics endpoint
+    - id: B
+      label: Filter context
+    - id: C
+      label: Workspace role
+    - id: D
+      label: Semantic model
+  tags:
+  - dp600
+  - sql-analytics-endpoint
+  - matching
+- uid: DD234924-3FBA-446E-8165-74A55A356553
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A SQL query interface to supported lakehouse tables."
+
+
+    **Proposed solution:** Use SQL analytics endpoint.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. SQL analytics endpoint: A SQL query interface to supported lakehouse tables.
+
+
+    It enables SQL consumption of lakehouse data where supported.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - sql-analytics-endpoint
+  - solution-evaluation
+- uid: F583E95D-4D10-4286-BCE2-618EA2FDF044
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Delta table?
+
+
+    {{CHOICE}}
+  answer: >-
+    Delta table: A table format with transaction log and scalable analytics capabilities.
+
+
+    Delta supports reliable updates and analytical processing.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ containing events or measurable business activities.
+    - id: B
+      label: ______ format with transaction log and scalable analytics capabilities.
+    - id: C
+      label: A distributed data processing engine.
+    - id: D
+      label: A unified analytics platform spanning data engineering and BI.
+  tags:
+  - dp600
+  - delta-table
+  - single-choice
+- uid: A0478F9B-EF5A-42D0-AA64-FB87B194A1B5
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ format with transaction log and scalable analytics capabilities.
+  answer: >-
+    Delta table
+
+
+    Delta supports reliable updates and analytical processing.
+  elements: []
+  tags:
+  - dp600
+  - delta-table
+  - fill-in-the-blank
+- uid: BD341F2F-0AC6-4956-9BE6-B5422AAA90AB
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Delta table is and when you would use it.
+  answer: >-
+    A table format with transaction log and scalable analytics capabilities.
+
+
+    Delta supports reliable updates and analytical processing.
+  elements: []
+  tags:
+  - dp600
+  - delta-table
+  - open-question
+- uid: 3117D764-B3E5-4312-81F7-D0EB60E68BA6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ format with transaction log and scalable analytics capabilities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Delta table: A table format with transaction log and scalable analytics capabilities.
+
+
+    Delta supports reliable updates and analytical processing.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: PBIP project
+    - id: B
+      label: Spark
+    - id: C
+      label: Delta table
+    - id: D
+      label: Lakehouse
+  tags:
+  - dp600
+  - delta-table
+  - single-choice
+- uid: 541087AD-6989-4191-9AC3-CA37CFD17722
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Delta table: A table format with transaction log and scalable analytics capabilities.
+
+    - Deployment pipeline: A controlled path to promote assets through environments.
+
+
+    Delta supports reliable updates and analytical processing.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Filter context: A permission grouping for managing Fabric workspace content.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Delta table: A SQL query interface to supported lakehouse tables.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Deployment pipeline: A controlled path to promote assets through environments.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Delta table: ______ format with transaction log and scalable analytics capabilities.'
+    expected: true
+  tags:
+  - dp600
+  - delta-table
+  - multiple-choice
+- uid: 535554D3-9730-41FB-BB3F-403A76FEB818
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A logical reference to data without necessarily copying it."
+
+
+    {{CHOICE}}
+  answer: >-
+    Shortcut: A logical reference to data without necessarily copying it.
+
+
+    Shortcuts enable reuse of data stored in supported locations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Fabric
+    - id: B
+      label: Spark
+    - id: C
+      label: Shortcut
+    - id: D
+      label: Endorsement
+  tags:
+  - dp600
+  - shortcut
+  - drop-down
+- uid: 6B6B83B2-5EA7-44C2-BEB1-2712BAF8B6D3
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Shortcut: A governed analytical model exposing measures, relationships, and data. {{S1}}
+
+    - Star schema: A governed analytical model exposing measures, relationships, and data. {{S2}}
+
+    - Dataflow Gen2: A managed Power Query-based data preparation experience. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Shortcut: A logical reference to data without necessarily copying it.
+
+    - Star schema: A modeling approach with fact and dimension tables.
+
+    - Dataflow Gen2: A managed Power Query-based data preparation experience.
+
+
+    Shortcuts enable reuse of data stored in supported locations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - shortcut
+  - yes-no
+- uid: 8F7ED818-284B-4BD5-8E81-FE6F101AA503
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - The set of filters affecting expression evaluation. {{M1}}
+
+    - Data access control that filters rows for users or roles. {{M2}}
+
+    - A logical reference to data without necessarily copying it. {{M3}}
+  answer: >-
+    - Filter context: The set of filters affecting expression evaluation.
+
+    - Row-level security (RLS): Data access control that filters rows for users or roles.
+
+    - Shortcut: A logical reference to data without necessarily copying it.
+
+
+    Shortcuts enable reuse of data stored in supported locations.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Dataflow Gen2
+    - id: B
+      label: Filter context
+    - id: C
+      label: Row-level security (RLS)
+    - id: D
+      label: Shortcut
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Dataflow Gen2
+    - id: B
+      label: Filter context
+    - id: C
+      label: Row-level security (RLS)
+    - id: D
+      label: Shortcut
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Dataflow Gen2
+    - id: B
+      label: Filter context
+    - id: C
+      label: Row-level security (RLS)
+    - id: D
+      label: Shortcut
+  tags:
+  - dp600
+  - shortcut
+  - matching
+- uid: 5591B99D-E327-40A3-B115-AF89EA00755C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A logical reference to data without necessarily copying it."
+
+
+    **Proposed solution:** Use Shortcut.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Shortcut: A logical reference to data without necessarily copying it.
+
+
+    Shortcuts enable reuse of data stored in supported locations.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - shortcut
+  - solution-evaluation
+- uid: 263AA7C9-8BC5-412B-A0BA-3E7679AB3C24
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Shortcut?
+
+
+    {{CHOICE}}
+  answer: >-
+    Shortcut: A logical reference to data without necessarily copying it.
+
+
+    Shortcuts enable reuse of data stored in supported locations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A logical reference to data without necessarily copying it.
+    - id: B
+      label: ______ that loads data into an in-memory semantic model.
+    - id: C
+      label: Precomputed summary data used to speed analytical queries.
+    - id: D
+      label: A unified analytics platform spanning data engineering and BI.
+  tags:
+  - dp600
+  - shortcut
+  - single-choice
+- uid: 0161BB46-F1B5-4131-834F-223AF3ACAC82
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Refreshing only selected changing data partitions.
+  answer: >-
+    Incremental refresh
+
+
+    It reduces repeated processing of unchanged historical data.
+  elements: []
+  tags:
+  - dp600
+  - incremental-refresh
+  - fill-in-the-blank
+- uid: A3743F6D-B9C6-4680-B451-ACF0C0D8A47D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Incremental refresh is and when you would use it.
+  answer: >-
+    Refreshing only selected changing data partitions.
+
+
+    It reduces repeated processing of unchanged historical data.
+  elements: []
+  tags:
+  - dp600
+  - incremental-refresh
+  - open-question
+- uid: 730A427E-C91F-4540-87DC-651F16A74D29
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Refreshing only selected changing data partitions."
+
+
+    {{CHOICE}}
+  answer: >-
+    Incremental refresh: Refreshing only selected changing data partitions.
+
+
+    It reduces repeated processing of unchanged historical data.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Warehouse
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: Spark
+    - id: D
+      label: Incremental refresh
+  tags:
+  - dp600
+  - incremental-refresh
+  - single-choice
+- uid: 43FE0539-82C1-4FB3-9735-5BC4D52368F1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Incremental refresh: Refreshing only selected changing data partitions.
+
+    - Notebook: An interactive environment for code-based analytics and Spark.
+
+
+    It reduces repeated processing of unchanged historical data.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Impact analysis: A tool for examining Power BI visual performance.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Incremental refresh: Refreshing only selected changing data partitions.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Incremental refresh: A permission grouping for managing Fabric workspace content.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Notebook: An interactive environment for code-based analytics and Spark.'
+    expected: true
+  tags:
+  - dp600
+  - incremental-refresh
+  - multiple-choice
+- uid: 4E3F0C58-0A05-4D48-B34C-45422913748F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Refreshing only selected changing data partitions."
+
+
+    {{CHOICE}}
+  answer: >-
+    Incremental refresh: Refreshing only selected changing data partitions.
+
+
+    It reduces repeated processing of unchanged historical data.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Incremental refresh
+    - id: C
+      label: Endorsement
+    - id: D
+      label: Spark
+  tags:
+  - dp600
+  - incremental-refresh
+  - drop-down
+- uid: 95DF050D-D0AF-4325-B8BF-728B90381B1F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Aggregation: A descriptive table used to slice and group measures. {{S1}}
+
+    - SQL window function: ______ calculating results over related rows. {{S2}}
+
+    - Impact analysis: Determining what downstream items depend on a changed asset. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+    - SQL window function: A function calculating results over related rows.
+
+    - Impact analysis: Determining what downstream items depend on a changed asset.
+
+
+    Aggregations can improve performance for common granularity levels.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - aggregation
+  - yes-no
+- uid: 3CE104FC-1693-4FF1-916D-C0546842AFDA
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ format with transaction log and scalable analytics capabilities. {{M1}}
+
+    - Precomputed summary data used to speed analytical queries. {{M2}}
+
+    - A managed Power Query-based data preparation experience. {{M3}}
+  answer: >-
+    - Delta table: A table format with transaction log and scalable analytics capabilities.
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+    - Dataflow Gen2: A managed Power Query-based data preparation experience.
+
+
+    Aggregations can improve performance for common granularity levels.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: Dataflow Gen2
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: Dataflow Gen2
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: Dataflow Gen2
+  tags:
+  - dp600
+  - aggregation
+  - matching
+- uid: 1E184F56-D57B-412C-9FCC-60B23311FA9A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Precomputed summary data used to speed analytical queries."
+
+
+    **Proposed solution:** Use Aggregation.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Aggregation: Precomputed summary data used to speed analytical queries.
+
+
+    Aggregations can improve performance for common granularity levels.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - aggregation
+  - solution-evaluation
+- uid: FCEADF90-13CE-42EE-B63F-C8595D5DC90D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Aggregation?
+
+
+    {{CHOICE}}
+  answer: >-
+    Aggregation: Precomputed summary data used to speed analytical queries.
+
+
+    Aggregations can improve performance for common granularity levels.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A governed analytical model exposing measures, relationships, and data.
+    - id: B
+      label: Classification metadata describing data sensitivity.
+    - id: C
+      label: Precomputed summary data used to speed analytical queries.
+    - id: D
+      label: A designation promoting trustworthy Fabric items.
+  tags:
+  - dp600
+  - aggregation
+  - single-choice
+- uid: 2241091A-3D64-47C9-A0A6-B87903DB924A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Precomputed summary data used to speed analytical queries.
+  answer: >-
+    Aggregation
+
+
+    Aggregations can improve performance for common granularity levels.
+  elements: []
+  tags:
+  - dp600
+  - aggregation
+  - fill-in-the-blank
+- uid: BC82B120-2E92-4073-ACDD-BD04D3393498
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Cardinality is and when you would use it.
+  answer: >-
+    The number of distinct values in a column.
+
+
+    High cardinality may increase memory and modeling costs.
+  elements: []
+  tags:
+  - dp600
+  - cardinality
+  - open-question
+- uid: 09D80938-1A95-4146-8C01-1EEF590EA362
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The number of distinct values in a column."
+
+
+    {{CHOICE}}
+  answer: >-
+    Cardinality: The number of distinct values in a column.
+
+
+    High cardinality may increase memory and modeling costs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Cardinality
+    - id: B
+      label: OneLake
+    - id: C
+      label: Import mode
+    - id: D
+      label: Calculated column
+  tags:
+  - dp600
+  - cardinality
+  - single-choice
+- uid: DF23BD09-37B9-4801-BFDC-A5B7F0C67B08
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Cardinality: The number of distinct values in a column.
+
+    - PBIP project: A Power BI project format suited to source control.
+
+
+    High cardinality may increase memory and modeling costs.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'DAX time intelligence: Precomputed summary data used to speed analytical queries.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'PBIP project: A Power BI project format suited to source control.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Cardinality: The number of distinct values in a column.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Cardinality: Determining what downstream items depend on a changed asset.'
+    expected: false
+  tags:
+  - dp600
+  - cardinality
+  - multiple-choice
+- uid: D554EC23-965B-4042-8590-EF805B42993D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The number of distinct values in a column."
+
+
+    {{CHOICE}}
+  answer: >-
+    Cardinality: The number of distinct values in a column.
+
+
+    High cardinality may increase memory and modeling costs.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Calculated column
+    - id: B
+      label: Sensitivity label
+    - id: C
+      label: Cardinality
+    - id: D
+      label: OneLake
+  tags:
+  - dp600
+  - cardinality
+  - drop-down
+- uid: 82B3958D-AD36-461C-BAE6-9926A86AF07C
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - XMLA endpoint: ______ for managing supported semantic model metadata. {{S1}}
+
+    - Cardinality: Determining what downstream items depend on a changed asset. {{S2}}
+
+    - Fact table: Determining what downstream items depend on a changed asset. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - XMLA endpoint: An endpoint for managing supported semantic model metadata.
+
+    - Cardinality: The number of distinct values in a column.
+
+    - Fact table: A table containing events or measurable business activities.
+
+
+    High cardinality may increase memory and modeling costs.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - cardinality
+  - yes-no
+- uid: 018BBCBF-ECC4-4C5D-82C8-A4569A7BA11D
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ format with transaction log and scalable analytics capabilities. {{M1}}
+
+    - A Power BI project format suited to source control. {{M2}}
+
+    - The filter propagation setting between model tables. {{M3}}
+  answer: >-
+    - Delta table: A table format with transaction log and scalable analytics capabilities.
+
+    - PBIP project: A Power BI project format suited to source control.
+
+    - Relationship direction: The filter propagation setting between model tables.
+
+
+    Overly complex bidirectional filtering can create ambiguous results.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: SQL window function
+    - id: C
+      label: PBIP project
+    - id: D
+      label: Relationship direction
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: SQL window function
+    - id: C
+      label: PBIP project
+    - id: D
+      label: Relationship direction
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Delta table
+    - id: B
+      label: SQL window function
+    - id: C
+      label: PBIP project
+    - id: D
+      label: Relationship direction
+  tags:
+  - dp600
+  - relationship-direction
+  - matching
+- uid: 5BC4FC1D-F677-45B3-AB4E-7B93AE004C9F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "The filter propagation setting between model tables."
+
+
+    **Proposed solution:** Use Relationship direction.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Relationship direction: The filter propagation setting between model tables.
+
+
+    Overly complex bidirectional filtering can create ambiguous results.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - relationship-direction
+  - solution-evaluation
+- uid: 931BA9C6-F0B0-494A-9C28-D3EBF1DED49E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Relationship direction?
+
+
+    {{CHOICE}}
+  answer: >-
+    Relationship direction: The filter propagation setting between model tables.
+
+
+    Overly complex bidirectional filtering can create ambiguous results.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: The filter propagation setting between model tables.
+    - id: B
+      label: A modeling approach with fact and dimension tables.
+    - id: C
+      label: The set of filters affecting expression evaluation.
+    - id: D
+      label: A SQL query interface to supported lakehouse tables.
+  tags:
+  - dp600
+  - relationship-direction
+  - single-choice
+- uid: 8EECE814-4A84-4877-8EB9-6CF010B46371
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    The filter propagation setting between model tables.
+  answer: >-
+    Relationship direction
+
+
+    Overly complex bidirectional filtering can create ambiguous results.
+  elements: []
+  tags:
+  - dp600
+  - relationship-direction
+  - fill-in-the-blank
+- uid: BE4741DE-AE9C-42A9-B667-8DAA9E9F21D0
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Relationship direction is and when you would use it.
+  answer: >-
+    The filter propagation setting between model tables.
+
+
+    Overly complex bidirectional filtering can create ambiguous results.
+  elements: []
+  tags:
+  - dp600
+  - relationship-direction
+  - open-question
+- uid: C41B4286-9AB2-4302-B8BF-502808859056
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Determining what downstream items depend on a changed asset."
+
+
+    {{CHOICE}}
+  answer: >-
+    Impact analysis: Determining what downstream items depend on a changed asset.
+
+
+    It helps identify risks before modifying shared datasets.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Cardinality
+    - id: B
+      label: Endorsement
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Impact analysis
+  tags:
+  - dp600
+  - impact-analysis
+  - single-choice
+- uid: 4B09009D-1070-4938-9D00-B74A5EDDEF6A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Impact analysis: Determining what downstream items depend on a changed asset.
+
+    - Shortcut: A logical reference to data without necessarily copying it.
+
+
+    It helps identify risks before modifying shared datasets.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Impact analysis: ______ for managing supported semantic model metadata.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Impact analysis: Determining what downstream items depend on a changed asset.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Workspace role: A reusable calculation evaluated in query filter context.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Shortcut: A logical reference to data without necessarily copying it.'
+    expected: true
+  tags:
+  - dp600
+  - impact-analysis
+  - multiple-choice
+- uid: 9ECFE125-29DD-407A-972C-2CAC71547A97
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Determining what downstream items depend on a changed asset."
+
+
+    {{CHOICE}}
+  answer: >-
+    Impact analysis: Determining what downstream items depend on a changed asset.
+
+
+    It helps identify risks before modifying shared datasets.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Spark
+    - id: B
+      label: Impact analysis
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Git integration
+  tags:
+  - dp600
+  - impact-analysis
+  - drop-down
+- uid: 64F41268-DBA9-426F-AD2A-73BB467416FF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Impact analysis: A permission grouping for managing Fabric workspace content. {{S1}}
+
+    - Semantic model: A governed analytical model exposing measures, relationships, and data. {{S2}}
+
+    - Fact table: ______ containing events or measurable business activities. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Impact analysis: Determining what downstream items depend on a changed asset.
+
+    - Semantic model: A governed analytical model exposing measures, relationships, and data.
+
+    - Fact table: A table containing events or measurable business activities.
+
+
+    It helps identify risks before modifying shared datasets.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - impact-analysis
+  - yes-no
+- uid: 693C657E-BA6B-4DA8-B07F-F0D24BFAE32F
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Refreshing only selected changing data partitions. {{M1}}
+
+    - Determining what downstream items depend on a changed asset. {{M2}}
+
+    - Precomputed summary data used to speed analytical queries. {{M3}}
+  answer: >-
+    - Incremental refresh: Refreshing only selected changing data partitions.
+
+    - Impact analysis: Determining what downstream items depend on a changed asset.
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+
+    It helps identify risks before modifying shared datasets.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Object-level security (OLS)
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: Impact analysis
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Object-level security (OLS)
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: Impact analysis
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Object-level security (OLS)
+    - id: B
+      label: Aggregation
+    - id: C
+      label: Incremental refresh
+    - id: D
+      label: Impact analysis
+  tags:
+  - dp600
+  - impact-analysis
+  - matching
+- uid: EB969039-8234-4EC2-817B-1E48C2BEA1B1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Date-aware calculations such as prior-period comparisons."
+
+
+    **Proposed solution:** Use DAX measure.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: DAX time intelligence.
+
+
+    A suitable date model is important for dependable results.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - dax-time-intelligence
+  - solution-evaluation
+- uid: F19A328D-A30E-4C62-80E8-BFCFF7E3BD3D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes DAX time intelligence?
+
+
+    {{CHOICE}}
+  answer: >-
+    DAX time intelligence: Date-aware calculations such as prior-period comparisons.
+
+
+    A suitable date model is important for dependable results.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Date-aware calculations such as prior-period comparisons.
+    - id: B
+      label: The number of distinct values in a column.
+    - id: C
+      label: A designation promoting trustworthy Fabric items.
+    - id: D
+      label: A DAX function that evaluates an expression in modified filter context.
+  tags:
+  - dp600
+  - dax-time-intelligence
+  - single-choice
+- uid: DCE8876E-DA1E-4459-AD73-D6EB4E659042
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Date-aware calculations such as prior-period comparisons.
+  answer: >-
+    DAX time intelligence
+
+
+    A suitable date model is important for dependable results.
+  elements: []
+  tags:
+  - dp600
+  - dax-time-intelligence
+  - fill-in-the-blank
+- uid: B15ED697-B635-403F-B104-BB34F771EE71
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what DAX time intelligence is and when you would use it.
+  answer: >-
+    Date-aware calculations such as prior-period comparisons.
+
+
+    A suitable date model is important for dependable results.
+  elements: []
+  tags:
+  - dp600
+  - dax-time-intelligence
+  - open-question
+- uid: C8840CD6-CB32-4ADC-B28D-C9B4A878089C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Date-aware calculations such as prior-period comparisons."
+
+
+    {{CHOICE}}
+  answer: >-
+    DAX time intelligence: Date-aware calculations such as prior-period comparisons.
+
+
+    A suitable date model is important for dependable results.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Spark
+    - id: C
+      label: DAX time intelligence
+    - id: D
+      label: DAX measure
+  tags:
+  - dp600
+  - dax-time-intelligence
+  - single-choice
+- uid: A7BA89DF-DBD5-4EEE-9504-A987CD715F97
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - SQL window function: A function calculating results over related rows.
+
+    - Impact analysis: Determining what downstream items depend on a changed asset.
+
+
+    Window functions support ranking and running totals without collapsing rows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Query folding: An analytics architecture combining lake storage with table management.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Impact analysis: Determining what downstream items depend on a changed asset.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'SQL window function: ______ calculating results over related rows.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'SQL window function: Data access control that filters rows for users or roles.'
+    expected: false
+  tags:
+  - dp600
+  - sql-window-function
+  - multiple-choice
+- uid: F4F4BF98-F032-4288-AF40-010D51011D34
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ calculating results over related rows."
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL window function: A function calculating results over related rows.
+
+
+    Window functions support ranking and running totals without collapsing rows.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Calculated column
+    - id: C
+      label: SQL window function
+    - id: D
+      label: CALCULATE function
+  tags:
+  - dp600
+  - sql-window-function
+  - drop-down
+- uid: 1EA1A1D7-9343-431E-8968-24F3CA5D8D83
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - SQL window function: ______ calculating results over related rows. {{S1}}
+
+    - Cardinality: A tool for examining Power BI visual performance. {{S2}}
+
+    - Filter context: A semantic model storage mode optimized for data in OneLake. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - SQL window function: A function calculating results over related rows.
+
+    - Cardinality: The number of distinct values in a column.
+
+    - Filter context: The set of filters affecting expression evaluation.
+
+
+    Window functions support ranking and running totals without collapsing rows.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - sql-window-function
+  - yes-no
+- uid: D572EA8A-5232-4881-B344-2B7154688A95
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ containing events or measurable business activities. {{M1}}
+
+    - Version-control connection for supported Fabric items. {{M2}}
+
+    - ______ calculating results over related rows. {{M3}}
+  answer: >-
+    - Fact table: A table containing events or measurable business activities.
+
+    - Git integration: Version-control connection for supported Fabric items.
+
+    - SQL window function: A function calculating results over related rows.
+
+
+    Window functions support ranking and running totals without collapsing rows.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Git integration
+    - id: C
+      label: SQL window function
+    - id: D
+      label: Fact table
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Git integration
+    - id: C
+      label: SQL window function
+    - id: D
+      label: Fact table
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: DirectQuery
+    - id: B
+      label: Git integration
+    - id: C
+      label: SQL window function
+    - id: D
+      label: Fact table
+  tags:
+  - dp600
+  - sql-window-function
+  - matching
+- uid: 7DADD353-1756-411D-9A80-7244A150291C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "______ calculating results over related rows."
+
+
+    **Proposed solution:** Use SQL window function.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. SQL window function: A function calculating results over related rows.
+
+
+    Window functions support ranking and running totals without collapsing rows.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp600
+  - sql-window-function
+  - solution-evaluation
+- uid: F85E334B-5439-403B-B6C8-BF11EFF0F44B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Performance Analyzer?
+
+
+    {{CHOICE}}
+  answer: >-
+    Performance Analyzer: A tool for examining Power BI visual performance.
+
+
+    It helps identify slow visuals, DAX queries, and rendering steps.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A tool for examining Power BI visual performance.
+    - id: B
+      label: A Power BI project format suited to source control.
+    - id: C
+      label: A distributed data processing engine.
+    - id: D
+      label: The unified logical data lake for Microsoft Fabric.
+  tags:
+  - dp600
+  - performance-analyzer
+  - single-choice
+- uid: C7C7D8CA-17F8-44E1-AF1E-D56FEF103B24
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A tool for examining Power BI visual performance.
+  answer: >-
+    Performance Analyzer
+
+
+    It helps identify slow visuals, DAX queries, and rendering steps.
+  elements: []
+  tags:
+  - dp600
+  - performance-analyzer
+  - fill-in-the-blank
+- uid: 625909B5-7611-4C11-A9B4-B7D14F4B307D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Performance Analyzer is and when you would use it.
+  answer: >-
+    A tool for examining Power BI visual performance.
+
+
+    It helps identify slow visuals, DAX queries, and rendering steps.
+  elements: []
+  tags:
+  - dp600
+  - performance-analyzer
+  - open-question
+- uid: A6316AB1-2DF9-48B2-BED3-C4FEAA46995F
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A tool for examining Power BI visual performance."
+
+
+    {{CHOICE}}
+  answer: >-
+    Performance Analyzer: A tool for examining Power BI visual performance.
+
+
+    It helps identify slow visuals, DAX queries, and rendering steps.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Endorsement
+    - id: B
+      label: Performance Analyzer
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Power Query
+  tags:
+  - dp600
+  - performance-analyzer
+  - single-choice
+- uid: 8CDE2F52-0821-457C-AA63-320F9668AB90
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Performance Analyzer: A tool for examining Power BI visual performance.
+
+    - Aggregation: Precomputed summary data used to speed analytical queries.
+
+
+    It helps identify slow visuals, DAX queries, and rendering steps.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Aggregation: Precomputed summary data used to speed analytical queries.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Performance Analyzer: A tool for examining Power BI visual performance.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Performance Analyzer: Refreshing only selected changing data partitions.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Relationship direction: Control limiting access to selected model objects.'
+    expected: false
+  tags:
+  - dp600
+  - performance-analyzer
+  - multiple-choice

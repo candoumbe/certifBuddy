@@ -1,0 +1,7028 @@
+schemaVersion: 2
+uid: A09ACD87-D0A5-484D-AF99-EEF8801FF6EB
+title: AZ-305 Designing Microsoft Azure Infrastructure Solutions
+language: en
+cards:
+- uid: 762D6786-CCA5-4B5E-95B9-C0302478C631
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A scalable foundation for hosting Azure workloads."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure landing zone: A scalable foundation for hosting Azure workloads.
+
+
+    It organizes subscriptions, networking, identity, policy, and governance.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure virtual network
+    - id: B
+      label: Azure landing zone
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - az305
+  - azure-landing-zone
+  - single-choice
+- uid: A05839FE-B9D5-408F-848A-5D773FA9AC8D
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure landing zone: A scalable foundation for hosting Azure workloads.
+
+    - Resource group: A logical container for related Azure resources.
+
+
+    It organizes subscriptions, networking, identity, policy, and governance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Resource group: A logical container for related Azure resources.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure landing zone: Event-driven serverless compute.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Hub-and-spoke topology: A global application delivery and acceleration service.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure landing zone: A scalable foundation for hosting Azure workloads.'
+    expected: true
+  tags:
+  - az305
+  - azure-landing-zone
+  - multiple-choice
+- uid: 7EE45F02-BFD0-4B69-8E5C-F3717C6B5246
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A scalable foundation for hosting Azure workloads."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure landing zone: A scalable foundation for hosting Azure workloads.
+
+
+    It organizes subscriptions, networking, identity, policy, and governance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure landing zone
+    - id: B
+      label: Availability zone
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Azure Blob Storage
+  tags:
+  - az305
+  - azure-landing-zone
+  - drop-down
+- uid: C01FD9D3-DDC5-442E-A314-F148C6597E0B
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure landing zone: A scalable foundation for hosting Azure workloads. {{S1}}
+
+    - Azure Load Balancer: Private network connectivity between Azure virtual networks. {{S2}}
+
+    - Azure Firewall: A set of inbound and outbound traffic rules. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure landing zone: A scalable foundation for hosting Azure workloads.
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+    - Azure Firewall: A managed, stateful cloud network security service.
+
+
+    It organizes subscriptions, networking, identity, policy, and governance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-landing-zone
+  - yes-no
+- uid: AFB847F9-BDCF-47A3-AD53-A14728E7650E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A grouping that spreads VMs across fault and update domains. {{M1}}
+
+    - Event-driven serverless compute. {{M2}}
+
+    - A scalable foundation for hosting Azure workloads. {{M3}}
+  answer: >-
+    - Availability set: A grouping that spreads VMs across fault and update domains.
+
+    - Azure Functions: Event-driven serverless compute.
+
+    - Azure landing zone: A scalable foundation for hosting Azure workloads.
+
+
+    It organizes subscriptions, networking, identity, policy, and governance.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Functions
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Availability set
+    - id: D
+      label: Azure landing zone
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Functions
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Availability set
+    - id: D
+      label: Azure landing zone
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Functions
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Availability set
+    - id: D
+      label: Azure landing zone
+  tags:
+  - az305
+  - azure-landing-zone
+  - matching
+- uid: 4A0EC6CC-BDBA-42AC-B0E4-D6E083BE3390
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A hierarchy level above subscriptions."
+
+
+    **Proposed solution:** Use Azure Cost Management.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Management group.
+
+
+    Management groups allow governance across multiple subscriptions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - management-group
+  - solution-evaluation
+- uid: 8C1B1B4F-B4F0-4E8E-AC05-70E9623CF479
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Management group?
+
+
+    {{CHOICE}}
+  answer: >-
+    Management group: A hierarchy level above subscriptions.
+
+
+    Management groups allow governance across multiple subscriptions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: DNS hosting and resolution services.
+    - id: B
+      label: Tools to analyze and manage Azure expenditure.
+    - id: C
+      label: A hierarchy level above subscriptions.
+    - id: D
+      label: A managed service for protecting recoverable data.
+  tags:
+  - az305
+  - management-group
+  - single-choice
+- uid: 159011C0-E650-441E-BB71-F89A37B366A9
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A hierarchy level above subscriptions.
+  answer: >-
+    Management group
+
+
+    Management groups allow governance across multiple subscriptions.
+  elements: []
+  tags:
+  - az305
+  - management-group
+  - fill-in-the-blank
+- uid: B05F196C-439A-40C0-A9CB-EAFBD31808DB
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Management group is and when you would use it.
+  answer: >-
+    A hierarchy level above subscriptions.
+
+
+    Management groups allow governance across multiple subscriptions.
+  elements: []
+  tags:
+  - az305
+  - management-group
+  - open-question
+- uid: CBD7335D-C274-4B1C-8AEA-27094A8F7620
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A hierarchy level above subscriptions."
+
+
+    {{CHOICE}}
+  answer: >-
+    Management group: A hierarchy level above subscriptions.
+
+
+    Management groups allow governance across multiple subscriptions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure Backup
+    - id: B
+      label: Management group
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Resource group
+  tags:
+  - az305
+  - management-group
+  - single-choice
+- uid: 0483BBAB-251F-40C5-9220-D326A78E2B95
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Subscription: A billing and access boundary for Azure resources.
+
+    - Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+
+    Subscription design should reflect ownership, quotas, and governance needs.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Monitor: A managed, stateful cloud network security service.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Virtual WAN: A managed service for large-scale network connectivity.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Subscription: A governance tool for evaluating and enforcing resource requirements.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Subscription: A billing and access boundary for Azure resources.'
+    expected: true
+  tags:
+  - az305
+  - subscription
+  - multiple-choice
+- uid: 246814CB-624C-4EA0-A5D7-B119F96125BD
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A billing and access boundary for Azure resources."
+
+
+    {{CHOICE}}
+  answer: >-
+    Subscription: A billing and access boundary for Azure resources.
+
+
+    Subscription design should reflect ownership, quotas, and governance needs.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Subscription
+  tags:
+  - az305
+  - subscription
+  - drop-down
+- uid: 578CDF60-2CAD-4298-AD9C-15E0C0E5B5D7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Site Recovery: A service for securely managing secrets, keys, and certificates. {{S1}}
+
+    - Network security group: A physically separate datacenter grouping within a region. {{S2}}
+
+    - Subscription: A billing and access boundary for Azure resources. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+    - Network security group: A set of inbound and outbound traffic rules.
+
+    - Subscription: A billing and access boundary for Azure resources.
+
+
+    Subscription design should reflect ownership, quotas, and governance needs.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - subscription
+  - yes-no
+- uid: 98BD378F-41FE-484F-90A4-0BC798C2CB9A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Managed hosting for web applications and APIs. {{M1}}
+
+    - A billing and access boundary for Azure resources. {{M2}}
+
+    - Private connectivity between on-premises networks and Microsoft cloud. {{M3}}
+  answer: >-
+    - Azure App Service: Managed hosting for web applications and APIs.
+
+    - Subscription: A billing and access boundary for Azure resources.
+
+    - ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+
+    Subscription design should reflect ownership, quotas, and governance needs.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Recovery time objective (RTO)
+    - id: B
+      label: ExpressRoute
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Subscription
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Recovery time objective (RTO)
+    - id: B
+      label: ExpressRoute
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Subscription
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Recovery time objective (RTO)
+    - id: B
+      label: ExpressRoute
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Subscription
+  tags:
+  - az305
+  - subscription
+  - matching
+- uid: 15C767EB-2D86-4460-9888-048B8712186E
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A billing and access boundary for Azure resources."
+
+
+    **Proposed solution:** Use Subscription.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Subscription: A billing and access boundary for Azure resources.
+
+
+    Subscription design should reflect ownership, quotas, and governance needs.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - subscription
+  - solution-evaluation
+- uid: BA5B96B0-91C1-4A29-A017-D2DC722FAF03
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Resource group?
+
+
+    {{CHOICE}}
+  answer: >-
+    Resource group: A logical container for related Azure resources.
+
+
+    Resource groups simplify lifecycle management and permissions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A logical container for related Azure resources.
+    - id: B
+      label: A governance tool for evaluating and enforcing resource requirements.
+    - id: C
+      label: A hierarchy level above subscriptions.
+    - id: D
+      label: A role-based system for Azure resource authorization.
+  tags:
+  - az305
+  - resource-group
+  - single-choice
+- uid: 0D800FAF-9052-44C9-83D1-C1BBAAA4CE4D
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A logical container for related Azure resources.
+  answer: >-
+    Resource group
+
+
+    Resource groups simplify lifecycle management and permissions.
+  elements: []
+  tags:
+  - az305
+  - resource-group
+  - fill-in-the-blank
+- uid: FF7E0F90-0D8B-41A4-8208-3891189888B6
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Resource group is and when you would use it.
+  answer: >-
+    A logical container for related Azure resources.
+
+
+    Resource groups simplify lifecycle management and permissions.
+  elements: []
+  tags:
+  - az305
+  - resource-group
+  - open-question
+- uid: 4D45AC34-F9B3-46D1-8215-4A6FD682BF47
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A logical container for related Azure resources."
+
+
+    {{CHOICE}}
+  answer: >-
+    Resource group: A logical container for related Azure resources.
+
+
+    Resource groups simplify lifecycle management and permissions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Azure Policy
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Resource group
+    - id: D
+      label: Azure DNS
+  tags:
+  - az305
+  - resource-group
+  - single-choice
+- uid: C09E8522-AF4E-4A05-AD77-4C860C58CC6A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Resource group: A logical container for related Azure resources.
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+
+    Resource groups simplify lifecycle management and permissions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Resource group: A logical container for related Azure resources.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Load Balancer: A layer-four TCP/UDP ______.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Virtual WAN: Managed container hosting with event-driven scaling capabilities.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Resource group: Replication choices such as LRS, ZRS, GRS, and GZRS.'
+    expected: false
+  tags:
+  - az305
+  - resource-group
+  - multiple-choice
+- uid: CBF03090-B03E-4433-B52D-4453CD56BBB4
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A governance tool for evaluating and enforcing resource requirements."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+
+    It can audit or prevent configurations that violate organizational rules.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: Azure RBAC
+  tags:
+  - az305
+  - azure-policy
+  - drop-down
+- uid: 1E65D2FD-12B1-4CCB-9995-C6C637F0E3D1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Recovery time objective (RTO): Event-driven serverless compute. {{S1}}
+
+    - Azure Policy: A governance tool for evaluating and enforcing resource requirements. {{S2}}
+
+    - VPN Gateway: Maximum acceptable data loss measured in time. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+    - Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+    - VPN Gateway: Encrypted connectivity over public networks.
+
+
+    It can audit or prevent configurations that violate organizational rules.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-policy
+  - yes-no
+- uid: 734D77F6-24A8-4979-A2DC-6705E697376E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A globally distributed database service for supported NoSQL models. {{M1}}
+
+    - A governance tool for evaluating and enforcing resource requirements. {{M2}}
+
+    - A physically separate datacenter grouping within a region. {{M3}}
+  answer: >-
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+    - Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+    - Availability zone: A physically separate datacenter grouping within a region.
+
+
+    It can audit or prevent configurations that violate organizational rules.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Availability zone
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Azure Cosmos DB
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Availability zone
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Azure Cosmos DB
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Availability zone
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Azure Cosmos DB
+  tags:
+  - az305
+  - azure-policy
+  - matching
+- uid: F459F54E-6BF1-4F1E-9DD4-81BD6A05DEAE
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A governance tool for evaluating and enforcing resource requirements."
+
+
+    **Proposed solution:** Use Azure Policy.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+
+    It can audit or prevent configurations that violate organizational rules.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-policy
+  - solution-evaluation
+- uid: B90999B7-CB66-4B5A-89E3-F5DD07773D32
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Policy?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+
+    It can audit or prevent configurations that violate organizational rules.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A service that provides Azure best-practice recommendations.
+    - id: B
+      label: A governance tool for evaluating and enforcing resource requirements.
+    - id: C
+      label: A role-based system for Azure resource authorization.
+    - id: D
+      label: DNS hosting and resolution services.
+  tags:
+  - az305
+  - azure-policy
+  - single-choice
+- uid: B389EC6E-9859-46C4-8B0B-8F5D5D89447D
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A role-based system for Azure resource authorization.
+  answer: >-
+    Azure RBAC
+
+
+    Assignments combine principals, roles, and scopes.
+  elements: []
+  tags:
+  - az305
+  - azure-rbac
+  - fill-in-the-blank
+- uid: C3B6F874-7881-4A60-9B23-B3E90917FB6E
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure RBAC is and when you would use it.
+  answer: >-
+    A role-based system for Azure resource authorization.
+
+
+    Assignments combine principals, roles, and scopes.
+  elements: []
+  tags:
+  - az305
+  - azure-rbac
+  - open-question
+- uid: F86321E8-8833-47C4-B847-259B873B61AB
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A role-based system for Azure resource authorization."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure RBAC: A role-based system for Azure resource authorization.
+
+
+    Assignments combine principals, roles, and scopes.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Azure RBAC
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Resource group
+  tags:
+  - az305
+  - azure-rbac
+  - single-choice
+- uid: 13B3F794-47A7-49B9-88D9-843FB6F9C3D7
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure RBAC: A role-based system for Azure resource authorization.
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+
+    Assignments combine principals, roles, and scopes.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Availability set: Encrypted connectivity over public networks.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure RBAC: A role-based system for Azure resource authorization.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure RBAC: A managed, stateful cloud network security service.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.'
+    expected: true
+  tags:
+  - az305
+  - azure-rbac
+  - multiple-choice
+- uid: 826C0F00-98ED-4896-85A9-383D18ACF475
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A role-based system for Azure resource authorization."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure RBAC: A role-based system for Azure resource authorization.
+
+
+    Assignments combine principals, roles, and scopes.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Azure Blob Storage
+    - id: D
+      label: Resource group
+  tags:
+  - az305
+  - azure-rbac
+  - drop-down
+- uid: C228EC29-E70E-4A49-9635-DEB5AC116B5A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure. {{S1}}
+
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility. {{S2}}
+
+    - Azure virtual network: A service for securely managing secrets, keys, and certificates. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+    - Azure virtual network: A private network foundation for Azure resources.
+
+
+    Subnets and routing support segmentation and connectivity.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-virtual-network
+  - yes-no
+- uid: 7F37ECA7-BDDE-44DE-A6C8-E3622610FE1D
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A service for securely managing secrets, keys, and certificates. {{M1}}
+
+    - A hierarchy level above subscriptions. {{M2}}
+
+    - A private network foundation for Azure resources. {{M3}}
+  answer: >-
+    - Azure Key Vault: A service for securely managing secrets, keys, and certificates.
+
+    - Management group: A hierarchy level above subscriptions.
+
+    - Azure virtual network: A private network foundation for Azure resources.
+
+
+    Subnets and routing support segmentation and connectivity.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Management group
+    - id: B
+      label: Azure virtual network
+    - id: C
+      label: Azure Policy
+    - id: D
+      label: Azure Key Vault
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Management group
+    - id: B
+      label: Azure virtual network
+    - id: C
+      label: Azure Policy
+    - id: D
+      label: Azure Key Vault
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Management group
+    - id: B
+      label: Azure virtual network
+    - id: C
+      label: Azure Policy
+    - id: D
+      label: Azure Key Vault
+  tags:
+  - az305
+  - azure-virtual-network
+  - matching
+- uid: 74D879E5-E440-4672-9082-9E389F098CF4
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A private network foundation for Azure resources."
+
+
+    **Proposed solution:** Use Azure virtual network.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure virtual network: A private network foundation for Azure resources.
+
+
+    Subnets and routing support segmentation and connectivity.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-virtual-network
+  - solution-evaluation
+- uid: 0004C390-A6AE-469C-9AC2-2F1F6F734C24
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure virtual network?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure virtual network: A private network foundation for Azure resources.
+
+
+    Subnets and routing support segmentation and connectivity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A logical container for related Azure resources.
+    - id: B
+      label: A private network foundation for Azure resources.
+    - id: C
+      label: A billing and access boundary for Azure resources.
+    - id: D
+      label: A private IP interface for accessing a supported Azure service.
+  tags:
+  - az305
+  - azure-virtual-network
+  - single-choice
+- uid: 69F3754F-D830-4D53-B6CF-6CD5B17BF1D2
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A private network foundation for Azure resources.
+  answer: >-
+    Azure virtual network
+
+
+    Subnets and routing support segmentation and connectivity.
+  elements: []
+  tags:
+  - az305
+  - azure-virtual-network
+  - fill-in-the-blank
+- uid: DB13DA2F-2812-4102-B0EE-070389AFC5D4
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Virtual network peering is and when you would use it.
+  answer: >-
+    Private network connectivity between Azure virtual networks.
+
+
+    Peering connects VNets without using internet-facing gateways.
+  elements: []
+  tags:
+  - az305
+  - virtual-network-peering
+  - open-question
+- uid: 4F6C5FE1-07DC-4013-89AE-7F6B7987DD7E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Private network connectivity between Azure virtual networks."
+
+
+    {{CHOICE}}
+  answer: >-
+    Virtual network peering: Private network connectivity between Azure virtual networks.
+
+
+    Peering connects VNets without using internet-facing gateways.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Virtual network peering
+    - id: B
+      label: Hub-and-spoke topology
+    - id: C
+      label: Azure virtual network
+    - id: D
+      label: Azure Virtual WAN
+  tags:
+  - az305
+  - virtual-network-peering
+  - single-choice
+- uid: 47B4F6FC-A447-4310-B0C3-A3CF45D5902B
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Virtual network peering: Private network connectivity between Azure virtual networks.
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+
+    Peering connects VNets without using internet-facing gateways.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Virtual network peering: A scalable foundation for hosting Azure workloads.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Site Recovery: A disaster-recovery replication and failover solution.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Recovery time objective (RTO): Cloud identity and authentication services.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Virtual network peering: Private network connectivity between Azure virtual networks.'
+    expected: true
+  tags:
+  - az305
+  - virtual-network-peering
+  - multiple-choice
+- uid: 60C67EF2-98C7-4725-9C59-A791E02060F1
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Private network connectivity between Azure virtual networks."
+
+
+    {{CHOICE}}
+  answer: >-
+    Virtual network peering: Private network connectivity between Azure virtual networks.
+
+
+    Peering connects VNets without using internet-facing gateways.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Hub-and-spoke topology
+    - id: B
+      label: Private Endpoint
+    - id: C
+      label: VPN Gateway
+    - id: D
+      label: Virtual network peering
+  tags:
+  - az305
+  - virtual-network-peering
+  - drop-down
+- uid: 207C5C2A-A436-462A-9109-294D4D3449C9
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Storage redundancy: A governance tool for evaluating and enforcing resource requirements. {{S1}}
+
+    - Virtual network peering: Private network connectivity between Azure virtual networks. {{S2}}
+
+    - Azure Cost Management: A layer-seven web traffic load balancer. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Storage redundancy: Replication choices such as LRS, ZRS, GRS, and GZRS.
+
+    - Virtual network peering: Private network connectivity between Azure virtual networks.
+
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+
+    Peering connects VNets without using internet-facing gateways.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - virtual-network-peering
+  - yes-no
+- uid: 3AC5AF23-8691-478F-A9CE-9C0FA4C32B89
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Replication choices such as LRS, ZRS, GRS, and GZRS. {{M1}}
+
+    - A network design centralizing shared connectivity in a hub. {{M2}}
+
+    - A managed relational database platform-as-a-service. {{M3}}
+  answer: >-
+    - Azure Storage redundancy: Replication choices such as LRS, ZRS, GRS, and GZRS.
+
+    - Hub-and-spoke topology: A network design centralizing shared connectivity in a hub.
+
+    - Azure SQL Database: A managed relational database platform-as-a-service.
+
+
+    Spokes isolate workloads while sharing selected services.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Hub-and-spoke topology
+    - id: B
+      label: Azure Storage redundancy
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Azure Monitor
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Hub-and-spoke topology
+    - id: B
+      label: Azure Storage redundancy
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Azure Monitor
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Hub-and-spoke topology
+    - id: B
+      label: Azure Storage redundancy
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Azure Monitor
+  tags:
+  - az305
+  - hub-and-spoke-topology
+  - matching
+- uid: B22F37C0-8376-4B8C-BF98-4E9ACBF8A5E5
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A network design centralizing shared connectivity in a hub."
+
+
+    **Proposed solution:** Use VPN Gateway.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Hub-and-spoke topology.
+
+
+    Spokes isolate workloads while sharing selected services.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - hub-and-spoke-topology
+  - solution-evaluation
+- uid: A8D75872-2DE7-4DB4-8DFF-02A4BB1B8053
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Hub-and-spoke topology?
+
+
+    {{CHOICE}}
+  answer: >-
+    Hub-and-spoke topology: A network design centralizing shared connectivity in a hub.
+
+
+    Spokes isolate workloads while sharing selected services.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Private network connectivity between Azure virtual networks.
+    - id: B
+      label: A network design centralizing shared connectivity in a hub.
+    - id: C
+      label: DNS hosting and resolution services.
+    - id: D
+      label: A managed service for large-scale network connectivity.
+  tags:
+  - az305
+  - hub-and-spoke-topology
+  - single-choice
+- uid: 7718D63A-9E56-4052-AEA8-20240185174A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A network design centralizing shared connectivity in a hub.
+  answer: >-
+    Hub-and-spoke topology
+
+
+    Spokes isolate workloads while sharing selected services.
+  elements: []
+  tags:
+  - az305
+  - hub-and-spoke-topology
+  - fill-in-the-blank
+- uid: 73ECB9AF-94A5-4306-9807-74A9D655D7A1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Hub-and-spoke topology is and when you would use it.
+  answer: >-
+    A network design centralizing shared connectivity in a hub.
+
+
+    Spokes isolate workloads while sharing selected services.
+  elements: []
+  tags:
+  - az305
+  - hub-and-spoke-topology
+  - open-question
+- uid: A7FC1FFA-3322-4028-8DAA-AFB118BCEFC3
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A managed service for large-scale network connectivity."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+
+    It can simplify connecting branches, virtual networks, and users.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Hub-and-spoke topology
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure Virtual WAN
+    - id: D
+      label: Azure Firewall
+  tags:
+  - az305
+  - azure-virtual-wan
+  - single-choice
+- uid: A8603D58-4597-4234-84DE-43F1A976BA2F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+    - Management group: A hierarchy level above subscriptions.
+
+
+    It can simplify connecting branches, virtual networks, and users.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Management group: A hierarchy level above subscriptions.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Virtual WAN: Managed SMB/NFS file shares in supported configurations.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Monitor: A billing and access boundary for Azure resources.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Virtual WAN: A managed service for large-scale network connectivity.'
+    expected: true
+  tags:
+  - az305
+  - azure-virtual-wan
+  - multiple-choice
+- uid: C98501B6-02B9-4A3B-BA3D-13DA1E3D08FD
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A managed service for large-scale network connectivity."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+
+    It can simplify connecting branches, virtual networks, and users.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Hub-and-spoke topology
+    - id: B
+      label: Virtual network peering
+    - id: C
+      label: Azure Virtual WAN
+    - id: D
+      label: Azure Backup
+  tags:
+  - az305
+  - azure-virtual-wan
+  - drop-down
+- uid: 0413A030-6ACE-46B0-A151-5956665B718A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Recovery time objective (RTO): A service for securely managing secrets, keys, and certificates. {{S1}}
+
+    - Azure Blob Storage: Object storage for unstructured data. {{S2}}
+
+    - Azure Virtual WAN: A service for securely managing secrets, keys, and certificates. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+    - Azure Blob Storage: Object storage for unstructured data.
+
+    - Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+
+    It can simplify connecting branches, virtual networks, and users.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-virtual-wan
+  - yes-no
+- uid: 6FCF93F5-D7C3-426E-A508-EA3635BAB914
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A managed service for large-scale network connectivity. {{M1}}
+
+    - A private IP interface for accessing a supported Azure service. {{M2}}
+
+    - A governance tool for evaluating and enforcing resource requirements. {{M3}}
+  answer: >-
+    - Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+    - Private Endpoint: A private IP interface for accessing a supported Azure service.
+
+    - Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+
+    It can simplify connecting branches, virtual networks, and users.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Private Endpoint
+    - id: B
+      label: Recovery point objective (RPO)
+    - id: C
+      label: Azure Virtual WAN
+    - id: D
+      label: Azure Policy
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Private Endpoint
+    - id: B
+      label: Recovery point objective (RPO)
+    - id: C
+      label: Azure Virtual WAN
+    - id: D
+      label: Azure Policy
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Private Endpoint
+    - id: B
+      label: Recovery point objective (RPO)
+    - id: C
+      label: Azure Virtual WAN
+    - id: D
+      label: Azure Policy
+  tags:
+  - az305
+  - azure-virtual-wan
+  - matching
+- uid: F700C16B-7980-42F8-86CE-7A4A9665F1F8
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Encrypted connectivity over public networks."
+
+
+    **Proposed solution:** Use Virtual network peering.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: VPN Gateway.
+
+
+    It supports site-to-site and point-to-site connectivity scenarios.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - vpn-gateway
+  - solution-evaluation
+- uid: 8ED003A2-03FF-401C-A2AB-E72D2F07BC8A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes VPN Gateway?
+
+
+    {{CHOICE}}
+  answer: >-
+    VPN Gateway: Encrypted connectivity over public networks.
+
+
+    It supports site-to-site and point-to-site connectivity scenarios.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Private network connectivity between Azure virtual networks.
+    - id: B
+      label: A managed service for large-scale network connectivity.
+    - id: C
+      label: Private connectivity between on-premises networks and Microsoft cloud.
+    - id: D
+      label: Encrypted connectivity over public networks.
+  tags:
+  - az305
+  - vpn-gateway
+  - single-choice
+- uid: D6626E12-5770-4626-955B-C04C0067E4C8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Encrypted connectivity over public networks.
+  answer: >-
+    VPN Gateway
+
+
+    It supports site-to-site and point-to-site connectivity scenarios.
+  elements: []
+  tags:
+  - az305
+  - vpn-gateway
+  - fill-in-the-blank
+- uid: 707DD0F8-D778-4447-8910-4413C73DD200
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what VPN Gateway is and when you would use it.
+  answer: >-
+    Encrypted connectivity over public networks.
+
+
+    It supports site-to-site and point-to-site connectivity scenarios.
+  elements: []
+  tags:
+  - az305
+  - vpn-gateway
+  - open-question
+- uid: DDC5AAB7-69A4-48C3-BFC0-D717AC236684
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Encrypted connectivity over public networks."
+
+
+    {{CHOICE}}
+  answer: >-
+    VPN Gateway: Encrypted connectivity over public networks.
+
+
+    It supports site-to-site and point-to-site connectivity scenarios.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Virtual network peering
+    - id: D
+      label: VPN Gateway
+  tags:
+  - az305
+  - vpn-gateway
+  - single-choice
+- uid: 0EB4C54E-BD3D-495C-B7FD-7F7E97186B91
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+    - Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+
+    It avoids carrying the primary connection over the public internet.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'ExpressRoute: A set of inbound and outbound traffic rules.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Monitor: A platform for telemetry, metrics, logs, and alerting.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Load Balancer: Managed hosting for web applications and APIs.'
+    expected: false
+  tags:
+  - az305
+  - expressroute
+  - multiple-choice
+- uid: 5F5BCF05-76ED-46BA-8EB9-0FCBEA56F014
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Private connectivity between on-premises networks and Microsoft cloud."
+
+
+    {{CHOICE}}
+  answer: >-
+    ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+
+    It avoids carrying the primary connection over the public internet.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Virtual network peering
+    - id: B
+      label: VPN Gateway
+    - id: C
+      label: ExpressRoute
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - az305
+  - expressroute
+  - drop-down
+- uid: 3FFE7F97-ABB8-40CA-B673-1FAF0CB75819
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Availability zone: A physically separate datacenter grouping within a region. {{S1}}
+
+    - ExpressRoute: A disaster-recovery replication and failover solution. {{S2}}
+
+    - Azure SQL Managed Instance: A disaster-recovery replication and failover solution. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Availability zone: A physically separate datacenter grouping within a region.
+
+    - ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+
+    It avoids carrying the primary connection over the public internet.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - expressroute
+  - yes-no
+- uid: 1FD6C0CE-9E6E-44EA-96E3-3D31D87A0C16
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A globally distributed database service for supported NoSQL models. {{M1}}
+
+    - Private connectivity between on-premises networks and Microsoft cloud. {{M2}}
+
+    - A layer-seven web traffic load balancer. {{M3}}
+  answer: >-
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+    - ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+    - Application Gateway: A layer-seven web traffic load balancer.
+
+
+    It avoids carrying the primary connection over the public internet.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Application Gateway
+    - id: B
+      label: Azure Cosmos DB
+    - id: C
+      label: Azure Advisor
+    - id: D
+      label: ExpressRoute
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Application Gateway
+    - id: B
+      label: Azure Cosmos DB
+    - id: C
+      label: Azure Advisor
+    - id: D
+      label: ExpressRoute
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Application Gateway
+    - id: B
+      label: Azure Cosmos DB
+    - id: C
+      label: Azure Advisor
+    - id: D
+      label: ExpressRoute
+  tags:
+  - az305
+  - expressroute
+  - matching
+- uid: BD12EADD-3E35-41B6-A876-B73B949EB94F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Private connectivity between on-premises networks and Microsoft cloud."
+
+
+    **Proposed solution:** Use ExpressRoute.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+
+    It avoids carrying the primary connection over the public internet.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - expressroute
+  - solution-evaluation
+- uid: 0692CB94-C3D6-460B-B6D3-3CC833C124F5
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Private Endpoint?
+
+
+    {{CHOICE}}
+  answer: >-
+    Private Endpoint: A private IP interface for accessing a supported Azure service.
+
+
+    It reduces public exposure by using private connectivity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Object storage for unstructured data.
+    - id: B
+      label: DNS hosting and resolution services.
+    - id: C
+      label: A globally distributed database service for supported NoSQL models.
+    - id: D
+      label: A private IP interface for accessing a supported Azure service.
+  tags:
+  - az305
+  - private-endpoint
+  - single-choice
+- uid: 71A4BA92-EB5E-40F7-BE9B-F88B8BFEEB55
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A private IP interface for accessing a supported Azure service.
+  answer: >-
+    Private Endpoint
+
+
+    It reduces public exposure by using private connectivity.
+  elements: []
+  tags:
+  - az305
+  - private-endpoint
+  - fill-in-the-blank
+- uid: 22D4C6CB-7B6E-4899-8FC2-10EE66456908
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Private Endpoint is and when you would use it.
+  answer: >-
+    A private IP interface for accessing a supported Azure service.
+
+
+    It reduces public exposure by using private connectivity.
+  elements: []
+  tags:
+  - az305
+  - private-endpoint
+  - open-question
+- uid: 84CAC5B3-B3CD-432F-837D-F745074AAA97
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A private IP interface for accessing a supported Azure service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Private Endpoint: A private IP interface for accessing a supported Azure service.
+
+
+    It reduces public exposure by using private connectivity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Private Endpoint
+    - id: C
+      label: Azure Files
+    - id: D
+      label: Azure virtual network
+  tags:
+  - az305
+  - private-endpoint
+  - single-choice
+- uid: E860632A-A58D-43DB-87F6-D4B2E42D4A79
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Private Endpoint: A private IP interface for accessing a supported Azure service.
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+
+    It reduces public exposure by using private connectivity.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Private Endpoint: A set of inbound and outbound traffic rules.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Private Endpoint: A private IP interface for accessing a supported Azure service.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Site Recovery: A billing and access boundary for Azure resources.'
+    expected: false
+  tags:
+  - az305
+  - private-endpoint
+  - multiple-choice
+- uid: 6F674580-971D-46C6-A4D2-FBA724CA9C1E
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "DNS hosting and resolution services."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure DNS: DNS hosting and resolution services.
+
+
+    Azure DNS can host public zones and supports private DNS scenarios.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Backup
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Private Endpoint
+  tags:
+  - az305
+  - azure-dns
+  - drop-down
+- uid: C7F566C9-0974-439E-A70A-6776A6063466
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure DNS: DNS hosting and resolution services. {{S1}}
+
+    - Recovery point objective (RPO): Maximum acceptable data loss measured in time. {{S2}}
+
+    - Azure Kubernetes Service (AKS): Replication choices such as LRS, ZRS, GRS, and GZRS. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure DNS: DNS hosting and resolution services.
+
+    - Recovery point objective (RPO): Maximum acceptable data loss measured in time.
+
+    - Azure Kubernetes Service (AKS): Managed Kubernetes for orchestrating containers.
+
+
+    Azure DNS can host public zones and supports private DNS scenarios.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-dns
+  - yes-no
+- uid: C3901CB5-6906-4CB5-9330-8F7F5ADF00A6
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - DNS hosting and resolution services. {{M1}}
+
+    - A grouping that spreads VMs across fault and update domains. {{M2}}
+
+    - Encrypted connectivity over public networks. {{M3}}
+  answer: >-
+    - Azure DNS: DNS hosting and resolution services.
+
+    - Availability set: A grouping that spreads VMs across fault and update domains.
+
+    - VPN Gateway: Encrypted connectivity over public networks.
+
+
+    Azure DNS can host public zones and supports private DNS scenarios.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure DNS
+    - id: B
+      label: VPN Gateway
+    - id: C
+      label: Management group
+    - id: D
+      label: Availability set
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure DNS
+    - id: B
+      label: VPN Gateway
+    - id: C
+      label: Management group
+    - id: D
+      label: Availability set
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure DNS
+    - id: B
+      label: VPN Gateway
+    - id: C
+      label: Management group
+    - id: D
+      label: Availability set
+  tags:
+  - az305
+  - azure-dns
+  - matching
+- uid: F79CD44D-FF2D-444B-838E-F19975853A45
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "DNS hosting and resolution services."
+
+
+    **Proposed solution:** Use Azure Blob Storage.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure DNS.
+
+
+    Azure DNS can host public zones and supports private DNS scenarios.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-dns
+  - solution-evaluation
+- uid: CD3F99E2-B7AD-44A3-824C-D6FF4FEDE4FE
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure DNS?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure DNS: DNS hosting and resolution services.
+
+
+    Azure DNS can host public zones and supports private DNS scenarios.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A managed service for protecting recoverable data.
+    - id: B
+      label: Cloud identity and authentication services.
+    - id: C
+      label: DNS hosting and resolution services.
+    - id: D
+      label: Event-driven serverless compute.
+  tags:
+  - az305
+  - azure-dns
+  - single-choice
+- uid: 75DA4555-342E-477A-8D58-97072D316F00
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A managed, stateful cloud network security service.
+  answer: >-
+    Azure Firewall
+
+
+    It centralizes filtering and logging for governed network flows.
+  elements: []
+  tags:
+  - az305
+  - azure-firewall
+  - fill-in-the-blank
+- uid: D7425DE4-B036-4861-B24F-BC506DAD37B8
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Firewall is and when you would use it.
+  answer: >-
+    A managed, stateful cloud network security service.
+
+
+    It centralizes filtering and logging for governed network flows.
+  elements: []
+  tags:
+  - az305
+  - azure-firewall
+  - open-question
+- uid: 7FAA7438-A2EC-46D7-8015-6B43820297F0
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A managed, stateful cloud network security service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Firewall: A managed, stateful cloud network security service.
+
+
+    It centralizes filtering and logging for governed network flows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure Backup
+    - id: B
+      label: Azure Firewall
+    - id: C
+      label: Network security group
+    - id: D
+      label: Azure SQL Database
+  tags:
+  - az305
+  - azure-firewall
+  - single-choice
+- uid: 73F34362-1190-49B7-AE4A-373653B723CF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Firewall: A managed, stateful cloud network security service.
+
+    - VPN Gateway: Encrypted connectivity over public networks.
+
+
+    It centralizes filtering and logging for governed network flows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Firewall: A managed, stateful cloud network security service.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Firewall: A physically separate datacenter grouping within a region.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'VPN Gateway: Encrypted connectivity over public networks.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Front Door: Event-driven serverless compute.'
+    expected: false
+  tags:
+  - az305
+  - azure-firewall
+  - multiple-choice
+- uid: D9B374FC-DBB7-4B8B-814B-F3D312607DAE
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A managed, stateful cloud network security service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Firewall: A managed, stateful cloud network security service.
+
+
+    It centralizes filtering and logging for governed network flows.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: Azure Virtual WAN
+    - id: C
+      label: Azure Firewall
+    - id: D
+      label: Network security group
+  tags:
+  - az305
+  - azure-firewall
+  - drop-down
+- uid: A46A894B-37E2-4381-98E5-43BD1D0A2A6E
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - ExpressRoute: A layer-four TCP/UDP ______. {{S1}}
+
+    - Network security group: A set of inbound and outbound traffic rules. {{S2}}
+
+    - Azure Cost Management: A global application delivery and acceleration service. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+    - Network security group: A set of inbound and outbound traffic rules.
+
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+
+    NSGs operate at subnet or network-interface scope.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - network-security-group
+  - yes-no
+- uid: 75610EF3-DE38-4452-BF85-3EA52CD0731F
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A set of inbound and outbound traffic rules. {{M1}}
+
+    - A platform for telemetry, metrics, logs, and alerting. {{M2}}
+
+    - A role-based system for Azure resource authorization. {{M3}}
+  answer: >-
+    - Network security group: A set of inbound and outbound traffic rules.
+
+    - Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+    - Azure RBAC: A role-based system for Azure resource authorization.
+
+
+    NSGs operate at subnet or network-interface scope.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure RBAC
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Monitor
+    - id: D
+      label: Network security group
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure RBAC
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Monitor
+    - id: D
+      label: Network security group
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure RBAC
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Monitor
+    - id: D
+      label: Network security group
+  tags:
+  - az305
+  - network-security-group
+  - matching
+- uid: 89855769-3A19-497F-A2B3-B5B8ECB07683
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A set of inbound and outbound traffic rules."
+
+
+    **Proposed solution:** Use Azure Firewall.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Network security group.
+
+
+    NSGs operate at subnet or network-interface scope.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - network-security-group
+  - solution-evaluation
+- uid: 6B43E9D7-FCEB-445E-A777-1CB8099C7441
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Network security group?
+
+
+    {{CHOICE}}
+  answer: >-
+    Network security group: A set of inbound and outbound traffic rules.
+
+
+    NSGs operate at subnet or network-interface scope.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A hierarchy level above subscriptions.
+    - id: B
+      label: A set of inbound and outbound traffic rules.
+    - id: C
+      label: Private network connectivity between Azure virtual networks.
+    - id: D
+      label: A managed, stateful cloud network security service.
+  tags:
+  - az305
+  - network-security-group
+  - single-choice
+- uid: B9E92DCA-39AD-4D3D-BD4F-F39E8BDDD007
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A set of inbound and outbound traffic rules.
+  answer: >-
+    Network security group
+
+
+    NSGs operate at subnet or network-interface scope.
+  elements: []
+  tags:
+  - az305
+  - network-security-group
+  - fill-in-the-blank
+- uid: AE015631-7C16-4265-8E16-16BAA14E9C3A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Application Gateway is and when you would use it.
+  answer: >-
+    A layer-seven web traffic load balancer.
+
+
+    It supports routing based on HTTP characteristics and optional WAF.
+  elements: []
+  tags:
+  - az305
+  - application-gateway
+  - open-question
+- uid: 523890BA-C95F-48F8-91F2-69BDCDFFAF0C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A layer-seven web traffic load balancer."
+
+
+    {{CHOICE}}
+  answer: >-
+    Application Gateway: A layer-seven web traffic load balancer.
+
+
+    It supports routing based on HTTP characteristics and optional WAF.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: VPN Gateway
+    - id: B
+      label: Application Gateway
+    - id: C
+      label: Microsoft Entra ID
+    - id: D
+      label: Azure Load Balancer
+  tags:
+  - az305
+  - application-gateway
+  - single-choice
+- uid: 73645084-0961-4907-B72A-7508A133B7B5
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Application Gateway: A layer-seven web traffic load balancer.
+
+    - ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.
+
+
+    It supports routing based on HTTP characteristics and optional WAF.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: Replication choices such as LRS, ZRS, GRS, and GZRS.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'ExpressRoute: Private connectivity between on-premises networks and Microsoft cloud.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Application Gateway: Private network connectivity between Azure virtual networks.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Application Gateway: A layer-seven web traffic load balancer.'
+    expected: true
+  tags:
+  - az305
+  - application-gateway
+  - multiple-choice
+- uid: 2774153D-451C-4A7E-8784-60F1AF158419
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A layer-seven web traffic load balancer."
+
+
+    {{CHOICE}}
+  answer: >-
+    Application Gateway: A layer-seven web traffic load balancer.
+
+
+    It supports routing based on HTTP characteristics and optional WAF.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Application Gateway
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Azure virtual network
+  tags:
+  - az305
+  - application-gateway
+  - drop-down
+- uid: BF85CEF0-8531-4AC4-A826-59A912D04EBB
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Application Gateway: Managed container hosting with event-driven scaling capabilities. {{S1}}
+
+    - Azure Monitor: A platform for telemetry, metrics, logs, and alerting. {{S2}}
+
+    - Azure Virtual WAN: A managed service for large-scale network connectivity. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Application Gateway: A layer-seven web traffic load balancer.
+
+    - Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+    - Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+
+    It supports routing based on HTTP characteristics and optional WAF.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - application-gateway
+  - yes-no
+- uid: 690CF7E6-998D-4132-AA21-F36FF3E4CF71
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A global application delivery and acceleration service. {{M1}}
+
+    - Managed SMB/NFS file shares in supported configurations. {{M2}}
+
+    - Replication choices such as LRS, ZRS, GRS, and GZRS. {{M3}}
+  answer: >-
+    - Azure Front Door: A global application delivery and acceleration service.
+
+    - Azure Files: Managed SMB/NFS file shares in supported configurations.
+
+    - Azure Storage redundancy: Replication choices such as LRS, ZRS, GRS, and GZRS.
+
+
+    It routes internet-facing application traffic across geographic locations.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Storage redundancy
+    - id: B
+      label: Azure SQL Managed Instance
+    - id: C
+      label: Azure Front Door
+    - id: D
+      label: Azure Files
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Storage redundancy
+    - id: B
+      label: Azure SQL Managed Instance
+    - id: C
+      label: Azure Front Door
+    - id: D
+      label: Azure Files
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Storage redundancy
+    - id: B
+      label: Azure SQL Managed Instance
+    - id: C
+      label: Azure Front Door
+    - id: D
+      label: Azure Files
+  tags:
+  - az305
+  - azure-front-door
+  - matching
+- uid: 8680F39E-F8C9-45FD-9E75-2D9AA34E84E1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A global application delivery and acceleration service."
+
+
+    **Proposed solution:** Use Azure Front Door.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Front Door: A global application delivery and acceleration service.
+
+
+    It routes internet-facing application traffic across geographic locations.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-front-door
+  - solution-evaluation
+- uid: 786D3894-29D3-4A97-A216-64D6C8324384
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Front Door?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Front Door: A global application delivery and acceleration service.
+
+
+    It routes internet-facing application traffic across geographic locations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A managed relational database platform-as-a-service.
+    - id: B
+      label: A managed service for protecting recoverable data.
+    - id: C
+      label: A global application delivery and acceleration service.
+    - id: D
+      label: A layer-seven web traffic load balancer.
+  tags:
+  - az305
+  - azure-front-door
+  - single-choice
+- uid: 9F561256-AA0A-45A6-8C4D-87EB3F94CB96
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A global application delivery and acceleration service.
+  answer: >-
+    Azure Front Door
+
+
+    It routes internet-facing application traffic across geographic locations.
+  elements: []
+  tags:
+  - az305
+  - azure-front-door
+  - fill-in-the-blank
+- uid: AEDE746E-A7B9-4033-9386-7FB7BF3F7DFE
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Front Door is and when you would use it.
+  answer: >-
+    A global application delivery and acceleration service.
+
+
+    It routes internet-facing application traffic across geographic locations.
+  elements: []
+  tags:
+  - az305
+  - azure-front-door
+  - open-question
+- uid: F1C8DA7E-4A9D-42EC-A353-C0B9CC254E54
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A layer-four TCP/UDP ______."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+
+    It distributes transport-layer connections among backend resources.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Azure Load Balancer
+    - id: B
+      label: Azure virtual network
+    - id: C
+      label: Azure DNS
+    - id: D
+      label: Application Gateway
+  tags:
+  - az305
+  - azure-load-balancer
+  - single-choice
+- uid: 2EF78351-2397-4787-9DFA-F7E0E405FE42
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+    - Azure Firewall: A managed, stateful cloud network security service.
+
+
+    It distributes transport-layer connections among backend resources.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Load Balancer: A network design centralizing shared connectivity in a hub.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Load Balancer: A layer-four TCP/UDP ______.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Firewall: A managed, stateful cloud network security service.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Management group: A service for securely managing secrets, keys, and certificates.'
+    expected: false
+  tags:
+  - az305
+  - azure-load-balancer
+  - multiple-choice
+- uid: 6FF559FC-237C-4202-9775-D59E1872B3ED
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A layer-four TCP/UDP ______."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+
+    It distributes transport-layer connections among backend resources.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Load Balancer
+    - id: B
+      label: Azure SQL Database
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - az305
+  - azure-load-balancer
+  - drop-down
+- uid: 98B2EBD1-C19F-4B18-A9A7-98768E5E49B7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Load Balancer: A layer-four TCP/UDP ______. {{S1}}
+
+    - Network security group: Managed Kubernetes for orchestrating containers. {{S2}}
+
+    - Virtual network peering: Replication choices such as LRS, ZRS, GRS, and GZRS. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+    - Network security group: A set of inbound and outbound traffic rules.
+
+    - Virtual network peering: Private network connectivity between Azure virtual networks.
+
+
+    It distributes transport-layer connections among backend resources.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-load-balancer
+  - yes-no
+- uid: F3EF46D9-E79A-4C21-9CF9-35975D283EE9
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A logical container for related Azure resources. {{M1}}
+
+    - A disaster-recovery replication and failover solution. {{M2}}
+
+    - A layer-four TCP/UDP ______. {{M3}}
+  answer: >-
+    - Resource group: A logical container for related Azure resources.
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+
+    It distributes transport-layer connections among backend resources.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Resource group
+    - id: B
+      label: Azure Virtual WAN
+    - id: C
+      label: Azure Site Recovery
+    - id: D
+      label: Azure Load Balancer
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Resource group
+    - id: B
+      label: Azure Virtual WAN
+    - id: C
+      label: Azure Site Recovery
+    - id: D
+      label: Azure Load Balancer
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Resource group
+    - id: B
+      label: Azure Virtual WAN
+    - id: C
+      label: Azure Site Recovery
+    - id: D
+      label: Azure Load Balancer
+  tags:
+  - az305
+  - azure-load-balancer
+  - matching
+- uid: 43F0A9F7-00ED-4F4F-AD7F-E7A9095531EE
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A physically separate datacenter grouping within a region."
+
+
+    **Proposed solution:** Use Azure landing zone.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Availability zone.
+
+
+    Zone-aware designs increase tolerance to datacenter-level failures.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - availability-zone
+  - solution-evaluation
+- uid: 1700EE16-9E82-4716-95E2-51FD0A24BEC1
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Availability zone?
+
+
+    {{CHOICE}}
+  answer: >-
+    Availability zone: A physically separate datacenter grouping within a region.
+
+
+    Zone-aware designs increase tolerance to datacenter-level failures.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A physically separate datacenter grouping within a region.
+    - id: B
+      label: Event-driven serverless compute.
+    - id: C
+      label: A scalable foundation for hosting Azure workloads.
+    - id: D
+      label: A grouping that spreads VMs across fault and update domains.
+  tags:
+  - az305
+  - availability-zone
+  - single-choice
+- uid: 736BDDA9-407E-4941-A6AD-26B9612C35EA
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A physically separate datacenter grouping within a region.
+  answer: >-
+    Availability zone
+
+
+    Zone-aware designs increase tolerance to datacenter-level failures.
+  elements: []
+  tags:
+  - az305
+  - availability-zone
+  - fill-in-the-blank
+- uid: E2579208-ED1A-48DA-B91A-18BAD2580850
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Availability zone is and when you would use it.
+  answer: >-
+    A physically separate datacenter grouping within a region.
+
+
+    Zone-aware designs increase tolerance to datacenter-level failures.
+  elements: []
+  tags:
+  - az305
+  - availability-zone
+  - open-question
+- uid: C1993442-EE15-4805-AF98-EBB166789686
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A physically separate datacenter grouping within a region."
+
+
+    {{CHOICE}}
+  answer: >-
+    Availability zone: A physically separate datacenter grouping within a region.
+
+
+    Zone-aware designs increase tolerance to datacenter-level failures.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Azure DNS
+    - id: B
+      label: Availability set
+    - id: C
+      label: Azure landing zone
+    - id: D
+      label: Availability zone
+  tags:
+  - az305
+  - availability-zone
+  - single-choice
+- uid: 57583C0E-06AB-4F47-87DF-9E6CC908241E
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Availability set: A grouping that spreads VMs across fault and update domains.
+
+    - Azure Functions: Event-driven serverless compute.
+
+
+    It can reduce correlated VM disruption within a datacenter.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Availability set: A service that provides Azure best-practice recommendations.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Functions: Event-driven serverless compute.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Availability set: A grouping that spreads VMs across fault and update domains.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Database: A managed, stateful cloud network security service.'
+    expected: false
+  tags:
+  - az305
+  - availability-set
+  - multiple-choice
+- uid: DA1A8ABE-5019-41EC-8C49-E1B19C6E841A
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A grouping that spreads VMs across fault and update domains."
+
+
+    {{CHOICE}}
+  answer: >-
+    Availability set: A grouping that spreads VMs across fault and update domains.
+
+
+    It can reduce correlated VM disruption within a datacenter.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure landing zone
+    - id: B
+      label: Availability set
+    - id: C
+      label: Availability zone
+    - id: D
+      label: Azure Advisor
+  tags:
+  - az305
+  - availability-set
+  - drop-down
+- uid: 60E18444-A9FF-4135-8984-2A39B2B78E8E
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Availability set: A grouping that spreads VMs across fault and update domains. {{S1}}
+
+    - Azure Front Door: A global application delivery and acceleration service. {{S2}}
+
+    - Resource group: Managed hosting for web applications and APIs. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Availability set: A grouping that spreads VMs across fault and update domains.
+
+    - Azure Front Door: A global application delivery and acceleration service.
+
+    - Resource group: A logical container for related Azure resources.
+
+
+    It can reduce correlated VM disruption within a datacenter.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - availability-set
+  - yes-no
+- uid: 1DFC3D15-A0B7-49B1-AE15-2D84C141C33F
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A grouping that spreads VMs across fault and update domains. {{M1}}
+
+    - A managed SQL offering with high SQL Server compatibility. {{M2}}
+
+    - A globally distributed database service for supported NoSQL models. {{M3}}
+  answer: >-
+    - Availability set: A grouping that spreads VMs across fault and update domains.
+
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+
+    It can reduce correlated VM disruption within a datacenter.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Availability set
+    - id: B
+      label: Hub-and-spoke topology
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Azure Cosmos DB
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Availability set
+    - id: B
+      label: Hub-and-spoke topology
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Azure Cosmos DB
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Availability set
+    - id: B
+      label: Hub-and-spoke topology
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Azure Cosmos DB
+  tags:
+  - az305
+  - availability-set
+  - matching
+- uid: CEC96349-BED2-4454-A235-8CC5D4F64BA2
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A grouping that spreads VMs across fault and update domains."
+
+
+    **Proposed solution:** Use Availability zone.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Availability set.
+
+
+    It can reduce correlated VM disruption within a datacenter.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - availability-set
+  - solution-evaluation
+- uid: BE6FB6BC-70F8-403E-B534-CCFC13DE48C9
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Site Recovery?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+
+    It orchestrates recovery for supported VMs and workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: A disaster-recovery replication and failover solution.
+    - id: B
+      label: Maximum acceptable time to restore service after disruption.
+    - id: C
+      label: DNS hosting and resolution services.
+    - id: D
+      label: A private network foundation for Azure resources.
+  tags:
+  - az305
+  - azure-site-recovery
+  - single-choice
+- uid: 1262E66C-04DD-4624-A72A-9F304C7A66FC
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A disaster-recovery replication and failover solution.
+  answer: >-
+    Azure Site Recovery
+
+
+    It orchestrates recovery for supported VMs and workloads.
+  elements: []
+  tags:
+  - az305
+  - azure-site-recovery
+  - fill-in-the-blank
+- uid: 3DD78CA3-6781-4728-A31C-DD439CDD1311
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Site Recovery is and when you would use it.
+  answer: >-
+    A disaster-recovery replication and failover solution.
+
+
+    It orchestrates recovery for supported VMs and workloads.
+  elements: []
+  tags:
+  - az305
+  - azure-site-recovery
+  - open-question
+- uid: E8CBA77A-F991-44A7-8CDA-DA9F8B7F6A11
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A disaster-recovery replication and failover solution."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+
+    It orchestrates recovery for supported VMs and workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Azure Functions
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Azure Site Recovery
+    - id: D
+      label: Azure Blob Storage
+  tags:
+  - az305
+  - azure-site-recovery
+  - single-choice
+- uid: A7B7E600-9293-40B7-BF8D-BA351CD4BE1A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+    - Azure App Service: Managed hosting for web applications and APIs.
+
+
+    It orchestrates recovery for supported VMs and workloads.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Management group: A global application delivery and acceleration service.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure App Service: Managed hosting for web applications and APIs.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Site Recovery: A disaster-recovery replication and failover solution.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Site Recovery: A managed service for large-scale network connectivity.'
+    expected: false
+  tags:
+  - az305
+  - azure-site-recovery
+  - multiple-choice
+- uid: 329AADDA-9F43-46AE-98FB-E7FBE94DAC36
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A managed service for protecting recoverable data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Backup: A managed service for protecting recoverable data.
+
+
+    Retention and recovery objectives shape backup policy.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Backup
+    - id: B
+      label: Azure Kubernetes Service (AKS)
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Azure DNS
+  tags:
+  - az305
+  - azure-backup
+  - drop-down
+- uid: A598FB8E-32A4-4545-B8C4-776075AA6AF4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Hub-and-spoke topology: Encrypted connectivity over public networks. {{S1}}
+
+    - Azure Backup: A managed service for protecting recoverable data. {{S2}}
+
+    - Azure Advisor: Replication choices such as LRS, ZRS, GRS, and GZRS. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Hub-and-spoke topology: A network design centralizing shared connectivity in a hub.
+
+    - Azure Backup: A managed service for protecting recoverable data.
+
+    - Azure Advisor: A service that provides Azure best-practice recommendations.
+
+
+    Retention and recovery objectives shape backup policy.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-backup
+  - yes-no
+- uid: 509DC708-D604-4D7D-AF7C-8B0032BC8CD5
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A managed service for protecting recoverable data. {{M1}}
+
+    - A layer-four TCP/UDP ______. {{M2}}
+
+    - A disaster-recovery replication and failover solution. {{M3}}
+  answer: >-
+    - Azure Backup: A managed service for protecting recoverable data.
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+
+    Retention and recovery objectives shape backup policy.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Azure Container Apps
+    - id: C
+      label: Azure Load Balancer
+    - id: D
+      label: Azure Backup
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Azure Container Apps
+    - id: C
+      label: Azure Load Balancer
+    - id: D
+      label: Azure Backup
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Azure Container Apps
+    - id: C
+      label: Azure Load Balancer
+    - id: D
+      label: Azure Backup
+  tags:
+  - az305
+  - azure-backup
+  - matching
+- uid: 9B094750-F451-47DA-97BE-FD8B4039CDC9
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A managed service for protecting recoverable data."
+
+
+    **Proposed solution:** Use Azure Kubernetes Service (AKS).
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure Backup.
+
+
+    Retention and recovery objectives shape backup policy.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-backup
+  - solution-evaluation
+- uid: 1EEFF251-D301-41B4-9D47-F9D5EF2599B6
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Backup?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Backup: A managed service for protecting recoverable data.
+
+
+    Retention and recovery objectives shape backup policy.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A managed SQL offering with high SQL Server compatibility.
+    - id: B
+      label: Managed hosting for web applications and APIs.
+    - id: C
+      label: A managed service for protecting recoverable data.
+    - id: D
+      label: DNS hosting and resolution services.
+  tags:
+  - az305
+  - azure-backup
+  - single-choice
+- uid: 63ADD560-231B-4DCF-9DB7-1201B1466EE0
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Maximum acceptable data loss measured in time.
+  answer: >-
+    Recovery point objective (RPO)
+
+
+    An RPO influences replication and backup frequency choices.
+  elements: []
+  tags:
+  - az305
+  - recovery-point-objective-rpo
+  - fill-in-the-blank
+- uid: 54021E26-1EBA-41C4-89D0-07019FE205E4
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Recovery point objective (RPO) is and when you would use it.
+  answer: >-
+    Maximum acceptable data loss measured in time.
+
+
+    An RPO influences replication and backup frequency choices.
+  elements: []
+  tags:
+  - az305
+  - recovery-point-objective-rpo
+  - open-question
+- uid: 9551B417-7D0C-405F-9226-D5A2627F6BFB
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Maximum acceptable data loss measured in time."
+
+
+    {{CHOICE}}
+  answer: >-
+    Recovery point objective (RPO): Maximum acceptable data loss measured in time.
+
+
+    An RPO influences replication and backup frequency choices.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Recovery point objective (RPO)
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure Site Recovery
+    - id: D
+      label: Azure DNS
+  tags:
+  - az305
+  - recovery-point-objective-rpo
+  - single-choice
+- uid: 1890799E-5ED5-4D0D-B128-123C2EA61D5D
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Recovery point objective (RPO): Maximum acceptable data loss measured in time.
+
+    - Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+
+    An RPO influences replication and backup frequency choices.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Recovery point objective (RPO): Maximum acceptable data loss measured in time.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Monitor: A platform for telemetry, metrics, logs, and alerting.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Recovery point objective (RPO): Replication choices such as LRS, ZRS, GRS, and GZRS.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Firewall: Event-driven serverless compute.'
+    expected: false
+  tags:
+  - az305
+  - recovery-point-objective-rpo
+  - multiple-choice
+- uid: 1E527FED-8261-4B5A-86FC-237240BBE20C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Maximum acceptable data loss measured in time."
+
+
+    {{CHOICE}}
+  answer: >-
+    Recovery point objective (RPO): Maximum acceptable data loss measured in time.
+
+
+    An RPO influences replication and backup frequency choices.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Recovery point objective (RPO)
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Recovery time objective (RTO)
+    - id: D
+      label: Azure virtual network
+  tags:
+  - az305
+  - recovery-point-objective-rpo
+  - drop-down
+- uid: 75B2C139-977B-4750-AF99-84C39F4210E1
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Virtual WAN: Private connectivity between on-premises networks and Microsoft cloud. {{S1}}
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption. {{S2}}
+
+    - Availability zone: Managed SMB/NFS file shares in supported configurations. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Virtual WAN: A managed service for large-scale network connectivity.
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+    - Availability zone: A physically separate datacenter grouping within a region.
+
+
+    RTO guides failover architecture and operational preparedness.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - recovery-time-objective-rto
+  - yes-no
+- uid: 3BD8350D-1B5C-4A28-B4EB-8A10B9B88378
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A logical container for related Azure resources. {{M1}}
+
+    - Maximum acceptable time to restore service after disruption. {{M2}}
+
+    - A layer-four TCP/UDP ______. {{M3}}
+  answer: >-
+    - Resource group: A logical container for related Azure resources.
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+
+    RTO guides failover architecture and operational preparedness.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Resource group
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Recovery time objective (RTO)
+    - id: D
+      label: ExpressRoute
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Resource group
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Recovery time objective (RTO)
+    - id: D
+      label: ExpressRoute
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Resource group
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Recovery time objective (RTO)
+    - id: D
+      label: ExpressRoute
+  tags:
+  - az305
+  - recovery-time-objective-rto
+  - matching
+- uid: 0DA65147-84D7-494C-817A-B40A58F53043
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Maximum acceptable time to restore service after disruption."
+
+
+    **Proposed solution:** Use Azure Blob Storage.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Recovery time objective (RTO).
+
+
+    RTO guides failover architecture and operational preparedness.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - recovery-time-objective-rto
+  - solution-evaluation
+- uid: 38143A7C-8675-4FB5-8FD3-D0BB709EE4E1
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Recovery time objective (RTO)?
+
+
+    {{CHOICE}}
+  answer: >-
+    Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+
+    RTO guides failover architecture and operational preparedness.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Maximum acceptable data loss measured in time.
+    - id: B
+      label: Maximum acceptable time to restore service after disruption.
+    - id: C
+      label: A service that provides Azure best-practice recommendations.
+    - id: D
+      label: A disaster-recovery replication and failover solution.
+  tags:
+  - az305
+  - recovery-time-objective-rto
+  - single-choice
+- uid: C54D6DF7-AB5F-4641-BCE2-CBC8969EB5E1
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Maximum acceptable time to restore service after disruption.
+  answer: >-
+    Recovery time objective (RTO)
+
+
+    RTO guides failover architecture and operational preparedness.
+  elements: []
+  tags:
+  - az305
+  - recovery-time-objective-rto
+  - fill-in-the-blank
+- uid: 250FCD62-32D5-423F-B19D-663E64AF5919
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure SQL Database is and when you would use it.
+  answer: >-
+    A managed relational database platform-as-a-service.
+
+
+    It reduces operating-system and database infrastructure administration.
+  elements: []
+  tags:
+  - az305
+  - azure-sql-database
+  - open-question
+- uid: 13D381FF-8E3C-4E8C-8CA1-2E519A4FF855
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A managed relational database platform-as-a-service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure SQL Database: A managed relational database platform-as-a-service.
+
+
+    It reduces operating-system and database infrastructure administration.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Azure Kubernetes Service (AKS)
+    - id: B
+      label: Azure Monitor
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: Azure SQL Database
+  tags:
+  - az305
+  - azure-sql-database
+  - single-choice
+- uid: 13DA3087-C452-47CE-96D5-CBE63B31B1A3
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure SQL Database: A managed relational database platform-as-a-service.
+
+    - Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+
+    It reduces operating-system and database infrastructure administration.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Database: A managed relational database platform-as-a-service.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Database: A service for securely managing secrets, keys, and certificates.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Policy: A governance tool for evaluating and enforcing resource requirements.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Advisor: A private network foundation for Azure resources.'
+    expected: false
+  tags:
+  - az305
+  - azure-sql-database
+  - multiple-choice
+- uid: 47DA82F9-1181-4D5C-98A4-B1C1CBC3F3A1
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A managed relational database platform-as-a-service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure SQL Database: A managed relational database platform-as-a-service.
+
+
+    It reduces operating-system and database infrastructure administration.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: Azure DNS
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Azure Backup
+  tags:
+  - az305
+  - azure-sql-database
+  - drop-down
+- uid: 316385F5-4D65-4284-BBB2-373EA53735D0
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure SQL Database: A managed relational database platform-as-a-service. {{S1}}
+
+    - Network security group: Maximum acceptable data loss measured in time. {{S2}}
+
+    - Azure Blob Storage: Event-driven serverless compute. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure SQL Database: A managed relational database platform-as-a-service.
+
+    - Network security group: A set of inbound and outbound traffic rules.
+
+    - Azure Blob Storage: Object storage for unstructured data.
+
+
+    It reduces operating-system and database infrastructure administration.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-sql-database
+  - yes-no
+- uid: AE9A6957-30B3-4229-9E63-9E2B1AB90B51
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A managed SQL offering with high SQL Server compatibility. {{M1}}
+
+    - A disaster-recovery replication and failover solution. {{M2}}
+
+    - A service for securely managing secrets, keys, and certificates. {{M3}}
+  answer: >-
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+    - Azure Key Vault: A service for securely managing secrets, keys, and certificates.
+
+
+    It fits migrations needing more instance-level functionality.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Azure Key Vault
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Management group
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Azure Key Vault
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Management group
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Site Recovery
+    - id: B
+      label: Azure Key Vault
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Management group
+  tags:
+  - az305
+  - azure-sql-managed-instance
+  - matching
+- uid: 385C19C9-CA19-4F17-A4B0-E89B98230387
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A managed SQL offering with high SQL Server compatibility."
+
+
+    **Proposed solution:** Use Azure App Service.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure SQL Managed Instance.
+
+
+    It fits migrations needing more instance-level functionality.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-sql-managed-instance
+  - solution-evaluation
+- uid: E4860038-6720-447E-9AC8-B7AFEA18505D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure SQL Managed Instance?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+
+    It fits migrations needing more instance-level functionality.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Managed hosting for web applications and APIs.
+    - id: B
+      label: A managed service for protecting recoverable data.
+    - id: C
+      label: A managed relational database platform-as-a-service.
+    - id: D
+      label: A managed SQL offering with high SQL Server compatibility.
+  tags:
+  - az305
+  - azure-sql-managed-instance
+  - single-choice
+- uid: 616DB7AD-0637-4672-8B0B-B0317534BD75
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A managed SQL offering with high SQL Server compatibility.
+  answer: >-
+    Azure SQL Managed Instance
+
+
+    It fits migrations needing more instance-level functionality.
+  elements: []
+  tags:
+  - az305
+  - azure-sql-managed-instance
+  - fill-in-the-blank
+- uid: DFCF1FAC-153E-40FE-9D39-18D0E04EDDDF
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure SQL Managed Instance is and when you would use it.
+  answer: >-
+    A managed SQL offering with high SQL Server compatibility.
+
+
+    It fits migrations needing more instance-level functionality.
+  elements: []
+  tags:
+  - az305
+  - azure-sql-managed-instance
+  - open-question
+- uid: 2B287289-52E3-46AA-A5C5-71B4F6A3A85C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A globally distributed database service for supported NoSQL models."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+
+    Partitioning and consistency decisions affect scalability and application behavior.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Azure Files
+    - id: B
+      label: Azure DNS
+    - id: C
+      label: Azure Cosmos DB
+    - id: D
+      label: Azure Blob Storage
+  tags:
+  - az305
+  - azure-cosmos-db
+  - single-choice
+- uid: EBEE4EDB-1DAC-4307-ADF1-0F21BA0DC4FF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+    - Network security group: A set of inbound and outbound traffic rules.
+
+
+    Partitioning and consistency decisions affect scalability and application behavior.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Cosmos DB: A globally distributed database service for supported NoSQL models.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Cosmos DB: A physically separate datacenter grouping within a region.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure landing zone: A grouping that spreads VMs across fault and update domains.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Network security group: A set of inbound and outbound traffic rules.'
+    expected: true
+  tags:
+  - az305
+  - azure-cosmos-db
+  - multiple-choice
+- uid: 9D3494D4-1A5F-40E2-8A11-EA769E7A5C50
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A globally distributed database service for supported NoSQL models."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+
+    Partitioning and consistency decisions affect scalability and application behavior.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Private Endpoint
+    - id: B
+      label: Azure SQL Database
+    - id: C
+      label: Azure Cosmos DB
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - az305
+  - azure-cosmos-db
+  - drop-down
+- uid: D88D9A86-BD3D-43EC-8C12-FF0A992ACA9F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure SQL Managed Instance: A platform for telemetry, metrics, logs, and alerting. {{S1}}
+
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models. {{S2}}
+
+    - Azure Front Door: A disaster-recovery replication and failover solution. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+    - Azure Front Door: A global application delivery and acceleration service.
+
+
+    Partitioning and consistency decisions affect scalability and application behavior.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-cosmos-db
+  - yes-no
+- uid: 7E9D139C-1BF1-4B1D-BB3E-3CEDE8E8FDE0
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A managed, stateful cloud network security service. {{M1}}
+
+    - A globally distributed database service for supported NoSQL models. {{M2}}
+
+    - A service that provides Azure best-practice recommendations. {{M3}}
+  answer: >-
+    - Azure Firewall: A managed, stateful cloud network security service.
+
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+    - Azure Advisor: A service that provides Azure best-practice recommendations.
+
+
+    Partitioning and consistency decisions affect scalability and application behavior.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Azure Advisor
+    - id: D
+      label: Azure Firewall
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Azure Advisor
+    - id: D
+      label: Azure Firewall
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: Azure Advisor
+    - id: D
+      label: Azure Firewall
+  tags:
+  - az305
+  - azure-cosmos-db
+  - matching
+- uid: CB329B75-DC68-47C5-9EA6-B480B2B896C0
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Replication choices such as LRS, ZRS, GRS, and GZRS."
+
+
+    **Proposed solution:** Use Subscription.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure Storage redundancy.
+
+
+    Redundancy should reflect durability and regional recovery needs.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-storage-redundancy
+  - solution-evaluation
+- uid: D4753142-8F61-41C2-9D21-B1E06429956C
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Storage redundancy?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Storage redundancy: Replication choices such as LRS, ZRS, GRS, and GZRS.
+
+
+    Redundancy should reflect durability and regional recovery needs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Replication choices such as LRS, ZRS, GRS, and GZRS.
+    - id: B
+      label: A hierarchy level above subscriptions.
+    - id: C
+      label: A disaster-recovery replication and failover solution.
+    - id: D
+      label: A billing and access boundary for Azure resources.
+  tags:
+  - az305
+  - azure-storage-redundancy
+  - single-choice
+- uid: D4E0FECD-7762-49D5-AF9F-65C397932390
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Replication choices such as LRS, ZRS, GRS, and GZRS.
+  answer: >-
+    Azure Storage redundancy
+
+
+    Redundancy should reflect durability and regional recovery needs.
+  elements: []
+  tags:
+  - az305
+  - azure-storage-redundancy
+  - fill-in-the-blank
+- uid: 8C18537E-BD0F-40DD-9B0A-3F2EAB106BB7
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Storage redundancy is and when you would use it.
+  answer: >-
+    Replication choices such as LRS, ZRS, GRS, and GZRS.
+
+
+    Redundancy should reflect durability and regional recovery needs.
+  elements: []
+  tags:
+  - az305
+  - azure-storage-redundancy
+  - open-question
+- uid: 4B714188-11C2-42B0-805C-C0B40C8CAAF8
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Replication choices such as LRS, ZRS, GRS, and GZRS."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Storage redundancy: Replication choices such as LRS, ZRS, GRS, and GZRS.
+
+
+    Redundancy should reflect durability and regional recovery needs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure Site Recovery
+    - id: D
+      label: Azure Storage redundancy
+  tags:
+  - az305
+  - azure-storage-redundancy
+  - single-choice
+- uid: AFE773CA-9386-4A6B-BD14-2FA9FFF1A9CC
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Blob Storage: Object storage for unstructured data.
+
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+
+    Access tiers and lifecycle policies can optimize cost.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Blob Storage: Object storage for unstructured data.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Cost Management: Private connectivity between on-premises networks and Microsoft cloud.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Blob Storage: A role-based system for Azure resource authorization.'
+    expected: false
+  tags:
+  - az305
+  - azure-blob-storage
+  - multiple-choice
+- uid: DCBDC6A4-CDA3-4742-A342-7D06E468E521
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Object storage for unstructured data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Blob Storage: Object storage for unstructured data.
+
+
+    Access tiers and lifecycle policies can optimize cost.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: Azure Blob Storage
+    - id: C
+      label: Private Endpoint
+    - id: D
+      label: Azure Kubernetes Service (AKS)
+  tags:
+  - az305
+  - azure-blob-storage
+  - drop-down
+- uid: B03671EC-A45F-447B-974B-BEFCE1EEDE66
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Storage redundancy: Replication choices such as LRS, ZRS, GRS, and GZRS. {{S1}}
+
+    - Azure Blob Storage: Object storage for unstructured data. {{S2}}
+
+    - Availability zone: A platform for telemetry, metrics, logs, and alerting. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Storage redundancy: Replication choices such as LRS, ZRS, GRS, and GZRS.
+
+    - Azure Blob Storage: Object storage for unstructured data.
+
+    - Availability zone: A physically separate datacenter grouping within a region.
+
+
+    Access tiers and lifecycle policies can optimize cost.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-blob-storage
+  - yes-no
+- uid: 800D8DFE-B514-4CE3-993A-61FE41D378C9
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Object storage for unstructured data. {{M1}}
+
+    - A service for securely managing secrets, keys, and certificates. {{M2}}
+
+    - A governance tool for evaluating and enforcing resource requirements. {{M3}}
+  answer: >-
+    - Azure Blob Storage: Object storage for unstructured data.
+
+    - Azure Key Vault: A service for securely managing secrets, keys, and certificates.
+
+    - Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+
+    Access tiers and lifecycle policies can optimize cost.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Azure Key Vault
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Azure Key Vault
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: Azure Policy
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Azure Key Vault
+  tags:
+  - az305
+  - azure-blob-storage
+  - matching
+- uid: 9802F532-6A11-4EF2-9296-65510B24A655
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Object storage for unstructured data."
+
+
+    **Proposed solution:** Use Private Endpoint.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure Blob Storage.
+
+
+    Access tiers and lifecycle policies can optimize cost.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-blob-storage
+  - solution-evaluation
+- uid: EF64B309-7EA4-4CD2-B4A4-164B37185DBA
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Files?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Files: Managed SMB/NFS file shares in supported configurations.
+
+
+    It can provide shared file access without managing file servers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A managed, stateful cloud network security service.
+    - id: B
+      label: Managed SMB/NFS file shares in supported configurations.
+    - id: C
+      label: Managed hosting for web applications and APIs.
+    - id: D
+      label: A managed relational database platform-as-a-service.
+  tags:
+  - az305
+  - azure-files
+  - single-choice
+- uid: 3BA3A983-2883-4085-8E1B-A13EDB7D7745
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Managed SMB/NFS file shares in supported configurations.
+  answer: >-
+    Azure Files
+
+
+    It can provide shared file access without managing file servers.
+  elements: []
+  tags:
+  - az305
+  - azure-files
+  - fill-in-the-blank
+- uid: 225A457D-0088-494F-A5A2-DA0018F13D5C
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Files is and when you would use it.
+  answer: >-
+    Managed SMB/NFS file shares in supported configurations.
+
+
+    It can provide shared file access without managing file servers.
+  elements: []
+  tags:
+  - az305
+  - azure-files
+  - open-question
+- uid: 7DF51B42-6AF0-4E42-BEB2-8285B68EF572
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Managed SMB/NFS file shares in supported configurations."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Files: Managed SMB/NFS file shares in supported configurations.
+
+
+    It can provide shared file access without managing file servers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Azure Files
+    - id: B
+      label: Private Endpoint
+    - id: C
+      label: Azure Virtual WAN
+    - id: D
+      label: Azure Firewall
+  tags:
+  - az305
+  - azure-files
+  - single-choice
+- uid: D47C6574-B378-4304-8F42-9D52D8B4F298
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Files: Managed SMB/NFS file shares in supported configurations.
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+
+    It can provide shared file access without managing file servers.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Files: A network design centralizing shared connectivity in a hub.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Files: Managed SMB/NFS file shares in supported configurations.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Site Recovery: A disaster-recovery replication and failover solution.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Container Apps: A scalable foundation for hosting Azure workloads.'
+    expected: false
+  tags:
+  - az305
+  - azure-files
+  - multiple-choice
+- uid: 1FD01766-20D8-49D1-829C-F40101CC7C35
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Managed Kubernetes for orchestrating containers."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Kubernetes Service (AKS): Managed Kubernetes for orchestrating containers.
+
+
+    AKS suits workloads needing Kubernetes scheduling and operations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure App Service
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Azure Kubernetes Service (AKS)
+  tags:
+  - az305
+  - azure-kubernetes-service-aks
+  - drop-down
+- uid: A4B797AA-116A-44AF-8435-834420864F9C
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Recovery point objective (RPO): Maximum acceptable data loss measured in time. {{S1}}
+
+    - Azure Kubernetes Service (AKS): A billing and access boundary for Azure resources. {{S2}}
+
+    - Azure Load Balancer: A billing and access boundary for Azure resources. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Recovery point objective (RPO): Maximum acceptable data loss measured in time.
+
+    - Azure Kubernetes Service (AKS): Managed Kubernetes for orchestrating containers.
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+
+    AKS suits workloads needing Kubernetes scheduling and operations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-kubernetes-service-aks
+  - yes-no
+- uid: 501341DA-AB0A-4EEB-9F52-DD81583793B0
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A billing and access boundary for Azure resources. {{M1}}
+
+    - Managed Kubernetes for orchestrating containers. {{M2}}
+
+    - A network design centralizing shared connectivity in a hub. {{M3}}
+  answer: >-
+    - Subscription: A billing and access boundary for Azure resources.
+
+    - Azure Kubernetes Service (AKS): Managed Kubernetes for orchestrating containers.
+
+    - Hub-and-spoke topology: A network design centralizing shared connectivity in a hub.
+
+
+    AKS suits workloads needing Kubernetes scheduling and operations.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Subscription
+    - id: B
+      label: Hub-and-spoke topology
+    - id: C
+      label: Azure Kubernetes Service (AKS)
+    - id: D
+      label: Azure Cosmos DB
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Subscription
+    - id: B
+      label: Hub-and-spoke topology
+    - id: C
+      label: Azure Kubernetes Service (AKS)
+    - id: D
+      label: Azure Cosmos DB
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Subscription
+    - id: B
+      label: Hub-and-spoke topology
+    - id: C
+      label: Azure Kubernetes Service (AKS)
+    - id: D
+      label: Azure Cosmos DB
+  tags:
+  - az305
+  - azure-kubernetes-service-aks
+  - matching
+- uid: 6654291F-D10B-4869-B14C-5B000A9B79F1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Managed Kubernetes for orchestrating containers."
+
+
+    **Proposed solution:** Use Azure Kubernetes Service (AKS).
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Kubernetes Service (AKS): Managed Kubernetes for orchestrating containers.
+
+
+    AKS suits workloads needing Kubernetes scheduling and operations.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-kubernetes-service-aks
+  - solution-evaluation
+- uid: 7E7720D1-2D17-4F75-81B1-5D535769372E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Kubernetes Service (AKS)?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Kubernetes Service (AKS): Managed Kubernetes for orchestrating containers.
+
+
+    AKS suits workloads needing Kubernetes scheduling and operations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Managed hosting for web applications and APIs.
+    - id: B
+      label: A managed service for protecting recoverable data.
+    - id: C
+      label: DNS hosting and resolution services.
+    - id: D
+      label: Managed Kubernetes for orchestrating containers.
+  tags:
+  - az305
+  - azure-kubernetes-service-aks
+  - single-choice
+- uid: 0C1A7B09-2F6C-48A8-AF44-FBC98C28CAC6
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Managed container hosting with event-driven scaling capabilities.
+  answer: >-
+    Azure Container Apps
+
+
+    It often reduces Kubernetes administration for compatible workloads.
+  elements: []
+  tags:
+  - az305
+  - azure-container-apps
+  - fill-in-the-blank
+- uid: EB8396E1-53C4-449A-9C1D-C143B237E8E5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Container Apps is and when you would use it.
+  answer: >-
+    Managed container hosting with event-driven scaling capabilities.
+
+
+    It often reduces Kubernetes administration for compatible workloads.
+  elements: []
+  tags:
+  - az305
+  - azure-container-apps
+  - open-question
+- uid: 01AFBF2E-394B-4A49-BE81-70C01144F11E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Managed container hosting with event-driven scaling capabilities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Container Apps: Managed container hosting with event-driven scaling capabilities.
+
+
+    It often reduces Kubernetes administration for compatible workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Azure Container Apps
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure Functions
+    - id: D
+      label: Resource group
+  tags:
+  - az305
+  - azure-container-apps
+  - single-choice
+- uid: 628638C3-270F-4D10-AC4C-8B0FBA8C0F4A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Container Apps: Managed container hosting with event-driven scaling capabilities.
+
+    - Azure virtual network: A private network foundation for Azure resources.
+
+
+    It often reduces Kubernetes administration for compatible workloads.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure virtual network: A private network foundation for Azure resources.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Container Apps: Managed container hosting with event-driven scaling capabilities.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Front Door: A managed SQL offering with high SQL Server compatibility.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Container Apps: A managed service for large-scale network connectivity.'
+    expected: false
+  tags:
+  - az305
+  - azure-container-apps
+  - multiple-choice
+- uid: 3DBAE179-A024-4C8F-8A4A-B22786BEC4ED
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Managed container hosting with event-driven scaling capabilities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Container Apps: Managed container hosting with event-driven scaling capabilities.
+
+
+    It often reduces Kubernetes administration for compatible workloads.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Container Apps
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure App Service
+    - id: D
+      label: Azure DNS
+  tags:
+  - az305
+  - azure-container-apps
+  - drop-down
+- uid: 5E156A93-7BAF-44D2-BFFD-32DCE61ADBFA
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Subscription: A private network foundation for Azure resources. {{S1}}
+
+    - Azure App Service: Managed hosting for web applications and APIs. {{S2}}
+
+    - Recovery time objective (RTO): A set of inbound and outbound traffic rules. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Subscription: A billing and access boundary for Azure resources.
+
+    - Azure App Service: Managed hosting for web applications and APIs.
+
+    - Recovery time objective (RTO): Maximum acceptable time to restore service after disruption.
+
+
+    It handles infrastructure concerns such as platform patching.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-app-service
+  - yes-no
+- uid: CE330BF0-DA91-4361-9D9C-CFC7BE6BDA76
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A private IP interface for accessing a supported Azure service. {{M1}}
+
+    - A physically separate datacenter grouping within a region. {{M2}}
+
+    - Managed hosting for web applications and APIs. {{M3}}
+  answer: >-
+    - Private Endpoint: A private IP interface for accessing a supported Azure service.
+
+    - Availability zone: A physically separate datacenter grouping within a region.
+
+    - Azure App Service: Managed hosting for web applications and APIs.
+
+
+    It handles infrastructure concerns such as platform patching.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Load Balancer
+    - id: B
+      label: Availability zone
+    - id: C
+      label: Private Endpoint
+    - id: D
+      label: Azure App Service
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Load Balancer
+    - id: B
+      label: Availability zone
+    - id: C
+      label: Private Endpoint
+    - id: D
+      label: Azure App Service
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Load Balancer
+    - id: B
+      label: Availability zone
+    - id: C
+      label: Private Endpoint
+    - id: D
+      label: Azure App Service
+  tags:
+  - az305
+  - azure-app-service
+  - matching
+- uid: 29AE1DE8-5159-431F-B43E-DD608B56E0D0
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Managed hosting for web applications and APIs."
+
+
+    **Proposed solution:** Use Azure Container Apps.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure App Service.
+
+
+    It handles infrastructure concerns such as platform patching.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-app-service
+  - solution-evaluation
+- uid: 5236B4A4-CE8B-43B6-A286-7B48A78AB835
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure App Service?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure App Service: Managed hosting for web applications and APIs.
+
+
+    It handles infrastructure concerns such as platform patching.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Managed container hosting with event-driven scaling capabilities.
+    - id: B
+      label: Managed hosting for web applications and APIs.
+    - id: C
+      label: Managed Kubernetes for orchestrating containers.
+    - id: D
+      label: A managed, stateful cloud network security service.
+  tags:
+  - az305
+  - azure-app-service
+  - single-choice
+- uid: 750D48FC-346D-4571-A942-5DA1F6DBCAD4
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Managed hosting for web applications and APIs.
+  answer: >-
+    Azure App Service
+
+
+    It handles infrastructure concerns such as platform patching.
+  elements: []
+  tags:
+  - az305
+  - azure-app-service
+  - fill-in-the-blank
+- uid: 461E6D08-FE77-4E35-B6B9-B88268FDCBC0
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Functions is and when you would use it.
+  answer: >-
+    Event-driven serverless compute.
+
+
+    It is suited to discrete functions triggered by events or schedules.
+  elements: []
+  tags:
+  - az305
+  - azure-functions
+  - open-question
+- uid: 01AC8853-DDD3-4B45-9A20-CD3159753A6F
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Event-driven serverless compute."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Functions: Event-driven serverless compute.
+
+
+    It is suited to discrete functions triggered by events or schedules.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Azure DNS
+    - id: B
+      label: Azure Backup
+    - id: C
+      label: Azure Functions
+    - id: D
+      label: Azure virtual network
+  tags:
+  - az305
+  - azure-functions
+  - single-choice
+- uid: 852F37B1-5452-494A-8BA7-A420665F5520
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Functions: Event-driven serverless compute.
+
+    - Availability set: A grouping that spreads VMs across fault and update domains.
+
+
+    It is suited to discrete functions triggered by events or schedules.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Functions: A globally distributed database service for supported NoSQL models.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Functions: Event-driven serverless compute.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Policy: A layer-seven web traffic load balancer.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Availability set: A grouping that spreads VMs across fault and update domains.'
+    expected: true
+  tags:
+  - az305
+  - azure-functions
+  - multiple-choice
+- uid: 905ED5A7-1CB1-4A28-99DA-CBDB43CD5FF5
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Event-driven serverless compute."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Functions: Event-driven serverless compute.
+
+
+    It is suited to discrete functions triggered by events or schedules.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure DNS
+    - id: B
+      label: Azure SQL Database
+    - id: C
+      label: Azure Container Apps
+    - id: D
+      label: Azure Functions
+  tags:
+  - az305
+  - azure-functions
+  - drop-down
+- uid: C73B2B41-2DBD-4907-983F-38257CAC5820
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Key Vault: A physically separate datacenter grouping within a region. {{S1}}
+
+    - Azure App Service: Managed hosting for web applications and APIs. {{S2}}
+
+    - Azure Functions: A physically separate datacenter grouping within a region. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Key Vault: A service for securely managing secrets, keys, and certificates.
+
+    - Azure App Service: Managed hosting for web applications and APIs.
+
+    - Azure Functions: Event-driven serverless compute.
+
+
+    It is suited to discrete functions triggered by events or schedules.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-functions
+  - yes-no
+- uid: 8D5379F7-3601-4FE6-B24B-F8CED5A9D9B9
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A globally distributed database service for supported NoSQL models. {{M1}}
+
+    - A scalable foundation for hosting Azure workloads. {{M2}}
+
+    - A service for securely managing secrets, keys, and certificates. {{M3}}
+  answer: >-
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+    - Azure landing zone: A scalable foundation for hosting Azure workloads.
+
+    - Azure Key Vault: A service for securely managing secrets, keys, and certificates.
+
+
+    It centralizes sensitive material with access controls and auditing.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Key Vault
+    - id: D
+      label: Azure landing zone
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Key Vault
+    - id: D
+      label: Azure landing zone
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Key Vault
+    - id: D
+      label: Azure landing zone
+  tags:
+  - az305
+  - azure-key-vault
+  - matching
+- uid: FCD90806-871A-4EC1-9634-5641DA26DFAC
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A service for securely managing secrets, keys, and certificates."
+
+
+    **Proposed solution:** Use Microsoft Entra ID.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Azure Key Vault.
+
+
+    It centralizes sensitive material with access controls and auditing.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-key-vault
+  - solution-evaluation
+- uid: 5E63717C-1DDF-4D6B-9D7F-CBAE67158A67
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Key Vault?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Key Vault: A service for securely managing secrets, keys, and certificates.
+
+
+    It centralizes sensitive material with access controls and auditing.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A managed relational database platform-as-a-service.
+    - id: B
+      label: A service for securely managing secrets, keys, and certificates.
+    - id: C
+      label: A managed service for protecting recoverable data.
+    - id: D
+      label: DNS hosting and resolution services.
+  tags:
+  - az305
+  - azure-key-vault
+  - single-choice
+- uid: 1B4B6B34-BE91-4F24-A43A-B486B2354ABC
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A service for securely managing secrets, keys, and certificates.
+  answer: >-
+    Azure Key Vault
+
+
+    It centralizes sensitive material with access controls and auditing.
+  elements: []
+  tags:
+  - az305
+  - azure-key-vault
+  - fill-in-the-blank
+- uid: 93F99CAE-858C-48E1-AA55-E0EA0DC3122F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Key Vault is and when you would use it.
+  answer: >-
+    A service for securely managing secrets, keys, and certificates.
+
+
+    It centralizes sensitive material with access controls and auditing.
+  elements: []
+  tags:
+  - az305
+  - azure-key-vault
+  - open-question
+- uid: DDB99C7F-45F4-4962-A157-0BBAB6A00E49
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Cloud identity and authentication services."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Entra ID: Cloud identity and authentication services.
+
+
+    Identity architecture affects sign-in, service access, and governance.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Azure Firewall
+    - id: B
+      label: Azure Blob Storage
+    - id: C
+      label: Microsoft Entra ID
+    - id: D
+      label: ExpressRoute
+  tags:
+  - az305
+  - microsoft-entra-id
+  - single-choice
+- uid: 2CEC1F07-7C46-4611-951E-B72D72424602
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Entra ID: Cloud identity and authentication services.
+
+    - Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.
+
+
+    Identity architecture affects sign-in, service access, and governance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: A managed SQL offering with high SQL Server compatibility.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Entra ID: Cloud identity and authentication services.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure RBAC: A service for securely managing secrets, keys, and certificates.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft Entra ID: A governance tool for evaluating and enforcing resource requirements.'
+    expected: false
+  tags:
+  - az305
+  - microsoft-entra-id
+  - multiple-choice
+- uid: C025048B-117A-4B12-9DCE-97DE06238544
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Cloud identity and authentication services."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Entra ID: Cloud identity and authentication services.
+
+
+    Identity architecture affects sign-in, service access, and governance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Advisor
+    - id: B
+      label: Azure Blob Storage
+    - id: C
+      label: Microsoft Entra ID
+    - id: D
+      label: Azure DNS
+  tags:
+  - az305
+  - microsoft-entra-id
+  - drop-down
+- uid: DDB3DFA9-B881-4DBA-824D-602C09DC5D0F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Entra ID: Cloud identity and authentication services. {{S1}}
+
+    - Azure Files: A disaster-recovery replication and failover solution. {{S2}}
+
+    - Azure Key Vault: A global application delivery and acceleration service. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Entra ID: Cloud identity and authentication services.
+
+    - Azure Files: Managed SMB/NFS file shares in supported configurations.
+
+    - Azure Key Vault: A service for securely managing secrets, keys, and certificates.
+
+
+    Identity architecture affects sign-in, service access, and governance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - microsoft-entra-id
+  - yes-no
+- uid: 19B97841-89D7-4244-9A04-4AF65DD248DE
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Cloud identity and authentication services. {{M1}}
+
+    - Encrypted connectivity over public networks. {{M2}}
+
+    - A platform for telemetry, metrics, logs, and alerting. {{M3}}
+  answer: >-
+    - Microsoft Entra ID: Cloud identity and authentication services.
+
+    - VPN Gateway: Encrypted connectivity over public networks.
+
+    - Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+
+    Identity architecture affects sign-in, service access, and governance.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Monitor
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: VPN Gateway
+    - id: D
+      label: Microsoft Entra ID
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Monitor
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: VPN Gateway
+    - id: D
+      label: Microsoft Entra ID
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Monitor
+    - id: B
+      label: Azure RBAC
+    - id: C
+      label: VPN Gateway
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - az305
+  - microsoft-entra-id
+  - matching
+- uid: 1AFE18F2-EFCC-41AD-8AA6-84B9DF6E1AB3
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A platform for telemetry, metrics, logs, and alerting."
+
+
+    **Proposed solution:** Use Azure Monitor.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+
+    Good architecture includes observability before incidents occur.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-monitor
+  - solution-evaluation
+- uid: B8045C34-B5EF-4AC2-811D-896ADD650B2D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Monitor?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+
+    Good architecture includes observability before incidents occur.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Cloud identity and authentication services.
+    - id: B
+      label: A service that provides Azure best-practice recommendations.
+    - id: C
+      label: A managed service for protecting recoverable data.
+    - id: D
+      label: A platform for telemetry, metrics, logs, and alerting.
+  tags:
+  - az305
+  - azure-monitor
+  - single-choice
+- uid: 33BBE7D0-A95B-49D1-986C-A359263D6A46
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A platform for telemetry, metrics, logs, and alerting.
+  answer: >-
+    Azure Monitor
+
+
+    Good architecture includes observability before incidents occur.
+  elements: []
+  tags:
+  - az305
+  - azure-monitor
+  - fill-in-the-blank
+- uid: 76A276B7-5581-4AA7-B412-A39DB2880549
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Monitor is and when you would use it.
+  answer: >-
+    A platform for telemetry, metrics, logs, and alerting.
+
+
+    Good architecture includes observability before incidents occur.
+  elements: []
+  tags:
+  - az305
+  - azure-monitor
+  - open-question
+- uid: 2BC48F00-0CD5-4B3F-8428-8570EF9FB70B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A platform for telemetry, metrics, logs, and alerting."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Monitor: A platform for telemetry, metrics, logs, and alerting.
+
+
+    Good architecture includes observability before incidents occur.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: Azure Monitor
+    - id: C
+      label: Private Endpoint
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - az305
+  - azure-monitor
+  - single-choice
+- uid: 8EBA4221-8C3A-4333-B5A5-935EA890E8BF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+    - Azure Policy: A governance tool for evaluating and enforcing resource requirements.
+
+
+    Budgets, tagging, and monitoring support financial governance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Site Recovery: Encrypted connectivity over public networks.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Policy: A governance tool for evaluating and enforcing resource requirements.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Cost Management: A service that provides Azure best-practice recommendations.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Cost Management: Tools to analyze and manage Azure expenditure.'
+    expected: true
+  tags:
+  - az305
+  - azure-cost-management
+  - multiple-choice
+- uid: 0622AC36-E6BF-430E-9E3E-43EBDF2028A5
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Tools to analyze and manage Azure expenditure."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+
+    Budgets, tagging, and monitoring support financial governance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Management group
+    - id: B
+      label: Azure DNS
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Azure Blob Storage
+  tags:
+  - az305
+  - azure-cost-management
+  - drop-down
+- uid: 8EE09251-4644-45BB-BAFA-C3470C06D016
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models. {{S1}}
+
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure. {{S2}}
+
+    - Virtual network peering: Encrypted connectivity over public networks. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Cosmos DB: A globally distributed database service for supported NoSQL models.
+
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+    - Virtual network peering: Private network connectivity between Azure virtual networks.
+
+
+    Budgets, tagging, and monitoring support financial governance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-cost-management
+  - yes-no
+- uid: 8AC83022-22E7-4B9D-9BAD-5355A7AD9A18
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Tools to analyze and manage Azure expenditure. {{M1}}
+
+    - Managed container hosting with event-driven scaling capabilities. {{M2}}
+
+    - A layer-four TCP/UDP ______. {{M3}}
+  answer: >-
+    - Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+    - Azure Container Apps: Managed container hosting with event-driven scaling capabilities.
+
+    - Azure Load Balancer: A layer-four TCP/UDP load balancer.
+
+
+    Budgets, tagging, and monitoring support financial governance.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure RBAC
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Azure Container Apps
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure RBAC
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Azure Container Apps
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure RBAC
+    - id: B
+      label: Azure Load Balancer
+    - id: C
+      label: Azure Cost Management
+    - id: D
+      label: Azure Container Apps
+  tags:
+  - az305
+  - azure-cost-management
+  - matching
+- uid: 88D26B58-A04A-404A-BBA7-38634A529119
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Tools to analyze and manage Azure expenditure."
+
+
+    **Proposed solution:** Use Azure Cost Management.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Cost Management: Tools to analyze and manage Azure expenditure.
+
+
+    Budgets, tagging, and monitoring support financial governance.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - az305
+  - azure-cost-management
+  - solution-evaluation
+- uid: 4BC475F2-D491-4472-8659-18FDE4FFAD7E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Advisor?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Advisor: A service that provides Azure best-practice recommendations.
+
+
+    Advisor identifies opportunities in cost, performance, security, reliability, and operations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A private network foundation for Azure resources.
+    - id: B
+      label: A service that provides Azure best-practice recommendations.
+    - id: C
+      label: A managed service for protecting recoverable data.
+    - id: D
+      label: A managed relational database platform-as-a-service.
+  tags:
+  - az305
+  - azure-advisor
+  - single-choice
+- uid: DCC388D8-2F0D-4317-BCBC-67CF6259708D
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A service that provides Azure best-practice recommendations.
+  answer: >-
+    Azure Advisor
+
+
+    Advisor identifies opportunities in cost, performance, security, reliability, and operations.
+  elements: []
+  tags:
+  - az305
+  - azure-advisor
+  - fill-in-the-blank
+- uid: 0B8E6BD6-82C4-4E38-BB0F-2C47225D28E4
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Advisor is and when you would use it.
+  answer: >-
+    A service that provides Azure best-practice recommendations.
+
+
+    Advisor identifies opportunities in cost, performance, security, reliability, and operations.
+  elements: []
+  tags:
+  - az305
+  - azure-advisor
+  - open-question
+- uid: C2CFFFD2-4E70-4B84-9DD1-BCF1DFF13E8B
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A service that provides Azure best-practice recommendations."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Advisor: A service that provides Azure best-practice recommendations.
+
+
+    Advisor identifies opportunities in cost, performance, security, reliability, and operations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Subscription
+    - id: B
+      label: Azure Advisor
+    - id: C
+      label: Azure Backup
+    - id: D
+      label: Azure DNS
+  tags:
+  - az305
+  - azure-advisor
+  - single-choice
+- uid: 2739C4AF-009F-483D-837F-7947708112B4
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Advisor: A service that provides Azure best-practice recommendations.
+
+    - Azure Site Recovery: A disaster-recovery replication and failover solution.
+
+
+    Advisor identifies opportunities in cost, performance, security, reliability, and operations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Advisor: Managed SMB/NFS file shares in supported configurations.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Advisor: A service that provides Azure best-practice recommendations.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Recovery time objective (RTO): A global application delivery and acceleration service.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Site Recovery: A disaster-recovery replication and failover solution.'
+    expected: true
+  tags:
+  - az305
+  - azure-advisor
+  - multiple-choice

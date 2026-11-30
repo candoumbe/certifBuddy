@@ -1,0 +1,116 @@
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - website/**
+      - assets/avatars/**
+      - CertifBuddy.Desktop/Assets/Fonts/**
+      - infrastructure/website/**
+      - azure-pipelines-website.yml
+
+pr: none
+
+variables:
+  azureServiceConnection: certifbuddy-azure
+  resourceGroup: rg-certifbuddy-website
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Build
+    displayName: Build website and preview infrastructure
+    jobs:
+      - job: BuildWebsite
+        steps:
+          - checkout: self
+            clean: true
+
+          - task: UseNode@1
+            displayName: Install Node.js 22
+            inputs:
+              version: 22.x
+
+          - script: |
+              npm ci
+              npm run build
+            displayName: Build website
+            workingDirectory: website
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publish website
+            inputs:
+              targetPath: website/dist
+              artifact: website
+
+          - task: AzureCLI@2
+            displayName: Preview infrastructure changes
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                az deployment group what-if \
+                  --resource-group "$RESOURCE_GROUP" \
+                  --parameters infrastructure/website/main.bicepparam
+            env:
+              RESOURCE_GROUP: $(resourceGroup)
+
+  - stage: Deploy
+    displayName: Deploy website
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'), ne(variables['Build.Reason'], 'PullRequest'))
+    jobs:
+      - deployment: DeployWebsite
+        environment: certifbuddy-website-production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  clean: true
+
+                - download: none
+
+                - download: current
+                  artifact: website
+
+                - task: AzureCLI@2
+                  displayName: Deploy infrastructure and retrieve deployment token
+                  inputs:
+                    azureSubscription: $(azureServiceConnection)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      site_name=$(az deployment group create \
+                        --resource-group "$RESOURCE_GROUP" \
+                        --parameters infrastructure/website/main.bicepparam \
+                        --query properties.outputs.siteName.value -o tsv)
+                      if [ -z "$site_name" ]; then
+                        echo "Infrastructure deployment did not return a site name." >&2
+                        exit 1
+                      fi
+                      token=$(az staticwebapp secrets list \
+                        --name "$site_name" --resource-group "$RESOURCE_GROUP" \
+                        --query properties.apiKey -o tsv)
+                      if [ -z "$token" ]; then
+                        echo "Static Web Apps deployment token is missing." >&2
+                        exit 1
+                      fi
+                      echo "##vso[task.setvariable variable=staticWebAppToken;issecret=true]$token"
+                  env:
+                    RESOURCE_GROUP: $(resourceGroup)
+
+                - task: AzureStaticWebApp@0
+                  displayName: Publish website to production
+                  inputs:
+                    workingDirectory: $(Pipeline.Workspace)
+                    app_location: website
+                    output_location: ''
+                    skip_app_build: true
+                    skip_api_build: true
+                    azure_static_web_apps_api_token: $(staticWebAppToken)

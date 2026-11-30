@@ -1,0 +1,7028 @@
+schemaVersion: 2
+uid: 90D8E109-1304-4344-A86B-75F29B8EEA78
+title: MS-102 Microsoft 365 Administrator
+language: en
+cards:
+- uid: 299A3495-738A-4550-BDCA-39C09290D147
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A logical organization boundary for Microsoft 365 services."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.
+
+
+    It contains identity, domain, policy, and service configuration.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Custom domain
+    - id: B
+      label: Microsoft 365 tenant
+    - id: C
+      label: Microsoft Entra ID
+    - id: D
+      label: Adoption and usage reports
+  tags:
+  - ms102
+  - microsoft-365-tenant
+  - single-choice
+- uid: CDCFE9E4-6DB7-4515-8C44-F87C9F050082
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.
+
+    - Microsoft Secure Score: A measurement and recommendations for security posture.
+
+
+    It contains identity, domain, policy, and service configuration.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Adoption and usage reports: An integrated investigation and response platform.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 tenant: Protection that analyzes potentially malicious files.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft Secure Score: A measurement and recommendations for security posture.'
+    expected: true
+  tags:
+  - ms102
+  - microsoft-365-tenant
+  - multiple-choice
+- uid: D98FC1C8-CCB3-453B-A073-AB3BEAFD07E0
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A logical organization boundary for Microsoft 365 services."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.
+
+
+    It contains identity, domain, policy, and service configuration.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Distribution group
+    - id: B
+      label: Microsoft Purview
+    - id: C
+      label: Microsoft 365 tenant
+    - id: D
+      label: Microsoft 365 admin center
+  tags:
+  - ms102
+  - microsoft-365-tenant
+  - drop-down
+- uid: 6050A3E6-816E-4190-ABFF-CAAF900671A4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Defender for Endpoint: ______ threat protection and response. {{S1}}
+
+    - Microsoft 365 tenant: Recorded activities for compliance and investigation. {{S2}}
+
+    - SharePoint Online: Cloud content and document collaboration service. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+    - Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.
+
+    - SharePoint Online: Cloud content and document collaboration service.
+
+
+    It contains identity, domain, policy, and service configuration.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-365-tenant
+  - yes-no
+- uid: 0003AA6F-1F93-4063-B126-ECF856808DD5
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A logical organization boundary for Microsoft 365 services. {{M1}}
+
+    - Protection that analyzes potentially malicious files. {{M2}}
+
+    - An integrated investigation and response platform. {{M3}}
+  answer: >-
+    - Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.
+
+    - Safe Attachments: Protection that analyzes potentially malicious files.
+
+    - Microsoft Defender XDR: An integrated investigation and response platform.
+
+
+    It contains identity, domain, policy, and service configuration.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Microsoft Defender XDR
+    - id: C
+      label: Safe Attachments
+    - id: D
+      label: Microsoft 365 tenant
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Microsoft Defender XDR
+    - id: C
+      label: Safe Attachments
+    - id: D
+      label: Microsoft 365 tenant
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Microsoft Defender XDR
+    - id: C
+      label: Safe Attachments
+    - id: D
+      label: Microsoft 365 tenant
+  tags:
+  - ms102
+  - microsoft-365-tenant
+  - matching
+- uid: 526EE596-7189-4FD5-828C-51DAB6945BCE
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An organization-owned domain validated for Microsoft 365 use."
+
+
+    **Proposed solution:** Use Custom domain.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Custom domain: An organization-owned domain validated for Microsoft 365 use.
+
+
+    Verification and DNS records support service configuration.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - custom-domain
+  - solution-evaluation
+- uid: 4B4B0DF2-0AB9-4E76-9634-A679FE869581
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Custom domain?
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom domain: An organization-owned domain validated for Microsoft 365 use.
+
+
+    Verification and DNS records support service configuration.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A service for supported workload backup and recovery.
+    - id: B
+      label: ______ threat protection and response.
+    - id: C
+      label: Microsoft solutions for data security and compliance.
+    - id: D
+      label: An organization-owned domain validated for Microsoft 365 use.
+  tags:
+  - ms102
+  - custom-domain
+  - single-choice
+- uid: E25ECEA5-8CEB-4B01-A448-67F38442D179
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An organization-owned domain validated for Microsoft 365 use.
+  answer: >-
+    Custom domain
+
+
+    Verification and DNS records support service configuration.
+  elements: []
+  tags:
+  - ms102
+  - custom-domain
+  - fill-in-the-blank
+- uid: E4C74198-812D-4865-A08A-4E2888B73F4B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Custom domain is and when you would use it.
+  answer: >-
+    An organization-owned domain validated for Microsoft 365 use.
+
+
+    Verification and DNS records support service configuration.
+  elements: []
+  tags:
+  - ms102
+  - custom-domain
+  - open-question
+- uid: ED327AAC-19C4-44E5-8CA1-A1C490B63372
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An organization-owned domain validated for Microsoft 365 use."
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom domain: An organization-owned domain validated for Microsoft 365 use.
+
+
+    Verification and DNS records support service configuration.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Microsoft 365 Backup
+    - id: C
+      label: Microsoft 365 tenant
+    - id: D
+      label: Custom domain
+  tags:
+  - ms102
+  - custom-domain
+  - single-choice
+- uid: 5A3A89CA-CC29-43A1-8F06-6D9630135CAF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft 365 admin center: A portal for tenant-wide configuration and service management.
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+
+    Administrators use it for settings, reports, and user tasks.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 admin center: A portal for tenant-wide configuration and service management.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 admin center: Email and collaboration threat protection.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Safe Links: License assignment through group membership.'
+    expected: false
+  tags:
+  - ms102
+  - microsoft-365-admin-center
+  - multiple-choice
+- uid: A8F4FAF5-DB21-4FB4-B6F8-757FBE637CD5
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A portal for tenant-wide configuration and service management."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 admin center: A portal for tenant-wide configuration and service management.
+
+
+    Administrators use it for settings, reports, and user tasks.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Privileged Identity Management
+    - id: B
+      label: Microsoft Purview
+    - id: C
+      label: Insider Risk Management
+    - id: D
+      label: Microsoft 365 admin center
+  tags:
+  - ms102
+  - microsoft-365-admin-center
+  - drop-down
+- uid: 69DB6ECF-9549-4F53-A930-329792D43D43
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft 365 admin center: A protected identity for exceptional access recovery. {{S1}}
+
+    - Exchange Online: Microsoft 365 cloud email and calendaring service. {{S2}}
+
+    - Conditional Access: A protected identity for exceptional access recovery. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft 365 admin center: A portal for tenant-wide configuration and service management.
+
+    - Exchange Online: Microsoft 365 cloud email and calendaring service.
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+
+    Administrators use it for settings, reports, and user tasks.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-365-admin-center
+  - yes-no
+- uid: EF9AABAF-843B-41ED-837C-24D9EFD41B76
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A protected identity for exceptional access recovery. {{M1}}
+
+    - A portal for tenant-wide configuration and service management. {{M2}}
+
+    - Visibility and controls for cloud application usage. {{M3}}
+  answer: >-
+    - Emergency access account: A protected identity for exceptional access recovery.
+
+    - Microsoft 365 admin center: A portal for tenant-wide configuration and service management.
+
+    - Defender for Cloud Apps: Visibility and controls for cloud application usage.
+
+
+    Administrators use it for settings, reports, and user tasks.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Service health
+    - id: B
+      label: Emergency access account
+    - id: C
+      label: Defender for Cloud Apps
+    - id: D
+      label: Microsoft 365 admin center
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Service health
+    - id: B
+      label: Emergency access account
+    - id: C
+      label: Defender for Cloud Apps
+    - id: D
+      label: Microsoft 365 admin center
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Service health
+    - id: B
+      label: Emergency access account
+    - id: C
+      label: Defender for Cloud Apps
+    - id: D
+      label: Microsoft 365 admin center
+  tags:
+  - ms102
+  - microsoft-365-admin-center
+  - matching
+- uid: E36B150E-DB1A-4EB4-B429-DC6FADD88923
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A portal for tenant-wide configuration and service management."
+
+
+    **Proposed solution:** Use Microsoft 365 admin center.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Microsoft 365 admin center: A portal for tenant-wide configuration and service management.
+
+
+    Administrators use it for settings, reports, and user tasks.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-365-admin-center
+  - solution-evaluation
+- uid: 3CA3EAF7-A808-4104-9136-BE6C6A627184
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Service health?
+
+
+    {{CHOICE}}
+  answer: >-
+    Service health: Information about Microsoft 365 service incidents and advisories.
+
+
+    It helps distinguish tenant issues from provider outages.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Cloud directory and access service.
+    - id: B
+      label: Information about Microsoft 365 service incidents and advisories.
+    - id: C
+      label: Collaboration, chat, meetings, and calling experiences.
+    - id: D
+      label: Microsoft solutions for data security and compliance.
+  tags:
+  - ms102
+  - service-health
+  - single-choice
+- uid: 2ECAFBBB-4216-47B3-ADAF-7DD7A1891963
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Information about Microsoft 365 service incidents and advisories.
+  answer: >-
+    Service health
+
+
+    It helps distinguish tenant issues from provider outages.
+  elements: []
+  tags:
+  - ms102
+  - service-health
+  - fill-in-the-blank
+- uid: 89D8DC79-FF0B-4AB0-B45C-B8DF7615850A
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Service health is and when you would use it.
+  answer: >-
+    Information about Microsoft 365 service incidents and advisories.
+
+
+    It helps distinguish tenant issues from provider outages.
+  elements: []
+  tags:
+  - ms102
+  - service-health
+  - open-question
+- uid: 3CAEA534-5A63-4BCF-BF7E-4DE9BECBDDA2
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Information about Microsoft 365 service incidents and advisories."
+
+
+    {{CHOICE}}
+  answer: >-
+    Service health: Information about Microsoft 365 service incidents and advisories.
+
+
+    It helps distinguish tenant issues from provider outages.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Distribution group
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: Service health
+    - id: D
+      label: Microsoft 365 Backup
+  tags:
+  - ms102
+  - service-health
+  - single-choice
+- uid: 4EC139B3-6688-47BC-95C8-7722A07656AB
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Service health: Information about Microsoft 365 service incidents and advisories.
+
+    - Microsoft 365 Apps update channel: A mechanism defining app feature update cadence.
+
+
+    It helps distinguish tenant issues from provider outages.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Sensitivity label: Granting eligible users access to subscribed cloud features.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 Apps update channel: A mechanism defining app feature update cadence.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Service health: ______ threat detection using supported directory signals.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Service health: Information about Microsoft 365 service incidents and advisories.'
+    expected: true
+  tags:
+  - ms102
+  - service-health
+  - multiple-choice
+- uid: 5F23EE7D-F29B-490E-BC49-6BF718C78B97
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Notices describing service changes and administrator actions."
+
+
+    {{CHOICE}}
+  answer: >-
+    Message center: Notices describing service changes and administrator actions.
+
+
+    Reviewing notices supports readiness for changes.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft 365 Backup
+    - id: B
+      label: Message center
+    - id: C
+      label: Distribution group
+    - id: D
+      label: Microsoft Purview
+  tags:
+  - ms102
+  - message-center
+  - drop-down
+- uid: 8CDA1E45-F03D-4F47-83F5-F2DF1EF9AF50
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Safe Links: Classification and protection settings for content. {{S1}}
+
+    - Microsoft 365 group: Policies that evaluate sign-in signals and enforce controls. {{S2}}
+
+    - Message center: Notices describing service changes and administrator actions. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Microsoft 365 group: A collaboration identity with connected resources.
+
+    - Message center: Notices describing service changes and administrator actions.
+
+
+    Reviewing notices supports readiness for changes.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - message-center
+  - yes-no
+- uid: F7239626-0102-4052-BF3D-BD569C527A69
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Microsoft 365 cloud email and calendaring service. {{M1}}
+
+    - A protected identity for exceptional access recovery. {{M2}}
+
+    - Notices describing service changes and administrator actions. {{M3}}
+  answer: >-
+    - Exchange Online: Microsoft 365 cloud email and calendaring service.
+
+    - Emergency access account: A protected identity for exceptional access recovery.
+
+    - Message center: Notices describing service changes and administrator actions.
+
+
+    Reviewing notices supports readiness for changes.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Retention label
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Message center
+    - id: D
+      label: Emergency access account
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Retention label
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Message center
+    - id: D
+      label: Emergency access account
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Retention label
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Message center
+    - id: D
+      label: Emergency access account
+  tags:
+  - ms102
+  - message-center
+  - matching
+- uid: 0536FBDB-97B6-4CED-96D3-12744D5D3DBA
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Notices describing service changes and administrator actions."
+
+
+    **Proposed solution:** Use Distribution group.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Message center.
+
+
+    Reviewing notices supports readiness for changes.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - message-center
+  - solution-evaluation
+- uid: 041E59F3-562A-4FAA-99B6-79D7C8435D72
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Message center?
+
+
+    {{CHOICE}}
+  answer: >-
+    Message center: Notices describing service changes and administrator actions.
+
+
+    Reviewing notices supports readiness for changes.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A service for supported workload backup and recovery.
+    - id: B
+      label: Notices describing service changes and administrator actions.
+    - id: C
+      label: An email distribution object.
+    - id: D
+      label: Statistics describing use of Microsoft 365 services.
+  tags:
+  - ms102
+  - message-center
+  - single-choice
+- uid: D8797E47-016F-44E4-8857-6283C7509D09
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A collaboration identity with connected resources.
+  answer: >-
+    Microsoft 365 group
+
+
+    It can provide shared membership for multiple services.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-365-group
+  - fill-in-the-blank
+- uid: B42180CD-934D-47C8-BE5A-A605FE6D0AAF
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft 365 group is and when you would use it.
+  answer: >-
+    A collaboration identity with connected resources.
+
+
+    It can provide shared membership for multiple services.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-365-group
+  - open-question
+- uid: 4AA80734-F16D-4FB2-B379-A916920D0289
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A collaboration identity with connected resources."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 group: A collaboration identity with connected resources.
+
+
+    It can provide shared membership for multiple services.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Defender for Office 365
+    - id: B
+      label: Distribution group
+    - id: C
+      label: Microsoft 365 group
+    - id: D
+      label: Group-based licensing
+  tags:
+  - ms102
+  - microsoft-365-group
+  - single-choice
+- uid: CC6FF395-2745-43FC-BD6C-A7E0511992DF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft 365 group: A collaboration identity with connected resources.
+
+    - Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.
+
+
+    It can provide shared membership for multiple services.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 group: A collaboration identity with connected resources.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Message center: A mechanism defining app feature update cadence.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 group: Policies that evaluate sign-in signals and enforce controls.'
+    expected: false
+  tags:
+  - ms102
+  - microsoft-365-group
+  - multiple-choice
+- uid: 91E91FC7-C3A0-4581-880D-C65D689122FB
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A collaboration identity with connected resources."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 group: A collaboration identity with connected resources.
+
+
+    It can provide shared membership for multiple services.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Teams
+    - id: B
+      label: Defender for Office 365
+    - id: C
+      label: Microsoft 365 group
+    - id: D
+      label: Dynamic group
+  tags:
+  - ms102
+  - microsoft-365-group
+  - drop-down
+- uid: EBF22D22-62F7-469A-BA6A-44B60C4D06F6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft 365 admin center: A portal for tenant-wide configuration and service management. {{S1}}
+
+    - Data loss prevention (DLP): Statistics describing use of Microsoft 365 services. {{S2}}
+
+    - Distribution group: An email distribution object. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft 365 admin center: A portal for tenant-wide configuration and service management.
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+    - Distribution group: An email distribution object.
+
+
+    It is used for messaging rather than directly granting general access.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - distribution-group
+  - yes-no
+- uid: DEE4069B-85FB-44E0-959F-502EB426FB79
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Tools for assessing certain risky insider activities. {{M1}}
+
+    - Tools for searching, preserving, and reviewing relevant content. {{M2}}
+
+    - An email distribution object. {{M3}}
+  answer: >-
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+    - Distribution group: An email distribution object.
+
+
+    It is used for messaging rather than directly granting general access.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Distribution group
+    - id: B
+      label: Message center
+    - id: C
+      label: eDiscovery
+    - id: D
+      label: Insider Risk Management
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Distribution group
+    - id: B
+      label: Message center
+    - id: C
+      label: eDiscovery
+    - id: D
+      label: Insider Risk Management
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Distribution group
+    - id: B
+      label: Message center
+    - id: C
+      label: eDiscovery
+    - id: D
+      label: Insider Risk Management
+  tags:
+  - ms102
+  - distribution-group
+  - matching
+- uid: AD0C7F86-4578-49DC-ACEE-67DB957BD2F9
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An email distribution object."
+
+
+    **Proposed solution:** Use Distribution group.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Distribution group: An email distribution object.
+
+
+    It is used for messaging rather than directly granting general access.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - distribution-group
+  - solution-evaluation
+- uid: CFB7A822-BDF4-46B5-AC8C-62E5E67417D1
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Distribution group?
+
+
+    {{CHOICE}}
+  answer: >-
+    Distribution group: An email distribution object.
+
+
+    It is used for messaging rather than directly granting general access.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Cloud directory and access service.
+    - id: B
+      label: An email distribution object.
+    - id: C
+      label: License assignment through group membership.
+    - id: D
+      label: Email and collaboration threat protection.
+  tags:
+  - ms102
+  - distribution-group
+  - single-choice
+- uid: EFC29D52-8ADC-4264-8B3E-0E082A125152
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An email distribution object.
+  answer: >-
+    Distribution group
+
+
+    It is used for messaging rather than directly granting general access.
+  elements: []
+  tags:
+  - ms102
+  - distribution-group
+  - fill-in-the-blank
+- uid: FEF08503-04C1-441C-89E6-50043E7EFC37
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Dynamic group is and when you would use it.
+  answer: >-
+    A group that updates membership using attribute-based rules.
+
+
+    It reduces manual lifecycle maintenance.
+  elements: []
+  tags:
+  - ms102
+  - dynamic-group
+  - open-question
+- uid: 206CE952-4CF4-4894-B945-EFAA733320D7
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ that updates membership using attribute-based rules."
+
+
+    {{CHOICE}}
+  answer: >-
+    Dynamic group: A group that updates membership using attribute-based rules.
+
+
+    It reduces manual lifecycle maintenance.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Purview
+    - id: B
+      label: Distribution group
+    - id: C
+      label: Group-based licensing
+    - id: D
+      label: Dynamic group
+  tags:
+  - ms102
+  - dynamic-group
+  - single-choice
+- uid: 72FFC25E-BE14-4C60-B4B4-CECA4217E624
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Dynamic group: A group that updates membership using attribute-based rules.
+
+    - Safe Attachments: Protection that analyzes potentially malicious files.
+
+
+    It reduces manual lifecycle maintenance.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Safe Attachments: Protection that analyzes potentially malicious files.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Dynamic group: Information about Microsoft 365 service incidents and advisories.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Dynamic group: ______ that updates membership using attribute-based rules.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 admin center: A measurement and recommendations for security posture.'
+    expected: false
+  tags:
+  - ms102
+  - dynamic-group
+  - multiple-choice
+- uid: E2A017DE-5E1A-4097-98E6-18954CA96710
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ that updates membership using attribute-based rules."
+
+
+    {{CHOICE}}
+  answer: >-
+    Dynamic group: A group that updates membership using attribute-based rules.
+
+
+    It reduces manual lifecycle maintenance.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Dynamic group
+    - id: C
+      label: Exchange Online
+    - id: D
+      label: Microsoft 365 group
+  tags:
+  - ms102
+  - dynamic-group
+  - drop-down
+- uid: 7068B191-3625-465C-AE8D-8A50AC99A236
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Dynamic group: A portal for tenant-wide configuration and service management. {{S1}}
+
+    - Defender for Cloud Apps: Visibility and controls for cloud application usage. {{S2}}
+
+    - Hybrid identity: Coexistence of on-premises and cloud identity. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Dynamic group: A group that updates membership using attribute-based rules.
+
+    - Defender for Cloud Apps: Visibility and controls for cloud application usage.
+
+    - Hybrid identity: Coexistence of on-premises and cloud identity.
+
+
+    It reduces manual lifecycle maintenance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - dynamic-group
+  - yes-no
+- uid: 5C6B54D1-4915-41FE-8E09-93ADD6444275
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Granting eligible users access to subscribed cloud features. {{M1}}
+
+    - ______ threat protection and response. {{M2}}
+
+    - An organization-owned domain validated for Microsoft 365 use. {{M3}}
+  answer: >-
+    - License assignment: Granting eligible users access to subscribed cloud features.
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+    - Custom domain: An organization-owned domain validated for Microsoft 365 use.
+
+
+    Service plans and availability depend on assigned licenses.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: eDiscovery
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: License assignment
+    - id: D
+      label: Custom domain
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: eDiscovery
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: License assignment
+    - id: D
+      label: Custom domain
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: eDiscovery
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: License assignment
+    - id: D
+      label: Custom domain
+  tags:
+  - ms102
+  - license-assignment
+  - matching
+- uid: 7D1C23D4-0537-46D3-958D-8AA23470F12F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Granting eligible users access to subscribed cloud features."
+
+
+    **Proposed solution:** Use License assignment.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. License assignment: Granting eligible users access to subscribed cloud features.
+
+
+    Service plans and availability depend on assigned licenses.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - license-assignment
+  - solution-evaluation
+- uid: 7335F22F-CDB9-4600-B080-650AC14BF703
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes License assignment?
+
+
+    {{CHOICE}}
+  answer: >-
+    License assignment: Granting eligible users access to subscribed cloud features.
+
+
+    Service plans and availability depend on assigned licenses.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Coexistence of on-premises and cloud identity.
+    - id: B
+      label: Microsoft 365 cloud email and calendaring service.
+    - id: C
+      label: Cloud content and document collaboration service.
+    - id: D
+      label: Granting eligible users access to subscribed cloud features.
+  tags:
+  - ms102
+  - license-assignment
+  - single-choice
+- uid: 4AF7D377-D0F0-4154-8262-9589AD2918B0
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Granting eligible users access to subscribed cloud features.
+  answer: >-
+    License assignment
+
+
+    Service plans and availability depend on assigned licenses.
+  elements: []
+  tags:
+  - ms102
+  - license-assignment
+  - fill-in-the-blank
+- uid: 817AFC56-8FDB-4B54-B91B-2E7300919D05
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what License assignment is and when you would use it.
+  answer: >-
+    Granting eligible users access to subscribed cloud features.
+
+
+    Service plans and availability depend on assigned licenses.
+  elements: []
+  tags:
+  - ms102
+  - license-assignment
+  - open-question
+- uid: 7E433CCD-99F5-4ECB-92AB-6B3011A79CD1
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "License assignment through group membership."
+
+
+    {{CHOICE}}
+  answer: >-
+    Group-based licensing: License assignment through group membership.
+
+
+    It can simplify onboarding and consistent entitlement management.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Microsoft 365 group
+    - id: C
+      label: License assignment
+    - id: D
+      label: Group-based licensing
+  tags:
+  - ms102
+  - group-based-licensing
+  - single-choice
+- uid: 9D8AB92B-EED0-4C03-BB5C-55E611B98746
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Group-based licensing: License assignment through group membership.
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+
+    It can simplify onboarding and consistent entitlement management.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Conditional Access: Policies that evaluate sign-in signals and enforce controls.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Group-based licensing: Microsoft 365 cloud email and calendaring service.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Group-based licensing: License assignment through group membership.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Audit: Tools for searching, preserving, and reviewing relevant content.'
+    expected: false
+  tags:
+  - ms102
+  - group-based-licensing
+  - multiple-choice
+- uid: BD2999F9-EA15-4AF6-B0F2-47E1DD4B8A9D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "License assignment through group membership."
+
+
+    {{CHOICE}}
+  answer: >-
+    Group-based licensing: License assignment through group membership.
+
+
+    It can simplify onboarding and consistent entitlement management.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Group-based licensing
+    - id: B
+      label: Audit
+    - id: C
+      label: Microsoft 365 Backup
+    - id: D
+      label: Distribution group
+  tags:
+  - ms102
+  - group-based-licensing
+  - drop-down
+- uid: DC6BEF87-683D-4E73-AC20-F6C94C110770
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls. {{S1}}
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content. {{S2}}
+
+    - Group-based licensing: Recorded activities for compliance and investigation. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+    - Group-based licensing: License assignment through group membership.
+
+
+    It can simplify onboarding and consistent entitlement management.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - group-based-licensing
+  - yes-no
+- uid: CE9913C0-6F46-4994-BB48-4DC97D99B5D7
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - License assignment through group membership. {{M1}}
+
+    - A protected identity for exceptional access recovery. {{M2}}
+
+    - Protection that evaluates URLs in supported collaboration scenarios. {{M3}}
+  answer: >-
+    - Group-based licensing: License assignment through group membership.
+
+    - Emergency access account: A protected identity for exceptional access recovery.
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+
+    It can simplify onboarding and consistent entitlement management.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Emergency access account
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Safe Links
+    - id: D
+      label: Group-based licensing
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Emergency access account
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Safe Links
+    - id: D
+      label: Group-based licensing
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Emergency access account
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Safe Links
+    - id: D
+      label: Group-based licensing
+  tags:
+  - ms102
+  - group-based-licensing
+  - matching
+- uid: 7978D898-FA7C-4524-9C90-145380231F01
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Cloud directory and access service."
+
+
+    **Proposed solution:** Use License assignment.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Microsoft Entra ID.
+
+
+    It underpins authentication and identity policies for Microsoft 365.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-entra-id
+  - solution-evaluation
+- uid: BD9593ED-ECF2-4BB4-9B7E-01279239F318
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Entra ID?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Entra ID: Cloud directory and access service.
+
+
+    It underpins authentication and identity policies for Microsoft 365.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ threat detection using supported directory signals.
+    - id: B
+      label: A protected identity for exceptional access recovery.
+    - id: C
+      label: Cloud directory and access service.
+    - id: D
+      label: Coexistence of on-premises and cloud identity.
+  tags:
+  - ms102
+  - microsoft-entra-id
+  - single-choice
+- uid: B5590BBE-51CA-47EA-B82C-0B53B82DD990
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Cloud directory and access service.
+  answer: >-
+    Microsoft Entra ID
+
+
+    It underpins authentication and identity policies for Microsoft 365.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-entra-id
+  - fill-in-the-blank
+- uid: CB449247-78DB-4973-A7BD-608AB51A2D09
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Entra ID is and when you would use it.
+  answer: >-
+    Cloud directory and access service.
+
+
+    It underpins authentication and identity policies for Microsoft 365.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-entra-id
+  - open-question
+- uid: 4CF09946-6B47-4F0E-8DAE-28963E4C1E5D
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Cloud directory and access service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Entra ID: Cloud directory and access service.
+
+
+    It underpins authentication and identity policies for Microsoft 365.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Defender for Cloud Apps
+    - id: B
+      label: Emergency access account
+    - id: C
+      label: SharePoint Online
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - ms102
+  - microsoft-entra-id
+  - single-choice
+- uid: C93EC0A3-6E9A-4A09-AF34-E1EA171D5CB6
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+    - OneDrive for Business: Personal work file storage and synchronization.
+
+
+    It helps require stronger authentication in sensitive contexts.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Conditional Access: Rules governing content retention and deletion.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Conditional Access: Policies that evaluate sign-in signals and enforce controls.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'OneDrive for Business: Personal work file storage and synchronization.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Custom domain: Diagnostics for network performance to Microsoft 365 endpoints.'
+    expected: false
+  tags:
+  - ms102
+  - conditional-access
+  - multiple-choice
+- uid: 5D46120B-93E9-480F-B9BF-B60265F7AB64
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Policies that evaluate sign-in signals and enforce controls."
+
+
+    {{CHOICE}}
+  answer: >-
+    Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+
+    It helps require stronger authentication in sensitive contexts.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Defender for Cloud Apps
+    - id: D
+      label: Microsoft 365 tenant
+  tags:
+  - ms102
+  - conditional-access
+  - drop-down
+- uid: FF6C523D-9437-4297-A409-2BF9139432E2
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft 365 group: Personal work file storage and synchronization. {{S1}}
+
+    - Message center: A portal for tenant-wide configuration and service management. {{S2}}
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft 365 group: A collaboration identity with connected resources.
+
+    - Message center: Notices describing service changes and administrator actions.
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+
+    It helps require stronger authentication in sensitive contexts.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - conditional-access
+  - yes-no
+- uid: 4D739A14-CE7E-456A-8964-8590F50EA76B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Notices describing service changes and administrator actions. {{M1}}
+
+    - Just-in-time assignment and governance of privileged roles. {{M2}}
+
+    - Policies that evaluate sign-in signals and enforce controls. {{M3}}
+  answer: >-
+    - Message center: Notices describing service changes and administrator actions.
+
+    - Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+
+    It helps require stronger authentication in sensitive contexts.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Message center
+    - id: C
+      label: OneDrive for Business
+    - id: D
+      label: Privileged Identity Management
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Message center
+    - id: C
+      label: OneDrive for Business
+    - id: D
+      label: Privileged Identity Management
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: Message center
+    - id: C
+      label: OneDrive for Business
+    - id: D
+      label: Privileged Identity Management
+  tags:
+  - ms102
+  - conditional-access
+  - matching
+- uid: AA5CC8E1-9B11-427A-8F3B-8700BA364CCE
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Policies that evaluate sign-in signals and enforce controls."
+
+
+    **Proposed solution:** Use Conditional Access.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+
+    It helps require stronger authentication in sensitive contexts.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - conditional-access
+  - solution-evaluation
+- uid: 0D90187B-3946-4057-B9F6-46B4C10C0C91
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Multifactor authentication?
+
+
+    {{CHOICE}}
+  answer: >-
+    Multifactor authentication: Using multiple independent authentication factors.
+
+
+    It mitigates password-only account takeover.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Cloud directory and access service.
+    - id: B
+      label: Using multiple independent authentication factors.
+    - id: C
+      label: An email distribution object.
+    - id: D
+      label: Information about Microsoft 365 service incidents and advisories.
+  tags:
+  - ms102
+  - multifactor-authentication
+  - single-choice
+- uid: 0414D75D-0531-4F49-BC9B-D04B61737C36
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Using multiple independent authentication factors.
+  answer: >-
+    Multifactor authentication
+
+
+    It mitigates password-only account takeover.
+  elements: []
+  tags:
+  - ms102
+  - multifactor-authentication
+  - fill-in-the-blank
+- uid: 82E6E8F5-8F51-4F22-AEA4-E836FF8459C0
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Multifactor authentication is and when you would use it.
+  answer: >-
+    Using multiple independent authentication factors.
+
+
+    It mitigates password-only account takeover.
+  elements: []
+  tags:
+  - ms102
+  - multifactor-authentication
+  - open-question
+- uid: B3953D8D-4762-4E4B-B5CB-749532E36E73
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Using multiple independent authentication factors."
+
+
+    {{CHOICE}}
+  answer: >-
+    Multifactor authentication: Using multiple independent authentication factors.
+
+
+    It mitigates password-only account takeover.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Distribution group
+    - id: C
+      label: Microsoft 365 tenant
+    - id: D
+      label: Multifactor authentication
+  tags:
+  - ms102
+  - multifactor-authentication
+  - single-choice
+- uid: 5F169AEF-633E-4DD7-ACAA-2273732F77C2
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Multifactor authentication: Using multiple independent authentication factors.
+
+    - Microsoft Secure Score: A measurement and recommendations for security posture.
+
+
+    It mitigates password-only account takeover.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Data loss prevention (DLP): Tools for searching, preserving, and reviewing relevant content.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Multifactor authentication: Using multiple independent authentication factors.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Secure Score: A measurement and recommendations for security posture.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Multifactor authentication: Coexistence of on-premises and cloud identity.'
+    expected: false
+  tags:
+  - ms102
+  - multifactor-authentication
+  - multiple-choice
+- uid: 2A490B32-4622-417E-9C67-C57FA9BAD59D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Just-in-time assignment and governance of privileged roles."
+
+
+    {{CHOICE}}
+  answer: >-
+    Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+
+    It reduces standing administrative access.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Emergency access account
+    - id: B
+      label: Hybrid identity
+    - id: C
+      label: Privileged Identity Management
+    - id: D
+      label: Defender for Identity
+  tags:
+  - ms102
+  - privileged-identity-management
+  - drop-down
+- uid: 8FAA644B-EC5C-47AF-BDD5-2B71A6AF61A0
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Custom domain: Policies designed to prevent sensitive information exposure. {{S1}}
+
+    - Privileged Identity Management: Just-in-time assignment and governance of privileged roles. {{S2}}
+
+    - OneDrive for Business: Classification and protection settings for content. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Custom domain: An organization-owned domain validated for Microsoft 365 use.
+
+    - Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+    - OneDrive for Business: Personal work file storage and synchronization.
+
+
+    It reduces standing administrative access.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - privileged-identity-management
+  - yes-no
+- uid: 21942C0C-11F5-496D-98BE-09BEE8200A19
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Just-in-time assignment and governance of privileged roles. {{M1}}
+
+    - Protection that evaluates URLs in supported collaboration scenarios. {{M2}}
+
+    - A service for supported workload backup and recovery. {{M3}}
+  answer: >-
+    - Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Microsoft 365 Backup: A service for supported workload backup and recovery.
+
+
+    It reduces standing administrative access.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Data loss prevention (DLP)
+    - id: B
+      label: Safe Links
+    - id: C
+      label: Microsoft 365 Backup
+    - id: D
+      label: Privileged Identity Management
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data loss prevention (DLP)
+    - id: B
+      label: Safe Links
+    - id: C
+      label: Microsoft 365 Backup
+    - id: D
+      label: Privileged Identity Management
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Data loss prevention (DLP)
+    - id: B
+      label: Safe Links
+    - id: C
+      label: Microsoft 365 Backup
+    - id: D
+      label: Privileged Identity Management
+  tags:
+  - ms102
+  - privileged-identity-management
+  - matching
+- uid: 5067F82E-7A1F-427A-8030-089F360EA724
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Just-in-time assignment and governance of privileged roles."
+
+
+    **Proposed solution:** Use Privileged Identity Management.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+
+    It reduces standing administrative access.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - privileged-identity-management
+  - solution-evaluation
+- uid: C05DD047-1FEC-46E5-A2E0-5EAB252C8893
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Privileged Identity Management?
+
+
+    {{CHOICE}}
+  answer: >-
+    Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+
+    It reduces standing administrative access.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Just-in-time assignment and governance of privileged roles.
+    - id: B
+      label: A protected identity for exceptional access recovery.
+    - id: C
+      label: A collaboration identity with connected resources.
+    - id: D
+      label: License assignment through group membership.
+  tags:
+  - ms102
+  - privileged-identity-management
+  - single-choice
+- uid: 7C69C5CF-19F1-47D7-8D21-787D663BD7E8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A protected identity for exceptional access recovery.
+  answer: >-
+    Emergency access account
+
+
+    It should be excluded carefully from lockout-prone conditions and monitored.
+  elements: []
+  tags:
+  - ms102
+  - emergency-access-account
+  - fill-in-the-blank
+- uid: FD46BBF8-700B-4F63-BCE1-7922B8292993
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Emergency access account is and when you would use it.
+  answer: >-
+    A protected identity for exceptional access recovery.
+
+
+    It should be excluded carefully from lockout-prone conditions and monitored.
+  elements: []
+  tags:
+  - ms102
+  - emergency-access-account
+  - open-question
+- uid: CE50C056-D9BA-488E-8274-855B4B59BE1D
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A protected identity for exceptional access recovery."
+
+
+    {{CHOICE}}
+  answer: >-
+    Emergency access account: A protected identity for exceptional access recovery.
+
+
+    It should be excluded carefully from lockout-prone conditions and monitored.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Emergency access account
+    - id: B
+      label: Privileged Identity Management
+    - id: C
+      label: Microsoft 365 group
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - ms102
+  - emergency-access-account
+  - single-choice
+- uid: B3B1FC4A-0685-473C-B270-09EB41CD16FE
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Emergency access account: A protected identity for exceptional access recovery.
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+
+    It should be excluded carefully from lockout-prone conditions and monitored.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Emergency access account: Microsoft solutions for data security and compliance.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Defender for Endpoint: ______ threat protection and response.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Emergency access account: A protected identity for exceptional access recovery.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'OneDrive for Business: A portal for tenant-wide configuration and service management.'
+    expected: false
+  tags:
+  - ms102
+  - emergency-access-account
+  - multiple-choice
+- uid: DEEB6F55-10FD-428F-AE44-952A9989300D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A protected identity for exceptional access recovery."
+
+
+    {{CHOICE}}
+  answer: >-
+    Emergency access account: A protected identity for exceptional access recovery.
+
+
+    It should be excluded carefully from lockout-prone conditions and monitored.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Emergency access account
+    - id: B
+      label: Microsoft 365 Backup
+    - id: C
+      label: Microsoft 365 group
+    - id: D
+      label: Hybrid identity
+  tags:
+  - ms102
+  - emergency-access-account
+  - drop-down
+- uid: 849E5F3B-B9C5-4F80-973E-2FEB379EB7A7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Defender XDR: An integrated investigation and response platform. {{S1}}
+
+    - Microsoft 365 Backup: Coexistence of on-premises and cloud identity. {{S2}}
+
+    - Multifactor authentication: Using multiple independent authentication factors. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Defender XDR: An integrated investigation and response platform.
+
+    - Microsoft 365 Backup: A service for supported workload backup and recovery.
+
+    - Multifactor authentication: Using multiple independent authentication factors.
+
+
+    It correlates cross-domain incidents and evidence.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-defender-xdr
+  - yes-no
+- uid: 63E5C97E-89CC-4240-8221-0142E9333E95
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - License assignment through group membership. {{M1}}
+
+    - Microsoft 365 cloud email and calendaring service. {{M2}}
+
+    - An integrated investigation and response platform. {{M3}}
+  answer: >-
+    - Group-based licensing: License assignment through group membership.
+
+    - Exchange Online: Microsoft 365 cloud email and calendaring service.
+
+    - Microsoft Defender XDR: An integrated investigation and response platform.
+
+
+    It correlates cross-domain incidents and evidence.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Network connectivity insights
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Microsoft Defender XDR
+    - id: D
+      label: Group-based licensing
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Network connectivity insights
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Microsoft Defender XDR
+    - id: D
+      label: Group-based licensing
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Network connectivity insights
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Microsoft Defender XDR
+    - id: D
+      label: Group-based licensing
+  tags:
+  - ms102
+  - microsoft-defender-xdr
+  - matching
+- uid: 65F3E3BE-CD66-4254-9C4D-DC64BA922453
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An integrated investigation and response platform."
+
+
+    **Proposed solution:** Use Microsoft Defender XDR.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Microsoft Defender XDR: An integrated investigation and response platform.
+
+
+    It correlates cross-domain incidents and evidence.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-defender-xdr
+  - solution-evaluation
+- uid: ED3F3480-5460-477F-9E12-3ACC8FB1721A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Defender XDR?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender XDR: An integrated investigation and response platform.
+
+
+    It correlates cross-domain incidents and evidence.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Visibility and controls for cloud application usage.
+    - id: B
+      label: Cloud directory and access service.
+    - id: C
+      label: An integrated investigation and response platform.
+    - id: D
+      label: Email and collaboration threat protection.
+  tags:
+  - ms102
+  - microsoft-defender-xdr
+  - single-choice
+- uid: 92A38902-D4D1-42B6-B798-35878B9A0DB2
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An integrated investigation and response platform.
+  answer: >-
+    Microsoft Defender XDR
+
+
+    It correlates cross-domain incidents and evidence.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-defender-xdr
+  - fill-in-the-blank
+- uid: B48F3D30-8D57-4357-BA37-B104EE979747
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Defender for Endpoint is and when you would use it.
+  answer: >-
+    Endpoint threat protection and response.
+
+
+    It helps detect, investigate, and contain device threats.
+  elements: []
+  tags:
+  - ms102
+  - defender-for-endpoint
+  - open-question
+- uid: 33BCDBB1-98B6-455C-B356-C39899B3FA89
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ threat protection and response."
+
+
+    {{CHOICE}}
+  answer: >-
+    Defender for Endpoint: Endpoint threat protection and response.
+
+
+    It helps detect, investigate, and contain device threats.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Defender for Cloud Apps
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: Microsoft Entra ID
+    - id: D
+      label: Defender for Office 365
+  tags:
+  - ms102
+  - defender-for-endpoint
+  - single-choice
+- uid: BF2FF8B6-E439-4234-9D9C-E0718B5C81D1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+
+    It helps detect, investigate, and contain device threats.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Dynamic group: Diagnostics for network performance to Microsoft 365 endpoints.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Defender for Endpoint: Rules governing content retention and deletion.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Teams: Collaboration, chat, meetings, and calling experiences.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Defender for Endpoint: ______ threat protection and response.'
+    expected: true
+  tags:
+  - ms102
+  - defender-for-endpoint
+  - multiple-choice
+- uid: 939E6C23-2E5F-42A2-A517-8A2741378647
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ threat protection and response."
+
+
+    {{CHOICE}}
+  answer: >-
+    Defender for Endpoint: Endpoint threat protection and response.
+
+
+    It helps detect, investigate, and contain device threats.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Defender for Identity
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: Defender for Cloud Apps
+    - id: D
+      label: Sensitivity label
+  tags:
+  - ms102
+  - defender-for-endpoint
+  - drop-down
+- uid: 08EE3992-0A94-47B5-BA28-728BBB2EDF25
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - OneDrive for Business: Personal work file storage and synchronization. {{S1}}
+
+    - Safe Links: An organization-owned domain validated for Microsoft 365 use. {{S2}}
+
+    - Defender for Endpoint: An organization-owned domain validated for Microsoft 365 use. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - OneDrive for Business: Personal work file storage and synchronization.
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+
+    It helps detect, investigate, and contain device threats.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - defender-for-endpoint
+  - yes-no
+- uid: DFF9C888-CA4C-4AC3-8936-350B9A62EC58
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Granting eligible users access to subscribed cloud features. {{M1}}
+
+    - Email and collaboration threat protection. {{M2}}
+
+    - An organization-owned domain validated for Microsoft 365 use. {{M3}}
+  answer: >-
+    - License assignment: Granting eligible users access to subscribed cloud features.
+
+    - Defender for Office 365: Email and collaboration threat protection.
+
+    - Custom domain: An organization-owned domain validated for Microsoft 365 use.
+
+
+    It addresses phishing, malicious links, and dangerous attachments.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Defender for Office 365
+    - id: B
+      label: Role-based administration
+    - id: C
+      label: License assignment
+    - id: D
+      label: Custom domain
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Defender for Office 365
+    - id: B
+      label: Role-based administration
+    - id: C
+      label: License assignment
+    - id: D
+      label: Custom domain
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Defender for Office 365
+    - id: B
+      label: Role-based administration
+    - id: C
+      label: License assignment
+    - id: D
+      label: Custom domain
+  tags:
+  - ms102
+  - defender-for-office-365
+  - matching
+- uid: B1ED6195-8A43-49BC-B9F3-5C40D9A7096F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Email and collaboration threat protection."
+
+
+    **Proposed solution:** Use Defender for Office 365.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Defender for Office 365: Email and collaboration threat protection.
+
+
+    It addresses phishing, malicious links, and dangerous attachments.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - defender-for-office-365
+  - solution-evaluation
+- uid: 5DE08257-E383-429B-A6DA-7FFB5028B08C
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Defender for Office 365?
+
+
+    {{CHOICE}}
+  answer: >-
+    Defender for Office 365: Email and collaboration threat protection.
+
+
+    It addresses phishing, malicious links, and dangerous attachments.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Protection that evaluates URLs in supported collaboration scenarios.
+    - id: B
+      label: ______ threat protection and response.
+    - id: C
+      label: Email and collaboration threat protection.
+    - id: D
+      label: A collaboration identity with connected resources.
+  tags:
+  - ms102
+  - defender-for-office-365
+  - single-choice
+- uid: 64A3E8C8-987F-4CA5-84A0-82585A62BD4A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Email and collaboration threat protection.
+  answer: >-
+    Defender for Office 365
+
+
+    It addresses phishing, malicious links, and dangerous attachments.
+  elements: []
+  tags:
+  - ms102
+  - defender-for-office-365
+  - fill-in-the-blank
+- uid: AD06E50F-BAF4-43E4-B17C-2CC8ABCFABED
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Defender for Office 365 is and when you would use it.
+  answer: >-
+    Email and collaboration threat protection.
+
+
+    It addresses phishing, malicious links, and dangerous attachments.
+  elements: []
+  tags:
+  - ms102
+  - defender-for-office-365
+  - open-question
+- uid: 28DB9ED7-AD31-484E-A069-E8B24D219FCF
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Protection that evaluates URLs in supported collaboration scenarios."
+
+
+    {{CHOICE}}
+  answer: >-
+    Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+
+    It helps reduce exposure to malicious destinations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: SharePoint Online
+    - id: B
+      label: Defender for Office 365
+    - id: C
+      label: Defender for Endpoint
+    - id: D
+      label: Safe Links
+  tags:
+  - ms102
+  - safe-links
+  - single-choice
+- uid: A15489C1-8D9B-4995-9D56-EA99CE6E50FF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+
+    It helps reduce exposure to malicious destinations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Safe Links: Protection that evaluates URLs in supported collaboration scenarios.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Insider Risk Management: Tools for assessing certain risky insider activities.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Safe Links: A logical organization boundary for Microsoft 365 services.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Message center: Personal work file storage and synchronization.'
+    expected: false
+  tags:
+  - ms102
+  - safe-links
+  - multiple-choice
+- uid: 6B5B2DEA-3B7B-4074-8699-F6C54BF62427
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Protection that evaluates URLs in supported collaboration scenarios."
+
+
+    {{CHOICE}}
+  answer: >-
+    Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+
+    It helps reduce exposure to malicious destinations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Safe Attachments
+    - id: B
+      label: Microsoft Teams
+    - id: C
+      label: Microsoft 365 group
+    - id: D
+      label: Safe Links
+  tags:
+  - ms102
+  - safe-links
+  - drop-down
+- uid: F3D3E78E-768E-4817-87E9-58D244CB1208
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Safe Links: Policies that evaluate sign-in signals and enforce controls. {{S1}}
+
+    - Distribution group: Policies that evaluate sign-in signals and enforce controls. {{S2}}
+
+    - Multifactor authentication: Using multiple independent authentication factors. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Distribution group: An email distribution object.
+
+    - Multifactor authentication: Using multiple independent authentication factors.
+
+
+    It helps reduce exposure to malicious destinations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - safe-links
+  - yes-no
+- uid: 22E84F16-D517-43D2-968A-80BE31ACB891
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Tools for assessing certain risky insider activities. {{M1}}
+
+    - Notices describing service changes and administrator actions. {{M2}}
+
+    - Protection that evaluates URLs in supported collaboration scenarios. {{M3}}
+  answer: >-
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+    - Message center: Notices describing service changes and administrator actions.
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+
+    It helps reduce exposure to malicious destinations.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Insider Risk Management
+    - id: D
+      label: Message center
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Insider Risk Management
+    - id: D
+      label: Message center
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Insider Risk Management
+    - id: D
+      label: Message center
+  tags:
+  - ms102
+  - safe-links
+  - matching
+- uid: A48EF550-4386-42D4-9A54-08F11F8E40FF
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Protection that analyzes potentially malicious files."
+
+
+    **Proposed solution:** Use Safe Attachments.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Safe Attachments: Protection that analyzes potentially malicious files.
+
+
+    It can detonate supported attachments before delivery or access.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - safe-attachments
+  - solution-evaluation
+- uid: 160ED5B4-932F-4755-9887-B4BF1B9982FD
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Safe Attachments?
+
+
+    {{CHOICE}}
+  answer: >-
+    Safe Attachments: Protection that analyzes potentially malicious files.
+
+
+    It can detonate supported attachments before delivery or access.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Protection that analyzes potentially malicious files.
+    - id: B
+      label: Protection that evaluates URLs in supported collaboration scenarios.
+    - id: C
+      label: An email distribution object.
+    - id: D
+      label: ______ threat protection and response.
+  tags:
+  - ms102
+  - safe-attachments
+  - single-choice
+- uid: DEC28D99-9DBC-43B5-8C09-149929D82D02
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Protection that analyzes potentially malicious files.
+  answer: >-
+    Safe Attachments
+
+
+    It can detonate supported attachments before delivery or access.
+  elements: []
+  tags:
+  - ms102
+  - safe-attachments
+  - fill-in-the-blank
+- uid: C29CF767-AFFF-4281-938A-B2103510EE05
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Safe Attachments is and when you would use it.
+  answer: >-
+    Protection that analyzes potentially malicious files.
+
+
+    It can detonate supported attachments before delivery or access.
+  elements: []
+  tags:
+  - ms102
+  - safe-attachments
+  - open-question
+- uid: 3C34E424-8D2E-40F1-B6E3-5223CF91E899
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Protection that analyzes potentially malicious files."
+
+
+    {{CHOICE}}
+  answer: >-
+    Safe Attachments: Protection that analyzes potentially malicious files.
+
+
+    It can detonate supported attachments before delivery or access.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Safe Attachments
+    - id: C
+      label: Sensitivity label
+    - id: D
+      label: Hybrid identity
+  tags:
+  - ms102
+  - safe-attachments
+  - single-choice
+- uid: A74D2CDD-074B-41CA-B51C-7DFFDDDE348A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Defender for Identity: Identity threat detection using supported directory signals.
+
+    - Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.
+
+
+    It helps detect suspicious identity and lateral-movement activity.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Dynamic group: Protection that evaluates URLs in supported collaboration scenarios.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Defender for Identity: ______ threat detection using supported directory signals.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Defender for Identity: License assignment through group membership.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 tenant: A logical organization boundary for Microsoft 365 services.'
+    expected: true
+  tags:
+  - ms102
+  - defender-for-identity
+  - multiple-choice
+- uid: EB9C9DA8-C0CF-471A-8402-6BF84ACF04DC
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ threat detection using supported directory signals."
+
+
+    {{CHOICE}}
+  answer: >-
+    Defender for Identity: Identity threat detection using supported directory signals.
+
+
+    It helps detect suspicious identity and lateral-movement activity.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Microsoft 365 group
+    - id: B
+      label: Microsoft 365 Backup
+    - id: C
+      label: Defender for Office 365
+    - id: D
+      label: Defender for Identity
+  tags:
+  - ms102
+  - defender-for-identity
+  - drop-down
+- uid: E1A5CECB-7AC2-4398-B137-74C43831F4DA
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - License assignment: Granting eligible users access to subscribed cloud features. {{S1}}
+
+    - Defender for Identity: Protection that evaluates URLs in supported collaboration scenarios. {{S2}}
+
+    - Group-based licensing: License assignment through group membership. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - License assignment: Granting eligible users access to subscribed cloud features.
+
+    - Defender for Identity: Identity threat detection using supported directory signals.
+
+    - Group-based licensing: License assignment through group membership.
+
+
+    It helps detect suspicious identity and lateral-movement activity.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - defender-for-identity
+  - yes-no
+- uid: 179ED42F-1EC7-4B1F-A8B6-4D37DD023E41
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Granting eligible users access to subscribed cloud features. {{M1}}
+
+    - ______ threat detection using supported directory signals. {{M2}}
+
+    - Classification and protection settings for content. {{M3}}
+  answer: >-
+    - License assignment: Granting eligible users access to subscribed cloud features.
+
+    - Defender for Identity: Identity threat detection using supported directory signals.
+
+    - Sensitivity label: Classification and protection settings for content.
+
+
+    It helps detect suspicious identity and lateral-movement activity.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Defender for Identity
+    - id: B
+      label: License assignment
+    - id: C
+      label: Sensitivity label
+    - id: D
+      label: Role-based administration
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Defender for Identity
+    - id: B
+      label: License assignment
+    - id: C
+      label: Sensitivity label
+    - id: D
+      label: Role-based administration
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Defender for Identity
+    - id: B
+      label: License assignment
+    - id: C
+      label: Sensitivity label
+    - id: D
+      label: Role-based administration
+  tags:
+  - ms102
+  - defender-for-identity
+  - matching
+- uid: 99A9071A-4941-4FF7-907A-1E1A72AE55B8
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "______ threat detection using supported directory signals."
+
+
+    **Proposed solution:** Use Defender for Identity.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Defender for Identity: Identity threat detection using supported directory signals.
+
+
+    It helps detect suspicious identity and lateral-movement activity.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - defender-for-identity
+  - solution-evaluation
+- uid: A610F52C-774B-4968-B042-367E806F9C20
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Defender for Cloud Apps?
+
+
+    {{CHOICE}}
+  answer: >-
+    Defender for Cloud Apps: Visibility and controls for cloud application usage.
+
+
+    It supports discovering risky apps and suspicious app activities.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ threat protection and response.
+    - id: B
+      label: Email and collaboration threat protection.
+    - id: C
+      label: Visibility and controls for cloud application usage.
+    - id: D
+      label: Coexistence of on-premises and cloud identity.
+  tags:
+  - ms102
+  - defender-for-cloud-apps
+  - single-choice
+- uid: 839C0170-254B-4BD5-A621-BB6DABA68EE7
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Visibility and controls for cloud application usage.
+  answer: >-
+    Defender for Cloud Apps
+
+
+    It supports discovering risky apps and suspicious app activities.
+  elements: []
+  tags:
+  - ms102
+  - defender-for-cloud-apps
+  - fill-in-the-blank
+- uid: 56DFB37E-CF26-4EDE-8088-6299CACA01E2
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Defender for Cloud Apps is and when you would use it.
+  answer: >-
+    Visibility and controls for cloud application usage.
+
+
+    It supports discovering risky apps and suspicious app activities.
+  elements: []
+  tags:
+  - ms102
+  - defender-for-cloud-apps
+  - open-question
+- uid: 905AA6B4-6678-4C2A-A78E-B0B971E72CCD
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Visibility and controls for cloud application usage."
+
+
+    {{CHOICE}}
+  answer: >-
+    Defender for Cloud Apps: Visibility and controls for cloud application usage.
+
+
+    It supports discovering risky apps and suspicious app activities.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Defender for Office 365
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: Defender for Cloud Apps
+    - id: D
+      label: Hybrid identity
+  tags:
+  - ms102
+  - defender-for-cloud-apps
+  - single-choice
+- uid: 7AAFB81B-37ED-4824-96BA-48531F69C006
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Defender for Cloud Apps: Visibility and controls for cloud application usage.
+
+    - Service health: Information about Microsoft 365 service incidents and advisories.
+
+
+    It supports discovering risky apps and suspicious app activities.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Defender for Cloud Apps: Visibility and controls for cloud application usage.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Service health: Information about Microsoft 365 service incidents and advisories.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Safe Links: License assignment through group membership.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Defender for Cloud Apps: ______ that updates membership using attribute-based rules.'
+    expected: false
+  tags:
+  - ms102
+  - defender-for-cloud-apps
+  - multiple-choice
+- uid: 50C8EBE8-595E-4DA1-9FDC-8CB82A4E5945
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A measurement and recommendations for security posture."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Secure Score: A measurement and recommendations for security posture.
+
+
+    It guides remediation priorities but is not a breach probability.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft 365 group
+    - id: B
+      label: Defender for Endpoint
+    - id: C
+      label: Microsoft Secure Score
+    - id: D
+      label: Microsoft 365 tenant
+  tags:
+  - ms102
+  - microsoft-secure-score
+  - drop-down
+- uid: B71CAA95-655F-4635-AE2D-F4D7EC69CF58
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Insider Risk Management: Tools for assessing certain risky insider activities. {{S1}}
+
+    - Microsoft Secure Score: A protected identity for exceptional access recovery. {{S2}}
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+    - Microsoft Secure Score: A measurement and recommendations for security posture.
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+
+    It guides remediation priorities but is not a breach probability.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-secure-score
+  - yes-no
+- uid: 71A5CDA5-D073-4424-AD56-AC987CD2ED7B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Collaboration, chat, meetings, and calling experiences. {{M1}}
+
+    - Granting eligible users access to subscribed cloud features. {{M2}}
+
+    - A measurement and recommendations for security posture. {{M3}}
+  answer: >-
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+    - License assignment: Granting eligible users access to subscribed cloud features.
+
+    - Microsoft Secure Score: A measurement and recommendations for security posture.
+
+
+    It guides remediation priorities but is not a breach probability.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Microsoft Teams
+    - id: B
+      label: Microsoft Secure Score
+    - id: C
+      label: License assignment
+    - id: D
+      label: Group-based licensing
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Teams
+    - id: B
+      label: Microsoft Secure Score
+    - id: C
+      label: License assignment
+    - id: D
+      label: Group-based licensing
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Teams
+    - id: B
+      label: Microsoft Secure Score
+    - id: C
+      label: License assignment
+    - id: D
+      label: Group-based licensing
+  tags:
+  - ms102
+  - microsoft-secure-score
+  - matching
+- uid: 9521C371-F6E2-4ABF-93B5-38FC5AFC5C93
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A measurement and recommendations for security posture."
+
+
+    **Proposed solution:** Use Distribution group.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Microsoft Secure Score.
+
+
+    It guides remediation priorities but is not a breach probability.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-secure-score
+  - solution-evaluation
+- uid: 3A9A6692-6C0E-4BA4-B272-0433B5B3F729
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Secure Score?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Secure Score: A measurement and recommendations for security posture.
+
+
+    It guides remediation priorities but is not a breach probability.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A service for supported workload backup and recovery.
+    - id: B
+      label: Microsoft solutions for data security and compliance.
+    - id: C
+      label: Information about Microsoft 365 service incidents and advisories.
+    - id: D
+      label: A measurement and recommendations for security posture.
+  tags:
+  - ms102
+  - microsoft-secure-score
+  - single-choice
+- uid: 07D32FE9-BE78-4B0B-9835-B0572C0A52C8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Microsoft solutions for data security and compliance.
+  answer: >-
+    Microsoft Purview
+
+
+    Purview supports information protection, audit, and governance features.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-purview
+  - fill-in-the-blank
+- uid: BA62A00B-4A3C-4BEF-96BE-5D412EAD3BE9
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Purview is and when you would use it.
+  answer: >-
+    Microsoft solutions for data security and compliance.
+
+
+    Purview supports information protection, audit, and governance features.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-purview
+  - open-question
+- uid: C0345AAD-A441-4677-B563-782ACCE4C230
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Microsoft solutions for data security and compliance."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Purview: Microsoft solutions for data security and compliance.
+
+
+    Purview supports information protection, audit, and governance features.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Adoption and usage reports
+    - id: B
+      label: Microsoft Entra ID
+    - id: C
+      label: Microsoft Purview
+    - id: D
+      label: Microsoft 365 Backup
+  tags:
+  - ms102
+  - microsoft-purview
+  - single-choice
+- uid: 06556785-881B-40D2-85AD-0905AAAD0E4B
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Purview: Microsoft solutions for data security and compliance.
+
+    - Role-based administration: Assigning specialized admin roles instead of global privileges.
+
+
+    Purview supports information protection, audit, and governance features.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Microsoft Purview: Protection that analyzes potentially malicious files.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'License assignment: Rules governing content retention and deletion.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Purview: Microsoft solutions for data security and compliance.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Role-based administration: Assigning specialized admin roles instead of global privileges.'
+    expected: true
+  tags:
+  - ms102
+  - microsoft-purview
+  - multiple-choice
+- uid: 504E488F-58BE-44DD-A251-B2D8BEF713E6
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Microsoft solutions for data security and compliance."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Purview: Microsoft solutions for data security and compliance.
+
+
+    Purview supports information protection, audit, and governance features.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft 365 tenant
+    - id: B
+      label: Audit
+    - id: C
+      label: Microsoft Purview
+    - id: D
+      label: Service health
+  tags:
+  - ms102
+  - microsoft-purview
+  - drop-down
+- uid: 9EB838F2-8A44-48C8-BAC9-F5EBF2E41DFF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Sensitivity label: Classification and protection settings for content. {{S1}}
+
+    - Microsoft Teams: An organization-owned domain validated for Microsoft 365 use. {{S2}}
+
+    - Microsoft 365 admin center: Policies that evaluate sign-in signals and enforce controls. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Sensitivity label: Classification and protection settings for content.
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+    - Microsoft 365 admin center: A portal for tenant-wide configuration and service management.
+
+
+    Labels can apply encryption or access restrictions in supported workloads.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - sensitivity-label
+  - yes-no
+- uid: B4E5904C-1A27-45BB-B6CC-F7DD6286DE55
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Granting eligible users access to subscribed cloud features. {{M1}}
+
+    - Collaboration, chat, meetings, and calling experiences. {{M2}}
+
+    - Classification and protection settings for content. {{M3}}
+  answer: >-
+    - License assignment: Granting eligible users access to subscribed cloud features.
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+    - Sensitivity label: Classification and protection settings for content.
+
+
+    Labels can apply encryption or access restrictions in supported workloads.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Sensitivity label
+    - id: B
+      label: Hybrid identity
+    - id: C
+      label: License assignment
+    - id: D
+      label: Microsoft Teams
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Sensitivity label
+    - id: B
+      label: Hybrid identity
+    - id: C
+      label: License assignment
+    - id: D
+      label: Microsoft Teams
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Sensitivity label
+    - id: B
+      label: Hybrid identity
+    - id: C
+      label: License assignment
+    - id: D
+      label: Microsoft Teams
+  tags:
+  - ms102
+  - sensitivity-label
+  - matching
+- uid: 395F720D-384C-4119-987D-1E1DA0E74024
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Classification and protection settings for content."
+
+
+    **Proposed solution:** Use SharePoint Online.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Sensitivity label.
+
+
+    Labels can apply encryption or access restrictions in supported workloads.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - sensitivity-label
+  - solution-evaluation
+- uid: 0EC0CA20-C3EB-468E-9F27-3F3D24412C84
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Sensitivity label?
+
+
+    {{CHOICE}}
+  answer: >-
+    Sensitivity label: Classification and protection settings for content.
+
+
+    Labels can apply encryption or access restrictions in supported workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Classification and protection settings for content.
+    - id: B
+      label: Rules governing content retention and deletion.
+    - id: C
+      label: A logical organization boundary for Microsoft 365 services.
+    - id: D
+      label: Cloud content and document collaboration service.
+  tags:
+  - ms102
+  - sensitivity-label
+  - single-choice
+- uid: 1D7AC9F5-5A7C-43A2-8FFD-CF68E01DAC6F
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Classification and protection settings for content.
+  answer: >-
+    Sensitivity label
+
+
+    Labels can apply encryption or access restrictions in supported workloads.
+  elements: []
+  tags:
+  - ms102
+  - sensitivity-label
+  - fill-in-the-blank
+- uid: 737F6C87-B582-4A27-B029-ECA30206CC86
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Data loss prevention (DLP) is and when you would use it.
+  answer: >-
+    Policies designed to prevent sensitive information exposure.
+
+
+    DLP evaluates supported locations and content conditions.
+  elements: []
+  tags:
+  - ms102
+  - data-loss-prevention-dlp
+  - open-question
+- uid: 4EE1A164-4CBD-47E2-90DE-7B5751F49123
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Policies designed to prevent sensitive information exposure."
+
+
+    {{CHOICE}}
+  answer: >-
+    Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+
+    DLP evaluates supported locations and content conditions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Service health
+    - id: B
+      label: Data loss prevention (DLP)
+    - id: C
+      label: Distribution group
+    - id: D
+      label: Conditional Access
+  tags:
+  - ms102
+  - data-loss-prevention-dlp
+  - single-choice
+- uid: AD12618D-2798-46B9-8049-77326F35E10A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+
+    DLP evaluates supported locations and content conditions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Microsoft Teams: Collaboration, chat, meetings, and calling experiences.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Exchange Online: A portal for tenant-wide configuration and service management.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Data loss prevention (DLP): An integrated investigation and response platform.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.'
+    expected: true
+  tags:
+  - ms102
+  - data-loss-prevention-dlp
+  - multiple-choice
+- uid: 0E6CDC1A-F7F1-42C8-B90F-6E7A0A684051
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Policies designed to prevent sensitive information exposure."
+
+
+    {{CHOICE}}
+  answer: >-
+    Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+
+    DLP evaluates supported locations and content conditions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Data loss prevention (DLP)
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Defender for Office 365
+    - id: D
+      label: Conditional Access
+  tags:
+  - ms102
+  - data-loss-prevention-dlp
+  - drop-down
+- uid: 5D6B8E99-200D-40F6-992F-EF33A2462BA9
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure. {{S1}}
+
+    - Hybrid identity: Protection that evaluates URLs in supported collaboration scenarios. {{S2}}
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+    - Hybrid identity: Coexistence of on-premises and cloud identity.
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+
+    DLP evaluates supported locations and content conditions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - data-loss-prevention-dlp
+  - yes-no
+- uid: 9E29C0F2-6723-4FBB-88D7-3D58BC5A7172
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Rules governing content retention and deletion. {{M1}}
+
+    - Protection that evaluates URLs in supported collaboration scenarios. {{M2}}
+
+    - An organization-owned domain validated for Microsoft 365 use. {{M3}}
+  answer: >-
+    - Retention label: Rules governing content retention and deletion.
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Custom domain: An organization-owned domain validated for Microsoft 365 use.
+
+
+    Retention needs differ from sensitivity classification.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Retention label
+    - id: C
+      label: Custom domain
+    - id: D
+      label: Microsoft Defender XDR
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Retention label
+    - id: C
+      label: Custom domain
+    - id: D
+      label: Microsoft Defender XDR
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Retention label
+    - id: C
+      label: Custom domain
+    - id: D
+      label: Microsoft Defender XDR
+  tags:
+  - ms102
+  - retention-label
+  - matching
+- uid: 47F046E3-5588-4756-A649-58C004147321
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Rules governing content retention and deletion."
+
+
+    **Proposed solution:** Use Retention label.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Retention label: Rules governing content retention and deletion.
+
+
+    Retention needs differ from sensitivity classification.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - retention-label
+  - solution-evaluation
+- uid: 33C009FA-25C3-420E-9D07-B5DC3F380B6E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Retention label?
+
+
+    {{CHOICE}}
+  answer: >-
+    Retention label: Rules governing content retention and deletion.
+
+
+    Retention needs differ from sensitivity classification.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A collaboration identity with connected resources.
+    - id: B
+      label: A service for supported workload backup and recovery.
+    - id: C
+      label: Rules governing content retention and deletion.
+    - id: D
+      label: Classification and protection settings for content.
+  tags:
+  - ms102
+  - retention-label
+  - single-choice
+- uid: 21352CBA-D55A-449E-8038-D780D89D3366
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Rules governing content retention and deletion.
+  answer: >-
+    Retention label
+
+
+    Retention needs differ from sensitivity classification.
+  elements: []
+  tags:
+  - ms102
+  - retention-label
+  - fill-in-the-blank
+- uid: 5043A8BE-2135-41FB-B583-79E01984F207
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Retention label is and when you would use it.
+  answer: >-
+    Rules governing content retention and deletion.
+
+
+    Retention needs differ from sensitivity classification.
+  elements: []
+  tags:
+  - ms102
+  - retention-label
+  - open-question
+- uid: 74625FEC-5C35-4BE5-A902-158D6FBDE045
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Tools for searching, preserving, and reviewing relevant content."
+
+
+    {{CHOICE}}
+  answer: >-
+    eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+
+    eDiscovery supports legal and compliance investigation workflows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: eDiscovery
+    - id: B
+      label: Distribution group
+    - id: C
+      label: SharePoint Online
+    - id: D
+      label: Microsoft Purview
+  tags:
+  - ms102
+  - ediscovery
+  - single-choice
+- uid: B7D69671-7B69-403C-91DA-A02CA7472D3E
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+    - Defender for Office 365: Email and collaboration threat protection.
+
+
+    eDiscovery supports legal and compliance investigation workflows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'eDiscovery: Statistics describing use of Microsoft 365 services.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'eDiscovery: Tools for searching, preserving, and reviewing relevant content.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Defender for Office 365: Email and collaboration threat protection.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft Teams: Diagnostics for network performance to Microsoft 365 endpoints.'
+    expected: false
+  tags:
+  - ms102
+  - ediscovery
+  - multiple-choice
+- uid: 191AAF66-3BAD-4CF5-AE1F-B02D7FF8D5A6
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Tools for searching, preserving, and reviewing relevant content."
+
+
+    {{CHOICE}}
+  answer: >-
+    eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+
+    eDiscovery supports legal and compliance investigation workflows.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: SharePoint Online
+    - id: B
+      label: eDiscovery
+    - id: C
+      label: Distribution group
+    - id: D
+      label: Retention label
+  tags:
+  - ms102
+  - ediscovery
+  - drop-down
+- uid: D342BE49-A9AF-4C36-BA54-0D23EE8C217A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - eDiscovery: ______ threat detection using supported directory signals. {{S1}}
+
+    - Defender for Endpoint: ______ threat protection and response. {{S2}}
+
+    - Emergency access account: ______ threat detection using supported directory signals. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+    - Emergency access account: A protected identity for exceptional access recovery.
+
+
+    eDiscovery supports legal and compliance investigation workflows.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - ediscovery
+  - yes-no
+- uid: 22592D4B-191F-4BA7-B931-7FF3387FC32C
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Tools for searching, preserving, and reviewing relevant content. {{M1}}
+
+    - Collaboration, chat, meetings, and calling experiences. {{M2}}
+
+    - ______ threat protection and response. {{M3}}
+  answer: >-
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+
+    eDiscovery supports legal and compliance investigation workflows.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Data loss prevention (DLP)
+    - id: B
+      label: Microsoft Teams
+    - id: C
+      label: Defender for Endpoint
+    - id: D
+      label: eDiscovery
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data loss prevention (DLP)
+    - id: B
+      label: Microsoft Teams
+    - id: C
+      label: Defender for Endpoint
+    - id: D
+      label: eDiscovery
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Data loss prevention (DLP)
+    - id: B
+      label: Microsoft Teams
+    - id: C
+      label: Defender for Endpoint
+    - id: D
+      label: eDiscovery
+  tags:
+  - ms102
+  - ediscovery
+  - matching
+- uid: D366748E-EE6C-48AF-8D90-BE885AABAD14
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Recorded activities for compliance and investigation."
+
+
+    **Proposed solution:** Use Audit.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Audit: Recorded activities for compliance and investigation.
+
+
+    Audit data assists in reconstructing important actions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - audit
+  - solution-evaluation
+- uid: 79AFEF11-275F-4667-B104-53F81C7BAAB2
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Audit?
+
+
+    {{CHOICE}}
+  answer: >-
+    Audit: Recorded activities for compliance and investigation.
+
+
+    Audit data assists in reconstructing important actions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: An email distribution object.
+    - id: B
+      label: Microsoft 365 cloud email and calendaring service.
+    - id: C
+      label: Recorded activities for compliance and investigation.
+    - id: D
+      label: An integrated investigation and response platform.
+  tags:
+  - ms102
+  - audit
+  - single-choice
+- uid: 6BC6B654-9A14-4610-AD93-9938516F6608
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Recorded activities for compliance and investigation.
+  answer: >-
+    Audit
+
+
+    Audit data assists in reconstructing important actions.
+  elements: []
+  tags:
+  - ms102
+  - audit
+  - fill-in-the-blank
+- uid: 3F56377B-0CC5-482B-BADD-449E1DB2174D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Audit is and when you would use it.
+  answer: >-
+    Recorded activities for compliance and investigation.
+
+
+    Audit data assists in reconstructing important actions.
+  elements: []
+  tags:
+  - ms102
+  - audit
+  - open-question
+- uid: 413B2909-DFBE-425A-9606-40BFA1FC4F8C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Recorded activities for compliance and investigation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Audit: Recorded activities for compliance and investigation.
+
+
+    Audit data assists in reconstructing important actions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Insider Risk Management
+    - id: B
+      label: Microsoft 365 group
+    - id: C
+      label: Audit
+    - id: D
+      label: Microsoft Purview
+  tags:
+  - ms102
+  - audit
+  - single-choice
+- uid: AF8AF2AE-523E-4B04-8379-56A2B1EE6A67
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+    - Adoption and usage reports: Statistics describing use of Microsoft 365 services.
+
+
+    Privacy and governance controls matter when configuring risk signals.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Sensitivity label: Information about Microsoft 365 service incidents and advisories.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Adoption and usage reports: Statistics describing use of Microsoft 365 services.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Insider Risk Management: An integrated investigation and response platform.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Insider Risk Management: Tools for assessing certain risky insider activities.'
+    expected: true
+  tags:
+  - ms102
+  - insider-risk-management
+  - multiple-choice
+- uid: 1A92697D-A264-4BCB-B38D-C74DBEA50D1F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Tools for assessing certain risky insider activities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Insider Risk Management: Tools for assessing certain risky insider activities.
+
+
+    Privacy and governance controls matter when configuring risk signals.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Insider Risk Management
+    - id: C
+      label: Distribution group
+    - id: D
+      label: eDiscovery
+  tags:
+  - ms102
+  - insider-risk-management
+  - drop-down
+- uid: 73812545-F222-4A81-8C0B-F35CAA821E2C
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Service health: A measurement and recommendations for security posture. {{S1}}
+
+    - Insider Risk Management: Tools for assessing certain risky insider activities. {{S2}}
+
+    - Microsoft 365 group: Notices describing service changes and administrator actions. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Service health: Information about Microsoft 365 service incidents and advisories.
+
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+    - Microsoft 365 group: A collaboration identity with connected resources.
+
+
+    Privacy and governance controls matter when configuring risk signals.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - insider-risk-management
+  - yes-no
+- uid: DDDA85E1-3A3A-40D8-AC42-41E2F1A626C0
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Tools for assessing certain risky insider activities. {{M1}}
+
+    - Cloud content and document collaboration service. {{M2}}
+
+    - A protected identity for exceptional access recovery. {{M3}}
+  answer: >-
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+    - SharePoint Online: Cloud content and document collaboration service.
+
+    - Emergency access account: A protected identity for exceptional access recovery.
+
+
+    Privacy and governance controls matter when configuring risk signals.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Insider Risk Management
+    - id: B
+      label: SharePoint Online
+    - id: C
+      label: Microsoft 365 Apps update channel
+    - id: D
+      label: Emergency access account
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Insider Risk Management
+    - id: B
+      label: SharePoint Online
+    - id: C
+      label: Microsoft 365 Apps update channel
+    - id: D
+      label: Emergency access account
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Insider Risk Management
+    - id: B
+      label: SharePoint Online
+    - id: C
+      label: Microsoft 365 Apps update channel
+    - id: D
+      label: Emergency access account
+  tags:
+  - ms102
+  - insider-risk-management
+  - matching
+- uid: 8EE13F5A-591F-4629-A65C-1D7FAF11E09A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Tools for assessing certain risky insider activities."
+
+
+    **Proposed solution:** Use Microsoft Entra ID.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Insider Risk Management.
+
+
+    Privacy and governance controls matter when configuring risk signals.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - insider-risk-management
+  - solution-evaluation
+- uid: 95A43A3A-80EA-420A-AE6A-9E0D39F5B9D0
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Exchange Online?
+
+
+    {{CHOICE}}
+  answer: >-
+    Exchange Online: Microsoft 365 cloud email and calendaring service.
+
+
+    It provides mailboxes, transport settings, and messaging policies.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Cloud content and document collaboration service.
+    - id: B
+      label: Visibility and controls for cloud application usage.
+    - id: C
+      label: Microsoft 365 cloud email and calendaring service.
+    - id: D
+      label: Coexistence of on-premises and cloud identity.
+  tags:
+  - ms102
+  - exchange-online
+  - single-choice
+- uid: 73ED0EB1-F28E-4326-AEB2-7DE7A872FDCF
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Microsoft 365 cloud email and calendaring service.
+  answer: >-
+    Exchange Online
+
+
+    It provides mailboxes, transport settings, and messaging policies.
+  elements: []
+  tags:
+  - ms102
+  - exchange-online
+  - fill-in-the-blank
+- uid: 66F09875-F7C3-4E3D-A9CA-62F65CDB5E53
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Exchange Online is and when you would use it.
+  answer: >-
+    Microsoft 365 cloud email and calendaring service.
+
+
+    It provides mailboxes, transport settings, and messaging policies.
+  elements: []
+  tags:
+  - ms102
+  - exchange-online
+  - open-question
+- uid: E733B6BE-0E4E-4A70-A7C3-7BAEC5C82C84
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Microsoft 365 cloud email and calendaring service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Exchange Online: Microsoft 365 cloud email and calendaring service.
+
+
+    It provides mailboxes, transport settings, and messaging policies.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Exchange Online
+    - id: B
+      label: Microsoft Purview
+    - id: C
+      label: Hybrid identity
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - ms102
+  - exchange-online
+  - single-choice
+- uid: 8D5D7585-BA79-40BE-AA85-E3C2083AE427
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Exchange Online: Microsoft 365 cloud email and calendaring service.
+
+    - Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.
+
+
+    It provides mailboxes, transport settings, and messaging policies.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Safe Attachments: Granting eligible users access to subscribed cloud features.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Exchange Online: Microsoft 365 cloud email and calendaring service.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Exchange Online: A collaboration identity with connected resources.'
+    expected: false
+  tags:
+  - ms102
+  - exchange-online
+  - multiple-choice
+- uid: 0AA5B92C-E497-4ED2-8E08-4475115B3B54
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Cloud content and document collaboration service."
+
+
+    {{CHOICE}}
+  answer: >-
+    SharePoint Online: Cloud content and document collaboration service.
+
+
+    It hosts sites, libraries, and permissions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Teams
+    - id: B
+      label: Hybrid identity
+    - id: C
+      label: SharePoint Online
+    - id: D
+      label: Microsoft Entra ID
+  tags:
+  - ms102
+  - sharepoint-online
+  - drop-down
+- uid: 8AE48394-B46B-4E42-8E99-29E701C442A5
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Service health: ______ that updates membership using attribute-based rules. {{S1}}
+
+    - Privileged Identity Management: Using multiple independent authentication factors. {{S2}}
+
+    - SharePoint Online: Cloud content and document collaboration service. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Service health: Information about Microsoft 365 service incidents and advisories.
+
+    - Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+    - SharePoint Online: Cloud content and document collaboration service.
+
+
+    It hosts sites, libraries, and permissions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - sharepoint-online
+  - yes-no
+- uid: 567BFBFC-A67C-4BCF-A6B5-E8BAA45B8D9B
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A measurement and recommendations for security posture. {{M1}}
+
+    - Cloud content and document collaboration service. {{M2}}
+
+    - Tools for assessing certain risky insider activities. {{M3}}
+  answer: >-
+    - Microsoft Secure Score: A measurement and recommendations for security posture.
+
+    - SharePoint Online: Cloud content and document collaboration service.
+
+    - Insider Risk Management: Tools for assessing certain risky insider activities.
+
+
+    It hosts sites, libraries, and permissions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Adoption and usage reports
+    - id: B
+      label: Microsoft Secure Score
+    - id: C
+      label: SharePoint Online
+    - id: D
+      label: Insider Risk Management
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Adoption and usage reports
+    - id: B
+      label: Microsoft Secure Score
+    - id: C
+      label: SharePoint Online
+    - id: D
+      label: Insider Risk Management
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Adoption and usage reports
+    - id: B
+      label: Microsoft Secure Score
+    - id: C
+      label: SharePoint Online
+    - id: D
+      label: Insider Risk Management
+  tags:
+  - ms102
+  - sharepoint-online
+  - matching
+- uid: B0BBFD61-CA0B-41A2-9DB6-6B7D05F093FA
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Cloud content and document collaboration service."
+
+
+    **Proposed solution:** Use SharePoint Online.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. SharePoint Online: Cloud content and document collaboration service.
+
+
+    It hosts sites, libraries, and permissions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - sharepoint-online
+  - solution-evaluation
+- uid: 310B62BA-E1BC-48C1-AFDF-925C47A2929F
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes SharePoint Online?
+
+
+    {{CHOICE}}
+  answer: >-
+    SharePoint Online: Cloud content and document collaboration service.
+
+
+    It hosts sites, libraries, and permissions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Tools for searching, preserving, and reviewing relevant content.
+    - id: B
+      label: Microsoft 365 cloud email and calendaring service.
+    - id: C
+      label: Coexistence of on-premises and cloud identity.
+    - id: D
+      label: Cloud content and document collaboration service.
+  tags:
+  - ms102
+  - sharepoint-online
+  - single-choice
+- uid: 91C47E2B-9716-4F79-92C3-2D9139A9C675
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Collaboration, chat, meetings, and calling experiences.
+  answer: >-
+    Microsoft Teams
+
+
+    Governance spans meetings, messaging, apps, and policy assignments.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-teams
+  - fill-in-the-blank
+- uid: 0308C816-3558-4B50-899B-984EACA2097D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Teams is and when you would use it.
+  answer: >-
+    Collaboration, chat, meetings, and calling experiences.
+
+
+    Governance spans meetings, messaging, apps, and policy assignments.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-teams
+  - open-question
+- uid: 2C5692B1-1352-42D9-B889-89B0B03CAD2E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Collaboration, chat, meetings, and calling experiences."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+
+    Governance spans meetings, messaging, apps, and policy assignments.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft 365 group
+    - id: B
+      label: Defender for Office 365
+    - id: C
+      label: Microsoft Teams
+    - id: D
+      label: Distribution group
+  tags:
+  - ms102
+  - microsoft-teams
+  - single-choice
+- uid: 44B33CD6-679F-417D-840D-FC1FDFF411B3
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+    - Conditional Access: Policies that evaluate sign-in signals and enforce controls.
+
+
+    Governance spans meetings, messaging, apps, and policy assignments.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Microsoft Teams: ______ threat protection and response.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Conditional Access: Policies that evaluate sign-in signals and enforce controls.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Teams: Collaboration, chat, meetings, and calling experiences.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Insider Risk Management: ______ that updates membership using attribute-based rules.'
+    expected: false
+  tags:
+  - ms102
+  - microsoft-teams
+  - multiple-choice
+- uid: BE1B19FE-EA78-4E8F-A763-4895B6A2E333
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Collaboration, chat, meetings, and calling experiences."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+
+    Governance spans meetings, messaging, apps, and policy assignments.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Microsoft 365 group
+    - id: C
+      label: Microsoft Teams
+    - id: D
+      label: Defender for Office 365
+  tags:
+  - ms102
+  - microsoft-teams
+  - drop-down
+- uid: 6182A76D-F43E-4F8F-9F1F-0D89E3F47E72
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - OneDrive for Business: A portal for tenant-wide configuration and service management. {{S1}}
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure. {{S2}}
+
+    - Defender for Endpoint: ______ threat protection and response. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - OneDrive for Business: Personal work file storage and synchronization.
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+    - Defender for Endpoint: Endpoint threat protection and response.
+
+
+    Its sharing rules and retention interact with wider M365 governance.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - onedrive-for-business
+  - yes-no
+- uid: D0732F31-4D70-4971-9C42-48B1D5B0AE32
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Personal work file storage and synchronization. {{M1}}
+
+    - Rules governing content retention and deletion. {{M2}}
+
+    - Microsoft 365 cloud email and calendaring service. {{M3}}
+  answer: >-
+    - OneDrive for Business: Personal work file storage and synchronization.
+
+    - Retention label: Rules governing content retention and deletion.
+
+    - Exchange Online: Microsoft 365 cloud email and calendaring service.
+
+
+    Its sharing rules and retention interact with wider M365 governance.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: OneDrive for Business
+    - id: C
+      label: Retention label
+    - id: D
+      label: Exchange Online
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: OneDrive for Business
+    - id: C
+      label: Retention label
+    - id: D
+      label: Exchange Online
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Conditional Access
+    - id: B
+      label: OneDrive for Business
+    - id: C
+      label: Retention label
+    - id: D
+      label: Exchange Online
+  tags:
+  - ms102
+  - onedrive-for-business
+  - matching
+- uid: 379EBE31-ACB6-4B8D-B05D-D137721C0692
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Personal work file storage and synchronization."
+
+
+    **Proposed solution:** Use Service health.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: OneDrive for Business.
+
+
+    Its sharing rules and retention interact with wider M365 governance.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - onedrive-for-business
+  - solution-evaluation
+- uid: 00967D22-2115-421A-88CA-3EB1E55E643F
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes OneDrive for Business?
+
+
+    {{CHOICE}}
+  answer: >-
+    OneDrive for Business: Personal work file storage and synchronization.
+
+
+    Its sharing rules and retention interact with wider M365 governance.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft solutions for data security and compliance.
+    - id: B
+      label: A logical organization boundary for Microsoft 365 services.
+    - id: C
+      label: Personal work file storage and synchronization.
+    - id: D
+      label: A collaboration identity with connected resources.
+  tags:
+  - ms102
+  - onedrive-for-business
+  - single-choice
+- uid: 1514BE25-C70D-4699-BAEB-6D5102F9F447
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Personal work file storage and synchronization.
+  answer: >-
+    OneDrive for Business
+
+
+    Its sharing rules and retention interact with wider M365 governance.
+  elements: []
+  tags:
+  - ms102
+  - onedrive-for-business
+  - fill-in-the-blank
+- uid: E4A8D087-2604-4D6C-A29E-3E4C49B36C64
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft 365 Backup is and when you would use it.
+  answer: >-
+    A service for supported workload backup and recovery.
+
+
+    Recovery planning complements retention and disaster preparedness.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-365-backup
+  - open-question
+- uid: 85D3A071-6A90-49CD-8E60-DB6D1FCE2592
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A service for supported workload backup and recovery."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 Backup: A service for supported workload backup and recovery.
+
+
+    Recovery planning complements retention and disaster preparedness.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Defender for Identity
+    - id: B
+      label: Microsoft 365 Backup
+    - id: C
+      label: Emergency access account
+    - id: D
+      label: Microsoft 365 tenant
+  tags:
+  - ms102
+  - microsoft-365-backup
+  - single-choice
+- uid: A7D405FE-CE48-4E6B-A8BD-141F5D65762A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft 365 Backup: A service for supported workload backup and recovery.
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+
+    Recovery planning complements retention and disaster preparedness.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'eDiscovery: Tools for searching, preserving, and reviewing relevant content.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 Backup: Microsoft 365 cloud email and calendaring service.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Sensitivity label: ______ threat protection and response.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 Backup: A service for supported workload backup and recovery.'
+    expected: true
+  tags:
+  - ms102
+  - microsoft-365-backup
+  - multiple-choice
+- uid: 9F9FBD1D-C13C-40D7-9D1B-EE304DE4F6C7
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A service for supported workload backup and recovery."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 Backup: A service for supported workload backup and recovery.
+
+
+    Recovery planning complements retention and disaster preparedness.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Emergency access account
+    - id: B
+      label: Defender for Identity
+    - id: C
+      label: Microsoft Entra ID
+    - id: D
+      label: Microsoft 365 Backup
+  tags:
+  - ms102
+  - microsoft-365-backup
+  - drop-down
+- uid: 6E640FAC-9541-4C33-A7A0-E5CE3AE7D53B
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Teams: Protection that analyzes potentially malicious files. {{S1}}
+
+    - Multifactor authentication: Notices describing service changes and administrator actions. {{S2}}
+
+    - Microsoft 365 Backup: A service for supported workload backup and recovery. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Teams: Collaboration, chat, meetings, and calling experiences.
+
+    - Multifactor authentication: Using multiple independent authentication factors.
+
+    - Microsoft 365 Backup: A service for supported workload backup and recovery.
+
+
+    Recovery planning complements retention and disaster preparedness.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-365-backup
+  - yes-no
+- uid: D2B639AD-1C41-4056-9DC3-D0A183004829
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Just-in-time assignment and governance of privileged roles. {{M1}}
+
+    - A mechanism defining app feature update cadence. {{M2}}
+
+    - Policies designed to prevent sensitive information exposure. {{M3}}
+  answer: >-
+    - Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+    - Microsoft 365 Apps update channel: A mechanism defining app feature update cadence.
+
+    - Data loss prevention (DLP): Policies designed to prevent sensitive information exposure.
+
+
+    Choosing a channel balances change rate and stability.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Privileged Identity Management
+    - id: B
+      label: Microsoft 365 Apps update channel
+    - id: C
+      label: Dynamic group
+    - id: D
+      label: Data loss prevention (DLP)
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Privileged Identity Management
+    - id: B
+      label: Microsoft 365 Apps update channel
+    - id: C
+      label: Dynamic group
+    - id: D
+      label: Data loss prevention (DLP)
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Privileged Identity Management
+    - id: B
+      label: Microsoft 365 Apps update channel
+    - id: C
+      label: Dynamic group
+    - id: D
+      label: Data loss prevention (DLP)
+  tags:
+  - ms102
+  - microsoft-365-apps-update-channel
+  - matching
+- uid: C5F35355-6E72-4D29-9490-FD380BC3C171
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A mechanism defining app feature update cadence."
+
+
+    **Proposed solution:** Use Adoption and usage reports.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Microsoft 365 Apps update channel.
+
+
+    Choosing a channel balances change rate and stability.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - microsoft-365-apps-update-channel
+  - solution-evaluation
+- uid: CFB941B9-A0F5-4273-90E9-6728F49624AC
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft 365 Apps update channel?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft 365 Apps update channel: A mechanism defining app feature update cadence.
+
+
+    Choosing a channel balances change rate and stability.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft solutions for data security and compliance.
+    - id: B
+      label: Information about Microsoft 365 service incidents and advisories.
+    - id: C
+      label: A mechanism defining app feature update cadence.
+    - id: D
+      label: Cloud directory and access service.
+  tags:
+  - ms102
+  - microsoft-365-apps-update-channel
+  - single-choice
+- uid: 16731AEA-4F45-4693-A749-4F1A77D0F13A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A mechanism defining app feature update cadence.
+  answer: >-
+    Microsoft 365 Apps update channel
+
+
+    Choosing a channel balances change rate and stability.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-365-apps-update-channel
+  - fill-in-the-blank
+- uid: EFBF35FE-97BB-492F-9AF0-212D70C9AF9F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft 365 Apps update channel is and when you would use it.
+  answer: >-
+    A mechanism defining app feature update cadence.
+
+
+    Choosing a channel balances change rate and stability.
+  elements: []
+  tags:
+  - ms102
+  - microsoft-365-apps-update-channel
+  - open-question
+- uid: C949F1E8-CA0A-4C9C-9281-7F7D009CE0ED
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Diagnostics for network performance to Microsoft 365 endpoints."
+
+
+    {{CHOICE}}
+  answer: >-
+    Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.
+
+
+    Poor routing and DNS can harm user experience.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Network connectivity insights
+    - id: B
+      label: Microsoft 365 Backup
+    - id: C
+      label: Hybrid identity
+    - id: D
+      label: Distribution group
+  tags:
+  - ms102
+  - network-connectivity-insights
+  - single-choice
+- uid: D2FB1E4C-EE25-458E-90FA-D33215E0656D
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.
+
+    - Message center: Notices describing service changes and administrator actions.
+
+
+    Poor routing and DNS can harm user experience.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Message center: Notices describing service changes and administrator actions.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Network connectivity insights: Protection that evaluates URLs in supported collaboration scenarios.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Conditional Access: ______ threat detection using supported directory signals.'
+    expected: false
+  tags:
+  - ms102
+  - network-connectivity-insights
+  - multiple-choice
+- uid: 93DB3FA9-257E-4777-A9C5-F5CA066DFE29
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Diagnostics for network performance to Microsoft 365 endpoints."
+
+
+    {{CHOICE}}
+  answer: >-
+    Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.
+
+
+    Poor routing and DNS can harm user experience.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Exchange Online
+    - id: B
+      label: Custom domain
+    - id: C
+      label: Network connectivity insights
+    - id: D
+      label: Microsoft Purview
+  tags:
+  - ms102
+  - network-connectivity-insights
+  - drop-down
+- uid: 85E04909-30B2-4B9C-B1B0-7FD95A415EAE
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints. {{S1}}
+
+    - Message center: Policies designed to prevent sensitive information exposure. {{S2}}
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.
+
+    - Message center: Notices describing service changes and administrator actions.
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+
+    Poor routing and DNS can harm user experience.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - network-connectivity-insights
+  - yes-no
+- uid: 4B9A54CC-93B7-4DB2-B9B0-F28E0723C89E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Just-in-time assignment and governance of privileged roles. {{M1}}
+
+    - Protection that evaluates URLs in supported collaboration scenarios. {{M2}}
+
+    - Diagnostics for network performance to Microsoft 365 endpoints. {{M3}}
+  answer: >-
+    - Privileged Identity Management: Just-in-time assignment and governance of privileged roles.
+
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Network connectivity insights: Diagnostics for network performance to Microsoft 365 endpoints.
+
+
+    Poor routing and DNS can harm user experience.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Network connectivity insights
+    - id: C
+      label: Exchange Online
+    - id: D
+      label: Privileged Identity Management
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Network connectivity insights
+    - id: C
+      label: Exchange Online
+    - id: D
+      label: Privileged Identity Management
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Network connectivity insights
+    - id: C
+      label: Exchange Online
+    - id: D
+      label: Privileged Identity Management
+  tags:
+  - ms102
+  - network-connectivity-insights
+  - matching
+- uid: FB464011-D509-44A5-AA56-3990DE9DDCBD
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Coexistence of on-premises and cloud identity."
+
+
+    **Proposed solution:** Use Exchange Online.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Hybrid identity.
+
+
+    Synchronization and sign-in design affect migration strategy.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - hybrid-identity
+  - solution-evaluation
+- uid: BFB6E47E-9554-49BE-BE60-084F21428D5A
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Hybrid identity?
+
+
+    {{CHOICE}}
+  answer: >-
+    Hybrid identity: Coexistence of on-premises and cloud identity.
+
+
+    Synchronization and sign-in design affect migration strategy.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ threat detection using supported directory signals.
+    - id: B
+      label: Microsoft 365 cloud email and calendaring service.
+    - id: C
+      label: Coexistence of on-premises and cloud identity.
+    - id: D
+      label: A collaboration identity with connected resources.
+  tags:
+  - ms102
+  - hybrid-identity
+  - single-choice
+- uid: A48FCBC9-E011-4C2B-AA48-28C8D3170EAA
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Coexistence of on-premises and cloud identity.
+  answer: >-
+    Hybrid identity
+
+
+    Synchronization and sign-in design affect migration strategy.
+  elements: []
+  tags:
+  - ms102
+  - hybrid-identity
+  - fill-in-the-blank
+- uid: CACAB61F-F979-487C-8158-629603E166E8
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Hybrid identity is and when you would use it.
+  answer: >-
+    Coexistence of on-premises and cloud identity.
+
+
+    Synchronization and sign-in design affect migration strategy.
+  elements: []
+  tags:
+  - ms102
+  - hybrid-identity
+  - open-question
+- uid: 190866BB-9252-4AEF-B01D-F368BF3861CC
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Coexistence of on-premises and cloud identity."
+
+
+    {{CHOICE}}
+  answer: >-
+    Hybrid identity: Coexistence of on-premises and cloud identity.
+
+
+    Synchronization and sign-in design affect migration strategy.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Entra ID
+    - id: B
+      label: Exchange Online
+    - id: C
+      label: Microsoft 365 tenant
+    - id: D
+      label: Hybrid identity
+  tags:
+  - ms102
+  - hybrid-identity
+  - single-choice
+- uid: 9B6763CC-1C50-4BB8-8E18-EA18F49703EF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Role-based administration: Assigning specialized admin roles instead of global privileges.
+
+    - Microsoft Defender XDR: An integrated investigation and response platform.
+
+
+    Least privilege limits blast radius and operational risk.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Role-based administration: Tools for assessing certain risky insider activities.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender XDR: An integrated investigation and response platform.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Role-based administration: Assigning specialized admin roles instead of global privileges.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Defender for Office 365: Policies that evaluate sign-in signals and enforce controls.'
+    expected: false
+  tags:
+  - ms102
+  - role-based-administration
+  - multiple-choice
+- uid: 8F9121B0-B386-4389-9DC3-53494A8E143E
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Assigning specialized admin roles instead of global privileges."
+
+
+    {{CHOICE}}
+  answer: >-
+    Role-based administration: Assigning specialized admin roles instead of global privileges.
+
+
+    Least privilege limits blast radius and operational risk.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Role-based administration
+    - id: B
+      label: Microsoft 365 Backup
+    - id: C
+      label: Dynamic group
+    - id: D
+      label: Privileged Identity Management
+  tags:
+  - ms102
+  - role-based-administration
+  - drop-down
+- uid: ED565BD7-8CBB-405F-9779-D47FD5D1B190
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Role-based administration: Tools for assessing certain risky insider activities. {{S1}}
+
+    - Adoption and usage reports: Statistics describing use of Microsoft 365 services. {{S2}}
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Role-based administration: Assigning specialized admin roles instead of global privileges.
+
+    - Adoption and usage reports: Statistics describing use of Microsoft 365 services.
+
+    - eDiscovery: Tools for searching, preserving, and reviewing relevant content.
+
+
+    Least privilege limits blast radius and operational risk.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - role-based-administration
+  - yes-no
+- uid: C087CAE1-1B80-451B-B842-63FAA12BA082
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Protection that evaluates URLs in supported collaboration scenarios. {{M1}}
+
+    - Assigning specialized admin roles instead of global privileges. {{M2}}
+
+    - A protected identity for exceptional access recovery. {{M3}}
+  answer: >-
+    - Safe Links: Protection that evaluates URLs in supported collaboration scenarios.
+
+    - Role-based administration: Assigning specialized admin roles instead of global privileges.
+
+    - Emergency access account: A protected identity for exceptional access recovery.
+
+
+    Least privilege limits blast radius and operational risk.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Network connectivity insights
+    - id: C
+      label: Role-based administration
+    - id: D
+      label: Emergency access account
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Network connectivity insights
+    - id: C
+      label: Role-based administration
+    - id: D
+      label: Emergency access account
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Safe Links
+    - id: B
+      label: Network connectivity insights
+    - id: C
+      label: Role-based administration
+    - id: D
+      label: Emergency access account
+  tags:
+  - ms102
+  - role-based-administration
+  - matching
+- uid: 34300D49-8B4C-4160-A08B-3BFAF95D9747
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Assigning specialized admin roles instead of global privileges."
+
+
+    **Proposed solution:** Use Role-based administration.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Role-based administration: Assigning specialized admin roles instead of global privileges.
+
+
+    Least privilege limits blast radius and operational risk.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - ms102
+  - role-based-administration
+  - solution-evaluation
+- uid: 203D2955-E46A-4AB6-9886-D28EB7251BF4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Adoption and usage reports?
+
+
+    {{CHOICE}}
+  answer: >-
+    Adoption and usage reports: Statistics describing use of Microsoft 365 services.
+
+
+    Reports inform enablement efforts and license planning.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Statistics describing use of Microsoft 365 services.
+    - id: B
+      label: Information about Microsoft 365 service incidents and advisories.
+    - id: C
+      label: ______ threat protection and response.
+    - id: D
+      label: Cloud directory and access service.
+  tags:
+  - ms102
+  - adoption-and-usage-reports
+  - single-choice
+- uid: D631F599-F459-4550-8C74-AF5C04587A9A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Statistics describing use of Microsoft 365 services.
+  answer: >-
+    Adoption and usage reports
+
+
+    Reports inform enablement efforts and license planning.
+  elements: []
+  tags:
+  - ms102
+  - adoption-and-usage-reports
+  - fill-in-the-blank
+- uid: C4C337B1-5D00-4932-B7B8-50ABDDE72E04
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Adoption and usage reports is and when you would use it.
+  answer: >-
+    Statistics describing use of Microsoft 365 services.
+
+
+    Reports inform enablement efforts and license planning.
+  elements: []
+  tags:
+  - ms102
+  - adoption-and-usage-reports
+  - open-question
+- uid: 47544335-6B3D-4E24-8C1E-2A72352A177F
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Statistics describing use of Microsoft 365 services."
+
+
+    {{CHOICE}}
+  answer: >-
+    Adoption and usage reports: Statistics describing use of Microsoft 365 services.
+
+
+    Reports inform enablement efforts and license planning.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Message center
+    - id: B
+      label: Adoption and usage reports
+    - id: C
+      label: Microsoft 365 Backup
+    - id: D
+      label: Defender for Cloud Apps
+  tags:
+  - ms102
+  - adoption-and-usage-reports
+  - single-choice
+- uid: 6E59BA92-3101-4417-B303-4153C4FFB964
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Adoption and usage reports: Statistics describing use of Microsoft 365 services.
+
+    - Microsoft 365 group: A collaboration identity with connected resources.
+
+
+    Reports inform enablement efforts and license planning.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Adoption and usage reports: Diagnostics for network performance to Microsoft 365 endpoints.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Adoption and usage reports: Statistics describing use of Microsoft 365 services.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft 365 group: A collaboration identity with connected resources.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'OneDrive for Business: ______ threat detection using supported directory signals.'
+    expected: false
+  tags:
+  - ms102
+  - adoption-and-usage-reports
+  - multiple-choice

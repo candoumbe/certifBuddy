@@ -1,0 +1,7028 @@
+schemaVersion: 2
+uid: 11C53B7A-D0E9-48DB-B347-61337744BF41
+title: SC-200 Microsoft Security Operations Analyst
+language: en
+cards:
+- uid: 22B82338-860B-4BFB-A77E-19DB045798C2
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A cloud-native SIEM and SOAR platform."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+
+    It collects security signals, supports investigation, and can automate response workflows.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Automation rule
+    - id: B
+      label: Microsoft Sentinel
+    - id: C
+      label: Alert severity
+    - id: D
+      label: Incident
+  tags:
+  - sc200
+  - microsoft-sentinel
+  - single-choice
+- uid: 67D226C0-9CCD-4DAE-86C1-6866B3D58254
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    It collects security signals, supports investigation, and can automate response workflows.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Microsoft Sentinel: A cloud-native SIEM and SOAR platform.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Endpoint isolation: An automation workflow commonly implemented with Azure Logic Apps.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Incident triage: Evaluating alerts for validity, scope, and urgency.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft Sentinel: Endpoint rules restricting common risky behaviors.'
+    expected: false
+  tags:
+  - sc200
+  - microsoft-sentinel
+  - multiple-choice
+- uid: 8725A93F-11AD-4A81-B613-E3A87E14D92E
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A cloud-native SIEM and SOAR platform."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+
+    It collects security signals, supports investigation, and can automate response workflows.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Incident
+    - id: B
+      label: Microsoft Sentinel
+    - id: C
+      label: Watchlist
+    - id: D
+      label: Data connector
+  tags:
+  - sc200
+  - microsoft-sentinel
+  - drop-down
+- uid: E146827C-8F89-4E7D-910D-B35B9E893FBC
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Investigation graph: A contextual artifact such as a suspicious IP, domain, or hash. {{S1}}
+
+    - Log Analytics workspace: An Azure resource that stores and queries logs. {{S2}}
+
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+    - Log Analytics workspace: An Azure resource that stores and queries logs.
+
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+
+    It collects security signals, supports investigation, and can automate response workflows.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - microsoft-sentinel
+  - yes-no
+- uid: D113EFCD-8071-4E83-AA53-57C5C93593D3
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A cloud-native SIEM and SOAR platform. {{M1}}
+
+    - Proactively searching for suspicious behavior not yet confirmed by alerts. {{M2}}
+
+    - A detection corresponding to genuine malicious activity. {{M3}}
+  answer: >-
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+    - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
+
+    - True positive: A detection corresponding to genuine malicious activity.
+
+
+    It collects security signals, supports investigation, and can automate response workflows.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: True positive
+    - id: B
+      label: Log Analytics workspace
+    - id: C
+      label: Microsoft Sentinel
+    - id: D
+      label: Threat hunting
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: True positive
+    - id: B
+      label: Log Analytics workspace
+    - id: C
+      label: Microsoft Sentinel
+    - id: D
+      label: Threat hunting
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: True positive
+    - id: B
+      label: Log Analytics workspace
+    - id: C
+      label: Microsoft Sentinel
+    - id: D
+      label: Threat hunting
+  tags:
+  - sc200
+  - microsoft-sentinel
+  - matching
+- uid: CEEC9902-8CB9-4E58-A4CA-B7A11789881C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A unified extended detection and response solution."
+
+
+    **Proposed solution:** Use Analytics rule.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Microsoft Defender XDR.
+
+
+    It correlates signals across endpoints, identities, email, and applications.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - microsoft-defender-xdr
+  - solution-evaluation
+- uid: E8D30BE0-8B2F-4483-A310-C75BEC1C655D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Defender XDR?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender XDR: A unified extended detection and response solution.
+
+
+    It correlates signals across endpoints, identities, email, and applications.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ detection, investigation, and response.
+    - id: B
+      label: A unified extended detection and response solution.
+    - id: C
+      label: A retrospective examination of detection and response performance.
+    - id: D
+      label: Coordinating security tools and response steps in a workflow.
+  tags:
+  - sc200
+  - microsoft-defender-xdr
+  - single-choice
+- uid: 5A239458-915E-4D5B-A662-292340C01E3B
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A unified extended detection and response solution.
+  answer: >-
+    Microsoft Defender XDR
+
+
+    It correlates signals across endpoints, identities, email, and applications.
+  elements: []
+  tags:
+  - sc200
+  - microsoft-defender-xdr
+  - fill-in-the-blank
+- uid: 82C19FB1-1B36-438F-A334-F3CC3B6D5A2C
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Defender XDR is and when you would use it.
+  answer: >-
+    A unified extended detection and response solution.
+
+
+    It correlates signals across endpoints, identities, email, and applications.
+  elements: []
+  tags:
+  - sc200
+  - microsoft-defender-xdr
+  - open-question
+- uid: BB0AF6B4-800C-456F-A8E2-7598BA7752A2
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A unified extended detection and response solution."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender XDR: A unified extended detection and response solution.
+
+
+    It correlates signals across endpoints, identities, email, and applications.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Analytics rule
+    - id: B
+      label: True positive
+    - id: C
+      label: Microsoft Defender XDR
+    - id: D
+      label: Microsoft Defender for Endpoint
+  tags:
+  - sc200
+  - microsoft-defender-xdr
+  - single-choice
+- uid: 4F981D74-B341-4675-B6B0-43345EAC45AE
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
+
+    - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
+
+
+    It provides device alerts, attack-surface reduction capabilities, and response actions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'KQL join operator: An Azure resource that stores and queries logs.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Endpoint: Proactive querying of security telemetry across available data.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Endpoint: ______ detection, investigation, and response.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.'
+    expected: true
+  tags:
+  - sc200
+  - microsoft-defender-for-endpoint
+  - multiple-choice
+- uid: 6A930607-738F-4298-9CD2-504044C3AA36
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ detection, investigation, and response."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
+
+
+    It provides device alerts, attack-surface reduction capabilities, and response actions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Defender XDR
+    - id: B
+      label: Microsoft Defender for Endpoint
+    - id: C
+      label: Microsoft Defender for Identity
+    - id: D
+      label: Live response
+  tags:
+  - sc200
+  - microsoft-defender-for-endpoint
+  - drop-down
+- uid: 4F041946-9A07-4589-9F06-A4C014B16DAE
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Defender for Endpoint: Granting only permissions necessary for security duties. {{S1}}
+
+    - Retention policy: A rule controlling how long log data remains available. {{S2}}
+
+    - Incident: Granting only permissions necessary for security duties. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
+
+    - Retention policy: A rule controlling how long log data remains available.
+
+    - Incident: A grouping of related security alerts or evidence.
+
+
+    It provides device alerts, attack-surface reduction capabilities, and response actions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - microsoft-defender-for-endpoint
+  - yes-no
+- uid: ADF9E783-2DDB-4F4C-A3EB-29311F909826
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An automation workflow commonly implemented with Azure Logic Apps. {{M1}}
+
+    - Evaluating alerts for validity, scope, and urgency. {{M2}}
+
+    - ______ detection, investigation, and response. {{M3}}
+  answer: >-
+    - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+    - Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
+
+
+    It provides device alerts, attack-surface reduction capabilities, and response actions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Defender for Endpoint
+    - id: B
+      label: Incident triage
+    - id: C
+      label: Playbook
+    - id: D
+      label: Advanced hunting
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Defender for Endpoint
+    - id: B
+      label: Incident triage
+    - id: C
+      label: Playbook
+    - id: D
+      label: Advanced hunting
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Microsoft Defender for Endpoint
+    - id: B
+      label: Incident triage
+    - id: C
+      label: Playbook
+    - id: D
+      label: Advanced hunting
+  tags:
+  - sc200
+  - microsoft-defender-for-endpoint
+  - matching
+- uid: 9E56BD64-961F-47CD-9DCD-DA04FBEBA1C7
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "______ detection, investigation, and response."
+
+
+    **Proposed solution:** Use Microsoft Defender for Endpoint.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
+
+
+    It provides device alerts, attack-surface reduction capabilities, and response actions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - microsoft-defender-for-endpoint
+  - solution-evaluation
+- uid: D4FC09C5-88E0-421F-AD46-ED2F2366EA02
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Defender for Office 365?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+
+    It detects malicious messages, links, and attachments within supported Microsoft 365 workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ detection, investigation, and response.
+    - id: B
+      label: An interactive security data visualization.
+    - id: C
+      label: A visual view of relationships among incidents and entities.
+    - id: D
+      label: Protection and investigation for email and collaboration threats.
+  tags:
+  - sc200
+  - microsoft-defender-for-office-365
+  - single-choice
+- uid: AA229EF8-44D6-43DC-A04F-0C45FA5E44F9
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Protection and investigation for email and collaboration threats.
+  answer: >-
+    Microsoft Defender for Office 365
+
+
+    It detects malicious messages, links, and attachments within supported Microsoft 365 workloads.
+  elements: []
+  tags:
+  - sc200
+  - microsoft-defender-for-office-365
+  - fill-in-the-blank
+- uid: 37BAD5E1-CD7A-4BCB-B421-E38308CF7571
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Defender for Office 365 is and when you would use it.
+  answer: >-
+    Protection and investigation for email and collaboration threats.
+
+
+    It detects malicious messages, links, and attachments within supported Microsoft 365 workloads.
+  elements: []
+  tags:
+  - sc200
+  - microsoft-defender-for-office-365
+  - open-question
+- uid: 77748166-862A-4C3F-90AC-92BA9873DF3F
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Protection and investigation for email and collaboration threats."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+
+    It detects malicious messages, links, and attachments within supported Microsoft 365 workloads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Defender XDR
+    - id: B
+      label: Watchlist
+    - id: C
+      label: Microsoft Defender for Office 365
+    - id: D
+      label: Workbook
+  tags:
+  - sc200
+  - microsoft-defender-for-office-365
+  - single-choice
+- uid: DB723477-3EE8-4095-80C9-2A780B43F3E0
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+    - KQL join operator: Combines related records from separate tables.
+
+
+    It detects malicious messages, links, and attachments within supported Microsoft 365 workloads.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Threat intelligence indicator: Endpoint rules restricting common risky behaviors.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Office 365: Aggregates rows into counts or statistics.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'KQL join operator: Combines related records from separate tables.'
+    expected: true
+  tags:
+  - sc200
+  - microsoft-defender-for-office-365
+  - multiple-choice
+- uid: 2D6CA8E6-BF97-4B6E-80CA-E58B418E30E3
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Identity-focused threat detection using identity signals."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender for Identity: Identity-focused threat detection using identity signals.
+
+
+    It helps detect suspicious on-premises identity activities and lateral movement.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Workbook
+    - id: B
+      label: Hunting query
+    - id: C
+      label: Microsoft Defender for Endpoint
+    - id: D
+      label: Microsoft Defender for Identity
+  tags:
+  - sc200
+  - microsoft-defender-for-identity
+  - drop-down
+- uid: 18B18A96-A0D9-4491-A1B5-0C3D9DCCB448
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S1}}
+
+    - Microsoft Defender for Identity: Identity-focused threat detection using identity signals. {{S2}}
+
+    - Watchlist: A contextual artifact such as a suspicious IP, domain, or hash. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+    - Microsoft Defender for Identity: Identity-focused threat detection using identity signals.
+
+    - Watchlist: Reference data used to enrich Sentinel analysis.
+
+
+    It helps detect suspicious on-premises identity activities and lateral movement.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - microsoft-defender-for-identity
+  - yes-no
+- uid: 04D1B136-CC64-47C6-9A3E-D8DCDED6B08A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Identity-focused threat detection using identity signals. {{M1}}
+
+    - Linking alert results to users, hosts, IP addresses, or other entities. {{M2}}
+
+    - Filters rows based on conditions. {{M3}}
+  answer: >-
+    - Microsoft Defender for Identity: Identity-focused threat detection using identity signals.
+
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+    - KQL where operator: Filters rows based on conditions.
+
+
+    It helps detect suspicious on-premises identity activities and lateral movement.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Microsoft Defender for Identity
+    - id: B
+      label: Entity mapping
+    - id: C
+      label: KQL where operator
+    - id: D
+      label: Advanced hunting
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Defender for Identity
+    - id: B
+      label: Entity mapping
+    - id: C
+      label: KQL where operator
+    - id: D
+      label: Advanced hunting
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Defender for Identity
+    - id: B
+      label: Entity mapping
+    - id: C
+      label: KQL where operator
+    - id: D
+      label: Advanced hunting
+  tags:
+  - sc200
+  - microsoft-defender-for-identity
+  - matching
+- uid: 70778DD4-0456-4553-9F55-168BA2DDD910
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Identity-focused threat detection using identity signals."
+
+
+    **Proposed solution:** Use Microsoft Defender for Cloud Apps.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Microsoft Defender for Identity.
+
+
+    It helps detect suspicious on-premises identity activities and lateral movement.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - microsoft-defender-for-identity
+  - solution-evaluation
+- uid: FCE24BE2-6B1C-42F8-98C5-C1B4B4D74AA6
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Defender for Identity?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender for Identity: Identity-focused threat detection using identity signals.
+
+
+    It helps detect suspicious on-premises identity activities and lateral movement.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A detection rule that generates alerts or incidents.
+    - id: B
+      label: Identity-focused threat detection using identity signals.
+    - id: C
+      label: Visibility, governance, and threat detection for cloud app usage.
+    - id: D
+      label: A unified extended detection and response solution.
+  tags:
+  - sc200
+  - microsoft-defender-for-identity
+  - single-choice
+- uid: F1DA348F-BDEA-41C1-AB90-6658FB9F6E43
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Visibility, governance, and threat detection for cloud app usage.
+  answer: >-
+    Microsoft Defender for Cloud Apps
+
+
+    It can assess application risk and investigate suspicious cloud activity.
+  elements: []
+  tags:
+  - sc200
+  - microsoft-defender-for-cloud-apps
+  - fill-in-the-blank
+- uid: 1406EA82-2BBE-4A24-BECD-BFF1D8565C53
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Defender for Cloud Apps is and when you would use it.
+  answer: >-
+    Visibility, governance, and threat detection for cloud app usage.
+
+
+    It can assess application risk and investigate suspicious cloud activity.
+  elements: []
+  tags:
+  - sc200
+  - microsoft-defender-for-cloud-apps
+  - open-question
+- uid: 077CFF20-E4B2-4D82-A90C-B19E26410E86
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Visibility, governance, and threat detection for cloud app usage."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
+
+
+    It can assess application risk and investigate suspicious cloud activity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Defender XDR
+    - id: B
+      label: Microsoft Defender for Identity
+    - id: C
+      label: Microsoft Defender for Endpoint
+    - id: D
+      label: Microsoft Defender for Cloud Apps
+  tags:
+  - sc200
+  - microsoft-defender-for-cloud-apps
+  - single-choice
+- uid: 54AEB259-CDB0-4639-84D9-8FC78284BD47
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+
+    It can assess application risk and investigate suspicious cloud activity.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Cloud Apps: ______ built from a defined hunting query or logic.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Entity mapping: Proactive querying of security telemetry across available data.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.'
+    expected: true
+  tags:
+  - sc200
+  - microsoft-defender-for-cloud-apps
+  - multiple-choice
+- uid: 99B8C69F-A31D-4E20-8C3C-2A49F70212C2
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Visibility, governance, and threat detection for cloud app usage."
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
+
+
+    It can assess application risk and investigate suspicious cloud activity.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Defender for Endpoint
+    - id: B
+      label: Microsoft Defender XDR
+    - id: C
+      label: Microsoft Defender for Cloud Apps
+    - id: D
+      label: Analytics rule
+  tags:
+  - sc200
+  - microsoft-defender-for-cloud-apps
+  - drop-down
+- uid: 9DA77D6F-8554-4594-A670-E55B10C6DCB6
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - KQL join operator: Combines related records from separate tables. {{S1}}
+
+    - Log Analytics workspace: An integration that ingests data from a source into Sentinel. {{S2}}
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - KQL join operator: Combines related records from separate tables.
+
+    - Log Analytics workspace: An Azure resource that stores and queries logs.
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+
+    Sentinel commonly uses a Log Analytics workspace as its data foundation.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - log-analytics-workspace
+  - yes-no
+- uid: 1FCEC76D-4699-4533-9033-DFE9C1F9408E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An Azure resource that stores and queries logs. {{M1}}
+
+    - Combines related records from separate tables. {{M2}}
+
+    - Granting permissions through assigned roles. {{M3}}
+  answer: >-
+    - Log Analytics workspace: An Azure resource that stores and queries logs.
+
+    - KQL join operator: Combines related records from separate tables.
+
+    - Role-based access control (RBAC): Granting permissions through assigned roles.
+
+
+    Sentinel commonly uses a Log Analytics workspace as its data foundation.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: KQL join operator
+    - id: B
+      label: Playbook
+    - id: C
+      label: Role-based access control (RBAC)
+    - id: D
+      label: Log Analytics workspace
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: KQL join operator
+    - id: B
+      label: Playbook
+    - id: C
+      label: Role-based access control (RBAC)
+    - id: D
+      label: Log Analytics workspace
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: KQL join operator
+    - id: B
+      label: Playbook
+    - id: C
+      label: Role-based access control (RBAC)
+    - id: D
+      label: Log Analytics workspace
+  tags:
+  - sc200
+  - log-analytics-workspace
+  - matching
+- uid: EE061E5B-3C8C-4B84-A81A-D885A844D773
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An Azure resource that stores and queries logs."
+
+
+    **Proposed solution:** Use Log Analytics workspace.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Log Analytics workspace: An Azure resource that stores and queries logs.
+
+
+    Sentinel commonly uses a Log Analytics workspace as its data foundation.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - log-analytics-workspace
+  - solution-evaluation
+- uid: F524B066-D440-4D73-B069-2615505DED4E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Log Analytics workspace?
+
+
+    {{CHOICE}}
+  answer: >-
+    Log Analytics workspace: An Azure resource that stores and queries logs.
+
+
+    Sentinel commonly uses a Log Analytics workspace as its data foundation.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A rule controlling how long log data remains available.
+    - id: B
+      label: ______ that runs a query on a schedule.
+    - id: C
+      label: An Azure resource that stores and queries logs.
+    - id: D
+      label: An interactive security data visualization.
+  tags:
+  - sc200
+  - log-analytics-workspace
+  - single-choice
+- uid: CF986660-5380-4D5A-8AF3-D90DD13D437F
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An Azure resource that stores and queries logs.
+  answer: >-
+    Log Analytics workspace
+
+
+    Sentinel commonly uses a Log Analytics workspace as its data foundation.
+  elements: []
+  tags:
+  - sc200
+  - log-analytics-workspace
+  - fill-in-the-blank
+- uid: 9DA91DA2-F9D3-419B-A06E-8A2C5B1073EC
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Kusto Query Language (KQL) is and when you would use it.
+  answer: >-
+    The query language used to analyze many Microsoft security logs.
+
+
+    KQL filters, joins, summarizes, and correlates event data.
+  elements: []
+  tags:
+  - sc200
+  - kusto-query-language-kql
+  - open-question
+- uid: 8BD98DAE-D24C-4724-9D3B-EA483BA5DC6E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The query language used to analyze many Microsoft security logs."
+
+
+    {{CHOICE}}
+  answer: >-
+    Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
+
+
+    KQL filters, joins, summarizes, and correlates event data.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: KQL where operator
+    - id: B
+      label: Log Analytics workspace
+    - id: C
+      label: Kusto Query Language (KQL)
+    - id: D
+      label: Hunting query
+  tags:
+  - sc200
+  - kusto-query-language-kql
+  - single-choice
+- uid: C04ABEA5-5990-44A4-8A0A-272E33B081E3
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
+
+    - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
+
+
+    KQL filters, joins, summarizes, and correlates event data.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Security orchestration: Disconnecting a compromised device from most network traffic.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Kusto Query Language (KQL): Reference data used to enrich Sentinel analysis.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.'
+    expected: true
+  tags:
+  - sc200
+  - kusto-query-language-kql
+  - multiple-choice
+- uid: 1F408AD3-085F-46E0-ADA2-FE2F29E3565B
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The query language used to analyze many Microsoft security logs."
+
+
+    {{CHOICE}}
+  answer: >-
+    Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
+
+
+    KQL filters, joins, summarizes, and correlates event data.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: KQL summarize operator
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Scheduled analytics rule
+    - id: D
+      label: Kusto Query Language (KQL)
+  tags:
+  - sc200
+  - kusto-query-language-kql
+  - drop-down
+- uid: 732ACF45-E531-49D6-9BD9-11B49CA5E572
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts. {{S1}}
+
+    - Kusto Query Language (KQL): A visual view of relationships among incidents and entities. {{S2}}
+
+    - True positive: A visual view of relationships among incidents and entities. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
+
+    - Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
+
+    - True positive: A detection corresponding to genuine malicious activity.
+
+
+    KQL filters, joins, summarizes, and correlates event data.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - kusto-query-language-kql
+  - yes-no
+- uid: BCBB01ED-5D02-4282-BD51-82B39351DE6C
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A knowledge base of adversary tactics and techniques. {{M1}}
+
+    - Filters rows based on conditions. {{M2}}
+
+    - ______ that runs a query on a schedule. {{M3}}
+  answer: >-
+    - MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
+
+    - KQL where operator: Filters rows based on conditions.
+
+    - Scheduled analytics rule: A rule that runs a query on a schedule.
+
+
+    Filtering early can improve clarity and reduce unnecessary processing.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: KQL where operator
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Microsoft Defender for Office 365
+    - id: D
+      label: MITRE ATT&CK
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: KQL where operator
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Microsoft Defender for Office 365
+    - id: D
+      label: MITRE ATT&CK
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: KQL where operator
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Microsoft Defender for Office 365
+    - id: D
+      label: MITRE ATT&CK
+  tags:
+  - sc200
+  - kql-where-operator
+  - matching
+- uid: 9F465830-1ABC-4149-B9DE-C5DEAB4CEC8F
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Filters rows based on conditions."
+
+
+    **Proposed solution:** Use KQL where operator.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. KQL where operator: Filters rows based on conditions.
+
+
+    Filtering early can improve clarity and reduce unnecessary processing.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - kql-where-operator
+  - solution-evaluation
+- uid: 1A430E87-61ED-4549-B765-4EB4EBA703DD
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes KQL where operator?
+
+
+    {{CHOICE}}
+  answer: >-
+    KQL where operator: Filters rows based on conditions.
+
+
+    Filtering early can improve clarity and reduce unnecessary processing.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Aggregates rows into counts or statistics.
+    - id: B
+      label: Filters rows based on conditions.
+    - id: C
+      label: The query language used to analyze many Microsoft security logs.
+    - id: D
+      label: A grouping of related security alerts or evidence.
+  tags:
+  - sc200
+  - kql-where-operator
+  - single-choice
+- uid: 89D5EC7E-1897-4019-8E37-B12335997639
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Filters rows based on conditions.
+  answer: >-
+    KQL where operator
+
+
+    Filtering early can improve clarity and reduce unnecessary processing.
+  elements: []
+  tags:
+  - sc200
+  - kql-where-operator
+  - fill-in-the-blank
+- uid: 3698A03B-EBDB-40F1-B771-E4E81B9CF3DA
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what KQL where operator is and when you would use it.
+  answer: >-
+    Filters rows based on conditions.
+
+
+    Filtering early can improve clarity and reduce unnecessary processing.
+  elements: []
+  tags:
+  - sc200
+  - kql-where-operator
+  - open-question
+- uid: 18B31803-FF27-40DF-85E2-B4814E6065D8
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Aggregates rows into counts or statistics."
+
+
+    {{CHOICE}}
+  answer: >-
+    KQL summarize operator: Aggregates rows into counts or statistics.
+
+
+    Summarize supports grouping and identifying spikes and patterns.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Kusto Query Language (KQL)
+    - id: B
+      label: KQL summarize operator
+    - id: C
+      label: KQL where operator
+    - id: D
+      label: Watchlist
+  tags:
+  - sc200
+  - kql-summarize-operator
+  - single-choice
+- uid: 239C0F01-14C6-4F31-A27E-26FEEA3DD284
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - KQL summarize operator: Aggregates rows into counts or statistics.
+
+    - Retention policy: A rule controlling how long log data remains available.
+
+
+    Summarize supports grouping and identifying spikes and patterns.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'KQL summarize operator: A detection corresponding to genuine malicious activity.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'KQL summarize operator: Aggregates rows into counts or statistics.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Analytics rule: A knowledge base of adversary tactics and techniques.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Retention policy: A rule controlling how long log data remains available.'
+    expected: true
+  tags:
+  - sc200
+  - kql-summarize-operator
+  - multiple-choice
+- uid: BD0D79A6-4153-426C-8C70-1D1458EBAD8C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Aggregates rows into counts or statistics."
+
+
+    {{CHOICE}}
+  answer: >-
+    KQL summarize operator: Aggregates rows into counts or statistics.
+
+
+    Summarize supports grouping and identifying spikes and patterns.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: KQL join operator
+    - id: B
+      label: Kusto Query Language (KQL)
+    - id: C
+      label: Microsoft Defender for Endpoint
+    - id: D
+      label: KQL summarize operator
+  tags:
+  - sc200
+  - kql-summarize-operator
+  - drop-down
+- uid: FCE8B659-6406-4720-A6A6-0643BE62F24D
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - MITRE ATT&CK: A retrospective examination of detection and response performance. {{S1}}
+
+    - KQL summarize operator: Aggregates rows into counts or statistics. {{S2}}
+
+    - Microsoft Defender XDR: Protection and investigation for email and collaboration threats. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
+
+    - KQL summarize operator: Aggregates rows into counts or statistics.
+
+    - Microsoft Defender XDR: A unified extended detection and response solution.
+
+
+    Summarize supports grouping and identifying spikes and patterns.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - kql-summarize-operator
+  - yes-no
+- uid: 203CFF39-FF7B-484C-83DF-5B1062612AE2
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Disconnecting a compromised device from most network traffic. {{M1}}
+
+    - A detection rule that generates alerts or incidents. {{M2}}
+
+    - Aggregates rows into counts or statistics. {{M3}}
+  answer: >-
+    - Endpoint isolation: Disconnecting a compromised device from most network traffic.
+
+    - Analytics rule: A detection rule that generates alerts or incidents.
+
+    - KQL summarize operator: Aggregates rows into counts or statistics.
+
+
+    Summarize supports grouping and identifying spikes and patterns.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: KQL summarize operator
+    - id: B
+      label: Custom detection
+    - id: C
+      label: Analytics rule
+    - id: D
+      label: Endpoint isolation
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: KQL summarize operator
+    - id: B
+      label: Custom detection
+    - id: C
+      label: Analytics rule
+    - id: D
+      label: Endpoint isolation
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: KQL summarize operator
+    - id: B
+      label: Custom detection
+    - id: C
+      label: Analytics rule
+    - id: D
+      label: Endpoint isolation
+  tags:
+  - sc200
+  - kql-summarize-operator
+  - matching
+- uid: A0BE5B9D-2421-4878-BE51-B2EA045A78EB
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Combines related records from separate tables."
+
+
+    **Proposed solution:** Use KQL join operator.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. KQL join operator: Combines related records from separate tables.
+
+
+    Joining security events can reveal linked activities across sources.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - kql-join-operator
+  - solution-evaluation
+- uid: B91D47A1-1859-4974-A771-DF7F2AA5357B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes KQL join operator?
+
+
+    {{CHOICE}}
+  answer: >-
+    KQL join operator: Combines related records from separate tables.
+
+
+    Joining security events can reveal linked activities across sources.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Aggregates rows into counts or statistics.
+    - id: B
+      label: Filters rows based on conditions.
+    - id: C
+      label: Combines related records from separate tables.
+    - id: D
+      label: ______ detection, investigation, and response.
+  tags:
+  - sc200
+  - kql-join-operator
+  - single-choice
+- uid: 6BE7D655-B864-49F5-9721-C80FCAB2A305
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Combines related records from separate tables.
+  answer: >-
+    KQL join operator
+
+
+    Joining security events can reveal linked activities across sources.
+  elements: []
+  tags:
+  - sc200
+  - kql-join-operator
+  - fill-in-the-blank
+- uid: 0BD5E6A6-0330-4248-A40D-6178A239BADD
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what KQL join operator is and when you would use it.
+  answer: >-
+    Combines related records from separate tables.
+
+
+    Joining security events can reveal linked activities across sources.
+  elements: []
+  tags:
+  - sc200
+  - kql-join-operator
+  - open-question
+- uid: 4C750B30-419F-4E01-A880-0F26F5201A47
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Combines related records from separate tables."
+
+
+    {{CHOICE}}
+  answer: >-
+    KQL join operator: Combines related records from separate tables.
+
+
+    Joining security events can reveal linked activities across sources.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Workbook
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Microsoft Defender for Endpoint
+    - id: D
+      label: KQL join operator
+  tags:
+  - sc200
+  - kql-join-operator
+  - single-choice
+- uid: DDA10283-E137-4DE6-B526-4C89F91817D1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Analytics rule: A detection rule that generates alerts or incidents.
+
+    - Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.
+
+
+    Rules turn defined suspicious patterns into actionable security signals.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Analytics rule: A detection rule that generates alerts or incidents.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Alert severity: A cloud-native SIEM and SOAR platform.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Analytics rule: Linking alert results to users, hosts, IP addresses, or other entities.'
+    expected: false
+  tags:
+  - sc200
+  - analytics-rule
+  - multiple-choice
+- uid: F81822A2-661E-4493-B1FF-2E00086CC84C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A detection rule that generates alerts or incidents."
+
+
+    {{CHOICE}}
+  answer: >-
+    Analytics rule: A detection rule that generates alerts or incidents.
+
+
+    Rules turn defined suspicious patterns into actionable security signals.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Incident
+    - id: B
+      label: Analytics rule
+    - id: C
+      label: Scheduled analytics rule
+    - id: D
+      label: Microsoft Defender for Identity
+  tags:
+  - sc200
+  - analytics-rule
+  - drop-down
+- uid: 1676BE15-9B03-45E7-ADB1-D7B790B9CEA2
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Analytics rule: Combines related records from separate tables. {{S1}}
+
+    - Investigation graph: A visual view of relationships among incidents and entities. {{S2}}
+
+    - Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Analytics rule: A detection rule that generates alerts or incidents.
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+    - Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.
+
+
+    Rules turn defined suspicious patterns into actionable security signals.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - analytics-rule
+  - yes-no
+- uid: C2FD11D2-9800-4757-9FA2-2965957BA801
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A detection rule that generates alerts or incidents. {{M1}}
+
+    - A classification of potential security impact. {{M2}}
+
+    - A retrospective examination of detection and response performance. {{M3}}
+  answer: >-
+    - Analytics rule: A detection rule that generates alerts or incidents.
+
+    - Alert severity: A classification of potential security impact.
+
+    - Post-incident review: A retrospective examination of detection and response performance.
+
+
+    Rules turn defined suspicious patterns into actionable security signals.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Analytics rule
+    - id: B
+      label: Post-incident review
+    - id: C
+      label: Hunting query
+    - id: D
+      label: Alert severity
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Analytics rule
+    - id: B
+      label: Post-incident review
+    - id: C
+      label: Hunting query
+    - id: D
+      label: Alert severity
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Analytics rule
+    - id: B
+      label: Post-incident review
+    - id: C
+      label: Hunting query
+    - id: D
+      label: Alert severity
+  tags:
+  - sc200
+  - analytics-rule
+  - matching
+- uid: 025C2BA2-18A8-44FA-B8AA-DC4A85E55E48
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A detection rule that generates alerts or incidents."
+
+
+    **Proposed solution:** Use Workbook.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Analytics rule.
+
+
+    Rules turn defined suspicious patterns into actionable security signals.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - analytics-rule
+  - solution-evaluation
+- uid: B0D6AC88-2F9D-4E35-B2B4-F731E0E6E2D2
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Scheduled analytics rule?
+
+
+    {{CHOICE}}
+  answer: >-
+    Scheduled analytics rule: A rule that runs a query on a schedule.
+
+
+    Scheduled detection is useful for recurring queries over recent events.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: The query language used to analyze many Microsoft security logs.
+    - id: B
+      label: A reusable query for investigating threat hypotheses.
+    - id: C
+      label: A detection rule that generates alerts or incidents.
+    - id: D
+      label: ______ that runs a query on a schedule.
+  tags:
+  - sc200
+  - scheduled-analytics-rule
+  - single-choice
+- uid: 99856589-A30E-42F2-A555-2411D309293E
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ that runs a query on a schedule.
+  answer: >-
+    Scheduled analytics rule
+
+
+    Scheduled detection is useful for recurring queries over recent events.
+  elements: []
+  tags:
+  - sc200
+  - scheduled-analytics-rule
+  - fill-in-the-blank
+- uid: 8D3AE958-5B65-402D-BA58-53470258DB42
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Scheduled analytics rule is and when you would use it.
+  answer: >-
+    A rule that runs a query on a schedule.
+
+
+    Scheduled detection is useful for recurring queries over recent events.
+  elements: []
+  tags:
+  - sc200
+  - scheduled-analytics-rule
+  - open-question
+- uid: F192FFD0-AC18-461E-B058-A561D10F1B8E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ that runs a query on a schedule."
+
+
+    {{CHOICE}}
+  answer: >-
+    Scheduled analytics rule: A rule that runs a query on a schedule.
+
+
+    Scheduled detection is useful for recurring queries over recent events.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Scheduled analytics rule
+    - id: B
+      label: Analytics rule
+    - id: C
+      label: Kusto Query Language (KQL)
+    - id: D
+      label: Hunting query
+  tags:
+  - sc200
+  - scheduled-analytics-rule
+  - single-choice
+- uid: B4C357DC-1C52-471D-BC2F-475D9912F10B
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Scheduled analytics rule: A rule that runs a query on a schedule.
+
+    - Incident: A grouping of related security alerts or evidence.
+
+
+    Scheduled detection is useful for recurring queries over recent events.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Scheduled analytics rule: Identity-focused threat detection using identity signals.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Scheduled analytics rule: ______ that runs a query on a schedule.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender XDR: Reference data used to enrich Sentinel analysis.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Incident: A grouping of related security alerts or evidence.'
+    expected: true
+  tags:
+  - sc200
+  - scheduled-analytics-rule
+  - multiple-choice
+- uid: 21A0DCB0-227A-464C-B652-DDE6FDF2ED87
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A detection rule designed for frequent evaluation."
+
+
+    {{CHOICE}}
+  answer: >-
+    Near-real-time analytics rule: A detection rule designed for frequent evaluation.
+
+
+    It reduces the delay between a matching event and alert generation.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Log Analytics workspace
+    - id: B
+      label: Analytics rule
+    - id: C
+      label: Workbook
+    - id: D
+      label: Near-real-time analytics rule
+  tags:
+  - sc200
+  - near-real-time-analytics-rule
+  - drop-down
+- uid: 0A784FB1-B493-4F02-B53C-AD880D56AEAA
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S1}}
+
+    - Near-real-time analytics rule: An automation workflow commonly implemented with Azure Logic Apps. {{S2}}
+
+    - Post-incident review: A retrospective examination of detection and response performance. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+    - Near-real-time analytics rule: A detection rule designed for frequent evaluation.
+
+    - Post-incident review: A retrospective examination of detection and response performance.
+
+
+    It reduces the delay between a matching event and alert generation.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - near-real-time-analytics-rule
+  - yes-no
+- uid: EBCA52F5-4284-4421-BAA0-FA88F052B8D6
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A detection rule designed for frequent evaluation. {{M1}}
+
+    - Filters rows based on conditions. {{M2}}
+
+    - Proactive querying of security telemetry across available data. {{M3}}
+  answer: >-
+    - Near-real-time analytics rule: A detection rule designed for frequent evaluation.
+
+    - KQL where operator: Filters rows based on conditions.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+
+    It reduces the delay between a matching event and alert generation.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Entity mapping
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Near-real-time analytics rule
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Entity mapping
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Near-real-time analytics rule
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Entity mapping
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Near-real-time analytics rule
+  tags:
+  - sc200
+  - near-real-time-analytics-rule
+  - matching
+- uid: 14487934-BECE-405E-AD48-B3E3CDB6A5F2
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A detection rule designed for frequent evaluation."
+
+
+    **Proposed solution:** Use Scheduled analytics rule.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Near-real-time analytics rule.
+
+
+    It reduces the delay between a matching event and alert generation.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - near-real-time-analytics-rule
+  - solution-evaluation
+- uid: E559840C-2A03-489D-8659-467FC009B10F
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Near-real-time analytics rule?
+
+
+    {{CHOICE}}
+  answer: >-
+    Near-real-time analytics rule: A detection rule designed for frequent evaluation.
+
+
+    It reduces the delay between a matching event and alert generation.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ that runs a query on a schedule.
+    - id: B
+      label: A detection rule that generates alerts or incidents.
+    - id: C
+      label: A detection rule designed for frequent evaluation.
+    - id: D
+      label: A retrospective examination of detection and response performance.
+  tags:
+  - sc200
+  - near-real-time-analytics-rule
+  - single-choice
+- uid: C315A279-C573-41AF-9B50-5D29E2C64B25
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A grouping of related security alerts or evidence.
+  answer: >-
+    Incident
+
+
+    Analysts triage incidents rather than treating every alert as unrelated.
+  elements: []
+  tags:
+  - sc200
+  - incident
+  - fill-in-the-blank
+- uid: B72EA610-9A4C-44BC-BD9E-E83DF39D16B5
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Incident is and when you would use it.
+  answer: >-
+    A grouping of related security alerts or evidence.
+
+
+    Analysts triage incidents rather than treating every alert as unrelated.
+  elements: []
+  tags:
+  - sc200
+  - incident
+  - open-question
+- uid: 8B0BBDE3-5052-49EB-BDAD-6EFAF062F27F
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A grouping of related security alerts or evidence."
+
+
+    {{CHOICE}}
+  answer: >-
+    Incident: A grouping of related security alerts or evidence.
+
+
+    Analysts triage incidents rather than treating every alert as unrelated.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Watchlist
+    - id: B
+      label: Post-incident review
+    - id: C
+      label: Automation rule
+    - id: D
+      label: Incident
+  tags:
+  - sc200
+  - incident
+  - single-choice
+- uid: CE30C373-74FF-421A-BAD9-899DFD8B59AC
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Incident: A grouping of related security alerts or evidence.
+
+    - Microsoft Defender XDR: A unified extended detection and response solution.
+
+
+    Analysts triage incidents rather than treating every alert as unrelated.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Incident: A grouping of related security alerts or evidence.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Playbook: Disconnecting a compromised device from most network traffic.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender XDR: A unified extended detection and response solution.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Incident: A knowledge base of adversary tactics and techniques.'
+    expected: false
+  tags:
+  - sc200
+  - incident
+  - multiple-choice
+- uid: 5475F5B3-D864-417A-9019-817DE9E77EF7
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A grouping of related security alerts or evidence."
+
+
+    {{CHOICE}}
+  answer: >-
+    Incident: A grouping of related security alerts or evidence.
+
+
+    Analysts triage incidents rather than treating every alert as unrelated.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: KQL join operator
+    - id: B
+      label: Incident
+    - id: C
+      label: Incident triage
+    - id: D
+      label: Analytics rule
+  tags:
+  - sc200
+  - incident
+  - drop-down
+- uid: 7C59909F-B6D9-4684-A769-41E83A3F5770
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Entity mapping: Protection and investigation for email and collaboration threats. {{S1}}
+
+    - Alert severity: Protection and investigation for email and collaboration threats. {{S2}}
+
+    - Microsoft Defender XDR: A unified extended detection and response solution. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+    - Alert severity: A classification of potential security impact.
+
+    - Microsoft Defender XDR: A unified extended detection and response solution.
+
+
+    Severity helps prioritize but must be assessed alongside context and confidence.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - alert-severity
+  - yes-no
+- uid: F8C75A8D-C615-474A-94D6-5D0C681A96ED
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Linking alert results to users, hosts, IP addresses, or other entities. {{M1}}
+
+    - Visibility, governance, and threat detection for cloud app usage. {{M2}}
+
+    - A classification of potential security impact. {{M3}}
+  answer: >-
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+    - Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
+
+    - Alert severity: A classification of potential security impact.
+
+
+    Severity helps prioritize but must be assessed alongside context and confidence.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Defender XDR
+    - id: B
+      label: Microsoft Defender for Cloud Apps
+    - id: C
+      label: Entity mapping
+    - id: D
+      label: Alert severity
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Defender XDR
+    - id: B
+      label: Microsoft Defender for Cloud Apps
+    - id: C
+      label: Entity mapping
+    - id: D
+      label: Alert severity
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Defender XDR
+    - id: B
+      label: Microsoft Defender for Cloud Apps
+    - id: C
+      label: Entity mapping
+    - id: D
+      label: Alert severity
+  tags:
+  - sc200
+  - alert-severity
+  - matching
+- uid: 3A3039D7-1457-431D-A649-8C3054FF4BF1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A classification of potential security impact."
+
+
+    **Proposed solution:** Use Alert severity.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Alert severity: A classification of potential security impact.
+
+
+    Severity helps prioritize but must be assessed alongside context and confidence.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - alert-severity
+  - solution-evaluation
+- uid: 756F56C4-A5FD-4027-AA83-39E434ECA5C4
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Alert severity?
+
+
+    {{CHOICE}}
+  answer: >-
+    Alert severity: A classification of potential security impact.
+
+
+    Severity helps prioritize but must be assessed alongside context and confidence.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ that runs a query on a schedule.
+    - id: B
+      label: An integration that ingests data from a source into Sentinel.
+    - id: C
+      label: A classification of potential security impact.
+    - id: D
+      label: An interactive security data visualization.
+  tags:
+  - sc200
+  - alert-severity
+  - single-choice
+- uid: 4AC44D41-9120-4A97-A659-EDB1539F842A
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A classification of potential security impact.
+  answer: >-
+    Alert severity
+
+
+    Severity helps prioritize but must be assessed alongside context and confidence.
+  elements: []
+  tags:
+  - sc200
+  - alert-severity
+  - fill-in-the-blank
+- uid: 3693737D-FF27-4ADF-9091-9A7506371782
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Entity mapping is and when you would use it.
+  answer: >-
+    Linking alert results to users, hosts, IP addresses, or other entities.
+
+
+    Mapped entities make investigation graphs and correlations more useful.
+  elements: []
+  tags:
+  - sc200
+  - entity-mapping
+  - open-question
+- uid: 79A5544C-CFD9-40BD-89CE-C534CDAFEAAF
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Linking alert results to users, hosts, IP addresses, or other entities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+
+    Mapped entities make investigation graphs and correlations more useful.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Scheduled analytics rule
+    - id: B
+      label: Microsoft Defender for Endpoint
+    - id: C
+      label: Entity mapping
+    - id: D
+      label: Investigation graph
+  tags:
+  - sc200
+  - entity-mapping
+  - single-choice
+- uid: AD19CF9C-5950-452D-B12A-0573C72D23A1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    Mapped entities make investigation graphs and correlations more useful.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Entity mapping: Visibility, governance, and threat detection for cloud app usage.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Incident triage: Evaluating alerts for validity, scope, and urgency.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Live response: Granting only permissions necessary for security duties.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.'
+    expected: true
+  tags:
+  - sc200
+  - entity-mapping
+  - multiple-choice
+- uid: C4108BFB-2C3B-4746-BF7F-110BC117D175
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Linking alert results to users, hosts, IP addresses, or other entities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+
+    Mapped entities make investigation graphs and correlations more useful.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Workbook
+    - id: B
+      label: Microsoft Defender for Endpoint
+    - id: C
+      label: Entity mapping
+    - id: D
+      label: Alert severity
+  tags:
+  - sc200
+  - entity-mapping
+  - drop-down
+- uid: DF845645-95B4-458D-9771-870F62825109
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities. {{S1}}
+
+    - Advanced hunting: An Azure resource that stores and queries logs. {{S2}}
+
+    - Attack surface reduction rules: Granting permissions through assigned roles. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+    - Attack surface reduction rules: Endpoint rules restricting common risky behaviors.
+
+
+    Mapped entities make investigation graphs and correlations more useful.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - entity-mapping
+  - yes-no
+- uid: 88A79B2D-9FB5-461E-90D3-E258BF454628
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Proactively searching for suspicious behavior not yet confirmed by alerts. {{M1}}
+
+    - Protection and investigation for email and collaboration threats. {{M2}}
+
+    - A detection rule designed for frequent evaluation. {{M3}}
+  answer: >-
+    - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+    - Near-real-time analytics rule: A detection rule designed for frequent evaluation.
+
+
+    Hunts use hypotheses and telemetry to uncover hidden activity.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Threat hunting
+    - id: B
+      label: Near-real-time analytics rule
+    - id: C
+      label: Microsoft Defender for Office 365
+    - id: D
+      label: Endpoint isolation
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Threat hunting
+    - id: B
+      label: Near-real-time analytics rule
+    - id: C
+      label: Microsoft Defender for Office 365
+    - id: D
+      label: Endpoint isolation
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Threat hunting
+    - id: B
+      label: Near-real-time analytics rule
+    - id: C
+      label: Microsoft Defender for Office 365
+    - id: D
+      label: Endpoint isolation
+  tags:
+  - sc200
+  - threat-hunting
+  - matching
+- uid: 42089FFA-6EC9-4DF9-8C1B-4765656F5841
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Proactively searching for suspicious behavior not yet confirmed by alerts."
+
+
+    **Proposed solution:** Use Incident.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Threat hunting.
+
+
+    Hunts use hypotheses and telemetry to uncover hidden activity.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - threat-hunting
+  - solution-evaluation
+- uid: FDA1B868-A876-4DD3-AA92-C6EBD03D38C7
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Threat hunting?
+
+
+    {{CHOICE}}
+  answer: >-
+    Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
+
+
+    Hunts use hypotheses and telemetry to uncover hidden activity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: A grouping of related security alerts or evidence.
+    - id: B
+      label: Identity-focused threat detection using identity signals.
+    - id: C
+      label: Proactive querying of security telemetry across available data.
+    - id: D
+      label: Proactively searching for suspicious behavior not yet confirmed by alerts.
+  tags:
+  - sc200
+  - threat-hunting
+  - single-choice
+- uid: C09E2667-44FA-481D-8303-EC4BE39D2AC8
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Proactively searching for suspicious behavior not yet confirmed by alerts.
+  answer: >-
+    Threat hunting
+
+
+    Hunts use hypotheses and telemetry to uncover hidden activity.
+  elements: []
+  tags:
+  - sc200
+  - threat-hunting
+  - fill-in-the-blank
+- uid: 7B1FB890-DBD7-4B1D-BA98-C0B419926505
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Threat hunting is and when you would use it.
+  answer: >-
+    Proactively searching for suspicious behavior not yet confirmed by alerts.
+
+
+    Hunts use hypotheses and telemetry to uncover hidden activity.
+  elements: []
+  tags:
+  - sc200
+  - threat-hunting
+  - open-question
+- uid: 26A34644-1503-4C76-B2D3-5F9ED891E691
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A reusable query for investigating threat hypotheses."
+
+
+    {{CHOICE}}
+  answer: >-
+    Hunting query: A reusable query for investigating threat hypotheses.
+
+
+    Analysts can adapt query logic and time scope to new evidence.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Hunting query
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Microsoft Defender for Identity
+    - id: D
+      label: Custom detection
+  tags:
+  - sc200
+  - hunting-query
+  - single-choice
+- uid: 168095B7-3EBF-41BD-84EC-055A2047D69F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Hunting query: A reusable query for investigating threat hypotheses.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    Analysts can adapt query logic and time scope to new evidence.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Hunting query: A reusable query for investigating threat hypotheses.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Incident triage: Evaluating alerts for validity, scope, and urgency.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Hunting query: A Sentinel rule for incident handling and orchestration.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data connector: Visibility, governance, and threat detection for cloud app usage.'
+    expected: false
+  tags:
+  - sc200
+  - hunting-query
+  - multiple-choice
+- uid: 11D54E30-7B93-4FC9-BC4A-FA2489018A86
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A reusable query for investigating threat hypotheses."
+
+
+    {{CHOICE}}
+  answer: >-
+    Hunting query: A reusable query for investigating threat hypotheses.
+
+
+    Analysts can adapt query logic and time scope to new evidence.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Hunting query
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Custom detection
+    - id: D
+      label: Advanced hunting
+  tags:
+  - sc200
+  - hunting-query
+  - drop-down
+- uid: AB644AD4-7148-4408-8903-905AE866E8B3
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Hunting query: Endpoint rules restricting common risky behaviors. {{S1}}
+
+    - Watchlist: Endpoint rules restricting common risky behaviors. {{S2}}
+
+    - Post-incident review: A retrospective examination of detection and response performance. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Hunting query: A reusable query for investigating threat hypotheses.
+
+    - Watchlist: Reference data used to enrich Sentinel analysis.
+
+    - Post-incident review: A retrospective examination of detection and response performance.
+
+
+    Analysts can adapt query logic and time scope to new evidence.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - hunting-query
+  - yes-no
+- uid: A97C08BE-1155-4292-BF3D-9BFBEC76DCA2
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A detection corresponding to genuine malicious activity. {{M1}}
+
+    - A classification of potential security impact. {{M2}}
+
+    - A reusable query for investigating threat hypotheses. {{M3}}
+  answer: >-
+    - True positive: A detection corresponding to genuine malicious activity.
+
+    - Alert severity: A classification of potential security impact.
+
+    - Hunting query: A reusable query for investigating threat hypotheses.
+
+
+    Analysts can adapt query logic and time scope to new evidence.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: True positive
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Alert severity
+    - id: D
+      label: Hunting query
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: True positive
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Alert severity
+    - id: D
+      label: Hunting query
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: True positive
+    - id: B
+      label: KQL where operator
+    - id: C
+      label: Alert severity
+    - id: D
+      label: Hunting query
+  tags:
+  - sc200
+  - hunting-query
+  - matching
+- uid: 589B477A-DC08-418E-9165-C940EE88E238
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Reference data used to enrich Sentinel analysis."
+
+
+    **Proposed solution:** Use Watchlist.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Watchlist: Reference data used to enrich Sentinel analysis.
+
+
+    Watchlists can hold monitored assets or business-sensitive identifiers.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - watchlist
+  - solution-evaluation
+- uid: DC8CD05B-8F53-4FF7-894F-35FB1E90B7CE
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Watchlist?
+
+
+    {{CHOICE}}
+  answer: >-
+    Watchlist: Reference data used to enrich Sentinel analysis.
+
+
+    Watchlists can hold monitored assets or business-sensitive identifiers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A cloud-native SIEM and SOAR platform.
+    - id: B
+      label: Reference data used to enrich Sentinel analysis.
+    - id: C
+      label: An integration that ingests data from a source into Sentinel.
+    - id: D
+      label: An interactive security data visualization.
+  tags:
+  - sc200
+  - watchlist
+  - single-choice
+- uid: 648F1ECD-CD48-415C-8FF4-D40A7F120764
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Reference data used to enrich Sentinel analysis.
+  answer: >-
+    Watchlist
+
+
+    Watchlists can hold monitored assets or business-sensitive identifiers.
+  elements: []
+  tags:
+  - sc200
+  - watchlist
+  - fill-in-the-blank
+- uid: 498077AE-83EB-4FE2-A87F-B121395C2912
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Watchlist is and when you would use it.
+  answer: >-
+    Reference data used to enrich Sentinel analysis.
+
+
+    Watchlists can hold monitored assets or business-sensitive identifiers.
+  elements: []
+  tags:
+  - sc200
+  - watchlist
+  - open-question
+- uid: 6A07DF1A-C4C4-4399-B836-EE2A81FC4B0D
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Reference data used to enrich Sentinel analysis."
+
+
+    {{CHOICE}}
+  answer: >-
+    Watchlist: Reference data used to enrich Sentinel analysis.
+
+
+    Watchlists can hold monitored assets or business-sensitive identifiers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Analytics rule
+    - id: B
+      label: Watchlist
+    - id: C
+      label: Data connector
+    - id: D
+      label: Automation rule
+  tags:
+  - sc200
+  - watchlist
+  - single-choice
+- uid: C05134FC-12CE-4B9E-8175-E589DB451A88
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Workbook: An interactive security data visualization.
+
+    - Live response: Remote investigation and remediation actions on supported endpoints.
+
+
+    Workbooks help communicate trends, key indicators, and investigations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Workbook: An interactive security data visualization.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Live response: Remote investigation and remediation actions on supported endpoints.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Workbook: Combines related records from separate tables.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Cloud Apps: Linking alert results to users, hosts, IP addresses, or other entities.'
+    expected: false
+  tags:
+  - sc200
+  - workbook
+  - multiple-choice
+- uid: 8198AC4F-7574-43BD-BBB5-2E50FAC9F616
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An interactive security data visualization."
+
+
+    {{CHOICE}}
+  answer: >-
+    Workbook: An interactive security data visualization.
+
+
+    Workbooks help communicate trends, key indicators, and investigations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Incident
+    - id: B
+      label: Workbook
+    - id: C
+      label: Analytics rule
+    - id: D
+      label: Watchlist
+  tags:
+  - sc200
+  - workbook
+  - drop-down
+- uid: ACCB7982-0054-45BC-A02E-C4AE5D0E2669
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Workbook: An interactive security data visualization. {{S1}}
+
+    - Near-real-time analytics rule: Remote investigation and remediation actions on supported endpoints. {{S2}}
+
+    - Investigation graph: A knowledge base of adversary tactics and techniques. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Workbook: An interactive security data visualization.
+
+    - Near-real-time analytics rule: A detection rule designed for frequent evaluation.
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+
+    Workbooks help communicate trends, key indicators, and investigations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - workbook
+  - yes-no
+- uid: E644CD29-543E-4C49-9095-3FADBAE7B58E
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Evaluating alerts for validity, scope, and urgency. {{M1}}
+
+    - An interactive security data visualization. {{M2}}
+
+    - Proactive querying of security telemetry across available data. {{M3}}
+  answer: >-
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+    - Workbook: An interactive security data visualization.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+
+    Workbooks help communicate trends, key indicators, and investigations.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Advanced hunting
+    - id: B
+      label: Workbook
+    - id: C
+      label: Incident triage
+    - id: D
+      label: Investigation graph
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Advanced hunting
+    - id: B
+      label: Workbook
+    - id: C
+      label: Incident triage
+    - id: D
+      label: Investigation graph
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Advanced hunting
+    - id: B
+      label: Workbook
+    - id: C
+      label: Incident triage
+    - id: D
+      label: Investigation graph
+  tags:
+  - sc200
+  - workbook
+  - matching
+- uid: 1E9E95C3-3D6B-4F47-AB80-A80764541AB6
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An interactive security data visualization."
+
+
+    **Proposed solution:** Use Workbook.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Workbook: An interactive security data visualization.
+
+
+    Workbooks help communicate trends, key indicators, and investigations.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - workbook
+  - solution-evaluation
+- uid: 290A067B-8C2A-46B8-A92C-F3EF5148FD2F
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Playbook?
+
+
+    {{CHOICE}}
+  answer: >-
+    Playbook: An automation workflow commonly implemented with Azure Logic Apps.
+
+
+    Sentinel playbooks can orchestrate approved incident-response actions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Coordinating security tools and response steps in a workflow.
+    - id: B
+      label: A grouping of related security alerts or evidence.
+    - id: C
+      label: An automation workflow commonly implemented with Azure Logic Apps.
+    - id: D
+      label: ______ detection, investigation, and response.
+  tags:
+  - sc200
+  - playbook
+  - single-choice
+- uid: F5D4474E-775B-467E-9247-B466C01BF228
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An automation workflow commonly implemented with Azure Logic Apps.
+  answer: >-
+    Playbook
+
+
+    Sentinel playbooks can orchestrate approved incident-response actions.
+  elements: []
+  tags:
+  - sc200
+  - playbook
+  - fill-in-the-blank
+- uid: 2BAEBDB3-864E-4E75-8CD9-E2837C4888BA
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Playbook is and when you would use it.
+  answer: >-
+    An automation workflow commonly implemented with Azure Logic Apps.
+
+
+    Sentinel playbooks can orchestrate approved incident-response actions.
+  elements: []
+  tags:
+  - sc200
+  - playbook
+  - open-question
+- uid: 2DCAD9B4-97FB-4F96-A4A8-7C3E0EB6AE09
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "An automation workflow commonly implemented with Azure Logic Apps."
+
+
+    {{CHOICE}}
+  answer: >-
+    Playbook: An automation workflow commonly implemented with Azure Logic Apps.
+
+
+    Sentinel playbooks can orchestrate approved incident-response actions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Security orchestration
+    - id: B
+      label: Playbook
+    - id: C
+      label: Custom detection
+    - id: D
+      label: Automation rule
+  tags:
+  - sc200
+  - playbook
+  - single-choice
+- uid: 90797A69-48C9-4BD6-87DE-B206A482A0F5
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
+
+    - Scheduled analytics rule: A rule that runs a query on a schedule.
+
+
+    Sentinel playbooks can orchestrate approved incident-response actions.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Scheduled analytics rule: ______ that runs a query on a schedule.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Playbook: An automation workflow commonly implemented with Azure Logic Apps.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Entity mapping: Filters rows based on conditions.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Playbook: Proactively searching for suspicious behavior not yet confirmed by alerts.'
+    expected: false
+  tags:
+  - sc200
+  - playbook
+  - multiple-choice
+- uid: 9933F064-432E-4D61-8FFF-268AB34F6F0C
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A Sentinel rule for incident handling and orchestration."
+
+
+    {{CHOICE}}
+  answer: >-
+    Automation rule: A Sentinel rule for incident handling and orchestration.
+
+
+    It can assign, tag, or trigger response workflows under set conditions.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Automation rule
+    - id: B
+      label: Microsoft Sentinel
+    - id: C
+      label: Workbook
+    - id: D
+      label: Security orchestration
+  tags:
+  - sc200
+  - automation-rule
+  - drop-down
+- uid: C78B69B3-F69B-4C68-A412-5D9613AAA26E
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Automation rule: A retrospective examination of detection and response performance. {{S1}}
+
+    - Microsoft Defender XDR: A unified extended detection and response solution. {{S2}}
+
+    - Live response: Remote investigation and remediation actions on supported endpoints. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Automation rule: A Sentinel rule for incident handling and orchestration.
+
+    - Microsoft Defender XDR: A unified extended detection and response solution.
+
+    - Live response: Remote investigation and remediation actions on supported endpoints.
+
+
+    It can assign, tag, or trigger response workflows under set conditions.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - automation-rule
+  - yes-no
+- uid: 666CDA2D-239E-47ED-8C8C-E3A1E2FC0023
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Disconnecting a compromised device from most network traffic. {{M1}}
+
+    - Remote investigation and remediation actions on supported endpoints. {{M2}}
+
+    - A Sentinel rule for incident handling and orchestration. {{M3}}
+  answer: >-
+    - Endpoint isolation: Disconnecting a compromised device from most network traffic.
+
+    - Live response: Remote investigation and remediation actions on supported endpoints.
+
+    - Automation rule: A Sentinel rule for incident handling and orchestration.
+
+
+    It can assign, tag, or trigger response workflows under set conditions.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Incident triage
+    - id: B
+      label: Automation rule
+    - id: C
+      label: Live response
+    - id: D
+      label: Endpoint isolation
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Incident triage
+    - id: B
+      label: Automation rule
+    - id: C
+      label: Live response
+    - id: D
+      label: Endpoint isolation
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Incident triage
+    - id: B
+      label: Automation rule
+    - id: C
+      label: Live response
+    - id: D
+      label: Endpoint isolation
+  tags:
+  - sc200
+  - automation-rule
+  - matching
+- uid: 1D4FAD8D-CAB7-407D-8486-45F6265539EB
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A Sentinel rule for incident handling and orchestration."
+
+
+    **Proposed solution:** Use Incident.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Automation rule.
+
+
+    It can assign, tag, or trigger response workflows under set conditions.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - automation-rule
+  - solution-evaluation
+- uid: 04437BBB-48C3-453A-8385-2D295074758C
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Automation rule?
+
+
+    {{CHOICE}}
+  answer: >-
+    Automation rule: A Sentinel rule for incident handling and orchestration.
+
+
+    It can assign, tag, or trigger response workflows under set conditions.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A grouping of related security alerts or evidence.
+    - id: B
+      label: An integration that ingests data from a source into Sentinel.
+    - id: C
+      label: A Sentinel rule for incident handling and orchestration.
+    - id: D
+      label: Coordinating security tools and response steps in a workflow.
+  tags:
+  - sc200
+  - automation-rule
+  - single-choice
+- uid: D3675BFA-BEDD-46F6-BBC4-0850341433F9
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A knowledge base of adversary tactics and techniques.
+  answer: >-
+    MITRE ATT&CK
+
+
+    Mapping detections to tactics and techniques helps expose coverage gaps.
+  elements: []
+  tags:
+  - sc200
+  - mitre-att-ck
+  - fill-in-the-blank
+- uid: 014378FA-F45F-49FE-9AFB-4B9BC4D3FFDF
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what MITRE ATT&CK is and when you would use it.
+  answer: >-
+    A knowledge base of adversary tactics and techniques.
+
+
+    Mapping detections to tactics and techniques helps expose coverage gaps.
+  elements: []
+  tags:
+  - sc200
+  - mitre-att-ck
+  - open-question
+- uid: C03C4DDC-6F0C-4265-A909-0C15BF5DB102
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A knowledge base of adversary tactics and techniques."
+
+
+    {{CHOICE}}
+  answer: >-
+    MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
+
+
+    Mapping detections to tactics and techniques helps expose coverage gaps.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Workbook
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: MITRE ATT&CK
+    - id: D
+      label: Incident
+  tags:
+  - sc200
+  - mitre-att-ck
+  - single-choice
+- uid: 3112DBBC-A4D6-4EB3-854C-98777D9908AF
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+
+    Mapping detections to tactics and techniques helps expose coverage gaps.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'MITRE ATT&CK: A contextual artifact such as a suspicious IP, domain, or hash.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Microsoft Defender for Office 365: A retrospective examination of detection and response performance.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Advanced hunting: Proactive querying of security telemetry across available data.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'MITRE ATT&CK: A knowledge base of adversary tactics and techniques.'
+    expected: true
+  tags:
+  - sc200
+  - mitre-att-ck
+  - multiple-choice
+- uid: 84B85F16-0EA0-4094-8858-2A1AA4685AA0
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A knowledge base of adversary tactics and techniques."
+
+
+    {{CHOICE}}
+  answer: >-
+    MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
+
+
+    Mapping detections to tactics and techniques helps expose coverage gaps.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Defender for Endpoint
+    - id: B
+      label: MITRE ATT&CK
+    - id: C
+      label: Alert severity
+    - id: D
+      label: Analytics rule
+  tags:
+  - sc200
+  - mitre-att-ck
+  - drop-down
+- uid: AA1EBE36-5B15-4F37-A4A2-AA9F0157A51F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Security orchestration: Linking alert results to users, hosts, IP addresses, or other entities. {{S1}}
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency. {{S2}}
+
+    - Advanced hunting: Proactive querying of security telemetry across available data. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Security orchestration: Coordinating security tools and response steps in a workflow.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+
+    Triage avoids treating a benign signal and a major compromise identically.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - incident-triage
+  - yes-no
+- uid: A3BF12D3-F18F-41C6-A19E-60FBD0E38887
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A unified extended detection and response solution. {{M1}}
+
+    - A cloud-native SIEM and SOAR platform. {{M2}}
+
+    - Evaluating alerts for validity, scope, and urgency. {{M3}}
+  answer: >-
+    - Microsoft Defender XDR: A unified extended detection and response solution.
+
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    Triage avoids treating a benign signal and a major compromise identically.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Sentinel
+    - id: B
+      label: Advanced hunting
+    - id: C
+      label: Microsoft Defender XDR
+    - id: D
+      label: Incident triage
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Microsoft Sentinel
+    - id: B
+      label: Advanced hunting
+    - id: C
+      label: Microsoft Defender XDR
+    - id: D
+      label: Incident triage
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Microsoft Sentinel
+    - id: B
+      label: Advanced hunting
+    - id: C
+      label: Microsoft Defender XDR
+    - id: D
+      label: Incident triage
+  tags:
+  - sc200
+  - incident-triage
+  - matching
+- uid: 6E2523DB-6056-45F9-A2A8-A4B11683723E
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Evaluating alerts for validity, scope, and urgency."
+
+
+    **Proposed solution:** Use Incident triage.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    Triage avoids treating a benign signal and a major compromise identically.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - incident-triage
+  - solution-evaluation
+- uid: 6BAF7D3C-1782-42B3-A643-290ACE191413
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Incident triage?
+
+
+    {{CHOICE}}
+  answer: >-
+    Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    Triage avoids treating a benign signal and a major compromise identically.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: A classification of potential security impact.
+    - id: B
+      label: An interactive security data visualization.
+    - id: C
+      label: Evaluating alerts for validity, scope, and urgency.
+    - id: D
+      label: A grouping of related security alerts or evidence.
+  tags:
+  - sc200
+  - incident-triage
+  - single-choice
+- uid: 8A532E61-57F7-4D3C-8314-337968074372
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Evaluating alerts for validity, scope, and urgency.
+  answer: >-
+    Incident triage
+
+
+    Triage avoids treating a benign signal and a major compromise identically.
+  elements: []
+  tags:
+  - sc200
+  - incident-triage
+  - fill-in-the-blank
+- uid: 0B0FA640-A01D-4A33-8336-E1AC0EE68817
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what False positive is and when you would use it.
+  answer: >-
+    A detection that incorrectly identifies benign activity as a threat.
+
+
+    Tuning rules and analyzing context can reduce needless investigations.
+  elements: []
+  tags:
+  - sc200
+  - false-positive
+  - open-question
+- uid: 5CD94388-0C39-475F-830E-16B7B6A63948
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A detection that incorrectly identifies benign activity as a threat."
+
+
+    {{CHOICE}}
+  answer: >-
+    False positive: A detection that incorrectly identifies benign activity as a threat.
+
+
+    Tuning rules and analyzing context can reduce needless investigations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: False positive
+    - id: B
+      label: Analytics rule
+    - id: C
+      label: Microsoft Defender for Identity
+    - id: D
+      label: Microsoft Defender for Cloud Apps
+  tags:
+  - sc200
+  - false-positive
+  - single-choice
+- uid: EDC4FD35-0373-4D86-9DBC-58E1460AE4CE
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - False positive: A detection that incorrectly identifies benign activity as a threat.
+
+    - Security orchestration: Coordinating security tools and response steps in a workflow.
+
+
+    Tuning rules and analyzing context can reduce needless investigations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'False positive: ______ that runs a query on a schedule.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'False positive: A detection that incorrectly identifies benign activity as a threat.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Least privilege: A knowledge base of adversary tactics and techniques.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Security orchestration: Coordinating security tools and response steps in a workflow.'
+    expected: true
+  tags:
+  - sc200
+  - false-positive
+  - multiple-choice
+- uid: 22763B9A-0162-45EF-B6C9-9B1548A4773D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A detection that incorrectly identifies benign activity as a threat."
+
+
+    {{CHOICE}}
+  answer: >-
+    False positive: A detection that incorrectly identifies benign activity as a threat.
+
+
+    Tuning rules and analyzing context can reduce needless investigations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: False positive
+    - id: B
+      label: Hunting query
+    - id: C
+      label: Microsoft Defender for Cloud Apps
+    - id: D
+      label: Microsoft Defender for Endpoint
+  tags:
+  - sc200
+  - false-positive
+  - drop-down
+- uid: B0720CB5-7050-41BC-812D-50F1A009E0EC
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - False positive: A detection that incorrectly identifies benign activity as a threat. {{S1}}
+
+    - Playbook: An Azure resource that stores and queries logs. {{S2}}
+
+    - Incident: A grouping of related security alerts or evidence. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - False positive: A detection that incorrectly identifies benign activity as a threat.
+
+    - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
+
+    - Incident: A grouping of related security alerts or evidence.
+
+
+    Tuning rules and analyzing context can reduce needless investigations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - false-positive
+  - yes-no
+- uid: E58D87F8-280F-4DE2-8CDA-B6F48B2FBFE3
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A cloud-native SIEM and SOAR platform. {{M1}}
+
+    - A detection corresponding to genuine malicious activity. {{M2}}
+
+    - An automation workflow commonly implemented with Azure Logic Apps. {{M3}}
+  answer: >-
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+    - True positive: A detection corresponding to genuine malicious activity.
+
+    - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
+
+
+    A confirmed true positive may justify containment and deeper scoping.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Playbook
+    - id: B
+      label: Entity mapping
+    - id: C
+      label: True positive
+    - id: D
+      label: Microsoft Sentinel
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Playbook
+    - id: B
+      label: Entity mapping
+    - id: C
+      label: True positive
+    - id: D
+      label: Microsoft Sentinel
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Playbook
+    - id: B
+      label: Entity mapping
+    - id: C
+      label: True positive
+    - id: D
+      label: Microsoft Sentinel
+  tags:
+  - sc200
+  - true-positive
+  - matching
+- uid: CBFEB377-5C6D-4590-BADC-E50D839473A0
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A detection corresponding to genuine malicious activity."
+
+
+    **Proposed solution:** Use True positive.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. True positive: A detection corresponding to genuine malicious activity.
+
+
+    A confirmed true positive may justify containment and deeper scoping.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - true-positive
+  - solution-evaluation
+- uid: A576EE0F-400F-4923-8302-E692DB445523
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes True positive?
+
+
+    {{CHOICE}}
+  answer: >-
+    True positive: A detection corresponding to genuine malicious activity.
+
+
+    A confirmed true positive may justify containment and deeper scoping.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ built from a defined hunting query or logic.
+    - id: B
+      label: A detection corresponding to genuine malicious activity.
+    - id: C
+      label: A detection that incorrectly identifies benign activity as a threat.
+    - id: D
+      label: An interactive security data visualization.
+  tags:
+  - sc200
+  - true-positive
+  - single-choice
+- uid: 0245A15C-A571-42DC-91AB-200C60D65342
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A detection corresponding to genuine malicious activity.
+  answer: >-
+    True positive
+
+
+    A confirmed true positive may justify containment and deeper scoping.
+  elements: []
+  tags:
+  - sc200
+  - true-positive
+  - fill-in-the-blank
+- uid: 966812C4-771E-4B8E-9A28-492CC7398098
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what True positive is and when you would use it.
+  answer: >-
+    A detection corresponding to genuine malicious activity.
+
+
+    A confirmed true positive may justify containment and deeper scoping.
+  elements: []
+  tags:
+  - sc200
+  - true-positive
+  - open-question
+- uid: 81EC37F8-0617-4418-9831-65C5A442A9D6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A visual view of relationships among incidents and entities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Investigation graph: A visual view of relationships among incidents and entities.
+
+
+    Connections can highlight affected devices, identities, and indicators.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Defender for Endpoint
+    - id: B
+      label: Investigation graph
+    - id: C
+      label: Live response
+    - id: D
+      label: Data connector
+  tags:
+  - sc200
+  - investigation-graph
+  - single-choice
+- uid: ED6AF27E-0024-4056-9121-9460E12AE7EC
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+    - Security orchestration: Coordinating security tools and response steps in a workflow.
+
+
+    Connections can highlight affected devices, identities, and indicators.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Investigation graph: The query language used to analyze many Microsoft security logs.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Security orchestration: Coordinating security tools and response steps in a workflow.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Role-based access control (RBAC): Granting only permissions necessary for security duties.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Investigation graph: A visual view of relationships among incidents and entities.'
+    expected: true
+  tags:
+  - sc200
+  - investigation-graph
+  - multiple-choice
+- uid: D538D8C8-A957-49C2-B1DB-EDE38F97BF40
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A visual view of relationships among incidents and entities."
+
+
+    {{CHOICE}}
+  answer: >-
+    Investigation graph: A visual view of relationships among incidents and entities.
+
+
+    Connections can highlight affected devices, identities, and indicators.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Live response
+    - id: B
+      label: Microsoft Defender for Office 365
+    - id: C
+      label: Investigation graph
+    - id: D
+      label: Entity mapping
+  tags:
+  - sc200
+  - investigation-graph
+  - drop-down
+- uid: C9DA8454-31E1-4C44-B344-1BC0A066DED9
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Investigation graph: A visual view of relationships among incidents and entities. {{S1}}
+
+    - Advanced hunting: Proactively searching for suspicious behavior not yet confirmed by alerts. {{S2}}
+
+    - KQL summarize operator: Aggregates rows into counts or statistics. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+    - KQL summarize operator: Aggregates rows into counts or statistics.
+
+
+    Connections can highlight affected devices, identities, and indicators.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - investigation-graph
+  - yes-no
+- uid: CA5ECA90-739D-40C1-91CE-514E20F2C354
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An automation workflow commonly implemented with Azure Logic Apps. {{M1}}
+
+    - An Azure resource that stores and queries logs. {{M2}}
+
+    - A visual view of relationships among incidents and entities. {{M3}}
+  answer: >-
+    - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
+
+    - Log Analytics workspace: An Azure resource that stores and queries logs.
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+
+    Connections can highlight affected devices, identities, and indicators.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Playbook
+    - id: B
+      label: Investigation graph
+    - id: C
+      label: MITRE ATT&CK
+    - id: D
+      label: Log Analytics workspace
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Playbook
+    - id: B
+      label: Investigation graph
+    - id: C
+      label: MITRE ATT&CK
+    - id: D
+      label: Log Analytics workspace
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Playbook
+    - id: B
+      label: Investigation graph
+    - id: C
+      label: MITRE ATT&CK
+    - id: D
+      label: Log Analytics workspace
+  tags:
+  - sc200
+  - investigation-graph
+  - matching
+- uid: 5631A45F-FAE4-4BBB-BC2D-3B2C41893989
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Disconnecting a compromised device from most network traffic."
+
+
+    **Proposed solution:** Use Endpoint isolation.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Endpoint isolation: Disconnecting a compromised device from most network traffic.
+
+
+    This containment action can limit spread while enabling investigation.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - endpoint-isolation
+  - solution-evaluation
+- uid: 5F7B6038-06FE-4308-A4FA-17248AC69666
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Endpoint isolation?
+
+
+    {{CHOICE}}
+  answer: >-
+    Endpoint isolation: Disconnecting a compromised device from most network traffic.
+
+
+    This containment action can limit spread while enabling investigation.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A grouping of related security alerts or evidence.
+    - id: B
+      label: Disconnecting a compromised device from most network traffic.
+    - id: C
+      label: ______ that runs a query on a schedule.
+    - id: D
+      label: A classification of potential security impact.
+  tags:
+  - sc200
+  - endpoint-isolation
+  - single-choice
+- uid: 832309FC-D428-4D14-9676-C63659AC0205
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Disconnecting a compromised device from most network traffic.
+  answer: >-
+    Endpoint isolation
+
+
+    This containment action can limit spread while enabling investigation.
+  elements: []
+  tags:
+  - sc200
+  - endpoint-isolation
+  - fill-in-the-blank
+- uid: 6D079AA0-515D-496A-A9B6-51F1E37F658F
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Endpoint isolation is and when you would use it.
+  answer: >-
+    Disconnecting a compromised device from most network traffic.
+
+
+    This containment action can limit spread while enabling investigation.
+  elements: []
+  tags:
+  - sc200
+  - endpoint-isolation
+  - open-question
+- uid: 6C0CEEBB-4BE3-494C-BFF9-55D28FDAD8BE
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Disconnecting a compromised device from most network traffic."
+
+
+    {{CHOICE}}
+  answer: >-
+    Endpoint isolation: Disconnecting a compromised device from most network traffic.
+
+
+    This containment action can limit spread while enabling investigation.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Endpoint isolation
+    - id: B
+      label: Workbook
+    - id: C
+      label: Microsoft Defender for Identity
+    - id: D
+      label: Microsoft Defender for Endpoint
+  tags:
+  - sc200
+  - endpoint-isolation
+  - single-choice
+- uid: 9C7F0A25-7581-4CD4-91B6-AD77A3216809
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Live response: Remote investigation and remediation actions on supported endpoints.
+
+    - Analytics rule: A detection rule that generates alerts or incidents.
+
+
+    It supports analyst-driven response subject to access controls.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Live response: Remote investigation and remediation actions on supported endpoints.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Live response: An Azure resource that stores and queries logs.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Analytics rule: A detection rule that generates alerts or incidents.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Endpoint isolation: Reference data used to enrich Sentinel analysis.'
+    expected: false
+  tags:
+  - sc200
+  - live-response
+  - multiple-choice
+- uid: CD512FCA-632D-4995-9AF1-FC0D02012483
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Remote investigation and remediation actions on supported endpoints."
+
+
+    {{CHOICE}}
+  answer: >-
+    Live response: Remote investigation and remediation actions on supported endpoints.
+
+
+    It supports analyst-driven response subject to access controls.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Security orchestration
+    - id: B
+      label: Live response
+    - id: C
+      label: Workbook
+    - id: D
+      label: Microsoft Defender XDR
+  tags:
+  - sc200
+  - live-response
+  - drop-down
+- uid: 278EB01F-4604-43B6-8F22-460354FC65DF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Live response: ______ that runs a query on a schedule. {{S1}}
+
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S2}}
+
+    - Least privilege: ______ that runs a query on a schedule. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Live response: Remote investigation and remediation actions on supported endpoints.
+
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+    - Least privilege: Granting only permissions necessary for security duties.
+
+
+    It supports analyst-driven response subject to access controls.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - live-response
+  - yes-no
+- uid: 4417A0DA-F83C-4285-9D77-6FA99EA7D958
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Remote investigation and remediation actions on supported endpoints. {{M1}}
+
+    - Filters rows based on conditions. {{M2}}
+
+    - Evaluating alerts for validity, scope, and urgency. {{M3}}
+  answer: >-
+    - Live response: Remote investigation and remediation actions on supported endpoints.
+
+    - KQL where operator: Filters rows based on conditions.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    It supports analyst-driven response subject to access controls.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Entity mapping
+    - id: B
+      label: Incident triage
+    - id: C
+      label: Live response
+    - id: D
+      label: KQL where operator
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Entity mapping
+    - id: B
+      label: Incident triage
+    - id: C
+      label: Live response
+    - id: D
+      label: KQL where operator
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Entity mapping
+    - id: B
+      label: Incident triage
+    - id: C
+      label: Live response
+    - id: D
+      label: KQL where operator
+  tags:
+  - sc200
+  - live-response
+  - matching
+- uid: F29A3D82-890F-4820-A0A9-3A1EEBAF4358
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Remote investigation and remediation actions on supported endpoints."
+
+
+    **Proposed solution:** Use Post-incident review.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Live response.
+
+
+    It supports analyst-driven response subject to access controls.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - live-response
+  - solution-evaluation
+- uid: 8E1A272C-DA3F-4F81-A73C-6A9BA3A258E9
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Attack surface reduction rules?
+
+
+    {{CHOICE}}
+  answer: >-
+    Attack surface reduction rules: Endpoint rules restricting common risky behaviors.
+
+
+    They reduce the opportunities available to common attack methods.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Endpoint rules restricting common risky behaviors.
+    - id: B
+      label: ______ detection, investigation, and response.
+    - id: C
+      label: A grouping of related security alerts or evidence.
+    - id: D
+      label: Disconnecting a compromised device from most network traffic.
+  tags:
+  - sc200
+  - attack-surface-reduction-rules
+  - single-choice
+- uid: DD563F86-01BE-456E-B5FC-DA7410369EDA
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Endpoint rules restricting common risky behaviors.
+  answer: >-
+    Attack surface reduction rules
+
+
+    They reduce the opportunities available to common attack methods.
+  elements: []
+  tags:
+  - sc200
+  - attack-surface-reduction-rules
+  - fill-in-the-blank
+- uid: 677DC179-858B-4228-A628-DE9816F85BD7
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Attack surface reduction rules is and when you would use it.
+  answer: >-
+    Endpoint rules restricting common risky behaviors.
+
+
+    They reduce the opportunities available to common attack methods.
+  elements: []
+  tags:
+  - sc200
+  - attack-surface-reduction-rules
+  - open-question
+- uid: 55D68AE1-8268-4B87-A0FF-118C9729D210
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Endpoint rules restricting common risky behaviors."
+
+
+    {{CHOICE}}
+  answer: >-
+    Attack surface reduction rules: Endpoint rules restricting common risky behaviors.
+
+
+    They reduce the opportunities available to common attack methods.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Attack surface reduction rules
+    - id: B
+      label: Watchlist
+    - id: C
+      label: Microsoft Defender for Identity
+    - id: D
+      label: Microsoft Defender for Endpoint
+  tags:
+  - sc200
+  - attack-surface-reduction-rules
+  - single-choice
+- uid: 94C1CB38-6EF3-488C-BFD7-DB61FAF310EA
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Attack surface reduction rules: Endpoint rules restricting common risky behaviors.
+
+    - Post-incident review: A retrospective examination of detection and response performance.
+
+
+    They reduce the opportunities available to common attack methods.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Post-incident review: A retrospective examination of detection and response performance.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Attack surface reduction rules: Endpoint rules restricting common risky behaviors.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'False positive: A rule controlling how long log data remains available.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Attack surface reduction rules: A unified extended detection and response solution.'
+    expected: false
+  tags:
+  - sc200
+  - attack-surface-reduction-rules
+  - multiple-choice
+- uid: 21CA18CE-D75C-418E-8AC2-394ED293400B
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Proactive querying of security telemetry across available data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Advanced hunting: Proactive querying of security telemetry across available data.
+
+
+    It helps find activity that might not yet be part of an incident.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Custom detection
+    - id: B
+      label: Hunting query
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Watchlist
+  tags:
+  - sc200
+  - advanced-hunting
+  - drop-down
+- uid: 90476C60-6835-4087-B477-433C406064E7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Investigation graph: The query language used to analyze many Microsoft security logs. {{S1}}
+
+    - Advanced hunting: The query language used to analyze many Microsoft security logs. {{S2}}
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+    - Incident triage: Evaluating alerts for validity, scope, and urgency.
+
+
+    It helps find activity that might not yet be part of an incident.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - advanced-hunting
+  - yes-no
+- uid: 59CFEAFA-ECEB-4E58-9365-F6F44EF5DFEE
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Proactive querying of security telemetry across available data. {{M1}}
+
+    - A visual view of relationships among incidents and entities. {{M2}}
+
+    - Disconnecting a compromised device from most network traffic. {{M3}}
+  answer: >-
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+    - Investigation graph: A visual view of relationships among incidents and entities.
+
+    - Endpoint isolation: Disconnecting a compromised device from most network traffic.
+
+
+    It helps find activity that might not yet be part of an incident.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Investigation graph
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Endpoint isolation
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Investigation graph
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Endpoint isolation
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Investigation graph
+    - id: B
+      label: Scheduled analytics rule
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Endpoint isolation
+  tags:
+  - sc200
+  - advanced-hunting
+  - matching
+- uid: 32015F41-1470-473E-B4EA-77B52BB41959
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Proactive querying of security telemetry across available data."
+
+
+    **Proposed solution:** Use Advanced hunting.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Advanced hunting: Proactive querying of security telemetry across available data.
+
+
+    It helps find activity that might not yet be part of an incident.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - advanced-hunting
+  - solution-evaluation
+- uid: 880C8615-2246-486C-B2FA-2DF470C21077
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Advanced hunting?
+
+
+    {{CHOICE}}
+  answer: >-
+    Advanced hunting: Proactive querying of security telemetry across available data.
+
+
+    It helps find activity that might not yet be part of an incident.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: An interactive security data visualization.
+    - id: B
+      label: Coordinating security tools and response steps in a workflow.
+    - id: C
+      label: A detection rule that generates alerts or incidents.
+    - id: D
+      label: Proactive querying of security telemetry across available data.
+  tags:
+  - sc200
+  - advanced-hunting
+  - single-choice
+- uid: 0FB10340-B944-4C70-B48A-518FE8411776
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ built from a defined hunting query or logic.
+  answer: >-
+    Custom detection
+
+
+    Custom logic can surface organization-specific suspicious activity.
+  elements: []
+  tags:
+  - sc200
+  - custom-detection
+  - fill-in-the-blank
+- uid: 4C5139FF-A8D2-46E8-A768-759F7A99BFBE
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Custom detection is and when you would use it.
+  answer: >-
+    A detection built from a defined hunting query or logic.
+
+
+    Custom logic can surface organization-specific suspicious activity.
+  elements: []
+  tags:
+  - sc200
+  - custom-detection
+  - open-question
+- uid: 4AB4274B-956F-42C2-B249-550A7CAD4558
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ built from a defined hunting query or logic."
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom detection: A detection built from a defined hunting query or logic.
+
+
+    Custom logic can surface organization-specific suspicious activity.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Workbook
+    - id: B
+      label: Microsoft Defender for Endpoint
+    - id: C
+      label: Custom detection
+    - id: D
+      label: Hunting query
+  tags:
+  - sc200
+  - custom-detection
+  - single-choice
+- uid: 530870A4-26BD-43BD-B887-BA9C2DA77D8F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Custom detection: A detection built from a defined hunting query or logic.
+
+    - Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.
+
+
+    Custom logic can surface organization-specific suspicious activity.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Custom detection: Proactively searching for suspicious behavior not yet confirmed by alerts.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Near-real-time analytics rule: Filters rows based on conditions.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Custom detection: ______ built from a defined hunting query or logic.'
+    expected: true
+  tags:
+  - sc200
+  - custom-detection
+  - multiple-choice
+- uid: 01403ABD-648E-4248-9E3F-56FE1828777D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ built from a defined hunting query or logic."
+
+
+    {{CHOICE}}
+  answer: >-
+    Custom detection: A detection built from a defined hunting query or logic.
+
+
+    Custom logic can surface organization-specific suspicious activity.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Scheduled analytics rule
+    - id: B
+      label: Workbook
+    - id: C
+      label: Analytics rule
+    - id: D
+      label: Custom detection
+  tags:
+  - sc200
+  - custom-detection
+  - drop-down
+- uid: 6FC09566-678D-42BF-8896-A28F96231EBF
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Entity mapping: Granting only permissions necessary for security duties. {{S1}}
+
+    - Microsoft Defender XDR: Visibility, governance, and threat detection for cloud app usage. {{S2}}
+
+    - Data connector: An integration that ingests data from a source into Sentinel. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+    - Microsoft Defender XDR: A unified extended detection and response solution.
+
+    - Data connector: An integration that ingests data from a source into Sentinel.
+
+
+    Connectors determine which events are available for detection.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - data-connector
+  - yes-no
+- uid: A27F2A83-4EAC-42AD-AACD-7892E3461EA1
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - An integration that ingests data from a source into Sentinel. {{M1}}
+
+    - The query language used to analyze many Microsoft security logs. {{M2}}
+
+    - A detection corresponding to genuine malicious activity. {{M3}}
+  answer: >-
+    - Data connector: An integration that ingests data from a source into Sentinel.
+
+    - Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
+
+    - True positive: A detection corresponding to genuine malicious activity.
+
+
+    Connectors determine which events are available for detection.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Near-real-time analytics rule
+    - id: B
+      label: Kusto Query Language (KQL)
+    - id: C
+      label: Data connector
+    - id: D
+      label: True positive
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Near-real-time analytics rule
+    - id: B
+      label: Kusto Query Language (KQL)
+    - id: C
+      label: Data connector
+    - id: D
+      label: True positive
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Near-real-time analytics rule
+    - id: B
+      label: Kusto Query Language (KQL)
+    - id: C
+      label: Data connector
+    - id: D
+      label: True positive
+  tags:
+  - sc200
+  - data-connector
+  - matching
+- uid: FBB77866-E209-4D52-A45C-513B0F77D29B
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "An integration that ingests data from a source into Sentinel."
+
+
+    **Proposed solution:** Use Watchlist.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Data connector.
+
+
+    Connectors determine which events are available for detection.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - data-connector
+  - solution-evaluation
+- uid: 827F0F89-074F-46B6-808C-019C65880C96
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Data connector?
+
+
+    {{CHOICE}}
+  answer: >-
+    Data connector: An integration that ingests data from a source into Sentinel.
+
+
+    Connectors determine which events are available for detection.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A Sentinel rule for incident handling and orchestration.
+    - id: B
+      label: An integration that ingests data from a source into Sentinel.
+    - id: C
+      label: An interactive security data visualization.
+    - id: D
+      label: A cloud-native SIEM and SOAR platform.
+  tags:
+  - sc200
+  - data-connector
+  - single-choice
+- uid: B9AAD512-6082-4A31-8EB6-1BE4140DD1BA
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An integration that ingests data from a source into Sentinel.
+  answer: >-
+    Data connector
+
+
+    Connectors determine which events are available for detection.
+  elements: []
+  tags:
+  - sc200
+  - data-connector
+  - fill-in-the-blank
+- uid: 12E9F04D-055A-4665-BDF4-A229534C2AF1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Retention policy is and when you would use it.
+  answer: >-
+    A rule controlling how long log data remains available.
+
+
+    Retention affects investigation history, compliance, and cost.
+  elements: []
+  tags:
+  - sc200
+  - retention-policy
+  - open-question
+- uid: 749AF4A6-2331-47E7-B4F0-BC1EFE0B27A3
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A rule controlling how long log data remains available."
+
+
+    {{CHOICE}}
+  answer: >-
+    Retention policy: A rule controlling how long log data remains available.
+
+
+    Retention affects investigation history, compliance, and cost.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Retention policy
+    - id: B
+      label: Workbook
+    - id: C
+      label: Analytics rule
+    - id: D
+      label: Advanced hunting
+  tags:
+  - sc200
+  - retention-policy
+  - single-choice
+- uid: 8D83E0A7-9C98-41A3-8CE1-6DA2B3E5AF2A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Retention policy: A rule controlling how long log data remains available.
+
+    - Alert severity: A classification of potential security impact.
+
+
+    Retention affects investigation history, compliance, and cost.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Retention policy: A rule controlling how long log data remains available.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Alert severity: A classification of potential security impact.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Threat hunting: Remote investigation and remediation actions on supported endpoints.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Retention policy: ______ built from a defined hunting query or logic.'
+    expected: false
+  tags:
+  - sc200
+  - retention-policy
+  - multiple-choice
+- uid: F8E4A148-00A8-4BC1-8737-C39BD3FBAF0D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A rule controlling how long log data remains available."
+
+
+    {{CHOICE}}
+  answer: >-
+    Retention policy: A rule controlling how long log data remains available.
+
+
+    Retention affects investigation history, compliance, and cost.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Scheduled analytics rule
+    - id: B
+      label: Advanced hunting
+    - id: C
+      label: Incident
+    - id: D
+      label: Retention policy
+  tags:
+  - sc200
+  - retention-policy
+  - drop-down
+- uid: 06FB19F0-C5C5-4E9A-A2E4-084232D14B17
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Least privilege: A visual view of relationships among incidents and entities. {{S1}}
+
+    - False positive: A detection that incorrectly identifies benign activity as a threat. {{S2}}
+
+    - Retention policy: A visual view of relationships among incidents and entities. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Least privilege: Granting only permissions necessary for security duties.
+
+    - False positive: A detection that incorrectly identifies benign activity as a threat.
+
+    - Retention policy: A rule controlling how long log data remains available.
+
+
+    Retention affects investigation history, compliance, and cost.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - retention-policy
+  - yes-no
+- uid: 3209DE38-FBE9-4418-A703-151826A3BB9D
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Granting only permissions necessary for security duties. {{M1}}
+
+    - Proactive querying of security telemetry across available data. {{M2}}
+
+    - Visibility, governance, and threat detection for cloud app usage. {{M3}}
+  answer: >-
+    - Least privilege: Granting only permissions necessary for security duties.
+
+    - Advanced hunting: Proactive querying of security telemetry across available data.
+
+    - Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
+
+
+    Reduced privileges limit damage from mistakes or compromised accounts.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Defender for Cloud Apps
+    - id: B
+      label: Advanced hunting
+    - id: C
+      label: Least privilege
+    - id: D
+      label: Incident triage
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Microsoft Defender for Cloud Apps
+    - id: B
+      label: Advanced hunting
+    - id: C
+      label: Least privilege
+    - id: D
+      label: Incident triage
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Microsoft Defender for Cloud Apps
+    - id: B
+      label: Advanced hunting
+    - id: C
+      label: Least privilege
+    - id: D
+      label: Incident triage
+  tags:
+  - sc200
+  - least-privilege
+  - matching
+- uid: 1BFE0E83-0E85-454C-8CDF-472693C26912
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Granting only permissions necessary for security duties."
+
+
+    **Proposed solution:** Use Workbook.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Least privilege.
+
+
+    Reduced privileges limit damage from mistakes or compromised accounts.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - least-privilege
+  - solution-evaluation
+- uid: 1FFC7FB7-FDEF-4C12-86C8-657BB22B1360
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Least privilege?
+
+
+    {{CHOICE}}
+  answer: >-
+    Least privilege: Granting only permissions necessary for security duties.
+
+
+    Reduced privileges limit damage from mistakes or compromised accounts.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ that runs a query on a schedule.
+    - id: B
+      label: Granting only permissions necessary for security duties.
+    - id: C
+      label: An interactive security data visualization.
+    - id: D
+      label: An integration that ingests data from a source into Sentinel.
+  tags:
+  - sc200
+  - least-privilege
+  - single-choice
+- uid: 7E189F3A-E113-4F0F-A34A-692DF92B07DD
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Granting only permissions necessary for security duties.
+  answer: >-
+    Least privilege
+
+
+    Reduced privileges limit damage from mistakes or compromised accounts.
+  elements: []
+  tags:
+  - sc200
+  - least-privilege
+  - fill-in-the-blank
+- uid: DBA92397-96FE-468B-856B-6F41FFD75409
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Least privilege is and when you would use it.
+  answer: >-
+    Granting only permissions necessary for security duties.
+
+
+    Reduced privileges limit damage from mistakes or compromised accounts.
+  elements: []
+  tags:
+  - sc200
+  - least-privilege
+  - open-question
+- uid: 942EC758-559F-4CF0-B93E-2437B203A589
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Granting permissions through assigned roles."
+
+
+    {{CHOICE}}
+  answer: >-
+    Role-based access control (RBAC): Granting permissions through assigned roles.
+
+
+    RBAC helps separate analysts, responders, and administrators.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Role-based access control (RBAC)
+    - id: B
+      label: Least privilege
+    - id: C
+      label: Incident
+    - id: D
+      label: Data connector
+  tags:
+  - sc200
+  - role-based-access-control-rbac
+  - single-choice
+- uid: 9AAC7CE8-0B4D-4BD9-9CD6-51E33740DA82
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Role-based access control (RBAC): Granting permissions through assigned roles.
+
+    - Log Analytics workspace: An Azure resource that stores and queries logs.
+
+
+    RBAC helps separate analysts, responders, and administrators.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Role-based access control (RBAC): Granting permissions through assigned roles.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Advanced hunting: Linking alert results to users, hosts, IP addresses, or other entities.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Role-based access control (RBAC): A detection rule designed for frequent evaluation.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Log Analytics workspace: An Azure resource that stores and queries logs.'
+    expected: true
+  tags:
+  - sc200
+  - role-based-access-control-rbac
+  - multiple-choice
+- uid: DADB8EB8-1D48-4182-8612-6CA51833CF97
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Granting permissions through assigned roles."
+
+
+    {{CHOICE}}
+  answer: >-
+    Role-based access control (RBAC): Granting permissions through assigned roles.
+
+
+    RBAC helps separate analysts, responders, and administrators.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Workbook
+    - id: B
+      label: Least privilege
+    - id: C
+      label: Security orchestration
+    - id: D
+      label: Role-based access control (RBAC)
+  tags:
+  - sc200
+  - role-based-access-control-rbac
+  - drop-down
+- uid: 05D266CA-8A43-45F2-8B19-056A91BCA519
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Role-based access control (RBAC): Granting permissions through assigned roles. {{S1}}
+
+    - Microsoft Defender for Office 365: A detection that incorrectly identifies benign activity as a threat. {{S2}}
+
+    - Microsoft Defender for Cloud Apps: A detection rule designed for frequent evaluation. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Role-based access control (RBAC): Granting permissions through assigned roles.
+
+    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
+
+    - Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
+
+
+    RBAC helps separate analysts, responders, and administrators.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - role-based-access-control-rbac
+  - yes-no
+- uid: 7ADE5759-6172-4DCD-B53C-6C8AEE29877D
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Remote investigation and remediation actions on supported endpoints. {{M1}}
+
+    - Endpoint rules restricting common risky behaviors. {{M2}}
+
+    - Granting permissions through assigned roles. {{M3}}
+  answer: >-
+    - Live response: Remote investigation and remediation actions on supported endpoints.
+
+    - Attack surface reduction rules: Endpoint rules restricting common risky behaviors.
+
+    - Role-based access control (RBAC): Granting permissions through assigned roles.
+
+
+    RBAC helps separate analysts, responders, and administrators.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Live response
+    - id: B
+      label: Role-based access control (RBAC)
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Attack surface reduction rules
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Live response
+    - id: B
+      label: Role-based access control (RBAC)
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Attack surface reduction rules
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Live response
+    - id: B
+      label: Role-based access control (RBAC)
+    - id: C
+      label: Advanced hunting
+    - id: D
+      label: Attack surface reduction rules
+  tags:
+  - sc200
+  - role-based-access-control-rbac
+  - matching
+- uid: 934600E5-7BB0-4204-BFB3-29909C27BD8C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "A contextual artifact such as a suspicious IP, domain, or hash."
+
+
+    **Proposed solution:** Use Workbook.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Threat intelligence indicator.
+
+
+    Indicators enrich investigations but require validation and freshness checks.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - threat-intelligence-indicator
+  - solution-evaluation
+- uid: CA615AEB-C47D-440C-BAF7-B1720EF8B992
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Threat intelligence indicator?
+
+
+    {{CHOICE}}
+  answer: >-
+    Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.
+
+
+    Indicators enrich investigations but require validation and freshness checks.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Proactively searching for suspicious behavior not yet confirmed by alerts.
+    - id: B
+      label: Identity-focused threat detection using identity signals.
+    - id: C
+      label: A contextual artifact such as a suspicious IP, domain, or hash.
+    - id: D
+      label: A reusable query for investigating threat hypotheses.
+  tags:
+  - sc200
+  - threat-intelligence-indicator
+  - single-choice
+- uid: E38C4F7F-7012-4B7F-99A5-4E53DA0A09E7
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A contextual artifact such as a suspicious IP, domain, or hash.
+  answer: >-
+    Threat intelligence indicator
+
+
+    Indicators enrich investigations but require validation and freshness checks.
+  elements: []
+  tags:
+  - sc200
+  - threat-intelligence-indicator
+  - fill-in-the-blank
+- uid: AFE8CB53-D46D-45BE-9BAA-33F76ACBA37D
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Threat intelligence indicator is and when you would use it.
+  answer: >-
+    A contextual artifact such as a suspicious IP, domain, or hash.
+
+
+    Indicators enrich investigations but require validation and freshness checks.
+  elements: []
+  tags:
+  - sc200
+  - threat-intelligence-indicator
+  - open-question
+- uid: 0DE90532-ABDE-4965-A725-F65839327AD3
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A contextual artifact such as a suspicious IP, domain, or hash."
+
+
+    {{CHOICE}}
+  answer: >-
+    Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.
+
+
+    Indicators enrich investigations but require validation and freshness checks.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Threat intelligence indicator
+    - id: B
+      label: Microsoft Defender for Identity
+    - id: C
+      label: Microsoft Defender for Cloud Apps
+    - id: D
+      label: Threat hunting
+  tags:
+  - sc200
+  - threat-intelligence-indicator
+  - single-choice
+- uid: 80D252DD-A8C8-40B1-84D6-DAAA0F08EAF2
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Security orchestration: Coordinating security tools and response steps in a workflow.
+
+    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
+
+
+    Orchestration improves consistency without removing the need for approvals.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Analytics rule: ______ that runs a query on a schedule.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Security orchestration: A reusable query for investigating threat hypotheses.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Security orchestration: Coordinating security tools and response steps in a workflow.'
+    expected: true
+  tags:
+  - sc200
+  - security-orchestration
+  - multiple-choice
+- uid: 67687F27-15BC-44C4-A2A4-6CD00F3278E4
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Coordinating security tools and response steps in a workflow."
+
+
+    {{CHOICE}}
+  answer: >-
+    Security orchestration: Coordinating security tools and response steps in a workflow.
+
+
+    Orchestration improves consistency without removing the need for approvals.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Workbook
+    - id: B
+      label: Microsoft Defender XDR
+    - id: C
+      label: Post-incident review
+    - id: D
+      label: Security orchestration
+  tags:
+  - sc200
+  - security-orchestration
+  - drop-down
+- uid: 50CED871-FF8D-458F-AC99-55C30191BCE8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage. {{S1}}
+
+    - Hunting query: Endpoint rules restricting common risky behaviors. {{S2}}
+
+    - Security orchestration: Endpoint rules restricting common risky behaviors. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
+
+    - Hunting query: A reusable query for investigating threat hypotheses.
+
+    - Security orchestration: Coordinating security tools and response steps in a workflow.
+
+
+    Orchestration improves consistency without removing the need for approvals.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - security-orchestration
+  - yes-no
+- uid: 97281390-E7B8-449E-963D-6487069CBB29
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - A rule controlling how long log data remains available. {{M1}}
+
+    - The query language used to analyze many Microsoft security logs. {{M2}}
+
+    - Coordinating security tools and response steps in a workflow. {{M3}}
+  answer: >-
+    - Retention policy: A rule controlling how long log data remains available.
+
+    - Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
+
+    - Security orchestration: Coordinating security tools and response steps in a workflow.
+
+
+    Orchestration improves consistency without removing the need for approvals.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Retention policy
+    - id: B
+      label: Security orchestration
+    - id: C
+      label: Kusto Query Language (KQL)
+    - id: D
+      label: KQL join operator
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Retention policy
+    - id: B
+      label: Security orchestration
+    - id: C
+      label: Kusto Query Language (KQL)
+    - id: D
+      label: KQL join operator
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Retention policy
+    - id: B
+      label: Security orchestration
+    - id: C
+      label: Kusto Query Language (KQL)
+    - id: D
+      label: KQL join operator
+  tags:
+  - sc200
+  - security-orchestration
+  - matching
+- uid: 2AE5152F-D13A-42CD-9B41-CD7982316E5C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** You need the capability described as follows: "Coordinating security tools and response steps in a workflow."
+
+
+    **Proposed solution:** Use Microsoft Defender for Endpoint.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Security orchestration.
+
+
+    Orchestration improves consistency without removing the need for approvals.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - sc200
+  - security-orchestration
+  - solution-evaluation
+- uid: EE855ECF-59F0-4B37-928D-A95C2A9809CB
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Post-incident review?
+
+
+    {{CHOICE}}
+  answer: >-
+    Post-incident review: A retrospective examination of detection and response performance.
+
+
+    Lessons learned lead to better rules, playbooks, and response procedures.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: A grouping of related security alerts or evidence.
+    - id: B
+      label: A retrospective examination of detection and response performance.
+    - id: C
+      label: A Sentinel rule for incident handling and orchestration.
+    - id: D
+      label: Coordinating security tools and response steps in a workflow.
+  tags:
+  - sc200
+  - post-incident-review
+  - single-choice
+- uid: F010EF94-7F37-4F35-AEEC-93D0E108CEFD
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    A retrospective examination of detection and response performance.
+  answer: >-
+    Post-incident review
+
+
+    Lessons learned lead to better rules, playbooks, and response procedures.
+  elements: []
+  tags:
+  - sc200
+  - post-incident-review
+  - fill-in-the-blank
+- uid: CEBC331C-D6BC-4101-B371-DA08E62D2781
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Post-incident review is and when you would use it.
+  answer: >-
+    A retrospective examination of detection and response performance.
+
+
+    Lessons learned lead to better rules, playbooks, and response procedures.
+  elements: []
+  tags:
+  - sc200
+  - post-incident-review
+  - open-question
+- uid: AABB2E89-B097-4BE2-9EC5-89FA4DE10B7C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "A retrospective examination of detection and response performance."
+
+
+    {{CHOICE}}
+  answer: >-
+    Post-incident review: A retrospective examination of detection and response performance.
+
+
+    Lessons learned lead to better rules, playbooks, and response procedures.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Defender for Endpoint
+    - id: B
+      label: Analytics rule
+    - id: C
+      label: Post-incident review
+    - id: D
+      label: Incident
+  tags:
+  - sc200
+  - post-incident-review
+  - single-choice
+- uid: B5D0E5F8-FF1C-4ABD-A35D-7EB2360E0ED0
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Post-incident review: A retrospective examination of detection and response performance.
+
+    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
+
+
+    Lessons learned lead to better rules, playbooks, and response procedures.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Post-incident review: Remote investigation and remediation actions on supported endpoints.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Post-incident review: A retrospective examination of detection and response performance.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Microsoft Sentinel: A cloud-native SIEM and SOAR platform.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Role-based access control (RBAC): Visibility, governance, and threat detection for cloud app usage.'
+    expected: false
+  tags:
+  - sc200
+  - post-incident-review
+  - multiple-choice

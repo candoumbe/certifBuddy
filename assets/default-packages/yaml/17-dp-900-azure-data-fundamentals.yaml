@@ -1,0 +1,7047 @@
+schemaVersion: 2
+uid: 33E0AFAC-899D-4DBC-B418-72399BD9E744
+title: DP-900 Azure Data Fundamentals
+language: en
+cards:
+- uid: 6B01C5C6-86E8-4E17-B171-6F42E96F9B51
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Store customer accounts in a relational table.
+
+
+    {{CHOICE}}
+  answer: >-
+    Structured data: Structured data follows a defined schema such as rows and columns.
+
+
+    Typical use case: Store customer accounts in a relational table.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Schema evolution
+    - id: B
+      label: Structured data
+    - id: C
+      label: Relational database
+    - id: D
+      label: Data lake
+  tags:
+  - dp900
+  - structured-data
+  - single-choice
+- uid: 07CA54AB-99DC-493D-8DF6-4786448B5AB4
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Structured data: Structured data follows a defined schema such as rows and columns.
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+
+    Typical use case: Store customer accounts in a relational table.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Structured data: Extract, transform, load transforms data before loading it into the target destination.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Structured data: ______ follows a defined schema such as rows and columns.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Data pipeline monitoring: ______ tracks runs, failures, and performance of ingestion workflows.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: ______ represents entities and relationships for connected-data queries.'
+    expected: false
+  tags:
+  - dp900
+  - structured-data
+  - multiple-choice
+- uid: 72611558-EADA-467E-B49F-5E720B2AD270
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ follows a defined schema such as rows and columns."
+
+
+    {{CHOICE}}
+  answer: >-
+    Structured data: Structured data follows a defined schema such as rows and columns.
+
+
+    Typical use case: Store customer accounts in a relational table.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Lakehouse
+    - id: B
+      label: SQL GROUP BY
+    - id: C
+      label: Relational database
+    - id: D
+      label: Structured data
+  tags:
+  - dp900
+  - structured-data
+  - drop-down
+- uid: B65C4A5E-1756-4387-895F-5BD890B25CB8
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data visualization: ______ uses charts and visual elements to communicate patterns and findings. {{S1}}
+
+    - ACID: ______ stands for atomicity, consistency, isolation, and durability in transactional processing. {{S2}}
+
+    - Structured data: ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
+
+    - ACID: ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
+
+    - Structured data: Structured data follows a defined schema such as rows and columns.
+
+
+    Typical use case: Store customer accounts in a relational table.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - structured-data
+  - yes-no
+- uid: 47F200BE-371F-4B28-A27F-609D31E11B59
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Persist event payloads whose fields may differ by record.
+
+
+    **Proposed solution:** Use Semi-structured data.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Semi-structured data: Semi-structured data has flexible organization with markers such as JSON properties.
+
+
+    Typical use case: Persist event payloads whose fields may differ by record.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - semi-structured-data
+  - solution-evaluation
+- uid: ECE212ED-67AA-4B29-BE96-1DFED2FE820D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Semi-structured data?
+
+
+    {{CHOICE}}
+  answer: >-
+    Semi-structured data: Semi-structured data has flexible organization with markers such as JSON properties.
+
+
+    Typical use case: Persist event payloads whose fields may differ by record.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ has flexible organization with markers such as JSON properties.
+    - id: B
+      label: ______ stores large volumes of raw structured and unstructured data.
+    - id: C
+      label: ______ follows a defined schema such as rows and columns.
+    - id: D
+      label: ______ combines lake-style storage with capabilities for analytics and structured tables.
+  tags:
+  - dp900
+  - semi-structured-data
+  - single-choice
+- uid: 53572E89-14BF-417B-AEE7-B6BF489F16CD
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ has flexible organization with markers such as JSON properties.
+  answer: >-
+    Semi-structured data
+
+
+    Typical use case: Persist event payloads whose fields may differ by record.
+  elements: []
+  tags:
+  - dp900
+  - semi-structured-data
+  - fill-in-the-blank
+- uid: 489597F0-683A-45DE-BC1D-6865CADE9146
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Semi-structured data is and when you would use it.
+  answer: >-
+    Semi-structured data has flexible organization with markers such as JSON properties.
+
+
+    Typical use case: Persist event payloads whose fields may differ by record.
+  elements: []
+  tags:
+  - dp900
+  - semi-structured-data
+  - open-question
+- uid: D3AE078D-5FCB-4C75-A541-F636AD4EDF21
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Unstructured data: Unstructured data does not use a fixed tabular schema.
+
+    - OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.
+
+
+    Typical use case: Store images, PDFs, and audio files in object storage.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Unstructured data: ______ tracks runs, failures, and performance of ingestion workflows.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'SQL GROUP BY: ______ organizes relational tables to reduce unnecessary duplication and update anomalies.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Unstructured data: ______ does not use a fixed tabular schema.'
+    expected: true
+  tags:
+  - dp900
+  - unstructured-data
+  - multiple-choice
+- uid: 13BD7C88-15C5-4429-9960-E18C89AD2640
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ does not use a fixed tabular schema."
+
+
+    {{CHOICE}}
+  answer: >-
+    Unstructured data: Unstructured data does not use a fixed tabular schema.
+
+
+    Typical use case: Store images, PDFs, and audio files in object storage.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Unstructured data
+    - id: B
+      label: Structured data
+    - id: C
+      label: Azure Blob Storage
+    - id: D
+      label: Relational database
+  tags:
+  - dp900
+  - unstructured-data
+  - drop-down
+- uid: 6E7E49DA-25FB-4D6F-B987-878E10F7646B
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Business intelligence lifecycle: ______ analyzes incoming events continuously or with low latency. {{S1}}
+
+    - Unstructured data: ______ does not use a fixed tabular schema. {{S2}}
+
+    - SQL SELECT: ______ stores self-contained records such as JSON documents. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+    - Unstructured data: Unstructured data does not use a fixed tabular schema.
+
+    - SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+
+    Typical use case: Store images, PDFs, and audio files in object storage.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - unstructured-data
+  - yes-no
+- uid: 996FCBAD-A8BF-484A-B2B0-C3EEA5076409
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ does not use a fixed tabular schema. {{M1}}
+
+    - ______ retrieves values using unique keys. {{M2}}
+
+    - ______ links a row to a key in another table and supports referential integrity. {{M3}}
+  answer: >-
+    - Unstructured data: Unstructured data does not use a fixed tabular schema.
+
+    - Key-value database: A key-value database retrieves values using unique keys.
+
+    - Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
+
+
+    Typical use case: Store images, PDFs, and audio files in object storage.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Key-value database
+    - id: B
+      label: Foreign key
+    - id: C
+      label: Unstructured data
+    - id: D
+      label: Data governance
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Key-value database
+    - id: B
+      label: Foreign key
+    - id: C
+      label: Unstructured data
+    - id: D
+      label: Data governance
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Key-value database
+    - id: B
+      label: Foreign key
+    - id: C
+      label: Unstructured data
+    - id: D
+      label: Data governance
+  tags:
+  - dp900
+  - unstructured-data
+  - matching
+- uid: AE303C87-B6A8-415F-B979-4CF51F0085F5
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Relational database?
+
+
+    {{CHOICE}}
+  answer: >-
+    Relational database: A relational database organizes data into related tables with keys and schema.
+
+
+    Typical use case: Store orders and customers in linked tables.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ retrieves selected data from database tables or views.
+    - id: B
+      label: ______ combines related rows from multiple tables according to a condition.
+    - id: C
+      label: ______ organizes data into related tables with keys and schema.
+    - id: D
+      label: ______ organizes relational tables to reduce unnecessary duplication and update anomalies.
+  tags:
+  - dp900
+  - relational-database
+  - single-choice
+- uid: EBA7D08B-5629-4663-9FC6-4AA2EA0DFDFC
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ organizes data into related tables with keys and schema.
+  answer: >-
+    Relational database
+
+
+    Typical use case: Store orders and customers in linked tables.
+  elements: []
+  tags:
+  - dp900
+  - relational-database
+  - fill-in-the-blank
+- uid: 21751E73-CE36-460B-AEF7-A0A50E0123DD
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Relational database is and when you would use it.
+  answer: >-
+    A relational database organizes data into related tables with keys and schema.
+
+
+    Typical use case: Store orders and customers in linked tables.
+  elements: []
+  tags:
+  - dp900
+  - relational-database
+  - open-question
+- uid: 2F0AD708-49D3-4D2F-991E-D5F7220E162C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Store orders and customers in linked tables.
+
+
+    {{CHOICE}}
+  answer: >-
+    Relational database: A relational database organizes data into related tables with keys and schema.
+
+
+    Typical use case: Store orders and customers in linked tables.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure Database for PostgreSQL
+    - id: B
+      label: Relational database
+    - id: C
+      label: SQL SELECT
+    - id: D
+      label: Key-value database
+  tags:
+  - dp900
+  - relational-database
+  - single-choice
+- uid: BBE1204D-C3C8-4503-9BE3-DC21A73C5DAD
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ uniquely identifies a row in a relational table."
+
+
+    {{CHOICE}}
+  answer: >-
+    Primary key: A primary key uniquely identifies a row in a relational table.
+
+
+    Typical use case: Assign each customer a stable unique identifier.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Azure SQL Database
+    - id: C
+      label: Primary key
+    - id: D
+      label: Foreign key
+  tags:
+  - dp900
+  - primary-key
+  - drop-down
+- uid: 8CE2298B-9C1F-4FF5-9B6B-3A6D9E310108
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Microsoft Fabric: ______ unifies data engineering, integration, warehousing, and BI experiences. {{S1}}
+
+    - Document database: ______ handles accumulated data at scheduled or discrete intervals. {{S2}}
+
+    - Primary key: ______ handles accumulated data at scheduled or discrete intervals. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
+
+    - Document database: A document database stores self-contained records such as JSON documents.
+
+    - Primary key: A primary key uniquely identifies a row in a relational table.
+
+
+    Typical use case: Assign each customer a stable unique identifier.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - primary-key
+  - yes-no
+- uid: 5C6959EA-0366-484A-9894-12DD04B723DE
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{M1}}
+
+    - ______ uniquely identifies a row in a relational table. {{M2}}
+
+    - ______ combines related rows from multiple tables according to a condition. {{M3}}
+  answer: >-
+    - Azure Cosmos DB: Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
+
+    - Primary key: A primary key uniquely identifies a row in a relational table.
+
+    - SQL JOIN: JOIN combines related rows from multiple tables according to a condition.
+
+
+    Typical use case: Assign each customer a stable unique identifier.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Database transactions
+    - id: B
+      label: Azure Cosmos DB
+    - id: C
+      label: Primary key
+    - id: D
+      label: SQL JOIN
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Database transactions
+    - id: B
+      label: Azure Cosmos DB
+    - id: C
+      label: Primary key
+    - id: D
+      label: SQL JOIN
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Database transactions
+    - id: B
+      label: Azure Cosmos DB
+    - id: C
+      label: Primary key
+    - id: D
+      label: SQL JOIN
+  tags:
+  - dp900
+  - primary-key
+  - matching
+- uid: ADBC18CF-0998-4B03-B8CF-53011D0B6FB4
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Assign each customer a stable unique identifier.
+
+
+    **Proposed solution:** Use Key-value database.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Primary key.
+
+
+    Typical use case: Assign each customer a stable unique identifier.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - primary-key
+  - solution-evaluation
+- uid: DAF31AD4-6FDC-41BC-B888-AB3B8FA28983
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ links a row to a key in another table and supports referential integrity.
+  answer: >-
+    Foreign key
+
+
+    Typical use case: Link an order to the customer who placed it.
+  elements: []
+  tags:
+  - dp900
+  - foreign-key
+  - fill-in-the-blank
+- uid: 37DD898C-94F7-4648-9074-CDA97EFE0614
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Foreign key is and when you would use it.
+  answer: >-
+    A foreign key links a row to a key in another table and supports referential integrity.
+
+
+    Typical use case: Link an order to the customer who placed it.
+  elements: []
+  tags:
+  - dp900
+  - foreign-key
+  - open-question
+- uid: 573CDC9E-8CC4-4827-B694-027A48017B42
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Link an order to the customer who placed it.
+
+
+    {{CHOICE}}
+  answer: >-
+    Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
+
+
+    Typical use case: Link an order to the customer who placed it.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: SQL SELECT
+    - id: B
+      label: Key-value database
+    - id: C
+      label: OLAP
+    - id: D
+      label: Foreign key
+  tags:
+  - dp900
+  - foreign-key
+  - single-choice
+- uid: CF395CBC-669C-4165-B272-57F27D401184
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
+
+    - Data lake: A data lake stores large volumes of raw structured and unstructured data.
+
+
+    Typical use case: Link an order to the customer who placed it.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Batch processing: ______ group changes into a unit that succeeds or rolls back.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Data lake: ______ stores large volumes of raw structured and unstructured data.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Foreign key: ______ describe how quickly distributed replicas agree on a value.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Foreign key: ______ links a row to a key in another table and supports referential integrity.'
+    expected: true
+  tags:
+  - dp900
+  - foreign-key
+  - multiple-choice
+- uid: 88E31B9E-AD35-4509-B9E1-BF27132F8571
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Normalization: ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{S1}}
+
+    - Database transactions: ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{S2}}
+
+    - Azure Synapse Analytics: ______ analyzes incoming events continuously or with low latency. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Normalization: Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.
+
+    - Database transactions: Transactions group changes into a unit that succeeds or rolls back.
+
+    - Azure Synapse Analytics: Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.
+
+
+    Typical use case: Separate customer details from repeated order lines.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - normalization
+  - yes-no
+- uid: 81433D82-A357-4F90-A6D0-6DF1138521AD
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{M1}}
+
+    - BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{M2}}
+
+    - The data model, query patterns, scale, and consistency requirements determine database selection. {{M3}}
+  answer: >-
+    - Normalization: Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+
+    Typical use case: Separate customer details from repeated order lines.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Business intelligence lifecycle
+    - id: B
+      label: Consistency models
+    - id: C
+      label: Relational versus NoSQL choice
+    - id: D
+      label: Normalization
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Business intelligence lifecycle
+    - id: B
+      label: Consistency models
+    - id: C
+      label: Relational versus NoSQL choice
+    - id: D
+      label: Normalization
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Business intelligence lifecycle
+    - id: B
+      label: Consistency models
+    - id: C
+      label: Relational versus NoSQL choice
+    - id: D
+      label: Normalization
+  tags:
+  - dp900
+  - normalization
+  - matching
+- uid: 8CA93551-926D-41EA-AB05-4F478A141FDF
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Separate customer details from repeated order lines.
+
+
+    **Proposed solution:** Use Azure Data Factory.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Normalization.
+
+
+    Typical use case: Separate customer details from repeated order lines.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - normalization
+  - solution-evaluation
+- uid: C9513B6E-E46C-47CE-A1FB-F0CFF8E96C6B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Normalization?
+
+
+    {{CHOICE}}
+  answer: >-
+    Normalization: Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.
+
+
+    Typical use case: Separate customer details from repeated order lines.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ combines related rows from multiple tables according to a condition.
+    - id: B
+      label: ______ organizes relational tables to reduce unnecessary duplication and update anomalies.
+    - id: C
+      label: ______ is a managed relational database service based on SQL Server.
+    - id: D
+      label: ______ uniquely identifies a row in a relational table.
+  tags:
+  - dp900
+  - normalization
+  - single-choice
+- uid: 062ECEC8-4D81-4835-9D54-7EF0E9F2F412
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what SQL SELECT is and when you would use it.
+  answer: >-
+    SELECT retrieves selected data from database tables or views.
+
+
+    Typical use case: Query customer names from a database.
+  elements: []
+  tags:
+  - dp900
+  - sql-select
+  - open-question
+- uid: FB59402C-4E40-4BDF-B506-DB7DB13273D6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Query customer names from a database.
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+
+    Typical use case: Query customer names from a database.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: SQL JOIN
+    - id: B
+      label: Azure Database for PostgreSQL
+    - id: C
+      label: SQL SELECT
+    - id: D
+      label: Graph database
+  tags:
+  - dp900
+  - sql-select
+  - single-choice
+- uid: 8EDFEB94-9FBB-41E1-B090-0BE647396731
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+
+    Typical use case: Query customer names from a database.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'SQL SELECT: Extract, transform, load transforms data before loading it into the target destination.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Data Factory: ______ is the unified logical data lake for Microsoft Fabric.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'SQL SELECT: ______ retrieves selected data from database tables or views.'
+    expected: true
+  tags:
+  - dp900
+  - sql-select
+  - multiple-choice
+- uid: 7890A288-1C98-462E-92CF-A44753C37643
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ retrieves selected data from database tables or views."
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+
+    Typical use case: Query customer names from a database.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Key-value database
+    - id: B
+      label: Azure Database for PostgreSQL
+    - id: C
+      label: SQL JOIN
+    - id: D
+      label: SQL SELECT
+  tags:
+  - dp900
+  - sql-select
+  - drop-down
+- uid: 5CDF0D64-BEE1-448D-997B-6D04EBA03B47
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - Extract, load, transform loads raw data first and transforms it in the target system. {{M1}}
+
+    - ______ protects data from unauthorized access, use, or disclosure. {{M2}}
+
+    - ______ combines related rows from multiple tables according to a condition. {{M3}}
+  answer: >-
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+    - Data security: Data security protects data from unauthorized access, use, or disclosure.
+
+    - SQL JOIN: JOIN combines related rows from multiple tables according to a condition.
+
+
+    Typical use case: Combine orders with customer records in a report.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Unstructured data
+    - id: B
+      label: SQL JOIN
+    - id: C
+      label: ELT
+    - id: D
+      label: Data security
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Unstructured data
+    - id: B
+      label: SQL JOIN
+    - id: C
+      label: ELT
+    - id: D
+      label: Data security
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Unstructured data
+    - id: B
+      label: SQL JOIN
+    - id: C
+      label: ELT
+    - id: D
+      label: Data security
+  tags:
+  - dp900
+  - sql-join
+  - matching
+- uid: 5BF62233-F085-4FE3-BCA4-AD5AC8E7E99C
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Combine orders with customer records in a report.
+
+
+    **Proposed solution:** Use Relational database.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: SQL JOIN.
+
+
+    Typical use case: Combine orders with customer records in a report.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - sql-join
+  - solution-evaluation
+- uid: AB081FAD-38B9-4095-AC5C-ABD760A13D2E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes SQL JOIN?
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL JOIN: JOIN combines related rows from multiple tables according to a condition.
+
+
+    Typical use case: Combine orders with customer records in a report.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ follows a defined schema such as rows and columns.
+    - id: B
+      label: ______ combines enterprise analytics capabilities for SQL and large-scale data processing.
+    - id: C
+      label: ______ retrieves selected data from database tables or views.
+    - id: D
+      label: ______ combines related rows from multiple tables according to a condition.
+  tags:
+  - dp900
+  - sql-join
+  - single-choice
+- uid: A8BFC0D9-BF44-4BC2-A6F3-A23F5634582F
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ combines related rows from multiple tables according to a condition.
+  answer: >-
+    SQL JOIN
+
+
+    Typical use case: Combine orders with customer records in a report.
+  elements: []
+  tags:
+  - dp900
+  - sql-join
+  - fill-in-the-blank
+- uid: BBD71ABA-A6ED-47AF-BDB2-499B0DDC5BFC
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Calculate sales totals by region.
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+
+    Typical use case: Calculate sales totals by region.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: SQL GROUP BY
+    - id: C
+      label: Structured data
+    - id: D
+      label: SQL JOIN
+  tags:
+  - dp900
+  - sql-group-by
+  - single-choice
+- uid: B8649C34-B3B5-4F75-8243-A7A527C877C0
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+    - Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
+
+
+    Typical use case: Calculate sales totals by region.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'ETL: ______ stores large volumes of raw structured and unstructured data.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'SQL GROUP BY: ______ aggregates rows according to one or more grouping columns.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Consistency models: ______ describe how quickly distributed replicas agree on a value.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'SQL GROUP BY: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.'
+    expected: false
+  tags:
+  - dp900
+  - sql-group-by
+  - multiple-choice
+- uid: 8A03A887-1053-43B7-81AB-82BC81F386BF
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ aggregates rows according to one or more grouping columns."
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+
+    Typical use case: Calculate sales totals by region.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Azure Database for PostgreSQL
+    - id: C
+      label: SQL GROUP BY
+    - id: D
+      label: SQL SELECT
+  tags:
+  - dp900
+  - sql-group-by
+  - drop-down
+- uid: 98725E83-EFAE-4A8B-9603-FD95FD1D451D
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system. {{S1}}
+
+    - Foreign key: ______ links a row to a key in another table and supports referential integrity. {{S2}}
+
+    - SQL GROUP BY: ______ handles accumulated data at scheduled or discrete intervals. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+    - Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
+
+    - SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+
+    Typical use case: Calculate sales totals by region.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - sql-group-by
+  - yes-no
+- uid: 44E9C54E-A299-4968-9735-BFF477D1F9EA
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Create an index for frequently filtered customer IDs.
+
+
+    **Proposed solution:** Use Lakehouse.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Indexes.
+
+
+    Typical use case: Create an index for frequently filtered customer IDs.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - indexes
+  - solution-evaluation
+- uid: 74D12C72-EE92-4A14-9574-77A99CA68C19
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Indexes?
+
+
+    {{CHOICE}}
+  answer: >-
+    Indexes: An index can improve lookup performance at a storage and write overhead.
+
+
+    Typical use case: Create an index for frequently filtered customer IDs.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: An index can improve lookup performance at a storage and write overhead.
+    - id: B
+      label: ______ brings source data into a platform for storage or processing.
+    - id: C
+      label: ______ tracks runs, failures, and performance of ingestion workflows.
+    - id: D
+      label: ______ is object storage for large amounts of unstructured data.
+  tags:
+  - dp900
+  - indexes
+  - single-choice
+- uid: E380B2BE-F81C-4160-AAC1-3657E4424518
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    An index can improve lookup performance at a storage and write overhead.
+  answer: >-
+    Indexes
+
+
+    Typical use case: Create an index for frequently filtered customer IDs.
+  elements: []
+  tags:
+  - dp900
+  - indexes
+  - fill-in-the-blank
+- uid: 74AEC972-3882-42FE-816D-0DF1D0FF0892
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Indexes is and when you would use it.
+  answer: >-
+    An index can improve lookup performance at a storage and write overhead.
+
+
+    Typical use case: Create an index for frequently filtered customer IDs.
+  elements: []
+  tags:
+  - dp900
+  - indexes
+  - open-question
+- uid: C4BFA4FD-4AF2-4A91-8FB5-52E3F975F373
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Database transactions: Transactions group changes into a unit that succeeds or rolls back.
+
+    - OneLake: OneLake is the unified logical data lake for Microsoft Fabric.
+
+
+    Typical use case: Update account balances as a single all-or-nothing operation.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Database transactions: ______ group changes into a unit that succeeds or rolls back.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Database transactions: ______ combines lake-style storage with capabilities for analytics and structured tables.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'OneLake: ______ is the unified logical data lake for Microsoft Fabric.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: ______ uniquely identifies a row in a relational table.'
+    expected: false
+  tags:
+  - dp900
+  - database-transactions
+  - multiple-choice
+- uid: 1256A84F-26F5-47DA-9435-7431B8F32D34
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ group changes into a unit that succeeds or rolls back."
+
+
+    {{CHOICE}}
+  answer: >-
+    Database transactions: Transactions group changes into a unit that succeeds or rolls back.
+
+
+    Typical use case: Update account balances as a single all-or-nothing operation.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Relational database
+    - id: B
+      label: Database transactions
+    - id: C
+      label: Graph database
+    - id: D
+      label: SQL SELECT
+  tags:
+  - dp900
+  - database-transactions
+  - drop-down
+- uid: 0F3C459E-DDC3-4E25-9169-6F1FF4FF4456
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Database transactions: ______ distributes data across storage or compute partitions to scale. {{S1}}
+
+    - Azure Blob Storage: ______ is object storage for large amounts of unstructured data. {{S2}}
+
+    - Data lake: ______ distributes data across storage or compute partitions to scale. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Database transactions: Transactions group changes into a unit that succeeds or rolls back.
+
+    - Azure Blob Storage: Azure Blob Storage is object storage for large amounts of unstructured data.
+
+    - Data lake: A data lake stores large volumes of raw structured and unstructured data.
+
+
+    Typical use case: Update account balances as a single all-or-nothing operation.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - database-transactions
+  - yes-no
+- uid: 283229C4-6621-47F1-84EC-E6869CCDF271
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ uniquely identifies a row in a relational table. {{M1}}
+
+    - ______ group changes into a unit that succeeds or rolls back. {{M2}}
+
+    - ______ unifies data engineering, integration, warehousing, and BI experiences. {{M3}}
+  answer: >-
+    - Primary key: A primary key uniquely identifies a row in a relational table.
+
+    - Database transactions: Transactions group changes into a unit that succeeds or rolls back.
+
+    - Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
+
+
+    Typical use case: Update account balances as a single all-or-nothing operation.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Primary key
+    - id: B
+      label: Database transactions
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Normalization
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Primary key
+    - id: B
+      label: Database transactions
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Normalization
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Primary key
+    - id: B
+      label: Database transactions
+    - id: C
+      label: Microsoft Fabric
+    - id: D
+      label: Normalization
+  tags:
+  - dp900
+  - database-transactions
+  - matching
+- uid: 985748C6-87CD-4360-978D-88526CB89070
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes ACID?
+
+
+    {{CHOICE}}
+  answer: >-
+    ACID: ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
+
+
+    Typical use case: Choose transactional guarantees for financial records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ concerns accuracy, completeness, consistency, and timeliness.
+    - id: B
+      label: ______ combines enterprise analytics capabilities for SQL and large-scale data processing.
+    - id: C
+      label: ______ analyzes incoming events continuously or with low latency.
+    - id: D
+      label: ______ stands for atomicity, consistency, isolation, and durability in transactional processing.
+  tags:
+  - dp900
+  - acid
+  - single-choice
+- uid: A7CC8006-7F12-4341-B9A9-B45A1DECEFF0
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ stands for atomicity, consistency, isolation, and durability in transactional processing.
+  answer: >-
+    ACID
+
+
+    Typical use case: Choose transactional guarantees for financial records.
+  elements: []
+  tags:
+  - dp900
+  - acid
+  - fill-in-the-blank
+- uid: B17FC320-C63B-4A42-A2B1-085E71E5D843
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what ACID is and when you would use it.
+  answer: >-
+    ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
+
+
+    Typical use case: Choose transactional guarantees for financial records.
+  elements: []
+  tags:
+  - dp900
+  - acid
+  - open-question
+- uid: 983E7E71-EA50-4F4E-9D4E-B74D4DC75E7C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Choose transactional guarantees for financial records.
+
+
+    {{CHOICE}}
+  answer: >-
+    ACID: ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
+
+
+    Typical use case: Choose transactional guarantees for financial records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Data quality
+    - id: B
+      label: ACID
+    - id: C
+      label: Consistency models
+    - id: D
+      label: Stream processing
+  tags:
+  - dp900
+  - acid
+  - single-choice
+- uid: 03FE553B-9393-4905-9312-99507A09CCBF
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Online transaction processing handles frequent short business transactions."
+
+
+    {{CHOICE}}
+  answer: >-
+    OLTP: Online transaction processing handles frequent short business transactions.
+
+
+    Typical use case: Process individual retail purchases.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Data ingestion
+    - id: B
+      label: OLAP
+    - id: C
+      label: OLTP
+    - id: D
+      label: Semantic model
+  tags:
+  - dp900
+  - oltp
+  - drop-down
+- uid: EB71FA7B-105F-424E-BB03-15970BF15405
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure Files: ______ offers managed SMB and NFS file shares. {{S1}}
+
+    - OLTP: ______ orchestrates data movement and transformation workflows. {{S2}}
+
+    - Consistency models: ______ describe how quickly distributed replicas agree on a value. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure Files: Azure Files offers managed SMB and NFS file shares.
+
+    - OLTP: Online transaction processing handles frequent short business transactions.
+
+    - Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
+
+
+    Typical use case: Process individual retail purchases.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - oltp
+  - yes-no
+- uid: 7915F835-D068-489C-ABB2-49D655AF82DB
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ distributes data across storage or compute partitions to scale. {{M1}}
+
+    - ______ retrieves selected data from database tables or views. {{M2}}
+
+    - Online transaction processing handles frequent short business transactions. {{M3}}
+  answer: >-
+    - Partitioning: Partitioning distributes data across storage or compute partitions to scale.
+
+    - SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+    - OLTP: Online transaction processing handles frequent short business transactions.
+
+
+    Typical use case: Process individual retail purchases.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Partitioning
+    - id: B
+      label: SQL SELECT
+    - id: C
+      label: OLTP
+    - id: D
+      label: ETL
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Partitioning
+    - id: B
+      label: SQL SELECT
+    - id: C
+      label: OLTP
+    - id: D
+      label: ETL
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Partitioning
+    - id: B
+      label: SQL SELECT
+    - id: C
+      label: OLTP
+    - id: D
+      label: ETL
+  tags:
+  - dp900
+  - oltp
+  - matching
+- uid: 49A6BF69-EC71-4BE3-AFB5-3C4B3B5FBC40
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Process individual retail purchases.
+
+
+    **Proposed solution:** Use OLTP.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. OLTP: Online transaction processing handles frequent short business transactions.
+
+
+    Typical use case: Process individual retail purchases.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - oltp
+  - solution-evaluation
+- uid: CC92F274-562F-459B-AF54-25DA470AD3C9
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Online analytical processing supports aggregations and complex analysis over larger datasets.
+  answer: >-
+    OLAP
+
+
+    Typical use case: Analyze year-over-year revenue trends.
+  elements: []
+  tags:
+  - dp900
+  - olap
+  - fill-in-the-blank
+- uid: 8F1CC58D-FD43-43E9-9101-B2E67C3FE9D3
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what OLAP is and when you would use it.
+  answer: >-
+    Online analytical processing supports aggregations and complex analysis over larger datasets.
+
+
+    Typical use case: Analyze year-over-year revenue trends.
+  elements: []
+  tags:
+  - dp900
+  - olap
+  - open-question
+- uid: B41BD9D8-C1B6-4999-8A3E-8F34572276F3
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Analyze year-over-year revenue trends.
+
+
+    {{CHOICE}}
+  answer: >-
+    OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.
+
+
+    Typical use case: Analyze year-over-year revenue trends.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Azure Synapse Analytics
+    - id: B
+      label: Stream processing
+    - id: C
+      label: OLTP
+    - id: D
+      label: OLAP
+  tags:
+  - dp900
+  - olap
+  - single-choice
+- uid: 1A2F5706-D386-4CDC-9270-116E4659E1A1
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.
+
+    - Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
+
+
+    Typical use case: Analyze year-over-year revenue trends.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Power BI: ______ orchestrates data movement and transformation workflows.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'OLAP: ______ offers managed SMB and NFS file shares.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data governance: ______ sets policies for quality, ownership, security, and acceptable data use.'
+    expected: true
+  tags:
+  - dp900
+  - olap
+  - multiple-choice
+- uid: 382DE602-0940-4217-9246-C135F0BFB731
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data warehouse: ______ represents entities and relationships for connected-data queries. {{S1}}
+
+    - SQL GROUP BY: ______ aggregates rows according to one or more grouping columns. {{S2}}
+
+    - Batch processing: ______ represents entities and relationships for connected-data queries. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data warehouse: A data warehouse stores curated data for cross-source analytical queries.
+
+    - SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+    - Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+
+    Typical use case: Calculate nightly sales summaries.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - batch-processing
+  - yes-no
+- uid: 3A2CCD4F-580E-432C-8627-BC0CDAA2CDB8
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ organizes data into related tables with keys and schema. {{M1}}
+
+    - ______ handles accumulated data at scheduled or discrete intervals. {{M2}}
+
+    - ______ retrieves selected data from database tables or views. {{M3}}
+  answer: >-
+    - Relational database: A relational database organizes data into related tables with keys and schema.
+
+    - Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+    - SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+
+    Typical use case: Calculate nightly sales summaries.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: SQL SELECT
+    - id: B
+      label: Relational database
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Batch processing
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: SQL SELECT
+    - id: B
+      label: Relational database
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Batch processing
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: SQL SELECT
+    - id: B
+      label: Relational database
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Batch processing
+  tags:
+  - dp900
+  - batch-processing
+  - matching
+- uid: 3E64FD0F-9DFB-4F84-81D4-9FD33895CCC2
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Calculate nightly sales summaries.
+
+
+    **Proposed solution:** Use Batch processing.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+
+    Typical use case: Calculate nightly sales summaries.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - batch-processing
+  - solution-evaluation
+- uid: 9FFF741E-DAAB-489F-9F35-A7FA06115A04
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Batch processing?
+
+
+    {{CHOICE}}
+  answer: >-
+    Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+
+    Typical use case: Calculate nightly sales summaries.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ handles accumulated data at scheduled or discrete intervals.
+    - id: B
+      label: Online transaction processing handles frequent short business transactions.
+    - id: C
+      label: ______ stands for atomicity, consistency, isolation, and durability in transactional processing.
+    - id: D
+      label: ______ analyzes incoming events continuously or with low latency.
+  tags:
+  - dp900
+  - batch-processing
+  - single-choice
+- uid: 554C2595-F212-445B-9006-A3E7325881FA
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Stream processing is and when you would use it.
+  answer: >-
+    Stream processing analyzes incoming events continuously or with low latency.
+
+
+    Typical use case: Flag anomalous sensor readings shortly after arrival.
+  elements: []
+  tags:
+  - dp900
+  - stream-processing
+  - open-question
+- uid: 06E0F95A-87DC-4803-9B6C-6FE9F67D7067
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Flag anomalous sensor readings shortly after arrival.
+
+
+    {{CHOICE}}
+  answer: >-
+    Stream processing: Stream processing analyzes incoming events continuously or with low latency.
+
+
+    Typical use case: Flag anomalous sensor readings shortly after arrival.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Data quality
+    - id: B
+      label: ACID
+    - id: C
+      label: Stream processing
+    - id: D
+      label: OLTP
+  tags:
+  - dp900
+  - stream-processing
+  - single-choice
+- uid: F57EC171-A586-4095-B46D-142DDA044676
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Stream processing: Stream processing analyzes incoming events continuously or with low latency.
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+
+    Typical use case: Flag anomalous sensor readings shortly after arrival.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Stream processing: ______ follows a defined schema such as rows and columns.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Database: ______ group changes into a unit that succeeds or rolls back.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Stream processing: ______ analyzes incoming events continuously or with low latency.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data pipeline monitoring: ______ tracks runs, failures, and performance of ingestion workflows.'
+    expected: true
+  tags:
+  - dp900
+  - stream-processing
+  - multiple-choice
+- uid: 42BA8B7D-CC7A-4EAF-8FE5-41B940FA9F48
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ analyzes incoming events continuously or with low latency."
+
+
+    {{CHOICE}}
+  answer: >-
+    Stream processing: Stream processing analyzes incoming events continuously or with low latency.
+
+
+    Typical use case: Flag anomalous sensor readings shortly after arrival.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Stream processing
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: Data ingestion
+    - id: D
+      label: Azure Synapse Analytics
+  tags:
+  - dp900
+  - stream-processing
+  - drop-down
+- uid: E1BE6311-575F-4F49-9EDB-0793BF9DFE00
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ retrieves values using unique keys. {{M1}}
+
+    - Online analytical processing supports aggregations and complex analysis over larger datasets. {{M2}}
+
+    - Extract, transform, load transforms data before loading it into the target destination. {{M3}}
+  answer: >-
+    - Key-value database: A key-value database retrieves values using unique keys.
+
+    - OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.
+
+    - ETL: Extract, transform, load transforms data before loading it into the target destination.
+
+
+    Typical use case: Clean incoming fields before inserting them into a warehouse.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Database transactions
+    - id: B
+      label: ETL
+    - id: C
+      label: OLAP
+    - id: D
+      label: Key-value database
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Database transactions
+    - id: B
+      label: ETL
+    - id: C
+      label: OLAP
+    - id: D
+      label: Key-value database
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Database transactions
+    - id: B
+      label: ETL
+    - id: C
+      label: OLAP
+    - id: D
+      label: Key-value database
+  tags:
+  - dp900
+  - etl
+  - matching
+- uid: 5F164A50-57DE-44BF-BBC8-D76DFAE67668
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Clean incoming fields before inserting them into a warehouse.
+
+
+    **Proposed solution:** Use ETL.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. ETL: Extract, transform, load transforms data before loading it into the target destination.
+
+
+    Typical use case: Clean incoming fields before inserting them into a warehouse.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - etl
+  - solution-evaluation
+- uid: 40A5DA9B-9C13-4A32-AD7B-4748736150B5
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes ETL?
+
+
+    {{CHOICE}}
+  answer: >-
+    ETL: Extract, transform, load transforms data before loading it into the target destination.
+
+
+    Typical use case: Clean incoming fields before inserting them into a warehouse.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ represents entities and relationships for connected-data queries.
+    - id: B
+      label: Extract, load, transform loads raw data first and transforms it in the target system.
+    - id: C
+      label: Extract, transform, load transforms data before loading it into the target destination.
+    - id: D
+      label: ______ provides a managed PostgreSQL database service.
+  tags:
+  - dp900
+  - etl
+  - single-choice
+- uid: 7B40AE9F-0CB6-4146-8454-24846253F7B9
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Extract, transform, load transforms data before loading it into the target destination.
+  answer: >-
+    ETL
+
+
+    Typical use case: Clean incoming fields before inserting them into a warehouse.
+  elements: []
+  tags:
+  - dp900
+  - etl
+  - fill-in-the-blank
+- uid: 4356D0B0-CDA5-4EC8-A2AA-9068EB689E06
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Land raw data in a scalable warehouse before modeling it.
+
+
+    {{CHOICE}}
+  answer: >-
+    ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+
+    Typical use case: Land raw data in a scalable warehouse before modeling it.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Azure Database for PostgreSQL
+    - id: B
+      label: ETL
+    - id: C
+      label: Data lake
+    - id: D
+      label: ELT
+  tags:
+  - dp900
+  - elt
+  - single-choice
+- uid: 37E46924-001A-45FB-9A1B-A273196DAECD
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+    - Database transactions: Transactions group changes into a unit that succeeds or rolls back.
+
+
+    Typical use case: Land raw data in a scalable warehouse before modeling it.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'ELT: Online transaction processing handles frequent short business transactions.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Analytical versus operational store: ______ represents entities and relationships for connected-data queries.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Database transactions: ______ group changes into a unit that succeeds or rolls back.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'ELT: Extract, load, transform loads raw data first and transforms it in the target system.'
+    expected: true
+  tags:
+  - dp900
+  - elt
+  - multiple-choice
+- uid: 6B97BFEC-080F-4E95-942D-E25F4CB56904
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "Extract, load, transform loads raw data first and transforms it in the target system."
+
+
+    {{CHOICE}}
+  answer: >-
+    ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+
+    Typical use case: Land raw data in a scalable warehouse before modeling it.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data lake
+    - id: B
+      label: ELT
+    - id: C
+      label: ETL
+    - id: D
+      label: Data warehouse
+  tags:
+  - dp900
+  - elt
+  - drop-down
+- uid: B713314A-E124-4433-B411-997FCC7725DC
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system. {{S1}}
+
+    - Power BI: ______ provides managed SQL Server compatibility for many instance-level features. {{S2}}
+
+    - Batch processing: ______ handles accumulated data at scheduled or discrete intervals. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+    - Power BI: Power BI creates semantic models, reports, and interactive visualizations.
+
+    - Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+
+    Typical use case: Land raw data in a scalable warehouse before modeling it.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - elt
+  - yes-no
+- uid: 8EB72C51-2A82-4970-B8C9-E8C6B12B80BC
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Build enterprise reporting across sales and operations.
+
+
+    **Proposed solution:** Use Graph database.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Data warehouse.
+
+
+    Typical use case: Build enterprise reporting across sales and operations.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - data-warehouse
+  - solution-evaluation
+- uid: A5A3A92D-F508-4E85-805D-48F9814968AD
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Data warehouse?
+
+
+    {{CHOICE}}
+  answer: >-
+    Data warehouse: A data warehouse stores curated data for cross-source analytical queries.
+
+
+    Typical use case: Build enterprise reporting across sales and operations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ represents entities and relationships for connected-data queries.
+    - id: B
+      label: ______ provides a managed PostgreSQL database service.
+    - id: C
+      label: Operational stores optimize application transactions while analytical stores optimize broad aggregation.
+    - id: D
+      label: ______ stores curated data for cross-source analytical queries.
+  tags:
+  - dp900
+  - data-warehouse
+  - single-choice
+- uid: B9275BAB-D260-4047-9A11-426DC0FAA1E6
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ stores curated data for cross-source analytical queries.
+  answer: >-
+    Data warehouse
+
+
+    Typical use case: Build enterprise reporting across sales and operations.
+  elements: []
+  tags:
+  - dp900
+  - data-warehouse
+  - fill-in-the-blank
+- uid: E4F90DFC-E222-4FF9-9F22-F806E2921EB7
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Data warehouse is and when you would use it.
+  answer: >-
+    A data warehouse stores curated data for cross-source analytical queries.
+
+
+    Typical use case: Build enterprise reporting across sales and operations.
+  elements: []
+  tags:
+  - dp900
+  - data-warehouse
+  - open-question
+- uid: C9D543CE-A85A-4B36-9D51-D1A4BD7C0BD2
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Data lake: A data lake stores large volumes of raw structured and unstructured data.
+
+    - Power BI: Power BI creates semantic models, reports, and interactive visualizations.
+
+
+    Typical use case: Land raw clickstream JSON and image files for later analysis.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Data lake: ______ stands for atomicity, consistency, isolation, and durability in transactional processing.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: ______ analyzes incoming events continuously or with low latency.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Power BI: ______ creates semantic models, reports, and interactive visualizations.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data lake: ______ stores large volumes of raw structured and unstructured data.'
+    expected: true
+  tags:
+  - dp900
+  - data-lake
+  - multiple-choice
+- uid: BEEB35EE-761D-49D7-89B7-A158E58F5C57
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ stores large volumes of raw structured and unstructured data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Data lake: A data lake stores large volumes of raw structured and unstructured data.
+
+
+    Typical use case: Land raw clickstream JSON and image files for later analysis.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Data lake
+    - id: B
+      label: Unstructured data
+    - id: C
+      label: Azure Blob Storage
+    - id: D
+      label: Document database
+  tags:
+  - dp900
+  - data-lake
+  - drop-down
+- uid: C2EAB103-6FA7-45C0-A4D7-ACDE892BB259
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Azure SQL Managed Instance: ______ provides managed SQL Server compatibility for many instance-level features. {{S1}}
+
+    - Data lake: ______ is a managed relational database service based on SQL Server. {{S2}}
+
+    - Stream processing: ______ analyzes incoming events continuously or with low latency. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Azure SQL Managed Instance: Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
+
+    - Data lake: A data lake stores large volumes of raw structured and unstructured data.
+
+    - Stream processing: Stream processing analyzes incoming events continuously or with low latency.
+
+
+    Typical use case: Land raw clickstream JSON and image files for later analysis.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - data-lake
+  - yes-no
+- uid: 0B55BBC9-477F-45DA-AB26-60E9C1B322E5
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ protects data from unauthorized access, use, or disclosure. {{M1}}
+
+    - ______ stores large volumes of raw structured and unstructured data. {{M2}}
+
+    - ______ tracks runs, failures, and performance of ingestion workflows. {{M3}}
+  answer: >-
+    - Data security: Data security protects data from unauthorized access, use, or disclosure.
+
+    - Data lake: A data lake stores large volumes of raw structured and unstructured data.
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+
+    Typical use case: Land raw clickstream JSON and image files for later analysis.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data lake
+    - id: B
+      label: Data security
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: ACID
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Data lake
+    - id: B
+      label: Data security
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: ACID
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Data lake
+    - id: B
+      label: Data security
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: ACID
+  tags:
+  - dp900
+  - data-lake
+  - matching
+- uid: 07891198-F75D-4EB4-8C66-398E057D9CF6
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Lakehouse?
+
+
+    {{CHOICE}}
+  answer: >-
+    Lakehouse: A lakehouse combines lake-style storage with capabilities for analytics and structured tables.
+
+
+    Typical use case: Run SQL analytics over managed lake files.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ combines lake-style storage with capabilities for analytics and structured tables.
+    - id: B
+      label: ______ is object storage for large amounts of unstructured data.
+    - id: C
+      label: ______ brings source data into a platform for storage or processing.
+    - id: D
+      label: ______ combines related rows from multiple tables according to a condition.
+  tags:
+  - dp900
+  - lakehouse
+  - single-choice
+- uid: 1E3DC743-8FC1-421F-86BC-ECF5283D8B27
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ combines lake-style storage with capabilities for analytics and structured tables.
+  answer: >-
+    Lakehouse
+
+
+    Typical use case: Run SQL analytics over managed lake files.
+  elements: []
+  tags:
+  - dp900
+  - lakehouse
+  - fill-in-the-blank
+- uid: A8D07AA2-7658-4DF2-B938-649D8152E4FA
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Lakehouse is and when you would use it.
+  answer: >-
+    A lakehouse combines lake-style storage with capabilities for analytics and structured tables.
+
+
+    Typical use case: Run SQL analytics over managed lake files.
+  elements: []
+  tags:
+  - dp900
+  - lakehouse
+  - open-question
+- uid: 245E096E-3243-43D1-80E4-7A07BBE62993
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Run SQL analytics over managed lake files.
+
+
+    {{CHOICE}}
+  answer: >-
+    Lakehouse: A lakehouse combines lake-style storage with capabilities for analytics and structured tables.
+
+
+    Typical use case: Run SQL analytics over managed lake files.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Lakehouse
+    - id: B
+      label: Relational database
+    - id: C
+      label: SQL JOIN
+    - id: D
+      label: Data ingestion
+  tags:
+  - dp900
+  - lakehouse
+  - single-choice
+- uid: F06DE346-89E5-4BF5-86DB-2BC8138F9B61
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ is object storage for large amounts of unstructured data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Blob Storage: Azure Blob Storage is object storage for large amounts of unstructured data.
+
+
+    Typical use case: Store backups, logs, and documents.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: Data ingestion
+    - id: C
+      label: Data lake
+    - id: D
+      label: Indexes
+  tags:
+  - dp900
+  - azure-blob-storage
+  - drop-down
+- uid: 1744F524-3C0B-46E0-9BB1-436658BE6111
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection. {{S1}}
+
+    - Azure Blob Storage: ______ follows a defined schema such as rows and columns. {{S2}}
+
+    - Graph database: ______ follows a defined schema such as rows and columns. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+    - Azure Blob Storage: Azure Blob Storage is object storage for large amounts of unstructured data.
+
+    - Graph database: A graph database represents entities and relationships for connected-data queries.
+
+
+    Typical use case: Store backups, logs, and documents.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-blob-storage
+  - yes-no
+- uid: 339ADA1B-75D2-46FD-BDDA-B40D21517599
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ unifies data engineering, integration, warehousing, and BI experiences. {{M1}}
+
+    - ______ is object storage for large amounts of unstructured data. {{M2}}
+
+    - ______ handles changes to fields and structure over time. {{M3}}
+  answer: >-
+    - Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
+
+    - Azure Blob Storage: Azure Blob Storage is object storage for large amounts of unstructured data.
+
+    - Schema evolution: Schema evolution handles changes to fields and structure over time.
+
+
+    Typical use case: Store backups, logs, and documents.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Schema evolution
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: Azure Blob Storage
+    - id: D
+      label: Batch processing
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Schema evolution
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: Azure Blob Storage
+    - id: D
+      label: Batch processing
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Schema evolution
+    - id: B
+      label: Microsoft Fabric
+    - id: C
+      label: Azure Blob Storage
+    - id: D
+      label: Batch processing
+  tags:
+  - dp900
+  - azure-blob-storage
+  - matching
+- uid: EC1A5ACC-3A9E-4259-B1D5-8C2EB7E70D78
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Store backups, logs, and documents.
+
+
+    **Proposed solution:** Use Azure Blob Storage.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Blob Storage: Azure Blob Storage is object storage for large amounts of unstructured data.
+
+
+    Typical use case: Store backups, logs, and documents.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-blob-storage
+  - solution-evaluation
+- uid: 1CC9DFA8-2D4C-4DF1-93E8-3C2BF424AEDC
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ offers managed SMB and NFS file shares.
+  answer: >-
+    Azure Files
+
+
+    Typical use case: Provide shared file storage to several virtual machines.
+  elements: []
+  tags:
+  - dp900
+  - azure-files
+  - fill-in-the-blank
+- uid: B03B2E2F-032B-4364-A872-D21BA67D9490
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Files is and when you would use it.
+  answer: >-
+    Azure Files offers managed SMB and NFS file shares.
+
+
+    Typical use case: Provide shared file storage to several virtual machines.
+  elements: []
+  tags:
+  - dp900
+  - azure-files
+  - open-question
+- uid: 527FC015-7DFC-4031-B9CB-472C26B46F81
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Provide shared file storage to several virtual machines.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Files: Azure Files offers managed SMB and NFS file shares.
+
+
+    Typical use case: Provide shared file storage to several virtual machines.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Azure Files
+    - id: B
+      label: Data security
+    - id: C
+      label: Unstructured data
+    - id: D
+      label: Azure Database for PostgreSQL
+  tags:
+  - dp900
+  - azure-files
+  - single-choice
+- uid: 537D83FE-ED5D-46E1-830A-1525A6B08335
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Files: Azure Files offers managed SMB and NFS file shares.
+
+    - Primary key: A primary key uniquely identifies a row in a relational table.
+
+
+    Typical use case: Provide shared file storage to several virtual machines.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Azure Files: ______ offers managed SMB and NFS file shares.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Primary key: ______ uniquely identifies a row in a relational table.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'SQL JOIN: ______ represents entities and relationships for connected-data queries.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Files: Online transaction processing handles frequent short business transactions.'
+    expected: false
+  tags:
+  - dp900
+  - azure-files
+  - multiple-choice
+- uid: FEDB2C0A-23FE-4653-914B-3C85AC5E37B9
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Unstructured data: ______ does not use a fixed tabular schema. {{S1}}
+
+    - Business intelligence lifecycle: ______ handles changes to fields and structure over time. {{S2}}
+
+    - Azure SQL Database: ______ is a managed relational database service based on SQL Server. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Unstructured data: Unstructured data does not use a fixed tabular schema.
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+    - Azure SQL Database: Azure SQL Database is a managed relational database service based on SQL Server.
+
+
+    Typical use case: Run a cloud application database without managing the database host OS.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-sql-database
+  - yes-no
+- uid: 94ED9D64-985B-4993-AC32-3E837AE927BC
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ is a managed relational database service based on SQL Server. {{M1}}
+
+    - Extract, load, transform loads raw data first and transforms it in the target system. {{M2}}
+
+    - ______ handles accumulated data at scheduled or discrete intervals. {{M3}}
+  answer: >-
+    - Azure SQL Database: Azure SQL Database is a managed relational database service based on SQL Server.
+
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+    - Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+
+    Typical use case: Run a cloud application database without managing the database host OS.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: Batch processing
+    - id: C
+      label: Indexes
+    - id: D
+      label: ELT
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: Batch processing
+    - id: C
+      label: Indexes
+    - id: D
+      label: ELT
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure SQL Database
+    - id: B
+      label: Batch processing
+    - id: C
+      label: Indexes
+    - id: D
+      label: ELT
+  tags:
+  - dp900
+  - azure-sql-database
+  - matching
+- uid: FE3D3117-D786-466C-99F1-0BFD92332C67
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Run a cloud application database without managing the database host OS.
+
+
+    **Proposed solution:** Use Azure SQL Database.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure SQL Database: Azure SQL Database is a managed relational database service based on SQL Server.
+
+
+    Typical use case: Run a cloud application database without managing the database host OS.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-sql-database
+  - solution-evaluation
+- uid: 1DB2B3E3-211B-4CF0-BA8A-086E17706F4D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure SQL Database?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure SQL Database: Azure SQL Database is a managed relational database service based on SQL Server.
+
+
+    Typical use case: Run a cloud application database without managing the database host OS.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ is a managed relational database service based on SQL Server.
+    - id: B
+      label: ______ organizes data into related tables with keys and schema.
+    - id: C
+      label: ______ uniquely identifies a row in a relational table.
+    - id: D
+      label: ______ provides a managed PostgreSQL database service.
+  tags:
+  - dp900
+  - azure-sql-database
+  - single-choice
+- uid: 304E85E7-8E8C-4BE7-B635-4F38915E7FB1
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure SQL Managed Instance is and when you would use it.
+  answer: >-
+    Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
+
+
+    Typical use case: Migrate a SQL Server workload that requires instance-oriented capabilities.
+  elements: []
+  tags:
+  - dp900
+  - azure-sql-managed-instance
+  - open-question
+- uid: 6023BDBB-6928-49D5-A375-863EC9442A52
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Migrate a SQL Server workload that requires instance-oriented capabilities.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure SQL Managed Instance: Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
+
+
+    Typical use case: Migrate a SQL Server workload that requires instance-oriented capabilities.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: SQL SELECT
+    - id: B
+      label: Azure SQL Database
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: Azure Synapse Analytics
+  tags:
+  - dp900
+  - azure-sql-managed-instance
+  - single-choice
+- uid: B0AA53C5-E103-48C4-BDAA-58F96728E06F
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure SQL Managed Instance: Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
+
+    - Schema evolution: Schema evolution handles changes to fields and structure over time.
+
+
+    Typical use case: Migrate a SQL Server workload that requires instance-oriented capabilities.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Schema evolution: ______ handles changes to fields and structure over time.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Lakehouse: ______ defines relationships, measures, and business meaning for analysis.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: ______ provides managed SQL Server compatibility for many instance-level features.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure SQL Managed Instance: ______ handles accumulated data at scheduled or discrete intervals.'
+    expected: false
+  tags:
+  - dp900
+  - azure-sql-managed-instance
+  - multiple-choice
+- uid: 29B567DB-B091-4228-A89B-50F9143BA46D
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provides managed SQL Server compatibility for many instance-level features."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure SQL Managed Instance: Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
+
+
+    Typical use case: Migrate a SQL Server workload that requires instance-oriented capabilities.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Database for PostgreSQL
+    - id: B
+      label: Azure Synapse Analytics
+    - id: C
+      label: Azure SQL Managed Instance
+    - id: D
+      label: SQL SELECT
+  tags:
+  - dp900
+  - azure-sql-managed-instance
+  - drop-down
+- uid: C06A5FC9-8A76-4E18-A74E-C1A1AD26743C
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ concerns accuracy, completeness, consistency, and timeliness. {{M1}}
+
+    - ______ gives greater operating-system and instance control with more management responsibility. {{M2}}
+
+    - ______ tracks runs, failures, and performance of ingestion workflows. {{M3}}
+  answer: >-
+    - Data quality: Data quality concerns accuracy, completeness, consistency, and timeliness.
+
+    - SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+
+    Typical use case: Lift and shift a SQL Server deployment with custom host requirements.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: SQL Server on Azure VMs
+    - id: B
+      label: Relational database
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: Data quality
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: SQL Server on Azure VMs
+    - id: B
+      label: Relational database
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: Data quality
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: SQL Server on Azure VMs
+    - id: B
+      label: Relational database
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: Data quality
+  tags:
+  - dp900
+  - sql-server-on-azure-vms
+  - matching
+- uid: 66362368-A711-4F3F-90D2-CA59ED44F5CA
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Lift and shift a SQL Server deployment with custom host requirements.
+
+
+    **Proposed solution:** Use SQL Server on Azure VMs.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
+
+
+    Typical use case: Lift and shift a SQL Server deployment with custom host requirements.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - sql-server-on-azure-vms
+  - solution-evaluation
+- uid: 33CC6112-46B0-4668-B35B-A9DA40F356AD
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes SQL Server on Azure VMs?
+
+
+    {{CHOICE}}
+  answer: >-
+    SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
+
+
+    Typical use case: Lift and shift a SQL Server deployment with custom host requirements.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ retrieves selected data from database tables or views.
+    - id: B
+      label: ______ gives greater operating-system and instance control with more management responsibility.
+    - id: C
+      label: ______ aggregates rows according to one or more grouping columns.
+    - id: D
+      label: ______ is a managed relational database service based on SQL Server.
+  tags:
+  - dp900
+  - sql-server-on-azure-vms
+  - single-choice
+- uid: 3110115F-7CF9-40AF-BB14-9E8E651B12A3
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ gives greater operating-system and instance control with more management responsibility.
+  answer: >-
+    SQL Server on Azure VMs
+
+
+    Typical use case: Lift and shift a SQL Server deployment with custom host requirements.
+  elements: []
+  tags:
+  - dp900
+  - sql-server-on-azure-vms
+  - fill-in-the-blank
+- uid: F82EF681-7DFC-444A-A1F4-C349BB616554
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Host an application built for PostgreSQL with managed platform operations.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Database for PostgreSQL: Azure Database for PostgreSQL provides a managed PostgreSQL database service.
+
+
+    Typical use case: Host an application built for PostgreSQL with managed platform operations.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Key-value database
+    - id: B
+      label: Relational database
+    - id: C
+      label: Azure Database for PostgreSQL
+    - id: D
+      label: Azure SQL Managed Instance
+  tags:
+  - dp900
+  - azure-database-for-postgresql
+  - single-choice
+- uid: 7C8B71C7-67E1-4476-B26F-F1C47C1983DD
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Database for PostgreSQL: Azure Database for PostgreSQL provides a managed PostgreSQL database service.
+
+    - Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
+
+
+    Typical use case: Host an application built for PostgreSQL with managed platform operations.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Semi-structured data: ______ distributes data across storage or compute partitions to scale.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Azure Database for PostgreSQL: ______ unifies data engineering, integration, warehousing, and BI experiences.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Database for PostgreSQL: ______ provides a managed PostgreSQL database service.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data visualization: ______ uses charts and visual elements to communicate patterns and findings.'
+    expected: true
+  tags:
+  - dp900
+  - azure-database-for-postgresql
+  - multiple-choice
+- uid: 923E3D3E-0A9E-4808-8420-2C3E3D2DFAE9
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ provides a managed PostgreSQL database service."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Database for PostgreSQL: Azure Database for PostgreSQL provides a managed PostgreSQL database service.
+
+
+    Typical use case: Host an application built for PostgreSQL with managed platform operations.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: SQL SELECT
+    - id: B
+      label: Azure Files
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Azure Database for PostgreSQL
+  tags:
+  - dp900
+  - azure-database-for-postgresql
+  - drop-down
+- uid: EEB6E4D9-3F5A-4004-8908-59A9671C6A5A
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data governance: ______ sets policies for quality, ownership, security, and acceptable data use. {{S1}}
+
+    - Azure Database for PostgreSQL: An index can improve lookup performance at a storage and write overhead. {{S2}}
+
+    - SQL GROUP BY: ______ aggregates rows according to one or more grouping columns. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
+
+    - Azure Database for PostgreSQL: Azure Database for PostgreSQL provides a managed PostgreSQL database service.
+
+    - SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+
+    Typical use case: Host an application built for PostgreSQL with managed platform operations.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-database-for-postgresql
+  - yes-no
+- uid: E6584E09-134D-4D45-9A28-B74F0C4B9337
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Store application data needing low-latency access at global scale.
+
+
+    **Proposed solution:** Use Azure Cosmos DB.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Cosmos DB: Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
+
+
+    Typical use case: Store application data needing low-latency access at global scale.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-cosmos-db
+  - solution-evaluation
+- uid: EFA6B31B-2EC1-4342-9591-B0D507A1BDFC
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Cosmos DB?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Cosmos DB: Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
+
+
+    Typical use case: Store application data needing low-latency access at global scale.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ describe how quickly distributed replicas agree on a value.
+    - id: B
+      label: ______ retrieves selected data from database tables or views.
+    - id: C
+      label: ______ brings source data into a platform for storage or processing.
+    - id: D
+      label: ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models.
+  tags:
+  - dp900
+  - azure-cosmos-db
+  - single-choice
+- uid: 1E84EFC1-1A85-4E58-9EB9-58D5DC4490FE
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models.
+  answer: >-
+    Azure Cosmos DB
+
+
+    Typical use case: Store application data needing low-latency access at global scale.
+  elements: []
+  tags:
+  - dp900
+  - azure-cosmos-db
+  - fill-in-the-blank
+- uid: F2132C41-52CF-4519-8501-ABA8F2A086F6
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Azure Cosmos DB is and when you would use it.
+  answer: >-
+    Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
+
+
+    Typical use case: Store application data needing low-latency access at global scale.
+  elements: []
+  tags:
+  - dp900
+  - azure-cosmos-db
+  - open-question
+- uid: 3494A2D0-EFDC-4091-BF15-1CCEAE664D24
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Document database: A document database stores self-contained records such as JSON documents.
+
+    - Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
+
+
+    Typical use case: Store catalog items with varying attributes.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Document database: ______ stores self-contained records such as JSON documents.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Data quality: Extract, transform, load transforms data before loading it into the target destination.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Document database: ______ defines relationships, measures, and business meaning for analysis.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Data visualization: ______ uses charts and visual elements to communicate patterns and findings.'
+    expected: true
+  tags:
+  - dp900
+  - document-database
+  - multiple-choice
+- uid: 21E0AE4B-A9EC-445A-A953-D05F14867ADC
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ stores self-contained records such as JSON documents."
+
+
+    {{CHOICE}}
+  answer: >-
+    Document database: A document database stores self-contained records such as JSON documents.
+
+
+    Typical use case: Store catalog items with varying attributes.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Key-value database
+    - id: B
+      label: Document database
+    - id: C
+      label: SQL SELECT
+    - id: D
+      label: Azure Database for PostgreSQL
+  tags:
+  - dp900
+  - document-database
+  - drop-down
+- uid: 5B9BE31F-C1A6-4CEE-AC52-CF82F67249F5
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Schema evolution: ______ handles changes to fields and structure over time. {{S1}}
+
+    - OLAP: An index can improve lookup performance at a storage and write overhead. {{S2}}
+
+    - Document database: ______ stores self-contained records such as JSON documents. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Schema evolution: Schema evolution handles changes to fields and structure over time.
+
+    - OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.
+
+    - Document database: A document database stores self-contained records such as JSON documents.
+
+
+    Typical use case: Store catalog items with varying attributes.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - document-database
+  - yes-no
+- uid: 80F7892A-DC6B-46FB-BF51-A73746C1A796
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ unifies data engineering, integration, warehousing, and BI experiences. {{M1}}
+
+    - ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{M2}}
+
+    - ______ stores self-contained records such as JSON documents. {{M3}}
+  answer: >-
+    - Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
+
+    - Normalization: Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.
+
+    - Document database: A document database stores self-contained records such as JSON documents.
+
+
+    Typical use case: Store catalog items with varying attributes.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Normalization
+    - id: B
+      label: Partitioning
+    - id: C
+      label: Document database
+    - id: D
+      label: Microsoft Fabric
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Normalization
+    - id: B
+      label: Partitioning
+    - id: C
+      label: Document database
+    - id: D
+      label: Microsoft Fabric
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Normalization
+    - id: B
+      label: Partitioning
+    - id: C
+      label: Document database
+    - id: D
+      label: Microsoft Fabric
+  tags:
+  - dp900
+  - document-database
+  - matching
+- uid: 861837DF-1334-470D-BF3A-3C6E0DDB160E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Key-value database?
+
+
+    {{CHOICE}}
+  answer: >-
+    Key-value database: A key-value database retrieves values using unique keys.
+
+
+    Typical use case: Cache session information by session ID.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ uniquely identifies a row in a relational table.
+    - id: B
+      label: ______ represents entities and relationships for connected-data queries.
+    - id: C
+      label: ______ retrieves values using unique keys.
+    - id: D
+      label: ______ provides a managed PostgreSQL database service.
+  tags:
+  - dp900
+  - key-value-database
+  - single-choice
+- uid: 00E402C5-7358-4BFA-A968-B39264169C9C
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ retrieves values using unique keys.
+  answer: >-
+    Key-value database
+
+
+    Typical use case: Cache session information by session ID.
+  elements: []
+  tags:
+  - dp900
+  - key-value-database
+  - fill-in-the-blank
+- uid: 2DE010FA-A944-486F-88EB-8FAD48D4C426
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Key-value database is and when you would use it.
+  answer: >-
+    A key-value database retrieves values using unique keys.
+
+
+    Typical use case: Cache session information by session ID.
+  elements: []
+  tags:
+  - dp900
+  - key-value-database
+  - open-question
+- uid: 30B2347E-38A7-4605-A8AB-B573D1A58643
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Cache session information by session ID.
+
+
+    {{CHOICE}}
+  answer: >-
+    Key-value database: A key-value database retrieves values using unique keys.
+
+
+    Typical use case: Cache session information by session ID.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Primary key
+    - id: B
+      label: Relational database
+    - id: C
+      label: Key-value database
+    - id: D
+      label: SQL SELECT
+  tags:
+  - dp900
+  - key-value-database
+  - single-choice
+- uid: 91D19D56-1D91-4543-B9A6-753C3B3974F4
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ represents entities and relationships for connected-data queries."
+
+
+    {{CHOICE}}
+  answer: >-
+    Graph database: A graph database represents entities and relationships for connected-data queries.
+
+
+    Typical use case: Analyze social connections or dependency networks.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Azure Database for PostgreSQL
+    - id: B
+      label: Graph database
+    - id: C
+      label: Azure SQL Database
+    - id: D
+      label: Data warehouse
+  tags:
+  - dp900
+  - graph-database
+  - drop-down
+- uid: 03BEE379-A739-491D-A597-97729B3B047F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Structured data: ______ analyzes incoming events continuously or with low latency. {{S1}}
+
+    - Indexes: Extract, transform, load transforms data before loading it into the target destination. {{S2}}
+
+    - Graph database: ______ represents entities and relationships for connected-data queries. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Structured data: Structured data follows a defined schema such as rows and columns.
+
+    - Indexes: An index can improve lookup performance at a storage and write overhead.
+
+    - Graph database: A graph database represents entities and relationships for connected-data queries.
+
+
+    Typical use case: Analyze social connections or dependency networks.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - graph-database
+  - yes-no
+- uid: C39FC035-28F4-4A6F-B2D1-244461511BBA
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ represents entities and relationships for connected-data queries. {{M1}}
+
+    - ______ aggregates rows according to one or more grouping columns. {{M2}}
+
+    - ______ sets policies for quality, ownership, security, and acceptable data use. {{M3}}
+  answer: >-
+    - Graph database: A graph database represents entities and relationships for connected-data queries.
+
+    - SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+    - Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
+
+
+    Typical use case: Analyze social connections or dependency networks.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Relational versus NoSQL choice
+    - id: B
+      label: Graph database
+    - id: C
+      label: SQL GROUP BY
+    - id: D
+      label: Data governance
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Relational versus NoSQL choice
+    - id: B
+      label: Graph database
+    - id: C
+      label: SQL GROUP BY
+    - id: D
+      label: Data governance
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Relational versus NoSQL choice
+    - id: B
+      label: Graph database
+    - id: C
+      label: SQL GROUP BY
+    - id: D
+      label: Data governance
+  tags:
+  - dp900
+  - graph-database
+  - matching
+- uid: ABDF453B-A225-4345-BD09-018A08BD398A
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Analyze social connections or dependency networks.
+
+
+    **Proposed solution:** Use Data warehouse.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Graph database.
+
+
+    Typical use case: Analyze social connections or dependency networks.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - graph-database
+  - solution-evaluation
+- uid: 7D8B85E7-9773-41DD-8310-6DC19D012D90
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ distributes data across storage or compute partitions to scale.
+  answer: >-
+    Partitioning
+
+
+    Typical use case: Choose a partition key that spreads workload evenly.
+  elements: []
+  tags:
+  - dp900
+  - partitioning
+  - fill-in-the-blank
+- uid: 30EF8553-281E-42A2-84A4-AB664A178EA2
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Partitioning is and when you would use it.
+  answer: >-
+    Partitioning distributes data across storage or compute partitions to scale.
+
+
+    Typical use case: Choose a partition key that spreads workload evenly.
+  elements: []
+  tags:
+  - dp900
+  - partitioning
+  - open-question
+- uid: B262BCF9-8C01-475E-9EBB-F50A1CB1D2E6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Choose a partition key that spreads workload evenly.
+
+
+    {{CHOICE}}
+  answer: >-
+    Partitioning: Partitioning distributes data across storage or compute partitions to scale.
+
+
+    Typical use case: Choose a partition key that spreads workload evenly.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Partitioning
+    - id: B
+      label: Azure Blob Storage
+    - id: C
+      label: Indexes
+    - id: D
+      label: Data ingestion
+  tags:
+  - dp900
+  - partitioning
+  - single-choice
+- uid: 7423F9AC-3D23-43AE-B135-168BD6249350
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Partitioning: Partitioning distributes data across storage or compute partitions to scale.
+
+    - Primary key: A primary key uniquely identifies a row in a relational table.
+
+
+    Typical use case: Choose a partition key that spreads workload evenly.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Primary key: ______ uniquely identifies a row in a relational table.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Partitioning: ______ distributes data across storage or compute partitions to scale.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Partitioning: ______ stores self-contained records such as JSON documents.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'SQL JOIN: ______ describe how quickly distributed replicas agree on a value.'
+    expected: false
+  tags:
+  - dp900
+  - partitioning
+  - multiple-choice
+- uid: 783E7D21-3BAA-4EFA-9805-F3622F8241B4
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Relational versus NoSQL choice: ______ analyzes incoming events continuously or with low latency. {{S1}}
+
+    - ETL: ______ provides managed SQL Server compatibility for many instance-level features. {{S2}}
+
+    - Consistency models: ______ describe how quickly distributed replicas agree on a value. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+    - ETL: Extract, transform, load transforms data before loading it into the target destination.
+
+    - Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
+
+
+    Typical use case: Choose a consistency level appropriate to an application’s tolerance for stale reads.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - consistency-models
+  - yes-no
+- uid: F1F17A87-042A-4D8E-A42A-4A6134CD6BCC
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ links a row to a key in another table and supports referential integrity. {{M1}}
+
+    - The data model, query patterns, scale, and consistency requirements determine database selection. {{M2}}
+
+    - ______ describe how quickly distributed replicas agree on a value. {{M3}}
+  answer: >-
+    - Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+    - Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
+
+
+    Typical use case: Choose a consistency level appropriate to an application’s tolerance for stale reads.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Relational versus NoSQL choice
+    - id: B
+      label: Business intelligence lifecycle
+    - id: C
+      label: Foreign key
+    - id: D
+      label: Consistency models
+  - id: M2
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Relational versus NoSQL choice
+    - id: B
+      label: Business intelligence lifecycle
+    - id: C
+      label: Foreign key
+    - id: D
+      label: Consistency models
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Relational versus NoSQL choice
+    - id: B
+      label: Business intelligence lifecycle
+    - id: C
+      label: Foreign key
+    - id: D
+      label: Consistency models
+  tags:
+  - dp900
+  - consistency-models
+  - matching
+- uid: CE036BB4-9DF9-4645-A89E-2F7E301FC19D
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Choose a consistency level appropriate to an application’s tolerance for stale reads.
+
+
+    **Proposed solution:** Use Consistency models.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
+
+
+    Typical use case: Choose a consistency level appropriate to an application’s tolerance for stale reads.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - consistency-models
+  - solution-evaluation
+- uid: B1A89098-CA62-442C-9EBB-F7C8B475759E
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Consistency models?
+
+
+    {{CHOICE}}
+  answer: >-
+    Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
+
+
+    Typical use case: Choose a consistency level appropriate to an application’s tolerance for stale reads.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ stands for atomicity, consistency, isolation, and durability in transactional processing.
+    - id: B
+      label: ______ creates semantic models, reports, and interactive visualizations.
+    - id: C
+      label: ______ retrieves values using unique keys.
+    - id: D
+      label: ______ describe how quickly distributed replicas agree on a value.
+  tags:
+  - dp900
+  - consistency-models
+  - single-choice
+- uid: BD31209F-AD7B-46BA-A83E-57490ED95774
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Data ingestion is and when you would use it.
+  answer: >-
+    Data ingestion brings source data into a platform for storage or processing.
+
+
+    Typical use case: Collect device telemetry from multiple producers.
+  elements: []
+  tags:
+  - dp900
+  - data-ingestion
+  - open-question
+- uid: 3694F738-BAC6-41BB-B838-C4E92209C05C
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Collect device telemetry from multiple producers.
+
+
+    {{CHOICE}}
+  answer: >-
+    Data ingestion: Data ingestion brings source data into a platform for storage or processing.
+
+
+    Typical use case: Collect device telemetry from multiple producers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: OLTP
+    - id: C
+      label: Partitioning
+    - id: D
+      label: Data ingestion
+  tags:
+  - dp900
+  - data-ingestion
+  - single-choice
+- uid: 9960D3C1-39F1-4493-B578-0839E16B760D
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Data ingestion: Data ingestion brings source data into a platform for storage or processing.
+
+    - Database transactions: Transactions group changes into a unit that succeeds or rolls back.
+
+
+    Typical use case: Collect device telemetry from multiple producers.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Data ingestion: ______ brings source data into a platform for storage or processing.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Analytical versus operational store: ______ uses charts and visual elements to communicate patterns and findings.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Data ingestion: Online analytical processing supports aggregations and complex analysis over larger datasets.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Database transactions: ______ group changes into a unit that succeeds or rolls back.'
+    expected: true
+  tags:
+  - dp900
+  - data-ingestion
+  - multiple-choice
+- uid: 202C3B08-CD2B-46C7-AB92-7C4B9F7146C5
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ brings source data into a platform for storage or processing."
+
+
+    {{CHOICE}}
+  answer: >-
+    Data ingestion: Data ingestion brings source data into a platform for storage or processing.
+
+
+    Typical use case: Collect device telemetry from multiple producers.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Data ingestion
+    - id: B
+      label: Stream processing
+    - id: C
+      label: Data warehouse
+    - id: D
+      label: Partitioning
+  tags:
+  - dp900
+  - data-ingestion
+  - drop-down
+- uid: FF74A6C7-4530-491D-81D9-C627CA850E68
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ stores self-contained records such as JSON documents. {{M1}}
+
+    - ______ retrieves selected data from database tables or views. {{M2}}
+
+    - ______ orchestrates data movement and transformation workflows. {{M3}}
+  answer: >-
+    - Document database: A document database stores self-contained records such as JSON documents.
+
+    - SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+    - Azure Data Factory: Azure Data Factory orchestrates data movement and transformation workflows.
+
+
+    Typical use case: Schedule data pipelines between storage and database systems.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Document database
+    - id: B
+      label: Azure Data Factory
+    - id: C
+      label: Data warehouse
+    - id: D
+      label: SQL SELECT
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Document database
+    - id: B
+      label: Azure Data Factory
+    - id: C
+      label: Data warehouse
+    - id: D
+      label: SQL SELECT
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Document database
+    - id: B
+      label: Azure Data Factory
+    - id: C
+      label: Data warehouse
+    - id: D
+      label: SQL SELECT
+  tags:
+  - dp900
+  - azure-data-factory
+  - matching
+- uid: 1B1F99FE-944C-4756-BDD9-913A30427D59
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Schedule data pipelines between storage and database systems.
+
+
+    **Proposed solution:** Use Azure Data Factory.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Azure Data Factory: Azure Data Factory orchestrates data movement and transformation workflows.
+
+
+    Typical use case: Schedule data pipelines between storage and database systems.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-data-factory
+  - solution-evaluation
+- uid: EC83D91E-A1D8-4E7F-A1ED-97AD10CB5BD0
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Azure Data Factory?
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Data Factory: Azure Data Factory orchestrates data movement and transformation workflows.
+
+
+    Typical use case: Schedule data pipelines between storage and database systems.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: ______ retrieves selected data from database tables or views.
+    - id: B
+      label: ______ orchestrates data movement and transformation workflows.
+    - id: C
+      label: ______ concerns accuracy, completeness, consistency, and timeliness.
+    - id: D
+      label: ______ brings source data into a platform for storage or processing.
+  tags:
+  - dp900
+  - azure-data-factory
+  - single-choice
+- uid: D4787059-B698-4D24-B5D6-8EA67B2F7319
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ orchestrates data movement and transformation workflows.
+  answer: >-
+    Azure Data Factory
+
+
+    Typical use case: Schedule data pipelines between storage and database systems.
+  elements: []
+  tags:
+  - dp900
+  - azure-data-factory
+  - fill-in-the-blank
+- uid: FA23902E-8C4C-4D58-BB0F-0E15810271DF
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Analyze curated datasets with SQL-based analytical tools.
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Synapse Analytics: Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.
+
+
+    Typical use case: Analyze curated datasets with SQL-based analytical tools.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: SQL JOIN
+    - id: B
+      label: Azure Synapse Analytics
+    - id: C
+      label: Azure Blob Storage
+    - id: D
+      label: Partitioning
+  tags:
+  - dp900
+  - azure-synapse-analytics
+  - single-choice
+- uid: 26F16263-86C9-4B54-AE06-BFC31D7E8B30
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Azure Synapse Analytics: Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.
+
+    - ELT: Extract, load, transform loads raw data first and transforms it in the target system.
+
+
+    Typical use case: Analyze curated datasets with SQL-based analytical tools.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Key-value database: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'ELT: Extract, load, transform loads raw data first and transforms it in the target system.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Azure Synapse Analytics: ______ gives greater operating-system and instance control with more management responsibility.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Azure Synapse Analytics: ______ combines enterprise analytics capabilities for SQL and large-scale data processing.'
+    expected: true
+  tags:
+  - dp900
+  - azure-synapse-analytics
+  - multiple-choice
+- uid: 15C99E27-780F-42B0-84B6-EBB737CD2BE7
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ combines enterprise analytics capabilities for SQL and large-scale data processing."
+
+
+    {{CHOICE}}
+  answer: >-
+    Azure Synapse Analytics: Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.
+
+
+    Typical use case: Analyze curated datasets with SQL-based analytical tools.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Blob Storage
+    - id: B
+      label: Azure SQL Database
+    - id: C
+      label: Azure Synapse Analytics
+    - id: D
+      label: SQL JOIN
+  tags:
+  - dp900
+  - azure-synapse-analytics
+  - drop-down
+- uid: 2F092C49-FC55-4C4D-B808-2E7138F64961
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{S1}}
+
+    - Azure Synapse Analytics: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S2}}
+
+    - Relational versus NoSQL choice: ______ defines relationships, measures, and business meaning for analysis. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+    - Azure Synapse Analytics: Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+
+    Typical use case: Analyze curated datasets with SQL-based analytical tools.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - azure-synapse-analytics
+  - yes-no
+- uid: CCA04951-A580-4E1D-A0DA-FCC54522ECB1
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Use OneLake-backed analytics in a shared environment.
+
+
+    **Proposed solution:** Use Microsoft Fabric.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
+
+
+    Typical use case: Use OneLake-backed analytics in a shared environment.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - microsoft-fabric
+  - solution-evaluation
+- uid: 776017DF-2804-483E-9B7B-B89B94A80272
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Microsoft Fabric?
+
+
+    {{CHOICE}}
+  answer: >-
+    Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
+
+
+    Typical use case: Use OneLake-backed analytics in a shared environment.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ is the unified logical data lake for Microsoft Fabric.
+    - id: B
+      label: ______ is a managed relational database service based on SQL Server.
+    - id: C
+      label: ______ unifies data engineering, integration, warehousing, and BI experiences.
+    - id: D
+      label: ______ protects data from unauthorized access, use, or disclosure.
+  tags:
+  - dp900
+  - microsoft-fabric
+  - single-choice
+- uid: 2C20E24A-5226-49D4-BE1E-C8E2540E6BF2
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ unifies data engineering, integration, warehousing, and BI experiences.
+  answer: >-
+    Microsoft Fabric
+
+
+    Typical use case: Use OneLake-backed analytics in a shared environment.
+  elements: []
+  tags:
+  - dp900
+  - microsoft-fabric
+  - fill-in-the-blank
+- uid: 6D962618-BBFB-4890-BFAB-A4886BDA5292
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Microsoft Fabric is and when you would use it.
+  answer: >-
+    Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
+
+
+    Typical use case: Use OneLake-backed analytics in a shared environment.
+  elements: []
+  tags:
+  - dp900
+  - microsoft-fabric
+  - open-question
+- uid: EA9FCBF3-7C36-4CC6-B3D4-4C9914F258F7
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - OneLake: OneLake is the unified logical data lake for Microsoft Fabric.
+
+    - SQL JOIN: JOIN combines related rows from multiple tables according to a condition.
+
+
+    Typical use case: Share analytical data across Fabric workloads.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'OneLake: ______ analyzes incoming events continuously or with low latency.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'SQL JOIN: ______ combines related rows from multiple tables according to a condition.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'SQL GROUP BY: ______ group changes into a unit that succeeds or rolls back.'
+    expected: false
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'OneLake: ______ is the unified logical data lake for Microsoft Fabric.'
+    expected: true
+  tags:
+  - dp900
+  - onelake
+  - multiple-choice
+- uid: C1C5EBCA-9225-48A9-8330-6D46BAE0F572
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ is the unified logical data lake for Microsoft Fabric."
+
+
+    {{CHOICE}}
+  answer: >-
+    OneLake: OneLake is the unified logical data lake for Microsoft Fabric.
+
+
+    Typical use case: Share analytical data across Fabric workloads.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Unstructured data
+    - id: B
+      label: Data lake
+    - id: C
+      label: OneLake
+    - id: D
+      label: Microsoft Fabric
+  tags:
+  - dp900
+  - onelake
+  - drop-down
+- uid: 4BFEFB16-6B04-48CE-B95B-65BABEE5C6F7
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Batch processing: ______ handles accumulated data at scheduled or discrete intervals. {{S1}}
+
+    - OneLake: ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{S2}}
+
+    - Foreign key: ______ links a row to a key in another table and supports referential integrity. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+    - OneLake: OneLake is the unified logical data lake for Microsoft Fabric.
+
+    - Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
+
+
+    Typical use case: Share analytical data across Fabric workloads.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - onelake
+  - yes-no
+- uid: E9C2E3D7-6203-430D-82E3-E6CA375BDC98
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ handles changes to fields and structure over time. {{M1}}
+
+    - ______ is the unified logical data lake for Microsoft Fabric. {{M2}}
+
+    - The data model, query patterns, scale, and consistency requirements determine database selection. {{M3}}
+  answer: >-
+    - Schema evolution: Schema evolution handles changes to fields and structure over time.
+
+    - OneLake: OneLake is the unified logical data lake for Microsoft Fabric.
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+
+    Typical use case: Share analytical data across Fabric workloads.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data governance
+    - id: B
+      label: Schema evolution
+    - id: C
+      label: OneLake
+    - id: D
+      label: Relational versus NoSQL choice
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Data governance
+    - id: B
+      label: Schema evolution
+    - id: C
+      label: OneLake
+    - id: D
+      label: Relational versus NoSQL choice
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Data governance
+    - id: B
+      label: Schema evolution
+    - id: C
+      label: OneLake
+    - id: D
+      label: Relational versus NoSQL choice
+  tags:
+  - dp900
+  - onelake
+  - matching
+- uid: 9AF9ACEA-3B00-44E1-8B03-ADEFD469C0FF
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Power BI?
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI: Power BI creates semantic models, reports, and interactive visualizations.
+
+
+    Typical use case: Present sales KPIs through an interactive dashboard.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: ______ provides a managed PostgreSQL database service.
+    - id: B
+      label: ______ describe how quickly distributed replicas agree on a value.
+    - id: C
+      label: ______ creates semantic models, reports, and interactive visualizations.
+    - id: D
+      label: ______ defines relationships, measures, and business meaning for analysis.
+  tags:
+  - dp900
+  - power-bi
+  - single-choice
+- uid: BF21605B-5550-489A-BF0B-ADAC04866ED6
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ creates semantic models, reports, and interactive visualizations.
+  answer: >-
+    Power BI
+
+
+    Typical use case: Present sales KPIs through an interactive dashboard.
+  elements: []
+  tags:
+  - dp900
+  - power-bi
+  - fill-in-the-blank
+- uid: 5B025D18-42A3-4AEA-9050-B6F66D122A05
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Power BI is and when you would use it.
+  answer: >-
+    Power BI creates semantic models, reports, and interactive visualizations.
+
+
+    Typical use case: Present sales KPIs through an interactive dashboard.
+  elements: []
+  tags:
+  - dp900
+  - power-bi
+  - open-question
+- uid: 99DE98B5-D39B-4E8A-BCD6-CD08A6DF055E
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Present sales KPIs through an interactive dashboard.
+
+
+    {{CHOICE}}
+  answer: >-
+    Power BI: Power BI creates semantic models, reports, and interactive visualizations.
+
+
+    Typical use case: Present sales KPIs through an interactive dashboard.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: Power BI
+    - id: B
+      label: Data security
+    - id: C
+      label: Azure Data Factory
+    - id: D
+      label: OneLake
+  tags:
+  - dp900
+  - power-bi
+  - single-choice
+- uid: BA1F5178-32EA-435A-ABA8-DB01EFA9FB4B
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ defines relationships, measures, and business meaning for analysis."
+
+
+    {{CHOICE}}
+  answer: >-
+    Semantic model: A semantic model defines relationships, measures, and business meaning for analysis.
+
+
+    Typical use case: Make consistent revenue measures available to multiple reports.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Azure Database for PostgreSQL
+    - id: B
+      label: Business intelligence lifecycle
+    - id: C
+      label: Semantic model
+    - id: D
+      label: Azure Data Factory
+  tags:
+  - dp900
+  - semantic-model
+  - drop-down
+- uid: 3B94049E-2304-439A-8E89-A6BDB3C8A0CE
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Normalization: ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{S1}}
+
+    - Semantic model: ______ defines relationships, measures, and business meaning for analysis. {{S2}}
+
+    - Schema evolution: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Normalization: Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.
+
+    - Semantic model: A semantic model defines relationships, measures, and business meaning for analysis.
+
+    - Schema evolution: Schema evolution handles changes to fields and structure over time.
+
+
+    Typical use case: Make consistent revenue measures available to multiple reports.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - semantic-model
+  - yes-no
+- uid: AF98BBA1-E836-4463-B5B8-9442BF832051
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ defines relationships, measures, and business meaning for analysis. {{M1}}
+
+    - ______ combines related rows from multiple tables according to a condition. {{M2}}
+
+    - ______ uniquely identifies a row in a relational table. {{M3}}
+  answer: >-
+    - Semantic model: A semantic model defines relationships, measures, and business meaning for analysis.
+
+    - SQL JOIN: JOIN combines related rows from multiple tables according to a condition.
+
+    - Primary key: A primary key uniquely identifies a row in a relational table.
+
+
+    Typical use case: Make consistent revenue measures available to multiple reports.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: ELT
+    - id: B
+      label: Primary key
+    - id: C
+      label: SQL JOIN
+    - id: D
+      label: Semantic model
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: ELT
+    - id: B
+      label: Primary key
+    - id: C
+      label: SQL JOIN
+    - id: D
+      label: Semantic model
+  - id: M3
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: ELT
+    - id: B
+      label: Primary key
+    - id: C
+      label: SQL JOIN
+    - id: D
+      label: Semantic model
+  tags:
+  - dp900
+  - semantic-model
+  - matching
+- uid: 4297D90F-BDA1-45EE-86FE-B2B49F5A05F9
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Make consistent revenue measures available to multiple reports.
+
+
+    **Proposed solution:** Use Semantic model.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Semantic model: A semantic model defines relationships, measures, and business meaning for analysis.
+
+
+    Typical use case: Make consistent revenue measures available to multiple reports.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - semantic-model
+  - solution-evaluation
+- uid: E18F18FC-5979-4605-A6B0-1D46EF5E3D40
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ uses charts and visual elements to communicate patterns and findings.
+  answer: >-
+    Data visualization
+
+
+    Typical use case: Use a trend chart for monthly sales changes.
+  elements: []
+  tags:
+  - dp900
+  - data-visualization
+  - fill-in-the-blank
+- uid: E557C0A5-96F2-4B67-A988-09811A79C095
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Data visualization is and when you would use it.
+  answer: >-
+    Data visualization uses charts and visual elements to communicate patterns and findings.
+
+
+    Typical use case: Use a trend chart for monthly sales changes.
+  elements: []
+  tags:
+  - dp900
+  - data-visualization
+  - open-question
+- uid: 9537A7D4-6FD5-4DD1-9EB4-DD9CEAAB46B6
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Use a trend chart for monthly sales changes.
+
+
+    {{CHOICE}}
+  answer: >-
+    Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
+
+
+    Typical use case: Use a trend chart for monthly sales changes.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: OneLake
+    - id: B
+      label: Azure Blob Storage
+    - id: C
+      label: Consistency models
+    - id: D
+      label: Data visualization
+  tags:
+  - dp900
+  - data-visualization
+  - single-choice
+- uid: 984F2E3A-8850-48FA-82C0-9A112DF3BB9A
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
+
+    - SQL SELECT: SELECT retrieves selected data from database tables or views.
+
+
+    Typical use case: Use a trend chart for monthly sales changes.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Data visualization: ______ tracks runs, failures, and performance of ingestion workflows.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Indexes: ______ analyzes incoming events continuously or with low latency.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Data visualization: ______ uses charts and visual elements to communicate patterns and findings.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'SQL SELECT: ______ retrieves selected data from database tables or views.'
+    expected: true
+  tags:
+  - dp900
+  - data-visualization
+  - multiple-choice
+- uid: 4026C60B-0F84-4BB2-BF75-FB9D81852170
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Document database: ______ defines relationships, measures, and business meaning for analysis. {{S1}}
+
+    - Data lake: ______ stores large volumes of raw structured and unstructured data. {{S2}}
+
+    - Data governance: ______ sets policies for quality, ownership, security, and acceptable data use. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Document database: A document database stores self-contained records such as JSON documents.
+
+    - Data lake: A data lake stores large volumes of raw structured and unstructured data.
+
+    - Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
+
+
+    Typical use case: Define who owns a customer dataset and who may access it.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - data-governance
+  - yes-no
+- uid: 7891326B-C944-4D15-B470-6FB65B14B095
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ sets policies for quality, ownership, security, and acceptable data use. {{M1}}
+
+    - ______ gives greater operating-system and instance control with more management responsibility. {{M2}}
+
+    - ______ uses charts and visual elements to communicate patterns and findings. {{M3}}
+  answer: >-
+    - Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
+
+    - SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
+
+    - Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
+
+
+    Typical use case: Define who owns a customer dataset and who may access it.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Data visualization
+    - id: B
+      label: SQL Server on Azure VMs
+    - id: C
+      label: Batch processing
+    - id: D
+      label: Data governance
+  - id: M2
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Data visualization
+    - id: B
+      label: SQL Server on Azure VMs
+    - id: C
+      label: Batch processing
+    - id: D
+      label: Data governance
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Data visualization
+    - id: B
+      label: SQL Server on Azure VMs
+    - id: C
+      label: Batch processing
+    - id: D
+      label: Data governance
+  tags:
+  - dp900
+  - data-governance
+  - matching
+- uid: 3DF202FE-D5A1-4654-BCD9-FCB558677055
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Define who owns a customer dataset and who may access it.
+
+
+    **Proposed solution:** Use Data governance.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
+
+
+    Typical use case: Define who owns a customer dataset and who may access it.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - data-governance
+  - solution-evaluation
+- uid: 254487B5-8789-4C93-A9A4-1420ABECC65B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Data governance?
+
+
+    {{CHOICE}}
+  answer: >-
+    Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
+
+
+    Typical use case: Define who owns a customer dataset and who may access it.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: A
+    options:
+    - id: A
+      label: ______ sets policies for quality, ownership, security, and acceptable data use.
+    - id: B
+      label: ______ orchestrates data movement and transformation workflows.
+    - id: C
+      label: ______ is the unified logical data lake for Microsoft Fabric.
+    - id: D
+      label: ______ concerns accuracy, completeness, consistency, and timeliness.
+  tags:
+  - dp900
+  - data-governance
+  - single-choice
+- uid: 540CD6DF-6230-44C1-92D8-53721580F044
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Data quality is and when you would use it.
+  answer: >-
+    Data quality concerns accuracy, completeness, consistency, and timeliness.
+
+
+    Typical use case: Detect missing customer identifiers before publishing reports.
+  elements: []
+  tags:
+  - dp900
+  - data-quality
+  - open-question
+- uid: 2A7F58E9-ABCD-44E1-947B-FB96BD961DD2
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Detect missing customer identifiers before publishing reports.
+
+
+    {{CHOICE}}
+  answer: >-
+    Data quality: Data quality concerns accuracy, completeness, consistency, and timeliness.
+
+
+    Typical use case: Detect missing customer identifiers before publishing reports.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Data security
+    - id: B
+      label: Data quality
+    - id: C
+      label: ACID
+    - id: D
+      label: Azure Database for PostgreSQL
+  tags:
+  - dp900
+  - data-quality
+  - single-choice
+- uid: 5ED238E8-87DD-47D4-BC45-19FB1FAB4F34
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Data quality: Data quality concerns accuracy, completeness, consistency, and timeliness.
+
+    - ETL: Extract, transform, load transforms data before loading it into the target destination.
+
+
+    Typical use case: Detect missing customer identifiers before publishing reports.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'Data quality: ______ links a row to a key in another table and supports referential integrity.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Analytical versus operational store: ______ aggregates rows according to one or more grouping columns.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Data quality: ______ concerns accuracy, completeness, consistency, and timeliness.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'ETL: Extract, transform, load transforms data before loading it into the target destination.'
+    expected: true
+  tags:
+  - dp900
+  - data-quality
+  - multiple-choice
+- uid: A797F7DE-353F-4C72-973D-2B47BD0AA3D0
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ concerns accuracy, completeness, consistency, and timeliness."
+
+
+    {{CHOICE}}
+  answer: >-
+    Data quality: Data quality concerns accuracy, completeness, consistency, and timeliness.
+
+
+    Typical use case: Detect missing customer identifiers before publishing reports.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Microsoft Fabric
+    - id: B
+      label: Data governance
+    - id: C
+      label: Data quality
+    - id: D
+      label: Unstructured data
+  tags:
+  - dp900
+  - data-quality
+  - drop-down
+- uid: 05E10AF3-48E4-4EF4-A383-31182821EAA1
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ uses charts and visual elements to communicate patterns and findings. {{M1}}
+
+    - ______ protects data from unauthorized access, use, or disclosure. {{M2}}
+
+    - ______ represents entities and relationships for connected-data queries. {{M3}}
+  answer: >-
+    - Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
+
+    - Data security: Data security protects data from unauthorized access, use, or disclosure.
+
+    - Graph database: A graph database represents entities and relationships for connected-data queries.
+
+
+    Typical use case: Restrict access to payroll records using least privilege.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Indexes
+    - id: B
+      label: Data visualization
+    - id: C
+      label: Graph database
+    - id: D
+      label: Data security
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Indexes
+    - id: B
+      label: Data visualization
+    - id: C
+      label: Graph database
+    - id: D
+      label: Data security
+  - id: M3
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Indexes
+    - id: B
+      label: Data visualization
+    - id: C
+      label: Graph database
+    - id: D
+      label: Data security
+  tags:
+  - dp900
+  - data-security
+  - matching
+- uid: 145A3D61-249F-45CD-BCE6-A34EE717D265
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Restrict access to payroll records using least privilege.
+
+
+    **Proposed solution:** Use Data security.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Data security: Data security protects data from unauthorized access, use, or disclosure.
+
+
+    Typical use case: Restrict access to payroll records using least privilege.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - data-security
+  - solution-evaluation
+- uid: 3C1833A2-F054-4878-ABC2-281DB9EB4A8D
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Data security?
+
+
+    {{CHOICE}}
+  answer: >-
+    Data security: Data security protects data from unauthorized access, use, or disclosure.
+
+
+    Typical use case: Restrict access to payroll records using least privilege.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ is the unified logical data lake for Microsoft Fabric.
+    - id: B
+      label: ______ provides a managed PostgreSQL database service.
+    - id: C
+      label: ______ sets policies for quality, ownership, security, and acceptable data use.
+    - id: D
+      label: ______ protects data from unauthorized access, use, or disclosure.
+  tags:
+  - dp900
+  - data-security
+  - single-choice
+- uid: FEF7D3C9-35DA-45B1-A055-0ADC1C4A3EB6
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ protects data from unauthorized access, use, or disclosure.
+  answer: >-
+    Data security
+
+
+    Typical use case: Restrict access to payroll records using least privilege.
+  elements: []
+  tags:
+  - dp900
+  - data-security
+  - fill-in-the-blank
+- uid: 36CC388E-40C3-4D05-9A77-0AC9C27170B5
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Choose relational storage for complex joins and a document store for flexible JSON records.
+
+
+    {{CHOICE}}
+  answer: >-
+    Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+
+    Typical use case: Choose relational storage for complex joins and a document store for flexible JSON records.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: B
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Relational versus NoSQL choice
+    - id: C
+      label: Relational database
+    - id: D
+      label: Azure Database for PostgreSQL
+  tags:
+  - dp900
+  - relational-versus-nosql-choice
+  - single-choice
+- uid: 4789B82D-3F29-4997-8A6B-6BA8CD589D50
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+    - Data security: Data security protects data from unauthorized access, use, or disclosure.
+
+
+    Typical use case: Choose relational storage for complex joins and a document store for flexible JSON records.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'ELT: ______ handles changes to fields and structure over time.'
+    expected: false
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Data security: ______ protects data from unauthorized access, use, or disclosure.'
+    expected: true
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Relational versus NoSQL choice: Operational stores optimize application transactions while analytical stores optimize broad aggregation.'
+    expected: false
+  tags:
+  - dp900
+  - relational-versus-nosql-choice
+  - multiple-choice
+- uid: 4F7645B6-D28D-4178-AD27-BF1B71EF5C27
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "The data model, query patterns, scale, and consistency requirements determine database selection."
+
+
+    {{CHOICE}}
+  answer: >-
+    Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+
+    Typical use case: Choose relational storage for complex joins and a document store for flexible JSON records.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Azure Cosmos DB
+    - id: B
+      label: Azure Database for PostgreSQL
+    - id: C
+      label: Data quality
+    - id: D
+      label: Relational versus NoSQL choice
+  tags:
+  - dp900
+  - relational-versus-nosql-choice
+  - drop-down
+- uid: 270DCF53-FB0E-44E1-A516-F06E7F2F00B9
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Data pipeline monitoring: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S1}}
+
+    - Batch processing: ______ handles accumulated data at scheduled or discrete intervals. {{S2}}
+
+    - Relational versus NoSQL choice: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+    - Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
+
+    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
+
+
+    Typical use case: Choose relational storage for complex joins and a document store for flexible JSON records.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - relational-versus-nosql-choice
+  - yes-no
+- uid: 7D8664A9-AD67-4B09-8A7F-B2E3DE517BDB
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Separate checkout transactions from long-term business intelligence queries.
+
+
+    **Proposed solution:** Use Analytical versus operational store.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    Yes. Analytical versus operational store: Operational stores optimize application transactions while analytical stores optimize broad aggregation.
+
+
+    Typical use case: Separate checkout transactions from long-term business intelligence queries.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - analytical-versus-operational-store
+  - solution-evaluation
+- uid: 5AEE3903-D4CD-4CF7-ACF9-C15197FC5E2B
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Analytical versus operational store?
+
+
+    {{CHOICE}}
+  answer: >-
+    Analytical versus operational store: Operational stores optimize application transactions while analytical stores optimize broad aggregation.
+
+
+    Typical use case: Separate checkout transactions from long-term business intelligence queries.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ group changes into a unit that succeeds or rolls back.
+    - id: B
+      label: Online transaction processing handles frequent short business transactions.
+    - id: C
+      label: ______ stores self-contained records such as JSON documents.
+    - id: D
+      label: Operational stores optimize application transactions while analytical stores optimize broad aggregation.
+  tags:
+  - dp900
+  - analytical-versus-operational-store
+  - single-choice
+- uid: F610AF40-94BA-4BF0-9C69-C708C06B012F
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Name the concept or service described below.
+
+
+    Operational stores optimize application transactions while analytical stores optimize broad aggregation.
+  answer: >-
+    Analytical versus operational store
+
+
+    Typical use case: Separate checkout transactions from long-term business intelligence queries.
+  elements: []
+  tags:
+  - dp900
+  - analytical-versus-operational-store
+  - fill-in-the-blank
+- uid: B85AF925-E39F-4147-8397-4462219D4B5B
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Analytical versus operational store is and when you would use it.
+  answer: >-
+    Operational stores optimize application transactions while analytical stores optimize broad aggregation.
+
+
+    Typical use case: Separate checkout transactions from long-term business intelligence queries.
+  elements: []
+  tags:
+  - dp900
+  - analytical-versus-operational-store
+  - open-question
+- uid: 31062424-1A63-430B-9A91-B46B6E62BA4C
+  instructions: Choose 2 answers.
+  question: Which statements correctly match a concept or service to its description?
+  answer: >-
+    Correct statements:
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+    - SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
+
+
+    Typical use case: Alert when a scheduled data refresh fails.
+  elements:
+  - id: C1
+    kind: checkbox
+    section: question
+    label: 'SQL Server on Azure VMs: ______ gives greater operating-system and instance control with more management responsibility.'
+    expected: true
+  - id: C2
+    kind: checkbox
+    section: question
+    label: 'Data pipeline monitoring: ______ combines related rows from multiple tables according to a condition.'
+    expected: false
+  - id: C3
+    kind: checkbox
+    section: question
+    label: 'Data pipeline monitoring: ______ tracks runs, failures, and performance of ingestion workflows.'
+    expected: true
+  - id: C4
+    kind: checkbox
+    section: question
+    label: 'Lakehouse: ______ provides managed SQL Server compatibility for many instance-level features.'
+    expected: false
+  tags:
+  - dp900
+  - data-pipeline-monitoring
+  - multiple-choice
+- uid: 1F23D16F-4C87-4ED4-8EFA-FF99DA33BB4F
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "______ tracks runs, failures, and performance of ingestion workflows."
+
+
+    {{CHOICE}}
+  answer: >-
+    Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+
+    Typical use case: Alert when a scheduled data refresh fails.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: B
+    options:
+    - id: A
+      label: Unstructured data
+    - id: B
+      label: Data pipeline monitoring
+    - id: C
+      label: Azure Database for PostgreSQL
+    - id: D
+      label: OneLake
+  tags:
+  - dp900
+  - data-pipeline-monitoring
+  - drop-down
+- uid: 24557989-6A1C-4CFC-83C3-A0440D05C90F
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - ACID: Operational stores optimize application transactions while analytical stores optimize broad aggregation. {{S1}}
+
+    - Data pipeline monitoring: ______ tracks runs, failures, and performance of ingestion workflows. {{S2}}
+
+    - Graph database: ______ stores curated data for cross-source analytical queries. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - ACID: ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+    - Graph database: A graph database represents entities and relationships for connected-data queries.
+
+
+    Typical use case: Alert when a scheduled data refresh fails.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - data-pipeline-monitoring
+  - yes-no
+- uid: F74C30C5-C626-4AF2-84A9-A559B554BCA8
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ stores self-contained records such as JSON documents. {{M1}}
+
+    - ______ tracks runs, failures, and performance of ingestion workflows. {{M2}}
+
+    - Online transaction processing handles frequent short business transactions. {{M3}}
+  answer: >-
+    - Document database: A document database stores self-contained records such as JSON documents.
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+    - OLTP: Online transaction processing handles frequent short business transactions.
+
+
+    Typical use case: Alert when a scheduled data refresh fails.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: Document database
+    - id: B
+      label: Azure Files
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: OLTP
+  - id: M2
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: Document database
+    - id: B
+      label: Azure Files
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: OLTP
+  - id: M3
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Document database
+    - id: B
+      label: Azure Files
+    - id: C
+      label: Data pipeline monitoring
+    - id: D
+      label: OLTP
+  tags:
+  - dp900
+  - data-pipeline-monitoring
+  - matching
+- uid: BE6E38EF-6982-4519-93DC-EFCECD55A990
+  instructions: Choose the best answer.
+  question: >-
+    Which statement best describes Schema evolution?
+
+
+    {{CHOICE}}
+  answer: >-
+    Schema evolution: Schema evolution handles changes to fields and structure over time.
+
+
+    Typical use case: Add optional fields without breaking existing document readers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: D
+    options:
+    - id: A
+      label: ______ provides a managed PostgreSQL database service.
+    - id: B
+      label: ______ organizes data into related tables with keys and schema.
+    - id: C
+      label: ______ handles accumulated data at scheduled or discrete intervals.
+    - id: D
+      label: ______ handles changes to fields and structure over time.
+  tags:
+  - dp900
+  - schema-evolution
+  - single-choice
+- uid: 7737332E-7226-4636-AF49-1F77273A53B7
+  instructions: Fill in the blank from memory, then reveal the answer to check yourself.
+  question: >-
+    Complete the sentence.
+
+
+    ______ handles changes to fields and structure over time.
+  answer: >-
+    Schema evolution
+
+
+    Typical use case: Add optional fields without breaking existing document readers.
+  elements: []
+  tags:
+  - dp900
+  - schema-evolution
+  - fill-in-the-blank
+- uid: 2324D0C8-8A9A-489C-9664-5713D98DEF66
+  instructions: Answer from memory, then reveal the answer to check yourself.
+  question: Explain what Schema evolution is and when you would use it.
+  answer: >-
+    Schema evolution handles changes to fields and structure over time.
+
+
+    Typical use case: Add optional fields without breaking existing document readers.
+  elements: []
+  tags:
+  - dp900
+  - schema-evolution
+  - open-question
+- uid: D2448EE7-36EE-4DB9-812E-614ECF4584C9
+  instructions: Choose the best answer.
+  question: >-
+    Which concept or service best fits this scenario?
+
+
+    Add optional fields without breaking existing document readers.
+
+
+    {{CHOICE}}
+  answer: >-
+    Schema evolution: Schema evolution handles changes to fields and structure over time.
+
+
+    Typical use case: Add optional fields without breaking existing document readers.
+  elements:
+  - id: CHOICE
+    kind: radio
+    section: question
+    layout: stacked
+    expected: C
+    options:
+    - id: A
+      label: Structured data
+    - id: B
+      label: Database transactions
+    - id: C
+      label: Schema evolution
+    - id: D
+      label: Unstructured data
+  tags:
+  - dp900
+  - schema-evolution
+  - single-choice
+- uid: E06F36A6-F4AA-49B5-B11E-AF2F3F01B80A
+  instructions: Select the correct answer from the drop-down list.
+  question: >-
+    Which concept or service matches this description?
+
+
+    "BI work typically includes connecting, preparing, modeling, visualizing, and sharing data."
+
+
+    {{CHOICE}}
+  answer: >-
+    Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+
+    Typical use case: Build reports only after validating model relationships and measures.
+  elements:
+  - id: CHOICE
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: Structured data
+    - id: B
+      label: Azure SQL Database
+    - id: C
+      label: Semantic model
+    - id: D
+      label: Business intelligence lifecycle
+  tags:
+  - dp900
+  - business-intelligence-lifecycle
+  - drop-down
+- uid: 95BE7192-FE30-4364-8B30-9BFC8DD75C19
+  instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
+  question: >-
+    Each statement pairs a concept or service with a description. Is the pairing correct?
+
+
+    - Foreign key: Extract, load, transform loads raw data first and transforms it in the target system. {{S1}}
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{S2}}
+
+    - Data pipeline monitoring: ______ provides managed SQL Server compatibility for many instance-level features. {{S3}}
+  answer: >-
+    Correct pairings:
+
+    - Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+    - Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
+
+
+    Typical use case: Build reports only after validating model relationships and measures.
+  elements:
+  - id: S1
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S2
+    kind: radio
+    section: question
+    layout: inline
+    expected: YES
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  - id: S3
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - business-intelligence-lifecycle
+  - yes-no
+- uid: 95CA7BEB-4A97-401A-BEA6-BFC5054AA48A
+  instructions: Select the matching item for each description. Each item can be used once or not at all.
+  question: >-
+    Match each description to the correct concept or service.
+
+
+    - ______ aggregates rows according to one or more grouping columns. {{M1}}
+
+    - BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{M2}}
+
+    - ______ gives greater operating-system and instance control with more management responsibility. {{M3}}
+  answer: >-
+    - SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
+
+    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
+
+    - SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
+
+
+    Typical use case: Build reports only after validating model relationships and measures.
+  elements:
+  - id: M1
+    kind: select
+    section: question
+    expected: C
+    options:
+    - id: A
+      label: SQL Server on Azure VMs
+    - id: B
+      label: Relational versus NoSQL choice
+    - id: C
+      label: SQL GROUP BY
+    - id: D
+      label: Business intelligence lifecycle
+  - id: M2
+    kind: select
+    section: question
+    expected: D
+    options:
+    - id: A
+      label: SQL Server on Azure VMs
+    - id: B
+      label: Relational versus NoSQL choice
+    - id: C
+      label: SQL GROUP BY
+    - id: D
+      label: Business intelligence lifecycle
+  - id: M3
+    kind: select
+    section: question
+    expected: A
+    options:
+    - id: A
+      label: SQL Server on Azure VMs
+    - id: B
+      label: Relational versus NoSQL choice
+    - id: C
+      label: SQL GROUP BY
+    - id: D
+      label: Business intelligence lifecycle
+  tags:
+  - dp900
+  - business-intelligence-lifecycle
+  - matching
+- uid: 87E16FFC-D90A-48AC-A934-15B07ABADBA7
+  instructions: Evaluate the proposed solution, then choose Yes or No.
+  question: >-
+    **Requirement:** Build reports only after validating model relationships and measures.
+
+
+    **Proposed solution:** Use Azure Data Factory.
+
+
+    Does the proposed solution meet the requirement? {{SOLUTION}}
+  answer: >-
+    No. The correct answer is: Business intelligence lifecycle.
+
+
+    Typical use case: Build reports only after validating model relationships and measures.
+  elements:
+  - id: SOLUTION
+    kind: radio
+    section: question
+    layout: inline
+    expected: NO
+    options:
+    - id: YES
+      label: Yes
+    - id: NO
+      label: No
+  tags:
+  - dp900
+  - business-intelligence-lifecycle
+  - solution-evaluation
