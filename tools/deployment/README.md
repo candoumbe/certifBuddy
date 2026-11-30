@@ -159,6 +159,10 @@ pas cette pipeline de deploiement.
    Chaque composante doit etre comprise entre 0 et 65535.
 4. Lancez et autorisez les ressources demandees au premier passage.
 
+La pipeline affiche cette version dans le numero du build et la compare au manifeste
+en ligne avant les tests et la signature. Le deploiement refait le controle juste
+avant l'ecriture pour detecter une publication concurrente.
+
 Le manifeste existant en ligne doit etre present : cette pipeline met a jour
 votre installation actuelle, elle n'initialise pas un nouveau stockage vide.
 Si vous changez le compte ou le conteneur, adaptez aussi les URL du profil CI.

@@ -4,6 +4,7 @@ param()
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $deployScript = Join-Path $PSScriptRoot 'Deploy-ClickOnce.ps1'
+$versionCheckScript = Join-Path $PSScriptRoot 'Test-ClickOnceReleaseVersion.ps1'
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) "certifbuddy-deploy-tests-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $testRoot | Out-Null
 
@@ -73,7 +74,43 @@ $cases = @(
     @{ Name = 'DetectsStalePublicManifest'; PublicVersion = '1.0.0.4'; Error = 'public endpoint'; Writes = 3 }
 )
 
+$versionCases = @(
+    @{ Name = 'AcceptsHigherVersion'; DeployedVersion = '1.0.0.4'; Success = $true },
+    @{ Name = 'RejectsSameVersionBeforeBuild'; DeployedVersion = '1.0.0.5'; Error = 'must be higher' },
+    @{ Name = 'RejectsDowngradeBeforeBuild'; DeployedVersion = '1.0.0.6'; Error = 'must be higher' },
+    @{ Name = 'StopsOnVersionCheckReadFailure'; DeployedVersion = '1.0.0.4'; FailAt = 'download:CertifBuddy.Desktop.application'; Error = 'Azure Storage command failed' }
+)
+
 try {
+    foreach ($case in $versionCases) {
+        $global:ClickOnceTestState = @{
+            Calls = [Collections.Generic.List[object]]::new()
+            Requests = [Collections.Generic.List[string]]::new()
+            RemoteManifest = New-TestManifest -Version $case.DeployedVersion
+            PublicManifest = ''
+            ExistingFolder = 0
+            FailAt = $case['FailAt']
+        }
+        $failure = $null
+        try {
+            & $versionCheckScript -ApplicationVersion '1.0.0.5' -StorageAccount 'certifbuddy' -Container 'certifbuddy'
+        }
+        catch {
+            $failure = $_
+        }
+
+        if ($case['Success']) {
+            Assert-True ($null -eq $failure) "$($case.Name): unexpected failure: $failure"
+        }
+        else {
+            Assert-True ($null -ne $failure -and $failure.ToString() -like "*$($case['Error'])*") "$($case.Name): expected '$($case['Error'])', received '$failure'."
+        }
+        Assert-True ($global:ClickOnceTestState.Calls.Count -eq 1) "$($case.Name): expected only one read-only Azure call."
+        Assert-True ($global:ClickOnceTestState.Calls[0].Key -eq 'download:CertifBuddy.Desktop.application') "$($case.Name): unexpected Azure command."
+        Assert-True (@($global:ClickOnceTestState.Calls | Where-Object { $_.Key -like 'upload*' }).Count -eq 0) "$($case.Name): the version check must not write to Azure."
+        Write-Host "PASS $($case.Name)"
+    }
+
     foreach ($case in $cases) {
         $directory = Join-Path $testRoot $case.Name
         $payload = Join-Path $directory 'Application Files\CertifBuddy.Desktop_1_0_0_5'
@@ -134,7 +171,7 @@ try {
         }
         Write-Host "PASS $($case.Name)"
     }
-    Write-Host "Passed: $($cases.Count), Failed: 0"
+    Write-Host "Passed: $($cases.Count + $versionCases.Count), Failed: 0"
 }
 finally {
     Remove-Variable -Name ClickOnceTestState -Scope Global -ErrorAction SilentlyContinue

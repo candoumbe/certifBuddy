@@ -41,13 +41,6 @@ stages:
 
                 - download: none
 
-                - task: UseDotNet@2
-                  displayName: Install stable .NET 10 SDK
-                  inputs:
-                    packageType: sdk
-                    version: 10.0.x
-                    includePreviewVersions: false
-
                 - task: PowerShell@2
                   displayName: Validate release version
                   inputs:
@@ -61,9 +54,30 @@ stages:
                       foreach ($part in $parts) {
                           if ([long]$part -gt 65535) { throw 'Each version part must be between 0 and 65535.' }
                       }
-                      Write-Host "##vso[task.setvariable variable=ClickOnceVersion]$([version]$env:RELEASE_VERSION)"
+                      $validatedVersion = [version]$env:RELEASE_VERSION
+                      Write-Host "##vso[task.setvariable variable=ClickOnceVersion]$validatedVersion"
+                      Write-Host "##vso[build.updatebuildnumber]$(Build.BuildNumber)-$validatedVersion"
                   env:
                     RELEASE_VERSION: ${{ parameters.applicationVersion }}
+
+                - task: AzureCLI@2
+                  displayName: Check deployed version before tests
+                  inputs:
+                    azureSubscription: $(azureServiceConnection)
+                    scriptType: pscore
+                    scriptLocation: scriptPath
+                    scriptPath: tools\deployment\Test-ClickOnceReleaseVersion.ps1
+                    arguments: >-
+                      -ApplicationVersion "$(ClickOnceVersion)"
+                      -StorageAccount "$(storageAccount)"
+                      -Container "$(storageContainer)"
+
+                - task: UseDotNet@2
+                  displayName: Install stable .NET 10 SDK
+                  inputs:
+                    packageType: sdk
+                    version: 10.0.x
+                    includePreviewVersions: false
 
                 - task: PowerShell@2
                   displayName: Test deployment safeguards (no Azure writes)
