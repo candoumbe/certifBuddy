@@ -89,6 +89,7 @@ public sealed class AvatarPresetAssetsTests
             ["preset-dog"] = ["#b98154", "#3f7fd1", "#f6e3c6"],
             ["preset-panda"] = ["#f7f7f2", "#2c2c34", "#6cbf4a"],
             ["preset-gibbon"] = ["#7a5a43", "#efe2cf", "#f3d34a"],
+            ["preset-chameleon"] = ["#66ba4f", "#2c7a35", "#9c6b45"],
         };
 
         foreach (var color in approved[presetId])

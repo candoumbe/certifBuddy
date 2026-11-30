@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 using Microsoft.Data.Sqlite;
@@ -722,6 +723,56 @@ public sealed class LocalDatabaseSchemaTests : LocalStoreTestBase
             Assert.AreEqual(presetId, store.GetSettings().AvatarPresetId);
         }
 
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET avatar_preset_id = 'preset-unknown';"));
+        Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("DELETE FROM app_settings;"));
+    }
+
+    [TestMethod]
+    public void Initialize_MigratesSchema27AvatarConstraintToAcceptTheChameleonWithoutChangingPreferences()
+    {
+        var settings = AppSettings.Default with
+        {
+            UiLanguage = "en",
+            IntervalSeconds = 1200,
+            AvatarPresetId = AvatarStoryboard.GibbonPresetId,
+            AvatarSizePercent = 150,
+            BubbleSizePercent = 80,
+            AutoHideCompanionAfterSeries = true,
+            ClickReviewMode = ManualReviewMode.Infinite
+        };
+        Store.SaveSettings(settings);
+
+        // Rebuild the current table without the chameleon to reproduce a schema-27 database.
+        var definition = QueryStrings("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'app_settings';").Single();
+        var former = definition.Replace(", 'preset-chameleon'", string.Empty, StringComparison.Ordinal);
+        Assert.AreNotEqual(definition, former);
+        var formerTable = Regex.Replace(former, """^\s*CREATE\s+TABLE\s+(?:"app_settings"|app_settings)""", "CREATE TABLE app_settings_v27");
+        ExecuteSql($"""
+            {formerTable};
+            INSERT INTO app_settings_v27 SELECT * FROM app_settings;
+            DROP TRIGGER prevent_app_settings_deletion;
+            DROP TABLE app_settings;
+            ALTER TABLE app_settings_v27 RENAME TO app_settings;
+            CREATE TRIGGER prevent_app_settings_deletion
+            BEFORE DELETE ON app_settings
+            BEGIN
+                SELECT RAISE(ABORT, 'app_settings is a required singleton row');
+            END;
+            PRAGMA user_version = 27;
+            """);
+        Assert.ThrowsExactly<SqliteException>(() =>
+            ExecuteSql("UPDATE app_settings SET avatar_preset_id = 'preset-chameleon';"));
+
+        var database = new LocalDatabase(DatabaseFilePath);
+        database.Initialize();
+        var store = new LocalStore(database);
+
+        Assert.AreEqual(settings, store.GetSettings());
+        Assert.AreEqual(LocalDatabase.CurrentSchemaVersion, QueryInt32("PRAGMA user_version;"));
+        var chameleon = settings with { AvatarPresetId = AvatarStoryboard.ChameleonPresetId };
+        store.SaveSettings(chameleon);
+        Assert.AreEqual(chameleon, store.GetSettings());
         Assert.ThrowsExactly<SqliteException>(() =>
             ExecuteSql("UPDATE app_settings SET avatar_preset_id = 'preset-unknown';"));
         Assert.ThrowsExactly<SqliteException>(() => ExecuteSql("DELETE FROM app_settings;"));

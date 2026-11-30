@@ -1527,6 +1527,38 @@
                                            Visibility="Collapsed" />
                             </StackPanel>
                         </RadioButton>
+                        <RadioButton x:Name="AvatarChameleonOption"
+                                     Margin="6"
+                                     Padding="12"
+                                     VerticalContentAlignment="Top"
+                                     GroupName="AvatarPresets"
+                                     Tag="preset-chameleon"
+                                     Checked="AvatarPreset_SelectionChanged"
+                                     AutomationProperties.Name="{DynamicResource AvatarChameleonName}">
+                            <StackPanel HorizontalAlignment="Center">
+                                <controls:PixelArtCharacterControl x:Name="AvatarChameleonPreview"
+                                                                   Width="84"
+                                                                   Height="84" />
+                                <TextBlock Margin="0,8,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarChameleonName}"
+                                           Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock x:Name="AvatarChameleonCurrentIndicator"
+                                           Margin="0,6,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{DynamicResource AvatarCurrentPreset}"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Foreground="{DynamicResource MagellanSuccessBrush}"
+                                           FontWeight="SemiBold"
+                                           Visibility="Collapsed" />
+                                <TextBlock x:Name="AvatarChameleonErrorText"
+                                           Margin="0,6,0,0"
+                                           MaxWidth="210"
+                                           Style="{StaticResource ValidationTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Visibility="Collapsed" />
+                            </StackPanel>
+                        </RadioButton>
                                 <RadioButton x:Name="AvatarSunOption"
                                              Margin="6"
                                              Padding="12"

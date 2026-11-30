@@ -1,0 +1,517 @@
+{
+  // Preset 9 : Caméléon (ajouté à la demande du porteur le 2026-11-30).
+  // Jeune caméléon vert qui grimpe sur une branche à 70° ; un rameau sort de derrière la branche, au niveau d'un nœud.
+  // Tête de face penchée (yeux blancs en tourelle, sourire en coin) ; tête de profil, crête vert foncé, pour le sommeil.
+  // Couleurs 60-30-10 : vert dominant, écorce brune secondaire, accent vert foncé (casque, bandes, anneaux de la queue).
+  // La branche reste fixe dans toutes les frames ; bulles, nuage et « Z » sont à droite, loin du casque.
+  // Pixels dessinés pour Certif Buddy, aucune image tierce. Compilé par « CertifBuddy.AvatarAssets compile ».
+  // Couches : [partie|@groupe, x, y, options…] ; options : flip, d50, d25, o:<couleur de contour>.
+  "presetId": "preset-chameleon",
+  "documentId": "5f1e0a19-0b19-4c6e-9a7e-029000000001",
+  "palette": {
+    "K": "#1f3324",
+    "G": "#66ba4f",
+    "L": "#e2f5b0",
+    "A": "#2c7a35",
+    "B": "#9c6b45",
+    "b": "#6f4a30",
+    "W": "#ffffff",
+    "S": "#1f332455"
+  },
+  "parts": {
+    "branch": [
+      "..........KK.....",
+      ".........KBBKK...",
+      ".........KBBbK...",
+      "........KBBbK.KK.",
+      "........KBBbKKBbK",
+      "........KBBbKBbK.",
+      ".......KBBbKBbK..",
+      ".......KbKbKbK...",
+      ".......KBbbKK....",
+      "......KBBbKK.....",
+      "......KBBbK......",
+      "......KBBbK......",
+      ".....KBBbK.......",
+      ".....KBBbK.......",
+      ".....KBBbK.......",
+      "....KBBbK........",
+      "....KBBbK........",
+      "....KBBbK........",
+      "...KBBbK.........",
+      "...KBBbK.........",
+      "...KBBbK.........",
+      "..KBBbK..........",
+      "..KBBbK..........",
+      "..KBBbK..........",
+      ".KBBbK...........",
+      ".KBBbK...........",
+      ".KBBbK...........",
+      "KBBbK............",
+      "KBBbK............",
+      "KKKKK............"
+    ],
+    "body": [
+      "..........KKKKKK",
+      ".........KGGGLLK",
+      ".......KKGGGLLK.",
+      ".......KAAGGLLK.",
+      ".......KGAAGLLK.",
+      "......KGGAALLK..",
+      "......KGGGKGKK..",
+      "......KAAGKGGGGK",
+      ".....KGAAGLKKKKK",
+      ".....KGGAALLK...",
+      "..KKKKGGGGLLK...",
+      ".KGGKAAGKGKK....",
+      "KGKKKKAAKGGGGK..",
+      "KGKGKKKKKKKKKK..",
+      "KGKKGAGK........",
+      ".KGGGKK.........",
+      "..KKK..........."
+    ],
+    "bodySleep": [
+      "..........KKKKKK.",
+      ".........KGGGLLK.",
+      ".......KKGGGLLK..",
+      ".......KAAGKGKK..",
+      ".......KGAAKGGGGK",
+      "......KGGAALKKKKK",
+      "......KGGGGLLK...",
+      "......KAAGGLLK...",
+      ".....KGAAGLLK....",
+      ".....KGGAALLK....",
+      "..KKKKGGGGLLK....",
+      ".KGGKAAGKGKK.....",
+      "KGKKKKAAKGGGGK...",
+      "KGKGKKKKKKKKKK...",
+      "KGKKGAGK.........",
+      ".KGGGKK..........",
+      "..KKK............"
+    ],
+    "bodyStepFront": [
+      "..........KKKKKK",
+      ".........KGGGLLK",
+      ".......KKGGGLLK.",
+      ".......KAAGGLLK.",
+      ".......KGAAGLLK.",
+      "......KGGAKGKK..",
+      "......KGGGKGGGGK",
+      "......KAAGGKKKKK",
+      ".....KGAAGLLK...",
+      ".....KGGAALLK...",
+      "..KKKKGGGGLLK...",
+      ".KGGKAAGKGKK....",
+      "KGKKKKAAKGGGGK..",
+      "KGKGKKKKKKKKKK..",
+      "KGKKGAGK........",
+      ".KGGGKK.........",
+      "..KKK..........."
+    ],
+    "bodyStepBack": [
+      "..........KKKKKK",
+      ".........KGGGLLK",
+      ".......KKGGGLLK.",
+      ".......KAAGGLLK.",
+      ".......KGAAGLLK.",
+      "......KGGAALLK..",
+      "......KGGGKGKK..",
+      "......KAAGKGGGGK",
+      ".....KGAAGLKKKKK",
+      ".....KGGAALLK...",
+      "..KKKKGGKGKLK...",
+      ".KGGKAAGKGGGGK..",
+      "KGKKKKAAGKKKKK..",
+      "KGKGKKKKKKKK....",
+      "KGKKGAGK........",
+      ".KGGGKK.........",
+      "..KKK..........."
+    ],
+    "head": [
+      ".........KK......",
+      "........KAAK.....",
+      ".......KAAAAK....",
+      "......KGAAAAGK...",
+      ".....KGGAAAAGGK..",
+      "....KAGGGGGGGGAK.",
+      "..KGGGGGGGGGGGGK.",
+      ".KKKKGGGGGGGKKKK.",
+      "KWWWWKGGGGGKWWWWK",
+      "KWKKWKGGGGGKWKKWK",
+      "KWKKWKGGGGGKWKKWK",
+      "KWWWWKGGGGGKWWWWK",
+      ".KKKKGGGGGGGKKKK.",
+      "..KGGGGGGGGGGGGK.",
+      ".KGGGGGGGGKGGGK..",
+      ".KGGGKKKKKGGGGK..",
+      "..KLLLLLLLLLLK...",
+      "...KKKKKKKKKK...."
+    ],
+    "headSleep": [
+      "...K...........",
+      "..KAK..........",
+      "..KAAK.........",
+      ".KAAAAK........",
+      ".KAAAAAKKKK....",
+      "KGGGGKKKKGGK...",
+      "KGGGKGGGGKGGK..",
+      "KGGGKGGGGKGGGK.",
+      "KGGGKKKKKKGGGGK",
+      "KGGGKGGGGKGGGGK",
+      "KGGGGKKKKGGGGGK",
+      ".KGGGGGGKGGGGK.",
+      ".KGGGGGGGGKKKK.",
+      "..KKGGGLLLLLK..",
+      "....KKKKKKKK..."
+    ],
+    "eyesClosed": [
+      "GGGG.......GGGG",
+      "GGGG.......GGGG",
+      "KKKK.......KKKK",
+      "GGGG.......GGGG"
+    ],
+    "eyesHappy": [
+      "GGGG.......GGGG",
+      "GKKG.......GKKG",
+      "KGGK.......KGGK",
+      "GGGG.......GGGG"
+    ],
+    "eyesUp": [
+      "WKKW.......WKKW",
+      "WKKW.......WKKW",
+      "WWWW.......WWWW",
+      "WWWW.......WWWW"
+    ],
+    "sparkS": [
+      ".L.",
+      "LWL",
+      ".L."
+    ],
+    "sparkL": [
+      "..L..",
+      ".LWL.",
+      "LWWWL",
+      ".LWL.",
+      "..L.."
+    ],
+    "shadow": [
+      ".SSSSSSSSSSSS.",
+      "...SSSSSSSS..."
+    ],
+    "shadowSmall": [
+      "SSSSSSSSSS",
+      "..SSSSSS.."
+    ],
+    "bubbleDot": [
+      ".K.",
+      "KWK",
+      ".K."
+    ],
+    "bubble": [
+      ".KKKKK.",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      "KWWWWWK",
+      ".KKKKK."
+    ],
+    "question": [
+      "AA.",
+      "..A",
+      ".A.",
+      "...",
+      ".A."
+    ],
+    "dot1": [
+      "WW",
+      "WW"
+    ],
+    "dot2": [
+      ".W.",
+      "WWW",
+      ".W."
+    ],
+    "cloud": [
+      ".WWWW.",
+      "WWWWWW",
+      "WWWWWW",
+      ".WWWW."
+    ],
+    "zS": [
+      "LLLL",
+      "..L.",
+      ".L..",
+      "LLLL"
+    ],
+    "zL": [
+      "LLLLL",
+      "...L.",
+      "..L..",
+      ".L...",
+      "LLLLL"
+    ]
+  },
+  "groups": {},
+  "animations": {
+    "idle": [
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 1]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesClosed", 5, 8]
+      ]
+    ],
+    "move": [
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["bodyStepFront", 2, 12],
+        ["head", 4, 0]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["bodyStepBack", 2, 12],
+        ["head", 4, 0]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0]
+      ]
+    ],
+    "appear": [
+      [
+        ["shadowSmall", 7, 30],
+        ["sparkL", 12, 12]
+      ],
+      [
+        ["shadow", 5, 30, "d25"],
+        ["branch", 11, 2, "d25"],
+        ["body", 2, 12, "d25"],
+        ["head", 4, 0, "d25"],
+        ["sparkS", 2, 16],
+        ["sparkS", 27, 20]
+      ],
+      [
+        ["shadow", 5, 30, "d50"],
+        ["branch", 11, 2, "d50"],
+        ["body", 2, 12, "d50"],
+        ["head", 4, 0, "d50"],
+        ["sparkS", 0, 22],
+        ["sparkS", 28, 14]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["sparkS", 1, 26],
+        ["sparkS", 27, 24]
+      ]
+    ],
+    "disappear": [
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesClosed", 5, 8]
+      ],
+      [
+        ["shadow", 5, 30, "d50"],
+        ["branch", 11, 2, "d50"],
+        ["body", 2, 12, "d50"],
+        ["head", 4, 0, "d50"],
+        ["eyesClosed", 5, 8, "d50"],
+        ["sparkS", 0, 22],
+        ["sparkS", 28, 14]
+      ],
+      [
+        ["shadow", 5, 30, "d25"],
+        ["branch", 11, 2, "d25"],
+        ["body", 2, 12, "d25"],
+        ["head", 4, 0, "d25"],
+        ["eyesClosed", 5, 8, "d25"],
+        ["sparkS", 2, 16],
+        ["sparkS", 27, 20]
+      ],
+      [
+        ["shadowSmall", 7, 30],
+        ["sparkL", 12, 12]
+      ]
+    ],
+    "request": [
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesUp", 5, 8]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["sparkS", 26, 13, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["bubbleDot", 25, 17, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesUp", 5, 8],
+        ["bubble", 25, 10],
+        ["question", 27, 12]
+      ]
+    ],
+    "think": [
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesUp", 5, 8]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesUp", 5, 8],
+        ["dot1", 24, 21, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesClosed", 5, 8],
+        ["dot1", 24, 21, "o:K"],
+        ["dot2", 25, 16, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesUp", 5, 8],
+        ["dot1", 24, 21, "o:K"],
+        ["dot2", 25, 16, "o:K"],
+        ["cloud", 25, 10, "o:K"]
+      ]
+    ],
+    "celebrate": [
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 1],
+        ["eyesHappy", 5, 9]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 11],
+        ["head", 4, -1],
+        ["eyesHappy", 5, 7],
+        ["sparkS", 26, 14, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 10],
+        ["head", 4, -2],
+        ["eyesHappy", 5, 6],
+        ["sparkS", 0, 3, "o:K"],
+        ["sparkS", 27, 12, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 11],
+        ["head", 4, -1],
+        ["eyesHappy", 5, 7],
+        ["sparkL", 25, 12, "o:K"],
+        ["sparkS", 1, 4, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["body", 2, 12],
+        ["head", 4, 0],
+        ["eyesHappy", 5, 8],
+        ["sparkS", 27, 13, "o:K"],
+        ["sparkL", 0, 1, "o:K"]
+      ]
+    ],
+    "sleep": [
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["bodySleep", 2, 12],
+        ["headSleep", 6, 0],
+        ["zS", 26, 15, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["bodySleep", 2, 12],
+        ["headSleep", 6, 0],
+        ["zS", 27, 12, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["bodySleep", 2, 12],
+        ["headSleep", 6, 1],
+        ["zL", 25, 11, "o:K"],
+        ["zS", 26, 18, "o:K"]
+      ],
+      [
+        ["shadow", 5, 30],
+        ["branch", 11, 2],
+        ["bodySleep", 2, 12],
+        ["headSleep", 6, 0],
+        ["zL", 25, 11, "o:K"]
+      ]
+    ]
+  }
+}

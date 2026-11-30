@@ -19,7 +19,7 @@ public sealed class AvatarContractTests
             AvatarStoryboard.Animations.Where(animation => animation.Loop).Select(animation => animation.Id).ToArray());
         CollectionAssert.AreEqual(new[] { 80, 100, 100, 160, 280 }, AvatarStoryboard.Find("celebrate")!.FrameDurationsMs.ToArray());
         CollectionAssert.AreEqual(
-            new[] { "preset-owl", "preset-fox", "preset-axolotl", "preset-sun", "preset-cat", "preset-dog", "preset-panda", "preset-gibbon" },
+            new[] { "preset-owl", "preset-fox", "preset-axolotl", "preset-sun", "preset-cat", "preset-dog", "preset-panda", "preset-gibbon", "preset-chameleon" },
             AvatarStoryboard.PresetIds.ToArray());
     }
 

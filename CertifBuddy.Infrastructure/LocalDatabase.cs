@@ -1,10 +1,11 @@
+using System.Text.RegularExpressions;
 using Microsoft.Data.Sqlite;
 
 namespace CertifBuddy.Infrastructure;
 
 public sealed class LocalDatabase
 {
-    public const int CurrentSchemaVersion = 27;
+    public const int CurrentSchemaVersion = 28;
 
     private const int MaximumDiagnosticLength = 200;
 
@@ -327,6 +328,10 @@ public sealed class LocalDatabase
                         }
 
                         version = 27;
+                        break;
+                    case 27:
+                        ApplyChameleonAvatarPresetMigration(connection, transaction);
+                        version = 28;
                         break;
                     default:
                         throw new InvalidOperationException(
@@ -912,6 +917,63 @@ public sealed class LocalDatabase
             connection,
             transaction,
             "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda', 'preset-gibbon'");
+
+    // Columns were added to app_settings after the last explicit rebuild (schema 14). The rebuild therefore starts
+    // from the stored table definition and changes only the list of accepted avatar presets.
+    private static void ApplyChameleonAvatarPresetMigration(
+        SqliteConnection connection,
+        SqliteTransaction transaction)
+    {
+        const string formerPresetIds =
+            "'preset-owl', 'preset-fox', 'preset-axolotl', 'preset-sun', 'preset-cat', 'preset-dog', 'preset-panda', 'preset-gibbon'";
+        const string chameleonPresetId = "'preset-chameleon'";
+
+        string definition;
+        using (var readCommand = connection.CreateCommand())
+        {
+            readCommand.Transaction = transaction;
+            readCommand.CommandText = "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'app_settings';";
+            definition = readCommand.ExecuteScalar() as string
+                ?? throw new InvalidOperationException("La table app_settings est absente.");
+        }
+
+        if (definition.Contains(chameleonPresetId, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        var listStart = definition.IndexOf(formerPresetIds, StringComparison.Ordinal);
+        if (listStart < 0 || definition.IndexOf(formerPresetIds, listStart + 1, StringComparison.Ordinal) >= 0)
+        {
+            throw new InvalidOperationException("La contrainte avatar_preset_id de app_settings n’a pas la forme attendue.");
+        }
+
+        var extended = definition.Insert(listStart + formerPresetIds.Length, ", " + chameleonPresetId);
+        var tableName = Regex.Match(extended, """^\s*CREATE\s+TABLE\s+(?:"app_settings"|\[app_settings\]|`app_settings`|app_settings)(?=\s*\()""", RegexOptions.IgnoreCase);
+        if (!tableName.Success)
+        {
+            throw new InvalidOperationException("La définition de app_settings n’a pas la forme attendue.");
+        }
+
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = $"""
+            CREATE TABLE app_settings_rebuilt{extended[tableName.Length..]};
+
+            INSERT INTO app_settings_rebuilt SELECT * FROM app_settings;
+
+            DROP TRIGGER prevent_app_settings_deletion;
+            DROP TABLE app_settings;
+            ALTER TABLE app_settings_rebuilt RENAME TO app_settings;
+
+            CREATE TRIGGER prevent_app_settings_deletion
+            BEFORE DELETE ON app_settings
+            BEGIN
+                SELECT RAISE(ABORT, 'app_settings is a required singleton row');
+            END;
+            """;
+        command.ExecuteNonQuery();
+    }
 
     private static void RebuildSettingsForAvatarPresets(
         SqliteConnection connection,

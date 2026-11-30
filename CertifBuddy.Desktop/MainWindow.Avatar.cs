@@ -435,6 +435,7 @@ public partial class MainWindow
         AvatarStoryboard.DogPresetId => "AvatarDogName",
         AvatarStoryboard.PandaPresetId => "AvatarPandaName",
         AvatarStoryboard.GibbonPresetId => "AvatarGibbonName",
+        AvatarStoryboard.ChameleonPresetId => "AvatarChameleonName",
         _ => throw new ArgumentOutOfRangeException(nameof(presetId), presetId, null)
     };
 
@@ -452,6 +453,7 @@ public partial class MainWindow
         (AvatarStoryboard.CatPresetId, AvatarCatOption, AvatarCatPreview, AvatarCatCurrentIndicator, AvatarCatErrorText),
         (AvatarStoryboard.DogPresetId, AvatarDogOption, AvatarDogPreview, AvatarDogCurrentIndicator, AvatarDogErrorText),
         (AvatarStoryboard.PandaPresetId, AvatarPandaOption, AvatarPandaPreview, AvatarPandaCurrentIndicator, AvatarPandaErrorText),
-        (AvatarStoryboard.GibbonPresetId, AvatarGibbonOption, AvatarGibbonPreview, AvatarGibbonCurrentIndicator, AvatarGibbonErrorText)
+        (AvatarStoryboard.GibbonPresetId, AvatarGibbonOption, AvatarGibbonPreview, AvatarGibbonCurrentIndicator, AvatarGibbonErrorText),
+        (AvatarStoryboard.ChameleonPresetId, AvatarChameleonOption, AvatarChameleonPreview, AvatarChameleonCurrentIndicator, AvatarChameleonErrorText)
     ];
 }

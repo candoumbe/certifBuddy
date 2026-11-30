@@ -83,6 +83,7 @@ public static class UiText
             ["AvatarDogName"] = ("Chien", "Dog"),
             ["AvatarPandaName"] = ("Panda", "Panda"),
             ["AvatarGibbonName"] = ("Gibbon", "Gibbon"),
+            ["AvatarChameleonName"] = ("Caméléon", "Chameleon"),
             ["AvatarCurrentPreset"] = ("Actuellement appliqué", "Currently applied"),
             ["AvatarCurrentSelection"] = ("Apparence actuelle : {0}.", "Current appearance: {0}."),
             ["AvatarCurrentSelectionUnavailable"] = ("L’apparence enregistrée n’est pas disponible. Choisissez un preset valide pour réparer la sélection.", "The saved appearance is unavailable. Choose a valid preset to repair the selection."),
