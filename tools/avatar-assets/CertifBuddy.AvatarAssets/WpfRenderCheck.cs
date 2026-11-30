@@ -100,8 +100,13 @@ internal static class WpfRenderCheck
             problems.Add($"{foreign} pixel(s) écran de couleur interpolée : rendu pixel art non net à ce DPI/échelle.");
         }
 
-        var widths = MeasureCheckerRunWidths(rendered, cellWidth * factor);
-        if (widths.Count > 1)
+        var firstSource = RgbaImage.Load(Path.Combine(directory, frames[0].Path));
+        var widths = MeasureCheckerRunWidths(rendered, firstSource, scale, factor);
+        if (widths.Count == 0)
+        {
+            problems.Add("Impossible de mesurer la largeur des pixels logiques sur une ligne transparente.");
+        }
+        else if (widths.Count > 1)
         {
             problems.Add($"Pixels logiques de largeurs inégales à l'écran ({string.Join(", ", widths)} px) : choisir une échelle × DPI entière.");
         }
@@ -109,23 +114,54 @@ internal static class WpfRenderCheck
         return new Result(rendered, sampled, foreign, widths, problems);
     }
 
-    /// <summary>Largeurs écran des cases du damier sur la première ligne, supposée transparente, de la première frame.</summary>
-    private static SortedSet<int> MeasureCheckerRunWidths(RgbaImage rendered, double cellDeviceWidth)
+    /// <summary>Largeurs écran des cases du damier sur la plus longue ligne transparente de la première frame.</summary>
+    private static SortedSet<int> MeasureCheckerRunWidths(RgbaImage rendered, RgbaImage source, int scale, double factor)
     {
         var widths = new SortedSet<int>();
-        var end = (int)Math.Floor(cellDeviceWidth);
-        var start = 0;
-        for (var x = 1; x <= end; x++)
+        var bestY = -1;
+        var bestStart = 0;
+        var bestEnd = 0;
+        for (var y = 0; y < source.Height; y++)
         {
-            if (x == end || !rendered.Rgba.AsSpan(x * 4, 4).SequenceEqual(rendered.Rgba.AsSpan(start * 4, 4)))
+            var start = 0;
+            for (var x = 0; x <= source.Width; x++)
             {
-                // Les cases tronquées aux bords de la cellule ne sont pas représentatives.
-                if (start > 0 && x < end)
+                var transparent = x < source.Width && source.Rgba[((y * source.Width) + x) * 4 + 3] == 0;
+                if (!transparent || x == source.Width)
                 {
-                    widths.Add(x - start);
+                    if (x - start > bestEnd - bestStart)
+                    {
+                        bestY = y;
+                        bestStart = start;
+                        bestEnd = x;
+                    }
+
+                    start = x + 1;
+                }
+            }
+        }
+
+        if (bestY < 0)
+        {
+            return widths;
+        }
+
+        var deviceY = (int)((bestY + 0.5) * scale * factor);
+        var startDeviceX = (int)Math.Ceiling(bestStart * scale * factor);
+        var endDeviceX = (int)Math.Floor(bestEnd * scale * factor);
+        var runStart = startDeviceX;
+        for (var x = startDeviceX + 1; x <= endDeviceX; x++)
+        {
+            if (x == endDeviceX || !rendered.Rgba.AsSpan(((deviceY * rendered.Width) + x) * 4, 4)
+                    .SequenceEqual(rendered.Rgba.AsSpan(((deviceY * rendered.Width) + runStart) * 4, 4)))
+            {
+                // Ignore partial checker cells at the ends of the transparent run.
+                if (runStart > startDeviceX && x < endDeviceX)
+                {
+                    widths.Add(x - runStart);
                 }
 
-                start = x;
+                runStart = x;
             }
         }
 

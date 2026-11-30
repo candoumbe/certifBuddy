@@ -142,7 +142,7 @@ public sealed partial class PackageQuestionsWindowTests
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Control<RadioButton>(window, "SettingsCompanionTab").IsChecked = true;
             var presetGrid = Control<WrapPanel>(window, "AvatarPresetGrid");
-            Assert.HasCount(8, presetGrid.Children);
+            Assert.HasCount(AvatarStoryboard.PresetIds.Count, presetGrid.Children);
             foreach (var option in presetGrid.Children.OfType<RadioButton>())
             {
                 Assert.AreEqual(162d, option.Width);
