@@ -33,9 +33,11 @@ stages:
             inputs:
               version: 22.x
 
-          - script: |
-              npm ci
-              npm run build
+          - script: npm ci
+            displayName: Install website dependencies
+            workingDirectory: website
+
+          - script: npm run build
             displayName: Build website
             workingDirectory: website
 
