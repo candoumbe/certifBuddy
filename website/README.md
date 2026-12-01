@@ -55,8 +55,10 @@ Le site ClickOnce et son compte de stockage ne sont pas modifiés.
 
 Créer une pipeline Azure DevOps à partir de `azure-pipelines-website.yml` et autoriser la connexion de service
 `certifbuddy-azure` sur ce groupe de ressources. Elle doit pouvoir déployer les ressources et lire le jeton de
-déploiement Static Web Apps (`Microsoft.Web/staticSites/listSecrets/action`). Un agent Linux hébergé Microsoft est
-nécessaire. Configurer une approbation sur l'environnement Azure DevOps `certifbuddy-website-production` pour examiner
+déploiement Static Web Apps (`Microsoft.Web/staticSites/listSecrets/action`). La construction utilise l'image Windows
+par défaut du pool `certifbuddy-mdp` ; le déploiement utilise son image `ubuntu-24.04-g2`, nécessaire à la tâche Static
+Web Apps. Ajouter cette image au pool en appliquant `infrastructure/build-agents/main.bicep` avant de lancer la
+pipeline. Configurer une approbation sur l'environnement Azure DevOps `certifbuddy-website-production` pour examiner
 le résultat `what-if` avant la phase de déploiement.
 
 La pipeline construit le site depuis le dépôt complet, publie l'artefact, affiche le `what-if`, puis déploie

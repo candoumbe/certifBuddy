@@ -1,4 +1,4 @@
-// Managed DevOps Pool hosting the Windows agent used by azure-pipelines.yml.
+// Managed DevOps Pool hosting Windows and Linux agents for the pipelines.
 // Agents are created on demand (no standby VM): you only pay while a job runs.
 
 targetScope = 'resourceGroup'
@@ -36,6 +36,9 @@ param agentVmSize string = 'Standard_D4ads_v5'
 
 @description('Azure Pipelines image providing Windows Server 2025 and Visual Studio 2026.')
 param agentImage string = 'windows-2025-g2/latest'
+
+@description('Azure Pipelines Linux image used to deploy the website.')
+param websiteAgentImage string = 'ubuntu-24.04-g2/latest'
 
 @description('Maximum number of agents running at the same time.')
 @minValue(1)
@@ -75,6 +78,9 @@ module pool 'br/public:avm/res/dev-ops-infrastructure/pool:0.8.0' = {
     images: [
       {
         wellKnownImageName: agentImage
+      }
+      {
+        wellKnownImageName: websiteAgentImage
       }
     ]
     // Fresh VM per job: the signing certificate never survives a run.

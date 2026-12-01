@@ -68,6 +68,10 @@ stages:
     jobs:
       - deployment: DeployWebsite
         environment: certifbuddy-website-production
+        pool:
+          name: certifbuddy-mdp
+          demands:
+            - ImageOverride -equals ubuntu-24.04-g2
         strategy:
           runOnce:
             deploy:
