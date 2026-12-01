@@ -436,7 +436,9 @@ p {
 
 .word {
   display: inline-block;
+  margin-top: -0.16em;
   margin-bottom: -0.16em;
+  padding-top: 0.16em;
   padding-bottom: 0.16em;
   overflow: hidden;
   vertical-align: top;
@@ -1496,31 +1498,10 @@ p {
   text-transform: uppercase;
 }
 
-.installer-checks {
-  display: grid;
-  gap: 8px;
-  margin: 22px 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.installer-checks li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.installer-checks svg {
-  width: 16px;
-  height: 16px;
-  color: #2f8a64;
-}
-
 .installer-progress {
   display: grid;
   gap: 6px;
+  margin-top: 22px;
   color: var(--muted);
   font-size: 12px;
 }

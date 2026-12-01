@@ -141,7 +141,7 @@ const STEPS = [
   },
   {
     title: 'Réglez votre rythme',
-    text: '« X questions toutes les Y minutes » : le compagnon vous sollicite à la cadence choisie. Besoin d’une question tout de suite ? Un clic sur lui suffit.',
+    text: '« 3 questions toutes les 27 minutes » : le compagnon vous sollicite à la cadence choisie. Besoin d’une question tout de suite ? Un clic sur lui suffit.',
   },
   {
     title: 'Répondez, puis évaluez-vous',
@@ -472,11 +472,6 @@ function InstallerWindow() {
           <p className="installer-step">Assistant d’installation</p>
           <WindowHeading id="telecharger-title">Votre compagnon vous attend.</WindowHeading>
           <p className="window-lead">Installez Certif Buddy, choisissez un paquet et laissez-le vous poser la première question.</p>
-          <ul className="installer-checks">
-            <li><Check /> Windows 64 bits</li>
-            <li><Check /> Runtime .NET inclus dans l’installeur</li>
-            <li><Check /> Aucun compte à créer</li>
-          </ul>
           <div className="installer-progress" aria-hidden="true">
             <div className="installer-progress-track"><span className="installer-progress-fill" /></div>
             <span>Prêt à installer</span>
