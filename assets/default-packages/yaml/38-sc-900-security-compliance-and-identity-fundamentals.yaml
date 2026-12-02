@@ -5,14 +5,7 @@ language: en
 cards:
 - uid: D4F56D49-414F-4F6B-85C2-F33E6DC46722
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Customers remain responsible for identities and data even when using SaaS.
-
-
-    {{CHOICE}}
+  question: "Select the concept or service that best meets the need in this scenario.\n\nCustomers remain responsible for identities and data even when using SaaS.\n\n{{CHOICE}}"
   answer: >-
     Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model.
 
@@ -39,7 +32,7 @@ cards:
   - single-choice
 - uid: FA2BD616-B32A-4B0E-AEC7-E8EA76A51BB9
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two options correctly connect each service with its described capability?"
   answer: >-
     Correct statements:
 
@@ -76,14 +69,7 @@ cards:
   - multiple-choice
 - uid: E350FFE6-ECBD-40D3-82E0-0E93BC9FBA2D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model."
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity term is represented by the following description?\n\n\"Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model.\"\n\n{{CHOICE}}"
   answer: >-
     Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model.
 
@@ -109,15 +95,7 @@ cards:
   - drop-down
 - uid: 60738D8D-A98D-41A0-92A0-2BFE2C3A59F4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S1}}
-
-    - Azure Key Vault: Role-based access control assigns permissions through roles rather than one-off grants. {{S2}}
-
-    - Content explorer: ______ represent applications or automated services rather than human users. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S1}}\n- Azure Key Vault: Role-based access control assigns permissions through roles rather than one-off grants. {{S2}}\n- Content explorer: ______ represent applications or automated services rather than human users. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -166,14 +144,7 @@ cards:
   - yes-no
 - uid: CD0580C9-F836-4660-A970-01EF8D0B4932
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Combine network restrictions, identity controls, encryption, and monitoring.
-
-
-    **Proposed solution:** Use Governance risk compliance.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Combine network restrictions, identity controls, encryption, and monitoring.\n\n**Proposed solution:** Use Governance risk compliance.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Defense in depth.
 
@@ -196,11 +167,7 @@ cards:
   - solution-evaluation
 - uid: A1C0F582-9DD5-4903-B709-09C025E522C7
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Defense in depth?
-
-
-    {{CHOICE}}
+  question: "How should Defense in depth be characterized?\n\n{{CHOICE}}"
   answer: >-
     Defense in depth: Defense in depth uses several independent layers of security controls.
 
@@ -227,11 +194,7 @@ cards:
   - single-choice
 - uid: 2E23FDBF-18E3-452A-A8CD-D5B79AB0429B
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ uses several independent layers of security controls.
+  question: "The security approach that uses several independent layers of security controls is ______."
   answer: >-
     Defense in depth
 
@@ -244,7 +207,7 @@ cards:
   - fill-in-the-blank
 - uid: D1C7D0F3-DBED-426F-809C-DA4BBD570511
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Defense in depth is and when you would use it.
+  question: "What does Defense in depth do, and when is it useful?"
   answer: >-
     Defense in depth uses several independent layers of security controls.
 
@@ -257,7 +220,7 @@ cards:
   - open-question
 - uid: 4623E9E8-40F1-40B8-AC9F-695E26550A10
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select two accurate matches from the concept-and-description statements below."
   answer: >-
     Correct statements:
 
@@ -294,14 +257,7 @@ cards:
   - multiple-choice
 - uid: EE37AA9C-5816-4DD7-BD59-18A7E447FC6A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ means verify explicitly, use least privilege, and assume breach."
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity term is represented by the following description?\n\n\"______ means verify explicitly, use least privilege, and assume breach.\"\n\n{{CHOICE}}"
   answer: >-
     Zero Trust: Zero Trust means verify explicitly, use least privilege, and assume breach.
 
@@ -327,15 +283,7 @@ cards:
   - drop-down
 - uid: F3F4624C-4C13-46C7-B55D-0AE6C70927A3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Zero Trust: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}
-
-    - Defender for Office 365: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}
-
-    - Azure Bastion: Microsoft Purview ______ records searchable activity to support investigations and compliance. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Zero Trust: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Office 365: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Azure Bastion: Microsoft Purview ______ records searchable activity to support investigations and compliance. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -384,15 +332,7 @@ cards:
   - yes-no
 - uid: F1AA66CB-B119-4A0A-AE85-A9791C0A7425
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ means verify explicitly, use least privilege, and assume breach. {{M1}}
-
-    - ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}
-
-    - ______ provides data security, compliance, governance, and risk capabilities. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ means verify explicitly, use least privilege, and assume breach. {{M1}}\n- ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}\n- ______ provides data security, compliance, governance, and risk capabilities. {{M3}}"
   answer: >-
     - Zero Trust: Zero Trust means verify explicitly, use least privilege, and assume breach.
 
@@ -448,11 +388,7 @@ cards:
   - matching
 - uid: 19F8B185-DB72-463C-9874-3EAAFD949B1A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Encryption at rest?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Encryption at rest?\n\n{{CHOICE}}"
   answer: >-
     Encryption at rest: Encryption at rest protects stored data by converting it into ciphertext.
 
@@ -479,11 +415,7 @@ cards:
   - single-choice
 - uid: AEA76C62-11EF-4600-A252-98F389DA4788
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ protects stored data by converting it into ciphertext.
+  question: "The protection that converts stored data into ciphertext is called ______."
   answer: >-
     Encryption at rest
 
@@ -496,7 +428,7 @@ cards:
   - fill-in-the-blank
 - uid: 22172E8C-53B8-425A-B37E-B290B6F6A412
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Encryption at rest is and when you would use it.
+  question: "What does Encryption at rest do, and when is it useful?"
   answer: >-
     Encryption at rest protects stored data by converting it into ciphertext.
 
@@ -509,14 +441,7 @@ cards:
   - open-question
 - uid: 2997D195-1D0F-46B1-BA52-D089725110C3
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Protect data stored on an Azure disk.
-
-
-    {{CHOICE}}
+  question: "Review the situation and identify the applicable security, compliance, or identity concept.\n\nProtect data stored on an Azure disk.\n\n{{CHOICE}}"
   answer: >-
     Encryption at rest: Encryption at rest protects stored data by converting it into ciphertext.
 
@@ -543,14 +468,7 @@ cards:
   - single-choice
 - uid: 9278BDB2-1DBF-49E3-9998-54527666E46F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ protects information while it travels across a network."
-
-
-    {{CHOICE}}
+  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"______ protects information while it travels across a network.\"\n\n{{CHOICE}}"
   answer: >-
     Encryption in transit: Encryption in transit protects information while it travels across a network.
 
@@ -576,15 +494,7 @@ cards:
   - drop-down
 - uid: 8CAABF3B-5CB2-4924-A536-4E36F2DC447C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Workload identities: ______ helps protect and investigate devices and endpoints. {{S1}}
-
-    - Compliance Manager: ______ provides cloud identity and access management for users, applications, and devices. {{S2}}
-
-    - Encryption in transit: ______ protects information while it travels across a network. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Workload identities: ______ helps protect and investigate devices and endpoints. {{S1}}\n- Compliance Manager: ______ provides cloud identity and access management for users, applications, and devices. {{S2}}\n- Encryption in transit: ______ protects information while it travels across a network. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -633,15 +543,7 @@ cards:
   - yes-no
 - uid: 9F3FA212-96A3-4585-97E3-50EBAE77B1A2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{M1}}
-
-    - ______ supports locating, preserving, and reviewing electronic content for investigations. {{M2}}
-
-    - ______ protects information while it travels across a network. {{M3}}
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{M1}}\n- ______ supports locating, preserving, and reviewing electronic content for investigations. {{M2}}\n- ______ protects information while it travels across a network. {{M3}}"
   answer: >-
     - Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model.
 
@@ -697,14 +599,7 @@ cards:
   - matching
 - uid: 28879311-30DE-4105-8087-CED57E69775D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use TLS for web applications and API calls.
-
-
-    **Proposed solution:** Use Encryption in transit.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Use TLS for web applications and API calls.\n\n**Proposed solution:** Use Encryption in transit.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Encryption in transit: Encryption in transit protects information while it travels across a network.
 
@@ -727,11 +622,7 @@ cards:
   - solution-evaluation
 - uid: DB2883EA-2446-49FF-A2F7-3FEFEB1F0F01
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption.
+  question: "State the security, compliance, or identity term represented by the following description.\n\nA cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption."
   answer: >-
     Hashing
 
@@ -744,7 +635,7 @@ cards:
   - fill-in-the-blank
 - uid: 38DBC839-CCCE-4277-B6F4-918977319531
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Hashing is and when you would use it.
+  question: "Describe the purpose of Hashing and identify an appropriate use."
   answer: >-
     A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption.
 
@@ -757,14 +648,7 @@ cards:
   - open-question
 - uid: 0C896665-7EC7-4C07-A8FD-5B67C69870BC
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Verify that a downloaded file has not changed.
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept best addresses the situation described?\n\nVerify that a downloaded file has not changed.\n\n{{CHOICE}}"
   answer: >-
     Hashing: A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption.
 
@@ -791,7 +675,7 @@ cards:
   - single-choice
 - uid: ECF0A567-1FAC-49A3-B4BD-92D2D1ED79D6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Choose the two valid concept-to-definition matches."
   answer: >-
     Correct statements:
 
@@ -828,15 +712,7 @@ cards:
   - multiple-choice
 - uid: 15E4DC3F-8098-425A-B636-524851DB72F3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Workload identities: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}
-
-    - Governance risk compliance: ______ means verify explicitly, use least privilege, and assume breach. {{S2}}
-
-    - Multifactor authentication: MFA requires evidence from more than one authentication factor. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Workload identities: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Governance risk compliance: ______ means verify explicitly, use least privilege, and assume breach. {{S2}}\n- Multifactor authentication: MFA requires evidence from more than one authentication factor. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -885,15 +761,7 @@ cards:
   - yes-no
 - uid: 6E802CAC-21BB-431D-BFE0-DD8958AC74F5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}
-
-    - ______ classify and can apply protections to content such as documents or email. {{M2}}
-
-    - ______ protects stored data by converting it into ciphertext. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}\n- ______ classify and can apply protections to content such as documents or email. {{M2}}\n- ______ protects stored data by converting it into ciphertext. {{M3}}"
   answer: >-
     - Governance risk compliance: GRC aligns organizational controls, risk decisions, and regulatory obligations.
 
@@ -949,14 +817,7 @@ cards:
   - matching
 - uid: 1CE3534E-7D0A-4DB1-B5C4-56B783A131C8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Track whether security controls meet internal policy and regulatory needs.
-
-
-    **Proposed solution:** Use Governance risk compliance.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Track whether security controls meet internal policy and regulatory needs.\n\n**Proposed solution:** Use Governance risk compliance.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Governance risk compliance: GRC aligns organizational controls, risk decisions, and regulatory obligations.
 
@@ -979,11 +840,7 @@ cards:
   - solution-evaluation
 - uid: 084831CE-542A-4643-BD23-4721AAA804AB
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Governance risk compliance?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Governance risk compliance?\n\n{{CHOICE}}"
   answer: >-
     Governance risk compliance: GRC aligns organizational controls, risk decisions, and regulatory obligations.
 
@@ -1010,7 +867,7 @@ cards:
   - single-choice
 - uid: 6B7FA4E7-34AB-4D98-8D25-BF5C7745C4A0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Authentication is and when you would use it.
+  question: "What does Authentication do, and when is it useful?"
   answer: >-
     Authentication verifies who or what is requesting access.
 
@@ -1023,14 +880,7 @@ cards:
   - open-question
 - uid: D821C82A-9169-42C6-9E7B-BDCC739EB56E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Sign in with a passwordless credential or another supported method.
-
-
-    {{CHOICE}}
+  question: "Select the concept or service that best meets the need in this scenario.\n\nSign in with a passwordless credential or another supported method.\n\n{{CHOICE}}"
   answer: >-
     Authentication: Authentication verifies who or what is requesting access.
 
@@ -1057,7 +907,7 @@ cards:
   - single-choice
 - uid: 317F9647-5FB7-4B43-94B2-4B3AF285FF3B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two proposed concept descriptions are accurate?"
   answer: >-
     Correct statements:
 
@@ -1094,14 +944,7 @@ cards:
   - multiple-choice
 - uid: 7FF4BDBD-C274-4E52-AAE0-821780BC77B9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ verifies who or what is requesting access."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ verifies who or what is requesting access.\"\n\n{{CHOICE}}"
   answer: >-
     Authentication: Authentication verifies who or what is requesting access.
 
@@ -1127,15 +970,7 @@ cards:
   - drop-down
 - uid: AD2D3F73-9D24-49DE-A93F-989F1BA50B7A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ determines what an authenticated identity is permitted to do. {{M1}}
-
-    - ______ provides visibility and control for cloud application use. {{M2}}
-
-    - ______ helps identify and investigate potentially risky internal activities. {{M3}}
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ determines what an authenticated identity is permitted to do. {{M1}}\n- ______ provides visibility and control for cloud application use. {{M2}}\n- ______ helps identify and investigate potentially risky internal activities. {{M3}}"
   answer: >-
     - Authorization: Authorization determines what an authenticated identity is permitted to do.
 
@@ -1191,14 +1026,7 @@ cards:
   - matching
 - uid: B6D6DF6B-71D0-4B14-8184-E271DEBACD52
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Allow a user to read reports but not change permissions.
-
-
-    **Proposed solution:** Use Authorization.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Allow a user to read reports but not change permissions.\n\n**Proposed solution:** Use Authorization.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Authorization: Authorization determines what an authenticated identity is permitted to do.
 
@@ -1221,11 +1049,7 @@ cards:
   - solution-evaluation
 - uid: F1E26310-42E4-4765-837E-3578EB0A0634
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Authorization?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Authorization?\n\n{{CHOICE}}"
   answer: >-
     Authorization: Authorization determines what an authenticated identity is permitted to do.
 
@@ -1252,11 +1076,7 @@ cards:
   - single-choice
 - uid: D9305F81-D8DB-483A-80BF-50931F7FEE71
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ determines what an authenticated identity is permitted to do.
+  question: "The process that determines what an authenticated identity is permitted to do is ______."
   answer: >-
     Authorization
 
@@ -1269,14 +1089,7 @@ cards:
   - fill-in-the-blank
 - uid: F45C11B1-E92D-486F-AA59-DE6BBE97EBB1
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Use Microsoft Entra ID to authenticate employees into cloud apps.
-
-
-    {{CHOICE}}
+  question: "Which concept most closely fits the security, compliance, or identity situation below?\n\nUse Microsoft Entra ID to authenticate employees into cloud apps.\n\n{{CHOICE}}"
   answer: >-
     Identity provider: An identity provider authenticates identities and issues information used by relying applications.
 
@@ -1303,7 +1116,7 @@ cards:
   - single-choice
 - uid: 2D526766-2924-4888-9E36-86DE658B43F4
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Choose two correct associations between a concept and its description."
   answer: >-
     Correct statements:
 
@@ -1340,14 +1153,7 @@ cards:
   - multiple-choice
 - uid: 9BC07A7A-37A7-432D-A187-90FF63E806EE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ authenticates identities and issues information used by relying applications."
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"______ authenticates identities and issues information used by relying applications.\"\n\n{{CHOICE}}"
   answer: >-
     Identity provider: An identity provider authenticates identities and issues information used by relying applications.
 
@@ -1373,15 +1179,7 @@ cards:
   - drop-down
 - uid: B49A7101-B6EA-4B02-BDB7-75C48B6F7AC6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Records management: ______ indicates progress on measured control activities, not proof of legal compliance. {{S1}}
-
-    - Azure Firewall: ______ is a managed stateful network firewall for Azure traffic. {{S2}}
-
-    - Identity provider: ______ authenticates identities and issues information used by relying applications. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Records management: ______ indicates progress on measured control activities, not proof of legal compliance. {{S1}}\n- Azure Firewall: ______ is a managed stateful network firewall for Azure traffic. {{S2}}\n- Identity provider: ______ authenticates identities and issues information used by relying applications. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1430,14 +1228,7 @@ cards:
   - yes-no
 - uid: F8815E6E-3D92-4EB4-9F96-82B6C218941D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Enable cross-organization sign-in without a separate password database.
-
-
-    **Proposed solution:** Use Authorization.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Enable cross-organization sign-in without a separate password database.\n\n**Proposed solution:** Use Authorization.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Federation.
 
@@ -1460,11 +1251,7 @@ cards:
   - solution-evaluation
 - uid: E167C6D2-ABD7-4847-8401-F862E3ACE82E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Federation?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Federation.\n\n{{CHOICE}}"
   answer: >-
     Federation: Federation establishes trust so an identity from one organization can access another system.
 
@@ -1491,11 +1278,7 @@ cards:
   - single-choice
 - uid: F944836E-02D1-4A4A-86AC-8F4360383EA8
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ establishes trust so an identity from one organization can access another system.
+  question: "The trust arrangement that lets an identity from one organization access another system is ______."
   answer: >-
     Federation
 
@@ -1508,7 +1291,7 @@ cards:
   - fill-in-the-blank
 - uid: B7649E96-6D9B-426F-A661-8CAE137C1CE2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Federation is and when you would use it.
+  question: "What does Federation do, and when is it useful?"
   answer: >-
     Federation establishes trust so an identity from one organization can access another system.
 
@@ -1521,7 +1304,7 @@ cards:
   - open-question
 - uid: 77AFB0D9-31B3-4989-B818-D44129ACC22A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two listed descriptions accurately define the concepts they follow?"
   answer: >-
     Correct statements:
 
@@ -1558,14 +1341,7 @@ cards:
   - multiple-choice
 - uid: 7E2A010F-86FA-408D-A226-39C89E0499A2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provides cloud identity and access management for users, applications, and devices."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ provides cloud identity and access management for users, applications, and devices.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Entra ID: Microsoft Entra ID provides cloud identity and access management for users, applications, and devices.
 
@@ -1591,15 +1367,7 @@ cards:
   - drop-down
 - uid: B9D6B537-55E4-467D-AB95-247B342F1068
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Defender for Office 365: ______ protects email and collaboration against threats such as phishing. {{S1}}
-
-    - Microsoft Entra ID: Security orchestration, automation, and response automates selected security workflows. {{S2}}
-
-    - Records management: Security orchestration, automation, and response automates selected security workflows. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Defender for Office 365: ______ protects email and collaboration against threats such as phishing. {{S1}}\n- Microsoft Entra ID: Security orchestration, automation, and response automates selected security workflows. {{S2}}\n- Records management: Security orchestration, automation, and response automates selected security workflows. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1648,15 +1416,7 @@ cards:
   - yes-no
 - uid: 671C6DE7-185D-4692-8F97-CE3E3D74D2A5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ provides cloud identity and access management for users, applications, and devices. {{M1}}
-
-    - ______ detects suspicious identity activity involving on-premises Active Directory. {{M2}}
-
-    - ______ is a managed stateful network firewall for Azure traffic. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ provides cloud identity and access management for users, applications, and devices. {{M1}}\n- ______ detects suspicious identity activity involving on-premises Active Directory. {{M2}}\n- ______ is a managed stateful network firewall for Azure traffic. {{M3}}"
   answer: >-
     - Microsoft Entra ID: Microsoft Entra ID provides cloud identity and access management for users, applications, and devices.
 
@@ -1712,11 +1472,7 @@ cards:
   - matching
 - uid: C1E30760-1FF9-40F9-A54F-2AE0BDA7936A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Workload identities?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Workload identities?\n\n{{CHOICE}}"
   answer: >-
     Workload identities: Workload identities represent applications or automated services rather than human users.
 
@@ -1743,11 +1499,7 @@ cards:
   - single-choice
 - uid: 0929E227-E7A5-4F15-8561-2667083AA2DD
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ represent applications or automated services rather than human users.
+  question: "Identities used by applications or automated services rather than people are called ______."
   answer: >-
     Workload identities
 
@@ -1760,7 +1512,7 @@ cards:
   - fill-in-the-blank
 - uid: D1F19F2C-D434-4459-9585-F0096930D1B6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Workload identities is and when you would use it.
+  question: "What does Workload identities do, and when is it useful?"
   answer: >-
     Workload identities represent applications or automated services rather than human users.
 
@@ -1773,14 +1525,7 @@ cards:
   - open-question
 - uid: 25382FBA-5A78-4019-A2A1-545D89137000
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Authenticate an application to another service without a human account.
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept best addresses the situation described?\n\nAuthenticate an application to another service without a human account.\n\n{{CHOICE}}"
   answer: >-
     Workload identities: Workload identities represent applications or automated services rather than human users.
 
@@ -1807,14 +1552,7 @@ cards:
   - single-choice
 - uid: CC88D8FA-58AE-47A8-A9B6-A4107336852E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ connects on-premises identity infrastructure with cloud identity services."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ connects on-premises identity infrastructure with cloud identity services.\"\n\n{{CHOICE}}"
   answer: >-
     Hybrid identity: Hybrid identity connects on-premises identity infrastructure with cloud identity services.
 
@@ -1840,15 +1578,7 @@ cards:
   - drop-down
 - uid: 792CBB40-155B-43C0-9564-500471D2D225
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Hybrid identity: ______ securely manages secrets, keys, and certificates. {{S1}}
-
-    - eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}
-
-    - Network security groups: ______ securely manages secrets, keys, and certificates. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Hybrid identity: ______ securely manages secrets, keys, and certificates. {{S1}}\n- eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Network security groups: ______ securely manages secrets, keys, and certificates. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1897,15 +1627,7 @@ cards:
   - yes-no
 - uid: DF5EB8C1-40D2-46E7-9B93-5F052C59F837
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ evaluates signals and enforces access decisions according to policy. {{M1}}
-
-    - ______ is a managed stateful network firewall for Azure traffic. {{M2}}
-
-    - ______ connects on-premises identity infrastructure with cloud identity services. {{M3}}
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ evaluates signals and enforces access decisions according to policy. {{M1}}\n- ______ is a managed stateful network firewall for Azure traffic. {{M2}}\n- ______ connects on-premises identity infrastructure with cloud identity services. {{M3}}"
   answer: >-
     - Conditional Access: Conditional Access evaluates signals and enforces access decisions according to policy.
 
@@ -1961,14 +1683,7 @@ cards:
   - matching
 - uid: 2D9D19ED-0C00-421A-AC37-DA087C8958A4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Synchronize selected Active Directory identities to Microsoft Entra ID.
-
-
-    **Proposed solution:** Use Microsoft Defender XDR.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Synchronize selected Active Directory identities to Microsoft Entra ID.\n\n**Proposed solution:** Use Microsoft Defender XDR.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Hybrid identity.
 
@@ -1991,11 +1706,7 @@ cards:
   - solution-evaluation
 - uid: C6B38291-AAF9-4368-9F22-20C8FF673EE0
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    MFA requires evidence from more than one authentication factor.
+  question: "Identify the security, compliance, or identity capability that matches the description below.\n\nMFA requires evidence from more than one authentication factor."
   answer: >-
     Multifactor authentication
 
@@ -2008,7 +1719,7 @@ cards:
   - fill-in-the-blank
 - uid: E411C00A-7DA3-4BF2-B9A3-9CD7ACE7A125
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Multifactor authentication is and when you would use it.
+  question: "What does Multifactor authentication do, and when is it useful?"
   answer: >-
     MFA requires evidence from more than one authentication factor.
 
@@ -2021,14 +1732,7 @@ cards:
   - open-question
 - uid: 08F42170-32AF-4EDB-8D8A-D345269F63B9
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Require a second factor for sensitive administrator sign-ins.
-
-
-    {{CHOICE}}
+  question: "Which concept most closely fits the security, compliance, or identity situation below?\n\nRequire a second factor for sensitive administrator sign-ins.\n\n{{CHOICE}}"
   answer: >-
     Multifactor authentication: MFA requires evidence from more than one authentication factor.
 
@@ -2055,7 +1759,7 @@ cards:
   - single-choice
 - uid: C811D1DB-85B7-4009-8692-B47724A50252
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two listed concept-and-definition pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2092,15 +1796,7 @@ cards:
   - multiple-choice
 - uid: 6EED0432-3708-472C-B2C0-C04977ADCACC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Governance risk compliance: ______ help confirm that users still require assigned access. {{S1}}
-
-    - Passwordless authentication: ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{S2}}
-
-    - Content explorer: ______ offers Microsoft compliance and audit documentation to authorized users. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Governance risk compliance: ______ help confirm that users still require assigned access. {{S1}}\n- Passwordless authentication: ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{S2}}\n- Content explorer: ______ offers Microsoft compliance and audit documentation to authorized users. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2149,15 +1845,7 @@ cards:
   - yes-no
 - uid: 0C4215B7-7B08-489B-B249-D394801A9BC9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}
-
-    - ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}
-
-    - ______ help confirm that users still require assigned access. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}\n- ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}\n- ______ help confirm that users still require assigned access. {{M3}}"
   answer: >-
     - Web Application Firewall: A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks.
 
@@ -2213,14 +1901,7 @@ cards:
   - matching
 - uid: 8A034BF0-BFDE-44CE-B639-1DB9D54FD854
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Allow employees to sign in with a phishing-resistant security key.
-
-
-    **Proposed solution:** Use Passwordless authentication.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Allow employees to sign in with a phishing-resistant security key.\n\n**Proposed solution:** Use Passwordless authentication.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Passwordless authentication: Passwordless authentication uses methods such as passkeys or FIDO2 credentials instead of passwords.
 
@@ -2243,11 +1924,7 @@ cards:
   - solution-evaluation
 - uid: C556913B-7C20-4EB9-B2B6-79ED699FBDD6
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Passwordless authentication?
-
-
-    {{CHOICE}}
+  question: "How should Passwordless authentication be characterized?\n\n{{CHOICE}}"
   answer: >-
     Passwordless authentication: Passwordless authentication uses methods such as passkeys or FIDO2 credentials instead of passwords.
 
@@ -2274,7 +1951,7 @@ cards:
   - single-choice
 - uid: E269C1ED-28AE-4148-A80E-A7EBB8F48047
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Conditional Access is and when you would use it.
+  question: "Describe the purpose of Conditional Access and identify an appropriate use."
   answer: >-
     Conditional Access evaluates signals and enforces access decisions according to policy.
 
@@ -2287,14 +1964,7 @@ cards:
   - open-question
 - uid: DA4B69AF-5A0B-4ABE-AA7E-45DF4D5A96EB
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Require MFA when a user signs in from an unfamiliar location.
-
-
-    {{CHOICE}}
+  question: "Review the situation and identify the applicable security, compliance, or identity concept.\n\nRequire MFA when a user signs in from an unfamiliar location.\n\n{{CHOICE}}"
   answer: >-
     Conditional Access: Conditional Access evaluates signals and enforces access decisions according to policy.
 
@@ -2321,7 +1991,7 @@ cards:
   - single-choice
 - uid: 0A10B99C-6689-477A-ADC4-7092E1FAA2F6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select two correct pairings from the term-and-description options."
   answer: >-
     Correct statements:
 
@@ -2358,14 +2028,7 @@ cards:
   - multiple-choice
 - uid: 8085C938-35EC-4479-8495-B18E9DF0A5EC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ evaluates signals and enforces access decisions according to policy."
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity term is represented by the following description?\n\n\"______ evaluates signals and enforces access decisions according to policy.\"\n\n{{CHOICE}}"
   answer: >-
     Conditional Access: Conditional Access evaluates signals and enforces access decisions according to policy.
 
@@ -2391,15 +2054,7 @@ cards:
   - drop-down
 - uid: F1463E44-DA34-4DB2-8515-D2076FDC61FF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ helps inspect where classified sensitive content exists. {{M1}}
-
-    - Role-based access control assigns permissions through roles rather than one-off grants. {{M2}}
-
-    - Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ helps inspect where classified sensitive content exists. {{M1}}\n- Role-based access control assigns permissions through roles rather than one-off grants. {{M2}}\n- Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}"
   answer: >-
     - Content explorer: Content explorer helps inspect where classified sensitive content exists.
 
@@ -2455,14 +2110,7 @@ cards:
   - matching
 - uid: 6772838A-C957-4E06-B11D-7909B5E59909
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Assign a reader role to someone who only needs to view resources.
-
-
-    **Proposed solution:** Use Multifactor authentication.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Assign a reader role to someone who only needs to view resources.\n\n**Proposed solution:** Use Multifactor authentication.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: RBAC.
 
@@ -2485,11 +2133,7 @@ cards:
   - solution-evaluation
 - uid: D7B11EF2-4A1C-4A2D-B4DC-EBE756A48214
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes RBAC?
-
-
-    {{CHOICE}}
+  question: "How should RBAC be characterized?\n\n{{CHOICE}}"
   answer: >-
     RBAC: Role-based access control assigns permissions through roles rather than one-off grants.
 
@@ -2516,11 +2160,7 @@ cards:
   - single-choice
 - uid: B033B4B9-E506-422C-A607-5BCFD2E25E86
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Role-based access control assigns permissions through roles rather than one-off grants.
+  question: "What security, compliance, or identity concept or service does this definition describe?\n\nRole-based access control assigns permissions through roles rather than one-off grants."
   answer: >-
     RBAC
 
@@ -2533,14 +2173,7 @@ cards:
   - fill-in-the-blank
 - uid: A4A6148D-514B-4645-AEA1-76075EC5AE23
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Require approval before temporary activation of an admin role.
-
-
-    {{CHOICE}}
+  question: "Review the situation and identify the applicable security, compliance, or identity concept.\n\nRequire approval before temporary activation of an admin role.\n\n{{CHOICE}}"
   answer: >-
     Privileged Identity Management: PIM supports time-bound activation and governance of privileged roles.
 
@@ -2567,7 +2200,7 @@ cards:
   - single-choice
 - uid: 24C26E24-E8D4-482E-94E8-5D8AB66633CA
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Review the listed security and compliance terms and select two accurate descriptions."
   answer: >-
     Correct statements:
 
@@ -2604,14 +2237,7 @@ cards:
   - multiple-choice
 - uid: A89BF8B3-BA99-4F4E-8846-C25A4FBADAE4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "PIM supports time-bound activation and governance of privileged roles."
-
-
-    {{CHOICE}}
+  question: "What security, compliance, or identity term best captures the capability described below?\n\n\"PIM supports time-bound activation and governance of privileged roles.\"\n\n{{CHOICE}}"
   answer: >-
     Privileged Identity Management: PIM supports time-bound activation and governance of privileged roles.
 
@@ -2637,15 +2263,7 @@ cards:
   - drop-down
 - uid: 140C4146-1E5F-4657-BF8D-A0064E4B58F1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Privileged Identity Management: Security information and event management collects and analyzes signals to detect threats. {{S1}}
-
-    - Authentication: ______ verifies who or what is requesting access. {{S2}}
-
-    - Retention policies: Security information and event management collects and analyzes signals to detect threats. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Privileged Identity Management: Security information and event management collects and analyzes signals to detect threats. {{S1}}\n- Authentication: ______ verifies who or what is requesting access. {{S2}}\n- Retention policies: Security information and event management collects and analyzes signals to detect threats. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2694,14 +2312,7 @@ cards:
   - yes-no
 - uid: E8DD38D8-50E4-448C-8642-79428FBBB9D3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Ask application owners to review guest access each quarter.
-
-
-    **Proposed solution:** Use Access reviews.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Ask application owners to review guest access each quarter.\n\n**Proposed solution:** Use Access reviews.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Access reviews: Access reviews help confirm that users still require assigned access.
 
@@ -2724,11 +2335,7 @@ cards:
   - solution-evaluation
 - uid: FEE73D85-B119-4494-96A3-44AA94B039D4
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Access reviews?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Access reviews.\n\n{{CHOICE}}"
   answer: >-
     Access reviews: Access reviews help confirm that users still require assigned access.
 
@@ -2755,11 +2362,7 @@ cards:
   - single-choice
 - uid: 74496555-15A4-4C2E-B870-E5B70BBAF33E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ help confirm that users still require assigned access.
+  question: "The process used to confirm that users still need assigned access is called ______."
   answer: >-
     Access reviews
 
@@ -2772,7 +2375,7 @@ cards:
   - fill-in-the-blank
 - uid: 3E308FE1-0E8F-4901-A6B0-3A7095921E5A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Access reviews is and when you would use it.
+  question: "What does Access reviews do, and when is it useful?"
   answer: >-
     Access reviews help confirm that users still require assigned access.
 
@@ -2785,7 +2388,7 @@ cards:
   - open-question
 - uid: 21998CB4-EAE0-4251-82DA-5766A9323C8C
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select the two statements that correctly pair a term with its meaning."
   answer: >-
     Correct statements:
 
@@ -2822,14 +2425,7 @@ cards:
   - multiple-choice
 - uid: E7BEE211-8BEE-42EC-B7BE-0598C165061B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Microsoft Entra ID Protection detects and responds to identity-related risks."
-
-
-    {{CHOICE}}
+  question: "Choose the security, compliance, or identity term that corresponds to this description.\n\n\"Microsoft Entra ID Protection detects and responds to identity-related risks.\"\n\n{{CHOICE}}"
   answer: >-
     Identity Protection: Microsoft Entra ID Protection detects and responds to identity-related risks.
 
@@ -2855,15 +2451,7 @@ cards:
   - drop-down
 - uid: 7DFA0DA0-DCA1-4351-A80D-1058F23606DC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Workload identities: ______ represent applications or automated services rather than human users. {{S1}}
-
-    - Identity Protection: Microsoft Entra ID Protection detects and responds to identity-related risks. {{S2}}
-
-    - Vulnerability management: ______ offers Microsoft compliance and audit documentation to authorized users. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Workload identities: ______ represent applications or automated services rather than human users. {{S1}}\n- Identity Protection: Microsoft Entra ID Protection detects and responds to identity-related risks. {{S2}}\n- Vulnerability management: ______ offers Microsoft compliance and audit documentation to authorized users. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2912,15 +2500,7 @@ cards:
   - yes-no
 - uid: 78A92570-2FCB-4124-A563-FBF1B08B9BFF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ helps protect and investigate devices and endpoints. {{M1}}
-
-    - MFA requires evidence from more than one authentication factor. {{M2}}
-
-    - Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ helps protect and investigate devices and endpoints. {{M1}}\n- MFA requires evidence from more than one authentication factor. {{M2}}\n- Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}"
   answer: >-
     - Defender for Endpoint: Defender for Endpoint helps protect and investigate devices and endpoints.
 
@@ -2976,11 +2556,7 @@ cards:
   - matching
 - uid: E0C37A8D-352E-46E2-921D-C505B763494F
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure DDoS Protection?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Azure DDoS Protection.\n\n{{CHOICE}}"
   answer: >-
     Azure DDoS Protection: Azure DDoS Protection helps defend network endpoints against distributed denial-of-service attacks.
 
@@ -3007,11 +2583,7 @@ cards:
   - single-choice
 - uid: CC50BDB8-B46C-4767-A5D2-369381DBD7A6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ helps defend network endpoints against distributed denial-of-service attacks.
+  question: "The service that helps defend network endpoints against distributed denial-of-service attacks is ______."
   answer: >-
     Azure DDoS Protection
 
@@ -3024,7 +2596,7 @@ cards:
   - fill-in-the-blank
 - uid: 4690E23D-3D14-44DE-8AF8-18248AF577CE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure DDoS Protection is and when you would use it.
+  question: "Describe the purpose of Azure DDoS Protection and identify an appropriate use."
   answer: >-
     Azure DDoS Protection helps defend network endpoints against distributed denial-of-service attacks.
 
@@ -3037,14 +2609,7 @@ cards:
   - open-question
 - uid: 258D03DA-FB9B-4568-9E55-798D5D5FF2E3
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Protect a public-facing application against volumetric attacks.
-
-
-    {{CHOICE}}
+  question: "Review the situation and identify the applicable security, compliance, or identity concept.\n\nProtect a public-facing application against volumetric attacks.\n\n{{CHOICE}}"
   answer: >-
     Azure DDoS Protection: Azure DDoS Protection helps defend network endpoints against distributed denial-of-service attacks.
 
@@ -3071,14 +2636,7 @@ cards:
   - single-choice
 - uid: 1CC92AA6-EA13-409F-B961-1467DF912581
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ is a managed stateful network firewall for Azure traffic."
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"______ is a managed stateful network firewall for Azure traffic.\"\n\n{{CHOICE}}"
   answer: >-
     Azure Firewall: Azure Firewall is a managed stateful network firewall for Azure traffic.
 
@@ -3104,15 +2662,7 @@ cards:
   - drop-down
 - uid: D36E2FC6-F2FD-4FE5-9391-E762EC6B23BF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Compliance score: ______ indicates progress on measured control activities, not proof of legal compliance. {{S1}}
-
-    - Microsoft Defender XDR: ______ provides cloud security posture and workload protection capabilities. {{S2}}
-
-    - Azure Firewall: ______ provides cloud security posture and workload protection capabilities. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Compliance score: ______ indicates progress on measured control activities, not proof of legal compliance. {{S1}}\n- Microsoft Defender XDR: ______ provides cloud security posture and workload protection capabilities. {{S2}}\n- Azure Firewall: ______ provides cloud security posture and workload protection capabilities. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3161,15 +2711,7 @@ cards:
   - yes-no
 - uid: B7411AFE-ADB4-4108-B436-92B6E38833B2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ is a managed stateful network firewall for Azure traffic. {{M1}}
-
-    - ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}
-
-    - ______ detects suspicious identity activity involving on-premises Active Directory. {{M3}}
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ is a managed stateful network firewall for Azure traffic. {{M1}}\n- ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}\n- ______ detects suspicious identity activity involving on-premises Active Directory. {{M3}}"
   answer: >-
     - Azure Firewall: Azure Firewall is a managed stateful network firewall for Azure traffic.
 
@@ -3225,14 +2767,7 @@ cards:
   - matching
 - uid: F2715A9B-1DD0-4683-B95B-11DC005EF943
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Control outbound connections from a virtual network.
-
-
-    **Proposed solution:** Use Vulnerability management.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Control outbound connections from a virtual network.\n\n**Proposed solution:** Use Vulnerability management.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure Firewall.
 
@@ -3255,11 +2790,7 @@ cards:
   - solution-evaluation
 - uid: A57568E5-C6D2-4942-A023-239CC81A5F00
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks.
+  question: "State the security, compliance, or identity term represented by the following description.\n\nA WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks."
   answer: >-
     Web Application Firewall
 
@@ -3272,7 +2803,7 @@ cards:
   - fill-in-the-blank
 - uid: FD354368-6CB3-4973-9F91-2E822AE9B805
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Web Application Firewall is and when you would use it.
+  question: "Explain the role of Web Application Firewall and when it is appropriate."
   answer: >-
     A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks.
 
@@ -3285,14 +2816,7 @@ cards:
   - open-question
 - uid: 2C03E7DB-0E49-45A8-87DB-5BEB3DFCA9A4
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Defend a web application against malicious HTTP requests.
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept best addresses the situation described?\n\nDefend a web application against malicious HTTP requests.\n\n{{CHOICE}}"
   answer: >-
     Web Application Firewall: A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks.
 
@@ -3319,7 +2843,7 @@ cards:
   - single-choice
 - uid: EF46DCA7-51A4-4DC7-B5DE-4B9B9BE5FCB5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which pairings correctly link a concept to its role? Choose two."
   answer: >-
     Correct statements:
 
@@ -3356,15 +2880,7 @@ cards:
   - multiple-choice
 - uid: 29EE42DC-8CA8-47B1-A7EB-4F7710E988BB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Identity provider: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}
-
-    - Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory. {{S2}}
-
-    - Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Identity provider: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory. {{S2}}\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3413,15 +2929,7 @@ cards:
   - yes-no
 - uid: 2C6B2418-A86B-4D5F-AA30-266B89304142
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ authenticates identities and issues information used by relying applications. {{M1}}
-
-    - ______ determines what an authenticated identity is permitted to do. {{M2}}
-
-    - NSGs apply network traffic filtering rules to subnets and network interfaces. {{M3}}
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ authenticates identities and issues information used by relying applications. {{M1}}\n- ______ determines what an authenticated identity is permitted to do. {{M2}}\n- NSGs apply network traffic filtering rules to subnets and network interfaces. {{M3}}"
   answer: >-
     - Identity provider: An identity provider authenticates identities and issues information used by relying applications.
 
@@ -3477,14 +2985,7 @@ cards:
   - matching
 - uid: CCEB6D9D-B318-4CA3-85E0-D3D133B5674F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Permit HTTPS but block unnecessary inbound ports.
-
-
-    **Proposed solution:** Use Microsoft Purview.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Permit HTTPS but block unnecessary inbound ports.\n\n**Proposed solution:** Use Microsoft Purview.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Network security groups.
 
@@ -3507,11 +3008,7 @@ cards:
   - solution-evaluation
 - uid: D77134B8-4EFB-4439-9030-9899E1AE6C7A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Network security groups?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Network security groups.\n\n{{CHOICE}}"
   answer: >-
     Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces.
 
@@ -3538,7 +3035,7 @@ cards:
   - single-choice
 - uid: 4E056FA0-6BE4-4C13-9FC2-C1043397E18D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Bastion is and when you would use it.
+  question: "What does Azure Bastion do, and when is it useful?"
   answer: >-
     Azure Bastion provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.
 
@@ -3551,14 +3048,7 @@ cards:
   - open-question
 - uid: 7CCE9F25-0160-4EA4-BF39-A1A5B0B222FC
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Administer a virtual machine without assigning it a public IP.
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept best addresses the situation described?\n\nAdminister a virtual machine without assigning it a public IP.\n\n{{CHOICE}}"
   answer: >-
     Azure Bastion: Azure Bastion provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.
 
@@ -3585,7 +3075,7 @@ cards:
   - single-choice
 - uid: 430B3DDC-9102-44DA-84C2-035F518147DD
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Identify the two accurate matches between concepts and their descriptions."
   answer: >-
     Correct statements:
 
@@ -3622,14 +3112,7 @@ cards:
   - multiple-choice
 - uid: 589035F4-F61B-4507-9AFE-CF21ECBFC4F9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports."
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.\"\n\n{{CHOICE}}"
   answer: >-
     Azure Bastion: Azure Bastion provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.
 
@@ -3655,15 +3138,7 @@ cards:
   - drop-down
 - uid: 75AF7E0A-C3F7-4EF6-9829-B42B80D17955
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}
-
-    - ______ securely manages secrets, keys, and certificates. {{M2}}
-
-    - ______ indicates progress on measured control activities, not proof of legal compliance. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}\n- ______ securely manages secrets, keys, and certificates. {{M2}}\n- ______ indicates progress on measured control activities, not proof of legal compliance. {{M3}}"
   answer: >-
     - Governance risk compliance: GRC aligns organizational controls, risk decisions, and regulatory obligations.
 
@@ -3719,14 +3194,7 @@ cards:
   - matching
 - uid: 0ACCD8BB-0439-417A-A5F2-647C43621333
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Store a database connection secret outside application code.
-
-
-    **Proposed solution:** Use Authorization.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Store a database connection secret outside application code.\n\n**Proposed solution:** Use Authorization.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure Key Vault.
 
@@ -3749,11 +3217,7 @@ cards:
   - solution-evaluation
 - uid: 1CE9A877-5B2E-4A5C-B8AB-B9B8D669794F
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Key Vault?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Azure Key Vault?\n\n{{CHOICE}}"
   answer: >-
     Azure Key Vault: Azure Key Vault securely manages secrets, keys, and certificates.
 
@@ -3780,11 +3244,7 @@ cards:
   - single-choice
 - uid: B1FF7C78-E0FA-4C02-AE74-79B81147D451
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ securely manages secrets, keys, and certificates.
+  question: "The service used to manage secrets, keys, and certificates securely is ______."
   answer: >-
     Azure Key Vault
 
@@ -3797,14 +3257,7 @@ cards:
   - fill-in-the-blank
 - uid: 046FDBB4-B8C7-4C4D-93CB-AB06933301C7
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Review security recommendations for Azure resources.
-
-
-    {{CHOICE}}
+  question: "Review the situation and identify the applicable security, compliance, or identity concept.\n\nReview security recommendations for Azure resources.\n\n{{CHOICE}}"
   answer: >-
     Defender for Cloud: Microsoft Defender for Cloud provides cloud security posture and workload protection capabilities.
 
@@ -3831,7 +3284,7 @@ cards:
   - single-choice
 - uid: BA7B5F6E-2342-4E33-BBC1-7D7527CDC9BD
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two of the proposed service/definition matches are accurate?"
   answer: >-
     Correct statements:
 
@@ -3868,14 +3321,7 @@ cards:
   - multiple-choice
 - uid: 79015F6F-E3D8-421F-9C21-DC158B9D5761
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provides cloud security posture and workload protection capabilities."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ provides cloud security posture and workload protection capabilities.\"\n\n{{CHOICE}}"
   answer: >-
     Defender for Cloud: Microsoft Defender for Cloud provides cloud security posture and workload protection capabilities.
 
@@ -3901,15 +3347,7 @@ cards:
   - drop-down
 - uid: 49A8A42C-70E0-4747-A77B-CFDEBBD65EBE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Zero Trust: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}
-
-    - Defender for Cloud: DLP policies detect and restrict inappropriate sharing of sensitive data. {{S2}}
-
-    - Authentication: ______ verifies who or what is requesting access. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Zero Trust: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Cloud: DLP policies detect and restrict inappropriate sharing of sensitive data. {{S2}}\n- Authentication: ______ verifies who or what is requesting access. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3958,14 +3396,7 @@ cards:
   - yes-no
 - uid: 8FD5E587-002F-4864-8F97-EA0E6A75FD06
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Find resources missing required hardening controls.
-
-
-    **Proposed solution:** Use Vulnerability management.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Find resources missing required hardening controls.\n\n**Proposed solution:** Use Vulnerability management.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Cloud Security Posture Management.
 
@@ -3988,11 +3419,7 @@ cards:
   - solution-evaluation
 - uid: E1BC5CB3-EEE6-4CC1-98EB-18CF855F008D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Cloud Security Posture Management?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Cloud Security Posture Management?\n\n{{CHOICE}}"
   answer: >-
     Cloud Security Posture Management: CSPM identifies security misconfigurations and helps improve cloud security posture.
 
@@ -4019,11 +3446,7 @@ cards:
   - single-choice
 - uid: 93A241A6-7C17-4EAF-AE08-25D92E7C81A0
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    CSPM identifies security misconfigurations and helps improve cloud security posture.
+  question: "State the security, compliance, or identity term represented by the following description.\n\nCSPM identifies security misconfigurations and helps improve cloud security posture."
   answer: >-
     Cloud Security Posture Management
 
@@ -4036,7 +3459,7 @@ cards:
   - fill-in-the-blank
 - uid: 28AEC2E7-DF2E-412D-BA10-AA917028A365
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Cloud Security Posture Management is and when you would use it.
+  question: "Explain the role of Cloud Security Posture Management and when it is appropriate."
   answer: >-
     CSPM identifies security misconfigurations and helps improve cloud security posture.
 
@@ -4049,7 +3472,7 @@ cards:
   - open-question
 - uid: EAAA2888-4496-4678-BA20-E418587BBB36
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Review the proposed term/definition pairs. Which two are correct?"
   answer: >-
     Correct statements:
 
@@ -4086,14 +3509,7 @@ cards:
   - multiple-choice
 - uid: 72B92FDF-48E8-49F4-8BF2-7A1EFA45069E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Sentinel: Microsoft Sentinel is a cloud-native SIEM and SOAR solution for detecting and responding to threats.
 
@@ -4119,15 +3535,7 @@ cards:
   - drop-down
 - uid: 46A16B31-A9D4-4E55-A8B2-6802ADDF7C21
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}
-
-    - Microsoft Sentinel: Microsoft Purview ______ records searchable activity to support investigations and compliance. {{S2}}
-
-    - Hashing: A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}\n- Microsoft Sentinel: Microsoft Purview ______ records searchable activity to support investigations and compliance. {{S2}}\n- Hashing: A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4176,15 +3584,7 @@ cards:
   - yes-no
 - uid: F966D5ED-81BE-41A0-B9EB-B797306EA04A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ provides data security, compliance, governance, and risk capabilities. {{M1}}
-
-    - ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M2}}
-
-    - ______ help confirm that users still require assigned access. {{M3}}
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ provides data security, compliance, governance, and risk capabilities. {{M1}}\n- ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M2}}\n- ______ help confirm that users still require assigned access. {{M3}}"
   answer: >-
     - Microsoft Purview: Microsoft Purview provides data security, compliance, governance, and risk capabilities.
 
@@ -4240,11 +3640,7 @@ cards:
   - matching
 - uid: 3A1B4488-3075-48B7-A9E1-34F449244A73
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes SIEM?
-
-
-    {{CHOICE}}
+  question: "How should SIEM be characterized?\n\n{{CHOICE}}"
   answer: >-
     SIEM: Security information and event management collects and analyzes signals to detect threats.
 
@@ -4271,11 +3667,7 @@ cards:
   - single-choice
 - uid: 65BCBB06-6885-420A-A655-A92D928D93A3
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Security information and event management collects and analyzes signals to detect threats.
+  question: "State the security, compliance, or identity term represented by the following description.\n\nSecurity information and event management collects and analyzes signals to detect threats."
   answer: >-
     SIEM
 
@@ -4288,7 +3680,7 @@ cards:
   - fill-in-the-blank
 - uid: FADB1C18-E425-4D7D-9498-D543151D1BB7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what SIEM is and when you would use it.
+  question: "Explain the role of SIEM and when it is appropriate."
   answer: >-
     Security information and event management collects and analyzes signals to detect threats.
 
@@ -4301,14 +3693,7 @@ cards:
   - open-question
 - uid: D42A80A5-680D-4D9D-9C84-12EA92D1345C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Investigate suspicious login patterns from aggregated logs.
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept best addresses the situation described?\n\nInvestigate suspicious login patterns from aggregated logs.\n\n{{CHOICE}}"
   answer: >-
     SIEM: Security information and event management collects and analyzes signals to detect threats.
 
@@ -4335,14 +3720,7 @@ cards:
   - single-choice
 - uid: C0E6598D-44DA-480B-A271-72402251352E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Security orchestration, automation, and response automates selected security workflows."
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"Security orchestration, automation, and response automates selected security workflows.\"\n\n{{CHOICE}}"
   answer: >-
     SOAR: Security orchestration, automation, and response automates selected security workflows.
 
@@ -4368,15 +3746,7 @@ cards:
   - drop-down
 - uid: E0C3FC65-74D1-44A8-A3FE-C526BD34255A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Retention policies: Role-based access control assigns permissions through roles rather than one-off grants. {{S1}}
-
-    - SOAR: Security orchestration, automation, and response automates selected security workflows. {{S2}}
-
-    - Hybrid identity: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Retention policies: Role-based access control assigns permissions through roles rather than one-off grants. {{S1}}\n- SOAR: Security orchestration, automation, and response automates selected security workflows. {{S2}}\n- Hybrid identity: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4425,15 +3795,7 @@ cards:
   - yes-no
 - uid: F17D8316-5A48-4F06-8E68-156B2FBCE6F9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ offers Microsoft compliance and audit documentation to authorized users. {{M1}}
-
-    - Security orchestration, automation, and response automates selected security workflows. {{M2}}
-
-    - ______ provides cloud identity and access management for users, applications, and devices. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ offers Microsoft compliance and audit documentation to authorized users. {{M1}}\n- Security orchestration, automation, and response automates selected security workflows. {{M2}}\n- ______ provides cloud identity and access management for users, applications, and devices. {{M3}}"
   answer: >-
     - Service Trust Portal: Service Trust Portal offers Microsoft compliance and audit documentation to authorized users.
 
@@ -4489,14 +3851,7 @@ cards:
   - matching
 - uid: 6698B7C1-DBE3-4AEA-9B8E-968FE7E9656B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Automatically create an incident and notify an analyst after a detection.
-
-
-    **Proposed solution:** Use SOAR.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Automatically create an incident and notify an analyst after a detection.\n\n**Proposed solution:** Use SOAR.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. SOAR: Security orchestration, automation, and response automates selected security workflows.
 
@@ -4519,11 +3874,7 @@ cards:
   - solution-evaluation
 - uid: 1783768B-2584-4C1D-A9DA-058682A4FDBE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ correlates signals across endpoints, identity, email, and cloud applications.
+  question: "The solution that correlates signals across endpoints, identity, email, and cloud applications is ______."
   answer: >-
     Microsoft Defender XDR
 
@@ -4536,7 +3887,7 @@ cards:
   - fill-in-the-blank
 - uid: E210C272-4DD0-4264-B5F8-CD840DBB429B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Defender XDR is and when you would use it.
+  question: "What does Microsoft Defender XDR do, and when is it useful?"
   answer: >-
     Microsoft Defender XDR correlates signals across endpoints, identity, email, and cloud applications.
 
@@ -4549,14 +3900,7 @@ cards:
   - open-question
 - uid: 250A1C8D-F565-412A-B4F3-7473F8746478
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Investigate an attack spanning a malicious email and compromised device.
-
-
-    {{CHOICE}}
+  question: "Which security, compliance, or identity concept best addresses the situation described?\n\nInvestigate an attack spanning a malicious email and compromised device.\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender XDR: Microsoft Defender XDR correlates signals across endpoints, identity, email, and cloud applications.
 
@@ -4583,7 +3927,7 @@ cards:
   - single-choice
 - uid: F267A8FD-9A79-4CC5-8356-25130DB38280
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select the two accurate pairings between terms and descriptions."
   answer: >-
     Correct statements:
 
@@ -4620,15 +3964,7 @@ cards:
   - multiple-choice
 - uid: 9B356C94-3846-4368-8FE3-2D430190967B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Defender for Endpoint: ______ helps protect and investigate devices and endpoints. {{S1}}
-
-    - Azure Key Vault: GRC aligns organizational controls, risk decisions, and regulatory obligations. {{S2}}
-
-    - Identity provider: ______ represent applications or automated services rather than human users. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Defender for Endpoint: ______ helps protect and investigate devices and endpoints. {{S1}}\n- Azure Key Vault: GRC aligns organizational controls, risk decisions, and regulatory obligations. {{S2}}\n- Identity provider: ______ represent applications or automated services rather than human users. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4677,15 +4013,7 @@ cards:
   - yes-no
 - uid: B431A0DF-1F5A-4AC3-8809-C0BF339F8CB8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}
-
-    - ______ helps protect and investigate devices and endpoints. {{M2}}
-
-    - ______ offers Microsoft compliance and audit documentation to authorized users. {{M3}}
+  question: "For each definition, choose its corresponding security, compliance, or identity concept or service.\n\n- A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}\n- ______ helps protect and investigate devices and endpoints. {{M2}}\n- ______ offers Microsoft compliance and audit documentation to authorized users. {{M3}}"
   answer: >-
     - Web Application Firewall: A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks.
 
@@ -4741,14 +4069,7 @@ cards:
   - matching
 - uid: 4AE8067E-EA66-425E-A6A4-1FE5B6CCF9F2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Investigate malware detections on corporate laptops.
-
-
-    **Proposed solution:** Use Defender for Endpoint.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Investigate malware detections on corporate laptops.\n\n**Proposed solution:** Use Defender for Endpoint.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Defender for Endpoint: Defender for Endpoint helps protect and investigate devices and endpoints.
 
@@ -4771,11 +4092,7 @@ cards:
   - solution-evaluation
 - uid: 739D48B9-F699-4F82-89DE-CBDFB0A3BA75
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Defender for Endpoint?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Defender for Endpoint?\n\n{{CHOICE}}"
   answer: >-
     Defender for Endpoint: Defender for Endpoint helps protect and investigate devices and endpoints.
 
@@ -4802,7 +4119,7 @@ cards:
   - single-choice
 - uid: E12E6EE8-68C0-49EC-947B-0508192586A6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Defender for Office 365 is and when you would use it.
+  question: "Explain the role of Defender for Office 365 and when it is appropriate."
   answer: >-
     Defender for Office 365 protects email and collaboration against threats such as phishing.
 
@@ -4815,14 +4132,7 @@ cards:
   - open-question
 - uid: B12FBA7F-BC31-43B4-8D57-35C0202FAD11
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Analyze suspicious email links delivered to users.
-
-
-    {{CHOICE}}
+  question: "Which concept most closely fits the security, compliance, or identity situation below?\n\nAnalyze suspicious email links delivered to users.\n\n{{CHOICE}}"
   answer: >-
     Defender for Office 365: Defender for Office 365 protects email and collaboration against threats such as phishing.
 
@@ -4849,7 +4159,7 @@ cards:
   - single-choice
 - uid: A7E3D4A7-10EE-4DF4-916E-3E19E3FAD488
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly associate a concept or service with its meaning?"
   answer: >-
     Correct statements:
 
@@ -4886,14 +4196,7 @@ cards:
   - multiple-choice
 - uid: 73DE3444-A200-4C48-A051-0F8C0C555F71
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ protects email and collaboration against threats such as phishing."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ protects email and collaboration against threats such as phishing.\"\n\n{{CHOICE}}"
   answer: >-
     Defender for Office 365: Defender for Office 365 protects email and collaboration against threats such as phishing.
 
@@ -4919,15 +4222,7 @@ cards:
   - drop-down
 - uid: 484E16A8-DBF9-4F8C-90AE-D4D5CD7CA352
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ helps assess and track compliance-related improvement actions. {{M1}}
-
-    - ______ authenticates identities and issues information used by relying applications. {{M2}}
-
-    - ______ provides visibility and control for cloud application use. {{M3}}
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ helps assess and track compliance-related improvement actions. {{M1}}\n- ______ authenticates identities and issues information used by relying applications. {{M2}}\n- ______ provides visibility and control for cloud application use. {{M3}}"
   answer: >-
     - Compliance Manager: Compliance Manager helps assess and track compliance-related improvement actions.
 
@@ -4983,14 +4278,7 @@ cards:
   - matching
 - uid: 47181D3B-C14B-43A1-8CA1-8ED1D7F2643D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Discover risky unsanctioned SaaS usage.
-
-
-    **Proposed solution:** Use Defender for Cloud Apps.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Discover risky unsanctioned SaaS usage.\n\n**Proposed solution:** Use Defender for Cloud Apps.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Defender for Cloud Apps: Defender for Cloud Apps provides visibility and control for cloud application use.
 
@@ -5013,11 +4301,7 @@ cards:
   - solution-evaluation
 - uid: 92DF2401-FEF6-42F1-9BA6-744294A9F5F9
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Defender for Cloud Apps?
-
-
-    {{CHOICE}}
+  question: "How should Defender for Cloud Apps be characterized?\n\n{{CHOICE}}"
   answer: >-
     Defender for Cloud Apps: Defender for Cloud Apps provides visibility and control for cloud application use.
 
@@ -5044,11 +4328,7 @@ cards:
   - single-choice
 - uid: 88EF27AE-F1D6-4F8E-8D18-11181422EF68
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ provides visibility and control for cloud application use.
+  question: "The solution that provides visibility and control for cloud application use is ______."
   answer: >-
     Defender for Cloud Apps
 
@@ -5061,14 +4341,7 @@ cards:
   - fill-in-the-blank
 - uid: 4671764D-B1F9-4684-B4AE-586860809269
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Investigate abnormal domain-account behavior.
-
-
-    {{CHOICE}}
+  question: "Which concept most closely fits the security, compliance, or identity situation below?\n\nInvestigate abnormal domain-account behavior.\n\n{{CHOICE}}"
   answer: >-
     Defender for Identity: Defender for Identity detects suspicious identity activity involving on-premises Active Directory.
 
@@ -5095,7 +4368,7 @@ cards:
   - single-choice
 - uid: 831D3052-A67D-46F3-B12D-527409ACA805
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two proposed definitions correctly describe their associated concepts?"
   answer: >-
     Correct statements:
 
@@ -5132,14 +4405,7 @@ cards:
   - multiple-choice
 - uid: E92BDF28-51AA-4503-B8A3-273CD838FAD6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ detects suspicious identity activity involving on-premises Active Directory."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ detects suspicious identity activity involving on-premises Active Directory.\"\n\n{{CHOICE}}"
   answer: >-
     Defender for Identity: Defender for Identity detects suspicious identity activity involving on-premises Active Directory.
 
@@ -5165,15 +4431,7 @@ cards:
   - drop-down
 - uid: 69EE2282-79E1-41C0-9947-5DE1EE1357EC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory. {{S1}}
-
-    - eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}
-
-    - Compliance score: ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory. {{S1}}\n- eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Compliance score: ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5222,14 +4480,7 @@ cards:
   - yes-no
 - uid: 0B5E09B8-B208-4238-8815-52443EA7AB93
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Prioritize an actively exploited vulnerability on high-value devices.
-
-
-    **Proposed solution:** Use Vulnerability management.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Prioritize an actively exploited vulnerability on high-value devices.\n\n**Proposed solution:** Use Vulnerability management.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Vulnerability management: Vulnerability management identifies and prioritizes weaknesses and remediation.
 
@@ -5252,11 +4503,7 @@ cards:
   - solution-evaluation
 - uid: C4C27BD5-3BA3-4AF6-AC34-784E5BA4F892
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Vulnerability management?
-
-
-    {{CHOICE}}
+  question: "How should Vulnerability management be characterized?\n\n{{CHOICE}}"
   answer: >-
     Vulnerability management: Vulnerability management identifies and prioritizes weaknesses and remediation.
 
@@ -5283,11 +4530,7 @@ cards:
   - single-choice
 - uid: 8560E574-9C2D-463D-8EDD-676DED65B36E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ identifies and prioritizes weaknesses and remediation.
+  question: "The practice of identifying and prioritizing weaknesses and remediation is ______."
   answer: >-
     Vulnerability management
 
@@ -5300,7 +4543,7 @@ cards:
   - fill-in-the-blank
 - uid: EA8A16EE-C063-421F-8D7D-9AB91B4D091C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Vulnerability management is and when you would use it.
+  question: "Describe the purpose of Vulnerability management and identify an appropriate use."
   answer: >-
     Vulnerability management identifies and prioritizes weaknesses and remediation.
 
@@ -5313,7 +4556,7 @@ cards:
   - open-question
 - uid: 2AC13C3B-7B48-4D0E-96E3-3ED9AE2E1519
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two term-and-meaning pairings should be considered correct?"
   answer: >-
     Correct statements:
 
@@ -5350,14 +4593,7 @@ cards:
   - multiple-choice
 - uid: 07580A6A-39FE-4A7A-88E3-AB2D9D54CB3E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ offers Microsoft compliance and audit documentation to authorized users."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ offers Microsoft compliance and audit documentation to authorized users.\"\n\n{{CHOICE}}"
   answer: >-
     Service Trust Portal: Service Trust Portal offers Microsoft compliance and audit documentation to authorized users.
 
@@ -5383,15 +4619,7 @@ cards:
   - drop-down
 - uid: 434D6D45-7EF3-4AA7-A3EC-FF170555C983
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Privileged Identity Management: ______ provides cloud security posture and workload protection capabilities. {{S1}}
-
-    - Service Trust Portal: ______ offers Microsoft compliance and audit documentation to authorized users. {{S2}}
-
-    - Identity Protection: ______ identifies and prioritizes weaknesses and remediation. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Privileged Identity Management: ______ provides cloud security posture and workload protection capabilities. {{S1}}\n- Service Trust Portal: ______ offers Microsoft compliance and audit documentation to authorized users. {{S2}}\n- Identity Protection: ______ identifies and prioritizes weaknesses and remediation. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5440,15 +4668,7 @@ cards:
   - yes-no
 - uid: C6E1A3A0-A869-46A8-91DC-2209652426FF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ helps protect and investigate devices and endpoints. {{M1}}
-
-    - ______ provides cloud security posture and workload protection capabilities. {{M2}}
-
-    - ______ offers Microsoft compliance and audit documentation to authorized users. {{M3}}
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ helps protect and investigate devices and endpoints. {{M1}}\n- ______ provides cloud security posture and workload protection capabilities. {{M2}}\n- ______ offers Microsoft compliance and audit documentation to authorized users. {{M3}}"
   answer: >-
     - Defender for Endpoint: Defender for Endpoint helps protect and investigate devices and endpoints.
 
@@ -5504,11 +4724,7 @@ cards:
   - matching
 - uid: 0A9E954A-8452-472A-AA1A-D9206B89B5F4
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Purview?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Microsoft Purview?\n\n{{CHOICE}}"
   answer: >-
     Microsoft Purview: Microsoft Purview provides data security, compliance, governance, and risk capabilities.
 
@@ -5535,11 +4751,7 @@ cards:
   - single-choice
 - uid: D0CFABA2-90A8-4CA3-A6BD-69C15A5927D0
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ provides data security, compliance, governance, and risk capabilities.
+  question: "The platform that provides data security, compliance, governance, and risk capabilities is ______."
   answer: >-
     Microsoft Purview
 
@@ -5552,7 +4764,7 @@ cards:
   - fill-in-the-blank
 - uid: 67E6F0C6-0608-4625-9B7D-29957AAE7842
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Purview is and when you would use it.
+  question: "Explain the role of Microsoft Purview and when it is appropriate."
   answer: >-
     Microsoft Purview provides data security, compliance, governance, and risk capabilities.
 
@@ -5565,14 +4777,7 @@ cards:
   - open-question
 - uid: 30E77F4B-8EC7-4C18-9549-B425781BD066
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Manage sensitive information policies in Microsoft 365.
-
-
-    {{CHOICE}}
+  question: "Select the concept or service that best meets the need in this scenario.\n\nManage sensitive information policies in Microsoft 365.\n\n{{CHOICE}}"
   answer: >-
     Microsoft Purview: Microsoft Purview provides data security, compliance, governance, and risk capabilities.
 
@@ -5599,14 +4804,7 @@ cards:
   - single-choice
 - uid: 9BFB5D61-F03C-43E6-BAB0-A03650DDFC0B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ helps assess and track compliance-related improvement actions."
-
-
-    {{CHOICE}}
+  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"______ helps assess and track compliance-related improvement actions.\"\n\n{{CHOICE}}"
   answer: >-
     Compliance Manager: Compliance Manager helps assess and track compliance-related improvement actions.
 
@@ -5632,15 +4830,7 @@ cards:
   - drop-down
 - uid: 904AB68F-3F28-4CEB-A50A-5B8FC0DD6660
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Compliance Manager: ______ helps assess and track compliance-related improvement actions. {{S1}}
-
-    - Authorization: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S2}}
-
-    - Defense in depth: ______ uses several independent layers of security controls. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Compliance Manager: ______ helps assess and track compliance-related improvement actions. {{S1}}\n- Authorization: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S2}}\n- Defense in depth: ______ uses several independent layers of security controls. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5689,15 +4879,7 @@ cards:
   - yes-no
 - uid: F495BB51-8846-4461-BD3E-C1D2BD38478F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ provides cloud identity and access management for users, applications, and devices. {{M1}}
-
-    - MFA requires evidence from more than one authentication factor. {{M2}}
-
-    - ______ helps assess and track compliance-related improvement actions. {{M3}}
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ provides cloud identity and access management for users, applications, and devices. {{M1}}\n- MFA requires evidence from more than one authentication factor. {{M2}}\n- ______ helps assess and track compliance-related improvement actions. {{M3}}"
   answer: >-
     - Microsoft Entra ID: Microsoft Entra ID provides cloud identity and access management for users, applications, and devices.
 
@@ -5753,14 +4935,7 @@ cards:
   - matching
 - uid: 9CA84831-196A-42B6-B413-B2E563ADC193
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use assessment templates to organize compliance work.
-
-
-    **Proposed solution:** Use Identity Protection.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Use assessment templates to organize compliance work.\n\n**Proposed solution:** Use Identity Protection.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Compliance Manager.
 
@@ -5783,11 +4958,7 @@ cards:
   - solution-evaluation
 - uid: 6EDC16EF-9B91-4F49-8F97-D3BAAEEE6351
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ indicates progress on measured control activities, not proof of legal compliance.
+  question: "The measure of progress on control activities, rather than proof of legal compliance, is the ______."
   answer: >-
     Compliance score
 
@@ -5800,7 +4971,7 @@ cards:
   - fill-in-the-blank
 - uid: 1C2C3665-4457-43E8-B7D7-C81391926BEF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Compliance score is and when you would use it.
+  question: "What does Compliance score do, and when is it useful?"
   answer: >-
     Compliance score indicates progress on measured control activities, not proof of legal compliance.
 
@@ -5813,14 +4984,7 @@ cards:
   - open-question
 - uid: BCF6BFBA-609C-4683-AFE5-96FE741BA0FA
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Use the score to prioritize control improvements, not claim automatic certification.
-
-
-    {{CHOICE}}
+  question: "Select the concept or service that best meets the need in this scenario.\n\nUse the score to prioritize control improvements, not claim automatic certification.\n\n{{CHOICE}}"
   answer: >-
     Compliance score: Compliance score indicates progress on measured control activities, not proof of legal compliance.
 
@@ -5847,7 +5011,7 @@ cards:
   - single-choice
 - uid: 9D904B15-EC51-4F22-A37E-C3127B735E82
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements give a correct description of the associated concept?"
   answer: >-
     Correct statements:
 
@@ -5884,15 +5048,7 @@ cards:
   - multiple-choice
 - uid: C4CE6792-F28C-41F0-9D2F-4283D1C97B44
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Bastion: Microsoft Entra ID Protection detects and responds to identity-related risks. {{S1}}
-
-    - Sensitivity labels: ______ classify and can apply protections to content such as documents or email. {{S2}}
-
-    - Azure Key Vault: ______ helps protect and investigate devices and endpoints. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Azure Bastion: Microsoft Entra ID Protection detects and responds to identity-related risks. {{S1}}\n- Sensitivity labels: ______ classify and can apply protections to content such as documents or email. {{S2}}\n- Azure Key Vault: ______ helps protect and investigate devices and endpoints. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5941,15 +5097,7 @@ cards:
   - yes-no
 - uid: 74BE1373-1182-48EC-B83C-6A645C3D037D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M1}}
-
-    - CSPM identifies security misconfigurations and helps improve cloud security posture. {{M2}}
-
-    - ______ classify and can apply protections to content such as documents or email. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M1}}\n- CSPM identifies security misconfigurations and helps improve cloud security posture. {{M2}}\n- ______ classify and can apply protections to content such as documents or email. {{M3}}"
   answer: >-
     - Microsoft Sentinel: Microsoft Sentinel is a cloud-native SIEM and SOAR solution for detecting and responding to threats.
 
@@ -6005,14 +5153,7 @@ cards:
   - matching
 - uid: 92549EE8-A012-436C-989F-8BBFEAE10157
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Mark confidential documents and apply encryption settings.
-
-
-    **Proposed solution:** Use Sensitivity labels.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Mark confidential documents and apply encryption settings.\n\n**Proposed solution:** Use Sensitivity labels.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Sensitivity labels: Sensitivity labels classify and can apply protections to content such as documents or email.
 
@@ -6035,11 +5176,7 @@ cards:
   - solution-evaluation
 - uid: FEFC0C23-FD39-4357-BF48-9C62202D1A1D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Sensitivity labels?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Sensitivity labels?\n\n{{CHOICE}}"
   answer: >-
     Sensitivity labels: Sensitivity labels classify and can apply protections to content such as documents or email.
 
@@ -6066,7 +5203,7 @@ cards:
   - single-choice
 - uid: 94B1FB11-721E-48DF-B41F-2501CF5789A0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data loss prevention is and when you would use it.
+  question: "Describe the purpose of Data loss prevention and identify an appropriate use."
   answer: >-
     DLP policies detect and restrict inappropriate sharing of sensitive data.
 
@@ -6079,14 +5216,7 @@ cards:
   - open-question
 - uid: 0D415F82-B351-4DB7-98C3-BCC0D8F3E88F
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Block sending credit card numbers to an unauthorized recipient.
-
-
-    {{CHOICE}}
+  question: "Review the situation and identify the applicable security, compliance, or identity concept.\n\nBlock sending credit card numbers to an unauthorized recipient.\n\n{{CHOICE}}"
   answer: >-
     Data loss prevention: DLP policies detect and restrict inappropriate sharing of sensitive data.
 
@@ -6113,7 +5243,7 @@ cards:
   - single-choice
 - uid: CD7C15AE-7F9A-4640-9DC8-633048D757C7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Choose the two options that pair a security concept with its correct description."
   answer: >-
     Correct statements:
 
@@ -6150,14 +5280,7 @@ cards:
   - multiple-choice
 - uid: 7F98B855-B4DB-4555-A3F4-0FA830D58F72
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "DLP policies detect and restrict inappropriate sharing of sensitive data."
-
-
-    {{CHOICE}}
+  question: "Choose the security, compliance, or identity term that corresponds to this description.\n\n\"DLP policies detect and restrict inappropriate sharing of sensitive data.\"\n\n{{CHOICE}}"
   answer: >-
     Data loss prevention: DLP policies detect and restrict inappropriate sharing of sensitive data.
 
@@ -6183,15 +5306,7 @@ cards:
   - drop-down
 - uid: D687E95D-D49C-4766-A6ED-5FFF7948282F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ uses several independent layers of security controls. {{M1}}
-
-    - ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M2}}
-
-    - ______ manage how long content is retained and when it can be deleted. {{M3}}
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ uses several independent layers of security controls. {{M1}}\n- ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M2}}\n- ______ manage how long content is retained and when it can be deleted. {{M3}}"
   answer: >-
     - Defense in depth: Defense in depth uses several independent layers of security controls.
 
@@ -6247,14 +5362,7 @@ cards:
   - matching
 - uid: B8E27D33-7439-4528-AED1-217B85E28DBF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Keep regulatory records for a specified retention period.
-
-
-    **Proposed solution:** Use eDiscovery.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Keep regulatory records for a specified retention period.\n\n**Proposed solution:** Use eDiscovery.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Retention policies.
 
@@ -6277,11 +5385,7 @@ cards:
   - solution-evaluation
 - uid: 7D808D8D-53B6-4984-9C01-4E387BB41DD7
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Retention policies?
-
-
-    {{CHOICE}}
+  question: "How should Retention policies be characterized?\n\n{{CHOICE}}"
   answer: >-
     Retention policies: Retention policies manage how long content is retained and when it can be deleted.
 
@@ -6308,11 +5412,7 @@ cards:
   - single-choice
 - uid: 247F1AC3-DD4D-456B-8AC0-D908FF96EC73
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ manage how long content is retained and when it can be deleted.
+  question: "The policies that determine how long content is retained and when it can be deleted are ______."
   answer: >-
     Retention policies
 
@@ -6325,14 +5425,7 @@ cards:
   - fill-in-the-blank
 - uid: 5F3B5CE9-48BE-4708-82EF-B9499F8FFA9A
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Declare final contracts as records under a retention schedule.
-
-
-    {{CHOICE}}
+  question: "Select the concept or service that best meets the need in this scenario.\n\nDeclare final contracts as records under a retention schedule.\n\n{{CHOICE}}"
   answer: >-
     Records management: Records management helps classify, preserve, and dispose of governed records.
 
@@ -6359,7 +5452,7 @@ cards:
   - single-choice
 - uid: 2F6383BE-7618-435D-867C-B88383FBBFB7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements match the concept to the right description?"
   answer: >-
     Correct statements:
 
@@ -6396,14 +5489,7 @@ cards:
   - multiple-choice
 - uid: D229D0C8-7D04-4914-BDA0-AB87F8C8F221
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ helps classify, preserve, and dispose of governed records."
-
-
-    {{CHOICE}}
+  question: "What security, compliance, or identity term best captures the capability described below?\n\n\"______ helps classify, preserve, and dispose of governed records.\"\n\n{{CHOICE}}"
   answer: >-
     Records management: Records management helps classify, preserve, and dispose of governed records.
 
@@ -6429,15 +5515,7 @@ cards:
   - drop-down
 - uid: 5C740FA9-4B82-4A4D-B7C7-324F6D429466
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Data loss prevention: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S1}}
-
-    - Records management: ______ helps classify, preserve, and dispose of governed records. {{S2}}
-
-    - Azure Bastion: ______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Data loss prevention: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S1}}\n- Records management: ______ helps classify, preserve, and dispose of governed records. {{S2}}\n- Azure Bastion: ______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6486,14 +5564,7 @@ cards:
   - yes-no
 - uid: 2B9AD1CB-FC75-438C-BA57-63E86F817CD7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Review indicators of unusual sensitive-data exfiltration.
-
-
-    **Proposed solution:** Use Vulnerability management.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Review indicators of unusual sensitive-data exfiltration.\n\n**Proposed solution:** Use Vulnerability management.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Insider Risk Management.
 
@@ -6516,11 +5587,7 @@ cards:
   - solution-evaluation
 - uid: 04CEA275-EF60-4E45-BFAB-3C40C506CA2A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Insider Risk Management?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Insider Risk Management?\n\n{{CHOICE}}"
   answer: >-
     Insider Risk Management: Insider Risk Management helps identify and investigate potentially risky internal activities.
 
@@ -6547,11 +5614,7 @@ cards:
   - single-choice
 - uid: D97105C2-C50B-4766-BFE0-F8E3D3EE7C72
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ helps identify and investigate potentially risky internal activities.
+  question: "The capability that helps identify and investigate potentially risky internal activities is ______."
   answer: >-
     Insider Risk Management
 
@@ -6564,7 +5627,7 @@ cards:
   - fill-in-the-blank
 - uid: 87A3500B-3CC2-44C6-9AA6-C2E5A3CC5FA6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Insider Risk Management is and when you would use it.
+  question: "What does Insider Risk Management do, and when is it useful?"
   answer: >-
     Insider Risk Management helps identify and investigate potentially risky internal activities.
 
@@ -6577,7 +5640,7 @@ cards:
   - open-question
 - uid: 178A7A2A-2A5B-4953-B4B7-BCD7C5031707
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two of these term–description combinations are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -6614,14 +5677,7 @@ cards:
   - multiple-choice
 - uid: AE145E44-67A6-4138-B5EA-B57812F6951D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ supports locating, preserving, and reviewing electronic content for investigations."
-
-
-    {{CHOICE}}
+  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"______ supports locating, preserving, and reviewing electronic content for investigations.\"\n\n{{CHOICE}}"
   answer: >-
     eDiscovery: eDiscovery supports locating, preserving, and reviewing electronic content for investigations.
 
@@ -6647,15 +5703,7 @@ cards:
   - drop-down
 - uid: 7CA45B26-9C97-4D09-A5A7-801063B3D6D8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S1}}
-
-    - Insider Risk Management: ______ helps protect and investigate devices and endpoints. {{S2}}
-
-    - Microsoft Defender XDR: ______ help confirm that users still require assigned access. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S1}}\n- Insider Risk Management: ______ helps protect and investigate devices and endpoints. {{S2}}\n- Microsoft Defender XDR: ______ help confirm that users still require assigned access. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6704,15 +5752,7 @@ cards:
   - yes-no
 - uid: 7A2EE3E1-F0D4-4CE8-9AFE-DDDA93F9D2DB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ uses several independent layers of security controls. {{M1}}
-
-    - ______ provides data security, compliance, governance, and risk capabilities. {{M2}}
-
-    - ______ supports locating, preserving, and reviewing electronic content for investigations. {{M3}}
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ uses several independent layers of security controls. {{M1}}\n- ______ provides data security, compliance, governance, and risk capabilities. {{M2}}\n- ______ supports locating, preserving, and reviewing electronic content for investigations. {{M3}}"
   answer: >-
     - Defense in depth: Defense in depth uses several independent layers of security controls.
 
@@ -6768,11 +5808,7 @@ cards:
   - matching
 - uid: 0663237F-C14F-45B6-94D2-186FDC72AAA8
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Audit?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Audit?\n\n{{CHOICE}}"
   answer: >-
     Audit: Microsoft Purview Audit records searchable activity to support investigations and compliance.
 
@@ -6799,11 +5835,7 @@ cards:
   - single-choice
 - uid: 8C3EA9B2-F7AE-4775-B7E0-A4B4E40022B0
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    Microsoft Purview ______ records searchable activity to support investigations and compliance.
+  question: "In Microsoft Purview, the feature that records searchable activity for investigations and compliance is ______."
   answer: >-
     Audit
 
@@ -6816,7 +5848,7 @@ cards:
   - fill-in-the-blank
 - uid: ACC85716-7454-436A-B203-3F8C03683F31
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Audit is and when you would use it.
+  question: "Describe the purpose of Audit and identify an appropriate use."
   answer: >-
     Microsoft Purview Audit records searchable activity to support investigations and compliance.
 
@@ -6829,14 +5861,7 @@ cards:
   - open-question
 - uid: 40317C66-C823-4735-9E49-402792375FE2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Review who accessed or changed protected content.
-
-
-    {{CHOICE}}
+  question: "Select the concept or service that best meets the need in this scenario.\n\nReview who accessed or changed protected content.\n\n{{CHOICE}}"
   answer: >-
     Audit: Microsoft Purview Audit records searchable activity to support investigations and compliance.
 
@@ -6863,14 +5888,7 @@ cards:
   - single-choice
 - uid: 54ED91BD-4A3A-46C7-8BF7-2FD69B4908E6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ helps inspect where classified sensitive content exists."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ helps inspect where classified sensitive content exists.\"\n\n{{CHOICE}}"
   answer: >-
     Content explorer: Content explorer helps inspect where classified sensitive content exists.
 
@@ -6896,15 +5914,7 @@ cards:
   - drop-down
 - uid: BAB3724A-4504-4D40-AC21-A53D09AFD712
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}
-
-    - Federation: Security information and event management collects and analyzes signals to detect threats. {{S2}}
-
-    - Content explorer: ______ helps inspect where classified sensitive content exists. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}\n- Federation: Security information and event management collects and analyzes signals to detect threats. {{S2}}\n- Content explorer: ______ helps inspect where classified sensitive content exists. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6953,15 +5963,7 @@ cards:
   - yes-no
 - uid: 231282C1-FD51-4182-9BB1-DB87FB9BCF9D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ provides data security, compliance, governance, and risk capabilities. {{M1}}
-
-    - ______ helps inspect where classified sensitive content exists. {{M2}}
-
-    - ______ authenticates identities and issues information used by relying applications. {{M3}}
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ provides data security, compliance, governance, and risk capabilities. {{M1}}\n- ______ helps inspect where classified sensitive content exists. {{M2}}\n- ______ authenticates identities and issues information used by relying applications. {{M3}}"
   answer: >-
     - Microsoft Purview: Microsoft Purview provides data security, compliance, governance, and risk capabilities.
 
@@ -7017,14 +6019,7 @@ cards:
   - matching
 - uid: 6FD4C779-841C-4C13-9B84-C4F6CD95A99C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Locate files containing regulated data across supported workloads.
-
-
-    **Proposed solution:** Use Defender for Endpoint.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** Locate files containing regulated data across supported workloads.\n\n**Proposed solution:** Use Defender for Endpoint.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Content explorer.
 

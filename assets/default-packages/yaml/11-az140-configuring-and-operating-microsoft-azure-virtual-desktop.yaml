@@ -5,11 +5,8 @@ language: en
 cards:
 - uid: 30963837-F587-4D99-86C9-0B60BF75E52F
   instructions: Choose the best answer.
-  question: >-
-    What does Azure Virtual Desktop provide?
+  question: "For the AZ-140 Azure Virtual Desktop Purpose objective, which user-facing capability does Azure Virtual Desktop deliver? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Cloud-hosted desktops and applications delivered to users from supported devices.
   elements:
   - id: CHOICE
@@ -32,7 +29,9 @@ cards:
   - single-choice
 - uid: 9612ABCD-D94A-4864-BDCB-06B27E82C9B9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Azure Virtual Desktop Purpose objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -66,15 +65,8 @@ cards:
   - multiple-choice
 - uid: A7314667-27C3-4DBF-88B4-FAE82B9EDAE3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Azure Virtual Desktop Purpose review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why validate outbound connectivity from session hosts?\", is this proposed response correct? \"Fill available sessions on hosts before using additional hosts to consolidate utilization\" {{S1}}\n- For the prompt \"What does Azure Virtual Desktop provide?\", is this proposed response correct? \"Cloud-hosted desktops and applications delivered to users from supported devices\" {{S2}}\n- For the prompt \"Why send AVD diagnostics to Log Analytics?\", is this proposed response correct? \"To retain and query operational logs for troubleshooting and analytics\" {{S3}}"
 
-
-    - Why validate outbound connectivity from session hosts? Answer: Fill available sessions on hosts before using additional hosts to consolidate utilization. {{S1}}
-
-    - What does Azure Virtual Desktop provide? Answer: Cloud-hosted desktops and applications delivered to users from supported devices. {{S2}}
-
-    - Why send AVD diagnostics to Log Analytics? Answer: To retain and query operational logs for troubleshooting and analytics. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -120,15 +112,8 @@ cards:
   - yes-no
 - uid: 044C5EF2-E9AE-4A1A-BC71-7AA4F553B322
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Azure Virtual Desktop Purpose review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Azure Virtual Desktop provide?\" {{M1}}\n- Select the best explanation for this prompt: \"Why monitor profile storage latency?\" {{M2}}\n- Select the best explanation for this prompt: \"What measurements help assess desktop experience?\" {{M3}}"
 
-
-    - What does Azure Virtual Desktop provide? {{M1}}
-
-    - Why monitor profile storage latency? {{M2}}
-
-    - What measurements help assess desktop experience? {{M3}}
   answer: >-
     - What does Azure Virtual Desktop provide? Answer: Cloud-hosted desktops and applications delivered to users from supported devices.
 
@@ -181,11 +166,8 @@ cards:
   - matching
 - uid: F15C9E06-C01E-48BC-9609-D100C0A50FC9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is an Azure Virtual Desktop host pool?
+  question: "For the AZ-140 Host Pool objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: A collection of session-host virtual machines registered to provide user sessions.
   elements:
   - id: CHOICE
@@ -207,7 +189,9 @@ cards:
   - drop-down
 - uid: 3550B7FE-EFC3-4862-828A-B848CFCBF4D0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is an Azure Virtual Desktop host pool?
+  question: "For the AZ-140 Host Pool objective, give a concise definition of an Azure Virtual Desktop host pool."
+
+
   answer: A collection of session-host virtual machines registered to provide user sessions.
   elements: []
   tags:
@@ -216,11 +200,8 @@ cards:
   - open-question
 - uid: 29DC3D47-06C2-4907-8A84-0D3D2FA97DAA
   instructions: Choose the best answer.
-  question: >-
-    What is an Azure Virtual Desktop host pool?
+  question: "For the AZ-140 Host Pool objective, which description correctly defines an Azure Virtual Desktop host pool? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A collection of session-host virtual machines registered to provide user sessions.
   elements:
   - id: CHOICE
@@ -243,7 +224,9 @@ cards:
   - single-choice
 - uid: 3A4F67ED-20A6-4FC7-AB14-0F6836E7DCD2
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Host Pool objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -277,15 +260,8 @@ cards:
   - multiple-choice
 - uid: 744AB7D4-0E25-433C-81FC-1EE4E12BFDE2
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Pooled Host Pool review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Azure Virtual Desktop Insights help monitor?\" {{M1}}\n- Select the best explanation for this prompt: \"What is Azure Compute Gallery used for in desktop deployment?\" {{M2}}\n- Select the best explanation for this prompt: \"What distinguishes a pooled host pool?\" {{M3}}"
 
-
-    - What does Azure Virtual Desktop Insights help monitor? {{M1}}
-
-    - What is Azure Compute Gallery used for in desktop deployment? {{M2}}
-
-    - What distinguishes a pooled host pool? {{M3}}
   answer: >-
     - What does Azure Virtual Desktop Insights help monitor? Answer: Session performance, resource health, and user connection diagnostics.
 
@@ -338,14 +314,8 @@ cards:
   - matching
 - uid: 4488C175-F276-49F6-96DC-653D91457AAB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What distinguishes a pooled host pool?
+  question: "In an AZ-140 review, assess this response to \"What distinguishes a pooled host pool\": \"Multiple users can be assigned sessions across a shared set of session hosts\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Multiple users can be assigned sessions across a shared set of session hosts.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Multiple users can be assigned sessions across a shared set of session hosts.
   elements:
   - id: SOLUTION
@@ -364,11 +334,8 @@ cards:
   - solution-evaluation
 - uid: B8B30465-5205-40FB-8844-ED9A0BA14359
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What distinguishes a pooled host pool?
+  question: "For the AZ-140 Pooled Host Pool objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Multiple users can be assigned sessions across a shared set of session hosts.
   elements:
   - id: CHOICE
@@ -390,7 +357,9 @@ cards:
   - drop-down
 - uid: C104C403-DC9D-4C2A-924D-440CA67CF4B2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What distinguishes a pooled host pool?
+  question: "For the AZ-140 Pooled Host Pool objective, answer this question in your own words: What distinguishes a pooled host pool?"
+
+
   answer: Multiple users can be assigned sessions across a shared set of session hosts.
   elements: []
   tags:
@@ -399,7 +368,9 @@ cards:
   - open-question
 - uid: A29C21D6-93B6-496B-9608-7EB77A5068BD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Personal Host Pool objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -433,15 +404,8 @@ cards:
   - multiple-choice
 - uid: 3B4ADD00-6F4B-4E05-BFFF-E282748267C2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Personal Host Pool review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why deploy session hosts near users or dependencies?\", is this proposed response correct? \"To limit administrative actions by role and scope\" {{S1}}\n- For the prompt \"What distinguishes a personal host pool?\", is this proposed response correct? \"To limit administrative actions by role and scope\" {{S2}}\n- For the prompt \"Why monitor profile storage latency?\", is this proposed response correct? \"Slow profile storage can delay sign-in and degrade the desktop experience\" {{S3}}"
 
-
-    - Why deploy session hosts near users or dependencies? Answer: To limit administrative actions by role and scope. {{S1}}
-
-    - What distinguishes a personal host pool? Answer: To limit administrative actions by role and scope. {{S2}}
-
-    - Why monitor profile storage latency? Answer: Slow profile storage can delay sign-in and degrade the desktop experience. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -487,15 +451,8 @@ cards:
   - yes-no
 - uid: 968108D1-4291-4C7A-8B70-77E0B230E770
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Personal Host Pool review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why maintain a standardized session-host image?\" {{M1}}\n- Select the best explanation for this prompt: \"What distinguishes a personal host pool?\" {{M2}}\n- Select the best explanation for this prompt: \"Why deploy session hosts near users or dependencies?\" {{M3}}"
 
-
-    - Why maintain a standardized session-host image? {{M1}}
-
-    - What distinguishes a personal host pool? {{M2}}
-
-    - Why deploy session hosts near users or dependencies? {{M3}}
   answer: >-
     - Why maintain a standardized session-host image? Answer: To deploy consistent operating system, application, and configuration baselines.
 
@@ -548,14 +505,8 @@ cards:
   - matching
 - uid: 33571EB0-E2C1-429A-BECC-98CE513490F4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What distinguishes a personal host pool?
+  question: "In an AZ-140 review, assess this response to \"What distinguishes a personal host pool\": \"A user is assigned a dedicated session-host desktop\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A user is assigned a dedicated session-host desktop.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. A user is assigned a dedicated session-host desktop.
   elements:
   - id: SOLUTION
@@ -574,7 +525,9 @@ cards:
   - solution-evaluation
 - uid: DDAEC300-551E-4FDC-809C-082114D9DC4A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is an application group in Azure Virtual Desktop?
+  question: "For the AZ-140 Application Group objective, give a concise definition of an application group in Azure Virtual Desktop."
+
+
   answer: A collection defining desktops or RemoteApps published to assigned users.
   elements: []
   tags:
@@ -583,11 +536,8 @@ cards:
   - open-question
 - uid: 8A511B89-1C6F-44AB-81E7-47D5072A5306
   instructions: Choose the best answer.
-  question: >-
-    What is an application group in Azure Virtual Desktop?
+  question: "For the AZ-140 Application Group objective, which description correctly defines an application group in Azure Virtual Desktop? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A collection defining desktops or RemoteApps published to assigned users.
   elements:
   - id: CHOICE
@@ -610,7 +560,9 @@ cards:
   - single-choice
 - uid: A082A8BC-9DE2-4AAF-A9CE-88F2F1DB1099
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Application Group objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -644,15 +596,8 @@ cards:
   - multiple-choice
 - uid: AB1C0684-2412-4C9D-ADE9-120FA1654051
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Application Group review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is an application group in Azure Virtual Desktop?\", is this proposed response correct? \"To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts\" {{S1}}\n- For the prompt \"Why use Azure role-based access control for AVD administration?\", is this proposed response correct? \"To limit administrative actions by role and scope\" {{S2}}\n- For the prompt \"What reduces risk when updating session-host images?\", is this proposed response correct? \"Test new images and roll out changes in stages with a rollback plan\" {{S3}}"
 
-
-    - What is an application group in Azure Virtual Desktop? Answer: To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts. {{S1}}
-
-    - Why use Azure role-based access control for AVD administration? Answer: To limit administrative actions by role and scope. {{S2}}
-
-    - What reduces risk when updating session-host images? Answer: Test new images and roll out changes in stages with a rollback plan. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -698,14 +643,8 @@ cards:
   - yes-no
 - uid: 83115F52-1FF2-41EF-8B4C-1B6399B3D318
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does an Azure Virtual Desktop workspace do?
+  question: "In an AZ-140 review, assess this response to \"What does an Azure Virtual Desktop workspace do\": \"Groups application groups so users can discover their published resources\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Groups application groups so users can discover their published resources.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Groups application groups so users can discover their published resources.
   elements:
   - id: SOLUTION
@@ -724,11 +663,8 @@ cards:
   - solution-evaluation
 - uid: F276B150-7EF4-4930-97AF-CCA963941D04
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does an Azure Virtual Desktop workspace do?
+  question: "For the AZ-140 Workspace objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Groups application groups so users can discover their published resources.
   elements:
   - id: CHOICE
@@ -750,7 +686,9 @@ cards:
   - drop-down
 - uid: EA458458-8E0C-4DC0-9161-21FFAFAEFACD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does an Azure Virtual Desktop workspace do?
+  question: "For the AZ-140 Workspace objective, answer this question in your own words: What does an Azure Virtual Desktop workspace do?"
+
+
   answer: Groups application groups so users can discover their published resources.
   elements: []
   tags:
@@ -759,11 +697,8 @@ cards:
   - open-question
 - uid: 9F674F53-E5A2-4988-AD34-25F8728D8384
   instructions: Choose the best answer.
-  question: >-
-    What does an Azure Virtual Desktop workspace do?
+  question: "For the AZ-140 Workspace objective, what function does an Azure Virtual Desktop workspace perform? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Groups application groups so users can discover their published resources.
   elements:
   - id: CHOICE
@@ -786,15 +721,8 @@ cards:
   - single-choice
 - uid: 7E1D7F4D-BAA1-4E46-935C-D5B31D7A03AA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Session Host review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why send AVD diagnostics to Log Analytics?\", is this proposed response correct? \"Multimedia optimization and user-profile behavior can affect productivity and performance\" {{S1}}\n- For the prompt \"What is a common first check when profiles fail to mount?\", is this proposed response correct? \"Through user or group assignments to the relevant application groups\" {{S2}}\n- For the prompt \"What is a session host?\", is this proposed response correct? \"A virtual machine running the software necessary to host Azure Virtual Desktop sessions\" {{S3}}"
 
-
-    - Why send AVD diagnostics to Log Analytics? Answer: Multimedia optimization and user-profile behavior can affect productivity and performance. {{S1}}
-
-    - What is a common first check when profiles fail to mount? Answer: Through user or group assignments to the relevant application groups. {{S2}}
-
-    - What is a session host? Answer: A virtual machine running the software necessary to host Azure Virtual Desktop sessions. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -840,15 +768,8 @@ cards:
   - yes-no
 - uid: 42BF8BAD-BCE6-4DA5-B3D5-3F862BEBD750
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Session Host review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is a session host?\" {{M1}}\n- Select the best explanation for this prompt: \"Why validate outbound connectivity from session hosts?\" {{M2}}\n- Select the best explanation for this prompt: \"What measurements help assess desktop experience?\" {{M3}}"
 
-
-    - What is a session host? {{M1}}
-
-    - Why validate outbound connectivity from session hosts? {{M2}}
-
-    - What measurements help assess desktop experience? {{M3}}
   answer: >-
     - What is a session host? Answer: A virtual machine running the software necessary to host Azure Virtual Desktop sessions.
 
@@ -901,14 +822,8 @@ cards:
   - matching
 - uid: D3F81E8B-7A8D-4962-B721-D6339E7D40FC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a session host?
+  question: "In an AZ-140 review, assess this response to \"What is a session host\": \"A virtual machine running the software necessary to host Azure Virtual Desktop sessions\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A virtual machine running the software necessary to host Azure Virtual Desktop sessions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. A virtual machine running the software necessary to host Azure Virtual Desktop sessions.
   elements:
   - id: SOLUTION
@@ -927,11 +842,8 @@ cards:
   - solution-evaluation
 - uid: 8FAC20C9-93D2-4EF2-A035-394F26A16B9B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a session host?
+  question: "For the AZ-140 Session Host objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: A virtual machine running the software necessary to host Azure Virtual Desktop sessions.
   elements:
   - id: CHOICE
@@ -953,11 +865,8 @@ cards:
   - drop-down
 - uid: AD2E9666-B76A-4A12-BEC4-66D453ADFC6D
   instructions: Choose the best answer.
-  question: >-
-    Why configure an Azure Virtual Desktop scaling plan?
+  question: "For the AZ-140 Scaling Plan objective, what purpose is served by configuring an Azure Virtual Desktop scaling plan? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To adjust active session-host capacity based on schedule and demand.
   elements:
   - id: CHOICE
@@ -980,7 +889,9 @@ cards:
   - single-choice
 - uid: 55C9977D-03A2-4B56-901F-48F9C9D3006D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Scaling Plan objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1014,15 +925,8 @@ cards:
   - multiple-choice
 - uid: DCD26F84-1DBB-4A6F-AE91-81A07174CB20
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Scaling Plan review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why send AVD diagnostics to Log Analytics?\", is this proposed response correct? \"They require access to supported service endpoints for registration and operation\" {{S1}}\n- For the prompt \"Why configure an Azure Virtual Desktop scaling plan?\", is this proposed response correct? \"To adjust active session-host capacity based on schedule and demand\" {{S2}}\n- For the prompt \"What measurements help assess desktop experience?\", is this proposed response correct? \"A missing or incorrect application-group assignment or workspace association can be a cause\" {{S3}}"
 
-
-    - Why send AVD diagnostics to Log Analytics? Answer: They require access to supported service endpoints for registration and operation. {{S1}}
-
-    - Why configure an Azure Virtual Desktop scaling plan? Answer: To adjust active session-host capacity based on schedule and demand. {{S2}}
-
-    - What measurements help assess desktop experience? Answer: A missing or incorrect application-group assignment or workspace association can be a cause. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1068,15 +972,8 @@ cards:
   - yes-no
 - uid: 20132FB9-265A-4BF3-862C-5C2531AF8E53
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Scaling Plan review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why configure an Azure Virtual Desktop scaling plan?\" {{M1}}\n- Select the best explanation for this prompt: \"Why validate collaboration apps in AVD?\" {{M2}}\n- Select the best explanation for this prompt: \"Why must an AVD session host register with its host pool?\" {{M3}}"
 
-
-    - Why configure an Azure Virtual Desktop scaling plan? {{M1}}
-
-    - Why validate collaboration apps in AVD? {{M2}}
-
-    - Why must an AVD session host register with its host pool? {{M3}}
   answer: >-
     - Why configure an Azure Virtual Desktop scaling plan? Answer: To adjust active session-host capacity based on schedule and demand.
 
@@ -1129,11 +1026,8 @@ cards:
   - matching
 - uid: 7F0EA0D5-C231-4BFC-921A-0BFE32ECB02F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is breadth-first load balancing for pooled sessions?
+  question: "For the AZ-140 Breadth First objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Distribute new sessions across available hosts to favor a spread of users.
   elements:
   - id: CHOICE
@@ -1155,7 +1049,9 @@ cards:
   - drop-down
 - uid: 2744C853-794E-443C-9DD8-E46E13C1C907
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is breadth-first load balancing for pooled sessions?
+  question: "For the AZ-140 Breadth First objective, give a concise definition of breadth-first load balancing for pooled sessions."
+
+
   answer: Distribute new sessions across available hosts to favor a spread of users.
   elements: []
   tags:
@@ -1164,11 +1060,8 @@ cards:
   - open-question
 - uid: 0ECEDAB6-3EAD-4D84-AEFE-FB12405DE58A
   instructions: Choose the best answer.
-  question: >-
-    What is breadth-first load balancing for pooled sessions?
+  question: "For the AZ-140 Breadth First objective, which description correctly defines breadth-first load balancing for pooled sessions? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Distribute new sessions across available hosts to favor a spread of users.
   elements:
   - id: CHOICE
@@ -1191,7 +1084,9 @@ cards:
   - single-choice
 - uid: 39051D9A-6CB6-4346-8FFC-80B8B49402D6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Breadth First objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1225,15 +1120,8 @@ cards:
   - multiple-choice
 - uid: AC916DDB-A8BE-4673-BA26-D4C3F7062B52
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Depth First review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is depth-first load balancing for pooled sessions?\" {{M1}}\n- Select the best explanation for this prompt: \"Why monitor profile storage latency?\" {{M2}}\n- Select the best explanation for this prompt: \"How is access to published AVD resources controlled?\" {{M3}}"
 
-
-    - What is depth-first load balancing for pooled sessions? {{M1}}
-
-    - Why monitor profile storage latency? {{M2}}
-
-    - How is access to published AVD resources controlled? {{M3}}
   answer: >-
     - What is depth-first load balancing for pooled sessions? Answer: Fill available sessions on hosts before using additional hosts to consolidate utilization.
 
@@ -1286,14 +1174,8 @@ cards:
   - matching
 - uid: 83D13A0C-6F10-42D7-B32D-B955FD8DAE55
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is depth-first load balancing for pooled sessions?
+  question: "In an AZ-140 review, assess this response to \"What is depth-first load balancing for pooled sessions\": \"Fill available sessions on hosts before using additional hosts to consolidate utilization\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Fill available sessions on hosts before using additional hosts to consolidate utilization.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Fill available sessions on hosts before using additional hosts to consolidate utilization.
   elements:
   - id: SOLUTION
@@ -1312,11 +1194,8 @@ cards:
   - solution-evaluation
 - uid: D896F30F-3933-4BA1-B488-D5F58C5AFA00
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is depth-first load balancing for pooled sessions?
+  question: "For the AZ-140 Depth First objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Fill available sessions on hosts before using additional hosts to consolidate utilization.
   elements:
   - id: CHOICE
@@ -1338,7 +1217,9 @@ cards:
   - drop-down
 - uid: B5E05E7B-BE77-4197-BB2B-760F451EF967
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is depth-first load balancing for pooled sessions?
+  question: "For the AZ-140 Depth First objective, give a concise definition of depth-first load balancing for pooled sessions."
+
+
   answer: Fill available sessions on hosts before using additional hosts to consolidate utilization.
   elements: []
   tags:
@@ -1347,7 +1228,9 @@ cards:
   - open-question
 - uid: AF4A9810-CC6F-4F26-B84F-5C06D4D49FFB
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Start VM On Connect objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1381,15 +1264,8 @@ cards:
   - multiple-choice
 - uid: 7C001D77-C272-4F60-BC6C-A87B1F61F1A7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Start VM On Connect review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why version session-host images?\", is this proposed response correct? \"A missing or incorrect application-group assignment or workspace association can be a cause\" {{S1}}\n- For the prompt \"What does Start VM on Connect enable?\", is this proposed response correct? \"Eligible deallocated session hosts can start when a user connects\" {{S2}}\n- For the prompt \"Why must an AVD session host register with its host pool?\", is this proposed response correct? \"To deploy consistent operating system, application, and configuration baselines\" {{S3}}"
 
-
-    - Why version session-host images? Answer: A missing or incorrect application-group assignment or workspace association can be a cause. {{S1}}
-
-    - What does Start VM on Connect enable? Answer: Eligible deallocated session hosts can start when a user connects. {{S2}}
-
-    - Why must an AVD session host register with its host pool? Answer: To deploy consistent operating system, application, and configuration baselines. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1435,15 +1311,8 @@ cards:
   - yes-no
 - uid: 08785D80-D54D-4976-A6D4-4695E1943E41
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Start VM On Connect review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Start VM on Connect enable?\" {{M1}}\n- Select the best explanation for this prompt: \"Why apply Conditional Access to AVD access?\" {{M2}}\n- Select the best explanation for this prompt: \"What should be applied to session-host operating systems?\" {{M3}}"
 
-
-    - What does Start VM on Connect enable? {{M1}}
-
-    - Why apply Conditional Access to AVD access? {{M2}}
-
-    - What should be applied to session-host operating systems? {{M3}}
   answer: >-
     - What does Start VM on Connect enable? Answer: Eligible deallocated session hosts can start when a user connects.
 
@@ -1496,14 +1365,8 @@ cards:
   - matching
 - uid: 31133160-6362-4A2B-9CC5-07D0CFF3A195
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does Start VM on Connect enable?
+  question: "In an AZ-140 review, assess this response to \"What does Start VM on Connect enable\": \"They keep user profiles portable across nonpersistent session hosts\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** They keep user profiles portable across nonpersistent session hosts.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Eligible deallocated session hosts can start when a user connects.'
   elements:
   - id: SOLUTION
@@ -1522,7 +1385,9 @@ cards:
   - solution-evaluation
 - uid: 7CD4CBCD-E8C1-40AB-AB94-6E53A3F8CAD7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What problem do FSLogix profile containers address?
+  question: "For the AZ-140 FSLogix objective, answer this question in your own words: What problem do FSLogix profile containers address?"
+
+
   answer: They keep user profiles portable across nonpersistent session hosts.
   elements: []
   tags:
@@ -1531,11 +1396,8 @@ cards:
   - open-question
 - uid: 969381CC-79C9-4A68-A8F6-823E03E67354
   instructions: Choose the best answer.
-  question: >-
-    What problem do FSLogix profile containers address?
+  question: "For the AZ-140 FSLogix objective, which issue are FSLogix profile containers intended to address? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: They keep user profiles portable across nonpersistent session hosts.
   elements:
   - id: CHOICE
@@ -1558,7 +1420,9 @@ cards:
   - single-choice
 - uid: 72BC2F87-14ED-4621-AFC6-ECD1C8B75651
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 FSLogix objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1592,15 +1456,8 @@ cards:
   - multiple-choice
 - uid: 584F46C0-BD9F-4D97-95C0-C3E7825F5CB6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 FSLogix review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What reduces risk when updating session-host images?\", is this proposed response correct? \"Managing and distributing reusable VM images across environments\" {{S1}}\n- For the prompt \"What problem do FSLogix profile containers address?\", is this proposed response correct? \"They keep user profiles portable across nonpersistent session hosts\" {{S2}}\n- For the prompt \"Which data helps investigate AVD access failures?\", is this proposed response correct? \"When users need only selected applications rather than an entire remote desktop\" {{S3}}"
 
-
-    - What reduces risk when updating session-host images? Answer: Managing and distributing reusable VM images across environments. {{S1}}
-
-    - What problem do FSLogix profile containers address? Answer: They keep user profiles portable across nonpersistent session hosts. {{S2}}
-
-    - Which data helps investigate AVD access failures? Answer: When users need only selected applications rather than an entire remote desktop. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1646,14 +1503,8 @@ cards:
   - yes-no
 - uid: D8DBF3EB-D1C5-410A-A58A-9E0CBC6D8B70
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should FSLogix profile containers use?
+  question: "In an AZ-140 review, assess this response to \"What should FSLogix profile containers use\": \"Shared storage accessible by appropriate session hosts with correct permissions\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Shared storage accessible by appropriate session hosts with correct permissions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Shared storage accessible by appropriate session hosts with correct permissions.
   elements:
   - id: SOLUTION
@@ -1672,11 +1523,8 @@ cards:
   - solution-evaluation
 - uid: F892CC65-EDF8-407B-8E48-5038DBF32B6F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should FSLogix profile containers use?
+  question: "For the AZ-140 Profile Storage objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Shared storage accessible by appropriate session hosts with correct permissions.
   elements:
   - id: CHOICE
@@ -1698,7 +1546,9 @@ cards:
   - drop-down
 - uid: 460BC5D5-92DC-410A-BDDC-9A186F44B98A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should FSLogix profile containers use?
+  question: "For the AZ-140 Profile Storage objective, answer this question in your own words: What should FSLogix profile containers use?"
+
+
   answer: Shared storage accessible by appropriate session hosts with correct permissions.
   elements: []
   tags:
@@ -1707,11 +1557,8 @@ cards:
   - open-question
 - uid: 9F38DA51-C717-412F-8BB1-0FF0934CB408
   instructions: Choose the best answer.
-  question: >-
-    What should FSLogix profile containers use?
+  question: "For the AZ-140 Profile Storage objective, what should FSLogix profile containers use? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Shared storage accessible by appropriate session hosts with correct permissions.
   elements:
   - id: CHOICE
@@ -1734,15 +1581,8 @@ cards:
   - single-choice
 - uid: C94E41EA-0AE0-4CC9-944F-23BFBA001459
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Profile Permissions review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What should an AVD recovery plan account for?\", is this proposed response correct? \"Host restoration, images, identities, profiles, network dependencies, and user access\" {{S1}}\n- For the prompt \"Why are permissions important for FSLogix profile storage?\", is this proposed response correct? \"To enforce access conditions such as multifactor authentication based on risk and context\" {{S2}}\n- For the prompt \"Why test line-of-business applications in a multi-session image?\", is this proposed response correct? \"Some applications may not support multiple concurrent users or nonpersistent sessions\" {{S3}}"
 
-
-    - What should an AVD recovery plan account for? Answer: Host restoration, images, identities, profiles, network dependencies, and user access. {{S1}}
-
-    - Why are permissions important for FSLogix profile storage? Answer: To enforce access conditions such as multifactor authentication based on risk and context. {{S2}}
-
-    - Why test line-of-business applications in a multi-session image? Answer: Some applications may not support multiple concurrent users or nonpersistent sessions. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1788,15 +1628,8 @@ cards:
   - yes-no
 - uid: 4CDA93B1-36B3-498C-B996-36B651FFD198
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Profile Permissions review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is depth-first load balancing for pooled sessions?\" {{M1}}\n- Select the best explanation for this prompt: \"Why are permissions important for FSLogix profile storage?\" {{M2}}\n- Select the best explanation for this prompt: \"What is an application group in Azure Virtual Desktop?\" {{M3}}"
 
-
-    - What is depth-first load balancing for pooled sessions? {{M1}}
-
-    - Why are permissions important for FSLogix profile storage? {{M2}}
-
-    - What is an application group in Azure Virtual Desktop? {{M3}}
   answer: >-
     - What is depth-first load balancing for pooled sessions? Answer: Fill available sessions on hosts before using additional hosts to consolidate utilization.
 
@@ -1849,14 +1682,8 @@ cards:
   - matching
 - uid: 3CB3D027-91C2-462F-BE20-9C79A4D8F772
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why are permissions important for FSLogix profile storage?
+  question: "In an AZ-140 review, assess this response to \"Why are permissions important for FSLogix profile storage\": \"To ensure users can access only their own profile data securely\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To ensure users can access only their own profile data securely.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To ensure users can access only their own profile data securely.
   elements:
   - id: SOLUTION
@@ -1875,11 +1702,8 @@ cards:
   - solution-evaluation
 - uid: F0F29343-F303-4903-9289-412897C209F2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why are permissions important for FSLogix profile storage?
+  question: "For the AZ-140 Profile Permissions objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To ensure users can access only their own profile data securely.
   elements:
   - id: CHOICE
@@ -1901,11 +1725,8 @@ cards:
   - drop-down
 - uid: 3FC0AEC2-2F87-4BA1-B30C-D116610B152B
   instructions: Choose the best answer.
-  question: >-
-    Why maintain a standardized session-host image?
+  question: "For the AZ-140 Golden Image objective, what purpose is served by maintaining a standardized session-host image? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To deploy consistent operating system, application, and configuration baselines.
   elements:
   - id: CHOICE
@@ -1928,7 +1749,9 @@ cards:
   - single-choice
 - uid: F2B5F107-AB24-4EC6-8B4F-656F158B80D0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Golden Image objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1962,15 +1785,8 @@ cards:
   - multiple-choice
 - uid: E62E17B5-1BCC-41A6-B57D-307A4D3CACF3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Golden Image review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"How can AVD scaling reduce compute cost?\", is this proposed response correct? \"A collection defining desktops or RemoteApps published to assigned users\" {{S1}}\n- For the prompt \"Why validate collaboration apps in AVD?\", is this proposed response correct? \"Through user or group assignments to the relevant application groups\" {{S2}}\n- For the prompt \"Why maintain a standardized session-host image?\", is this proposed response correct? \"To deploy consistent operating system, application, and configuration baselines\" {{S3}}"
 
-
-    - How can AVD scaling reduce compute cost? Answer: A collection defining desktops or RemoteApps published to assigned users. {{S1}}
-
-    - Why validate collaboration apps in AVD? Answer: Through user or group assignments to the relevant application groups. {{S2}}
-
-    - Why maintain a standardized session-host image? Answer: To deploy consistent operating system, application, and configuration baselines. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2016,15 +1832,8 @@ cards:
   - yes-no
 - uid: BD75EA43-EE96-4832-8685-E4160895EC51
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Golden Image review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why use Azure role-based access control for AVD administration?\" {{M1}}\n- Select the best explanation for this prompt: \"Why maintain a standardized session-host image?\" {{M2}}\n- Select the best explanation for this prompt: \"Why protect AVD disks and profile data with encryption?\" {{M3}}"
 
-
-    - Why use Azure role-based access control for AVD administration? {{M1}}
-
-    - Why maintain a standardized session-host image? {{M2}}
-
-    - Why protect AVD disks and profile data with encryption? {{M3}}
   answer: >-
     - Why use Azure role-based access control for AVD administration? Answer: To limit administrative actions by role and scope.
 
@@ -2077,11 +1886,8 @@ cards:
   - matching
 - uid: 385E74B0-76A9-45BE-A76E-275B8D25E009
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is Azure Compute Gallery used for in desktop deployment?
+  question: "For the AZ-140 Azure Compute Gallery objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Managing and distributing reusable VM images across environments.
   elements:
   - id: CHOICE
@@ -2103,7 +1909,9 @@ cards:
   - drop-down
 - uid: 59F2F084-60C8-4C18-A18C-1ECA388ABBAA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is Azure Compute Gallery used for in desktop deployment?
+  question: "For the AZ-140 Azure Compute Gallery objective, give a concise definition of Azure Compute Gallery used for in desktop deployment."
+
+
   answer: Managing and distributing reusable VM images across environments.
   elements: []
   tags:
@@ -2112,11 +1920,8 @@ cards:
   - open-question
 - uid: 872117D3-69B9-4A0A-8DBD-053AC8FFEC3B
   instructions: Choose the best answer.
-  question: >-
-    What is Azure Compute Gallery used for in desktop deployment?
+  question: "For the AZ-140 Azure Compute Gallery objective, which description correctly defines Azure Compute Gallery used for in desktop deployment? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Managing and distributing reusable VM images across environments.
   elements:
   - id: CHOICE
@@ -2139,7 +1944,9 @@ cards:
   - single-choice
 - uid: 7518EF19-6065-4600-BFEC-DB4436C1C691
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Azure Compute Gallery objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2173,15 +1980,8 @@ cards:
   - multiple-choice
 - uid: DB45C9C9-082E-4928-9F73-D950F7BAD766
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Multi Session Os review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What role does Microsoft Entra ID play in AVD?\" {{M1}}\n- Select the best explanation for this prompt: \"What is a Windows Enterprise multi-session image used for?\" {{M2}}\n- Select the best explanation for this prompt: \"What is breadth-first load balancing for pooled sessions?\" {{M3}}"
 
-
-    - What role does Microsoft Entra ID play in AVD? {{M1}}
-
-    - What is a Windows Enterprise multi-session image used for? {{M2}}
-
-    - What is breadth-first load balancing for pooled sessions? {{M3}}
   answer: >-
     - What role does Microsoft Entra ID play in AVD? Answer: It supports identity, authentication, and access management for the desktop service.
 
@@ -2234,14 +2034,8 @@ cards:
   - matching
 - uid: F349069C-9C3F-480B-ACD4-1002AC4AA502
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a Windows Enterprise multi-session image used for?
+  question: "In an AZ-140 review, assess this response to \"What is a Windows Enterprise multi-session image used for\": \"To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts.
   elements:
   - id: SOLUTION
@@ -2260,11 +2054,8 @@ cards:
   - solution-evaluation
 - uid: A7FE248A-429A-472C-BE06-16FA380F1F3D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a Windows Enterprise multi-session image used for?
+  question: "For the AZ-140 Multi Session Os objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts.
   elements:
   - id: CHOICE
@@ -2286,7 +2077,9 @@ cards:
   - drop-down
 - uid: F29B7DE8-DEBC-4A25-986E-056D211DCFC1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a Windows Enterprise multi-session image used for?
+  question: "For the AZ-140 Multi Session Os objective, give a concise definition of a Windows Enterprise multi-session image used for."
+
+
   answer: To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts.
   elements: []
   tags:
@@ -2295,7 +2088,9 @@ cards:
   - open-question
 - uid: B662063E-214A-4EEB-A6C7-10D50CD86FBD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 App Attach objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2329,15 +2124,8 @@ cards:
   - multiple-choice
 - uid: FAAEA247-ABFC-4145-8EA6-D7D9BE28D3E1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 App Attach review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why validate collaboration apps in AVD?\", is this proposed response correct? \"Multimedia optimization and user-profile behavior can affect productivity and performance\" {{S1}}\n- For the prompt \"What does app attach aim to simplify?\", is this proposed response correct? \"Provisioning applications separately from the base session-host image\" {{S2}}\n- For the prompt \"What is a common first check when profiles fail to mount?\", is this proposed response correct? \"To ensure users can access only their own profile data securely\" {{S3}}"
 
-
-    - Why validate collaboration apps in AVD? Answer: Multimedia optimization and user-profile behavior can affect productivity and performance. {{S1}}
-
-    - What does app attach aim to simplify? Answer: Provisioning applications separately from the base session-host image. {{S2}}
-
-    - What is a common first check when profiles fail to mount? Answer: To ensure users can access only their own profile data securely. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2383,15 +2171,8 @@ cards:
   - yes-no
 - uid: 54AD5FB6-82D3-4831-B5E7-F46848A1DB63
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 App Attach review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What measurements help assess desktop experience?\" {{M1}}\n- Select the best explanation for this prompt: \"Why use Azure role-based access control for AVD administration?\" {{M2}}\n- Select the best explanation for this prompt: \"What does app attach aim to simplify?\" {{M3}}"
 
-
-    - What measurements help assess desktop experience? {{M1}}
-
-    - Why use Azure role-based access control for AVD administration? {{M2}}
-
-    - What does app attach aim to simplify? {{M3}}
   answer: >-
     - What measurements help assess desktop experience? Answer: Connection latency, available bandwidth, and packet loss.
 
@@ -2444,14 +2225,8 @@ cards:
   - matching
 - uid: 4A6A02E7-C831-4749-AD53-A54B0DEC34ED
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does app attach aim to simplify?
+  question: "In an AZ-140 review, assess this response to \"What does app attach aim to simplify\": \"To deploy consistent operating system, application, and configuration baselines\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To deploy consistent operating system, application, and configuration baselines.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Provisioning applications separately from the base session-host image.'
   elements:
   - id: SOLUTION
@@ -2470,7 +2245,9 @@ cards:
   - solution-evaluation
 - uid: 75A8F232-18A7-4A0E-A02A-1DEF3AFC58F7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a RemoteApp?
+  question: "For the AZ-140 Remoteapp objective, give a concise definition of a RemoteApp."
+
+
   answer: An individual application delivered remotely instead of a full desktop session.
   elements: []
   tags:
@@ -2479,11 +2256,8 @@ cards:
   - open-question
 - uid: 9D95CB31-F2E8-4DD9-9EC9-AE59A479BCB1
   instructions: Choose the best answer.
-  question: >-
-    What is a RemoteApp?
+  question: "For the AZ-140 Remoteapp objective, which description correctly defines a RemoteApp? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: An individual application delivered remotely instead of a full desktop session.
   elements:
   - id: CHOICE
@@ -2506,7 +2280,9 @@ cards:
   - single-choice
 - uid: 59834FB8-3400-48F5-8D54-70155D6D0989
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Remoteapp objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2540,15 +2316,8 @@ cards:
   - multiple-choice
 - uid: 0DF04D12-E049-49C5-A5D8-F1EF7862FBED
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Remoteapp review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What should an AVD recovery plan account for?\", is this proposed response correct? \"To retain and query operational logs for troubleshooting and analytics\" {{S1}}\n- For the prompt \"What is a RemoteApp?\", is this proposed response correct? \"An individual application delivered remotely instead of a full desktop session\" {{S2}}\n- For the prompt \"What is breadth-first load balancing for pooled sessions?\", is this proposed response correct? \"Managing and distributing reusable VM images across environments\" {{S3}}"
 
-
-    - What should an AVD recovery plan account for? Answer: To retain and query operational logs for troubleshooting and analytics. {{S1}}
-
-    - What is a RemoteApp? Answer: An individual application delivered remotely instead of a full desktop session. {{S2}}
-
-    - What is breadth-first load balancing for pooled sessions? Answer: Managing and distributing reusable VM images across environments. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2594,14 +2363,8 @@ cards:
   - yes-no
 - uid: 2D15F9BB-AA49-4FB6-8E4F-CD71FB4B3E53
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How is access to published AVD resources controlled?
+  question: "In an AZ-140 review, assess this response to \"How is access to published AVD resources controlled\": \"To limit administrative actions by role and scope\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To limit administrative actions by role and scope.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Through user or group assignments to the relevant application groups.'
   elements:
   - id: SOLUTION
@@ -2620,11 +2383,8 @@ cards:
   - solution-evaluation
 - uid: D377A743-49A7-4B64-BFDE-833215D6495A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How is access to published AVD resources controlled?
+  question: "For the AZ-140 User Assignments objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Through user or group assignments to the relevant application groups.
   elements:
   - id: CHOICE
@@ -2646,7 +2406,9 @@ cards:
   - drop-down
 - uid: 86E7CE89-6368-40E9-915A-F87FE6798503
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How is access to published AVD resources controlled?
+  question: "For the AZ-140 User Assignments objective, answer this question in your own words: How is access to published AVD resources controlled?"
+
+
   answer: Through user or group assignments to the relevant application groups.
   elements: []
   tags:
@@ -2655,11 +2417,8 @@ cards:
   - open-question
 - uid: 592C20C4-E01B-4EDF-8BF2-F71CCF4AF631
   instructions: Choose the best answer.
-  question: >-
-    How is access to published AVD resources controlled?
+  question: "For the AZ-140 User Assignments objective, how is access to published AVD resources controlled? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Through user or group assignments to the relevant application groups.
   elements:
   - id: CHOICE
@@ -2682,15 +2441,8 @@ cards:
   - single-choice
 - uid: 329EB727-2946-449B-A5D2-AE7D0D688F76
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Identity Integration review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What role does Microsoft Entra ID play in AVD?\", is this proposed response correct? \"Users may briefly lose connectivity and should resume their work when possible\" {{S1}}\n- For the prompt \"Why validate outbound connectivity from session hosts?\", is this proposed response correct? \"They require access to supported service endpoints for registration and operation\" {{S2}}\n- For the prompt \"What is an application group in Azure Virtual Desktop?\", is this proposed response correct? \"A collection defining desktops or RemoteApps published to assigned users\" {{S3}}"
 
-
-    - What role does Microsoft Entra ID play in AVD? Answer: Users may briefly lose connectivity and should resume their work when possible. {{S1}}
-
-    - Why validate outbound connectivity from session hosts? Answer: They require access to supported service endpoints for registration and operation. {{S2}}
-
-    - What is an application group in Azure Virtual Desktop? Answer: A collection defining desktops or RemoteApps published to assigned users. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2736,15 +2488,8 @@ cards:
   - yes-no
 - uid: E900F6F5-A59D-4651-A254-C1AC09439B9A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Identity Integration review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What role does Microsoft Entra ID play in AVD?\" {{M1}}\n- Select the best explanation for this prompt: \"Why deploy session hosts near users or dependencies?\" {{M2}}\n- Select the best explanation for this prompt: \"What is a common first check when profiles fail to mount?\" {{M3}}"
 
-
-    - What role does Microsoft Entra ID play in AVD? {{M1}}
-
-    - Why deploy session hosts near users or dependencies? {{M2}}
-
-    - What is a common first check when profiles fail to mount? {{M3}}
   answer: >-
     - What role does Microsoft Entra ID play in AVD? Answer: It supports identity, authentication, and access management for the desktop service.
 
@@ -2797,14 +2542,8 @@ cards:
   - matching
 - uid: 3BA6806C-8AE1-4046-9124-78E23557F3F2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What role does Microsoft Entra ID play in AVD?
+  question: "In an AZ-140 review, assess this response to \"What role does Microsoft Entra ID play in AVD\": \"It supports identity, authentication, and access management for the desktop service\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** It supports identity, authentication, and access management for the desktop service.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. It supports identity, authentication, and access management for the desktop service.
   elements:
   - id: SOLUTION
@@ -2823,11 +2562,8 @@ cards:
   - solution-evaluation
 - uid: 018EBD6A-C875-4568-A250-17BBC8A9A77F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What role does Microsoft Entra ID play in AVD?
+  question: "For the AZ-140 Identity Integration objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: It supports identity, authentication, and access management for the desktop service.
   elements:
   - id: CHOICE
@@ -2849,11 +2585,8 @@ cards:
   - drop-down
 - uid: D8C1A4E2-5257-4687-B38B-6FD4BF1E2E50
   instructions: Choose the best answer.
-  question: >-
-    Why apply Conditional Access to AVD access?
+  question: "For the AZ-140 Conditional Access objective, what purpose is served by applying Conditional Access to AVD access? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To enforce access conditions such as multifactor authentication based on risk and context.
   elements:
   - id: CHOICE
@@ -2876,7 +2609,9 @@ cards:
   - single-choice
 - uid: 5BD0EA83-6D7E-460C-BD9F-98171634E2B7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Conditional Access objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2910,15 +2645,8 @@ cards:
   - multiple-choice
 - uid: 7869E39F-5AD3-4DAC-A4A7-961B6333D6D1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Conditional Access review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is a session host?\", is this proposed response correct? \"A virtual machine running the software necessary to host Azure Virtual Desktop sessions\" {{S1}}\n- For the prompt \"Why apply Conditional Access to AVD access?\", is this proposed response correct? \"To enforce access conditions such as multifactor authentication based on risk and context\" {{S2}}\n- For the prompt \"What problem do FSLogix profile containers address?\", is this proposed response correct? \"To adjust active session-host capacity based on schedule and demand\" {{S3}}"
 
-
-    - What is a session host? Answer: A virtual machine running the software necessary to host Azure Virtual Desktop sessions. {{S1}}
-
-    - Why apply Conditional Access to AVD access? Answer: To enforce access conditions such as multifactor authentication based on risk and context. {{S2}}
-
-    - What problem do FSLogix profile containers address? Answer: To adjust active session-host capacity based on schedule and demand. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2964,15 +2692,8 @@ cards:
   - yes-no
 - uid: F54D4962-A59D-4A1C-A959-29CB6A90632E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Conditional Access review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why apply Conditional Access to AVD access?\" {{M1}}\n- Select the best explanation for this prompt: \"What is depth-first load balancing for pooled sessions?\" {{M2}}\n- Select the best explanation for this prompt: \"What does app attach aim to simplify?\" {{M3}}"
 
-
-    - Why apply Conditional Access to AVD access? {{M1}}
-
-    - What is depth-first load balancing for pooled sessions? {{M2}}
-
-    - What does app attach aim to simplify? {{M3}}
   answer: >-
     - Why apply Conditional Access to AVD access? Answer: To enforce access conditions such as multifactor authentication based on risk and context.
 
@@ -3025,11 +2746,8 @@ cards:
   - matching
 - uid: 9FA827DB-4991-46BD-B210-2BA9F3DAC9BB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What protection does multifactor authentication add?
+  question: "For the AZ-140 MFA objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: It requires additional verification beyond a password.
   elements:
   - id: CHOICE
@@ -3051,7 +2769,9 @@ cards:
   - drop-down
 - uid: 72419E6C-7D31-46B5-A489-53375CB3C759
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What protection does multifactor authentication add?
+  question: "For the AZ-140 MFA objective, answer this question in your own words: What protection does multifactor authentication add?"
+
+
   answer: It requires additional verification beyond a password.
   elements: []
   tags:
@@ -3060,11 +2780,8 @@ cards:
   - open-question
 - uid: 22386B8B-CF65-4891-8926-6F6E738768F1
   instructions: Choose the best answer.
-  question: >-
-    What protection does multifactor authentication add?
+  question: "For the AZ-140 MFA objective, which additional protection does multifactor authentication provide? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: It requires additional verification beyond a password.
   elements:
   - id: CHOICE
@@ -3087,7 +2804,9 @@ cards:
   - single-choice
 - uid: E8C5F9F3-4302-42EB-9829-24C747F1669F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 MFA objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3121,15 +2840,8 @@ cards:
   - multiple-choice
 - uid: FBAD5B68-9E33-4F3D-AD7B-B3BA6FE6093D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Rbac review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why use Azure role-based access control for AVD administration?\" {{M1}}\n- Select the best explanation for this prompt: \"What does drain mode do on a session host?\" {{M2}}\n- Select the best explanation for this prompt: \"What is a common first check when profiles fail to mount?\" {{M3}}"
 
-
-    - Why use Azure role-based access control for AVD administration? {{M1}}
-
-    - What does drain mode do on a session host? {{M2}}
-
-    - What is a common first check when profiles fail to mount? {{M3}}
   answer: >-
     - Why use Azure role-based access control for AVD administration? Answer: To limit administrative actions by role and scope.
 
@@ -3182,14 +2894,8 @@ cards:
   - matching
 - uid: 416D78E5-3E04-4976-8DD6-35B2C39CF913
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why use Azure role-based access control for AVD administration?
+  question: "In an AZ-140 review, assess this response to \"Why use Azure role-based access control for AVD administration\": \"Through user or group assignments to the relevant application groups\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Through user or group assignments to the relevant application groups.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To limit administrative actions by role and scope.'
   elements:
   - id: SOLUTION
@@ -3208,11 +2914,8 @@ cards:
   - solution-evaluation
 - uid: 1D98E890-36BC-4AEA-9CF3-1ABD6A8FD1D1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why use Azure role-based access control for AVD administration?
+  question: "For the AZ-140 Rbac objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To limit administrative actions by role and scope.
   elements:
   - id: CHOICE
@@ -3234,7 +2937,9 @@ cards:
   - drop-down
 - uid: C29FF256-373F-40C2-8604-2232DF3A2ABA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why use Azure role-based access control for AVD administration?
+  question: "For the AZ-140 Rbac objective, explain why Azure role-based access control for AVD administration is used."
+
+
   answer: To limit administrative actions by role and scope.
   elements: []
   tags:
@@ -3243,7 +2948,9 @@ cards:
   - open-question
 - uid: 27D70AC7-61FD-4993-9FD5-C6887CD0714B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Network Egress objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3277,15 +2984,8 @@ cards:
   - multiple-choice
 - uid: AB4BDFEC-72CA-4FB4-83CD-35AE4521039F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Network Egress review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does Azure Virtual Desktop Insights help monitor?\", is this proposed response correct? \"A missing or incorrect application-group assignment or workspace association can be a cause\" {{S1}}\n- For the prompt \"What is an Azure Virtual Desktop host pool?\", is this proposed response correct? \"A collection of session-host virtual machines registered to provide user sessions\" {{S2}}\n- For the prompt \"Why validate outbound connectivity from session hosts?\", is this proposed response correct? \"They require access to supported service endpoints for registration and operation\" {{S3}}"
 
-
-    - What does Azure Virtual Desktop Insights help monitor? Answer: A missing or incorrect application-group assignment or workspace association can be a cause. {{S1}}
-
-    - What is an Azure Virtual Desktop host pool? Answer: A collection of session-host virtual machines registered to provide user sessions. {{S2}}
-
-    - Why validate outbound connectivity from session hosts? Answer: They require access to supported service endpoints for registration and operation. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3331,15 +3031,8 @@ cards:
   - yes-no
 - uid: 16C1BCD3-4423-4DE6-951B-999322FC1E9C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Network Egress review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why version session-host images?\" {{M1}}\n- Select the best explanation for this prompt: \"What is an application group in Azure Virtual Desktop?\" {{M2}}\n- Select the best explanation for this prompt: \"Why validate outbound connectivity from session hosts?\" {{M3}}"
 
-
-    - Why version session-host images? {{M1}}
-
-    - What is an application group in Azure Virtual Desktop? {{M2}}
-
-    - Why validate outbound connectivity from session hosts? {{M3}}
   answer: >-
     - Why version session-host images? Answer: To identify exactly what was deployed and support controlled rollback.
 
@@ -3392,14 +3085,8 @@ cards:
   - matching
 - uid: 3C448123-0EEB-4DAF-B28B-75AD4F36D871
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why validate outbound connectivity from session hosts?
+  question: "In an AZ-140 review, assess this response to \"Why validate outbound connectivity from session hosts\": \"To reduce exposure through public service access paths\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To reduce exposure through public service access paths.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: They require access to supported service endpoints for registration and operation.'
   elements:
   - id: SOLUTION
@@ -3418,7 +3105,9 @@ cards:
   - solution-evaluation
 - uid: D6E8CBF5-E873-4FF7-8118-832323EBD415
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the goal of RDP Shortpath?
+  question: "For the AZ-140 RDP Shortpath objective, give a concise definition of the goal of RDP Shortpath."
+
+
   answer: Improve session transport performance using suitable direct UDP connectivity paths.
   elements: []
   tags:
@@ -3427,11 +3116,8 @@ cards:
   - open-question
 - uid: EDFCEC9B-B623-4B97-B95E-9ABB6952E766
   instructions: Choose the best answer.
-  question: >-
-    What is the goal of RDP Shortpath?
+  question: "For the AZ-140 RDP Shortpath objective, which outcome is RDP Shortpath intended to achieve? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Improve session transport performance using suitable direct UDP connectivity paths.
   elements:
   - id: CHOICE
@@ -3454,7 +3140,9 @@ cards:
   - single-choice
 - uid: D0B49467-67C0-4768-86C6-0E14461698A5
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 RDP Shortpath objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3488,15 +3176,8 @@ cards:
   - multiple-choice
 - uid: EF63BBB1-F19D-413F-A7F7-6D4B93467BC3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 RDP Shortpath review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the goal of RDP Shortpath?\", is this proposed response correct? \"Improve session transport performance using suitable direct UDP connectivity paths\" {{S1}}\n- For the prompt \"What problem do FSLogix profile containers address?\", is this proposed response correct? \"To identify exactly what was deployed and support controlled rollback\" {{S2}}\n- For the prompt \"What do maximum session settings influence?\", is this proposed response correct? \"Multiple users can be assigned sessions across a shared set of session hosts\" {{S3}}"
 
-
-    - What is the goal of RDP Shortpath? Answer: Improve session transport performance using suitable direct UDP connectivity paths. {{S1}}
-
-    - What problem do FSLogix profile containers address? Answer: To identify exactly what was deployed and support controlled rollback. {{S2}}
-
-    - What do maximum session settings influence? Answer: Multiple users can be assigned sessions across a shared set of session hosts. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3542,14 +3223,8 @@ cards:
   - yes-no
 - uid: 856AD719-E3C5-4A6F-8268-EAFDC660F66C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What measurements help assess desktop experience?
+  question: "In an AZ-140 review, assess this response to \"What measurements help assess desktop experience\": \"Connection latency, available bandwidth, and packet loss\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Connection latency, available bandwidth, and packet loss.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Connection latency, available bandwidth, and packet loss.
   elements:
   - id: SOLUTION
@@ -3568,11 +3243,8 @@ cards:
   - solution-evaluation
 - uid: 1F223621-17E0-43E9-9CE5-5EBA79F1203C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What measurements help assess desktop experience?
+  question: "For the AZ-140 Connection Quality objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Connection latency, available bandwidth, and packet loss.
   elements:
   - id: CHOICE
@@ -3594,7 +3266,9 @@ cards:
   - drop-down
 - uid: 9D1EE994-7EA5-4181-B3B5-9669B57A68FC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What measurements help assess desktop experience?
+  question: "For the AZ-140 Connection Quality objective, answer this question in your own words: What measurements help assess desktop experience?"
+
+
   answer: Connection latency, available bandwidth, and packet loss.
   elements: []
   tags:
@@ -3603,11 +3277,8 @@ cards:
   - open-question
 - uid: 27A8CB97-C897-44E5-9F1D-78D510C151CA
   instructions: Choose the best answer.
-  question: >-
-    What measurements help assess desktop experience?
+  question: "For the AZ-140 Connection Quality objective, what measurements help assess desktop experience? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Connection latency, available bandwidth, and packet loss.
   elements:
   - id: CHOICE
@@ -3630,15 +3301,8 @@ cards:
   - single-choice
 - uid: BA741FA6-287D-47E3-9C1B-7FBA5436D908
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Azure Virtual Desktop Insights review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does Azure Virtual Desktop Insights help monitor?\", is this proposed response correct? \"To reduce exposure through public service access paths\" {{S1}}\n- For the prompt \"Which data helps investigate AVD access failures?\", is this proposed response correct? \"Microsoft Entra sign-in logs together with AVD connection diagnostics\" {{S2}}\n- For the prompt \"Why is session reconnection important in desktop design?\", is this proposed response correct? \"Users may briefly lose connectivity and should resume their work when possible\" {{S3}}"
 
-
-    - What does Azure Virtual Desktop Insights help monitor? Answer: To reduce exposure through public service access paths. {{S1}}
-
-    - Which data helps investigate AVD access failures? Answer: Microsoft Entra sign-in logs together with AVD connection diagnostics. {{S2}}
-
-    - Why is session reconnection important in desktop design? Answer: Users may briefly lose connectivity and should resume their work when possible. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3684,15 +3348,8 @@ cards:
   - yes-no
 - uid: 72D6C91F-DB41-4AA2-9132-A4D8A7115823
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Azure Virtual Desktop Insights review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why apply Conditional Access to AVD access?\" {{M1}}\n- Select the best explanation for this prompt: \"What does Azure Virtual Desktop Insights help monitor?\" {{M2}}\n- Select the best explanation for this prompt: \"What should FSLogix profile containers use?\" {{M3}}"
 
-
-    - Why apply Conditional Access to AVD access? {{M1}}
-
-    - What does Azure Virtual Desktop Insights help monitor? {{M2}}
-
-    - What should FSLogix profile containers use? {{M3}}
   answer: >-
     - Why apply Conditional Access to AVD access? Answer: To enforce access conditions such as multifactor authentication based on risk and context.
 
@@ -3745,14 +3402,8 @@ cards:
   - matching
 - uid: E3BD1A08-0F5C-4B0A-A3F9-6F82684D753B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does Azure Virtual Desktop Insights help monitor?
+  question: "In an AZ-140 review, assess this response to \"What does Azure Virtual Desktop Insights help monitor\": \"Session performance, resource health, and user connection diagnostics\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Session performance, resource health, and user connection diagnostics.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Session performance, resource health, and user connection diagnostics.
   elements:
   - id: SOLUTION
@@ -3771,11 +3422,8 @@ cards:
   - solution-evaluation
 - uid: 4163C48C-1C59-42CF-9591-0B58FB32B6B0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does Azure Virtual Desktop Insights help monitor?
+  question: "For the AZ-140 Azure Virtual Desktop Insights objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Session performance, resource health, and user connection diagnostics.
   elements:
   - id: CHOICE
@@ -3797,11 +3445,8 @@ cards:
   - drop-down
 - uid: 0C3533D2-F97E-4DAB-8A4A-BA63977EDA09
   instructions: Choose the best answer.
-  question: >-
-    Why send AVD diagnostics to Log Analytics?
+  question: "For the AZ-140 Diagnostic Settings objective, what purpose is served by sending AVD diagnostics to Log Analytics? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To retain and query operational logs for troubleshooting and analytics.
   elements:
   - id: CHOICE
@@ -3824,7 +3469,9 @@ cards:
   - single-choice
 - uid: 680C483B-E61E-4A48-9850-12BF04E1607B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Diagnostic Settings objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3858,15 +3505,8 @@ cards:
   - multiple-choice
 - uid: D19FF86F-C530-47C1-ABB6-B19909436FBF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Diagnostic Settings review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What should be applied to session-host operating systems?\", is this proposed response correct? \"Shared storage accessible by appropriate session hosts with correct permissions\" {{S1}}\n- For the prompt \"What does Azure Virtual Desktop provide?\", is this proposed response correct? \"Multiple users can be assigned sessions across a shared set of session hosts\" {{S2}}\n- For the prompt \"Why send AVD diagnostics to Log Analytics?\", is this proposed response correct? \"To retain and query operational logs for troubleshooting and analytics\" {{S3}}"
 
-
-    - What should be applied to session-host operating systems? Answer: Shared storage accessible by appropriate session hosts with correct permissions. {{S1}}
-
-    - What does Azure Virtual Desktop provide? Answer: Multiple users can be assigned sessions across a shared set of session hosts. {{S2}}
-
-    - Why send AVD diagnostics to Log Analytics? Answer: To retain and query operational logs for troubleshooting and analytics. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3912,15 +3552,8 @@ cards:
   - yes-no
 - uid: C425C9CF-D9D8-4173-81BB-0C8158BCC146
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Diagnostic Settings review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why maintain a standardized session-host image?\" {{M1}}\n- Select the best explanation for this prompt: \"Why send AVD diagnostics to Log Analytics?\" {{M2}}\n- Select the best explanation for this prompt: \"What causes a user to see no desktop resources after signing in?\" {{M3}}"
 
-
-    - Why maintain a standardized session-host image? {{M1}}
-
-    - Why send AVD diagnostics to Log Analytics? {{M2}}
-
-    - What causes a user to see no desktop resources after signing in? {{M3}}
   answer: >-
     - Why maintain a standardized session-host image? Answer: To deploy consistent operating system, application, and configuration baselines.
 
@@ -3973,11 +3606,8 @@ cards:
   - matching
 - uid: 0565C06D-02E2-4FF3-95F5-DA0DBC9944EA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does drain mode do on a session host?
+  question: "For the AZ-140 Drain Mode objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Prevents new sessions being placed on a host during maintenance.
   elements:
   - id: CHOICE
@@ -3999,7 +3629,9 @@ cards:
   - drop-down
 - uid: 3B5A6CB3-6E4C-4604-B268-D3AD124EB4BE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does drain mode do on a session host?
+  question: "For the AZ-140 Drain Mode objective, answer this question in your own words: What does drain mode do on a session host?"
+
+
   answer: Prevents new sessions being placed on a host during maintenance.
   elements: []
   tags:
@@ -4008,11 +3640,8 @@ cards:
   - open-question
 - uid: BBA5E907-A77D-4043-8AFA-E3746FCDBF9E
   instructions: Choose the best answer.
-  question: >-
-    What does drain mode do on a session host?
+  question: "For the AZ-140 Drain Mode objective, what does drain mode do on a session host? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Prevents new sessions being placed on a host during maintenance.
   elements:
   - id: CHOICE
@@ -4035,7 +3664,9 @@ cards:
   - single-choice
 - uid: 67E5346A-FE56-4DB5-B04D-027926A7F011
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Drain Mode objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4069,15 +3700,8 @@ cards:
   - multiple-choice
 - uid: AB2A5311-170E-4997-B4D6-8AE314512205
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Image Updates review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is a RemoteApp?\" {{M1}}\n- Select the best explanation for this prompt: \"What reduces risk when updating session-host images?\" {{M2}}\n- Select the best explanation for this prompt: \"What is an application group in Azure Virtual Desktop?\" {{M3}}"
 
-
-    - What is a RemoteApp? {{M1}}
-
-    - What reduces risk when updating session-host images? {{M2}}
-
-    - What is an application group in Azure Virtual Desktop? {{M3}}
   answer: >-
     - What is a RemoteApp? Answer: An individual application delivered remotely instead of a full desktop session.
 
@@ -4130,14 +3754,8 @@ cards:
   - matching
 - uid: 8ABFAAE5-F9E4-4A8B-AB68-24A46F96A32D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What reduces risk when updating session-host images?
+  question: "In an AZ-140 review, assess this response to \"What reduces risk when updating session-host images\": \"How many concurrent user sessions a pooled host can accept\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** How many concurrent user sessions a pooled host can accept.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Test new images and roll out changes in stages with a rollback plan.'
   elements:
   - id: SOLUTION
@@ -4156,11 +3774,8 @@ cards:
   - solution-evaluation
 - uid: DE013B5D-E836-4538-9FBB-056C82F3652C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What reduces risk when updating session-host images?
+  question: "For the AZ-140 Image Updates objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Test new images and roll out changes in stages with a rollback plan.
   elements:
   - id: CHOICE
@@ -4182,7 +3797,9 @@ cards:
   - drop-down
 - uid: 10A98DCC-E7F0-4F50-B637-D991CB886589
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What reduces risk when updating session-host images?
+  question: "For the AZ-140 Image Updates objective, answer this question in your own words: What reduces risk when updating session-host images?"
+
+
   answer: Test new images and roll out changes in stages with a rollback plan.
   elements: []
   tags:
@@ -4191,7 +3808,9 @@ cards:
   - open-question
 - uid: 6FE31082-8FF7-4769-92B2-5E256561DB11
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Application Compatibility objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4225,15 +3844,8 @@ cards:
   - multiple-choice
 - uid: 3E1AA529-0259-4A48-BFC4-4DB8AD745E82
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Application Compatibility review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What role does Microsoft Entra ID play in AVD?\", is this proposed response correct? \"It supports identity, authentication, and access management for the desktop service\" {{S1}}\n- For the prompt \"Why test line-of-business applications in a multi-session image?\", is this proposed response correct? \"They require access to supported service endpoints for registration and operation\" {{S2}}\n- For the prompt \"Why consider private endpoints for supported AVD connectivity scenarios?\", is this proposed response correct? \"They require access to supported service endpoints for registration and operation\" {{S3}}"
 
-
-    - What role does Microsoft Entra ID play in AVD? Answer: It supports identity, authentication, and access management for the desktop service. {{S1}}
-
-    - Why test line-of-business applications in a multi-session image? Answer: They require access to supported service endpoints for registration and operation. {{S2}}
-
-    - Why consider private endpoints for supported AVD connectivity scenarios? Answer: They require access to supported service endpoints for registration and operation. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4279,15 +3891,8 @@ cards:
   - yes-no
 - uid: 711BA9D0-67E9-4F58-9503-45690F336E68
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Application Compatibility review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why test line-of-business applications in a multi-session image?\" {{M1}}\n- Select the best explanation for this prompt: \"What is an application group in Azure Virtual Desktop?\" {{M2}}\n- Select the best explanation for this prompt: \"What should FSLogix profile containers use?\" {{M3}}"
 
-
-    - Why test line-of-business applications in a multi-session image? {{M1}}
-
-    - What is an application group in Azure Virtual Desktop? {{M2}}
-
-    - What should FSLogix profile containers use? {{M3}}
   answer: >-
     - Why test line-of-business applications in a multi-session image? Answer: Some applications may not support multiple concurrent users or nonpersistent sessions.
 
@@ -4340,14 +3945,8 @@ cards:
   - matching
 - uid: 216F93A6-5B24-4B97-9C65-B8F02773D50B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why test line-of-business applications in a multi-session image?
+  question: "In an AZ-140 review, assess this response to \"Why test line-of-business applications in a multi-session image\": \"To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Some applications may not support multiple concurrent users or nonpersistent sessions.'
   elements:
   - id: SOLUTION
@@ -4366,7 +3965,9 @@ cards:
   - solution-evaluation
 - uid: 4D276D4D-AA3A-4356-BE68-E9705D96F347
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why validate collaboration apps in AVD?
+  question: "For the AZ-140 Onedrive And Teams objective, explain the purpose of validate collaboration apps in AVD."
+
+
   answer: Multimedia optimization and user-profile behavior can affect productivity and performance.
   elements: []
   tags:
@@ -4375,11 +3976,8 @@ cards:
   - open-question
 - uid: C251C3AE-EAAF-4ACC-B3D8-7093C5976585
   instructions: Choose the best answer.
-  question: >-
-    Why validate collaboration apps in AVD?
+  question: "For the AZ-140 Onedrive And Teams objective, what purpose is served by validating collaboration apps in AVD? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Multimedia optimization and user-profile behavior can affect productivity and performance.
   elements:
   - id: CHOICE
@@ -4402,7 +4000,9 @@ cards:
   - single-choice
 - uid: D1C3ADE7-0D95-434E-9218-DD60D407AAB2
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Onedrive And Teams objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4436,15 +4036,8 @@ cards:
   - multiple-choice
 - uid: ECBD1537-910E-4FBA-8CD5-09AA307F5125
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Onedrive And Teams review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does an Azure Virtual Desktop workspace do?\", is this proposed response correct? \"Groups application groups so users can discover their published resources\" {{S1}}\n- For the prompt \"Why deploy session hosts near users or dependencies?\", is this proposed response correct? \"To reduce latency and improve the interactive desktop experience\" {{S2}}\n- For the prompt \"Why validate collaboration apps in AVD?\", is this proposed response correct? \"To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts\" {{S3}}"
 
-
-    - What does an Azure Virtual Desktop workspace do? Answer: Groups application groups so users can discover their published resources. {{S1}}
-
-    - Why deploy session hosts near users or dependencies? Answer: To reduce latency and improve the interactive desktop experience. {{S2}}
-
-    - Why validate collaboration apps in AVD? Answer: To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4490,14 +4083,8 @@ cards:
   - yes-no
 - uid: 7618E3E6-586B-47D2-98B4-ECFAF4AC4B55
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why monitor profile storage latency?
+  question: "In an AZ-140 review, assess this response to \"Why monitor profile storage latency\": \"Slow profile storage can delay sign-in and degrade the desktop experience\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Slow profile storage can delay sign-in and degrade the desktop experience.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Slow profile storage can delay sign-in and degrade the desktop experience.
   elements:
   - id: SOLUTION
@@ -4516,11 +4103,8 @@ cards:
   - solution-evaluation
 - uid: 7B4841BF-9F0E-4CDF-A288-48385FFC8C17
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why monitor profile storage latency?
+  question: "For the AZ-140 Storage Latency objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Slow profile storage can delay sign-in and degrade the desktop experience.
   elements:
   - id: CHOICE
@@ -4542,7 +4126,9 @@ cards:
   - drop-down
 - uid: 021E15F8-ABFE-4A00-9F40-27B3FBE551AC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why monitor profile storage latency?
+  question: "For the AZ-140 Storage Latency objective, explain the purpose of monitor profile storage latency."
+
+
   answer: Slow profile storage can delay sign-in and degrade the desktop experience.
   elements: []
   tags:
@@ -4551,11 +4137,8 @@ cards:
   - open-question
 - uid: F0AABF5C-84D6-4A69-A681-340C8D54E8C6
   instructions: Choose the best answer.
-  question: >-
-    Why monitor profile storage latency?
+  question: "For the AZ-140 Storage Latency objective, what purpose is served by monitoring profile storage latency? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Slow profile storage can delay sign-in and degrade the desktop experience.
   elements:
   - id: CHOICE
@@ -4578,15 +4161,8 @@ cards:
   - single-choice
 - uid: 704571CA-7DF7-4BA4-9945-4603065A9B49
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 FSLogix Troubleshooting review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What should be applied to session-host operating systems?\", is this proposed response correct? \"A collection of session-host virtual machines registered to provide user sessions\" {{S1}}\n- For the prompt \"What is a common first check when profiles fail to mount?\", is this proposed response correct? \"A collection of session-host virtual machines registered to provide user sessions\" {{S2}}\n- For the prompt \"What role does Microsoft Entra ID play in AVD?\", is this proposed response correct? \"It supports identity, authentication, and access management for the desktop service\" {{S3}}"
 
-
-    - What should be applied to session-host operating systems? Answer: A collection of session-host virtual machines registered to provide user sessions. {{S1}}
-
-    - What is a common first check when profiles fail to mount? Answer: A collection of session-host virtual machines registered to provide user sessions. {{S2}}
-
-    - What role does Microsoft Entra ID play in AVD? Answer: It supports identity, authentication, and access management for the desktop service. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4632,15 +4208,8 @@ cards:
   - yes-no
 - uid: 4C28198D-9487-4C71-BDB1-8983D7D0C3F7
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 FSLogix Troubleshooting review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is a common first check when profiles fail to mount?\" {{M1}}\n- Select the best explanation for this prompt: \"Why validate collaboration apps in AVD?\" {{M2}}\n- Select the best explanation for this prompt: \"What reduces risk when updating session-host images?\" {{M3}}"
 
-
-    - What is a common first check when profiles fail to mount? {{M1}}
-
-    - Why validate collaboration apps in AVD? {{M2}}
-
-    - What reduces risk when updating session-host images? {{M3}}
   answer: >-
     - What is a common first check when profiles fail to mount? Answer: Verify the storage path, permissions, and relevant FSLogix logs.
 
@@ -4693,14 +4262,8 @@ cards:
   - matching
 - uid: 3BE4873B-EEB9-4349-9813-BE5C8B21A10E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a common first check when profiles fail to mount?
+  question: "In an AZ-140 review, assess this response to \"What is a common first check when profiles fail to mount\": \"Verify the storage path, permissions, and relevant FSLogix logs\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Verify the storage path, permissions, and relevant FSLogix logs.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Verify the storage path, permissions, and relevant FSLogix logs.
   elements:
   - id: SOLUTION
@@ -4719,11 +4282,8 @@ cards:
   - solution-evaluation
 - uid: C06C9BCC-9503-44B7-8DD0-3EF2FC151F37
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a common first check when profiles fail to mount?
+  question: "For the AZ-140 FSLogix Troubleshooting objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Verify the storage path, permissions, and relevant FSLogix logs.
   elements:
   - id: CHOICE
@@ -4745,11 +4305,8 @@ cards:
   - drop-down
 - uid: 7CAB9BF3-EECC-44C8-B318-58ED84F543C5
   instructions: Choose the best answer.
-  question: >-
-    What do maximum session settings influence?
+  question: "For the AZ-140 Session Limits objective, what do maximum session settings influence? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: How many concurrent user sessions a pooled host can accept.
   elements:
   - id: CHOICE
@@ -4772,7 +4329,9 @@ cards:
   - single-choice
 - uid: 7DA7198A-64F4-4ECF-84BF-338F7D0CE55F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Session Limits objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4806,15 +4365,8 @@ cards:
   - multiple-choice
 - uid: EE427842-70FF-4405-B6B1-4FC4CC3FA907
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Session Limits review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why apply Conditional Access to AVD access?\", is this proposed response correct? \"To enforce access conditions such as multifactor authentication based on risk and context\" {{S1}}\n- For the prompt \"Why deploy session hosts near users or dependencies?\", is this proposed response correct? \"To ensure users can access only their own profile data securely\" {{S2}}\n- For the prompt \"What do maximum session settings influence?\", is this proposed response correct? \"How many concurrent user sessions a pooled host can accept\" {{S3}}"
 
-
-    - Why apply Conditional Access to AVD access? Answer: To enforce access conditions such as multifactor authentication based on risk and context. {{S1}}
-
-    - Why deploy session hosts near users or dependencies? Answer: To ensure users can access only their own profile data securely. {{S2}}
-
-    - What do maximum session settings influence? Answer: How many concurrent user sessions a pooled host can accept. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4860,15 +4412,8 @@ cards:
   - yes-no
 - uid: 1C541C2C-1EED-47C5-992F-37D2EFF55BFF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Session Limits review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When should RemoteApp be preferred to a full desktop?\" {{M1}}\n- Select the best explanation for this prompt: \"What causes a user to see no desktop resources after signing in?\" {{M2}}\n- Select the best explanation for this prompt: \"What do maximum session settings influence?\" {{M3}}"
 
-
-    - When should RemoteApp be preferred to a full desktop? {{M1}}
-
-    - What causes a user to see no desktop resources after signing in? {{M2}}
-
-    - What do maximum session settings influence? {{M3}}
   answer: >-
     - When should RemoteApp be preferred to a full desktop? Answer: When users need only selected applications rather than an entire remote desktop.
 
@@ -4921,11 +4466,8 @@ cards:
   - matching
 - uid: 5151989A-2820-4480-8B23-D69F2CD3F8B6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can AVD scaling reduce compute cost?
+  question: "For the AZ-140 Autoscale Cost objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Stop or deallocate unnecessary session hosts during low demand.
   elements:
   - id: CHOICE
@@ -4947,7 +4489,9 @@ cards:
   - drop-down
 - uid: 2CA309DA-3E0E-4A7B-8F09-D5464535693C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can AVD scaling reduce compute cost?
+  question: "For the AZ-140 Autoscale Cost objective, explain how AVD scaling can reduce compute cost."
+
+
   answer: Stop or deallocate unnecessary session hosts during low demand.
   elements: []
   tags:
@@ -4956,11 +4500,8 @@ cards:
   - open-question
 - uid: FDFDA96D-6587-4CB9-9262-75E8C870C180
   instructions: Choose the best answer.
-  question: >-
-    How can AVD scaling reduce compute cost?
+  question: "For the AZ-140 Autoscale Cost objective, how can AVD scaling reduce compute cost? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Stop or deallocate unnecessary session hosts during low demand.
   elements:
   - id: CHOICE
@@ -4983,7 +4524,9 @@ cards:
   - single-choice
 - uid: 038E3D0E-1497-4E37-B571-C0EEA8E74CB5
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Autoscale Cost objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5017,15 +4560,8 @@ cards:
   - multiple-choice
 - uid: E9AC783A-5B06-4F37-85C6-C41C6F2A9858
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Availability Zones review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why distribute AVD dependencies across zones where supported?\" {{M1}}\n- Select the best explanation for this prompt: \"When should RemoteApp be preferred to a full desktop?\" {{M2}}\n- Select the best explanation for this prompt: \"What is an application group in Azure Virtual Desktop?\" {{M3}}"
 
-
-    - Why distribute AVD dependencies across zones where supported? {{M1}}
-
-    - When should RemoteApp be preferred to a full desktop? {{M2}}
-
-    - What is an application group in Azure Virtual Desktop? {{M3}}
   answer: >-
     - Why distribute AVD dependencies across zones where supported? Answer: To reduce the effect of a single datacenter-zone outage.
 
@@ -5078,14 +4614,8 @@ cards:
   - matching
 - uid: D00E4F88-DFE9-4076-9E84-3472193A5F35
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why distribute AVD dependencies across zones where supported?
+  question: "In an AZ-140 review, assess this response to \"Why distribute AVD dependencies across zones where supported\": \"To reduce the effect of a single datacenter-zone outage\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To reduce the effect of a single datacenter-zone outage.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To reduce the effect of a single datacenter-zone outage.
   elements:
   - id: SOLUTION
@@ -5104,11 +4634,8 @@ cards:
   - solution-evaluation
 - uid: DCE70A4A-2FE5-4999-895A-F8C2F2396954
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why distribute AVD dependencies across zones where supported?
+  question: "For the AZ-140 Availability Zones objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To reduce the effect of a single datacenter-zone outage.
   elements:
   - id: CHOICE
@@ -5130,7 +4657,9 @@ cards:
   - drop-down
 - uid: 16F11731-FCBE-4002-80EA-CDBC86271195
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why distribute AVD dependencies across zones where supported?
+  question: "For the AZ-140 Availability Zones objective, explain the purpose of distribute AVD dependencies across zones where supported."
+
+
   answer: To reduce the effect of a single datacenter-zone outage.
   elements: []
   tags:
@@ -5139,7 +4668,9 @@ cards:
   - open-question
 - uid: C940709D-7031-4F13-AC69-D00F044D5342
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Business Continuity objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5173,15 +4704,8 @@ cards:
   - multiple-choice
 - uid: 4B9B2BE3-83A8-4375-9185-516E01D4E8A8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Business Continuity review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does Azure Virtual Desktop Insights help monitor?\", is this proposed response correct? \"Session performance, resource health, and user connection diagnostics\" {{S1}}\n- For the prompt \"What should an AVD recovery plan account for?\", is this proposed response correct? \"They keep user profiles portable across nonpersistent session hosts\" {{S2}}\n- For the prompt \"Why send AVD diagnostics to Log Analytics?\", is this proposed response correct? \"To retain and query operational logs for troubleshooting and analytics\" {{S3}}"
 
-
-    - What does Azure Virtual Desktop Insights help monitor? Answer: Session performance, resource health, and user connection diagnostics. {{S1}}
-
-    - What should an AVD recovery plan account for? Answer: They keep user profiles portable across nonpersistent session hosts. {{S2}}
-
-    - Why send AVD diagnostics to Log Analytics? Answer: To retain and query operational logs for troubleshooting and analytics. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5227,15 +4751,8 @@ cards:
   - yes-no
 - uid: 58F9484F-D528-404B-A588-A79749E4C1E1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Business Continuity review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What should an AVD recovery plan account for?\" {{M1}}\n- Select the best explanation for this prompt: \"Why test line-of-business applications in a multi-session image?\" {{M2}}\n- Select the best explanation for this prompt: \"What is breadth-first load balancing for pooled sessions?\" {{M3}}"
 
-
-    - What should an AVD recovery plan account for? {{M1}}
-
-    - Why test line-of-business applications in a multi-session image? {{M2}}
-
-    - What is breadth-first load balancing for pooled sessions? {{M3}}
   answer: >-
     - What should an AVD recovery plan account for? Answer: Host restoration, images, identities, profiles, network dependencies, and user access.
 
@@ -5288,14 +4805,8 @@ cards:
   - matching
 - uid: 38E7D3CA-4961-4B79-B677-72B22AFDDDB3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should an AVD recovery plan account for?
+  question: "In an AZ-140 review, assess this response to \"What should an AVD recovery plan account for\": \"Host restoration, images, identities, profiles, network dependencies, and user access\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Host restoration, images, identities, profiles, network dependencies, and user access.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Host restoration, images, identities, profiles, network dependencies, and user access.
   elements:
   - id: SOLUTION
@@ -5314,7 +4825,9 @@ cards:
   - solution-evaluation
 - uid: 3378B113-4090-47B7-B611-95C76DF23192
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why consider private endpoints for supported AVD connectivity scenarios?
+  question: "For the AZ-140 Private Connectivity objective, explain the purpose of consider private endpoints for supported AVD connectivity scenarios."
+
+
   answer: To reduce exposure through public service access paths.
   elements: []
   tags:
@@ -5323,11 +4836,8 @@ cards:
   - open-question
 - uid: 9CFD7D9A-BE39-4D8F-AE58-25A5ADCC9302
   instructions: Choose the best answer.
-  question: >-
-    Why consider private endpoints for supported AVD connectivity scenarios?
+  question: "For the AZ-140 Private Connectivity objective, what purpose is served by considering private endpoints for supported AVD connectivity scenarios? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To reduce exposure through public service access paths.
   elements:
   - id: CHOICE
@@ -5350,7 +4860,9 @@ cards:
   - single-choice
 - uid: 9681052E-C7FA-4BC3-A27F-0F6550BB154D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Private Connectivity objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5384,15 +4896,8 @@ cards:
   - multiple-choice
 - uid: 83927068-5018-4E34-821C-BDC0DEDB7691
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Private Connectivity review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is depth-first load balancing for pooled sessions?\", is this proposed response correct? \"An individual application delivered remotely instead of a full desktop session\" {{S1}}\n- For the prompt \"What problem do FSLogix profile containers address?\", is this proposed response correct? \"They keep user profiles portable across nonpersistent session hosts\" {{S2}}\n- For the prompt \"Why consider private endpoints for supported AVD connectivity scenarios?\", is this proposed response correct? \"To reduce exposure through public service access paths\" {{S3}}"
 
-
-    - What is depth-first load balancing for pooled sessions? Answer: An individual application delivered remotely instead of a full desktop session. {{S1}}
-
-    - What problem do FSLogix profile containers address? Answer: They keep user profiles portable across nonpersistent session hosts. {{S2}}
-
-    - Why consider private endpoints for supported AVD connectivity scenarios? Answer: To reduce exposure through public service access paths. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5438,14 +4943,8 @@ cards:
   - yes-no
 - uid: D4F18669-57D5-419C-B301-2863E753079E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should be applied to session-host operating systems?
+  question: "In an AZ-140 review, assess this response to \"What should be applied to session-host operating systems\": \"A virtual machine running the software necessary to host Azure Virtual Desktop sessions\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A virtual machine running the software necessary to host Azure Virtual Desktop sessions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Hardening, patching, endpoint protection, and least-privilege configuration.'
   elements:
   - id: SOLUTION
@@ -5464,11 +4963,8 @@ cards:
   - solution-evaluation
 - uid: 8F66FAB4-0B4F-4B81-BF78-5E12A5D12B34
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should be applied to session-host operating systems?
+  question: "For the AZ-140 Security Baseline objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Hardening, patching, endpoint protection, and least-privilege configuration.
   elements:
   - id: CHOICE
@@ -5490,7 +4986,9 @@ cards:
   - drop-down
 - uid: F0167FF1-62A2-429C-9EEB-E7EBFCD25A4B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should be applied to session-host operating systems?
+  question: "For the AZ-140 Security Baseline objective, answer this question in your own words: What should be applied to session-host operating systems?"
+
+
   answer: Hardening, patching, endpoint protection, and least-privilege configuration.
   elements: []
   tags:
@@ -5499,11 +4997,8 @@ cards:
   - open-question
 - uid: F72E6AD4-343B-4ECF-8038-4030619FC19C
   instructions: Choose the best answer.
-  question: >-
-    What should be applied to session-host operating systems?
+  question: "For the AZ-140 Security Baseline objective, what should be applied to session-host operating systems? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Hardening, patching, endpoint protection, and least-privilege configuration.
   elements:
   - id: CHOICE
@@ -5526,15 +5021,8 @@ cards:
   - single-choice
 - uid: FD96C7AC-0F04-4528-849B-3FD0A0ED0F66
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Disk Encryption review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the goal of RDP Shortpath?\", is this proposed response correct? \"To identify exactly what was deployed and support controlled rollback\" {{S1}}\n- For the prompt \"What should FSLogix profile containers use?\", is this proposed response correct? \"How many concurrent user sessions a pooled host can accept\" {{S2}}\n- For the prompt \"Why protect AVD disks and profile data with encryption?\", is this proposed response correct? \"To reduce risk from unauthorized access to stored information\" {{S3}}"
 
-
-    - What is the goal of RDP Shortpath? Answer: To identify exactly what was deployed and support controlled rollback. {{S1}}
-
-    - What should FSLogix profile containers use? Answer: How many concurrent user sessions a pooled host can accept. {{S2}}
-
-    - Why protect AVD disks and profile data with encryption? Answer: To reduce risk from unauthorized access to stored information. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5580,15 +5068,8 @@ cards:
   - yes-no
 - uid: E029F806-BBAB-4D81-8B5D-C0CF349D9FE0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Disk Encryption review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why protect AVD disks and profile data with encryption?\" {{M1}}\n- Select the best explanation for this prompt: \"What reduces risk when updating session-host images?\" {{M2}}\n- Select the best explanation for this prompt: \"What is breadth-first load balancing for pooled sessions?\" {{M3}}"
 
-
-    - Why protect AVD disks and profile data with encryption? {{M1}}
-
-    - What reduces risk when updating session-host images? {{M2}}
-
-    - What is breadth-first load balancing for pooled sessions? {{M3}}
   answer: >-
     - Why protect AVD disks and profile data with encryption? Answer: To reduce risk from unauthorized access to stored information.
 
@@ -5641,14 +5122,8 @@ cards:
   - matching
 - uid: 0376983D-5510-4D19-8D66-DF93C1D51E4A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why protect AVD disks and profile data with encryption?
+  question: "In an AZ-140 review, assess this response to \"Why protect AVD disks and profile data with encryption\": \"It supports identity, authentication, and access management for the desktop service\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** It supports identity, authentication, and access management for the desktop service.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To reduce risk from unauthorized access to stored information.'
   elements:
   - id: SOLUTION
@@ -5667,11 +5142,8 @@ cards:
   - solution-evaluation
 - uid: 7D290CDC-9BBB-493F-9166-AA1612F26809
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why protect AVD disks and profile data with encryption?
+  question: "For the AZ-140 Disk Encryption objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To reduce risk from unauthorized access to stored information.
   elements:
   - id: CHOICE
@@ -5693,11 +5165,8 @@ cards:
   - drop-down
 - uid: 7C23FA4D-2351-40EA-9934-C85204A65787
   instructions: Choose the best answer.
-  question: >-
-    What causes a user to see no desktop resources after signing in?
+  question: "For the AZ-140 User Experience objective, what causes a user to see no desktop resources after signing in? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A missing or incorrect application-group assignment or workspace association can be a cause.
   elements:
   - id: CHOICE
@@ -5720,7 +5189,9 @@ cards:
   - single-choice
 - uid: 2E377FEC-4C66-47EA-9243-447543320D4B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 User Experience objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5754,15 +5225,8 @@ cards:
   - multiple-choice
 - uid: B4D2B486-BB92-4F75-9F8D-D6484C338358
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 User Experience review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why apply Conditional Access to AVD access?\", is this proposed response correct? \"To enforce access conditions such as multifactor authentication based on risk and context\" {{S1}}\n- For the prompt \"What should an AVD recovery plan account for?\", is this proposed response correct? \"Users may briefly lose connectivity and should resume their work when possible\" {{S2}}\n- For the prompt \"What causes a user to see no desktop resources after signing in?\", is this proposed response correct? \"Users may briefly lose connectivity and should resume their work when possible\" {{S3}}"
 
-
-    - Why apply Conditional Access to AVD access? Answer: To enforce access conditions such as multifactor authentication based on risk and context. {{S1}}
-
-    - What should an AVD recovery plan account for? Answer: Users may briefly lose connectivity and should resume their work when possible. {{S2}}
-
-    - What causes a user to see no desktop resources after signing in? Answer: Users may briefly lose connectivity and should resume their work when possible. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5808,15 +5272,8 @@ cards:
   - yes-no
 - uid: D880937B-7C58-4876-8054-7392ADF35209
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 User Experience review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What causes a user to see no desktop resources after signing in?\" {{M1}}\n- Select the best explanation for this prompt: \"Why validate outbound connectivity from session hosts?\" {{M2}}\n- Select the best explanation for this prompt: \"Why protect AVD disks and profile data with encryption?\" {{M3}}"
 
-
-    - What causes a user to see no desktop resources after signing in? {{M1}}
-
-    - Why validate outbound connectivity from session hosts? {{M2}}
-
-    - Why protect AVD disks and profile data with encryption? {{M3}}
   answer: >-
     - What causes a user to see no desktop resources after signing in? Answer: A missing or incorrect application-group assignment or workspace association can be a cause.
 
@@ -5869,11 +5326,8 @@ cards:
   - matching
 - uid: 010AF319-C238-465C-ABB7-E847D9F25C6C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why deploy session hosts near users or dependencies?
+  question: "For the AZ-140 Regional Placement objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To reduce latency and improve the interactive desktop experience.
   elements:
   - id: CHOICE
@@ -5895,7 +5349,9 @@ cards:
   - drop-down
 - uid: 63F86617-2875-4E71-8FF3-0E8A6843CC9C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why deploy session hosts near users or dependencies?
+  question: "For the AZ-140 Regional Placement objective, explain the purpose of deploy session hosts near users or dependencies."
+
+
   answer: To reduce latency and improve the interactive desktop experience.
   elements: []
   tags:
@@ -5904,11 +5360,8 @@ cards:
   - open-question
 - uid: 502A36AD-5C7D-4347-97B8-EA2FB6FF256D
   instructions: Choose the best answer.
-  question: >-
-    Why deploy session hosts near users or dependencies?
+  question: "For the AZ-140 Regional Placement objective, what purpose is served by deploying session hosts near users or dependencies? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To reduce latency and improve the interactive desktop experience.
   elements:
   - id: CHOICE
@@ -5931,7 +5384,9 @@ cards:
   - single-choice
 - uid: DE6EFDFB-EF90-488D-9073-090233934F5F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Regional Placement objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5965,15 +5420,8 @@ cards:
   - multiple-choice
 - uid: 9AA73484-C8C2-4E20-A55B-A71DA3859E5A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Cost Optimization review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What drives AVD operating costs?\" {{M1}}\n- Select the best explanation for this prompt: \"What is a common first check when profiles fail to mount?\" {{M2}}\n- Select the best explanation for this prompt: \"What problem do FSLogix profile containers address?\" {{M3}}"
 
-
-    - What drives AVD operating costs? {{M1}}
-
-    - What is a common first check when profiles fail to mount? {{M2}}
-
-    - What problem do FSLogix profile containers address? {{M3}}
   answer: >-
     - What drives AVD operating costs? Answer: VM sizing and runtime, profile storage, networking, and any applicable licensing.
 
@@ -6026,14 +5474,8 @@ cards:
   - matching
 - uid: 3C927845-D8C6-4AD6-96CA-7A03D92D9F63
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What drives AVD operating costs?
+  question: "In an AZ-140 review, assess this response to \"What drives AVD operating costs\": \"VM sizing and runtime, profile storage, networking, and any applicable licensing\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** VM sizing and runtime, profile storage, networking, and any applicable licensing.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. VM sizing and runtime, profile storage, networking, and any applicable licensing.
   elements:
   - id: SOLUTION
@@ -6052,11 +5494,8 @@ cards:
   - solution-evaluation
 - uid: C76D9DDC-62CC-4549-B071-8A302125E62A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What drives AVD operating costs?
+  question: "For the AZ-140 Cost Optimization objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: VM sizing and runtime, profile storage, networking, and any applicable licensing.
   elements:
   - id: CHOICE
@@ -6078,7 +5517,9 @@ cards:
   - drop-down
 - uid: B16022C2-4DB9-400E-871D-398E4C7C241A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What drives AVD operating costs?
+  question: "For the AZ-140 Cost Optimization objective, answer this question in your own words: What drives AVD operating costs?"
+
+
   answer: VM sizing and runtime, profile storage, networking, and any applicable licensing.
   elements: []
   tags:
@@ -6087,7 +5528,9 @@ cards:
   - open-question
 - uid: F7DF16D2-CC8B-4365-960C-BC85E0199401
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Session Reconnection objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6121,15 +5564,8 @@ cards:
   - multiple-choice
 - uid: CFF08913-8104-471B-BF6E-776EC3067F68
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Session Reconnection review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the goal of RDP Shortpath?\", is this proposed response correct? \"Hardening, patching, endpoint protection, and least-privilege configuration\" {{S1}}\n- For the prompt \"Why monitor profile storage latency?\", is this proposed response correct? \"Slow profile storage can delay sign-in and degrade the desktop experience\" {{S2}}\n- For the prompt \"Why is session reconnection important in desktop design?\", is this proposed response correct? \"Hardening, patching, endpoint protection, and least-privilege configuration\" {{S3}}"
 
-
-    - What is the goal of RDP Shortpath? Answer: Hardening, patching, endpoint protection, and least-privilege configuration. {{S1}}
-
-    - Why monitor profile storage latency? Answer: Slow profile storage can delay sign-in and degrade the desktop experience. {{S2}}
-
-    - Why is session reconnection important in desktop design? Answer: Hardening, patching, endpoint protection, and least-privilege configuration. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6175,15 +5611,8 @@ cards:
   - yes-no
 - uid: 11D14D4B-2373-4797-868F-6FF685232D0F
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Session Reconnection review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why is session reconnection important in desktop design?\" {{M1}}\n- Select the best explanation for this prompt: \"What reduces risk when updating session-host images?\" {{M2}}\n- Select the best explanation for this prompt: \"Why protect AVD disks and profile data with encryption?\" {{M3}}"
 
-
-    - Why is session reconnection important in desktop design? {{M1}}
-
-    - What reduces risk when updating session-host images? {{M2}}
-
-    - Why protect AVD disks and profile data with encryption? {{M3}}
   answer: >-
     - Why is session reconnection important in desktop design? Answer: Users may briefly lose connectivity and should resume their work when possible.
 
@@ -6236,14 +5665,8 @@ cards:
   - matching
 - uid: D3372A26-DC3D-4522-BA9D-6657D26E492F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why is session reconnection important in desktop design?
+  question: "In an AZ-140 review, assess this response to \"Why is session reconnection important in desktop design\": \"To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To support multiple concurrent user sessions on supported Azure Virtual Desktop hosts.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Users may briefly lose connectivity and should resume their work when possible.'
   elements:
   - id: SOLUTION
@@ -6262,7 +5685,9 @@ cards:
   - solution-evaluation
 - uid: DF0B6037-FFEA-4385-9EB4-586BA8DF20F5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Which data helps investigate AVD access failures?
+  question: "For the AZ-140 Monitoring Sign Ins objective, answer this question in your own words: Which data helps investigate AVD access failures?"
+
+
   answer: Microsoft Entra sign-in logs together with AVD connection diagnostics.
   elements: []
   tags:
@@ -6271,11 +5696,8 @@ cards:
   - open-question
 - uid: DEAF4DE8-CF9F-44DD-93CB-EAE511FDAF0E
   instructions: Choose the best answer.
-  question: >-
-    Which data helps investigate AVD access failures?
+  question: "For the AZ-140 Monitoring Sign Ins objective, which information should be examined to investigate AVD access failures? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Microsoft Entra sign-in logs together with AVD connection diagnostics.
   elements:
   - id: CHOICE
@@ -6298,7 +5720,9 @@ cards:
   - single-choice
 - uid: E1DC52D8-FC5D-43E4-AE95-D2532F5038A7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Monitoring Sign Ins objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6332,15 +5756,8 @@ cards:
   - multiple-choice
 - uid: 19714F8C-4854-4F09-BCD3-FB6EB8A2DAFF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Monitoring Sign Ins review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Which data helps investigate AVD access failures?\", is this proposed response correct? \"Groups application groups so users can discover their published resources\" {{S1}}\n- For the prompt \"What is depth-first load balancing for pooled sessions?\", is this proposed response correct? \"Fill available sessions on hosts before using additional hosts to consolidate utilization\" {{S2}}\n- For the prompt \"What distinguishes a personal host pool?\", is this proposed response correct? \"Groups application groups so users can discover their published resources\" {{S3}}"
 
-
-    - Which data helps investigate AVD access failures? Answer: Groups application groups so users can discover their published resources. {{S1}}
-
-    - What is depth-first load balancing for pooled sessions? Answer: Fill available sessions on hosts before using additional hosts to consolidate utilization. {{S2}}
-
-    - What distinguishes a personal host pool? Answer: Groups application groups so users can discover their published resources. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6386,14 +5803,8 @@ cards:
   - yes-no
 - uid: AFA2D0A9-B684-43B3-8FD3-564D303F469C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When should RemoteApp be preferred to a full desktop?
+  question: "In an AZ-140 review, assess this response to \"When should RemoteApp be preferred to a full desktop\": \"A collection defining desktops or RemoteApps published to assigned users\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A collection defining desktops or RemoteApps published to assigned users.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: When users need only selected applications rather than an entire remote desktop.'
   elements:
   - id: SOLUTION
@@ -6412,11 +5823,8 @@ cards:
   - solution-evaluation
 - uid: 6FDF6E89-7611-4220-8DEE-E75BF55F6F41
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When should RemoteApp be preferred to a full desktop?
+  question: "For the AZ-140 Desktop Vs Remoteapp objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: When users need only selected applications rather than an entire remote desktop.
   elements:
   - id: CHOICE
@@ -6438,7 +5846,9 @@ cards:
   - drop-down
 - uid: 5EE29B96-E3F4-44BE-9883-C14174D2B6B6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When should RemoteApp be preferred to a full desktop?
+  question: "For the AZ-140 Desktop Vs Remoteapp objective, answer this question in your own words: When should RemoteApp be preferred to a full desktop?"
+
+
   answer: When users need only selected applications rather than an entire remote desktop.
   elements: []
   tags:
@@ -6447,11 +5857,8 @@ cards:
   - open-question
 - uid: AC9D4EAB-5305-4700-BCFE-E09B5894C847
   instructions: Choose the best answer.
-  question: >-
-    When should RemoteApp be preferred to a full desktop?
+  question: "For the AZ-140 Desktop Vs Remoteapp objective, under what circumstances should RemoteApp be preferred to a full desktop? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When users need only selected applications rather than an entire remote desktop.
   elements:
   - id: CHOICE
@@ -6474,15 +5881,8 @@ cards:
   - single-choice
 - uid: 6EBB0C2B-DACA-4A47-A42B-966103675A6C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Image Versioning review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why version session-host images?\", is this proposed response correct? \"To identify exactly what was deployed and support controlled rollback\" {{S1}}\n- For the prompt \"Why consider private endpoints for supported AVD connectivity scenarios?\", is this proposed response correct? \"VM sizing and runtime, profile storage, networking, and any applicable licensing\" {{S2}}\n- For the prompt \"What is an application group in Azure Virtual Desktop?\", is this proposed response correct? \"Verify the storage path, permissions, and relevant FSLogix logs\" {{S3}}"
 
-
-    - Why version session-host images? Answer: To identify exactly what was deployed and support controlled rollback. {{S1}}
-
-    - Why consider private endpoints for supported AVD connectivity scenarios? Answer: VM sizing and runtime, profile storage, networking, and any applicable licensing. {{S2}}
-
-    - What is an application group in Azure Virtual Desktop? Answer: Verify the storage path, permissions, and relevant FSLogix logs. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6528,15 +5928,8 @@ cards:
   - yes-no
 - uid: 6BA20CD7-3A6C-4394-A82A-1F1AC88B0A32
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Image Versioning review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When should RemoteApp be preferred to a full desktop?\" {{M1}}\n- Select the best explanation for this prompt: \"Why version session-host images?\" {{M2}}\n- Select the best explanation for this prompt: \"What role does Microsoft Entra ID play in AVD?\" {{M3}}"
 
-
-    - When should RemoteApp be preferred to a full desktop? {{M1}}
-
-    - Why version session-host images? {{M2}}
-
-    - What role does Microsoft Entra ID play in AVD? {{M3}}
   answer: >-
     - When should RemoteApp be preferred to a full desktop? Answer: When users need only selected applications rather than an entire remote desktop.
 
@@ -6589,14 +5982,8 @@ cards:
   - matching
 - uid: 5D0BC375-8B30-407A-A714-13B50BF837E3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why version session-host images?
+  question: "In an AZ-140 review, assess this response to \"Why version session-host images\": \"To identify exactly what was deployed and support controlled rollback\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To identify exactly what was deployed and support controlled rollback.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To identify exactly what was deployed and support controlled rollback.
   elements:
   - id: SOLUTION
@@ -6615,11 +6002,8 @@ cards:
   - solution-evaluation
 - uid: 7EA08C4F-A649-4A90-8E9A-4E5DF50CA2A9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why version session-host images?
+  question: "For the AZ-140 Image Versioning objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To identify exactly what was deployed and support controlled rollback.
   elements:
   - id: CHOICE
@@ -6641,11 +6025,8 @@ cards:
   - drop-down
 - uid: DFB4B724-4BB4-4D28-BF0D-9D9F254AD067
   instructions: Choose the best answer.
-  question: >-
-    Why must an AVD session host register with its host pool?
+  question: "For the AZ-140 Host Registration objective, what makes it necessary for an to AVD session host register with its host pool? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Registration allows the service to discover and broker connections to that host.
   elements:
   - id: CHOICE
@@ -6668,7 +6049,9 @@ cards:
   - single-choice
 - uid: 6C8297A4-46DC-46B1-92FB-9377EDDA7CEF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-140 Host Registration objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6702,15 +6085,8 @@ cards:
   - multiple-choice
 - uid: 4F4498FE-B600-408D-BD84-65381027A04D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-140 Host Registration review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does Azure Virtual Desktop Insights help monitor?\", is this proposed response correct? \"Distribute new sessions across available hosts to favor a spread of users\" {{S1}}\n- For the prompt \"Why must an AVD session host register with its host pool?\", is this proposed response correct? \"Registration allows the service to discover and broker connections to that host\" {{S2}}\n- For the prompt \"What is a common first check when profiles fail to mount?\", is this proposed response correct? \"Verify the storage path, permissions, and relevant FSLogix logs\" {{S3}}"
 
-
-    - What does Azure Virtual Desktop Insights help monitor? Answer: Distribute new sessions across available hosts to favor a spread of users. {{S1}}
-
-    - Why must an AVD session host register with its host pool? Answer: Registration allows the service to discover and broker connections to that host. {{S2}}
-
-    - What is a common first check when profiles fail to mount? Answer: Verify the storage path, permissions, and relevant FSLogix logs. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6756,15 +6132,8 @@ cards:
   - yes-no
 - uid: 9F998002-6D45-4FCA-9983-D3928AB29B47
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-140 Host Registration review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why must an AVD session host register with its host pool?\" {{M1}}\n- Select the best explanation for this prompt: \"How can AVD scaling reduce compute cost?\" {{M2}}\n- Select the best explanation for this prompt: \"What does an Azure Virtual Desktop workspace do?\" {{M3}}"
 
-
-    - Why must an AVD session host register with its host pool? {{M1}}
-
-    - How can AVD scaling reduce compute cost? {{M2}}
-
-    - What does an Azure Virtual Desktop workspace do? {{M3}}
   answer: >-
     - Why must an AVD session host register with its host pool? Answer: Registration allows the service to discover and broker connections to that host.
 

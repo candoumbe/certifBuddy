@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: CCF60E05-FEEA-4E80-B9AC-9C50CA564AB8
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to continuous integration in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach continuous integration?\n\n{{CHOICE}}"
   answer: >-
     Integrate and validate changes frequently in a shared codebase.
 
@@ -36,7 +32,7 @@ cards:
   - single-choice
 - uid: E5A8BE7E-806B-41AA-BA05-05123C397CCF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: continuous integration, definition of done shared quality, exploratory testing."
   answer: >-
     Correct statements:
 
@@ -73,15 +69,7 @@ cards:
   - multiple-choice
 - uid: 1B249649-486B-43E5-B358-8E8BE7EEAE0A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}
-
-    - What is the recommended approach to feature toggles in professional Scrum practice? Answer: Separate deployment from feature exposure when safely managed. {{S2}}
-
-    - What is the recommended approach to continuous integration in professional Scrum practice? Answer: Use a small reliable set of workflow checks across the integrated product. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}\n- What is the recommended approach to feature toggles in professional Scrum practice? Answer: Separate deployment from feature exposure when safely managed. {{S2}}\n- What is the recommended approach to continuous integration in professional Scrum practice? Answer: Use a small reliable set of workflow checks across the integrated product. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -130,15 +118,7 @@ cards:
   - yes-no
 - uid: 9C1BE43B-3285-476C-A094-5712B0B243F8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to continuous integration in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to performance testing in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to static analysis in professional Scrum practice? {{M3}}
+  question: "Choose the answer that correctly completes each question.\n\n- What is the recommended approach to continuous integration in professional Scrum practice? {{M1}}\n- What is the recommended approach to performance testing in professional Scrum practice? {{M2}}\n- What is the recommended approach to static analysis in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to continuous integration in professional Scrum practice? Answer: Integrate and validate changes frequently in a shared codebase.
 
@@ -194,14 +174,7 @@ cards:
   - matching
 - uid: 531E0AD6-3A09-4975-9D11-BBB3F3970772
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to continuous integration in professional Scrum practice?
-
-
-    **Proposed answer:** Integrate and validate changes frequently in a shared codebase.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to continuous integration in professional Scrum practice?\n\n**Candidate response:** Integrate and validate changes frequently in a shared codebase.\n\nDoes this response accurately answer the prompt? {{SOLUTION}}"
   answer: >-
     Yes. Integrate and validate changes frequently in a shared codebase.
 
@@ -224,11 +197,7 @@ cards:
   - solution-evaluation
 - uid: D0EB39FF-3BD6-499C-85FD-51F833C94F63
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to automated unit tests in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports automated unit tests in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Use fast isolated tests to protect behavior during development.
 
@@ -254,7 +223,7 @@ cards:
   - drop-down
 - uid: 2DA327D5-F8E3-48FE-B467-526CEAC55247
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to automated unit tests in professional Scrum practice?
+  question: "What approach does Professional Scrum recommend for automated unit tests?"
   answer: >-
     Use fast isolated tests to protect behavior during development.
 
@@ -267,11 +236,7 @@ cards:
   - open-question
 - uid: 07494BA9-C3DA-4E77-85B8-FE4DE7A1F5C9
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to automated unit tests in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should automated unit tests be handled?\n\n{{CHOICE}}"
   answer: >-
     Use fast isolated tests to protect behavior during development.
 
@@ -298,7 +263,7 @@ cards:
   - single-choice
 - uid: 74EDC9D6-CEE5-467A-BD39-33E2F97BCBB3
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: end-to-end testing, automated unit tests, continuous integration."
   answer: >-
     Correct statements:
 
@@ -335,15 +300,7 @@ cards:
   - multiple-choice
 - uid: 1ED99280-5745-45E1-93E2-E3F723E876EC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to automated unit tests in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S1}}
-
-    - What is the recommended approach to end-to-end testing in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S2}}
-
-    - What is the recommended approach to accessibility testing in professional Scrum practice? Answer: Include accessibility considerations in product design and verification. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- What is the recommended approach to automated unit tests in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S1}}\n- What is the recommended approach to end-to-end testing in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S2}}\n- What is the recommended approach to accessibility testing in professional Scrum practice? Answer: Include accessibility considerations in product design and verification. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -392,15 +349,7 @@ cards:
   - yes-no
 - uid: 21BCABEE-CAE2-448E-AADA-51D06ED84B59
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to design for testability in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to test-driven development in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to pair programming in professional Scrum practice? {{M3}}
+  question: "Assign the matching answer to each question.\n\n- What is the recommended approach to design for testability in professional Scrum practice? {{M1}}\n- What is the recommended approach to test-driven development in professional Scrum practice? {{M2}}\n- What is the recommended approach to pair programming in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to design for testability in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably.
 
@@ -456,14 +405,7 @@ cards:
   - matching
 - uid: 5E6DC946-380C-45BA-A954-142AC68EF008
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to test-driven development in professional Scrum practice?
-
-
-    **Proposed answer:** Separate deployment from feature exposure when safely managed.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What is the recommended approach to test-driven development in professional Scrum practice?\n\n**Candidate answer:** Separate deployment from feature exposure when safely managed.\n\nDoes the candidate answer address the question correctly? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Write a failing test, implement enough to pass, and refactor safely.
 
@@ -486,11 +428,7 @@ cards:
   - solution-evaluation
 - uid: 7AF36C07-832E-4692-84C8-3103F820C3E2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to test-driven development in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach test-driven development?\n\n{{CHOICE}}"
   answer: >-
     Write a failing test, implement enough to pass, and refactor safely.
 
@@ -516,7 +454,7 @@ cards:
   - drop-down
 - uid: DE44C81D-374C-410E-BE65-247ADA56E192
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to test-driven development in professional Scrum practice?
+  question: "Which practice best supports test-driven development in Professional Scrum?"
   answer: >-
     Write a failing test, implement enough to pass, and refactor safely.
 
@@ -529,11 +467,7 @@ cards:
   - open-question
 - uid: 556A5FFA-C996-4DCA-9913-8004DABF008A
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to test-driven development in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for test-driven development?\n\n{{CHOICE}}"
   answer: >-
     Write a failing test, implement enough to pass, and refactor safely.
 
@@ -560,7 +494,7 @@ cards:
   - single-choice
 - uid: 8FD47DAB-4C27-41F0-A532-A91B94C6C6B9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: definition of done automation, small vertical slices, refactoring."
   answer: >-
     Correct statements:
 
@@ -597,15 +531,7 @@ cards:
   - multiple-choice
 - uid: B0C9771B-1CEB-4918-B2EE-2125040C10DC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Automate repeatable build, quality, and security checks where appropriate. {{S1}}
-
-    - What is the recommended approach to small vertical slices in professional Scrum practice? Answer: Collect actionable production signals that connect behavior with user outcomes. {{S2}}
-
-    - What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Integrate small changes into a shared trunk frequently. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Automate repeatable build, quality, and security checks where appropriate. {{S1}}\n- What is the recommended approach to small vertical slices in professional Scrum practice? Answer: Collect actionable production signals that connect behavior with user outcomes. {{S2}}\n- What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Integrate small changes into a shared trunk frequently. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -654,15 +580,7 @@ cards:
   - yes-no
 - uid: 70232BF0-3BB1-45EB-811D-0FA5D91AD3E5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to technical debt visibility in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to static analysis in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to definition of done automation in professional Scrum practice? {{M3}}
+  question: "For each prompt, select its corresponding answer.\n\n- What is the recommended approach to technical debt visibility in professional Scrum practice? {{M1}}\n- What is the recommended approach to static analysis in professional Scrum practice? {{M2}}\n- What is the recommended approach to definition of done automation in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions.
 
@@ -718,14 +636,7 @@ cards:
   - matching
 - uid: 4E14B521-C427-410D-B530-2A3FD1DE9330
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to definition of done automation in professional Scrum practice?
-
-
-    **Proposed answer:** Integrate threat awareness and automated security checks into delivery.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to definition of done automation in professional Scrum practice?\n\n**Response under review:** Integrate threat awareness and automated security checks into delivery.\n\nWould this response be accepted as accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Automate repeatable build, quality, and security checks where appropriate.
 
@@ -748,11 +659,7 @@ cards:
   - solution-evaluation
 - uid: D261E35B-77D4-467F-9C94-31EEFACB01FA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to definition of done automation in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should definition of done automation be handled?\n\n{{CHOICE}}"
   answer: >-
     Automate repeatable build, quality, and security checks where appropriate.
 
@@ -778,7 +685,7 @@ cards:
   - drop-down
 - uid: 836F7339-FDDD-41B0-A062-81E9A21A030B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to continuous delivery in professional Scrum practice?
+  question: "How should a Scrum practitioner approach continuous delivery?"
   answer: >-
     Keep software in a deployable state through automated delivery practices.
 
@@ -791,11 +698,7 @@ cards:
   - open-question
 - uid: 4DBD4853-92BA-4A12-AF0F-1C70F6CEFB47
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to continuous delivery in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports continuous delivery in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Keep software in a deployable state through automated delivery practices.
 
@@ -822,7 +725,7 @@ cards:
   - single-choice
 - uid: 3E5DDAC9-8EFC-4B5B-9309-BC2D1214F194
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: pair programming, continuous delivery, integration testing."
   answer: >-
     Correct statements:
 
@@ -859,15 +762,7 @@ cards:
   - multiple-choice
 - uid: 3B8C0285-6E3A-4886-AEE4-FBC91AA0161B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Collaborate on concrete examples of desired behavior before implementation. {{S1}}
-
-    - What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices. {{S2}}
-
-    - What is the recommended approach to mutation testing in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Collaborate on concrete examples of desired behavior before implementation. {{S1}}\n- What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices. {{S2}}\n- What is the recommended approach to mutation testing in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -916,15 +811,7 @@ cards:
   - yes-no
 - uid: A64731AA-4B94-40EC-8836-96E850F76C23
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to continuous delivery in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to api contract testing in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to pair programming in professional Scrum practice? {{M3}}
+  question: "Match each prompt with its appropriate response.\n\n- What is the recommended approach to continuous delivery in professional Scrum practice? {{M1}}\n- What is the recommended approach to api contract testing in professional Scrum practice? {{M2}}\n- What is the recommended approach to pair programming in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices.
 
@@ -980,14 +867,7 @@ cards:
   - matching
 - uid: 66107B86-F2F9-4CEA-95BB-5842357F868F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to continuous deployment in professional Scrum practice?
-
-
-    **Proposed answer:** Automatically deploy each qualified change to production when the strategy permits.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question to assess:** What is the recommended approach to continuous deployment in professional Scrum practice?\n\n**Suggested answer:** Automatically deploy each qualified change to production when the strategy permits.\n\nIs the suggested answer correct for the question? {{SOLUTION}}"
   answer: >-
     Yes. Automatically deploy each qualified change to production when the strategy permits.
 
@@ -1010,11 +890,7 @@ cards:
   - solution-evaluation
 - uid: 40F3C9CB-F01D-4891-8821-71A1148BD613
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to continuous deployment in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for continuous deployment?\n\n{{CHOICE}}"
   answer: >-
     Automatically deploy each qualified change to production when the strategy permits.
 
@@ -1040,7 +916,7 @@ cards:
   - drop-down
 - uid: A3AEFE1F-EC3D-463F-A1AB-2ED9E9C59A96
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to continuous deployment in professional Scrum practice?
+  question: "In a Professional Scrum setting, how should continuous deployment be handled?"
   answer: >-
     Automatically deploy each qualified change to production when the strategy permits.
 
@@ -1053,11 +929,7 @@ cards:
   - open-question
 - uid: E973845A-1B3B-4C71-9F41-3DCB3DB5A815
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to continuous deployment in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach continuous deployment?\n\n{{CHOICE}}"
   answer: >-
     Automatically deploy each qualified change to production when the strategy permits.
 
@@ -1084,7 +956,7 @@ cards:
   - single-choice
 - uid: 6D0777C2-8839-411A-BDB4-185CB6516178
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: code review, continuous deployment, dependency management."
   answer: >-
     Correct statements:
 
@@ -1121,15 +993,7 @@ cards:
   - multiple-choice
 - uid: 7C697198-D40C-4B7F-A174-F8442292B371
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to refactoring in professional Scrum practice? Answer: Improve internal code structure while preserving external behavior. {{S1}}
-
-    - What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S2}}
-
-    - What is the recommended approach to trunk-based development in professional Scrum practice? Answer: Integrate small changes into a shared trunk frequently. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- What is the recommended approach to refactoring in professional Scrum practice? Answer: Improve internal code structure while preserving external behavior. {{S1}}\n- What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S2}}\n- What is the recommended approach to trunk-based development in professional Scrum practice? Answer: Integrate small changes into a shared trunk frequently. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1178,15 +1042,7 @@ cards:
   - yes-no
 - uid: A51C471C-D16E-4BD3-B91D-1A296F8333A1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to refactoring in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to trunk-based development in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to design for testability in professional Scrum practice? {{M3}}
+  question: "Pair every question with the response that answers it.\n\n- What is the recommended approach to refactoring in professional Scrum practice? {{M1}}\n- What is the recommended approach to trunk-based development in professional Scrum practice? {{M2}}\n- What is the recommended approach to design for testability in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to refactoring in professional Scrum practice? Answer: Improve internal code structure while preserving external behavior.
 
@@ -1242,14 +1098,7 @@ cards:
   - matching
 - uid: EEF8643B-7237-4828-AA36-0B1BF1E6E1B4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to trunk-based development in professional Scrum practice?
-
-
-    **Proposed answer:** Integrate small changes into a shared trunk frequently.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to trunk-based development in professional Scrum practice?\n\n**Candidate response:** Integrate small changes into a shared trunk frequently.\n\nDoes this response accurately answer the prompt? {{SOLUTION}}"
   answer: >-
     Yes. Integrate small changes into a shared trunk frequently.
 
@@ -1272,11 +1121,7 @@ cards:
   - solution-evaluation
 - uid: 3EA4252F-1B50-4F96-9C67-E0129448C7EE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to trunk-based development in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports trunk-based development in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Integrate small changes into a shared trunk frequently.
 
@@ -1302,7 +1147,7 @@ cards:
   - drop-down
 - uid: 0C423C35-813B-4A34-BC95-96F20064BF61
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to trunk-based development in professional Scrum practice?
+  question: "What approach does Professional Scrum recommend for trunk-based development?"
   answer: >-
     Integrate small changes into a shared trunk frequently.
 
@@ -1315,11 +1160,7 @@ cards:
   - open-question
 - uid: B3C9A25D-C040-4365-9072-E0DB17482E24
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to code review in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should code review be handled?\n\n{{CHOICE}}"
   answer: >-
     Use collaborative review to improve correctness, maintainability, and shared knowledge.
 
@@ -1346,7 +1187,7 @@ cards:
   - single-choice
 - uid: B731F8EA-4D6A-4CC2-A60D-1909E4A7F216
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: database migration safety, code review, end-to-end testing."
   answer: >-
     Correct statements:
 
@@ -1383,15 +1224,7 @@ cards:
   - multiple-choice
 - uid: A94758E8-D7BF-4A83-A4A9-E36BEBD83ADE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to build pipeline reliability in professional Scrum practice? Answer: Treat flaky builds as impediments requiring investigation. {{S1}}
-
-    - What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Pin and update dependencies deliberately while checking vulnerabilities. {{S2}}
-
-    - What is the recommended approach to code review in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- What is the recommended approach to build pipeline reliability in professional Scrum practice? Answer: Treat flaky builds as impediments requiring investigation. {{S1}}\n- What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Pin and update dependencies deliberately while checking vulnerabilities. {{S2}}\n- What is the recommended approach to code review in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1440,15 +1273,7 @@ cards:
   - yes-no
 - uid: 3D71AAE4-C949-43CC-A52B-9D236A9B6106
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to performance testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to code review in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to monitoring in professional Scrum practice? {{M3}}
+  question: "Choose the answer that correctly completes each question.\n\n- What is the recommended approach to performance testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to code review in professional Scrum practice? {{M2}}\n- What is the recommended approach to monitoring in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to performance testing in professional Scrum practice? Answer: Assess response time and resource behavior under representative load.
 
@@ -1504,14 +1329,7 @@ cards:
   - matching
 - uid: 14D7DDFC-18BD-4B33-95C1-BA3D375BCFA8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to code review in professional Scrum practice?
-
-
-    **Proposed answer:** Use collaborative review to improve correctness, maintainability, and shared knowledge.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What is the recommended approach to code review in professional Scrum practice?\n\n**Candidate answer:** Use collaborative review to improve correctness, maintainability, and shared knowledge.\n\nDoes the candidate answer address the question correctly? {{SOLUTION}}"
   answer: >-
     Yes. Use collaborative review to improve correctness, maintainability, and shared knowledge.
 
@@ -1534,11 +1352,7 @@ cards:
   - solution-evaluation
 - uid: C25C6B4C-800C-4000-8329-D856F175DBD2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to pair programming in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach pair programming?\n\n{{CHOICE}}"
   answer: >-
     Let two developers collaborate on one change to increase feedback and knowledge sharing.
 
@@ -1564,7 +1378,7 @@ cards:
   - drop-down
 - uid: 0C672EFB-DCB2-49AC-B185-681A3421386C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to pair programming in professional Scrum practice?
+  question: "Which practice best supports pair programming in Professional Scrum?"
   answer: >-
     Let two developers collaborate on one change to increase feedback and knowledge sharing.
 
@@ -1577,11 +1391,7 @@ cards:
   - open-question
 - uid: 5EE74E42-435C-411D-98B7-A50A83BA7996
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to pair programming in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for pair programming?\n\n{{CHOICE}}"
   answer: >-
     Let two developers collaborate on one change to increase feedback and knowledge sharing.
 
@@ -1608,7 +1418,7 @@ cards:
   - single-choice
 - uid: 47C302A2-8335-4FC3-B12A-722D491D23B2
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: trunk-based development, pair programming, branching strategy."
   answer: >-
     Correct statements:
 
@@ -1645,15 +1455,7 @@ cards:
   - multiple-choice
 - uid: 2F7A44FE-1C02-401E-9B4C-C2BE50AC9D0E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to pair programming in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S1}}
-
-    - What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Minimize divergence and integration delay in source-control workflows. {{S2}}
-
-    - What is the recommended approach to design for testability in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- What is the recommended approach to pair programming in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S1}}\n- What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Minimize divergence and integration delay in source-control workflows. {{S2}}\n- What is the recommended approach to design for testability in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1702,15 +1504,7 @@ cards:
   - yes-no
 - uid: 23BD4C55-F8EC-43F8-AB40-450F702519C8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to refactoring in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to end-to-end testing in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to integration testing in professional Scrum practice? {{M3}}
+  question: "Assign the matching answer to each question.\n\n- What is the recommended approach to refactoring in professional Scrum practice? {{M1}}\n- What is the recommended approach to end-to-end testing in professional Scrum practice? {{M2}}\n- What is the recommended approach to integration testing in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to refactoring in professional Scrum practice? Answer: Improve internal code structure while preserving external behavior.
 
@@ -1766,14 +1560,7 @@ cards:
   - matching
 - uid: DB3A0517-A3DC-453C-BA7E-4221AEA3363E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to refactoring in professional Scrum practice?
-
-
-    **Proposed answer:** Collect actionable production signals that connect behavior with user outcomes.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to refactoring in professional Scrum practice?\n\n**Response under review:** Collect actionable production signals that connect behavior with user outcomes.\n\nWould this response be accepted as accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Improve internal code structure while preserving external behavior.
 
@@ -1796,11 +1583,7 @@ cards:
   - solution-evaluation
 - uid: 1A4875CF-89C0-4C8A-8BF0-1A3B9C9CC322
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to refactoring in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should refactoring be handled?\n\n{{CHOICE}}"
   answer: >-
     Improve internal code structure while preserving external behavior.
 
@@ -1826,7 +1609,7 @@ cards:
   - drop-down
 - uid: CC26F9B4-076E-42CA-86F9-DEE1CE194A1A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to refactoring in professional Scrum practice?
+  question: "How should a Scrum practitioner approach refactoring?"
   answer: >-
     Improve internal code structure while preserving external behavior.
 
@@ -1839,11 +1622,7 @@ cards:
   - open-question
 - uid: D5447916-9CA7-41D2-AD1B-C535C831C6D2
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to refactoring in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports refactoring in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Improve internal code structure while preserving external behavior.
 
@@ -1870,7 +1649,7 @@ cards:
   - single-choice
 - uid: A29073D8-AE41-40BA-8063-A3314CE83482
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: continuous security, branching strategy, technical debt visibility."
   answer: >-
     Correct statements:
 
@@ -1907,15 +1686,7 @@ cards:
   - multiple-choice
 - uid: 4989C4D8-26D7-4099-A192-197D190206F9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to branching strategy in professional Scrum practice? Answer: Minimize divergence and integration delay in source-control workflows. {{S1}}
-
-    - What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Use fast isolated tests to protect behavior during development. {{S2}}
-
-    - What is the recommended approach to design for testability in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- What is the recommended approach to branching strategy in professional Scrum practice? Answer: Minimize divergence and integration delay in source-control workflows. {{S1}}\n- What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Use fast isolated tests to protect behavior during development. {{S2}}\n- What is the recommended approach to design for testability in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1964,15 +1735,7 @@ cards:
   - yes-no
 - uid: 3C09AF91-CD04-4106-8F95-78CDC5FB67A9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to static analysis in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to technical debt visibility in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to continuous security in professional Scrum practice? {{M3}}
+  question: "For each prompt, select its corresponding answer.\n\n- What is the recommended approach to static analysis in professional Scrum practice? {{M1}}\n- What is the recommended approach to technical debt visibility in professional Scrum practice? {{M2}}\n- What is the recommended approach to continuous security in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to static analysis in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues.
 
@@ -2028,14 +1791,7 @@ cards:
   - matching
 - uid: D26F6519-A9BD-4F33-87D5-BC61B0148D3D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to technical debt visibility in professional Scrum practice?
-
-
-    **Proposed answer:** Make debt impacts and remediation work transparent in product decisions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question to assess:** What is the recommended approach to technical debt visibility in professional Scrum practice?\n\n**Suggested answer:** Make debt impacts and remediation work transparent in product decisions.\n\nIs the suggested answer correct for the question? {{SOLUTION}}"
   answer: >-
     Yes. Make debt impacts and remediation work transparent in product decisions.
 
@@ -2058,11 +1814,7 @@ cards:
   - solution-evaluation
 - uid: 45BB8FA4-6B16-47A6-973F-EA23F699E207
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to technical debt visibility in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for technical debt visibility?\n\n{{CHOICE}}"
   answer: >-
     Make debt impacts and remediation work transparent in product decisions.
 
@@ -2088,7 +1840,7 @@ cards:
   - drop-down
 - uid: 05158CCE-82E6-474D-97FD-6B81343EBF5A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to design for testability in professional Scrum practice?
+  question: "In a Professional Scrum setting, how should design for testability be handled?"
   answer: >-
     Separate concerns and manage dependencies so behavior can be verified reliably.
 
@@ -2101,11 +1853,7 @@ cards:
   - open-question
 - uid: C2891933-F0D3-42FB-B818-6F95747B715E
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to design for testability in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach design for testability?\n\n{{CHOICE}}"
   answer: >-
     Separate concerns and manage dependencies so behavior can be verified reliably.
 
@@ -2132,7 +1880,7 @@ cards:
   - single-choice
 - uid: F1D449D8-FC22-4AA1-85FD-D88BA93C3F30
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: design for testability, architecture evolution, collective ownership."
   answer: >-
     Correct statements:
 
@@ -2169,15 +1917,7 @@ cards:
   - multiple-choice
 - uid: 24D0032F-852B-49A8-B91C-A1FEE43F59B4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to design for testability in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S1}}
-
-    - What is the recommended approach to pair programming in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S2}}
-
-    - What is the recommended approach to continuous security in professional Scrum practice? Answer: Integrate threat awareness and automated security checks into delivery. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- What is the recommended approach to design for testability in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S1}}\n- What is the recommended approach to pair programming in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S2}}\n- What is the recommended approach to continuous security in professional Scrum practice? Answer: Integrate threat awareness and automated security checks into delivery. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2226,15 +1966,7 @@ cards:
   - yes-no
 - uid: 8AF825F7-9DC1-4BEC-8D09-0332D807B7C8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to design for testability in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to logging privacy in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to infrastructure as code in professional Scrum practice? {{M3}}
+  question: "Match each prompt with its appropriate response.\n\n- What is the recommended approach to design for testability in professional Scrum practice? {{M1}}\n- What is the recommended approach to logging privacy in professional Scrum practice? {{M2}}\n- What is the recommended approach to infrastructure as code in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to design for testability in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably.
 
@@ -2290,14 +2022,7 @@ cards:
   - matching
 - uid: 538B294E-AFF4-4A3E-8F99-10D3A90AFADF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to integration testing in professional Scrum practice?
-
-
-    **Proposed answer:** Verify interaction between components and services after isolated tests pass.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to integration testing in professional Scrum practice?\n\n**Candidate response:** Verify interaction between components and services after isolated tests pass.\n\nDoes this response accurately answer the prompt? {{SOLUTION}}"
   answer: >-
     Yes. Verify interaction between components and services after isolated tests pass.
 
@@ -2320,11 +2045,7 @@ cards:
   - solution-evaluation
 - uid: 63D312B0-8F58-4782-B745-21C0306E43E9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to integration testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports integration testing in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Verify interaction between components and services after isolated tests pass.
 
@@ -2350,7 +2071,7 @@ cards:
   - drop-down
 - uid: F99B00F4-1909-4EC9-96AE-ED6131AEBC7C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to integration testing in professional Scrum practice?
+  question: "What approach does Professional Scrum recommend for integration testing?"
   answer: >-
     Verify interaction between components and services after isolated tests pass.
 
@@ -2363,11 +2084,7 @@ cards:
   - open-question
 - uid: B984A3F7-0A2F-43DD-AD7B-11570430CE58
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to integration testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should integration testing be handled?\n\n{{CHOICE}}"
   answer: >-
     Verify interaction between components and services after isolated tests pass.
 
@@ -2394,7 +2111,7 @@ cards:
   - single-choice
 - uid: F752A712-DF9E-4305-AF6D-71B6BCDEAED6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: integration testing, architecture evolution, code review."
   answer: >-
     Correct statements:
 
@@ -2431,15 +2148,7 @@ cards:
   - multiple-choice
 - uid: 35FBE903-D21E-4297-889A-D3069F53183C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to feature toggles in professional Scrum practice? Answer: Separate deployment from feature exposure when safely managed. {{S1}}
-
-    - What is the recommended approach to collective ownership in professional Scrum practice? Answer: Enable Developers to improve any relevant part of the product codebase. {{S2}}
-
-    - What is the recommended approach to end-to-end testing in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- What is the recommended approach to feature toggles in professional Scrum practice? Answer: Separate deployment from feature exposure when safely managed. {{S1}}\n- What is the recommended approach to collective ownership in professional Scrum practice? Answer: Enable Developers to improve any relevant part of the product codebase. {{S2}}\n- What is the recommended approach to end-to-end testing in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2488,15 +2197,7 @@ cards:
   - yes-no
 - uid: 17663728-EFEA-4542-8F6E-966FEF901710
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to api contract testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to test-driven development in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to end-to-end testing in professional Scrum practice? {{M3}}
+  question: "Pair every question with the response that answers it.\n\n- What is the recommended approach to api contract testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to test-driven development in professional Scrum practice? {{M2}}\n- What is the recommended approach to end-to-end testing in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to api contract testing in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components.
 
@@ -2552,14 +2253,7 @@ cards:
   - matching
 - uid: 2F9A1B21-9229-4580-B529-58F5DD3B33A8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to end-to-end testing in professional Scrum practice?
-
-
-    **Proposed answer:** Deliver end-to-end customer behavior in small increments.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What is the recommended approach to end-to-end testing in professional Scrum practice?\n\n**Candidate answer:** Deliver end-to-end customer behavior in small increments.\n\nDoes the candidate answer address the question correctly? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Use a small reliable set of workflow checks across the integrated product.
 
@@ -2582,11 +2276,7 @@ cards:
   - solution-evaluation
 - uid: 25125E43-181E-4C7C-99C7-086772C585AB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to end-to-end testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach end-to-end testing?\n\n{{CHOICE}}"
   answer: >-
     Use a small reliable set of workflow checks across the integrated product.
 
@@ -2612,7 +2302,7 @@ cards:
   - drop-down
 - uid: 3D1DCE6B-920E-4CD2-99C0-1A9B8A4E8930
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to end-to-end testing in professional Scrum practice?
+  question: "Which practice best supports end-to-end testing in Professional Scrum?"
   answer: >-
     Use a small reliable set of workflow checks across the integrated product.
 
@@ -2625,11 +2315,7 @@ cards:
   - open-question
 - uid: 716D7446-625A-4D9A-A4BA-7A4DC0BB2E62
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to exploratory testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for exploratory testing?\n\n{{CHOICE}}"
   answer: >-
     Learn about the product through simultaneous test design and execution.
 
@@ -2656,7 +2342,7 @@ cards:
   - single-choice
 - uid: F140DCDD-A899-41D3-A0F1-A34BCA55E935
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: small vertical slices, exploratory testing, rollback strategy."
   answer: >-
     Correct statements:
 
@@ -2693,15 +2379,7 @@ cards:
   - multiple-choice
 - uid: 183A962A-EF65-4953-80FF-DBEFEEDDDF9F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Learn about the product through simultaneous test design and execution. {{S1}}
-
-    - What is the recommended approach to rollback strategy in professional Scrum practice? Answer: Use complexity and defect trends as conversation starters rather than individual scores. {{S2}}
-
-    - What is the recommended approach to deployment versus release in professional Scrum practice? Answer: Distinguish putting code in production from enabling it for users. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Learn about the product through simultaneous test design and execution. {{S1}}\n- What is the recommended approach to rollback strategy in professional Scrum practice? Answer: Use complexity and defect trends as conversation starters rather than individual scores. {{S2}}\n- What is the recommended approach to deployment versus release in professional Scrum practice? Answer: Distinguish putting code in production from enabling it for users. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2750,15 +2428,7 @@ cards:
   - yes-no
 - uid: 6DB6B5F7-89BF-486D-8014-C2F979C79BB6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to exploratory testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to pair programming in professional Scrum practice? {{M3}}
+  question: "Choose the answer that correctly completes each question.\n\n- What is the recommended approach to exploratory testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M2}}\n- What is the recommended approach to pair programming in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Learn about the product through simultaneous test design and execution.
 
@@ -2814,14 +2484,7 @@ cards:
   - matching
 - uid: 1B649BBC-A5A9-47AD-8A51-09CCC796D4E4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to exploratory testing in professional Scrum practice?
-
-
-    **Proposed answer:** Learn about the product through simultaneous test design and execution.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to exploratory testing in professional Scrum practice?\n\n**Response under review:** Learn about the product through simultaneous test design and execution.\n\nWould this response be accepted as accurate? {{SOLUTION}}"
   answer: >-
     Yes. Learn about the product through simultaneous test design and execution.
 
@@ -2844,11 +2507,7 @@ cards:
   - solution-evaluation
 - uid: D2622A43-58BE-4E13-9E9E-54D5FD5E5DD9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to test pyramid in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should test pyramid be handled?\n\n{{CHOICE}}"
   answer: >-
     Favor numerous fast narrow tests with fewer expensive end-to-end checks.
 
@@ -2874,7 +2533,7 @@ cards:
   - drop-down
 - uid: 19A1B841-B6C6-425E-9B3F-3E43CAC006CA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to test pyramid in professional Scrum practice?
+  question: "How should a Scrum practitioner approach test pyramid?"
   answer: >-
     Favor numerous fast narrow tests with fewer expensive end-to-end checks.
 
@@ -2887,11 +2546,7 @@ cards:
   - open-question
 - uid: E43FF544-59B6-429A-9BAC-4E5B32D9DC35
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to test pyramid in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports test pyramid in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Favor numerous fast narrow tests with fewer expensive end-to-end checks.
 
@@ -2918,7 +2573,7 @@ cards:
   - single-choice
 - uid: 921C399A-07D4-40DF-819B-4A0AE089F85D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: api contract testing, test pyramid, rollback strategy."
   answer: >-
     Correct statements:
 
@@ -2955,15 +2610,7 @@ cards:
   - multiple-choice
 - uid: D09F5AE6-962E-45BD-B1BC-C02DA3CF254F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to continuous deployment in professional Scrum practice? Answer: Automatically deploy each qualified change to production when the strategy permits. {{S1}}
-
-    - What is the recommended approach to collective ownership in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S2}}
-
-    - What is the recommended approach to test pyramid in professional Scrum practice? Answer: Favor numerous fast narrow tests with fewer expensive end-to-end checks. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- What is the recommended approach to continuous deployment in professional Scrum practice? Answer: Automatically deploy each qualified change to production when the strategy permits. {{S1}}\n- What is the recommended approach to collective ownership in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S2}}\n- What is the recommended approach to test pyramid in professional Scrum practice? Answer: Favor numerous fast narrow tests with fewer expensive end-to-end checks. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3012,15 +2659,7 @@ cards:
   - yes-no
 - uid: 58B174D8-ACDB-4597-8DEE-9AC9C95AED52
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to continuous delivery in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to collective ownership in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to integration testing in professional Scrum practice? {{M3}}
+  question: "Assign the matching answer to each question.\n\n- What is the recommended approach to continuous delivery in professional Scrum practice? {{M1}}\n- What is the recommended approach to collective ownership in professional Scrum practice? {{M2}}\n- What is the recommended approach to integration testing in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices.
 
@@ -3076,14 +2715,7 @@ cards:
   - matching
 - uid: B03327B3-5AE7-40EF-9F2E-23CF5D9AD890
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to collective ownership in professional Scrum practice?
-
-
-    **Proposed answer:** Enable Developers to improve any relevant part of the product codebase.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question to assess:** What is the recommended approach to collective ownership in professional Scrum practice?\n\n**Suggested answer:** Enable Developers to improve any relevant part of the product codebase.\n\nIs the suggested answer correct for the question? {{SOLUTION}}"
   answer: >-
     Yes. Enable Developers to improve any relevant part of the product codebase.
 
@@ -3106,11 +2738,7 @@ cards:
   - solution-evaluation
 - uid: 7474AEF0-156C-4E99-A3C7-79A3E4039912
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to collective ownership in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for collective ownership?\n\n{{CHOICE}}"
   answer: >-
     Enable Developers to improve any relevant part of the product codebase.
 
@@ -3136,7 +2764,7 @@ cards:
   - drop-down
 - uid: 2A2B6B5A-5E62-401C-B29D-16B9808C1D61
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to collective ownership in professional Scrum practice?
+  question: "In a Professional Scrum setting, how should collective ownership be handled?"
   answer: >-
     Enable Developers to improve any relevant part of the product codebase.
 
@@ -3149,11 +2777,7 @@ cards:
   - open-question
 - uid: 0EB7C9FD-F88C-4EB7-A2A7-1CBE682E5972
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to collective ownership in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach collective ownership?\n\n{{CHOICE}}"
   answer: >-
     Enable Developers to improve any relevant part of the product codebase.
 
@@ -3180,7 +2804,7 @@ cards:
   - single-choice
 - uid: 2B9C1AAB-57EF-4561-A376-A29CDF1A1A5B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: mutation testing, integration testing, cross-functional development."
   answer: >-
     Correct statements:
 
@@ -3217,15 +2841,7 @@ cards:
   - multiple-choice
 - uid: 110D86CB-1F60-4E56-9F4F-CC8DC21B0E75
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to cross-functional development in professional Scrum practice? Answer: Deliver end-to-end customer behavior in small increments. {{S1}}
-
-    - What is the recommended approach to dependency management in professional Scrum practice? Answer: Deliver end-to-end customer behavior in small increments. {{S2}}
-
-    - What is the recommended approach to refactoring in professional Scrum practice? Answer: Improve internal code structure while preserving external behavior. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- What is the recommended approach to cross-functional development in professional Scrum practice? Answer: Deliver end-to-end customer behavior in small increments. {{S1}}\n- What is the recommended approach to dependency management in professional Scrum practice? Answer: Deliver end-to-end customer behavior in small increments. {{S2}}\n- What is the recommended approach to refactoring in professional Scrum practice? Answer: Improve internal code structure while preserving external behavior. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3274,15 +2890,7 @@ cards:
   - yes-no
 - uid: 16C858CC-A33A-4680-9701-F1F47A11628D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to integration testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to cross-functional development in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to static analysis in professional Scrum practice? {{M3}}
+  question: "For each prompt, select its corresponding answer.\n\n- What is the recommended approach to integration testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to cross-functional development in professional Scrum practice? {{M2}}\n- What is the recommended approach to static analysis in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to integration testing in professional Scrum practice? Answer: Verify interaction between components and services after isolated tests pass.
 
@@ -3338,14 +2946,7 @@ cards:
   - matching
 - uid: A663D4C8-118E-4AC0-9912-0C57FB5DD48D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to cross-functional development in professional Scrum practice?
-
-
-    **Proposed answer:** Collaborate across coding, testing, design, operations, and security skills.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to cross-functional development in professional Scrum practice?\n\n**Candidate response:** Collaborate across coding, testing, design, operations, and security skills.\n\nDoes this response accurately answer the prompt? {{SOLUTION}}"
   answer: >-
     Yes. Collaborate across coding, testing, design, operations, and security skills.
 
@@ -3368,11 +2969,7 @@ cards:
   - solution-evaluation
 - uid: 46F799E6-BDC5-49EC-9A73-DEBF8177BCDA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to cross-functional development in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports cross-functional development in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Collaborate across coding, testing, design, operations, and security skills.
 
@@ -3398,7 +2995,7 @@ cards:
   - drop-down
 - uid: 9525B34C-DCB5-4D68-8C0E-9CFACC066033
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to small vertical slices in professional Scrum practice?
+  question: "What approach does Professional Scrum recommend for small vertical slices?"
   answer: >-
     Deliver end-to-end customer behavior in small increments.
 
@@ -3411,11 +3008,7 @@ cards:
   - open-question
 - uid: 93DEB41C-B8ED-48F8-A61C-7C102645B096
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to small vertical slices in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should small vertical slices be handled?\n\n{{CHOICE}}"
   answer: >-
     Deliver end-to-end customer behavior in small increments.
 
@@ -3442,7 +3035,7 @@ cards:
   - single-choice
 - uid: 868F69BD-0019-4400-9FC4-99108D1EBCB8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: small vertical slices, cross-functional development, exploratory testing."
   answer: >-
     Correct statements:
 
@@ -3479,15 +3072,7 @@ cards:
   - multiple-choice
 - uid: B0D57890-1B2B-4EF2-901E-2C91D7FFD73B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to small vertical slices in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S1}}
-
-    - What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S2}}
-
-    - What is the recommended approach to architecture evolution in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- What is the recommended approach to small vertical slices in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S1}}\n- What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S2}}\n- What is the recommended approach to architecture evolution in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3536,15 +3121,7 @@ cards:
   - yes-no
 - uid: D1B48B7B-458A-4AC8-AC70-7C15D2625EBD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to small vertical slices in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to continuous integration in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to continuous delivery in professional Scrum practice? {{M3}}
+  question: "Match each prompt with its appropriate response.\n\n- What is the recommended approach to small vertical slices in professional Scrum practice? {{M1}}\n- What is the recommended approach to continuous integration in professional Scrum practice? {{M2}}\n- What is the recommended approach to continuous delivery in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to small vertical slices in professional Scrum practice? Answer: Deliver end-to-end customer behavior in small increments.
 
@@ -3600,14 +3177,7 @@ cards:
   - matching
 - uid: 8D3A41F9-2BCB-4FFC-842A-9FC4FA63265F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to feature toggles in professional Scrum practice?
-
-
-    **Proposed answer:** Distinguish putting code in production from enabling it for users.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What is the recommended approach to feature toggles in professional Scrum practice?\n\n**Candidate answer:** Distinguish putting code in production from enabling it for users.\n\nDoes the candidate answer address the question correctly? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Separate deployment from feature exposure when safely managed.
 
@@ -3630,11 +3200,7 @@ cards:
   - solution-evaluation
 - uid: 453E5CE5-97D8-4B63-944B-8AF92AE914A9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to feature toggles in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach feature toggles?\n\n{{CHOICE}}"
   answer: >-
     Separate deployment from feature exposure when safely managed.
 
@@ -3660,7 +3226,7 @@ cards:
   - drop-down
 - uid: FE96BCDD-0D51-4E88-B9AD-03B5CC6240AB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to feature toggles in professional Scrum practice?
+  question: "Which practice best supports feature toggles in Professional Scrum?"
   answer: >-
     Separate deployment from feature exposure when safely managed.
 
@@ -3673,11 +3239,7 @@ cards:
   - open-question
 - uid: F3617EB8-DDAA-47E7-B849-5B740CA46FD8
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to feature toggles in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for feature toggles?\n\n{{CHOICE}}"
   answer: >-
     Separate deployment from feature exposure when safely managed.
 
@@ -3704,7 +3266,7 @@ cards:
   - single-choice
 - uid: 7634EFDA-9B31-4AE7-9F48-A6CD0826F33A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: rollback strategy, feature toggles, automated unit tests."
   answer: >-
     Correct statements:
 
@@ -3741,15 +3303,7 @@ cards:
   - multiple-choice
 - uid: AECB350A-2677-4143-B649-7222BB03002F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to continuous security in professional Scrum practice? Answer: Integrate threat awareness and automated security checks into delivery. {{S1}}
-
-    - What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Distinguish putting code in production from enabling it for users. {{S2}}
-
-    - What is the recommended approach to code review in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- What is the recommended approach to continuous security in professional Scrum practice? Answer: Integrate threat awareness and automated security checks into delivery. {{S1}}\n- What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Distinguish putting code in production from enabling it for users. {{S2}}\n- What is the recommended approach to code review in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3798,15 +3352,7 @@ cards:
   - yes-no
 - uid: 586F9F6E-D2A4-4F7E-9337-8C14C85E8840
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to infrastructure as code in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to refactoring in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to continuous security in professional Scrum practice? {{M3}}
+  question: "Pair every question with the response that answers it.\n\n- What is the recommended approach to infrastructure as code in professional Scrum practice? {{M1}}\n- What is the recommended approach to refactoring in professional Scrum practice? {{M2}}\n- What is the recommended approach to continuous security in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to infrastructure as code in professional Scrum practice? Answer: Define infrastructure through versioned reproducible configuration.
 
@@ -3862,14 +3408,7 @@ cards:
   - matching
 - uid: 17B5D9A3-8758-454F-8D06-101CD1D2F830
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to continuous security in professional Scrum practice?
-
-
-    **Proposed answer:** Automate repeatable build, quality, and security checks where appropriate.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to continuous security in professional Scrum practice?\n\n**Response under review:** Automate repeatable build, quality, and security checks where appropriate.\n\nWould this response be accepted as accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Integrate threat awareness and automated security checks into delivery.
 
@@ -3892,11 +3431,7 @@ cards:
   - solution-evaluation
 - uid: 26AAF925-3E9F-486D-834F-D03AB3ED00F7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to continuous security in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should continuous security be handled?\n\n{{CHOICE}}"
   answer: >-
     Integrate threat awareness and automated security checks into delivery.
 
@@ -3922,7 +3457,7 @@ cards:
   - drop-down
 - uid: 95931BA9-3700-4324-8247-9BF3EBF27F6F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to continuous security in professional Scrum practice?
+  question: "How should a Scrum practitioner approach continuous security?"
   answer: >-
     Integrate threat awareness and automated security checks into delivery.
 
@@ -3935,11 +3470,7 @@ cards:
   - open-question
 - uid: 1302E794-5575-4720-A1D2-A71F00ADDE68
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to dependency management in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports dependency management in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Pin and update dependencies deliberately while checking vulnerabilities.
 
@@ -3966,7 +3497,7 @@ cards:
   - single-choice
 - uid: 317F81C7-3F5B-4C26-856E-A5A9FFC7D21F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: dependency management, continuous deployment, code quality metrics."
   answer: >-
     Correct statements:
 
@@ -4003,15 +3534,7 @@ cards:
   - multiple-choice
 - uid: A39F63D2-370C-492C-BD85-88DB48678ABE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to collective ownership in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues. {{S1}}
-
-    - What is the recommended approach to mutation testing in professional Scrum practice? Answer: Use controlled code mutations to evaluate whether tests detect meaningful faults. {{S2}}
-
-    - What is the recommended approach to dependency management in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- What is the recommended approach to collective ownership in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues. {{S1}}\n- What is the recommended approach to mutation testing in professional Scrum practice? Answer: Use controlled code mutations to evaluate whether tests detect meaningful faults. {{S2}}\n- What is the recommended approach to dependency management in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4060,15 +3583,7 @@ cards:
   - yes-no
 - uid: 6903A8D4-F565-4629-A55C-D5D3FD6DDF74
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to dependency management in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to architecture evolution in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to definition of done automation in professional Scrum practice? {{M3}}
+  question: "Choose the answer that correctly completes each question.\n\n- What is the recommended approach to dependency management in professional Scrum practice? {{M1}}\n- What is the recommended approach to architecture evolution in professional Scrum practice? {{M2}}\n- What is the recommended approach to definition of done automation in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to dependency management in professional Scrum practice? Answer: Pin and update dependencies deliberately while checking vulnerabilities.
 
@@ -4124,14 +3639,7 @@ cards:
   - matching
 - uid: 630831DC-12B5-4ADF-91C4-12988CEEA076
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to dependency management in professional Scrum practice?
-
-
-    **Proposed answer:** Pin and update dependencies deliberately while checking vulnerabilities.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question to assess:** What is the recommended approach to dependency management in professional Scrum practice?\n\n**Suggested answer:** Pin and update dependencies deliberately while checking vulnerabilities.\n\nIs the suggested answer correct for the question? {{SOLUTION}}"
   answer: >-
     Yes. Pin and update dependencies deliberately while checking vulnerabilities.
 
@@ -4154,11 +3662,7 @@ cards:
   - solution-evaluation
 - uid: D734F9F8-5ECA-4C3A-B972-C9B5C62E156E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to infrastructure as code in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for infrastructure as code?\n\n{{CHOICE}}"
   answer: >-
     Define infrastructure through versioned reproducible configuration.
 
@@ -4184,7 +3688,7 @@ cards:
   - drop-down
 - uid: 00A539E8-2363-482B-9C49-AD002850B17F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to infrastructure as code in professional Scrum practice?
+  question: "In a Professional Scrum setting, how should infrastructure as code be handled?"
   answer: >-
     Define infrastructure through versioned reproducible configuration.
 
@@ -4197,11 +3701,7 @@ cards:
   - open-question
 - uid: 610282E2-BD9C-4959-BE83-F15CEC928150
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to infrastructure as code in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach infrastructure as code?\n\n{{CHOICE}}"
   answer: >-
     Define infrastructure through versioned reproducible configuration.
 
@@ -4228,7 +3728,7 @@ cards:
   - single-choice
 - uid: 27D55470-D777-4037-AE39-F00B530246F9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: infrastructure as code, logging privacy, database migration safety."
   answer: >-
     Correct statements:
 
@@ -4265,15 +3765,7 @@ cards:
   - multiple-choice
 - uid: FBCE6241-7659-4CF5-A1CE-E3480EF66109
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to rollback strategy in professional Scrum practice? Answer: Plan ways to limit harm when deployed changes fail. {{S1}}
-
-    - What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S2}}
-
-    - What is the recommended approach to infrastructure as code in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- What is the recommended approach to rollback strategy in professional Scrum practice? Answer: Plan ways to limit harm when deployed changes fail. {{S1}}\n- What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S2}}\n- What is the recommended approach to infrastructure as code in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4322,15 +3814,7 @@ cards:
   - yes-no
 - uid: BBF522A0-FF4A-4CEC-8AB6-A7C8C7337702
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to monitoring in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to mutation testing in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to continuous integration in professional Scrum practice? {{M3}}
+  question: "Assign the matching answer to each question.\n\n- What is the recommended approach to monitoring in professional Scrum practice? {{M1}}\n- What is the recommended approach to mutation testing in professional Scrum practice? {{M2}}\n- What is the recommended approach to continuous integration in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to monitoring in professional Scrum practice? Answer: Collect actionable production signals that connect behavior with user outcomes.
 
@@ -4386,14 +3870,7 @@ cards:
   - matching
 - uid: 6F16A3A2-6A76-45E8-9DBB-ADC1177A2962
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to monitoring in professional Scrum practice?
-
-
-    **Proposed answer:** Collect actionable production signals that connect behavior with user outcomes.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to monitoring in professional Scrum practice?\n\n**Candidate response:** Collect actionable production signals that connect behavior with user outcomes.\n\nDoes this response accurately answer the prompt? {{SOLUTION}}"
   answer: >-
     Yes. Collect actionable production signals that connect behavior with user outcomes.
 
@@ -4416,11 +3893,7 @@ cards:
   - solution-evaluation
 - uid: 43E71B49-2891-4D2C-85B6-961A47F56409
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to monitoring in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports monitoring in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Collect actionable production signals that connect behavior with user outcomes.
 
@@ -4446,7 +3919,7 @@ cards:
   - drop-down
 - uid: F5BF1B3D-1438-4972-9E2C-253270343EE1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to monitoring in professional Scrum practice?
+  question: "What approach does Professional Scrum recommend for monitoring?"
   answer: >-
     Collect actionable production signals that connect behavior with user outcomes.
 
@@ -4459,11 +3932,7 @@ cards:
   - open-question
 - uid: AFE50FCC-E69A-4F26-B03A-77AC50E49DC9
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to monitoring in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should monitoring be handled?\n\n{{CHOICE}}"
   answer: >-
     Collect actionable production signals that connect behavior with user outcomes.
 
@@ -4490,7 +3959,7 @@ cards:
   - single-choice
 - uid: 94BF8656-FA85-48CF-BE02-5F252DEEA35F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: logging privacy, deployment versus release, api contract testing."
   answer: >-
     Correct statements:
 
@@ -4527,15 +3996,7 @@ cards:
   - multiple-choice
 - uid: 060E5E60-F079-43BD-B961-D42E3D646134
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to monitoring in professional Scrum practice? Answer: Collect actionable production signals that connect behavior with user outcomes. {{S1}}
-
-    - What is the recommended approach to logging privacy in professional Scrum practice? Answer: Favor numerous fast narrow tests with fewer expensive end-to-end checks. {{S2}}
-
-    - What is the recommended approach to code quality metrics in professional Scrum practice? Answer: Use complexity and defect trends as conversation starters rather than individual scores. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- What is the recommended approach to monitoring in professional Scrum practice? Answer: Collect actionable production signals that connect behavior with user outcomes. {{S1}}\n- What is the recommended approach to logging privacy in professional Scrum practice? Answer: Favor numerous fast narrow tests with fewer expensive end-to-end checks. {{S2}}\n- What is the recommended approach to code quality metrics in professional Scrum practice? Answer: Use complexity and defect trends as conversation starters rather than individual scores. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4584,15 +4045,7 @@ cards:
   - yes-no
 - uid: 45FA7CEA-1E85-4FB9-B727-74B7A5060E7D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to logging privacy in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to dependency management in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M3}}
+  question: "For each prompt, select its corresponding answer.\n\n- What is the recommended approach to logging privacy in professional Scrum practice? {{M1}}\n- What is the recommended approach to dependency management in professional Scrum practice? {{M2}}\n- What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to logging privacy in professional Scrum practice? Answer: Capture useful diagnostics without exposing secrets or personal data.
 
@@ -4648,14 +4101,7 @@ cards:
   - matching
 - uid: 0C3146AD-ED42-40BF-9F50-8E65A2D5E8F9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to logging privacy in professional Scrum practice?
-
-
-    **Proposed answer:** Capture useful diagnostics without exposing secrets or personal data.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What is the recommended approach to logging privacy in professional Scrum practice?\n\n**Candidate answer:** Capture useful diagnostics without exposing secrets or personal data.\n\nDoes the candidate answer address the question correctly? {{SOLUTION}}"
   answer: >-
     Yes. Capture useful diagnostics without exposing secrets or personal data.
 
@@ -4678,11 +4124,7 @@ cards:
   - solution-evaluation
 - uid: 6025D5E4-41FD-4C80-A2E7-CFABBBEC1D2C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to logging privacy in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach logging privacy?\n\n{{CHOICE}}"
   answer: >-
     Capture useful diagnostics without exposing secrets or personal data.
 
@@ -4708,7 +4150,7 @@ cards:
   - drop-down
 - uid: D50B2C50-24C6-41FD-AABC-4EB17367EB6B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to static analysis in professional Scrum practice?
+  question: "Which practice best supports static analysis in Professional Scrum?"
   answer: >-
     Use automated examination of code without running it to detect potential issues.
 
@@ -4721,11 +4163,7 @@ cards:
   - open-question
 - uid: 4A836454-38E3-4CA6-B412-C3668B4D288D
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to static analysis in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for static analysis?\n\n{{CHOICE}}"
   answer: >-
     Use automated examination of code without running it to detect potential issues.
 
@@ -4752,7 +4190,7 @@ cards:
   - single-choice
 - uid: 864EC6E7-66EB-4542-9892-CBE90BC2BA18
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: static analysis, performance testing, collective ownership."
   answer: >-
     Correct statements:
 
@@ -4789,15 +4227,7 @@ cards:
   - multiple-choice
 - uid: B7FDB4CF-A099-4274-A1D2-698D39CF7538
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to definition of done shared quality in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S1}}
-
-    - What is the recommended approach to monitoring in professional Scrum practice? Answer: Collect actionable production signals that connect behavior with user outcomes. {{S2}}
-
-    - What is the recommended approach to static analysis in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- What is the recommended approach to definition of done shared quality in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S1}}\n- What is the recommended approach to monitoring in professional Scrum practice? Answer: Collect actionable production signals that connect behavior with user outcomes. {{S2}}\n- What is the recommended approach to static analysis in professional Scrum practice? Answer: Separate concerns and manage dependencies so behavior can be verified reliably. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4846,15 +4276,7 @@ cards:
   - yes-no
 - uid: 1E306851-45D1-493E-9645-1278E7ADEEED
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to static analysis in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to api contract testing in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to small vertical slices in professional Scrum practice? {{M3}}
+  question: "Match each prompt with its appropriate response.\n\n- What is the recommended approach to static analysis in professional Scrum practice? {{M1}}\n- What is the recommended approach to api contract testing in professional Scrum practice? {{M2}}\n- What is the recommended approach to small vertical slices in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to static analysis in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues.
 
@@ -4910,14 +4332,7 @@ cards:
   - matching
 - uid: 8C6C6C51-3158-4152-B9BB-482C23CEEDDC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to mutation testing in professional Scrum practice?
-
-
-    **Proposed answer:** Distinguish putting code in production from enabling it for users.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to mutation testing in professional Scrum practice?\n\n**Response under review:** Distinguish putting code in production from enabling it for users.\n\nWould this response be accepted as accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Use controlled code mutations to evaluate whether tests detect meaningful faults.
 
@@ -4940,11 +4355,7 @@ cards:
   - solution-evaluation
 - uid: 5F3A32F6-18DF-4D99-B0E3-C0D8BEF641EB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to mutation testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should mutation testing be handled?\n\n{{CHOICE}}"
   answer: >-
     Use controlled code mutations to evaluate whether tests detect meaningful faults.
 
@@ -4970,7 +4381,7 @@ cards:
   - drop-down
 - uid: DA2C15D4-6F19-4B5A-A114-5998FD0BF9C0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to mutation testing in professional Scrum practice?
+  question: "How should a Scrum practitioner approach mutation testing?"
   answer: >-
     Use controlled code mutations to evaluate whether tests detect meaningful faults.
 
@@ -4983,11 +4394,7 @@ cards:
   - open-question
 - uid: 11EDB3D2-9D47-47E9-9D45-A7248255EA28
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to mutation testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports mutation testing in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Use controlled code mutations to evaluate whether tests detect meaningful faults.
 
@@ -5014,7 +4421,7 @@ cards:
   - single-choice
 - uid: 373765E8-C251-45A7-9408-6864AC4D41C7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: mutation testing, small vertical slices, build pipeline reliability."
   answer: >-
     Correct statements:
 
@@ -5051,15 +4458,7 @@ cards:
   - multiple-choice
 - uid: 1730F308-4AFF-44BB-B5B7-9413343A2301
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}
-
-    - What is the recommended approach to build pipeline reliability in professional Scrum practice? Answer: Treat flaky builds as impediments requiring investigation. {{S2}}
-
-    - What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}\n- What is the recommended approach to build pipeline reliability in professional Scrum practice? Answer: Treat flaky builds as impediments requiring investigation. {{S2}}\n- What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Make incremental architectural choices informed by actual product needs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5108,15 +4507,7 @@ cards:
   - yes-no
 - uid: 7CBFDB7E-AA98-4F81-99C6-DD2948D2B91B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to pair programming in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to continuous security in professional Scrum practice? {{M3}}
+  question: "Pair every question with the response that answers it.\n\n- What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M1}}\n- What is the recommended approach to pair programming in professional Scrum practice? {{M2}}\n- What is the recommended approach to continuous security in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to build pipeline reliability in professional Scrum practice? Answer: Treat flaky builds as impediments requiring investigation.
 
@@ -5172,14 +4563,7 @@ cards:
   - matching
 - uid: 815387C8-815A-48E7-8D01-4C635BEE79EB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to build pipeline reliability in professional Scrum practice?
-
-
-    **Proposed answer:** Pin and update dependencies deliberately while checking vulnerabilities.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question to assess:** What is the recommended approach to build pipeline reliability in professional Scrum practice?\n\n**Suggested answer:** Pin and update dependencies deliberately while checking vulnerabilities.\n\nIs the suggested answer correct for the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Treat flaky builds as impediments requiring investigation.
 
@@ -5202,11 +4586,7 @@ cards:
   - solution-evaluation
 - uid: 226CB1C1-2F11-4777-B282-DD6FDA005E38
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to build pipeline reliability in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for build pipeline reliability?\n\n{{CHOICE}}"
   answer: >-
     Treat flaky builds as impediments requiring investigation.
 
@@ -5232,7 +4612,7 @@ cards:
   - drop-down
 - uid: C16FE52F-C834-48E9-AFEA-0362E6460D9F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to build pipeline reliability in professional Scrum practice?
+  question: "In a Professional Scrum setting, how should build pipeline reliability be handled?"
   answer: >-
     Treat flaky builds as impediments requiring investigation.
 
@@ -5245,11 +4625,7 @@ cards:
   - open-question
 - uid: 25CDCB83-080C-49E1-9405-81E2E9CC783D
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to rollback strategy in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach rollback strategy?\n\n{{CHOICE}}"
   answer: >-
     Plan ways to limit harm when deployed changes fail.
 
@@ -5276,7 +4652,7 @@ cards:
   - single-choice
 - uid: 8BA1BF8B-EC0E-4D1B-9B46-EAFC78A72EF7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: rollback strategy, dependency management, build pipeline reliability."
   answer: >-
     Correct statements:
 
@@ -5313,15 +4689,7 @@ cards:
   - multiple-choice
 - uid: BD32D9D5-9B49-4379-BDE9-73AB7B22D4DA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to rollback strategy in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S1}}
-
-    - What is the recommended approach to code quality metrics in professional Scrum practice? Answer: Use complexity and defect trends as conversation starters rather than individual scores. {{S2}}
-
-    - What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Learn about the product through simultaneous test design and execution. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- What is the recommended approach to rollback strategy in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S1}}\n- What is the recommended approach to code quality metrics in professional Scrum practice? Answer: Use complexity and defect trends as conversation starters rather than individual scores. {{S2}}\n- What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Learn about the product through simultaneous test design and execution. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5370,15 +4738,7 @@ cards:
   - yes-no
 - uid: FF290B76-CA2A-4991-9589-3577FCAA0B64
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to rollback strategy in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to definition of done automation in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to automated unit tests in professional Scrum practice? {{M3}}
+  question: "Choose the answer that correctly completes each question.\n\n- What is the recommended approach to rollback strategy in professional Scrum practice? {{M1}}\n- What is the recommended approach to definition of done automation in professional Scrum practice? {{M2}}\n- What is the recommended approach to automated unit tests in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to rollback strategy in professional Scrum practice? Answer: Plan ways to limit harm when deployed changes fail.
 
@@ -5434,14 +4794,7 @@ cards:
   - matching
 - uid: 1197143C-0160-4125-95CC-8B6C2C1E2E5D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to rollback strategy in professional Scrum practice?
-
-
-    **Proposed answer:** Plan ways to limit harm when deployed changes fail.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to rollback strategy in professional Scrum practice?\n\n**Candidate response:** Plan ways to limit harm when deployed changes fail.\n\nDoes this response accurately answer the prompt? {{SOLUTION}}"
   answer: >-
     Yes. Plan ways to limit harm when deployed changes fail.
 
@@ -5464,11 +4817,7 @@ cards:
   - solution-evaluation
 - uid: 0963F94A-874E-4A7D-8A51-4F08AC086ED0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to branching strategy in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports branching strategy in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Minimize divergence and integration delay in source-control workflows.
 
@@ -5494,7 +4843,7 @@ cards:
   - drop-down
 - uid: 989E60AC-D188-4646-8A6A-56F4DA26F61D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to branching strategy in professional Scrum practice?
+  question: "What approach does Professional Scrum recommend for branching strategy?"
   answer: >-
     Minimize divergence and integration delay in source-control workflows.
 
@@ -5507,11 +4856,7 @@ cards:
   - open-question
 - uid: 8ED36AC2-B1CA-41C3-8F83-D043A95EF912
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to branching strategy in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should branching strategy be handled?\n\n{{CHOICE}}"
   answer: >-
     Minimize divergence and integration delay in source-control workflows.
 
@@ -5538,7 +4883,7 @@ cards:
   - single-choice
 - uid: 589B2C44-4FAC-411B-8888-13D4C1CA7043
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: mutation testing, branching strategy, pair programming."
   answer: >-
     Correct statements:
 
@@ -5575,15 +4920,7 @@ cards:
   - multiple-choice
 - uid: 6CC43A77-F612-4BEB-BBF5-9561B1DD4AA7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}
-
-    - What is the recommended approach to branching strategy in professional Scrum practice? Answer: Minimize divergence and integration delay in source-control workflows. {{S2}}
-
-    - What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Enable Developers to improve any relevant part of the product codebase. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}\n- What is the recommended approach to branching strategy in professional Scrum practice? Answer: Minimize divergence and integration delay in source-control workflows. {{S2}}\n- What is the recommended approach to exploratory testing in professional Scrum practice? Answer: Enable Developers to improve any relevant part of the product codebase. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5632,15 +4969,7 @@ cards:
   - yes-no
 - uid: 76B0BB18-87EC-4A22-8A21-0FB6E1AD6345
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to mutation testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to architecture evolution in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to branching strategy in professional Scrum practice? {{M3}}
+  question: "Assign the matching answer to each question.\n\n- What is the recommended approach to mutation testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to architecture evolution in professional Scrum practice? {{M2}}\n- What is the recommended approach to branching strategy in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to mutation testing in professional Scrum practice? Answer: Use controlled code mutations to evaluate whether tests detect meaningful faults.
 
@@ -5696,14 +5025,7 @@ cards:
   - matching
 - uid: 1FCF89B8-62B5-4F00-B0CB-23E0F7F413AB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to architecture evolution in professional Scrum practice?
-
-
-    **Proposed answer:** Make incremental architectural choices informed by actual product needs.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What is the recommended approach to architecture evolution in professional Scrum practice?\n\n**Candidate answer:** Make incremental architectural choices informed by actual product needs.\n\nDoes the candidate answer address the question correctly? {{SOLUTION}}"
   answer: >-
     Yes. Make incremental architectural choices informed by actual product needs.
 
@@ -5726,11 +5048,7 @@ cards:
   - solution-evaluation
 - uid: A6E24D35-8378-4C62-BE52-50981FAEA589
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to architecture evolution in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach architecture evolution?\n\n{{CHOICE}}"
   answer: >-
     Make incremental architectural choices informed by actual product needs.
 
@@ -5756,7 +5074,7 @@ cards:
   - drop-down
 - uid: 824292D9-A215-404F-861F-5859F817EA03
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to architecture evolution in professional Scrum practice?
+  question: "Which practice best supports architecture evolution in Professional Scrum?"
   answer: >-
     Make incremental architectural choices informed by actual product needs.
 
@@ -5769,11 +5087,7 @@ cards:
   - open-question
 - uid: 8C299261-4307-40BD-B3E9-6E37106C0D69
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to architecture evolution in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for architecture evolution?\n\n{{CHOICE}}"
   answer: >-
     Make incremental architectural choices informed by actual product needs.
 
@@ -5800,7 +5114,7 @@ cards:
   - single-choice
 - uid: 79A4C10D-5E76-414A-AC81-B89C87CBC709
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: api contract testing, architecture evolution, trunk-based development."
   answer: >-
     Correct statements:
 
@@ -5837,15 +5151,7 @@ cards:
   - multiple-choice
 - uid: 27C59978-2FAE-4306-911C-B147CD86C05D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Write a failing test, implement enough to pass, and refactor safely. {{S1}}
-
-    - What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S2}}
-
-    - What is the recommended approach to api contract testing in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- What is the recommended approach to definition of done automation in professional Scrum practice? Answer: Write a failing test, implement enough to pass, and refactor safely. {{S1}}\n- What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S2}}\n- What is the recommended approach to api contract testing in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5894,15 +5200,7 @@ cards:
   - yes-no
 - uid: A4241A3B-7CEE-4B57-A282-01F4BFC8D8E9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to api contract testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to small vertical slices in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to code quality metrics in professional Scrum practice? {{M3}}
+  question: "For each prompt, select its corresponding answer.\n\n- What is the recommended approach to api contract testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to small vertical slices in professional Scrum practice? {{M2}}\n- What is the recommended approach to code quality metrics in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to api contract testing in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components.
 
@@ -5958,14 +5256,7 @@ cards:
   - matching
 - uid: 9A76E31A-C007-4E2B-85C1-3DE983994F46
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to api contract testing in professional Scrum practice?
-
-
-    **Proposed answer:** Verify agreed interfaces between independently changing components.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to api contract testing in professional Scrum practice?\n\n**Response under review:** Verify agreed interfaces between independently changing components.\n\nWould this response be accepted as accurate? {{SOLUTION}}"
   answer: >-
     Yes. Verify agreed interfaces between independently changing components.
 
@@ -5988,11 +5279,7 @@ cards:
   - solution-evaluation
 - uid: C9418E15-C3A0-4BF2-BB33-4E20F68724DF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to api contract testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should api contract testing be handled?\n\n{{CHOICE}}"
   answer: >-
     Verify agreed interfaces between independently changing components.
 
@@ -6018,7 +5305,7 @@ cards:
   - drop-down
 - uid: CC997A91-CC57-4780-A8F6-2810F4A701A4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to code quality metrics in professional Scrum practice?
+  question: "How should a Scrum practitioner approach code quality metrics?"
   answer: >-
     Use complexity and defect trends as conversation starters rather than individual scores.
 
@@ -6031,11 +5318,7 @@ cards:
   - open-question
 - uid: B7F65D80-E844-4EDC-81AB-F8130251FD59
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to code quality metrics in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports code quality metrics in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Use complexity and defect trends as conversation starters rather than individual scores.
 
@@ -6062,7 +5345,7 @@ cards:
   - single-choice
 - uid: C00B7AC3-0322-4081-B8F7-BC82064637B2
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: build pipeline reliability, code quality metrics, database migration safety."
   answer: >-
     Correct statements:
 
@@ -6099,15 +5382,7 @@ cards:
   - multiple-choice
 - uid: 2AEFC833-438C-4B9F-A956-561B74C778AE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}
-
-    - What is the recommended approach to pair programming in professional Scrum practice? Answer: Include accessibility considerations in product design and verification. {{S2}}
-
-    - What is the recommended approach to code quality metrics in professional Scrum practice? Answer: Include accessibility considerations in product design and verification. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions. {{S1}}\n- What is the recommended approach to pair programming in professional Scrum practice? Answer: Include accessibility considerations in product design and verification. {{S2}}\n- What is the recommended approach to code quality metrics in professional Scrum practice? Answer: Include accessibility considerations in product design and verification. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6156,15 +5431,7 @@ cards:
   - yes-no
 - uid: B7A2FFFB-262A-40A9-85B4-D46D50C8F5E6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to performance testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to code quality metrics in professional Scrum practice? {{M3}}
+  question: "Match each prompt with its appropriate response.\n\n- What is the recommended approach to performance testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M2}}\n- What is the recommended approach to code quality metrics in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to performance testing in professional Scrum practice? Answer: Assess response time and resource behavior under representative load.
 
@@ -6220,14 +5487,7 @@ cards:
   - matching
 - uid: 3FC92E31-5D30-4799-8174-F74FCDA8B244
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to definition of done shared quality in professional Scrum practice?
-
-
-    **Proposed answer:** Use a small reliable set of workflow checks across the integrated product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question to assess:** What is the recommended approach to definition of done shared quality in professional Scrum practice?\n\n**Suggested answer:** Use a small reliable set of workflow checks across the integrated product.\n\nIs the suggested answer correct for the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Apply shared quality requirements to every Increment across Scrum Teams on one product.
 
@@ -6250,11 +5510,7 @@ cards:
   - solution-evaluation
 - uid: B1A0C92A-592E-49D1-82EB-0F67DAD70D8C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to definition of done shared quality in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for definition of done shared quality?\n\n{{CHOICE}}"
   answer: >-
     Apply shared quality requirements to every Increment across Scrum Teams on one product.
 
@@ -6280,7 +5536,7 @@ cards:
   - drop-down
 - uid: 059F7C5C-3C5B-4E8A-A719-61CB8891AEE8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to definition of done shared quality in professional Scrum practice?
+  question: "In a Professional Scrum setting, how should definition of done shared quality be handled?"
   answer: >-
     Apply shared quality requirements to every Increment across Scrum Teams on one product.
 
@@ -6293,11 +5549,7 @@ cards:
   - open-question
 - uid: 3E6F86F5-0F4C-423E-94C2-972C971EAC64
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to definition of done shared quality in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach definition of done shared quality?\n\n{{CHOICE}}"
   answer: >-
     Apply shared quality requirements to every Increment across Scrum Teams on one product.
 
@@ -6324,7 +5576,7 @@ cards:
   - single-choice
 - uid: D8F8C681-62B1-4BAD-96D1-EBEE3CA1273E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: architecture evolution, integration testing, definition of done shared quality."
   answer: >-
     Correct statements:
 
@@ -6361,15 +5613,7 @@ cards:
   - multiple-choice
 - uid: 67B7BF63-1399-4EBF-8DE0-156568B14C80
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S1}}
-
-    - What is the recommended approach to api contract testing in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components. {{S2}}
-
-    - What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- What is the recommended approach to technical debt visibility in professional Scrum practice? Answer: Make debt impacts and remediation work transparent in product decisions. {{S1}}\n- What is the recommended approach to api contract testing in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components. {{S2}}\n- What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Use collaborative review to improve correctness, maintainability, and shared knowledge. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6418,15 +5662,7 @@ cards:
   - yes-no
 - uid: 5A201411-D1A3-4082-A58B-7D0921832647
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to branching strategy in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to acceptance examples in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M3}}
+  question: "Pair every question with the response that answers it.\n\n- What is the recommended approach to branching strategy in professional Scrum practice? {{M1}}\n- What is the recommended approach to acceptance examples in professional Scrum practice? {{M2}}\n- What is the recommended approach to build pipeline reliability in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to branching strategy in professional Scrum practice? Answer: Minimize divergence and integration delay in source-control workflows.
 
@@ -6482,14 +5718,7 @@ cards:
   - matching
 - uid: 4326BAD4-884A-49A7-937B-F96923209696
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to acceptance examples in professional Scrum practice?
-
-
-    **Proposed answer:** Collaborate on concrete examples of desired behavior before implementation.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to acceptance examples in professional Scrum practice?\n\n**Candidate response:** Collaborate on concrete examples of desired behavior before implementation.\n\nDoes this response accurately answer the prompt? {{SOLUTION}}"
   answer: >-
     Yes. Collaborate on concrete examples of desired behavior before implementation.
 
@@ -6512,11 +5741,7 @@ cards:
   - solution-evaluation
 - uid: 089C0C75-2721-4FBB-AEE7-D606417069FE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to acceptance examples in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports acceptance examples in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Collaborate on concrete examples of desired behavior before implementation.
 
@@ -6542,7 +5767,7 @@ cards:
   - drop-down
 - uid: D477B5DA-8A2E-405C-8990-43F83B2AF9D2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to acceptance examples in professional Scrum practice?
+  question: "What approach does Professional Scrum recommend for acceptance examples?"
   answer: >-
     Collaborate on concrete examples of desired behavior before implementation.
 
@@ -6555,11 +5780,7 @@ cards:
   - open-question
 - uid: 0B0295FC-E32C-4ECD-9685-27411CA9057D
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to deployment versus release in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should deployment versus release be handled?\n\n{{CHOICE}}"
   answer: >-
     Distinguish putting code in production from enabling it for users.
 
@@ -6586,7 +5807,7 @@ cards:
   - single-choice
 - uid: BC545A04-8CD9-4B7D-BE18-D2104C2C1120
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: accessibility testing, deployment versus release, performance testing."
   answer: >-
     Correct statements:
 
@@ -6623,15 +5844,7 @@ cards:
   - multiple-choice
 - uid: 268E7F26-DDDB-4747-8162-D6B229EB84FF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to architecture evolution in professional Scrum practice? Answer: Use fast isolated tests to protect behavior during development. {{S1}}
-
-    - What is the recommended approach to deployment versus release in professional Scrum practice? Answer: Distinguish putting code in production from enabling it for users. {{S2}}
-
-    - What is the recommended approach to trunk-based development in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- What is the recommended approach to architecture evolution in professional Scrum practice? Answer: Use fast isolated tests to protect behavior during development. {{S1}}\n- What is the recommended approach to deployment versus release in professional Scrum practice? Answer: Distinguish putting code in production from enabling it for users. {{S2}}\n- What is the recommended approach to trunk-based development in professional Scrum practice? Answer: Keep software in a deployable state through automated delivery practices. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6680,15 +5893,7 @@ cards:
   - yes-no
 - uid: D39D3FD0-D8D8-4815-8343-FBE4D08E90EE
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to deployment versus release in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to technical debt visibility in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to exploratory testing in professional Scrum practice? {{M3}}
+  question: "Choose the answer that correctly completes each question.\n\n- What is the recommended approach to deployment versus release in professional Scrum practice? {{M1}}\n- What is the recommended approach to technical debt visibility in professional Scrum practice? {{M2}}\n- What is the recommended approach to exploratory testing in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to deployment versus release in professional Scrum practice? Answer: Distinguish putting code in production from enabling it for users.
 
@@ -6744,14 +5949,7 @@ cards:
   - matching
 - uid: 3A789965-2DEE-4063-9365-2CD2120FA8DB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to deployment versus release in professional Scrum practice?
-
-
-    **Proposed answer:** Distinguish putting code in production from enabling it for users.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What is the recommended approach to deployment versus release in professional Scrum practice?\n\n**Candidate answer:** Distinguish putting code in production from enabling it for users.\n\nDoes the candidate answer address the question correctly? {{SOLUTION}}"
   answer: >-
     Yes. Distinguish putting code in production from enabling it for users.
 
@@ -6774,11 +5972,7 @@ cards:
   - solution-evaluation
 - uid: F62B9BC6-4A5B-4F4E-AF8D-2855419F26F5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to performance testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach performance testing?\n\n{{CHOICE}}"
   answer: >-
     Assess response time and resource behavior under representative load.
 
@@ -6804,7 +5998,7 @@ cards:
   - drop-down
 - uid: C305F27C-9EEF-458D-A3BC-C9793FD7020E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to performance testing in professional Scrum practice?
+  question: "Which practice best supports performance testing in Professional Scrum?"
   answer: >-
     Assess response time and resource behavior under representative load.
 
@@ -6817,11 +6011,7 @@ cards:
   - open-question
 - uid: C250A651-2C1C-47F8-B28B-87D1D1DB7E0F
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to performance testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for performance testing?\n\n{{CHOICE}}"
   answer: >-
     Assess response time and resource behavior under representative load.
 
@@ -6848,7 +6038,7 @@ cards:
   - single-choice
 - uid: ADCB290C-3CB1-4494-97D2-4E25E61D6A09
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: performance testing, deployment versus release, test pyramid."
   answer: >-
     Correct statements:
 
@@ -6885,15 +6075,7 @@ cards:
   - multiple-choice
 - uid: 49F60EA4-5A82-4DAB-998D-878036DDD7B2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to branching strategy in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components. {{S1}}
-
-    - What is the recommended approach to performance testing in professional Scrum practice? Answer: Assess response time and resource behavior under representative load. {{S2}}
-
-    - What is the recommended approach to dependency management in professional Scrum practice? Answer: Pin and update dependencies deliberately while checking vulnerabilities. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- What is the recommended approach to branching strategy in professional Scrum practice? Answer: Verify agreed interfaces between independently changing components. {{S1}}\n- What is the recommended approach to performance testing in professional Scrum practice? Answer: Assess response time and resource behavior under representative load. {{S2}}\n- What is the recommended approach to dependency management in professional Scrum practice? Answer: Pin and update dependencies deliberately while checking vulnerabilities. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6942,15 +6124,7 @@ cards:
   - yes-no
 - uid: E958E327-1C91-46BE-ACDB-ACDB9CD78656
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to accessibility testing in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to mutation testing in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to automated unit tests in professional Scrum practice? {{M3}}
+  question: "Assign the matching answer to each question.\n\n- What is the recommended approach to accessibility testing in professional Scrum practice? {{M1}}\n- What is the recommended approach to mutation testing in professional Scrum practice? {{M2}}\n- What is the recommended approach to automated unit tests in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to accessibility testing in professional Scrum practice? Answer: Include accessibility considerations in product design and verification.
 
@@ -7006,14 +6180,7 @@ cards:
   - matching
 - uid: CAD4F40A-3812-450D-9EEE-70EAA86FB2DD
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to accessibility testing in professional Scrum practice?
-
-
-    **Proposed answer:** Separate concerns and manage dependencies so behavior can be verified reliably.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Prompt:** What is the recommended approach to accessibility testing in professional Scrum practice?\n\n**Response under review:** Separate concerns and manage dependencies so behavior can be verified reliably.\n\nWould this response be accepted as accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Include accessibility considerations in product design and verification.
 
@@ -7036,11 +6203,7 @@ cards:
   - solution-evaluation
 - uid: 66BCDA5B-0682-4141-A6D5-7497D8EEBF6E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to accessibility testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "In a Professional Scrum setting, how should accessibility testing be handled?\n\n{{CHOICE}}"
   answer: >-
     Include accessibility considerations in product design and verification.
 
@@ -7066,7 +6229,7 @@ cards:
   - drop-down
 - uid: 56DFCF29-897A-4308-81C3-037DC6C8AF92
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to accessibility testing in professional Scrum practice?
+  question: "How should a Scrum practitioner approach accessibility testing?"
   answer: >-
     Include accessibility considerations in product design and verification.
 
@@ -7079,11 +6242,7 @@ cards:
   - open-question
 - uid: A2E172A6-76AA-4C97-8910-A47E76369D10
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to accessibility testing in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "Which practice best supports accessibility testing in Professional Scrum?\n\n{{CHOICE}}"
   answer: >-
     Include accessibility considerations in product design and verification.
 
@@ -7110,7 +6269,7 @@ cards:
   - single-choice
 - uid: 9676392F-847D-46DC-9692-117073FB9433
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: continuous delivery, database migration safety, end-to-end testing."
   answer: >-
     Correct statements:
 
@@ -7147,15 +6306,7 @@ cards:
   - multiple-choice
 - uid: FF9AF566-AE01-4843-9CCD-C96A06533551
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to database migration safety in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S1}}
-
-    - What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Collaborate on concrete examples of desired behavior before implementation. {{S2}}
-
-    - What is the recommended approach to dependency management in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- What is the recommended approach to database migration safety in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S1}}\n- What is the recommended approach to acceptance examples in professional Scrum practice? Answer: Collaborate on concrete examples of desired behavior before implementation. {{S2}}\n- What is the recommended approach to dependency management in professional Scrum practice? Answer: Let two developers collaborate on one change to increase feedback and knowledge sharing. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7204,15 +6355,7 @@ cards:
   - yes-no
 - uid: 4978AB9C-C3AA-4E4B-B91A-EBD0926D08F8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to database migration safety in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to infrastructure as code in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to architecture evolution in professional Scrum practice? {{M3}}
+  question: "For each prompt, select its corresponding answer.\n\n- What is the recommended approach to database migration safety in professional Scrum practice? {{M1}}\n- What is the recommended approach to infrastructure as code in professional Scrum practice? {{M2}}\n- What is the recommended approach to architecture evolution in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to database migration safety in professional Scrum practice? Answer: Design schema changes to coexist safely with running application versions.
 
@@ -7268,14 +6411,7 @@ cards:
   - matching
 - uid: 9CA730A7-6832-439C-AEBE-DFCD8DB5CAE6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the recommended approach to database migration safety in professional Scrum practice?
-
-
-    **Proposed answer:** Separate deployment from feature exposure when safely managed.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question to assess:** What is the recommended approach to database migration safety in professional Scrum practice?\n\n**Suggested answer:** Separate deployment from feature exposure when safely managed.\n\nIs the suggested answer correct for the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Design schema changes to coexist safely with running application versions.
 
@@ -7298,11 +6434,7 @@ cards:
   - solution-evaluation
 - uid: E0495A6A-EA2F-462F-A817-E04DBCF77998
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the recommended approach to database migration safety in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "What approach does Professional Scrum recommend for database migration safety?\n\n{{CHOICE}}"
   answer: >-
     Design schema changes to coexist safely with running application versions.
 
@@ -7328,7 +6460,7 @@ cards:
   - drop-down
 - uid: 4D97CE2A-CF27-4C71-BC51-3A9CB1174182
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the recommended approach to shared ownership of quality in professional Scrum practice?
+  question: "In a Professional Scrum setting, how should shared ownership of quality be handled?"
   answer: >-
     Treat testing and quality as Developers' collective responsibility.
 
@@ -7341,11 +6473,7 @@ cards:
   - open-question
 - uid: 07DEA601-FAE8-402C-A11B-DFC8D4F15CB0
   instructions: Choose the best answer.
-  question: >-
-    What is the recommended approach to shared ownership of quality in professional Scrum practice?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum practitioner approach shared ownership of quality?\n\n{{CHOICE}}"
   answer: >-
     Treat testing and quality as Developers' collective responsibility.
 
@@ -7372,7 +6500,7 @@ cards:
   - single-choice
 - uid: 3243DCB1-FBAE-4E0D-9578-EDECB6C27CF1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For each Professional Scrum topic below, select every question-and-answer pair that is accurate: shared ownership of quality, design for testability, pair programming."
   answer: >-
     Correct statements:
 
@@ -7409,15 +6537,7 @@ cards:
   - multiple-choice
 - uid: 434DCF2D-83E0-4F89-9F7C-9C25A4DBEF7C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the recommended approach to design for testability in professional Scrum practice? Answer: Collaborate on concrete examples of desired behavior before implementation. {{S1}}
-
-    - What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues. {{S2}}
-
-    - What is the recommended approach to shared ownership of quality in professional Scrum practice? Answer: Treat testing and quality as Developers' collective responsibility. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- What is the recommended approach to design for testability in professional Scrum practice? Answer: Collaborate on concrete examples of desired behavior before implementation. {{S1}}\n- What is the recommended approach to continuous delivery in professional Scrum practice? Answer: Use automated examination of code without running it to detect potential issues. {{S2}}\n- What is the recommended approach to shared ownership of quality in professional Scrum practice? Answer: Treat testing and quality as Developers' collective responsibility. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7466,15 +6586,7 @@ cards:
   - yes-no
 - uid: 214E432A-A97A-44CD-9050-8F89BF47E695
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the recommended approach to infrastructure as code in professional Scrum practice? {{M1}}
-
-    - What is the recommended approach to small vertical slices in professional Scrum practice? {{M2}}
-
-    - What is the recommended approach to shared ownership of quality in professional Scrum practice? {{M3}}
+  question: "Match each prompt with its appropriate response.\n\n- What is the recommended approach to infrastructure as code in professional Scrum practice? {{M1}}\n- What is the recommended approach to small vertical slices in professional Scrum practice? {{M2}}\n- What is the recommended approach to shared ownership of quality in professional Scrum practice? {{M3}}"
   answer: >-
     - What is the recommended approach to infrastructure as code in professional Scrum practice? Answer: Define infrastructure through versioned reproducible configuration.
 

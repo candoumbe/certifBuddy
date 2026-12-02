@@ -5,14 +5,8 @@ language: en
 cards:
 - uid: B116235B-0F0F-4377-B050-042E17C2D4E1
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An integrated analytics platform for data processing and analytics."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "An integrated analytics platform for data processing and analytics". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Microsoft Fabric: An integrated analytics platform for data processing and analytics.
 
@@ -39,7 +33,8 @@ cards:
   - single-choice
 - uid: D730AD3F-2CF7-4C8C-A908-CF7BCF504B8B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Microsoft Fabric", "PySpark", "Copy activity". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -76,14 +71,8 @@ cards:
   - multiple-choice
 - uid: 21D79BD2-57B7-4C39-872D-7B28945EAED3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An integrated analytics platform for data processing and analytics."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "An integrated analytics platform for data processing and analytics" is {{CHOICE}}
   answer: >-
     Microsoft Fabric: An integrated analytics platform for data processing and analytics.
 
@@ -109,15 +98,12 @@ cards:
   - drop-down
 - uid: A8A71C99-3B08-4E3B-904E-9854ABE20313
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Lakehouse: A data storage pattern joining lake flexibility and managed tables. {{S1}}
-
-    - Shortcut: A validation of schema, completeness, uniqueness, or correctness. {{S2}}
-
-    - Microsoft Fabric: A validation of schema, completeness, uniqueness, or correctness. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Lakehouse is "A data storage pattern joining lake flexibility and managed tables.". {{S1}}
+    - The proposed definition of Shortcut is "A validation of schema, completeness, uniqueness, or correctness.". {{S2}}
+    - The proposed definition of Microsoft Fabric is "A validation of schema, completeness, uniqueness, or correctness.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -166,15 +152,12 @@ cards:
   - yes-no
 - uid: 014A94AD-143D-41F5-A095-535FBC881C2B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A logical link to data stored in another supported location. {{M1}}
-
-    - A code-first workspace for engineering and analysis. {{M2}}
-
-    - An integrated analytics platform for data processing and analytics. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A logical link to data stored in another supported location" is ______. {{M1}}
+    - The Microsoft Fabric term for "A code-first workspace for engineering and analysis" is ______. {{M2}}
+    - The Microsoft Fabric term for "An integrated analytics platform for data processing and analytics" is ______. {{M3}}
   answer: >-
     - Shortcut: A logical link to data stored in another supported location.
 
@@ -230,14 +213,14 @@ cards:
   - matching
 - uid: D02FD315-E081-4C54-B2F8-FE05985C7C93
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "The unified logical storage layer in Microsoft Fabric."
-
-
-    **Proposed solution:** Use Shortcut.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "The unified logical storage layer in Microsoft Fabric."
+    
+    Proposal: Use Shortcut
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: OneLake.
 
@@ -260,11 +243,8 @@ cards:
   - solution-evaluation
 - uid: 7A74C424-D0B5-4199-A334-1CE9A25622F6
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes OneLake?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes OneLake in Microsoft Fabric? {{CHOICE}}
   answer: >-
     OneLake: The unified logical storage layer in Microsoft Fabric.
 
@@ -291,11 +271,8 @@ cards:
   - single-choice
 - uid: 0867CEFE-345B-4095-AE0C-EF82AD01BC9A
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    The unified logical storage layer in Microsoft Fabric.
+  question: |-
+    Which Microsoft Fabric capability provides this function: the unified logical storage layer in Microsoft Fabric?
   answer: >-
     OneLake
 
@@ -308,7 +285,8 @@ cards:
   - fill-in-the-blank
 - uid: 177CEDDA-EF63-4B7F-8480-E2C5FBB3A04C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what OneLake is and when you would use it.
+  question: |-
+    An administrator is evaluating OneLake in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     The unified logical storage layer in Microsoft Fabric.
 
@@ -321,14 +299,8 @@ cards:
   - open-question
 - uid: BB7FC526-AB81-40CE-8622-E855E4AB05BC
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "The unified logical storage layer in Microsoft Fabric."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "The unified logical storage layer in Microsoft Fabric". Which option fits the requirement? {{CHOICE}}
   answer: >-
     OneLake: The unified logical storage layer in Microsoft Fabric.
 
@@ -355,7 +327,8 @@ cards:
   - single-choice
 - uid: 4A559038-2D98-4D0E-A913-81A627875420
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Lakehouse", "Watermark", "Kusto Query Language". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -392,14 +365,8 @@ cards:
   - multiple-choice
 - uid: 5EFB7194-9816-4BD9-BA3D-F4B1DFBB385C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A data storage pattern joining lake flexibility and managed tables."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A data storage pattern joining lake flexibility and managed tables" is {{CHOICE}}
   answer: >-
     Lakehouse: A data storage pattern joining lake flexibility and managed tables.
 
@@ -425,15 +392,12 @@ cards:
   - drop-down
 - uid: 7282371E-9A22-4C26-B7DC-946E12FB06B8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Notebook: A code-first workspace for engineering and analysis. {{S1}}
-
-    - Gold layer: A business-ready curated data stage. {{S2}}
-
-    - Lakehouse: A layered method organizing raw, refined, and curated data. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Notebook is "A code-first workspace for engineering and analysis.". {{S1}}
+    - The proposed definition of Gold layer is "A business-ready curated data stage.". {{S2}}
+    - The proposed definition of Lakehouse is "A layered method organizing raw, refined, and curated data.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -482,15 +446,12 @@ cards:
   - yes-no
 - uid: A7A0CEA5-7673-4CD0-9AD4-0FA2BC059F82
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A logical link to data stored in another supported location. {{M1}}
-
-    - Source-control integration for eligible Fabric resources. {{M2}}
-
-    - A data storage pattern joining lake flexibility and managed tables. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A logical link to data stored in another supported location" is ______. {{M1}}
+    - The Microsoft Fabric term for "Source-control integration for eligible Fabric resources" is ______. {{M2}}
+    - The Microsoft Fabric term for "A data storage pattern joining lake flexibility and managed tables" is ______. {{M3}}
   answer: >-
     - Shortcut: A logical link to data stored in another supported location.
 
@@ -546,14 +507,14 @@ cards:
   - matching
 - uid: ED3ABC6E-B805-448A-AA29-1AB07C16BFA7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A data storage pattern joining lake flexibility and managed tables."
-
-
-    **Proposed solution:** Use Fabric warehouse.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A data storage pattern joining lake flexibility and managed tables."
+    
+    Proposal: Use Fabric warehouse
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Lakehouse.
 
@@ -576,11 +537,8 @@ cards:
   - solution-evaluation
 - uid: 9CC01A9F-5DCC-4CEA-A524-D6164F4EEB68
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Fabric warehouse?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Fabric warehouse in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Fabric warehouse: A managed SQL-focused analytical store.
 
@@ -607,11 +565,8 @@ cards:
   - single-choice
 - uid: C912D639-1E05-4F02-BEA9-524CB6145FD0
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A managed SQL-focused analytical store.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a managed SQL-focused analytical store?
   answer: >-
     Fabric warehouse
 
@@ -624,7 +579,8 @@ cards:
   - fill-in-the-blank
 - uid: B9F767EB-2E15-4E37-895F-C1CF2E158173
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Fabric warehouse is and when you would use it.
+  question: |-
+    An administrator is evaluating Fabric warehouse in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A managed SQL-focused analytical store.
 
@@ -637,14 +593,8 @@ cards:
   - open-question
 - uid: 8283C8AE-B54D-4FF4-9B34-2BD76303EF5B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A managed SQL-focused analytical store."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A managed SQL-focused analytical store". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Fabric warehouse: A managed SQL-focused analytical store.
 
@@ -671,7 +621,8 @@ cards:
   - single-choice
 - uid: 745B2F9E-DB84-4A75-A63D-F8ADD1C9CE03
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Deployment pipeline", "Fabric warehouse", "Bronze layer". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -708,14 +659,8 @@ cards:
   - multiple-choice
 - uid: FADD8F00-2713-49FC-B99F-44BE121A8DE6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An orchestration workflow for data movement and processing."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "An orchestration workflow for data movement and processing" is {{CHOICE}}
   answer: >-
     Data pipeline: An orchestration workflow for data movement and processing.
 
@@ -741,15 +686,12 @@ cards:
   - drop-down
 - uid: 9E709275-D9BB-48D7-9A05-B6527277FE13
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Dataflow Gen2: A code-first workspace for engineering and analysis. {{S1}}
-
-    - Data pipeline: A code-first workspace for engineering and analysis. {{S2}}
-
-    - Medallion architecture: A layered method organizing raw, refined, and curated data. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Dataflow Gen2 is "A code-first workspace for engineering and analysis.". {{S1}}
+    - The proposed definition of Data pipeline is "A code-first workspace for engineering and analysis.". {{S2}}
+    - The proposed definition of Medallion architecture is "A layered method organizing raw, refined, and curated data.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -798,15 +740,12 @@ cards:
   - yes-no
 - uid: 72B840B3-77D8-4583-9280-99A3F4D31540
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A business-ready curated data stage. {{M1}}
-
-    - An orchestration workflow for data movement and processing. {{M2}}
-
-    - Reorganizing Delta storage to improve read efficiency. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A business-ready curated data stage" is ______. {{M1}}
+    - The Microsoft Fabric term for "An orchestration workflow for data movement and processing" is ______. {{M2}}
+    - The Microsoft Fabric term for "Reorganizing Delta storage to improve read efficiency" is ______. {{M3}}
   answer: >-
     - Gold layer: A business-ready curated data stage.
 
@@ -862,14 +801,14 @@ cards:
   - matching
 - uid: FFC4749D-1194-4730-99CA-120356954BDD
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "An orchestration workflow for data movement and processing."
-
-
-    **Proposed solution:** Use Microsoft Fabric.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "An orchestration workflow for data movement and processing."
+    
+    Proposal: Use Microsoft Fabric
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Data pipeline.
 
@@ -892,11 +831,8 @@ cards:
   - solution-evaluation
 - uid: 4765F7F4-A620-4643-84E0-A3F50CEFEFDC
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data pipeline?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Data pipeline in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Data pipeline: An orchestration workflow for data movement and processing.
 
@@ -923,11 +859,8 @@ cards:
   - single-choice
 - uid: 74BCEBAD-5F7D-4D83-A94A-2A7DA5F4D737
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ for moving data between supported sources and destinations.
+  question: |-
+    In Microsoft Fabric, use ______ for moving data between supported sources and destinations.
   answer: >-
     Copy activity
 
@@ -940,7 +873,8 @@ cards:
   - fill-in-the-blank
 - uid: 23978474-021A-4C89-8197-52550113C09B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Copy activity is and when you would use it.
+  question: |-
+    An administrator is evaluating Copy activity in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     An activity for moving data between supported sources and destinations.
 
@@ -953,14 +887,8 @@ cards:
   - open-question
 - uid: 95003EBE-B58F-4500-A5C1-BC36BB9E3ED3
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ for moving data between supported sources and destinations."
-
-
-    {{CHOICE}}
+  question: |-
+    Which Microsoft Fabric term completes the statement "______ for moving data between supported sources and destinations."? {{CHOICE}}
   answer: >-
     Copy activity: An activity for moving data between supported sources and destinations.
 
@@ -987,7 +915,8 @@ cards:
   - single-choice
 - uid: 19E6B10E-134C-4E38-8FD7-7D5E374D6992
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Watermark", "Query optimization", "Copy activity". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -1024,14 +953,8 @@ cards:
   - multiple-choice
 - uid: 13F0930F-F912-4EA5-9CEC-4F64E643C641
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ for moving data between supported sources and destinations."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Microsoft Fabric definition by selecting a term: "______ for moving data between supported sources and destinations." {{CHOICE}}
   answer: >-
     Copy activity: An activity for moving data between supported sources and destinations.
 
@@ -1057,15 +980,12 @@ cards:
   - drop-down
 - uid: 12CFB627-F901-4447-A341-0A002CC116DF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Dataflow Gen2: A cleaned and conformed data stage. {{S1}}
-
-    - Shortcut: A cleaned and conformed data stage. {{S2}}
-
-    - Spark pool: A configured compute environment for Spark workloads. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Dataflow Gen2 is "A cleaned and conformed data stage.". {{S1}}
+    - The proposed definition of Shortcut is "A cleaned and conformed data stage.". {{S2}}
+    - The proposed definition of Spark pool is "A configured compute environment for Spark workloads.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1114,15 +1034,12 @@ cards:
   - yes-no
 - uid: F1AB01C6-D28E-4698-8C8D-1810A1395813
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A visual data preparation experience based on Power Query. {{M1}}
-
-    - A raw data landing stage in a medallion design. {{M2}}
-
-    - A reusable configuration of libraries and compute dependencies. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A visual data preparation experience based on Power Query" is ______. {{M1}}
+    - The Microsoft Fabric term for "A raw data landing stage in a medallion design" is ______. {{M2}}
+    - The Microsoft Fabric term for "A reusable configuration of libraries and compute dependencies" is ______. {{M3}}
   answer: >-
     - Dataflow Gen2: A visual data preparation experience based on Power Query.
 
@@ -1178,14 +1095,14 @@ cards:
   - matching
 - uid: 9FD50410-6A0D-45C2-B2E3-DC30CEE76C11
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A visual data preparation experience based on Power Query."
-
-
-    **Proposed solution:** Use Dataflow Gen2.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A visual data preparation experience based on Power Query."
+    
+    Proposal: Use Dataflow Gen2
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Dataflow Gen2: A visual data preparation experience based on Power Query.
 
@@ -1208,11 +1125,8 @@ cards:
   - solution-evaluation
 - uid: 81172672-82B6-45A9-8FD4-7C1F39010D14
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Dataflow Gen2?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Dataflow Gen2 in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Dataflow Gen2: A visual data preparation experience based on Power Query.
 
@@ -1239,11 +1153,8 @@ cards:
   - single-choice
 - uid: AA718ADF-9C19-43A2-8C0B-5747B61EA59D
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A visual data preparation experience based on Power Query.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a visual data preparation experience based on Power Query?
   answer: >-
     Dataflow Gen2
 
@@ -1256,7 +1167,8 @@ cards:
   - fill-in-the-blank
 - uid: 6168F60E-2C88-4970-9E1F-487C6382A26B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Notebook is and when you would use it.
+  question: |-
+    An administrator is evaluating Notebook in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A code-first workspace for engineering and analysis.
 
@@ -1269,14 +1181,8 @@ cards:
   - open-question
 - uid: 52FBEAC2-9A1D-4980-B21E-68A2D2A6EE80
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A code-first workspace for engineering and analysis."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A code-first workspace for engineering and analysis". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Notebook: A code-first workspace for engineering and analysis.
 
@@ -1303,7 +1209,8 @@ cards:
   - single-choice
 - uid: 3D495F36-DFED-4E1F-80AB-133A71282A59
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Idempotency", "Notebook", "Lakehouse". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -1340,14 +1247,8 @@ cards:
   - multiple-choice
 - uid: 50820A8F-DF20-41A0-8272-FBF046A86068
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A code-first workspace for engineering and analysis."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A code-first workspace for engineering and analysis" is {{CHOICE}}
   answer: >-
     Notebook: A code-first workspace for engineering and analysis.
 
@@ -1373,15 +1274,12 @@ cards:
   - drop-down
 - uid: 64CB76E6-CB41-4C2E-9FAB-7D5804F82969
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Schema evolution: Changes to data structure over time. {{S1}}
-
-    - Incremental ingestion: Loading only new or changed data. {{S2}}
-
-    - Notebook: Improving execution cost and performance of data operations. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Schema evolution is "Changes to data structure over time.". {{S1}}
+    - The proposed definition of Incremental ingestion is "Loading only new or changed data.". {{S2}}
+    - The proposed definition of Notebook is "Improving execution cost and performance of data operations.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1430,15 +1328,12 @@ cards:
   - yes-no
 - uid: 9881C4A6-6628-4D00-87A9-A33AA0DFB239
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Distributed processing for large datasets. {{M1}}
-
-    - Controls preventing unauthorized data access or disclosure. {{M2}}
-
-    - A validation of schema, completeness, uniqueness, or correctness. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Distributed processing for large datasets" is ______. {{M1}}
+    - The Microsoft Fabric term for "Controls preventing unauthorized data access or disclosure" is ______. {{M2}}
+    - The Microsoft Fabric term for "A validation of schema, completeness, uniqueness, or correctness" is ______. {{M3}}
   answer: >-
     - Apache Spark: Distributed processing for large datasets.
 
@@ -1494,14 +1389,14 @@ cards:
   - matching
 - uid: 06B3EC51-95BC-4C62-8F48-E6746D9AF8D8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Distributed processing for large datasets."
-
-
-    **Proposed solution:** Use Microsoft Fabric.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "Distributed processing for large datasets."
+    
+    Proposal: Use Microsoft Fabric
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Apache Spark.
 
@@ -1524,11 +1419,8 @@ cards:
   - solution-evaluation
 - uid: F67C58F9-20AD-4AAE-9871-72F2296C250A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Apache Spark?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Apache Spark in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Apache Spark: Distributed processing for large datasets.
 
@@ -1555,11 +1447,8 @@ cards:
   - single-choice
 - uid: 906A973C-80DD-457F-B45E-C3ACDFE1BE22
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Distributed processing for large datasets.
+  question: |-
+    Which Microsoft Fabric capability provides this function: distributed processing for large datasets?
   answer: >-
     Apache Spark
 
@@ -1572,7 +1461,8 @@ cards:
   - fill-in-the-blank
 - uid: 50B693E3-FE3A-46B0-BFEA-B1C9B3AAC688
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Apache Spark is and when you would use it.
+  question: |-
+    An administrator is evaluating Apache Spark in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Distributed processing for large datasets.
 
@@ -1585,14 +1475,8 @@ cards:
   - open-question
 - uid: 9DBE04BA-8D33-4D70-B122-2E929A52C810
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Python APIs for Apache Spark."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "Python APIs for Apache Spark". Which option fits the requirement? {{CHOICE}}
   answer: >-
     PySpark: Python APIs for Apache Spark.
 
@@ -1619,7 +1503,8 @@ cards:
   - single-choice
 - uid: DB3DF176-8256-43D5-81F3-C01B2C4C4E97
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "PySpark", "Change data capture", "Deployment pipeline". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -1656,14 +1541,8 @@ cards:
   - multiple-choice
 - uid: 2D98023F-35C8-4C33-AA13-017E4B74D340
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Python APIs for Apache Spark."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Python APIs for Apache Spark" is {{CHOICE}}
   answer: >-
     PySpark: Python APIs for Apache Spark.
 
@@ -1689,15 +1568,12 @@ cards:
   - drop-down
 - uid: F142489A-1EF9-44B7-8068-C2367778C856
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Watermark: A stored progress value for incremental processing. {{S1}}
-
-    - Query optimization: Improving execution cost and performance of data operations. {{S2}}
-
-    - PySpark: Removing obsolete files according to retention settings. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Watermark is "A stored progress value for incremental processing.". {{S1}}
+    - The proposed definition of Query optimization is "Improving execution cost and performance of data operations.". {{S2}}
+    - The proposed definition of PySpark is "Removing obsolete files according to retention settings.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1746,15 +1622,12 @@ cards:
   - yes-no
 - uid: F2C1FD4B-793F-4CAA-8D25-EF174DCA7E92
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A pattern for inserting and updating target table rows. {{M1}}
-
-    - Changes to data structure over time. {{M2}}
-
-    - Python APIs for Apache Spark. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A pattern for inserting and updating target table rows" is ______. {{M1}}
+    - The Microsoft Fabric term for "Changes to data structure over time" is ______. {{M2}}
+    - The Microsoft Fabric term for "Python APIs for Apache Spark" is ______. {{M3}}
   answer: >-
     - Delta table merge: A pattern for inserting and updating target table rows.
 
@@ -1810,14 +1683,14 @@ cards:
   - matching
 - uid: 451280E8-A4C2-48FB-BC90-3F1D3B610518
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "______ for log and event analytics."
-
-
-    **Proposed solution:** Use Capacity.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "______ for log and event analytics."
+    
+    Proposal: Use Capacity
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Kusto Query Language.
 
@@ -1840,11 +1713,8 @@ cards:
   - solution-evaluation
 - uid: CD8B92D6-C461-4F19-ACAA-6BB5D88ACE34
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Kusto Query Language?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Kusto Query Language in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Kusto Query Language: A query language for log and event analytics.
 
@@ -1871,11 +1741,8 @@ cards:
   - single-choice
 - uid: F3B2F55D-EF11-4F8E-B103-B138B6A5B989
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ for log and event analytics.
+  question: |-
+    In Microsoft Fabric, use ______ for log and event analytics.
   answer: >-
     Kusto Query Language
 
@@ -1888,7 +1755,8 @@ cards:
   - fill-in-the-blank
 - uid: 97CFE553-74C6-4FD1-96F0-218F184DBF9E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Kusto Query Language is and when you would use it.
+  question: |-
+    An administrator is evaluating Kusto Query Language in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A query language for log and event analytics.
 
@@ -1901,14 +1769,8 @@ cards:
   - open-question
 - uid: E541EDF9-68E4-4D3C-A463-C4C18CC76DB0
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ for log and event analytics."
-
-
-    {{CHOICE}}
+  question: |-
+    Which Microsoft Fabric term completes the statement "______ for log and event analytics."? {{CHOICE}}
   answer: >-
     Kusto Query Language: A query language for log and event analytics.
 
@@ -1935,7 +1797,8 @@ cards:
   - single-choice
 - uid: 3CA735BF-091D-4A83-A41A-1316C5DD309C
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Delta Lake", "Copy activity", "Change data capture". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -1972,14 +1835,8 @@ cards:
   - multiple-choice
 - uid: FFFF9101-3D99-4234-AA7E-8CC151A40B50
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A table format providing transactional reliability on data lakes."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A table format providing transactional reliability on data lakes" is {{CHOICE}}
   answer: >-
     Delta Lake: A table format providing transactional reliability on data lakes.
 
@@ -2005,15 +1862,12 @@ cards:
   - drop-down
 - uid: EC64B2FF-7B28-4C99-B818-2D59A2718951
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Small-file problem: Source-control integration for eligible Fabric resources. {{S1}}
-
-    - Delta Lake: A table format providing transactional reliability on data lakes. {{S2}}
-
-    - Incremental ingestion: Loading only new or changed data. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Small-file problem is "Source-control integration for eligible Fabric resources.". {{S1}}
+    - The proposed definition of Delta Lake is "A table format providing transactional reliability on data lakes.". {{S2}}
+    - The proposed definition of Incremental ingestion is "Loading only new or changed data.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2062,15 +1916,12 @@ cards:
   - yes-no
 - uid: B95A5F97-5C33-4DB7-94CB-FB4BED95AF59
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Poor efficiency caused by too many tiny data files. {{M1}}
-
-    - A table format providing transactional reliability on data lakes. {{M2}}
-
-    - Improving execution cost and performance of data operations. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Poor efficiency caused by too many tiny data files" is ______. {{M1}}
+    - The Microsoft Fabric term for "A table format providing transactional reliability on data lakes" is ______. {{M2}}
+    - The Microsoft Fabric term for "Improving execution cost and performance of data operations" is ______. {{M3}}
   answer: >-
     - Small-file problem: Poor efficiency caused by too many tiny data files.
 
@@ -2126,14 +1977,14 @@ cards:
   - matching
 - uid: 1D5943AC-6F10-45DE-8AD0-73C4B89ADF48
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A table format providing transactional reliability on data lakes."
-
-
-    **Proposed solution:** Use Delta Lake.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A table format providing transactional reliability on data lakes."
+    
+    Proposal: Use Delta Lake
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Delta Lake: A table format providing transactional reliability on data lakes.
 
@@ -2156,11 +2007,8 @@ cards:
   - solution-evaluation
 - uid: 5252AE89-7A54-419E-BB67-7570102CB33D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Delta table merge?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Delta table merge in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Delta table merge: A pattern for inserting and updating target table rows.
 
@@ -2187,11 +2035,8 @@ cards:
   - single-choice
 - uid: 984F4EA2-DD71-423C-B6CC-E916C9CD8A17
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A pattern for inserting and updating target table rows.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a pattern for inserting and updating target table rows?
   answer: >-
     Delta table merge
 
@@ -2204,7 +2049,8 @@ cards:
   - fill-in-the-blank
 - uid: FE15CD3C-B545-4EDD-9EF8-4C0B0392DE8C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Delta table merge is and when you would use it.
+  question: |-
+    An administrator is evaluating Delta table merge in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A pattern for inserting and updating target table rows.
 
@@ -2217,14 +2063,8 @@ cards:
   - open-question
 - uid: DAE8B835-866A-4A24-AA2B-36D02EFB410E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A pattern for inserting and updating target table rows."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A pattern for inserting and updating target table rows". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Delta table merge: A pattern for inserting and updating target table rows.
 
@@ -2251,7 +2091,8 @@ cards:
   - single-choice
 - uid: DB2B9EE7-92CC-47EF-9036-2E4A9AD20D05
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Delta table merge", "Vacuum operation", "Fabric warehouse". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -2288,14 +2129,8 @@ cards:
   - multiple-choice
 - uid: A46FDD0E-9B6F-426F-AFAB-3F7B6951A446
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A raw data landing stage in a medallion design."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A raw data landing stage in a medallion design" is {{CHOICE}}
   answer: >-
     Bronze layer: A raw data landing stage in a medallion design.
 
@@ -2321,15 +2156,12 @@ cards:
   - drop-down
 - uid: 8E76EB92-EF12-4EBC-8B83-BC021B473BBF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Bronze layer: Removing obsolete files according to retention settings. {{S1}}
-
-    - Notebook: A code-first workspace for engineering and analysis. {{S2}}
-
-    - Delta table merge: Removing obsolete files according to retention settings. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Bronze layer is "Removing obsolete files according to retention settings.". {{S1}}
+    - The proposed definition of Notebook is "A code-first workspace for engineering and analysis.". {{S2}}
+    - The proposed definition of Delta table merge is "Removing obsolete files according to retention settings.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2378,15 +2210,12 @@ cards:
   - yes-no
 - uid: F4A67CCB-23B4-4C87-9880-EBC55DA38D6F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A raw data landing stage in a medallion design. {{M1}}
-
-    - A configured compute environment for Spark workloads. {{M2}}
-
-    - An execution setting that reruns failed activities when configured. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A raw data landing stage in a medallion design" is ______. {{M1}}
+    - The Microsoft Fabric term for "A configured compute environment for Spark workloads" is ______. {{M2}}
+    - The Microsoft Fabric term for "An execution setting that reruns failed activities when configured" is ______. {{M3}}
   answer: >-
     - Bronze layer: A raw data landing stage in a medallion design.
 
@@ -2442,14 +2271,14 @@ cards:
   - matching
 - uid: C526B8B1-0B93-4EA6-ABEB-2C8F4C5D07CE
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A raw data landing stage in a medallion design."
-
-
-    **Proposed solution:** Use Bronze layer.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A raw data landing stage in a medallion design."
+    
+    Proposal: Use Bronze layer
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Bronze layer: A raw data landing stage in a medallion design.
 
@@ -2472,11 +2301,8 @@ cards:
   - solution-evaluation
 - uid: 568E3898-6D39-4BEC-BEBF-17F9ED0B8C0E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Bronze layer?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Bronze layer in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Bronze layer: A raw data landing stage in a medallion design.
 
@@ -2503,11 +2329,8 @@ cards:
   - single-choice
 - uid: D3EE3E3C-792D-475F-A9C1-A926A8B8EE79
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A cleaned and conformed data stage.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a cleaned and conformed data stage?
   answer: >-
     Silver layer
 
@@ -2520,7 +2343,8 @@ cards:
   - fill-in-the-blank
 - uid: 3784F1CA-8EAE-4CE3-9387-758D968B6E60
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Silver layer is and when you would use it.
+  question: |-
+    An administrator is evaluating Silver layer in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A cleaned and conformed data stage.
 
@@ -2533,14 +2357,8 @@ cards:
   - open-question
 - uid: 802AD939-4C3B-4166-9107-29DA9AF9F0CE
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A cleaned and conformed data stage."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A cleaned and conformed data stage". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Silver layer: A cleaned and conformed data stage.
 
@@ -2567,7 +2385,8 @@ cards:
   - single-choice
 - uid: CA51DA29-570C-47C9-9918-6E96D4892F0D
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Kusto Query Language", "Silver layer", "Pipeline parameter". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -2604,14 +2423,8 @@ cards:
   - multiple-choice
 - uid: 1D72B548-679D-4448-B322-BCEC57BA9C91
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A cleaned and conformed data stage."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A cleaned and conformed data stage" is {{CHOICE}}
   answer: >-
     Silver layer: A cleaned and conformed data stage.
 
@@ -2637,15 +2450,12 @@ cards:
   - drop-down
 - uid: ABC0A96B-5B9D-49B4-9EEC-87E498C37B38
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Gold layer: A business-ready curated data stage. {{S1}}
-
-    - Small-file problem: ______ for moving data between supported sources and destinations. {{S2}}
-
-    - Dataflow Gen2: A reusable configuration of libraries and compute dependencies. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Gold layer is "A business-ready curated data stage.". {{S1}}
+    - The proposed definition of Small-file problem is "Small-file problem for moving data between supported sources and destinations.". {{S2}}
+    - The proposed definition of Dataflow Gen2 is "A reusable configuration of libraries and compute dependencies.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2694,15 +2504,12 @@ cards:
   - yes-no
 - uid: AE4F3F34-0BFC-4A48-BF3C-39B8F964D8D6
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A business-ready curated data stage. {{M1}}
-
-    - Python APIs for Apache Spark. {{M2}}
-
-    - A code-first workspace for engineering and analysis. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A business-ready curated data stage" is ______. {{M1}}
+    - The Microsoft Fabric term for "Python APIs for Apache Spark" is ______. {{M2}}
+    - The Microsoft Fabric term for "A code-first workspace for engineering and analysis" is ______. {{M3}}
   answer: >-
     - Gold layer: A business-ready curated data stage.
 
@@ -2758,14 +2565,14 @@ cards:
   - matching
 - uid: 11149E94-2EAA-4F0F-961D-72C3AFB37832
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A business-ready curated data stage."
-
-
-    **Proposed solution:** Use Gold layer.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A business-ready curated data stage."
+    
+    Proposal: Use Gold layer
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Gold layer: A business-ready curated data stage.
 
@@ -2788,11 +2595,8 @@ cards:
   - solution-evaluation
 - uid: 1C4BB372-06CE-4168-9E15-2A81D3F12D3C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Gold layer?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Gold layer in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Gold layer: A business-ready curated data stage.
 
@@ -2819,11 +2623,8 @@ cards:
   - single-choice
 - uid: F5EAE03B-263F-4ADA-8ADC-6E3D6CD7124D
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A business-ready curated data stage.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a business-ready curated data stage?
   answer: >-
     Gold layer
 
@@ -2836,7 +2637,8 @@ cards:
   - fill-in-the-blank
 - uid: A783FB60-F3E6-4F65-A8D8-611EE76497A2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Medallion architecture is and when you would use it.
+  question: |-
+    An administrator is evaluating Medallion architecture in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A layered method organizing raw, refined, and curated data.
 
@@ -2849,14 +2651,8 @@ cards:
   - open-question
 - uid: 8982D400-9878-4B65-AB7D-2A08FC86F8E4
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A layered method organizing raw, refined, and curated data."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A layered method organizing raw, refined, and curated data". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Medallion architecture: A layered method organizing raw, refined, and curated data.
 
@@ -2883,7 +2679,8 @@ cards:
   - single-choice
 - uid: E7393803-457C-4317-9E25-59BE61990F33
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Medallion architecture", "Environment", "Optimize operation". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -2920,14 +2717,8 @@ cards:
   - multiple-choice
 - uid: EEA998CE-C740-4C52-8E4F-2693E849DA01
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A layered method organizing raw, refined, and curated data."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A layered method organizing raw, refined, and curated data" is {{CHOICE}}
   answer: >-
     Medallion architecture: A layered method organizing raw, refined, and curated data.
 
@@ -2953,15 +2744,12 @@ cards:
   - drop-down
 - uid: CB33CE7E-3E39-47FE-B9EF-110272A3FD9C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Silver layer: A cleaned and conformed data stage. {{S1}}
-
-    - Pipeline retry: An execution setting that reruns failed activities when configured. {{S2}}
-
-    - Medallion architecture: Changes to data structure over time. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Silver layer is "A cleaned and conformed data stage.". {{S1}}
+    - The proposed definition of Pipeline retry is "An execution setting that reruns failed activities when configured.". {{S2}}
+    - The proposed definition of Medallion architecture is "Changes to data structure over time.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3010,15 +2798,12 @@ cards:
   - yes-no
 - uid: EC652783-53BC-411E-883D-225543BB4146
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Loading only new or changed data. {{M1}}
-
-    - ______ for log and event analytics. {{M2}}
-
-    - A data storage pattern joining lake flexibility and managed tables. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Loading only new or changed data" is ______. {{M1}}
+    - In Microsoft Fabric, ______ for log and event analytics. {{M2}}
+    - The Microsoft Fabric term for "A data storage pattern joining lake flexibility and managed tables" is ______. {{M3}}
   answer: >-
     - Incremental ingestion: Loading only new or changed data.
 
@@ -3074,14 +2859,14 @@ cards:
   - matching
 - uid: DA445D22-0884-465B-95C6-5C598E3E4159
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Loading only new or changed data."
-
-
-    **Proposed solution:** Use Watermark.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "Loading only new or changed data."
+    
+    Proposal: Use Watermark
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Incremental ingestion.
 
@@ -3104,11 +2889,8 @@ cards:
   - solution-evaluation
 - uid: 303EB891-6933-445B-9234-1FBF935F91B7
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Incremental ingestion?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Incremental ingestion in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Incremental ingestion: Loading only new or changed data.
 
@@ -3135,11 +2917,8 @@ cards:
   - single-choice
 - uid: 9873CE0E-E6CD-47B2-BFFC-86FD2DFBC72C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Loading only new or changed data.
+  question: |-
+    Which Microsoft Fabric capability provides this function: loading only new or changed data?
   answer: >-
     Incremental ingestion
 
@@ -3152,7 +2931,8 @@ cards:
   - fill-in-the-blank
 - uid: B41358EC-510E-4A2F-A312-0BE58F7EDE4E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Incremental ingestion is and when you would use it.
+  question: |-
+    An administrator is evaluating Incremental ingestion in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Loading only new or changed data.
 
@@ -3165,14 +2945,8 @@ cards:
   - open-question
 - uid: 18FC3552-88CE-491A-83A5-8FC43BF872DA
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Capturing source-level inserts, updates, and deletes."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "Capturing source-level inserts, updates, and deletes". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Change data capture: Capturing source-level inserts, updates, and deletes.
 
@@ -3199,7 +2973,8 @@ cards:
   - single-choice
 - uid: F861CE25-7763-477E-9784-12923BAE0646
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Change data capture", "Delta Lake", "Data security". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -3236,14 +3011,8 @@ cards:
   - multiple-choice
 - uid: 2E7FBBB7-9504-4C15-866F-1EB085BA30AA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Capturing source-level inserts, updates, and deletes."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Capturing source-level inserts, updates, and deletes" is {{CHOICE}}
   answer: >-
     Change data capture: Capturing source-level inserts, updates, and deletes.
 
@@ -3269,15 +3038,12 @@ cards:
   - drop-down
 - uid: 98D48757-3FD0-49C2-B283-F32838A8A066
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Change data capture: Reorganizing Delta storage to improve read efficiency. {{S1}}
-
-    - Partitioning: Reorganizing Delta storage to improve read efficiency. {{S2}}
-
-    - Dataflow Gen2: A visual data preparation experience based on Power Query. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Change data capture is "Reorganizing Delta storage to improve read efficiency.". {{S1}}
+    - The proposed definition of Partitioning is "Reorganizing Delta storage to improve read efficiency.". {{S2}}
+    - The proposed definition of Dataflow Gen2 is "A visual data preparation experience based on Power Query.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3326,15 +3092,12 @@ cards:
   - yes-no
 - uid: 4C04EDA7-6EE1-4CBC-9EDF-5D6039FAF802
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A code-first workspace for engineering and analysis. {{M1}}
-
-    - A central view of Fabric activity and execution history. {{M2}}
-
-    - Capturing source-level inserts, updates, and deletes. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A code-first workspace for engineering and analysis" is ______. {{M1}}
+    - The Microsoft Fabric term for "A central view of Fabric activity and execution history" is ______. {{M2}}
+    - The Microsoft Fabric term for "Capturing source-level inserts, updates, and deletes" is ______. {{M3}}
   answer: >-
     - Notebook: A code-first workspace for engineering and analysis.
 
@@ -3390,14 +3153,14 @@ cards:
   - matching
 - uid: B8BCEC5C-0A13-4025-A2AB-EC336CC8FA07
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A stored progress value for incremental processing."
-
-
-    **Proposed solution:** Use Watermark.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A stored progress value for incremental processing."
+    
+    Proposal: Use Watermark
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Watermark: A stored progress value for incremental processing.
 
@@ -3420,11 +3183,8 @@ cards:
   - solution-evaluation
 - uid: 9B58877F-B4E7-49A3-BAE1-DD6963F3EB8E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Watermark?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Watermark in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Watermark: A stored progress value for incremental processing.
 
@@ -3451,11 +3211,8 @@ cards:
   - single-choice
 - uid: 3F0D6F15-8C9A-4D49-B18C-6528888B107E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A stored progress value for incremental processing.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a stored progress value for incremental processing?
   answer: >-
     Watermark
 
@@ -3468,7 +3225,8 @@ cards:
   - fill-in-the-blank
 - uid: EB7F63F2-46F6-4F5B-941A-5510361E71D4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Watermark is and when you would use it.
+  question: |-
+    An administrator is evaluating Watermark in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A stored progress value for incremental processing.
 
@@ -3481,14 +3239,8 @@ cards:
   - open-question
 - uid: 7C9C631E-82C4-4895-A7E0-FEB06B9AB922
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A stored progress value for incremental processing."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A stored progress value for incremental processing". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Watermark: A stored progress value for incremental processing.
 
@@ -3515,7 +3267,8 @@ cards:
   - single-choice
 - uid: 4F699EA7-8764-44A1-B902-C0BF130FD5FA
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Idempotency", "Incremental ingestion", "Dataflow Gen2". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -3552,14 +3305,8 @@ cards:
   - multiple-choice
 - uid: 72F5EDDF-2DF4-4B73-BCE6-8DF4F23ECBE4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "The property that rerunning an operation does not duplicate effects."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "The property that rerunning an operation does not duplicate effects" is {{CHOICE}}
   answer: >-
     Idempotency: The property that rerunning an operation does not duplicate effects.
 
@@ -3585,15 +3332,12 @@ cards:
   - drop-down
 - uid: 9E5FFC33-4E10-47B3-9DA3-DB5D0DBFFA14
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Idempotency: The property that rerunning an operation does not duplicate effects. {{S1}}
-
-    - Watermark: A stored progress value for incremental processing. {{S2}}
-
-    - Git integration: An execution setting that reruns failed activities when configured. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Idempotency is "The property that rerunning an operation does not duplicate effects.". {{S1}}
+    - The proposed definition of Watermark is "A stored progress value for incremental processing.". {{S2}}
+    - The proposed definition of Git integration is "An execution setting that reruns failed activities when configured.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3642,15 +3386,12 @@ cards:
   - yes-no
 - uid: 0BA6CDA1-439F-4B1E-8276-A9C7F9A2FAFA
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A central view of Fabric activity and execution history. {{M1}}
-
-    - Poor efficiency caused by too many tiny data files. {{M2}}
-
-    - The property that rerunning an operation does not duplicate effects. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A central view of Fabric activity and execution history" is ______. {{M1}}
+    - The Microsoft Fabric term for "Poor efficiency caused by too many tiny data files" is ______. {{M2}}
+    - The Microsoft Fabric term for "The property that rerunning an operation does not duplicate effects" is ______. {{M3}}
   answer: >-
     - Monitoring hub: A central view of Fabric activity and execution history.
 
@@ -3706,14 +3447,14 @@ cards:
   - matching
 - uid: DE444063-58F2-4664-BB2B-4C75B8EB711D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "The property that rerunning an operation does not duplicate effects."
-
-
-    **Proposed solution:** Use Idempotency.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "The property that rerunning an operation does not duplicate effects."
+    
+    Proposal: Use Idempotency
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Idempotency: The property that rerunning an operation does not duplicate effects.
 
@@ -3736,11 +3477,8 @@ cards:
   - solution-evaluation
 - uid: 18EE8CFB-7863-4D89-A80D-D28F7F911E2C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Partitioning?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Partitioning in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Partitioning: Organizing data into subdivisions for access and processing.
 
@@ -3767,11 +3505,8 @@ cards:
   - single-choice
 - uid: EE48F138-A9DD-4A6B-9C8A-BE265208130B
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Organizing data into subdivisions for access and processing.
+  question: |-
+    Which Microsoft Fabric capability provides this function: organizing data into subdivisions for access and processing?
   answer: >-
     Partitioning
 
@@ -3784,7 +3519,8 @@ cards:
   - fill-in-the-blank
 - uid: 9AB8520C-F8C5-471D-B58A-75916205EF13
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Partitioning is and when you would use it.
+  question: |-
+    An administrator is evaluating Partitioning in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Organizing data into subdivisions for access and processing.
 
@@ -3797,14 +3533,8 @@ cards:
   - open-question
 - uid: 16B6AA50-DC36-4FAB-9EDA-AC5E2BE8AB97
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Organizing data into subdivisions for access and processing."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "Organizing data into subdivisions for access and processing". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Partitioning: Organizing data into subdivisions for access and processing.
 
@@ -3831,7 +3561,8 @@ cards:
   - single-choice
 - uid: E2D6D12A-18F5-445C-98DD-DE42F87D9728
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Partitioning", "Delta table merge", "OneLake". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -3868,14 +3599,8 @@ cards:
   - multiple-choice
 - uid: 96C47BFE-6E39-424C-B9BB-13CD98D70BA3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Poor efficiency caused by too many tiny data files."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Poor efficiency caused by too many tiny data files" is {{CHOICE}}
   answer: >-
     Small-file problem: Poor efficiency caused by too many tiny data files.
 
@@ -3901,15 +3626,12 @@ cards:
   - drop-down
 - uid: 1A12FECB-B961-40BF-875C-92BB52EE3517
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Small-file problem: Improving execution cost and performance of data operations. {{S1}}
-
-    - Delta table merge: A pattern for inserting and updating target table rows. {{S2}}
-
-    - Copy activity: Improving execution cost and performance of data operations. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Small-file problem is "Improving execution cost and performance of data operations.". {{S1}}
+    - The proposed definition of Delta table merge is "A pattern for inserting and updating target table rows.". {{S2}}
+    - The proposed definition of Copy activity is "Improving execution cost and performance of data operations.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3958,15 +3680,12 @@ cards:
   - yes-no
 - uid: 495F9CE0-00C2-4166-BD16-DCFC9EFB711B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Changes to data structure over time. {{M1}}
-
-    - Poor efficiency caused by too many tiny data files. {{M2}}
-
-    - ______ for moving data between supported sources and destinations. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Changes to data structure over time" is ______. {{M1}}
+    - The Microsoft Fabric term for "Poor efficiency caused by too many tiny data files" is ______. {{M2}}
+    - In Microsoft Fabric, ______ for moving data between supported sources and destinations. {{M3}}
   answer: >-
     - Schema evolution: Changes to data structure over time.
 
@@ -4022,14 +3741,14 @@ cards:
   - matching
 - uid: E534F907-605C-42B5-8F4E-18A88E66C59C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Poor efficiency caused by too many tiny data files."
-
-
-    **Proposed solution:** Use Capacity.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "Poor efficiency caused by too many tiny data files."
+    
+    Proposal: Use Capacity
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Small-file problem.
 
@@ -4052,11 +3771,8 @@ cards:
   - solution-evaluation
 - uid: D912E534-BFE6-42D9-8F08-6FE94D8B6781
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Small-file problem?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Small-file problem in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Small-file problem: Poor efficiency caused by too many tiny data files.
 
@@ -4083,11 +3799,8 @@ cards:
   - single-choice
 - uid: 5259A418-A93C-41B4-B7AB-D232246453AE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Reorganizing Delta storage to improve read efficiency.
+  question: |-
+    Which Microsoft Fabric capability provides this function: reorganizing Delta storage to improve read efficiency?
   answer: >-
     Optimize operation
 
@@ -4100,7 +3813,8 @@ cards:
   - fill-in-the-blank
 - uid: 7F4294C8-295A-419B-B2F1-014B2DEF5A3E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Optimize operation is and when you would use it.
+  question: |-
+    An administrator is evaluating Optimize operation in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Reorganizing Delta storage to improve read efficiency.
 
@@ -4113,14 +3827,8 @@ cards:
   - open-question
 - uid: 365A2B97-E9D1-4DC5-ABF2-325173DBDFBB
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Reorganizing Delta storage to improve read efficiency."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "Reorganizing Delta storage to improve read efficiency". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Optimize operation: Reorganizing Delta storage to improve read efficiency.
 
@@ -4147,7 +3855,8 @@ cards:
   - single-choice
 - uid: 6DA25CB9-7138-4289-9768-D404811FCD36
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Shortcut", "Optimize operation", "Schema evolution". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -4184,14 +3893,8 @@ cards:
   - multiple-choice
 - uid: CA57A464-62F2-460C-9F97-744E9FE54D95
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Reorganizing Delta storage to improve read efficiency."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Reorganizing Delta storage to improve read efficiency" is {{CHOICE}}
   answer: >-
     Optimize operation: Reorganizing Delta storage to improve read efficiency.
 
@@ -4217,15 +3920,12 @@ cards:
   - drop-down
 - uid: 334B98A6-D1EA-4BDA-9BE1-F748737985C4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Vacuum operation: Removing obsolete files according to retention settings. {{S1}}
-
-    - Change data capture: A cleaned and conformed data stage. {{S2}}
-
-    - Query optimization: Improving execution cost and performance of data operations. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Vacuum operation is "Removing obsolete files according to retention settings.". {{S1}}
+    - The proposed definition of Change data capture is "A cleaned and conformed data stage.". {{S2}}
+    - The proposed definition of Query optimization is "Improving execution cost and performance of data operations.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4274,15 +3974,12 @@ cards:
   - yes-no
 - uid: 22142F54-E36A-466B-8F5B-8691B8781CDA
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Organizing data into subdivisions for access and processing. {{M1}}
-
-    - Changes to data structure over time. {{M2}}
-
-    - Removing obsolete files according to retention settings. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Organizing data into subdivisions for access and processing" is ______. {{M1}}
+    - The Microsoft Fabric term for "Changes to data structure over time" is ______. {{M2}}
+    - The Microsoft Fabric term for "Removing obsolete files according to retention settings" is ______. {{M3}}
   answer: >-
     - Partitioning: Organizing data into subdivisions for access and processing.
 
@@ -4338,14 +4035,14 @@ cards:
   - matching
 - uid: 75E701E4-8DEA-4FC2-A6E0-DECD4949D867
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Removing obsolete files according to retention settings."
-
-
-    **Proposed solution:** Use Vacuum operation.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "Removing obsolete files according to retention settings."
+    
+    Proposal: Use Vacuum operation
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Vacuum operation: Removing obsolete files according to retention settings.
 
@@ -4368,11 +4065,8 @@ cards:
   - solution-evaluation
 - uid: DE41673D-392E-418F-8825-F7EBD74044EA
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Vacuum operation?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Vacuum operation in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Vacuum operation: Removing obsolete files according to retention settings.
 
@@ -4399,11 +4093,8 @@ cards:
   - single-choice
 - uid: 8E32D154-DD04-4DC2-9B94-5AA6B44E28B2
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Removing obsolete files according to retention settings.
+  question: |-
+    Which Microsoft Fabric capability provides this function: removing obsolete files according to retention settings?
   answer: >-
     Vacuum operation
 
@@ -4416,7 +4107,8 @@ cards:
   - fill-in-the-blank
 - uid: F9F9D988-BC24-4227-9D01-A5C117179562
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Shortcut is and when you would use it.
+  question: |-
+    An administrator is evaluating Shortcut in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A logical link to data stored in another supported location.
 
@@ -4429,14 +4121,8 @@ cards:
   - open-question
 - uid: 27D4F067-BD00-4EB7-83DA-A250C86F1D70
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A logical link to data stored in another supported location."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A logical link to data stored in another supported location". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Shortcut: A logical link to data stored in another supported location.
 
@@ -4463,7 +4149,8 @@ cards:
   - single-choice
 - uid: 2158BE7B-23BD-4958-8A13-632C5A179920
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Shortcut", "Incremental ingestion", "Fabric warehouse". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -4500,14 +4187,8 @@ cards:
   - multiple-choice
 - uid: C0C3C2AA-221B-4E93-A214-8C5AE229BEEB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A logical link to data stored in another supported location."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A logical link to data stored in another supported location" is {{CHOICE}}
   answer: >-
     Shortcut: A logical link to data stored in another supported location.
 
@@ -4533,15 +4214,12 @@ cards:
   - drop-down
 - uid: 5CB8B818-4358-4264-9567-8DCE14C12953
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Environment: Reorganizing Delta storage to improve read efficiency. {{S1}}
-
-    - Medallion architecture: A layered method organizing raw, refined, and curated data. {{S2}}
-
-    - Shortcut: Reorganizing Delta storage to improve read efficiency. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Environment is "Reorganizing Delta storage to improve read efficiency.". {{S1}}
+    - The proposed definition of Medallion architecture is "A layered method organizing raw, refined, and curated data.". {{S2}}
+    - The proposed definition of Shortcut is "Reorganizing Delta storage to improve read efficiency.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4590,15 +4268,12 @@ cards:
   - yes-no
 - uid: 6200BBF2-441F-497A-BF2E-B2D24F5DA561
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ for log and event analytics. {{M1}}
-
-    - A pattern for inserting and updating target table rows. {{M2}}
-
-    - A container for Fabric items and team access. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - In Microsoft Fabric, ______ for log and event analytics. {{M1}}
+    - The Microsoft Fabric term for "A pattern for inserting and updating target table rows" is ______. {{M2}}
+    - The Microsoft Fabric term for "A container for Fabric items and team access" is ______. {{M3}}
   answer: >-
     - Kusto Query Language: A query language for log and event analytics.
 
@@ -4654,14 +4329,14 @@ cards:
   - matching
 - uid: 22469235-EE4D-43D7-BCAD-37060A6E7A2F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A container for Fabric items and team access."
-
-
-    **Proposed solution:** Use Workspace.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A container for Fabric items and team access."
+    
+    Proposal: Use Workspace
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Workspace: A container for Fabric items and team access.
 
@@ -4684,11 +4359,8 @@ cards:
   - solution-evaluation
 - uid: 159DDA52-C51D-464E-A765-95D3F2920893
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Workspace?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Workspace in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Workspace: A container for Fabric items and team access.
 
@@ -4715,11 +4387,8 @@ cards:
   - single-choice
 - uid: 8F206068-23C7-4C6A-BC29-7AC16FE14525
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A container for Fabric items and team access.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a container for Fabric items and team access?
   answer: >-
     Workspace
 
@@ -4732,7 +4401,8 @@ cards:
   - fill-in-the-blank
 - uid: 3F640589-A472-4D37-B71A-06EF96F286F1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Workspace is and when you would use it.
+  question: |-
+    An administrator is evaluating Workspace in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A container for Fabric items and team access.
 
@@ -4745,14 +4415,8 @@ cards:
   - open-question
 - uid: 6D841FC5-D38B-4C20-890B-1BCA3287D228
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Compute resources used by Fabric workloads."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "Compute resources used by Fabric workloads". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Capacity: Compute resources used by Fabric workloads.
 
@@ -4779,7 +4443,8 @@ cards:
   - single-choice
 - uid: 89023212-6B18-4582-A7E7-D862A2F0D1B9
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Capacity", "Apache Spark", "Data quality check". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -4816,14 +4481,8 @@ cards:
   - multiple-choice
 - uid: 901B0246-46DB-4594-9452-A17869B6C8CE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Compute resources used by Fabric workloads."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Compute resources used by Fabric workloads" is {{CHOICE}}
   answer: >-
     Capacity: Compute resources used by Fabric workloads.
 
@@ -4849,15 +4508,12 @@ cards:
   - drop-down
 - uid: F71B8B0A-6359-4901-BFE8-AECE5C0719C7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Capacity: Compute resources used by Fabric workloads. {{S1}}
-
-    - Copy activity: Improving execution cost and performance of data operations. {{S2}}
-
-    - Kusto Query Language: A cleaned and conformed data stage. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Capacity is "Compute resources used by Fabric workloads.". {{S1}}
+    - The proposed definition of Copy activity is "Improving execution cost and performance of data operations.". {{S2}}
+    - The proposed definition of Kusto Query Language is "A cleaned and conformed data stage.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4906,15 +4562,12 @@ cards:
   - yes-no
 - uid: C63F19D6-FD9D-474C-AFB6-2695BC808E6D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A value supplied to a reusable pipeline run. {{M1}}
-
-    - A stored progress value for incremental processing. {{M2}}
-
-    - Compute resources used by Fabric workloads. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A value supplied to a reusable pipeline run" is ______. {{M1}}
+    - The Microsoft Fabric term for "A stored progress value for incremental processing" is ______. {{M2}}
+    - The Microsoft Fabric term for "Compute resources used by Fabric workloads" is ______. {{M3}}
   answer: >-
     - Pipeline parameter: A value supplied to a reusable pipeline run.
 
@@ -4970,14 +4623,14 @@ cards:
   - matching
 - uid: 972AA41F-6DAB-4283-9697-31B8018A55FF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A configured compute environment for Spark workloads."
-
-
-    **Proposed solution:** Use Spark pool.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A configured compute environment for Spark workloads."
+    
+    Proposal: Use Spark pool
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Spark pool: A configured compute environment for Spark workloads.
 
@@ -5000,11 +4653,8 @@ cards:
   - solution-evaluation
 - uid: 4D4C66FE-DE4E-4433-96DF-ED04A4DC1D6B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Spark pool?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Spark pool in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Spark pool: A configured compute environment for Spark workloads.
 
@@ -5031,11 +4681,8 @@ cards:
   - single-choice
 - uid: FF0DC77E-BD59-456F-81A1-288B168DF3BE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A configured compute environment for Spark workloads.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a configured compute environment for Spark workloads?
   answer: >-
     Spark pool
 
@@ -5048,7 +4695,8 @@ cards:
   - fill-in-the-blank
 - uid: 363A4B17-8086-4D21-BF0C-2C5D2EDB0EB7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Spark pool is and when you would use it.
+  question: |-
+    An administrator is evaluating Spark pool in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A configured compute environment for Spark workloads.
 
@@ -5061,14 +4709,8 @@ cards:
   - open-question
 - uid: 2114C6FC-D8CC-4FD9-AE68-9D8DE0058819
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A configured compute environment for Spark workloads."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A configured compute environment for Spark workloads". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Spark pool: A configured compute environment for Spark workloads.
 
@@ -5095,7 +4737,8 @@ cards:
   - single-choice
 - uid: 99893EA3-2428-44D8-8198-8CCD790CF0ED
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Data quality check", "Optimize operation", "Environment". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -5132,14 +4775,8 @@ cards:
   - multiple-choice
 - uid: D8433C9F-4912-4992-8A95-BF65BCC3797C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A reusable configuration of libraries and compute dependencies."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A reusable configuration of libraries and compute dependencies" is {{CHOICE}}
   answer: >-
     Environment: A reusable configuration of libraries and compute dependencies.
 
@@ -5165,15 +4802,12 @@ cards:
   - drop-down
 - uid: B5099198-58D7-40AC-829B-B32DA581CAEE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Silver layer: A cleaned and conformed data stage. {{S1}}
-
-    - Notebook: A code-first workspace for engineering and analysis. {{S2}}
-
-    - Environment: Reorganizing Delta storage to improve read efficiency. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Silver layer is "A cleaned and conformed data stage.". {{S1}}
+    - The proposed definition of Notebook is "A code-first workspace for engineering and analysis.". {{S2}}
+    - The proposed definition of Environment is "Reorganizing Delta storage to improve read efficiency.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5222,15 +4856,12 @@ cards:
   - yes-no
 - uid: 2470E248-FE0A-440E-A33F-4EAD6D6905CE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A central view of Fabric activity and execution history. {{M1}}
-
-    - A reusable configuration of libraries and compute dependencies. {{M2}}
-
-    - Distributed processing for large datasets. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A central view of Fabric activity and execution history" is ______. {{M1}}
+    - The Microsoft Fabric term for "A reusable configuration of libraries and compute dependencies" is ______. {{M2}}
+    - The Microsoft Fabric term for "Distributed processing for large datasets" is ______. {{M3}}
   answer: >-
     - Monitoring hub: A central view of Fabric activity and execution history.
 
@@ -5286,14 +4917,14 @@ cards:
   - matching
 - uid: C8CA6340-6F7E-4ED1-B333-B8B753FF59C0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A reusable configuration of libraries and compute dependencies."
-
-
-    **Proposed solution:** Use Data lineage.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A reusable configuration of libraries and compute dependencies."
+    
+    Proposal: Use Data lineage
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Environment.
 
@@ -5316,11 +4947,8 @@ cards:
   - solution-evaluation
 - uid: 14FCE6AD-4A8C-49B4-B9B7-F8643BF67858
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Deployment pipeline?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Deployment pipeline in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Deployment pipeline: A mechanism to promote supported items through lifecycle stages.
 
@@ -5347,11 +4975,8 @@ cards:
   - single-choice
 - uid: DD871384-DA20-48FE-937E-E5EE5916F80C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A mechanism to promote supported items through lifecycle stages.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a mechanism to promote supported items through lifecycle stages?
   answer: >-
     Deployment pipeline
 
@@ -5364,7 +4989,8 @@ cards:
   - fill-in-the-blank
 - uid: BA79E27E-A52E-431B-9029-1BB364F07240
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Deployment pipeline is and when you would use it.
+  question: |-
+    An administrator is evaluating Deployment pipeline in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A mechanism to promote supported items through lifecycle stages.
 
@@ -5377,14 +5003,8 @@ cards:
   - open-question
 - uid: 439C1EC9-C818-4EE3-A89A-AFC1467DB3F7
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A mechanism to promote supported items through lifecycle stages."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A mechanism to promote supported items through lifecycle stages". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Deployment pipeline: A mechanism to promote supported items through lifecycle stages.
 
@@ -5411,7 +5031,8 @@ cards:
   - single-choice
 - uid: F2DF3E4B-1C92-4DE4-9FD6-34BEBE1FD9BF
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Deployment pipeline", "Notebook", "Fabric warehouse". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -5448,14 +5069,8 @@ cards:
   - multiple-choice
 - uid: 5C59C320-18AF-41DC-9C2E-9E1D06C01236
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Source-control integration for eligible Fabric resources."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Source-control integration for eligible Fabric resources" is {{CHOICE}}
   answer: >-
     Git integration: Source-control integration for eligible Fabric resources.
 
@@ -5481,15 +5096,12 @@ cards:
   - drop-down
 - uid: 19DCD126-C2BF-4C16-9BE3-CEEC78428045
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Environment: A reusable configuration of libraries and compute dependencies. {{S1}}
-
-    - Delta Lake: Poor efficiency caused by too many tiny data files. {{S2}}
-
-    - Git integration: Poor efficiency caused by too many tiny data files. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Environment is "A reusable configuration of libraries and compute dependencies.". {{S1}}
+    - The proposed definition of Delta Lake is "Poor efficiency caused by too many tiny data files.". {{S2}}
+    - The proposed definition of Git integration is "Poor efficiency caused by too many tiny data files.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5538,15 +5150,12 @@ cards:
   - yes-no
 - uid: 32B222B9-822C-4298-9FF8-024C993BE385
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A table format providing transactional reliability on data lakes. {{M1}}
-
-    - Source-control integration for eligible Fabric resources. {{M2}}
-
-    - Changes to data structure over time. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A table format providing transactional reliability on data lakes" is ______. {{M1}}
+    - The Microsoft Fabric term for "Source-control integration for eligible Fabric resources" is ______. {{M2}}
+    - The Microsoft Fabric term for "Changes to data structure over time" is ______. {{M3}}
   answer: >-
     - Delta Lake: A table format providing transactional reliability on data lakes.
 
@@ -5602,14 +5211,14 @@ cards:
   - matching
 - uid: 4F0AE6EC-38F4-4A60-9705-F9506865B206
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Source-control integration for eligible Fabric resources."
-
-
-    **Proposed solution:** Use Git integration.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "Source-control integration for eligible Fabric resources."
+    
+    Proposal: Use Git integration
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Git integration: Source-control integration for eligible Fabric resources.
 
@@ -5632,11 +5241,8 @@ cards:
   - solution-evaluation
 - uid: 92CE5D16-9310-4206-9AD5-271B7066BAFA
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Git integration?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Git integration in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Git integration: Source-control integration for eligible Fabric resources.
 
@@ -5663,11 +5269,8 @@ cards:
   - single-choice
 - uid: 1BEF0A58-1460-4F57-9C1A-D972182C5F05
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A central view of Fabric activity and execution history.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a central view of Fabric activity and execution history?
   answer: >-
     Monitoring hub
 
@@ -5680,7 +5283,8 @@ cards:
   - fill-in-the-blank
 - uid: 9CEE807D-4C77-4BBF-A090-8C29F1C91788
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Monitoring hub is and when you would use it.
+  question: |-
+    An administrator is evaluating Monitoring hub in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A central view of Fabric activity and execution history.
 
@@ -5693,14 +5297,8 @@ cards:
   - open-question
 - uid: DC1502BD-09D3-4819-8141-293DD5A93ED2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A central view of Fabric activity and execution history."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A central view of Fabric activity and execution history". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Monitoring hub: A central view of Fabric activity and execution history.
 
@@ -5727,7 +5325,8 @@ cards:
   - single-choice
 - uid: D284B541-9401-474F-AC69-013E6657D162
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Data quality check", "Monitoring hub", "Notebook". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -5764,14 +5363,8 @@ cards:
   - multiple-choice
 - uid: B5167BE7-8B38-467D-A292-B31561784241
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A central view of Fabric activity and execution history."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A central view of Fabric activity and execution history" is {{CHOICE}}
   answer: >-
     Monitoring hub: A central view of Fabric activity and execution history.
 
@@ -5797,15 +5390,12 @@ cards:
   - drop-down
 - uid: 5D9C8C01-EC0D-498B-974F-B0247010C074
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Change data capture: Capturing source-level inserts, updates, and deletes. {{S1}}
-
-    - Watermark: A stored progress value for incremental processing. {{S2}}
-
-    - Pipeline retry: A logical link to data stored in another supported location. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Change data capture is "Capturing source-level inserts, updates, and deletes.". {{S1}}
+    - The proposed definition of Watermark is "A stored progress value for incremental processing.". {{S2}}
+    - The proposed definition of Pipeline retry is "A logical link to data stored in another supported location.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5854,15 +5444,12 @@ cards:
   - yes-no
 - uid: 18FB4EAF-B306-419A-AE40-D570577F470A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A table format providing transactional reliability on data lakes. {{M1}}
-
-    - A cleaned and conformed data stage. {{M2}}
-
-    - An execution setting that reruns failed activities when configured. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "A table format providing transactional reliability on data lakes" is ______. {{M1}}
+    - The Microsoft Fabric term for "A cleaned and conformed data stage" is ______. {{M2}}
+    - The Microsoft Fabric term for "An execution setting that reruns failed activities when configured" is ______. {{M3}}
   answer: >-
     - Delta Lake: A table format providing transactional reliability on data lakes.
 
@@ -5918,14 +5505,14 @@ cards:
   - matching
 - uid: E7497583-9650-4620-9F3D-7C2CDE58DEE9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "An execution setting that reruns failed activities when configured."
-
-
-    **Proposed solution:** Use Data pipeline.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "An execution setting that reruns failed activities when configured."
+    
+    Proposal: Use Data pipeline
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Pipeline retry.
 
@@ -5948,11 +5535,8 @@ cards:
   - solution-evaluation
 - uid: A45D1D0C-BD37-49A1-9B0A-5D557457BE68
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Pipeline retry?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Pipeline retry in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Pipeline retry: An execution setting that reruns failed activities when configured.
 
@@ -5979,11 +5563,8 @@ cards:
   - single-choice
 - uid: 68F1574D-2341-4035-AC83-CDB803BD3E23
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An execution setting that reruns failed activities when configured.
+  question: |-
+    Which Microsoft Fabric capability provides this function: an execution setting that reruns failed activities when configured?
   answer: >-
     Pipeline retry
 
@@ -5996,7 +5577,8 @@ cards:
   - fill-in-the-blank
 - uid: C7275735-8041-43C4-9CDC-27F4346FA6BE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Pipeline parameter is and when you would use it.
+  question: |-
+    An administrator is evaluating Pipeline parameter in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A value supplied to a reusable pipeline run.
 
@@ -6009,14 +5591,8 @@ cards:
   - open-question
 - uid: C14DABD0-BB82-40F2-95EC-5B9432E9ED61
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A value supplied to a reusable pipeline run."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A value supplied to a reusable pipeline run". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Pipeline parameter: A value supplied to a reusable pipeline run.
 
@@ -6043,7 +5619,8 @@ cards:
   - single-choice
 - uid: 884C2D87-79E9-4417-ACD6-08739D329ACF
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Dataflow Gen2", "Pipeline parameter", "Notebook". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -6080,14 +5657,8 @@ cards:
   - multiple-choice
 - uid: E617045B-CBDB-49F4-87D7-3A252C55C0E5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A value supplied to a reusable pipeline run."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "A value supplied to a reusable pipeline run" is {{CHOICE}}
   answer: >-
     Pipeline parameter: A value supplied to a reusable pipeline run.
 
@@ -6113,15 +5684,12 @@ cards:
   - drop-down
 - uid: 65409624-086E-47FB-B01B-408760C5FF98
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Medallion architecture: A layered method organizing raw, refined, and curated data. {{S1}}
-
-    - Gold layer: A business-ready curated data stage. {{S2}}
-
-    - Pipeline parameter: Distributed processing for large datasets. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Medallion architecture is "A layered method organizing raw, refined, and curated data.". {{S1}}
+    - The proposed definition of Gold layer is "A business-ready curated data stage.". {{S2}}
+    - The proposed definition of Pipeline parameter is "Distributed processing for large datasets.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6170,15 +5738,12 @@ cards:
   - yes-no
 - uid: 120DE8E0-2D7F-49DD-BE2C-4D82FCE3017A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Capturing source-level inserts, updates, and deletes. {{M1}}
-
-    - A layered method organizing raw, refined, and curated data. {{M2}}
-
-    - A validation of schema, completeness, uniqueness, or correctness. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Capturing source-level inserts, updates, and deletes" is ______. {{M1}}
+    - The Microsoft Fabric term for "A layered method organizing raw, refined, and curated data" is ______. {{M2}}
+    - The Microsoft Fabric term for "A validation of schema, completeness, uniqueness, or correctness" is ______. {{M3}}
   answer: >-
     - Change data capture: Capturing source-level inserts, updates, and deletes.
 
@@ -6234,14 +5799,14 @@ cards:
   - matching
 - uid: E98123D0-7E3A-4F95-9F59-0609E67329B6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A validation of schema, completeness, uniqueness, or correctness."
-
-
-    **Proposed solution:** Use Data quality check.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A validation of schema, completeness, uniqueness, or correctness."
+    
+    Proposal: Use Data quality check
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Data quality check: A validation of schema, completeness, uniqueness, or correctness.
 
@@ -6264,11 +5829,8 @@ cards:
   - solution-evaluation
 - uid: 234474C2-2FA4-47C7-80F7-A3F6F14C491D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data quality check?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Data quality check in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Data quality check: A validation of schema, completeness, uniqueness, or correctness.
 
@@ -6295,11 +5857,8 @@ cards:
   - single-choice
 - uid: 7EF8236F-0FE5-40DD-9DEE-2C9311FBBBB3
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A validation of schema, completeness, uniqueness, or correctness.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a validation of schema, completeness, uniqueness, or correctness?
   answer: >-
     Data quality check
 
@@ -6312,7 +5871,8 @@ cards:
   - fill-in-the-blank
 - uid: 88730646-E935-4E91-8685-D5C90D9001FC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data quality check is and when you would use it.
+  question: |-
+    An administrator is evaluating Data quality check in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A validation of schema, completeness, uniqueness, or correctness.
 
@@ -6325,14 +5885,8 @@ cards:
   - open-question
 - uid: 4B333853-600C-40E8-B8C8-AE08A591B434
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Changes to data structure over time."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "Changes to data structure over time". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Schema evolution: Changes to data structure over time.
 
@@ -6359,7 +5913,8 @@ cards:
   - single-choice
 - uid: F451629C-8537-4A82-B517-F3E85D039E73
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Idempotency", "Schema evolution", "Bronze layer". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -6396,14 +5951,8 @@ cards:
   - multiple-choice
 - uid: B8B08B8D-6CB4-4BC1-B9E0-C80F94B758DD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Changes to data structure over time."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Changes to data structure over time" is {{CHOICE}}
   answer: >-
     Schema evolution: Changes to data structure over time.
 
@@ -6429,15 +5978,12 @@ cards:
   - drop-down
 - uid: 8A65BF9E-9E81-4881-8BA2-B73709F876C7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Pipeline retry: An execution setting that reruns failed activities when configured. {{S1}}
-
-    - Deployment pipeline: A mechanism to promote supported items through lifecycle stages. {{S2}}
-
-    - Schema evolution: Removing obsolete files according to retention settings. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Pipeline retry is "An execution setting that reruns failed activities when configured.". {{S1}}
+    - The proposed definition of Deployment pipeline is "A mechanism to promote supported items through lifecycle stages.". {{S2}}
+    - The proposed definition of Schema evolution is "Removing obsolete files according to retention settings.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6486,15 +6032,12 @@ cards:
   - yes-no
 - uid: 26D1D98F-5DE4-45DF-9579-4623DFC99D67
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Changes to data structure over time. {{M1}}
-
-    - A layered method organizing raw, refined, and curated data. {{M2}}
-
-    - A configured compute environment for Spark workloads. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Changes to data structure over time" is ______. {{M1}}
+    - The Microsoft Fabric term for "A layered method organizing raw, refined, and curated data" is ______. {{M2}}
+    - The Microsoft Fabric term for "A configured compute environment for Spark workloads" is ______. {{M3}}
   answer: >-
     - Schema evolution: Changes to data structure over time.
 
@@ -6550,14 +6093,14 @@ cards:
   - matching
 - uid: C9124678-3589-4C70-A1B9-1D82994E1E8E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A record of data movement and dependencies."
-
-
-    **Proposed solution:** Use Data pipeline.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "A record of data movement and dependencies."
+    
+    Proposal: Use Data pipeline
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Data lineage.
 
@@ -6580,11 +6123,8 @@ cards:
   - solution-evaluation
 - uid: 3BAA7A39-DC52-49C4-B32F-07134C93BC27
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data lineage?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Data lineage in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Data lineage: A record of data movement and dependencies.
 
@@ -6611,11 +6151,8 @@ cards:
   - single-choice
 - uid: DD538BD0-5E85-4915-9468-07CE8A8D9DDF
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A record of data movement and dependencies.
+  question: |-
+    Which Microsoft Fabric capability provides this function: a record of data movement and dependencies?
   answer: >-
     Data lineage
 
@@ -6628,7 +6165,8 @@ cards:
   - fill-in-the-blank
 - uid: 7AEBC3C1-1984-4613-8E3C-1546C4196393
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data lineage is and when you would use it.
+  question: |-
+    An administrator is evaluating Data lineage in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A record of data movement and dependencies.
 
@@ -6641,14 +6179,8 @@ cards:
   - open-question
 - uid: A89753A8-3D08-4A89-AE10-546D2ABD700E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A record of data movement and dependencies."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "A record of data movement and dependencies". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Data lineage: A record of data movement and dependencies.
 
@@ -6675,7 +6207,8 @@ cards:
   - single-choice
 - uid: 768B38EA-FD57-41D1-84BB-4BB1618B9FD5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Delta Lake", "Data security", "Optimize operation". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 
@@ -6712,14 +6245,8 @@ cards:
   - multiple-choice
 - uid: 891FBBED-D7E7-48AD-A842-00ECCEFC4390
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Controls preventing unauthorized data access or disclosure."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Microsoft Fabric capability for "Controls preventing unauthorized data access or disclosure" is {{CHOICE}}
   answer: >-
     Data security: Controls preventing unauthorized data access or disclosure.
 
@@ -6745,15 +6272,12 @@ cards:
   - drop-down
 - uid: 061DD180-BD91-402E-9F34-6D4D222099E5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Git integration: Source-control integration for eligible Fabric resources. {{S1}}
-
-    - Shortcut: A raw data landing stage in a medallion design. {{S2}}
-
-    - Data security: Controls preventing unauthorized data access or disclosure. {{S3}}
+  question: |-
+    For each proposed Microsoft Fabric claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Git integration is "Source-control integration for eligible Fabric resources.". {{S1}}
+    - The proposed definition of Shortcut is "A raw data landing stage in a medallion design.". {{S2}}
+    - The proposed definition of Data security is "Controls preventing unauthorized data access or disclosure.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6802,15 +6326,12 @@ cards:
   - yes-no
 - uid: 1DDDB88C-34FF-4A6D-8753-E63A10CCB921
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Controls preventing unauthorized data access or disclosure. {{M1}}
-
-    - Distributed processing for large datasets. {{M2}}
-
-    - A table format providing transactional reliability on data lakes. {{M3}}
+  question: |-
+    Match each Microsoft Fabric description to its corresponding concept or service.
+    
+    - The Microsoft Fabric term for "Controls preventing unauthorized data access or disclosure" is ______. {{M1}}
+    - The Microsoft Fabric term for "Distributed processing for large datasets" is ______. {{M2}}
+    - The Microsoft Fabric term for "A table format providing transactional reliability on data lakes" is ______. {{M3}}
   answer: >-
     - Data security: Controls preventing unauthorized data access or disclosure.
 
@@ -6866,14 +6387,14 @@ cards:
   - matching
 - uid: 6ED0290A-20CF-426C-912D-A29EA74AD7C9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Controls preventing unauthorized data access or disclosure."
-
-
-    **Proposed solution:** Use Data security.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: You need the capability described as follows: "Controls preventing unauthorized data access or disclosure."
+    
+    Proposal: Use Data security
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Data security: Controls preventing unauthorized data access or disclosure.
 
@@ -6896,11 +6417,8 @@ cards:
   - solution-evaluation
 - uid: BBDBC56B-C308-4875-86C7-8EA58A27782E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Query optimization?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Query optimization in Microsoft Fabric? {{CHOICE}}
   answer: >-
     Query optimization: Improving execution cost and performance of data operations.
 
@@ -6927,11 +6445,8 @@ cards:
   - single-choice
 - uid: 820B6352-C46B-4EF2-9D8B-73DDB7B81780
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Improving execution cost and performance of data operations.
+  question: |-
+    Which Microsoft Fabric capability provides this function: improving execution cost and performance of data operations?
   answer: >-
     Query optimization
 
@@ -6944,7 +6459,8 @@ cards:
   - fill-in-the-blank
 - uid: 2D1EE046-35E7-482C-89BB-33A8E50205EB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Query optimization is and when you would use it.
+  question: |-
+    An administrator is evaluating Query optimization in Microsoft Fabric. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Improving execution cost and performance of data operations.
 
@@ -6957,14 +6473,8 @@ cards:
   - open-question
 - uid: B7B92273-C2E8-47D5-9F91-25F4D8029137
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Improving execution cost and performance of data operations."
-
-
-    {{CHOICE}}
+  question: |-
+    A Microsoft Fabric team needs a capability described as "Improving execution cost and performance of data operations". Which option fits the requirement? {{CHOICE}}
   answer: >-
     Query optimization: Improving execution cost and performance of data operations.
 
@@ -6991,7 +6501,8 @@ cards:
   - single-choice
 - uid: B6225B16-5D48-4E9A-B58E-F29444CB4B6B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Delta Lake", "Query optimization", "Bronze layer". Which concept-to-description pairings are correct in Microsoft Fabric?
   answer: >-
     Correct statements:
 

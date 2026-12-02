@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: 616AA956-B4BE-4D49-8B49-E34049047449
   instructions: Choose the best answer.
-  question: >-
-    What are Scrum's three empirical pillars?
-
-
-    {{CHOICE}}
+  question: "Which three pillars underpin Scrum's empirical approach?\n\n{{CHOICE}}"
   answer: >-
     Transparency, inspection, and adaptation.
 
@@ -36,7 +32,7 @@ cards:
   - single-choice
 - uid: 9C7226BA-5BCE-4EA6-AD0E-E568E0681485
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the empiricism topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -73,15 +69,7 @@ cards:
   - multiple-choice
 - uid: 2D8B7FC1-5E38-4918-809C-0E263BAD21C3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S1}}
-
-    - How should success for a feature be framed? Answer: Stale items, unclear goals, duplicate demands, and little evidence for ordering. {{S2}}
-
-    - Is Product Backlog refinement a mandatory standalone Scrum event? Answer: No; items should be sufficiently understood for the relevant decisions. {{S3}}
+  question: "Are the listed question-and-answer pairs accurate?"
   answer: >-
     Correct pairings:
 
@@ -130,15 +118,7 @@ cards:
   - yes-no
 - uid: C3422604-29C0-462F-AE30-9CD06A9208B8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How do acceptance criteria relate to the Definition of Done? {{M1}}
-
-    - What are Scrum's three empirical pillars? {{M2}}
-
-    - Who can participate in Product Backlog refinement? {{M3}}
+  question: "Match each Scrum question with its correct answer."
   answer: >-
     - How do acceptance criteria relate to the Definition of Done? Answer: Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment.
 
@@ -194,14 +174,7 @@ cards:
   - matching
 - uid: A6D5ACF5-8BC2-45EC-A09F-D90381708B8B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three empirical pillars?
-
-
-    **Proposed answer:** Transparency, inspection, and adaptation.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which three pillars underpin Scrum's empirical approach?\n\n**Suggested response:** Transparency, inspection, and adaptation.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Transparency, inspection, and adaptation.
 
@@ -224,11 +197,7 @@ cards:
   - solution-evaluation
 - uid: 75503578-8BCA-4784-9D30-3924664205EA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "What makes an empirical approach appropriate for complex product work?\n\n{{CHOICE}}"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -254,7 +223,7 @@ cards:
   - drop-down
 - uid: 558D4477-F700-414D-87F7-2F6937EDB834
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is an empirical approach appropriate for complex product work?
+  question: "Why should an empirical approach be considered appropriate for complex product work?"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -267,11 +236,7 @@ cards:
   - open-question
 - uid: 8ED6190A-C4ED-4355-AAF8-618D45702843
   instructions: Choose the best answer.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "What is the reason an empirical approach is appropriate for complex product work?\n\n{{CHOICE}}"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -298,7 +263,7 @@ cards:
   - single-choice
 - uid: FC862E5E-CB15-497F-8E1A-D6896FD1F7E3
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the complexity topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -335,15 +300,7 @@ cards:
   - multiple-choice
 - uid: 39DEF797-ED70-4F15-ACD4-9DC3C73E973E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S1}}
-
-    - What is the purpose of the Sprint Retrospective? Answer: No; items should be sufficiently understood for the relevant decisions. {{S2}}
-
-    - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S3}}
+  question: "Does each question below have the proposed correct answer?"
   answer: >-
     Correct pairings:
 
@@ -392,15 +349,7 @@ cards:
   - yes-no
 - uid: 6E28026A-7C9D-44C7-A50D-833B081CA129
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can a Product Backlog item help expose uncertainty? {{M1}}
-
-    - What is a vertical slice of a Product Backlog item? {{M2}}
-
-    - Which five values underpin Scrum? {{M3}}
+  question: "Pair every Scrum prompt below with the response that fits."
   answer: >-
     - How can a Product Backlog item help expose uncertainty? Answer: Record assumptions and identify a small experiment or spike to reduce the most important risk.
 
@@ -456,14 +405,7 @@ cards:
   - matching
 - uid: EBD2CEAC-F6F5-4952-8F5E-72A5BEB69F55
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Which five values underpin Scrum?
-
-
-    **Proposed answer:** It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which five values guide behavior in Scrum?\n\n**Suggested response:** It communicates the single objective for the Sprint and gives flexibility in the exact work performed.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Commitment, Focus, Openness, Respect, and Courage.
 
@@ -486,11 +428,7 @@ cards:
   - solution-evaluation
 - uid: DF10B67D-4BE4-4BD0-B3FC-FB1BADDD7261
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "Which five values guide behavior in Scrum?\n\n{{CHOICE}}"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -516,7 +454,7 @@ cards:
   - drop-down
 - uid: 0C3AC6CB-065D-4455-A3CA-6FD2AC90EF3D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Which five values underpin Scrum?
+  question: "Name the five values that underpin Scrum."
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -529,11 +467,7 @@ cards:
   - open-question
 - uid: 9E1E8812-FBC9-4E6D-BE95-E655DEB72FB2
   instructions: Choose the best answer.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "What are the five values at the heart of Scrum?\n\n{{CHOICE}}"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -560,7 +494,7 @@ cards:
   - single-choice
 - uid: 672A0A10-A6D6-4FEF-864F-5F0D28B8F991
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the accountabilities topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -597,15 +531,7 @@ cards:
   - multiple-choice
 - uid: C85C29E2-C951-48C8-B890-E6F6F35924D8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is inspected during the Sprint Review? Answer: The outcome of the Sprint and progress toward the Product Goal. {{S1}}
-
-    - What indicates an unhealthy Product Backlog? Answer: Stale items, unclear goals, duplicate demands, and little evidence for ordering. {{S2}}
-
-    - What are Scrum's three accountabilities? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}
+  question: "Check the paired answers: are they accurate for the listed questions?"
   answer: >-
     Correct pairings:
 
@@ -654,15 +580,7 @@ cards:
   - yes-no
 - uid: D33A7979-9EBA-41C1-98C8-D3300B4C78C1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How do acceptance criteria relate to the Definition of Done? {{M1}}
-
-    - What is the purpose of the Sprint Retrospective? {{M2}}
-
-    - What are Scrum's three accountabilities? {{M3}}
+  question: "Which answer belongs with each Scrum question?"
   answer: >-
     - How do acceptance criteria relate to the Definition of Done? Answer: Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment.
 
@@ -718,14 +636,7 @@ cards:
   - matching
 - uid: FF053F3F-0EF8-49D7-B79B-3B65226C3A64
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three accountabilities?
-
-
-    **Proposed answer:** Product Owner, Scrum Master, and Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which three accountabilities make up a Scrum Team?\n\n**Suggested response:** Product Owner, Scrum Master, and Developers.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Product Owner, Scrum Master, and Developers.
 
@@ -748,11 +659,7 @@ cards:
   - solution-evaluation
 - uid: BF94FDF7-BA50-4E68-8540-156AE46EE1B3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What are Scrum's three accountabilities?
-
-
-    {{CHOICE}}
+  question: "Which three accountabilities make up a Scrum Team?\n\n{{CHOICE}}"
   answer: >-
     Product Owner, Scrum Master, and Developers.
 
@@ -778,7 +685,7 @@ cards:
   - drop-down
 - uid: 6C1E38F1-7C96-48A0-AE0B-F932C64F9B6F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who determines how selected Product Backlog items are turned into an Increment?
+  question: "Who decides how to turn selected Product Backlog items into an Increment?"
   answer: >-
     The Developers.
 
@@ -791,11 +698,7 @@ cards:
   - open-question
 - uid: 1D752A8B-CBC5-43D6-BE2F-A7A9AFF594C8
   instructions: Choose the best answer.
-  question: >-
-    Who determines how selected Product Backlog items are turned into an Increment?
-
-
-    {{CHOICE}}
+  question: "Which accountability determines how selected Product Backlog items become an Increment?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -822,7 +725,7 @@ cards:
   - single-choice
 - uid: 10EBB9C7-7A32-42D7-B5BA-562D77F01AC7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the self management topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -859,15 +762,7 @@ cards:
   - multiple-choice
 - uid: F81349B2-2240-426A-9B36-76165408096E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of a Sprint Goal? Answer: No; refinement is an ongoing activity. {{S1}}
-
-    - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers. {{S3}}
+  question: "Are these Scrum questions matched to the right answers?"
   answer: >-
     Correct pairings:
 
@@ -916,15 +811,7 @@ cards:
   - yes-no
 - uid: B9786C40-3855-4ACC-802C-E0D6F28B8ADD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M1}}
-
-    - What should happen when an influential stakeholder demands immediate inclusion of a feature? {{M2}}
-
-    - What are Scrum's three empirical pillars? {{M3}}
+  question: "Connect each prompt to its corresponding Scrum answer."
   answer: >-
     - Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers.
 
@@ -980,14 +867,7 @@ cards:
   - matching
 - uid: 08AFAF4A-6B14-47F0-BCCC-7D49EEBCA54A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who is accountable for maximizing the value of the product?
-
-
-    **Proposed answer:** The Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which Scrum accountability is responsible for maximizing product value?\n\n**Suggested response:** The Developers.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The Product Owner.
 
@@ -1010,11 +890,7 @@ cards:
   - solution-evaluation
 - uid: 0A145660-7EE7-43A5-BA68-0C77E7C42B7D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "Which Scrum accountability is responsible for maximizing product value?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -1040,7 +916,7 @@ cards:
   - drop-down
 - uid: 076268CB-DC97-43CB-8216-BD8DBDA05CAD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for maximizing the value of the product?
+  question: "Who owns the accountability for maximizing the product's value?"
   answer: >-
     The Product Owner.
 
@@ -1053,11 +929,7 @@ cards:
   - open-question
 - uid: 97932956-BE31-4B18-9A31-415EE1BB6701
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "Which role is accountable for achieving the greatest possible product value?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -1084,7 +956,7 @@ cards:
   - single-choice
 - uid: 30409F8C-6602-4D25-A92F-8A5368E3A09D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the product owner topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1121,15 +993,7 @@ cards:
   - multiple-choice
 - uid: 80E57DA4-ED96-48AA-A6FF-1E154DD285FC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S1}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S2}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}
+  question: "Is each proposed answer correct for its accompanying question?"
   answer: >-
     Correct pairings:
 
@@ -1178,15 +1042,7 @@ cards:
   - yes-no
 - uid: 3C6F8CD9-F1CE-4431-BA52-683529D92909
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - Is Product Backlog refinement a mandatory standalone Scrum event? {{M2}}
-
-    - What is the purpose of a Sprint Goal? {{M3}}
+  question: "For every question below, select the matching answer."
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1242,14 +1098,7 @@ cards:
   - matching
 - uid: ED4F78C7-7E86-4F12-960D-5F097991990C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a Scrum Master's core accountability?
-
-
-    **Proposed answer:** An emergent, ordered list of what is needed to improve the product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which responsibility is central to the Scrum Master's accountability?\n\n**Suggested response:** An emergent, ordered list of what is needed to improve the product.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1272,11 +1121,7 @@ cards:
   - solution-evaluation
 - uid: A1CD945D-0CFF-4DDC-8BB3-AAB89C8CB2AB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a Scrum Master's core accountability?
-
-
-    {{CHOICE}}
+  question: "Which responsibility is central to the Scrum Master's accountability?\n\n{{CHOICE}}"
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1302,7 +1147,7 @@ cards:
   - drop-down
 - uid: 28F40196-9076-46C0-B7E2-736C40CAA754
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a Scrum Master's core accountability?
+  question: "What is the Scrum Master primarily accountable for?"
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1315,11 +1160,7 @@ cards:
   - open-question
 - uid: 76048BD8-DFF6-4B61-926E-21E4B91AB825
   instructions: Choose the best answer.
-  question: >-
-    What purpose does a Product Goal serve?
-
-
-    {{CHOICE}}
+  question: "What is the Product Goal intended to accomplish?\n\n{{CHOICE}}"
   answer: >-
     It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1346,7 +1187,7 @@ cards:
   - single-choice
 - uid: 58C686C1-BDD1-4ADD-85EA-A4AC365229E1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the product goal topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1383,15 +1224,7 @@ cards:
   - multiple-choice
 - uid: 0A23BB0F-600C-407F-B188-B74CCE94B398
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What purpose does a Product Goal serve? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S1}}
-
-    - Who can participate in Product Backlog refinement? Answer: The Scrum Team can collaborate with stakeholders and experts as useful. {{S2}}
-
-    - How can a Product Owner capture a customer need without prematurely prescribing a solution? Answer: No; refinement is an ongoing activity. {{S3}}
+  question: "Do the question-and-answer pairings below hold up?"
   answer: >-
     Correct pairings:
 
@@ -1440,15 +1273,7 @@ cards:
   - yes-no
 - uid: A59D4C39-CD5F-44E0-9555-A44DBAC11123
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who should be able to understand the Product Backlog and its ordering? {{M1}}
-
-    - What purpose does a Product Goal serve? {{M2}}
-
-    - Is Product Backlog refinement a mandatory standalone Scrum event? {{M3}}
+  question: "Link each Scrum prompt to the answer that addresses it."
   answer: >-
     - Who should be able to understand the Product Backlog and its ordering? Answer: The Scrum Team and relevant stakeholders who need transparency.
 
@@ -1504,14 +1329,7 @@ cards:
   - matching
 - uid: C52FD98C-F2E4-4B83-9C3C-237EB21E5AE6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What purpose does a Product Goal serve?
-
-
-    **Proposed answer:** Provide a transparent, ordered view of work needed to improve a product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is the Product Goal intended to accomplish?\n\n**Suggested response:** Provide a transparent, ordered view of work needed to improve a product.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1534,11 +1352,7 @@ cards:
   - solution-evaluation
 - uid: 362BCC99-9CD9-443C-B4AA-045F1757A271
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "What outcome does the Sprint Goal provide for the Sprint?\n\n{{CHOICE}}"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1564,7 +1378,7 @@ cards:
   - drop-down
 - uid: 7BAA6498-F2F1-45AB-94A8-CAE999F382FE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of a Sprint Goal?
+  question: "Why does the Scrum Team establish a Sprint Goal?"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1577,11 +1391,7 @@ cards:
   - open-question
 - uid: F498D339-7996-4BD7-8850-263C38101CA0
   instructions: Choose the best answer.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "What is the Sprint Goal intended to achieve?\n\n{{CHOICE}}"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1608,7 +1418,7 @@ cards:
   - single-choice
 - uid: D93FE5F7-81C7-440C-B235-5FBC600F6E16
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint goal topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1645,15 +1455,7 @@ cards:
   - multiple-choice
 - uid: 27846798-D729-4AF4-B74D-CA1C0EF7D921
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S1}}
-
-    - Who is the Daily Scrum primarily for? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S2}}
-
-    - What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product. {{S3}}
+  question: "Are the stated responses accurate for the listed Scrum prompts?"
   answer: >-
     Correct pairings:
 
@@ -1702,15 +1504,7 @@ cards:
   - yes-no
 - uid: 5E63B3EF-25A2-4F68-AA14-71A107E8BB6F
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does the Definition of Done affect an Increment? {{M1}}
-
-    - Who can participate in Product Backlog refinement? {{M2}}
-
-    - What is a vertical slice of a Product Backlog item? {{M3}}
+  question: "Choose the response that matches each question."
   answer: >-
     - How does the Definition of Done affect an Increment? Answer: An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1766,14 +1560,7 @@ cards:
   - matching
 - uid: 4BF4316E-7995-45EA-9FA4-26667B419A8A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does the Definition of Done affect an Increment?
-
-
-    **Proposed answer:** An Increment is usable only when it meets the agreed Definition of Done.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What does the Definition of Done establish about an Increment?\n\n**Suggested response:** An Increment is usable only when it meets the agreed Definition of Done.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1796,11 +1583,7 @@ cards:
   - solution-evaluation
 - uid: F540F004-0903-4704-8BAD-CBEB794C5671
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "What does the Definition of Done establish about an Increment?\n\n{{CHOICE}}"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1826,7 +1609,7 @@ cards:
   - drop-down
 - uid: 40974869-7143-4CD2-9676-5756C635B7E1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does the Definition of Done affect an Increment?
+  question: "How does the Definition of Done determine whether an Increment is complete?"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1839,11 +1622,7 @@ cards:
   - open-question
 - uid: 8C45694A-04B7-4CE9-AF02-FFA84524857F
   instructions: Choose the best answer.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "What role does the Definition of Done play in judging an Increment?\n\n{{CHOICE}}"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1870,7 +1649,7 @@ cards:
   - single-choice
 - uid: D6E4A3ED-A5A3-4959-A132-C14094969996
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint planning topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1907,15 +1686,7 @@ cards:
   - multiple-choice
 - uid: E7F677A9-EBDA-4A8E-A62B-98A6550D670D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should Product Backlog items be ordered? Answer: Describe the problem, context, users, and desired outcome before selecting features. {{S1}}
-
-    - What is Product Backlog refinement? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S2}}
-
-    - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}
+  question: "For each question, is the answer shown correct?"
   answer: >-
     Correct pairings:
 
@@ -1964,15 +1735,7 @@ cards:
   - yes-no
 - uid: 08894EAF-579D-4812-9A7D-C55E656FBA5C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What three topics are addressed in Sprint Planning? {{M1}}
-
-    - What is a Scrum Master's core accountability? {{M2}}
-
-    - How can a Product Owner capture a customer need without prematurely prescribing a solution? {{M3}}
+  question: "Match the Scrum questions below to their respective answers."
   answer: >-
     - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2028,14 +1791,7 @@ cards:
   - matching
 - uid: 4C57C82D-B9B5-4B91-ACEE-C6C0918ABBA5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What three topics are addressed in Sprint Planning?
-
-
-    **Proposed answer:** Why the Sprint is valuable, what can be done, and how the selected work will get done.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which three subjects does Sprint Planning address?\n\n**Suggested response:** Why the Sprint is valuable, what can be done, and how the selected work will get done.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2058,11 +1814,7 @@ cards:
   - solution-evaluation
 - uid: D6D3B95A-9743-452A-8F24-A8CF198D3819
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What three topics are addressed in Sprint Planning?
-
-
-    {{CHOICE}}
+  question: "Which three subjects does Sprint Planning address?\n\n{{CHOICE}}"
   answer: >-
     Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2088,7 +1840,7 @@ cards:
   - drop-down
 - uid: 246BDFB1-7C94-44AF-A281-8D08B9AC1DA6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is the Daily Scrum primarily for?
+  question: "Who should the Daily Scrum primarily serve?"
   answer: >-
     The Developers.
 
@@ -2101,11 +1853,7 @@ cards:
   - open-question
 - uid: F4548F31-D904-4D36-9531-E9E65898B82B
   instructions: Choose the best answer.
-  question: >-
-    Who is the Daily Scrum primarily for?
-
-
-    {{CHOICE}}
+  question: "Which group is the Daily Scrum intended to support?"
   answer: >-
     The Developers.
 
@@ -2132,7 +1880,7 @@ cards:
   - single-choice
 - uid: CC4B44CB-EB45-4E6B-90E8-13ACFDD3CC02
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the daily scrum topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2169,15 +1917,7 @@ cards:
   - multiple-choice
 - uid: 663CD3AC-E978-425A-AD7C-CAA894BE316D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is the Daily Scrum primarily for? Answer: It makes one coherent ordering and product direction visible. {{S1}}
-
-    - What is inspected during the Sprint Review? Answer: The outcome of the Sprint and progress toward the Product Goal. {{S2}}
-
-    - What indicates an unhealthy Product Backlog? Answer: It makes one coherent ordering and product direction visible. {{S3}}
+  question: "Are the answers paired with these questions accurate?"
   answer: >-
     Correct pairings:
 
@@ -2226,15 +1966,7 @@ cards:
   - yes-no
 - uid: B97C1BCD-895B-4C5D-9524-F9D611058A01
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can a Product Backlog item help expose uncertainty? {{M1}}
-
-    - Who is the Daily Scrum primarily for? {{M2}}
-
-    - What is the primary purpose of a Product Backlog? {{M3}}
+  question: "Which response corresponds to each prompt?"
   answer: >-
     - How can a Product Backlog item help expose uncertainty? Answer: Record assumptions and identify a small experiment or spike to reduce the most important risk.
 
@@ -2290,14 +2022,7 @@ cards:
   - matching
 - uid: C1A1F646-A907-407D-92A4-5BA5B3EB30E2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is inspected during the Sprint Review?
-
-
-    **Proposed answer:** The outcome of the Sprint and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which outcomes and progress are examined at the Sprint Review?\n\n**Suggested response:** The outcome of the Sprint and progress toward the Product Goal.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2320,11 +2045,7 @@ cards:
   - solution-evaluation
 - uid: B0C9709E-BADC-4636-9A17-A2382F0FBFF7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "Which outcomes and progress are examined at the Sprint Review?\n\n{{CHOICE}}"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2350,7 +2071,7 @@ cards:
   - drop-down
 - uid: 29082FFE-AB11-4181-99F8-E123BC6A2351
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is inspected during the Sprint Review?
+  question: "What does the Scrum Team and its stakeholders inspect during the Sprint Review?"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2363,11 +2084,7 @@ cards:
   - open-question
 - uid: B4DB4095-6BB5-4A02-A076-52F2AC6F809C
   instructions: Choose the best answer.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "At the Sprint Review, what is inspected?\n\n{{CHOICE}}"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2394,7 +2111,7 @@ cards:
   - single-choice
 - uid: E5634A4E-4B38-42E3-918A-8F4ECD0CD9E2
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint review topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2431,15 +2148,7 @@ cards:
   - multiple-choice
 - uid: 72CB9D74-01FE-44CF-8A44-0EAD115A8A9E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can a Product Owner capture a customer need without prematurely prescribing a solution? Answer: In the Definition of Done, Product Backlog, or both as appropriate. {{S1}}
-
-    - What is a vertical slice of a Product Backlog item? Answer: Transparency, inspection, and adaptation. {{S2}}
-
-    - What is the purpose of the Sprint Retrospective? Answer: Plan ways to increase quality and effectiveness. {{S3}}
+  question: "Does every listed prompt have a correct answer beside it?"
   answer: >-
     Correct pairings:
 
@@ -2488,15 +2197,7 @@ cards:
   - yes-no
 - uid: 76E2B2EC-2DD4-4A14-B192-73395F5071E4
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why is an empirical approach appropriate for complex product work? {{M1}}
-
-    - How does one Product Backlog help multiple teams on the same product? {{M2}}
-
-    - What is the purpose of the Sprint Retrospective? {{M3}}
+  question: "Pair the questions with the answers that complete them."
   answer: >-
     - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -2552,14 +2253,7 @@ cards:
   - matching
 - uid: 50175EFC-38A9-4661-96EB-935E79CF469B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the purpose of the Sprint Retrospective?
-
-
-    **Proposed answer:** The Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What improvement is the Sprint Retrospective intended to support?\n\n**Suggested response:** The Developers.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Plan ways to increase quality and effectiveness.
 
@@ -2582,11 +2276,7 @@ cards:
   - solution-evaluation
 - uid: E6FC6C23-A083-427A-B117-C73D54AB1D17
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of the Sprint Retrospective?
-
-
-    {{CHOICE}}
+  question: "What improvement is the Sprint Retrospective intended to support?\n\n{{CHOICE}}"
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2612,7 +2302,7 @@ cards:
   - drop-down
 - uid: 42A7B70C-6912-430F-922A-7713DFCAEF4C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of the Sprint Retrospective?
+  question: "Why does the Scrum Team hold a Sprint Retrospective?"
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2625,11 +2315,7 @@ cards:
   - open-question
 - uid: A0BE9EDB-99E6-4896-9B9A-06A24D08E1CB
   instructions: Choose the best answer.
-  question: >-
-    Can multiple Increments be created during one Sprint?
-
-
-    {{CHOICE}}
+  question: "May a Scrum Team create more than one Increment during a Sprint?\n\n{{CHOICE}}"
   answer: >-
     Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2656,7 +2342,7 @@ cards:
   - single-choice
 - uid: 654AAC8A-77B4-4A50-A995-504A52B5BEF8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the increment topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2693,15 +2379,7 @@ cards:
   - multiple-choice
 - uid: B43B56BD-0510-49E4-A116-00F1DEBF8C92
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three accountabilities? Answer: A small end-to-end outcome that cuts across the components needed to deliver value. {{S1}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - What indicates an unhealthy Product Backlog? Answer: As an observable user or business outcome rather than merely delivery of the feature. {{S3}}
+  question: "Are the proposed Scrum responses correct for their questions?"
   answer: >-
     Correct pairings:
 
@@ -2750,15 +2428,7 @@ cards:
   - yes-no
 - uid: EFBAB70C-3556-4A67-9B39-6DAAF9804D7B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Product Backlog refinement? {{M1}}
-
-    - What is the primary purpose of a Product Backlog? {{M2}}
-
-    - Can multiple Increments be created during one Sprint? {{M3}}
+  question: "For each Scrum question, identify its matching response."
   answer: >-
     - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -2814,14 +2484,7 @@ cards:
   - matching
 - uid: E4EDEC0A-085F-4983-A3AF-60AA0919D69B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Can multiple Increments be created during one Sprint?
-
-
-    **Proposed answer:** One month or less.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** May a Scrum Team create more than one Increment during a Sprint?\n\n**Suggested response:** One month or less.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2844,11 +2507,7 @@ cards:
   - solution-evaluation
 - uid: 3DE40E80-7DFC-4EA4-9701-7E491CEEDE1C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "Under the Scrum Guide, how long may a Sprint last at most?\n\n{{CHOICE}}"
   answer: >-
     One month or less.
 
@@ -2874,7 +2533,7 @@ cards:
   - drop-down
 - uid: 31FC1B5E-7F4E-44FE-BFD9-7C49B8082F40
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the maximum length of a Sprint under the Scrum Guide?
+  question: "What is the longest duration allowed for a Sprint by the Scrum Guide?"
   answer: >-
     One month or less.
 
@@ -2887,11 +2546,7 @@ cards:
   - open-question
 - uid: 345A5887-45A6-4BF6-B78F-E15EEDA58A13
   instructions: Choose the best answer.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "According to the Scrum Guide, what is the upper limit for Sprint duration?\n\n{{CHOICE}}"
   answer: >-
     One month or less.
 
@@ -2918,7 +2573,7 @@ cards:
   - single-choice
 - uid: 1EDFE834-BF88-4F76-9507-1AE34B677428
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint boundary topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2955,15 +2610,7 @@ cards:
   - multiple-choice
 - uid: 77F052CD-24A9-4854-A27C-033A12096C15
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: Stale items, unclear goals, duplicate demands, and little evidence for ordering. {{S1}}
-
-    - Which five values underpin Scrum? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S2}}
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}
+  question: "Is each answer an accurate match for its paired prompt?"
   answer: >-
     Correct pairings:
 
@@ -3012,15 +2659,7 @@ cards:
   - yes-no
 - uid: 6F424DF7-23DC-4250-A71A-824D9D385C36
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the Product Backlog? {{M1}}
-
-    - What is inspected during the Sprint Review? {{M2}}
-
-    - How can a Product Owner capture a customer need without prematurely prescribing a solution? {{M3}}
+  question: "Assign the correct answer to every prompt below."
   answer: >-
     - What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product.
 
@@ -3076,14 +2715,7 @@ cards:
   - matching
 - uid: 12FAD9C0-E3F3-468A-9179-70919FC812F5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the Product Backlog?
-
-
-    **Proposed answer:** An emergent, ordered list of what is needed to improve the product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which description best defines the Product Backlog?\n\n**Suggested response:** An emergent, ordered list of what is needed to improve the product.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. An emergent, ordered list of what is needed to improve the product.
 
@@ -3106,11 +2738,7 @@ cards:
   - solution-evaluation
 - uid: 4EE7C7AD-AD5A-464D-AE88-AFDB7A04B73B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "Which description best defines the Product Backlog?\n\n{{CHOICE}}"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3136,7 +2764,7 @@ cards:
   - drop-down
 - uid: 5477C31E-B597-429C-8B8B-28490AA02C67
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the Product Backlog?
+  question: "How is the Product Backlog characterized in Scrum?"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3149,11 +2777,7 @@ cards:
   - open-question
 - uid: 422AA60E-20EA-474B-86CB-D32D5CA210F7
   instructions: Choose the best answer.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "What does Scrum mean by the Product Backlog?\n\n{{CHOICE}}"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3180,7 +2804,7 @@ cards:
   - single-choice
 - uid: B412FD8A-1F11-4DD8-A2FD-3AC063967431
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the refinement topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -3217,15 +2841,7 @@ cards:
   - multiple-choice
 - uid: A309BDC4-7F5A-49AD-9E22-AED92BD73FDF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is accountable for maximizing the value of the product? Answer: The Product Owner. {{S1}}
-
-    - Who is the Daily Scrum primarily for? Answer: The Developers. {{S2}}
-
-    - What is Product Backlog refinement? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}
+  question: "Do the answers shown correctly address the questions?"
   answer: >-
     Correct pairings:
 
@@ -3274,15 +2890,7 @@ cards:
   - yes-no
 - uid: 490B329F-EC64-4264-892A-720064F60CAA
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Product Backlog refinement? {{M1}}
-
-    - Who is the Daily Scrum primarily for? {{M2}}
-
-    - When should a Product Backlog item be removed? {{M3}}
+  question: "Connect the questions to the answers that best fit."
   answer: >-
     - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3338,14 +2946,7 @@ cards:
   - matching
 - uid: CFE6E8C2-B256-4805-B989-3881D936A9A4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Product Backlog refinement?
-
-
-    **Proposed answer:** The ongoing act of breaking down and further defining Product Backlog items.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which description best captures Product Backlog refinement?\n\n**Suggested response:** The ongoing act of breaking down and further defining Product Backlog items.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3368,11 +2969,7 @@ cards:
   - solution-evaluation
 - uid: 474E236A-B6B9-41C0-89E6-634E5DFF4F17
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is Product Backlog refinement?
-
-
-    {{CHOICE}}
+  question: "Which description best captures Product Backlog refinement?\n\n{{CHOICE}}"
   answer: >-
     The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3398,7 +2995,7 @@ cards:
   - drop-down
 - uid: 4080B685-2FAE-4EF7-AE77-3A13F80C86F9
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for the Sprint Backlog and updates it during the Sprint?
+  question: "Which accountability owns and updates the Sprint Backlog during a Sprint?"
   answer: >-
     The Developers.
 
@@ -3411,11 +3008,7 @@ cards:
   - open-question
 - uid: 7A46D28D-5DF8-4540-80F2-EDB5A5B8CA05
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for the Sprint Backlog and updates it during the Sprint?
-
-
-    {{CHOICE}}
+  question: "Who is responsible for maintaining the Sprint Backlog throughout the Sprint?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -3442,7 +3035,7 @@ cards:
   - single-choice
 - uid: 471C68DA-411B-4734-8309-06994B162D2E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint backlog topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -3479,15 +3072,7 @@ cards:
   - multiple-choice
 - uid: F964A4DC-64C0-4B6E-881D-20DEC8F2F8A4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: The Developers. {{S1}}
-
-    - How should Product Backlog items be ordered? Answer: Using factors such as value, risk, dependencies, and learning to support the Product Goal. {{S2}}
-
-    - What is a vertical slice of a Product Backlog item? Answer: Evaluate the request transparently against the Product Goal and other opportunities. {{S3}}
+  question: "Are these question-answer matches accurate?"
   answer: >-
     Correct pairings:
 
@@ -3536,15 +3121,7 @@ cards:
   - yes-no
 - uid: B0B19287-D75E-4893-B072-6421AD22CB55
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What indicates an unhealthy Product Backlog? {{M1}}
-
-    - How should Product Backlog size estimates be used? {{M2}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}
+  question: "Select the corresponding answer for each Scrum prompt."
   answer: >-
     - What indicates an unhealthy Product Backlog? Answer: Stale items, unclear goals, duplicate demands, and little evidence for ordering.
 
@@ -3600,14 +3177,7 @@ cards:
   - matching
 - uid: 76D737D0-F1CE-42F4-889D-2D1FAC788884
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    **Proposed answer:** The outcome of the Sprint and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Who may cancel a Sprint if its goal becomes obsolete?\n\n**Suggested response:** The outcome of the Sprint and progress toward the Product Goal.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The Product Owner.
 
@@ -3630,11 +3200,7 @@ cards:
   - solution-evaluation
 - uid: 52BA7500-4877-402C-B6CA-C36471A17B28
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Who may cancel a Sprint if its goal becomes obsolete?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -3660,7 +3226,7 @@ cards:
   - drop-down
 - uid: 8830D427-8808-46FB-8335-68EAA81242BE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who has authority to cancel a Sprint when its goal becomes obsolete?
+  question: "Which Scrum accountability can end a Sprint when its goal is no longer relevant?"
   answer: >-
     The Product Owner.
 
@@ -3673,11 +3239,7 @@ cards:
   - open-question
 - uid: 0C579436-ACA6-4DBA-9A49-E61F606D46CB
   instructions: Choose the best answer.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Who is empowered to cancel a Sprint whose goal has become obsolete?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -3704,7 +3266,7 @@ cards:
   - single-choice
 - uid: C5994BB8-C5E2-44A8-AC28-E5472F87ED43
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint cancellation topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -3741,15 +3303,7 @@ cards:
   - multiple-choice
 - uid: A485791F-48F3-4B5E-B008-DBACC4BA6AB8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should Product Backlog size estimates be used? Answer: To enable earlier valuable feedback, clearer forecasts, and reduced risk. {{S1}}
-
-    - What is the primary purpose of a Product Backlog? Answer: To enable earlier valuable feedback, clearer forecasts, and reduced risk. {{S2}}
-
-    - How do acceptance criteria relate to the Definition of Done? Answer: Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment. {{S3}}
+  question: "Should each listed answer be accepted for its question?"
   answer: >-
     Correct pairings:
 
@@ -3798,15 +3352,7 @@ cards:
   - yes-no
 - uid: 937FC24D-681D-4E7E-A241-A35945AADF14
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is the Daily Scrum primarily for? {{M1}}
-
-    - What is the primary purpose of a Product Backlog? {{M2}}
-
-    - What is a Scrum Master's core accountability? {{M3}}
+  question: "Which answer should be paired with each question?"
   answer: >-
     - Who is the Daily Scrum primarily for? Answer: The Developers.
 
@@ -3862,14 +3408,7 @@ cards:
   - matching
 - uid: E1F30491-F990-46B5-8AA0-72DBA8D1F7F0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the primary purpose of a Product Backlog?
-
-
-    **Proposed answer:** Provide a transparent, ordered view of work needed to improve a product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What does a Product Backlog primarily exist to accomplish?\n\n**Suggested response:** Provide a transparent, ordered view of work needed to improve a product.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Provide a transparent, ordered view of work needed to improve a product.
 
@@ -3892,11 +3431,7 @@ cards:
   - solution-evaluation
 - uid: D61B9EE0-0F29-473F-B424-527DB52712D0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the primary purpose of a Product Backlog?
-
-
-    {{CHOICE}}
+  question: "What does a Product Backlog primarily exist to accomplish?\n\n{{CHOICE}}"
   answer: >-
     Provide a transparent, ordered view of work needed to improve a product.
 
@@ -3922,7 +3457,7 @@ cards:
   - drop-down
 - uid: BEB1B0F4-99CB-4A77-B3D0-078721280263
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the primary purpose of a Product Backlog?
+  question: "Which outcome is the Product Backlog chiefly intended to support?"
   answer: >-
     Provide a transparent, ordered view of work needed to improve a product.
 
@@ -3935,11 +3470,7 @@ cards:
   - open-question
 - uid: 3277610E-F8AA-4D45-AB88-3530F7FD828C
   instructions: Choose the best answer.
-  question: >-
-    How should Product Backlog items be ordered?
-
-
-    {{CHOICE}}
+  question: "In what way should Product Backlog items be ordered?\n\n{{CHOICE}}"
   answer: >-
     Using factors such as value, risk, dependencies, and learning to support the Product Goal.
 
@@ -3966,7 +3497,7 @@ cards:
   - single-choice
 - uid: 744E6EB8-568F-4390-8B57-9878C2CB8E2C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the ordering topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4003,15 +3534,7 @@ cards:
   - multiple-choice
 - uid: 16F2E2BB-6683-478B-910C-54809E72CD63
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can a Product Owner capture a customer need without prematurely prescribing a solution? Answer: As uncertain inputs to planning and discussion, not contractual guarantees. {{S1}}
-
-    - What is the purpose of a Sprint Goal? Answer: No; refinement is an ongoing activity. {{S2}}
-
-    - How should Product Backlog items be ordered? Answer: Using factors such as value, risk, dependencies, and learning to support the Product Goal. {{S3}}
+  question: "Are the accompanying answers right for the Scrum questions shown?"
   answer: >-
     Correct pairings:
 
@@ -4060,15 +3583,7 @@ cards:
   - yes-no
 - uid: 61E25E8A-C8B7-44E4-9B69-B2F2EF294D0A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should Product Backlog items be ordered? {{M1}}
-
-    - Which five values underpin Scrum? {{M2}}
-
-    - Can multiple Increments be created during one Sprint? {{M3}}
+  question: "Match the prompts to the correct Scrum responses."
   answer: >-
     - How should Product Backlog items be ordered? Answer: Using factors such as value, risk, dependencies, and learning to support the Product Goal.
 
@@ -4124,14 +3639,7 @@ cards:
   - matching
 - uid: 2096E391-9B8D-49E1-83F8-5F75CDD6C64B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should Product Backlog items be ordered?
-
-
-    **Proposed answer:** An emergent, ordered list of what is needed to improve the product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** In what way should Product Backlog items be ordered?\n\n**Suggested response:** An emergent, ordered list of what is needed to improve the product.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Using factors such as value, risk, dependencies, and learning to support the Product Goal.
 
@@ -4154,11 +3662,7 @@ cards:
   - solution-evaluation
 - uid: 75294A59-7AE8-4439-9EA4-C8927B542122
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can a Product Owner capture a customer need without prematurely prescribing a solution?
-
-
-    {{CHOICE}}
+  question: "What is one way for a Product Owner to capture a customer need without prematurely prescribing a solution?\n\n{{CHOICE}}"
   answer: >-
     Describe the problem, context, users, and desired outcome before selecting features.
 
@@ -4184,7 +3688,7 @@ cards:
   - drop-down
 - uid: 98EB5854-E9C6-4EBF-BD37-54AD762B59F3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can a Product Owner capture a customer need without prematurely prescribing a solution?
+  question: "By what means can a Product Owner capture a customer need without prematurely prescribing a solution?"
   answer: >-
     Describe the problem, context, users, and desired outcome before selecting features.
 
@@ -4197,11 +3701,7 @@ cards:
   - open-question
 - uid: FAF62F97-7E49-47C3-BB8B-8E045755A13E
   instructions: Choose the best answer.
-  question: >-
-    How can a Product Owner capture a customer need without prematurely prescribing a solution?
-
-
-    {{CHOICE}}
+  question: "How might a Product Owner capture a customer need without prematurely prescribing a solution?\n\n{{CHOICE}}"
   answer: >-
     Describe the problem, context, users, and desired outcome before selecting features.
 
@@ -4228,7 +3728,7 @@ cards:
   - single-choice
 - uid: 736B40B3-20A3-42B1-BCDD-00E3E8C5088A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the customer needs topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4265,15 +3765,7 @@ cards:
   - multiple-choice
 - uid: EA6BF9E3-DBB8-4EE7-87E4-D4094F6AEFB1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why split a large Product Backlog item into smaller slices? Answer: To enable earlier valuable feedback, clearer forecasts, and reduced risk. {{S1}}
-
-    - How do acceptance criteria relate to the Definition of Done? Answer: Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment. {{S2}}
-
-    - How can a Product Owner capture a customer need without prematurely prescribing a solution? Answer: It makes one coherent ordering and product direction visible. {{S3}}
+  question: "Is each provided answer correct as paired with its prompt?"
   answer: >-
     Correct pairings:
 
@@ -4322,15 +3814,7 @@ cards:
   - yes-no
 - uid: 35FA751B-4630-4E39-B50F-ED4248C4F300
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Does the Scrum Guide require Product Backlog items to use a user-story format? {{M1}}
-
-    - How does the Definition of Done affect an Increment? {{M2}}
-
-    - What is inspected during the Sprint Review? {{M3}}
+  question: "For each question, choose the answer that goes with it."
   answer: >-
     - Does the Scrum Guide require Product Backlog items to use a user-story format? Answer: No; items should be sufficiently understood for the relevant decisions.
 
@@ -4386,14 +3870,7 @@ cards:
   - matching
 - uid: 89FE0B8E-61AB-4E5D-82C3-BA966BA6675F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Does the Scrum Guide require Product Backlog items to use a user-story format?
-
-
-    **Proposed answer:** The ongoing act of breaking down and further defining Product Backlog items.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Must Product Backlog items follow a user-story format under the Scrum Guide?\n\n**Suggested response:** The ongoing act of breaking down and further defining Product Backlog items.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: No; items should be sufficiently understood for the relevant decisions.
 
@@ -4416,11 +3893,7 @@ cards:
   - solution-evaluation
 - uid: CA698443-34FC-48E9-BD5F-42F9D919DB7F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Does the Scrum Guide require Product Backlog items to use a user-story format?
-
-
-    {{CHOICE}}
+  question: "Must Product Backlog items follow a user-story format under the Scrum Guide?\n\n{{CHOICE}}"
   answer: >-
     No; items should be sufficiently understood for the relevant decisions.
 
@@ -4446,7 +3919,7 @@ cards:
   - drop-down
 - uid: 6587A6F2-D87D-47BA-9D4F-70DF52FEA285
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Does the Scrum Guide require Product Backlog items to use a user-story format?
+  question: "According to the Scrum Guide, are Product Backlog items required to use user stories?"
   answer: >-
     No; items should be sufficiently understood for the relevant decisions.
 
@@ -4459,11 +3932,7 @@ cards:
   - open-question
 - uid: 7367E0B5-C085-4367-B02A-FEDAC8A71801
   instructions: Choose the best answer.
-  question: >-
-    Does the Scrum Guide require Product Backlog items to use a user-story format?
-
-
-    {{CHOICE}}
+  question: "Is a user-story template mandatory for Product Backlog items in the Scrum Guide?\n\n{{CHOICE}}"
   answer: >-
     No; items should be sufficiently understood for the relevant decisions.
 
@@ -4490,7 +3959,7 @@ cards:
   - single-choice
 - uid: 7817CA42-878E-4D25-BBBF-5DC731C2A0F9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the refinement cadence topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4527,15 +3996,7 @@ cards:
   - multiple-choice
 - uid: 3D98740D-DB1E-4432-81AD-2FAEE7744A27
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Is Product Backlog refinement a mandatory standalone Scrum event? Answer: No; refinement is an ongoing activity. {{S1}}
-
-    - Why split a large Product Backlog item into smaller slices? Answer: It makes one coherent ordering and product direction visible. {{S2}}
-
-    - How can a Product Owner capture a customer need without prematurely prescribing a solution? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S3}}
+  question: "Do these Scrum prompts have the answers shown beside them?"
   answer: >-
     Correct pairings:
 
@@ -4584,15 +4045,7 @@ cards:
   - yes-no
 - uid: 8BB35EAB-1D07-4B04-884C-9B6139D32AA3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is accountable for maximizing the value of the product? {{M1}}
-
-    - Is Product Backlog refinement a mandatory standalone Scrum event? {{M2}}
-
-    - What are Scrum's three empirical pillars? {{M3}}
+  question: "Pair each question below with its appropriate answer."
   answer: >-
     - Who is accountable for maximizing the value of the product? Answer: The Product Owner.
 
@@ -4648,14 +4101,7 @@ cards:
   - matching
 - uid: DAF81022-1C0A-44D8-9B0E-F7623F0D2232
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Is Product Backlog refinement a mandatory standalone Scrum event?
-
-
-    **Proposed answer:** No; refinement is an ongoing activity.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Is it accurate to say that Product Backlog refinement is a mandatory, separate Scrum event?\n\n**Suggested response:** No; refinement is an ongoing activity.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. No; refinement is an ongoing activity.
 
@@ -4678,11 +4124,7 @@ cards:
   - solution-evaluation
 - uid: 7F78CE73-BA87-4EFA-9440-D5C845DD489F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Is Product Backlog refinement a mandatory standalone Scrum event?
-
-
-    {{CHOICE}}
+  question: "Is it accurate to say that Product Backlog refinement is a mandatory, separate Scrum event?\n\n{{CHOICE}}"
   answer: >-
     No; refinement is an ongoing activity.
 
@@ -4708,7 +4150,7 @@ cards:
   - drop-down
 - uid: 518703D7-1363-4B5D-9CC0-22B1289D106A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why split a large Product Backlog item into smaller slices?
+  question: "What motivates splitting a large Product Backlog item into smaller slices?"
   answer: >-
     To enable earlier valuable feedback, clearer forecasts, and reduced risk.
 
@@ -4721,11 +4163,7 @@ cards:
   - open-question
 - uid: ECE6AE36-8B4B-4ED5-A4C5-B0632C97D4BC
   instructions: Choose the best answer.
-  question: >-
-    Why split a large Product Backlog item into smaller slices?
-
-
-    {{CHOICE}}
+  question: "Why might a team break a large Product Backlog item into smaller slices?\n\n{{CHOICE}}"
   answer: >-
     To enable earlier valuable feedback, clearer forecasts, and reduced risk.
 
@@ -4752,7 +4190,7 @@ cards:
   - single-choice
 - uid: B6344E49-DC12-4F05-86EE-F213C1A2C26F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the splitting topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4789,15 +4227,7 @@ cards:
   - multiple-choice
 - uid: F402ABE6-6F1B-4212-BFA9-AE228D1B7812
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why split a large Product Backlog item into smaller slices? Answer: One month or less. {{S1}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - Where should important security or performance needs be represented? Answer: In the Definition of Done, Product Backlog, or both as appropriate. {{S3}}
+  question: "Are the listed responses correctly matched to their questions?"
   answer: >-
     Correct pairings:
 
@@ -4846,15 +4276,7 @@ cards:
   - yes-no
 - uid: DAE00A71-A66D-47F8-A02B-C8EFBDAE4BEA
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M1}}
-
-    - What should happen when an influential stakeholder demands immediate inclusion of a feature? {{M2}}
-
-    - Why split a large Product Backlog item into smaller slices? {{M3}}
+  question: "Identify the response linked to each Scrum question."
   answer: >-
     - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: The Developers.
 
@@ -4910,14 +4332,7 @@ cards:
   - matching
 - uid: 8B7308D3-A67A-44E3-AFE7-D921534F2802
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a vertical slice of a Product Backlog item?
-
-
-    **Proposed answer:** When evidence shows it is obsolete, duplicated, or not worth pursuing.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which description captures a vertical slice of a Product Backlog item?\n\n**Suggested response:** When evidence shows it is obsolete, duplicated, or not worth pursuing.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: A small end-to-end outcome that cuts across the components needed to deliver value.
 
@@ -4940,11 +4355,7 @@ cards:
   - solution-evaluation
 - uid: 4BCA1EF8-7FD5-468D-8A47-7ECD49F6EFF3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a vertical slice of a Product Backlog item?
-
-
-    {{CHOICE}}
+  question: "Which description captures a vertical slice of a Product Backlog item?\n\n{{CHOICE}}"
   answer: >-
     A small end-to-end outcome that cuts across the components needed to deliver value.
 
@@ -4970,7 +4381,7 @@ cards:
   - drop-down
 - uid: AB0DD8B7-EFDD-4A09-83B3-63DE14095BB1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a vertical slice of a Product Backlog item?
+  question: "How is a vertical slice of a Product Backlog item characterized?"
   answer: >-
     A small end-to-end outcome that cuts across the components needed to deliver value.
 
@@ -4983,11 +4394,7 @@ cards:
   - open-question
 - uid: 4B545B32-31FC-407E-B7F6-94F5CA29B8EA
   instructions: Choose the best answer.
-  question: >-
-    What is a vertical slice of a Product Backlog item?
-
-
-    {{CHOICE}}
+  question: "What does a vertical slice mean for a Product Backlog item?\n\n{{CHOICE}}"
   answer: >-
     A small end-to-end outcome that cuts across the components needed to deliver value.
 
@@ -5014,7 +4421,7 @@ cards:
   - single-choice
 - uid: AFDBAE87-7412-49DF-8115-EDC2F6F0049D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the vertical slicing topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5051,15 +4458,7 @@ cards:
   - multiple-choice
 - uid: 0222E535-44E6-404D-8732-689615BDA6C5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How do acceptance criteria relate to the Definition of Done? Answer: As an observable user or business outcome rather than merely delivery of the feature. {{S1}}
-
-    - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S2}}
-
-    - What should happen when an influential stakeholder demands immediate inclusion of a feature? Answer: Evaluate the request transparently against the Product Goal and other opportunities. {{S3}}
+  question: "Does each proposed response accurately answer its question?"
   answer: >-
     Correct pairings:
 
@@ -5108,15 +4507,7 @@ cards:
   - yes-no
 - uid: AB196309-5BBA-4BD0-8B3F-CC9F97EED672
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the purpose of a Sprint Goal? {{M1}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M2}}
-
-    - How do acceptance criteria relate to the Definition of Done? {{M3}}
+  question: "Which Scrum answer corresponds to each listed prompt?"
   answer: >-
     - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -5172,14 +4563,7 @@ cards:
   - matching
 - uid: 15B27CE4-2681-4B06-AA93-CE2B82F1E6C3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How do acceptance criteria relate to the Definition of Done?
-
-
-    **Proposed answer:** Record assumptions and identify a small experiment or spike to reduce the most important risk.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "How do acceptance criteria complement the Definition of Done?"
   answer: >-
     No. The correct answer is: Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment.
 
@@ -5202,11 +4586,7 @@ cards:
   - solution-evaluation
 - uid: 0C290457-A224-4636-91D1-EA62B797DEFF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How do acceptance criteria relate to the Definition of Done?
-
-
-    {{CHOICE}}
+  question: "What role do acceptance criteria play alongside the Definition of Done?"
   answer: >-
     Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment.
 
@@ -5232,7 +4612,7 @@ cards:
   - drop-down
 - uid: AF452EE4-4C0B-4144-89DD-F1A17122870B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How do acceptance criteria relate to the Definition of Done?
+  question: "How are acceptance criteria distinct from the Definition of Done?"
   answer: >-
     Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment.
 
@@ -5245,11 +4625,7 @@ cards:
   - open-question
 - uid: 34B6D8ED-A342-4CFE-9365-E9230F67D176
   instructions: Choose the best answer.
-  question: >-
-    How should the Product Goal influence Product Backlog ordering?
-
-
-    {{CHOICE}}
+  question: "In what way should the Product Goal influence Product Backlog ordering?\n\n{{CHOICE}}"
   answer: >-
     Items supporting the goal should be considered relative to value and evidence.
 
@@ -5276,7 +4652,7 @@ cards:
   - single-choice
 - uid: EEC31767-2141-4B9B-A885-8D4FFA7BBD7C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the product goal alignment topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5313,15 +4689,7 @@ cards:
   - multiple-choice
 - uid: DA3FAE55-79F1-460F-994B-336AAB5ED8A4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S1}}
-
-    - Is Product Backlog refinement a mandatory standalone Scrum event? Answer: No; refinement is an ongoing activity. {{S2}}
-
-    - How should the Product Goal influence Product Backlog ordering? Answer: A small end-to-end outcome that cuts across the components needed to deliver value. {{S3}}
+  question: "Are these Scrum answer pairings correct?"
   answer: >-
     Correct pairings:
 
@@ -5370,15 +4738,7 @@ cards:
   - yes-no
 - uid: FB6CA4AD-43DC-4068-88A0-E12F9160BAD8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can a Product Backlog item help expose uncertainty? {{M1}}
-
-    - How should the Product Goal influence Product Backlog ordering? {{M2}}
-
-    - What three topics are addressed in Sprint Planning? {{M3}}
+  question: "Pair each prompt with the answer that addresses it."
   answer: >-
     - How can a Product Backlog item help expose uncertainty? Answer: Record assumptions and identify a small experiment or spike to reduce the most important risk.
 
@@ -5434,14 +4794,7 @@ cards:
   - matching
 - uid: 077F2337-3958-4DEC-AC8C-AA19B3BFFD3F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should the Product Goal influence Product Backlog ordering?
-
-
-    **Proposed answer:** The Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** In what way should the Product Goal influence Product Backlog ordering?\n\n**Suggested response:** The Developers.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Items supporting the goal should be considered relative to value and evidence.
 
@@ -5464,11 +4817,7 @@ cards:
   - solution-evaluation
 - uid: A4C7592B-2C61-4D75-A6C3-DA244F46410E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What evidence can improve decisions about Product Backlog items?
-
-
-    {{CHOICE}}
+  question: "What evidence can help improve decisions about Product Backlog items?"
   answer: >-
     Customer observations, usage data, experiments, risks, and outcome measures.
 
@@ -5494,7 +4843,7 @@ cards:
   - drop-down
 - uid: E4978B5B-D4BD-4CB8-B950-0EE1C44A9B97
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What evidence can improve decisions about Product Backlog items?
+  question: "Which evidence should inform decisions about Product Backlog items?"
   answer: >-
     Customer observations, usage data, experiments, risks, and outcome measures.
 
@@ -5507,11 +4856,7 @@ cards:
   - open-question
 - uid: A8BD577E-4EB6-4951-8315-2AD0E5012EC1
   instructions: Choose the best answer.
-  question: >-
-    What evidence can improve decisions about Product Backlog items?
-
-
-    {{CHOICE}}
+  question: "What information can help the Product Owner make better Product Backlog decisions?"
   answer: >-
     Customer observations, usage data, experiments, risks, and outcome measures.
 
@@ -5538,7 +4883,7 @@ cards:
   - single-choice
 - uid: 86547F28-C2E8-405A-B3C6-43CD6EF30A97
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the evidence topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5575,15 +4920,7 @@ cards:
   - multiple-choice
 - uid: 26BA0449-5D7A-40A4-B8E8-846C72C874F8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should Product Backlog size estimates be used? Answer: As uncertain inputs to planning and discussion, not contractual guarantees. {{S1}}
-
-    - What evidence can improve decisions about Product Backlog items? Answer: No; refinement is an ongoing activity. {{S2}}
-
-    - What should happen when an influential stakeholder demands immediate inclusion of a feature? Answer: Evaluate the request transparently against the Product Goal and other opportunities. {{S3}}
+  question: "Is the answer paired with each question accurate?"
   answer: >-
     Correct pairings:
 
@@ -5632,15 +4969,7 @@ cards:
   - yes-no
 - uid: CAB159A4-32CD-4983-AC33-2153FA6A1798
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Does the Scrum Guide require Product Backlog items to use a user-story format? {{M1}}
-
-    - What should happen when an influential stakeholder demands immediate inclusion of a feature? {{M2}}
-
-    - How do acceptance criteria relate to the Definition of Done? {{M3}}
+  question: "Associate every question below with the correct answer."
   answer: >-
     - Does the Scrum Guide require Product Backlog items to use a user-story format? Answer: No; items should be sufficiently understood for the relevant decisions.
 
@@ -5696,14 +5025,7 @@ cards:
   - matching
 - uid: 2F910C96-B89F-4DC2-8CB6-D97EFB32DFBD
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should happen when an influential stakeholder demands immediate inclusion of a feature?
-
-
-    **Proposed answer:** Evaluate the request transparently against the Product Goal and other opportunities.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** When an influential stakeholder demands immediate inclusion of a feature, what response should follow?\n\n**Suggested response:** Evaluate the request transparently against the Product Goal and other opportunities.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Evaluate the request transparently against the Product Goal and other opportunities.
 
@@ -5726,11 +5048,7 @@ cards:
   - solution-evaluation
 - uid: 52611844-94E5-49CD-B472-BFC96415E438
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should happen when an influential stakeholder demands immediate inclusion of a feature?
-
-
-    {{CHOICE}}
+  question: "When an influential stakeholder demands immediate inclusion of a feature, what response should follow?\n\n{{CHOICE}}"
   answer: >-
     Evaluate the request transparently against the Product Goal and other opportunities.
 
@@ -5756,7 +5074,7 @@ cards:
   - drop-down
 - uid: 34B4E7D3-9CE0-45AC-997F-85F22E42B2BD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should happen when an influential stakeholder demands immediate inclusion of a feature?
+  question: "How should the Scrum Team respond when an influential stakeholder demands immediate inclusion of a feature?"
   answer: >-
     Evaluate the request transparently against the Product Goal and other opportunities.
 
@@ -5769,11 +5087,7 @@ cards:
   - open-question
 - uid: 08AD435F-CC31-4B71-8915-5FB3CAD5FE7B
   instructions: Choose the best answer.
-  question: >-
-    What should happen when an influential stakeholder demands immediate inclusion of a feature?
-
-
-    {{CHOICE}}
+  question: "What action is appropriate when an influential stakeholder demands immediate inclusion of a feature?\n\n{{CHOICE}}"
   answer: >-
     Evaluate the request transparently against the Product Goal and other opportunities.
 
@@ -5800,7 +5114,7 @@ cards:
   - single-choice
 - uid: 43D2C31F-3C5D-433C-8D64-9535ACC25345
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the forecasting topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5837,15 +5151,7 @@ cards:
   - multiple-choice
 - uid: 0BC1157A-3996-4C7D-906F-396F01151784
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What evidence can improve decisions about Product Backlog items? Answer: Customer observations, usage data, experiments, risks, and outcome measures. {{S1}}
-
-    - What is the purpose of a Sprint Goal? Answer: Product Owner, Scrum Master, and Developers. {{S2}}
-
-    - How should Product Backlog size estimates be used? Answer: Product Owner, Scrum Master, and Developers. {{S3}}
+  question: "Are the provided answers valid matches for the questions?"
   answer: >-
     Correct pairings:
 
@@ -5894,15 +5200,7 @@ cards:
   - yes-no
 - uid: AE8BCA06-EBC2-4C90-BF46-F6E9BA2D1B7C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is accountable for maximizing the value of the product? {{M1}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M2}}
-
-    - How should Product Backlog size estimates be used? {{M3}}
+  question: "Select a matching answer for each Scrum question."
   answer: >-
     - Who is accountable for maximizing the value of the product? Answer: The Product Owner.
 
@@ -5958,14 +5256,7 @@ cards:
   - matching
 - uid: 34E15E27-FB37-4CD4-B3B6-6DF9D447B745
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should Product Backlog size estimates be used?
-
-
-    **Proposed answer:** As uncertain inputs to planning and discussion, not contractual guarantees.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** In what way should Product Backlog size estimates be used?\n\n**Suggested response:** As uncertain inputs to planning and discussion, not contractual guarantees.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. As uncertain inputs to planning and discussion, not contractual guarantees.
 
@@ -5988,11 +5279,7 @@ cards:
   - solution-evaluation
 - uid: F6395982-E88B-45AD-9338-2EC5AC30B23B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should Product Backlog size estimates be used?
-
-
-    {{CHOICE}}
+  question: "In what way should Product Backlog size estimates be used?\n\n{{CHOICE}}"
   answer: >-
     As uncertain inputs to planning and discussion, not contractual guarantees.
 
@@ -6018,7 +5305,7 @@ cards:
   - drop-down
 - uid: 80ED3F0D-2BB8-496D-9E43-0C0DFC532726
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What indicates an unhealthy Product Backlog?
+  question: "Which signs point to an unhealthy Product Backlog?"
   answer: >-
     Stale items, unclear goals, duplicate demands, and little evidence for ordering.
 
@@ -6031,11 +5318,7 @@ cards:
   - open-question
 - uid: 8EDCA9A4-E199-448E-B605-20D9F979042C
   instructions: Choose the best answer.
-  question: >-
-    What indicates an unhealthy Product Backlog?
-
-
-    {{CHOICE}}
+  question: "What are indicators that a Product Backlog is unhealthy?\n\n{{CHOICE}}"
   answer: >-
     Stale items, unclear goals, duplicate demands, and little evidence for ordering.
 
@@ -6062,7 +5345,7 @@ cards:
   - single-choice
 - uid: B0C24F43-5137-4274-9CAA-6D0CB3F3431B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the backlog health topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6099,15 +5382,7 @@ cards:
   - multiple-choice
 - uid: 39CC2045-9887-4235-BF5E-BE81C1BF4769
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S1}}
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S2}}
-
-    - What indicates an unhealthy Product Backlog? Answer: As an observable user or business outcome rather than merely delivery of the feature. {{S3}}
+  question: "For the questions below, are the proposed answers correct?"
   answer: >-
     Correct pairings:
 
@@ -6156,15 +5431,7 @@ cards:
   - yes-no
 - uid: 8579AB10-874E-49AA-B18F-0D9149E17360
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How do acceptance criteria relate to the Definition of Done? {{M1}}
-
-    - What should happen when an influential stakeholder demands immediate inclusion of a feature? {{M2}}
-
-    - What indicates an unhealthy Product Backlog? {{M3}}
+  question: "Which answer completes the pairing for each prompt?"
   answer: >-
     - How do acceptance criteria relate to the Definition of Done? Answer: Acceptance criteria may express item-specific expectations; the Definition of Done is a shared quality commitment.
 
@@ -6220,14 +5487,7 @@ cards:
   - matching
 - uid: A136E19C-1E22-4D29-BAA2-161EAB6B26DC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When should a Product Backlog item be removed?
-
-
-    **Proposed answer:** Record assumptions and identify a small experiment or spike to reduce the most important risk.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** At what point should a Product Backlog item be removed?\n\n**Suggested response:** Record assumptions and identify a small experiment or spike to reduce the most important risk.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: When evidence shows it is obsolete, duplicated, or not worth pursuing.
 
@@ -6250,11 +5510,7 @@ cards:
   - solution-evaluation
 - uid: 2A89DC7D-1811-488C-9DB0-ACB7B9D69FED
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When should a Product Backlog item be removed?
-
-
-    {{CHOICE}}
+  question: "At what point should a Product Backlog item be removed?\n\n{{CHOICE}}"
   answer: >-
     When evidence shows it is obsolete, duplicated, or not worth pursuing.
 
@@ -6280,7 +5536,7 @@ cards:
   - drop-down
 - uid: F5FEB571-F37F-42EF-B691-5BB5A570198B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When should a Product Backlog item be removed?
+  question: "Under what circumstances should a Product Backlog item be removed?"
   answer: >-
     When evidence shows it is obsolete, duplicated, or not worth pursuing.
 
@@ -6293,11 +5549,7 @@ cards:
   - open-question
 - uid: 10415A92-BA8F-437F-98B4-6158337B0EC0
   instructions: Choose the best answer.
-  question: >-
-    When should a Product Backlog item be removed?
-
-
-    {{CHOICE}}
+  question: "When would it be appropriate that should a Product Backlog item be removed?\n\n{{CHOICE}}"
   answer: >-
     When evidence shows it is obsolete, duplicated, or not worth pursuing.
 
@@ -6324,7 +5576,7 @@ cards:
   - single-choice
 - uid: C27C9F91-FD2D-4A7A-82F8-DED39AE60839
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the deleting items topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6361,15 +5613,7 @@ cards:
   - multiple-choice
 - uid: A46D72C0-685E-44AB-A373-0A8423209C17
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who should be able to understand the Product Backlog and its ordering? Answer: The Product Owner. {{S1}}
-
-    - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S2}}
-
-    - What should happen when an influential stakeholder demands immediate inclusion of a feature? Answer: Evaluate the request transparently against the Product Goal and other opportunities. {{S3}}
+  question: "Do the listed question-and-answer pairs give accurate answers?"
   answer: >-
     Correct pairings:
 
@@ -6418,15 +5662,7 @@ cards:
   - yes-no
 - uid: A225569C-8E6D-456D-A7C8-D35BDB5C5E1D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who should be able to understand the Product Backlog and its ordering? {{M1}}
-
-    - What is the purpose of the Sprint Retrospective? {{M2}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? {{M3}}
+  question: "Link the listed questions to their corresponding answers."
   answer: >-
     - Who should be able to understand the Product Backlog and its ordering? Answer: The Scrum Team and relevant stakeholders who need transparency.
 
@@ -6482,14 +5718,7 @@ cards:
   - matching
 - uid: E880E546-1ADC-4BAD-8832-A637CB7D2861
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who should be able to understand the Product Backlog and its ordering?
-
-
-    **Proposed answer:** Items supporting the goal should be considered relative to value and evidence.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which people should be able to understand the Product Backlog and its ordering?\n\n**Suggested response:** Items supporting the goal should be considered relative to value and evidence.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The Scrum Team and relevant stakeholders who need transparency.
 
@@ -6512,11 +5741,7 @@ cards:
   - solution-evaluation
 - uid: 3810C298-4178-4DD0-9440-4CB981745319
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who should be able to understand the Product Backlog and its ordering?
-
-
-    {{CHOICE}}
+  question: "Which people should be able to understand the Product Backlog and its ordering?\n\n{{CHOICE}}"
   answer: >-
     The Scrum Team and relevant stakeholders who need transparency.
 
@@ -6542,7 +5767,7 @@ cards:
   - drop-down
 - uid: D9C868CE-152B-4A74-9F94-B387724B1F92
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who should be able to understand the Product Backlog and its ordering?
+  question: "Who is expected to be able to understand the Product Backlog and its ordering?"
   answer: >-
     The Scrum Team and relevant stakeholders who need transparency.
 
@@ -6555,11 +5780,7 @@ cards:
   - open-question
 - uid: 709AEDEC-15CD-4475-BBA9-4EA9430E92C2
   instructions: Choose the best answer.
-  question: >-
-    Who can participate in Product Backlog refinement?
-
-
-    {{CHOICE}}
+  question: "Which role can participate in Product Backlog refinement?\n\n{{CHOICE}}"
   answer: >-
     The Scrum Team can collaborate with stakeholders and experts as useful.
 
@@ -6586,7 +5807,7 @@ cards:
   - single-choice
 - uid: AFD45531-9462-4905-8709-6C2329290C30
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the refinement participation topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6623,15 +5844,7 @@ cards:
   - multiple-choice
 - uid: 2DD600C7-1FC4-4A21-9DAA-B6A3DEAFD3E4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How does one Product Backlog help multiple teams on the same product? Answer: It makes one coherent ordering and product direction visible. {{S1}}
-
-    - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S2}}
-
-    - Who can participate in Product Backlog refinement? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}
+  question: "Are the Scrum responses shown correct for the prompts?"
   answer: >-
     Correct pairings:
 
@@ -6680,15 +5893,7 @@ cards:
   - yes-no
 - uid: 96DE0BCF-B4ED-4F98-AD61-7EA292C00FDF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should Product Backlog items be ordered? {{M1}}
-
-    - Who can participate in Product Backlog refinement? {{M2}}
-
-    - What three topics are addressed in Sprint Planning? {{M3}}
+  question: "Match each Scrum prompt with the response that answers it."
   answer: >-
     - How should Product Backlog items be ordered? Answer: Using factors such as value, risk, dependencies, and learning to support the Product Goal.
 
@@ -6744,14 +5949,7 @@ cards:
   - matching
 - uid: E12AF139-7F98-4D2A-BFB0-32AB96ADA029
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who can participate in Product Backlog refinement?
-
-
-    **Proposed answer:** The ongoing act of breaking down and further defining Product Backlog items.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which role can participate in Product Backlog refinement?\n\n**Suggested response:** The ongoing act of breaking down and further defining Product Backlog items.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The Scrum Team can collaborate with stakeholders and experts as useful.
 
@@ -6774,11 +5972,7 @@ cards:
   - solution-evaluation
 - uid: 5733C6E5-5664-41B8-A91C-1597BB7B1EB9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can a Product Backlog item help expose uncertainty?
-
-
-    {{CHOICE}}
+  question: "What approach allows a Product Backlog item help expose uncertainty?\n\n{{CHOICE}}"
   answer: >-
     Record assumptions and identify a small experiment or spike to reduce the most important risk.
 
@@ -6804,7 +5998,7 @@ cards:
   - drop-down
 - uid: EFFCD0CE-55A0-4BAD-9B6F-D3D8EB1A6D37
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can a Product Backlog item help expose uncertainty?
+  question: "By what means can a Product Backlog item help expose uncertainty?"
   answer: >-
     Record assumptions and identify a small experiment or spike to reduce the most important risk.
 
@@ -6817,11 +6011,7 @@ cards:
   - open-question
 - uid: BBF05E08-5838-4411-BD2A-CC518821F897
   instructions: Choose the best answer.
-  question: >-
-    How can a Product Backlog item help expose uncertainty?
-
-
-    {{CHOICE}}
+  question: "What could enable this: a Product Backlog item help expose uncertainty?\n\n{{CHOICE}}"
   answer: >-
     Record assumptions and identify a small experiment or spike to reduce the most important risk.
 
@@ -6848,7 +6038,7 @@ cards:
   - single-choice
 - uid: 76BCE9F3-92F1-4924-9064-79A52B0F183F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the assumption risk topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6885,15 +6075,7 @@ cards:
   - multiple-choice
 - uid: 2A60F2DF-25DF-4FF9-ADE8-413100665CDF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can a Product Backlog item help expose uncertainty? Answer: Record assumptions and identify a small experiment or spike to reduce the most important risk. {{S1}}
-
-    - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S2}}
-
-    - What is the purpose of a Sprint Goal? Answer: The Developers. {{S3}}
+  question: "Is every paired answer accurate?"
   answer: >-
     Correct pairings:
 
@@ -6942,15 +6124,7 @@ cards:
   - yes-no
 - uid: 9E889351-52CB-48BE-A26F-B8E3BC1D296C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Where should important security or performance needs be represented? {{M1}}
-
-    - Who is the Daily Scrum primarily for? {{M2}}
-
-    - What three topics are addressed in Sprint Planning? {{M3}}
+  question: "For each listed question, find its correct answer."
   answer: >-
     - Where should important security or performance needs be represented? Answer: In the Definition of Done, Product Backlog, or both as appropriate.
 
@@ -7006,14 +6180,7 @@ cards:
   - matching
 - uid: 56B2B285-407D-4027-A25D-0B787C00174A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Where should important security or performance needs be represented?
-
-
-    **Proposed answer:** The Scrum Team can collaborate with stakeholders and experts as useful.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Where should important security and performance needs be made visible?"
   answer: >-
     No. The correct answer is: In the Definition of Done, Product Backlog, or both as appropriate.
 
@@ -7036,11 +6203,7 @@ cards:
   - solution-evaluation
 - uid: 769CF68A-F2AE-4F1D-B2D8-3F7690EAF68C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Where should important security or performance needs be represented?
-
-
-    {{CHOICE}}
+  question: "How can a Scrum Team keep security and performance expectations visible and testable?"
   answer: >-
     In the Definition of Done, Product Backlog, or both as appropriate.
 
@@ -7066,7 +6229,7 @@ cards:
   - drop-down
 - uid: A2105E35-BF2B-4B4A-96CD-DE162668F306
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Where should important security or performance needs be represented?
+  question: "Which Scrum artifact or commitment should capture security and performance needs?"
   answer: >-
     In the Definition of Done, Product Backlog, or both as appropriate.
 
@@ -7079,11 +6242,7 @@ cards:
   - open-question
 - uid: 9E3785D0-40E8-4C98-A513-823086101180
   instructions: Choose the best answer.
-  question: >-
-    Where should important security or performance needs be represented?
-
-
-    {{CHOICE}}
+  question: "Where can a team record security and performance needs so they remain visible?"
   answer: >-
     In the Definition of Done, Product Backlog, or both as appropriate.
 
@@ -7110,7 +6269,7 @@ cards:
   - single-choice
 - uid: FA0DFA86-3DCE-442E-B57E-0153CD860370
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the measure outcome topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -7147,15 +6306,7 @@ cards:
   - multiple-choice
 - uid: B9E91716-2DF4-41B6-A002-21CC905C4458
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: The Developers. {{S1}}
-
-    - How should success for a feature be framed? Answer: As an observable user or business outcome rather than merely delivery of the feature. {{S2}}
-
-    - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}
+  question: "Check whether each response correctly answers its paired question."
   answer: >-
     Correct pairings:
 
@@ -7204,15 +6355,7 @@ cards:
   - yes-no
 - uid: 255C2754-A5A5-44C9-A754-73F2430ABD73
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should success for a feature be framed? {{M1}}
-
-    - How do acceptance criteria relate to the Definition of Done? {{M2}}
-
-    - How does one Product Backlog help multiple teams on the same product? {{M3}}
+  question: "Pair the Scrum questions below with their best-fit answers."
   answer: >-
     - How should success for a feature be framed? Answer: As an observable user or business outcome rather than merely delivery of the feature.
 
@@ -7268,14 +6411,7 @@ cards:
   - matching
 - uid: 4F57C16A-76B2-4285-B56D-8DEDFAAEE836
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should success for a feature be framed?
-
-
-    **Proposed answer:** The outcome of the Sprint and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** In what way should success for a feature be framed?\n\n**Suggested response:** The outcome of the Sprint and progress toward the Product Goal.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: As an observable user or business outcome rather than merely delivery of the feature.
 
@@ -7298,11 +6434,7 @@ cards:
   - solution-evaluation
 - uid: BDA81D9C-0AC6-4F46-A8C6-49483EE1F0B6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should success for a feature be framed?
-
-
-    {{CHOICE}}
+  question: "In what way should success for a feature be framed?\n\n{{CHOICE}}"
   answer: >-
     As an observable user or business outcome rather than merely delivery of the feature.
 
@@ -7328,7 +6460,7 @@ cards:
   - drop-down
 - uid: 43498576-77EA-45AA-9FF1-DBF140AACC31
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does one Product Backlog help multiple teams on the same product?
+  question: "How does a shared Product Backlog support multiple teams working on one product?"
   answer: >-
     It makes one coherent ordering and product direction visible.
 
@@ -7341,11 +6473,7 @@ cards:
   - open-question
 - uid: C2BCEE77-B8EA-431C-B22C-A2CD31A0D0A3
   instructions: Choose the best answer.
-  question: >-
-    How does one Product Backlog help multiple teams on the same product?
-
-
-    {{CHOICE}}
+  question: "Why do multiple Scrum Teams working on one product use a common Product Backlog?"
   answer: >-
     It makes one coherent ordering and product direction visible.
 
@@ -7372,7 +6500,7 @@ cards:
   - single-choice
 - uid: 98C81BC7-CB17-468C-A0B6-1BD5B7DEDB80
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the backlog coherence topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -7409,15 +6537,7 @@ cards:
   - multiple-choice
 - uid: C73163AF-A081-4327-81F1-700A50E88570
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How does one Product Backlog help multiple teams on the same product? Answer: A small end-to-end outcome that cuts across the components needed to deliver value. {{S1}}
-
-    - When should a Product Backlog item be removed? Answer: When evidence shows it is obsolete, duplicated, or not worth pursuing. {{S2}}
-
-    - How do acceptance criteria relate to the Definition of Done? Answer: A small end-to-end outcome that cuts across the components needed to deliver value. {{S3}}
+  question: "Are all of the answers correctly paired with the questions?"
   answer: >-
     Correct pairings:
 
@@ -7466,15 +6586,7 @@ cards:
   - yes-no
 - uid: D203C947-CF12-4178-8F50-2C9503B3851B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What three topics are addressed in Sprint Planning? {{M1}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M2}}
-
-    - How does one Product Backlog help multiple teams on the same product? {{M3}}
+  question: "Choose the matching response for every question shown."
   answer: >-
     - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 

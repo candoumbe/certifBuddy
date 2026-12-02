@@ -5,14 +5,7 @@ language: en
 cards:
 - uid: 22B82338-860B-4BFB-A77E-19DB045798C2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A cloud-native SIEM and SOAR platform."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations term is represented by the following description?\n\n\"A cloud-native SIEM and SOAR platform.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
 
@@ -39,7 +32,7 @@ cards:
   - single-choice
 - uid: 67D226C0-9CCD-4DAE-86C1-6866B3D58254
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select two statements in which the concept is paired with an accurate definition."
   answer: >-
     Correct statements:
 
@@ -76,14 +69,7 @@ cards:
   - multiple-choice
 - uid: 8725A93F-11AD-4A81-B613-E3A87E14D92E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A cloud-native SIEM and SOAR platform."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"A cloud-native SIEM and SOAR platform.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
 
@@ -109,15 +95,7 @@ cards:
   - drop-down
 - uid: E146827C-8F89-4E7D-910D-B35B9E893FBC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Investigation graph: A contextual artifact such as a suspicious IP, domain, or hash. {{S1}}
-
-    - Log Analytics workspace: An Azure resource that stores and queries logs. {{S2}}
-
-    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Investigation graph: A contextual artifact such as a suspicious IP, domain, or hash. {{S1}}\n- Log Analytics workspace: An Azure resource that stores and queries logs. {{S2}}\n- Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -166,15 +144,7 @@ cards:
   - yes-no
 - uid: D113EFCD-8071-4E83-AA53-57C5C93593D3
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A cloud-native SIEM and SOAR platform. {{M1}}
-
-    - Proactively searching for suspicious behavior not yet confirmed by alerts. {{M2}}
-
-    - A detection corresponding to genuine malicious activity. {{M3}}
+  question: "Which Microsoft security operations term corresponds to each description? Select a match for every item.\n\n- A cloud-native SIEM and SOAR platform. {{M1}}\n- Proactively searching for suspicious behavior not yet confirmed by alerts. {{M2}}\n- A detection corresponding to genuine malicious activity. {{M3}}"
   answer: >-
     - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
 
@@ -230,14 +200,7 @@ cards:
   - matching
 - uid: CEEC9902-8CB9-4E58-A4CA-B7A11789881C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A unified extended detection and response solution."
-
-
-    **Proposed solution:** Use Analytics rule.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"A unified extended detection and response solution.\"\n\n**Proposed solution:** Use Analytics rule.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Microsoft Defender XDR.
 
@@ -260,11 +223,7 @@ cards:
   - solution-evaluation
 - uid: E8D30BE0-8B2F-4483-A310-C75BEC1C655D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Defender XDR?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Microsoft Defender XDR.\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender XDR: A unified extended detection and response solution.
 
@@ -291,11 +250,7 @@ cards:
   - single-choice
 - uid: 5A239458-915E-4D5B-A662-292340C01E3B
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A unified extended detection and response solution.
+  question: "State the Microsoft security operations term represented by the following description.\n\nA unified extended detection and response solution."
   answer: >-
     Microsoft Defender XDR
 
@@ -308,7 +263,7 @@ cards:
   - fill-in-the-blank
 - uid: 82C19FB1-1B36-438F-A334-F3CC3B6D5A2C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Defender XDR is and when you would use it.
+  question: "What is Microsoft Defender XDR, and in what situation would it be useful?"
   answer: >-
     A unified extended detection and response solution.
 
@@ -321,14 +276,7 @@ cards:
   - open-question
 - uid: BB0AF6B4-800C-456F-A8E2-7598BA7752A2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A unified extended detection and response solution."
-
-
-    {{CHOICE}}
+  question: "What Microsoft security operations term best captures the capability described below?\n\n\"A unified extended detection and response solution.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender XDR: A unified extended detection and response solution.
 
@@ -355,7 +303,7 @@ cards:
   - single-choice
 - uid: 4F981D74-B341-4675-B6B0-43345EAC45AE
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select two accurate matches from the concept-and-description statements below."
   answer: >-
     Correct statements:
 
@@ -392,14 +340,7 @@ cards:
   - multiple-choice
 - uid: 6A930607-738F-4298-9CD2-504044C3AA36
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ detection, investigation, and response."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"______ detection, investigation, and response.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
 
@@ -425,15 +366,7 @@ cards:
   - drop-down
 - uid: 4F041946-9A07-4589-9F06-A4C014B16DAE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Defender for Endpoint: Granting only permissions necessary for security duties. {{S1}}
-
-    - Retention policy: A rule controlling how long log data remains available. {{S2}}
-
-    - Incident: Granting only permissions necessary for security duties. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Microsoft Defender for Endpoint: Granting only permissions necessary for security duties. {{S1}}\n- Retention policy: A rule controlling how long log data remains available. {{S2}}\n- Incident: Granting only permissions necessary for security duties. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -482,15 +415,7 @@ cards:
   - yes-no
 - uid: ADF9E783-2DDB-4F4C-A3EB-29311F909826
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - An automation workflow commonly implemented with Azure Logic Apps. {{M1}}
-
-    - Evaluating alerts for validity, scope, and urgency. {{M2}}
-
-    - ______ detection, investigation, and response. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- An automation workflow commonly implemented with Azure Logic Apps. {{M1}}\n- Evaluating alerts for validity, scope, and urgency. {{M2}}\n- ______ detection, investigation, and response. {{M3}}"
   answer: >-
     - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
 
@@ -546,14 +471,7 @@ cards:
   - matching
 - uid: 9E56BD64-961F-47CD-9DCD-DA04FBEBA1C7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "______ detection, investigation, and response."
-
-
-    **Proposed solution:** Use Microsoft Defender for Endpoint.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"______ detection, investigation, and response.\"\n\n**Proposed solution:** Use Microsoft Defender for Endpoint.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
 
@@ -576,11 +494,7 @@ cards:
   - solution-evaluation
 - uid: D4FC09C5-88E0-421F-AD46-ED2F2366EA02
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Defender for Office 365?
-
-
-    {{CHOICE}}
+  question: "How should Microsoft Defender for Office 365 be characterized?\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
 
@@ -607,11 +521,7 @@ cards:
   - single-choice
 - uid: AA229EF8-44D6-43DC-A04F-0C45FA5E44F9
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Protection and investigation for email and collaboration threats.
+  question: "What Microsoft security operations concept or service does this definition describe?\n\nProtection and investigation for email and collaboration threats."
   answer: >-
     Microsoft Defender for Office 365
 
@@ -624,7 +534,7 @@ cards:
   - fill-in-the-blank
 - uid: 37BAD5E1-CD7A-4BCB-B421-E38308CF7571
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Defender for Office 365 is and when you would use it.
+  question: "Describe what Microsoft Defender for Office 365 does and the circumstances in which it is useful."
   answer: >-
     Protection and investigation for email and collaboration threats.
 
@@ -637,14 +547,7 @@ cards:
   - open-question
 - uid: 77748166-862A-4C3F-90AC-92BA9873DF3F
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Protection and investigation for email and collaboration threats."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations term is represented by the following description?\n\n\"Protection and investigation for email and collaboration threats.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats.
 
@@ -671,7 +574,7 @@ cards:
   - single-choice
 - uid: DB723477-3EE8-4095-80C9-2A780B43F3E0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Identify two correct pairings of security terms and descriptions."
   answer: >-
     Correct statements:
 
@@ -708,14 +611,7 @@ cards:
   - multiple-choice
 - uid: 2D6CA8E6-BF97-4B6E-80CA-E58B418E30E3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Identity-focused threat detection using identity signals."
-
-
-    {{CHOICE}}
+  question: "Choose the Microsoft security operations term that corresponds to this description.\n\n\"Identity-focused threat detection using identity signals.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender for Identity: Identity-focused threat detection using identity signals.
 
@@ -741,15 +637,7 @@ cards:
   - drop-down
 - uid: 18B18A96-A0D9-4491-A1B5-0C3D9DCCB448
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S1}}
-
-    - Microsoft Defender for Identity: Identity-focused threat detection using identity signals. {{S2}}
-
-    - Watchlist: A contextual artifact such as a suspicious IP, domain, or hash. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S1}}\n- Microsoft Defender for Identity: Identity-focused threat detection using identity signals. {{S2}}\n- Watchlist: A contextual artifact such as a suspicious IP, domain, or hash. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -798,15 +686,7 @@ cards:
   - yes-no
 - uid: 04D1B136-CC64-47C6-9A3E-D8DCDED6B08A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Identity-focused threat detection using identity signals. {{M1}}
-
-    - Linking alert results to users, hosts, IP addresses, or other entities. {{M2}}
-
-    - Filters rows based on conditions. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- Identity-focused threat detection using identity signals. {{M1}}\n- Linking alert results to users, hosts, IP addresses, or other entities. {{M2}}\n- Filters rows based on conditions. {{M3}}"
   answer: >-
     - Microsoft Defender for Identity: Identity-focused threat detection using identity signals.
 
@@ -862,14 +742,7 @@ cards:
   - matching
 - uid: 70778DD4-0456-4553-9F55-168BA2DDD910
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Identity-focused threat detection using identity signals."
-
-
-    **Proposed solution:** Use Microsoft Defender for Cloud Apps.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Identity-focused threat detection using identity signals.\"\n\n**Proposed solution:** Use Microsoft Defender for Cloud Apps.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Microsoft Defender for Identity.
 
@@ -892,11 +765,7 @@ cards:
   - solution-evaluation
 - uid: FCE24BE2-6B1C-42F8-98C5-C1B4B4D74AA6
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Defender for Identity?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Microsoft Defender for Identity.\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender for Identity: Identity-focused threat detection using identity signals.
 
@@ -923,11 +792,7 @@ cards:
   - single-choice
 - uid: F1DA348F-BDEA-41C1-AB90-6658FB9F6E43
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Visibility, governance, and threat detection for cloud app usage.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nVisibility, governance, and threat detection for cloud app usage."
   answer: >-
     Microsoft Defender for Cloud Apps
 
@@ -940,7 +805,7 @@ cards:
   - fill-in-the-blank
 - uid: 1406EA82-2BBE-4A24-BECD-BFF1D8565C53
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Defender for Cloud Apps is and when you would use it.
+  question: "Define Microsoft Defender for Cloud Apps and explain when it is appropriate to use."
   answer: >-
     Visibility, governance, and threat detection for cloud app usage.
 
@@ -953,14 +818,7 @@ cards:
   - open-question
 - uid: 077CFF20-E4B2-4D82-A90C-B19E26410E86
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Visibility, governance, and threat detection for cloud app usage."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"Visibility, governance, and threat detection for cloud app usage.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
 
@@ -987,7 +845,7 @@ cards:
   - single-choice
 - uid: 54AEB259-CDB0-4639-84D9-8FC78284BD47
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which pair of statements accurately matches concepts and meanings?"
   answer: >-
     Correct statements:
 
@@ -1024,14 +882,7 @@ cards:
   - multiple-choice
 - uid: 99B8C69F-A31D-4E20-8C3C-2A49F70212C2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Visibility, governance, and threat detection for cloud app usage."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"Visibility, governance, and threat detection for cloud app usage.\"\n\n{{CHOICE}}"
   answer: >-
     Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage.
 
@@ -1057,15 +908,7 @@ cards:
   - drop-down
 - uid: 9DA77D6F-8554-4594-A670-E55B10C6DCB6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - KQL join operator: Combines related records from separate tables. {{S1}}
-
-    - Log Analytics workspace: An integration that ingests data from a source into Sentinel. {{S2}}
-
-    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- KQL join operator: Combines related records from separate tables. {{S1}}\n- Log Analytics workspace: An integration that ingests data from a source into Sentinel. {{S2}}\n- Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1114,15 +957,7 @@ cards:
   - yes-no
 - uid: 1FCEC76D-4699-4533-9033-DFE9C1F9408E
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - An Azure resource that stores and queries logs. {{M1}}
-
-    - Combines related records from separate tables. {{M2}}
-
-    - Granting permissions through assigned roles. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- An Azure resource that stores and queries logs. {{M1}}\n- Combines related records from separate tables. {{M2}}\n- Granting permissions through assigned roles. {{M3}}"
   answer: >-
     - Log Analytics workspace: An Azure resource that stores and queries logs.
 
@@ -1178,14 +1013,7 @@ cards:
   - matching
 - uid: EE061E5B-3C8C-4B84-A81A-D885A844D773
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "An Azure resource that stores and queries logs."
-
-
-    **Proposed solution:** Use Log Analytics workspace.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"An Azure resource that stores and queries logs.\"\n\n**Proposed solution:** Use Log Analytics workspace.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Log Analytics workspace: An Azure resource that stores and queries logs.
 
@@ -1208,11 +1036,7 @@ cards:
   - solution-evaluation
 - uid: F524B066-D440-4D73-B069-2615505DED4E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Log Analytics workspace?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Log Analytics workspace.\n\n{{CHOICE}}"
   answer: >-
     Log Analytics workspace: An Azure resource that stores and queries logs.
 
@@ -1239,11 +1063,7 @@ cards:
   - single-choice
 - uid: CF986660-5380-4D5A-8AF3-D90DD13D437F
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An Azure resource that stores and queries logs.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nAn Azure resource that stores and queries logs."
   answer: >-
     Log Analytics workspace
 
@@ -1256,7 +1076,7 @@ cards:
   - fill-in-the-blank
 - uid: 9DA91DA2-F9D3-419B-A06E-8A2C5B1073EC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Kusto Query Language (KQL) is and when you would use it.
+  question: "What is Kusto Query Language (KQL), and in what situation would it be useful?"
   answer: >-
     The query language used to analyze many Microsoft security logs.
 
@@ -1269,14 +1089,7 @@ cards:
   - open-question
 - uid: 8BD98DAE-D24C-4724-9D3B-EA483BA5DC6E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "The query language used to analyze many Microsoft security logs."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations term is represented by the following description?\n\n\"The query language used to analyze many Microsoft security logs.\"\n\n{{CHOICE}}"
   answer: >-
     Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
 
@@ -1303,7 +1116,7 @@ cards:
   - single-choice
 - uid: C04ABEA5-5990-44A4-8A0A-272E33B081E3
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements give a correct description of the associated security concept?"
   answer: >-
     Correct statements:
 
@@ -1340,14 +1153,7 @@ cards:
   - multiple-choice
 - uid: 1F408AD3-085F-46E0-ADA2-FE2F29E3565B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "The query language used to analyze many Microsoft security logs."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"The query language used to analyze many Microsoft security logs.\"\n\n{{CHOICE}}"
   answer: >-
     Kusto Query Language (KQL): The query language used to analyze many Microsoft security logs.
 
@@ -1373,15 +1179,7 @@ cards:
   - drop-down
 - uid: 732ACF45-E531-49D6-9BD9-11B49CA5E572
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts. {{S1}}
-
-    - Kusto Query Language (KQL): A visual view of relationships among incidents and entities. {{S2}}
-
-    - True positive: A visual view of relationships among incidents and entities. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts. {{S1}}\n- Kusto Query Language (KQL): A visual view of relationships among incidents and entities. {{S2}}\n- True positive: A visual view of relationships among incidents and entities. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1430,15 +1228,7 @@ cards:
   - yes-no
 - uid: BCBB01ED-5D02-4282-BD51-82B39351DE6C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A knowledge base of adversary tactics and techniques. {{M1}}
-
-    - Filters rows based on conditions. {{M2}}
-
-    - ______ that runs a query on a schedule. {{M3}}
+  question: "For each definition, choose its corresponding Microsoft security operations concept or service.\n\n- A knowledge base of adversary tactics and techniques. {{M1}}\n- Filters rows based on conditions. {{M2}}\n- ______ that runs a query on a schedule. {{M3}}"
   answer: >-
     - MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
 
@@ -1494,14 +1284,7 @@ cards:
   - matching
 - uid: 9F465830-1ABC-4149-B9DE-C5DEAB4CEC8F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Filters rows based on conditions."
-
-
-    **Proposed solution:** Use KQL where operator.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Filters rows based on conditions.\"\n\n**Proposed solution:** Use KQL where operator.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. KQL where operator: Filters rows based on conditions.
 
@@ -1524,11 +1307,7 @@ cards:
   - solution-evaluation
 - uid: 1A430E87-61ED-4549-B765-4EB4EBA703DD
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes KQL where operator?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains KQL where operator.\n\n{{CHOICE}}"
   answer: >-
     KQL where operator: Filters rows based on conditions.
 
@@ -1555,11 +1334,7 @@ cards:
   - single-choice
 - uid: 89D5EC7E-1897-4019-8E37-B12335997639
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Filters rows based on conditions.
+  question: "State the Microsoft security operations term represented by the following description.\n\nFilters rows based on conditions."
   answer: >-
     KQL where operator
 
@@ -1572,7 +1347,7 @@ cards:
   - fill-in-the-blank
 - uid: 3698A03B-EBDB-40F1-B771-E4E81B9CF3DA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what KQL where operator is and when you would use it.
+  question: "What is KQL where operator, and in what situation would it be useful?"
   answer: >-
     Filters rows based on conditions.
 
@@ -1585,14 +1360,7 @@ cards:
   - open-question
 - uid: 18B31803-FF27-40DF-85E2-B4814E6065D8
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Aggregates rows into counts or statistics."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"Aggregates rows into counts or statistics.\"\n\n{{CHOICE}}"
   answer: >-
     KQL summarize operator: Aggregates rows into counts or statistics.
 
@@ -1619,7 +1387,7 @@ cards:
   - single-choice
 - uid: 239C0F01-14C6-4F31-A27E-26FEEA3DD284
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Choose two accurate definitions from the options provided."
   answer: >-
     Correct statements:
 
@@ -1656,14 +1424,7 @@ cards:
   - multiple-choice
 - uid: BD0D79A6-4153-426C-8C70-1D1458EBAD8C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Aggregates rows into counts or statistics."
-
-
-    {{CHOICE}}
+  question: "What Microsoft security operations term best captures the capability described below?\n\n\"Aggregates rows into counts or statistics.\"\n\n{{CHOICE}}"
   answer: >-
     KQL summarize operator: Aggregates rows into counts or statistics.
 
@@ -1689,15 +1450,7 @@ cards:
   - drop-down
 - uid: FCE8B659-6406-4720-A6A6-0643BE62F24D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - MITRE ATT&CK: A retrospective examination of detection and response performance. {{S1}}
-
-    - KQL summarize operator: Aggregates rows into counts or statistics. {{S2}}
-
-    - Microsoft Defender XDR: Protection and investigation for email and collaboration threats. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- MITRE ATT&CK: A retrospective examination of detection and response performance. {{S1}}\n- KQL summarize operator: Aggregates rows into counts or statistics. {{S2}}\n- Microsoft Defender XDR: Protection and investigation for email and collaboration threats. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1746,15 +1499,7 @@ cards:
   - yes-no
 - uid: 203CFF39-FF7B-484C-83DF-5B1062612AE2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Disconnecting a compromised device from most network traffic. {{M1}}
-
-    - A detection rule that generates alerts or incidents. {{M2}}
-
-    - Aggregates rows into counts or statistics. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- Disconnecting a compromised device from most network traffic. {{M1}}\n- A detection rule that generates alerts or incidents. {{M2}}\n- Aggregates rows into counts or statistics. {{M3}}"
   answer: >-
     - Endpoint isolation: Disconnecting a compromised device from most network traffic.
 
@@ -1810,14 +1555,7 @@ cards:
   - matching
 - uid: A0BE5B9D-2421-4878-BE51-B2EA045A78EB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Combines related records from separate tables."
-
-
-    **Proposed solution:** Use KQL join operator.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Combines related records from separate tables.\"\n\n**Proposed solution:** Use KQL join operator.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. KQL join operator: Combines related records from separate tables.
 
@@ -1840,11 +1578,7 @@ cards:
   - solution-evaluation
 - uid: B91D47A1-1859-4974-A771-DF7F2AA5357B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes KQL join operator?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains KQL join operator.\n\n{{CHOICE}}"
   answer: >-
     KQL join operator: Combines related records from separate tables.
 
@@ -1871,11 +1605,7 @@ cards:
   - single-choice
 - uid: 6BE7D655-B864-49F5-9721-C80FCAB2A305
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Combines related records from separate tables.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nCombines related records from separate tables."
   answer: >-
     KQL join operator
 
@@ -1888,7 +1618,7 @@ cards:
   - fill-in-the-blank
 - uid: 0BD5E6A6-0330-4248-A40D-6178A239BADD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what KQL join operator is and when you would use it.
+  question: "What is KQL join operator, and in what situation would it be useful?"
   answer: >-
     Combines related records from separate tables.
 
@@ -1901,14 +1631,7 @@ cards:
   - open-question
 - uid: 4C750B30-419F-4E01-A880-0F26F5201A47
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Combines related records from separate tables."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"Combines related records from separate tables.\"\n\n{{CHOICE}}"
   answer: >-
     KQL join operator: Combines related records from separate tables.
 
@@ -1935,7 +1658,7 @@ cards:
   - single-choice
 - uid: DDA10283-E137-4DE6-B526-4C89F91817D1
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two listed matches are accurate descriptions of their concepts?"
   answer: >-
     Correct statements:
 
@@ -1972,14 +1695,7 @@ cards:
   - multiple-choice
 - uid: F81822A2-661E-4493-B1FF-2E00086CC84C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A detection rule that generates alerts or incidents."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"A detection rule that generates alerts or incidents.\"\n\n{{CHOICE}}"
   answer: >-
     Analytics rule: A detection rule that generates alerts or incidents.
 
@@ -2005,15 +1721,7 @@ cards:
   - drop-down
 - uid: 1676BE15-9B03-45E7-ADB1-D7B790B9CEA2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Analytics rule: Combines related records from separate tables. {{S1}}
-
-    - Investigation graph: A visual view of relationships among incidents and entities. {{S2}}
-
-    - Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Analytics rule: Combines related records from separate tables. {{S1}}\n- Investigation graph: A visual view of relationships among incidents and entities. {{S2}}\n- Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2062,15 +1770,7 @@ cards:
   - yes-no
 - uid: C2FD11D2-9800-4757-9FA2-2965957BA801
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A detection rule that generates alerts or incidents. {{M1}}
-
-    - A classification of potential security impact. {{M2}}
-
-    - A retrospective examination of detection and response performance. {{M3}}
+  question: "Use the available choices to pair every description with the correct Microsoft security operations term.\n\n- A detection rule that generates alerts or incidents. {{M1}}\n- A classification of potential security impact. {{M2}}\n- A retrospective examination of detection and response performance. {{M3}}"
   answer: >-
     - Analytics rule: A detection rule that generates alerts or incidents.
 
@@ -2126,14 +1826,7 @@ cards:
   - matching
 - uid: 025C2BA2-18A8-44FA-B8AA-DC4A85E55E48
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A detection rule that generates alerts or incidents."
-
-
-    **Proposed solution:** Use Workbook.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"A detection rule that generates alerts or incidents.\"\n\n**Proposed solution:** Use Workbook.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Analytics rule.
 
@@ -2156,11 +1849,7 @@ cards:
   - solution-evaluation
 - uid: B0D6AC88-2F9D-4E35-B2B4-F731E0E6E2D2
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Scheduled analytics rule?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Scheduled analytics rule.\n\n{{CHOICE}}"
   answer: >-
     Scheduled analytics rule: A rule that runs a query on a schedule.
 
@@ -2187,11 +1876,7 @@ cards:
   - single-choice
 - uid: 99856589-A30E-42F2-A555-2411D309293E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ that runs a query on a schedule.
+  question: "A detection rule that runs a query on a schedule is called ______."
   answer: >-
     Scheduled analytics rule
 
@@ -2204,7 +1889,7 @@ cards:
   - fill-in-the-blank
 - uid: 8D3AE958-5B65-402D-BA58-53470258DB42
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Scheduled analytics rule is and when you would use it.
+  question: "Define Scheduled analytics rule and explain when it is appropriate to use."
   answer: >-
     A rule that runs a query on a schedule.
 
@@ -2217,14 +1902,7 @@ cards:
   - open-question
 - uid: F192FFD0-AC18-461E-B058-A561D10F1B8E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ that runs a query on a schedule."
-
-
-    {{CHOICE}}
+  question: "Select the Microsoft security operations concept that aligns with this description.\n\n\"______ that runs a query on a schedule.\"\n\n{{CHOICE}}"
   answer: >-
     Scheduled analytics rule: A rule that runs a query on a schedule.
 
@@ -2251,7 +1929,7 @@ cards:
   - single-choice
 - uid: B4C357DC-1C52-471D-BC2F-475D9912F10B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly associate a concept or service with its meaning?"
   answer: >-
     Correct statements:
 
@@ -2288,14 +1966,7 @@ cards:
   - multiple-choice
 - uid: 21A0DCB0-227A-464C-B652-DDE6FDF2ED87
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A detection rule designed for frequent evaluation."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations term is represented by the following description?\n\n\"A detection rule designed for frequent evaluation.\"\n\n{{CHOICE}}"
   answer: >-
     Near-real-time analytics rule: A detection rule designed for frequent evaluation.
 
@@ -2321,15 +1992,7 @@ cards:
   - drop-down
 - uid: 0A784FB1-B493-4F02-B53C-AD880D56AEAA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S1}}
-
-    - Near-real-time analytics rule: An automation workflow commonly implemented with Azure Logic Apps. {{S2}}
-
-    - Post-incident review: A retrospective examination of detection and response performance. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Microsoft Defender for Office 365: Protection and investigation for email and collaboration threats. {{S1}}\n- Near-real-time analytics rule: An automation workflow commonly implemented with Azure Logic Apps. {{S2}}\n- Post-incident review: A retrospective examination of detection and response performance. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2378,15 +2041,7 @@ cards:
   - yes-no
 - uid: EBCA52F5-4284-4421-BAA0-FA88F052B8D6
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A detection rule designed for frequent evaluation. {{M1}}
-
-    - Filters rows based on conditions. {{M2}}
-
-    - Proactive querying of security telemetry across available data. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- A detection rule designed for frequent evaluation. {{M1}}\n- Filters rows based on conditions. {{M2}}\n- Proactive querying of security telemetry across available data. {{M3}}"
   answer: >-
     - Near-real-time analytics rule: A detection rule designed for frequent evaluation.
 
@@ -2442,14 +2097,7 @@ cards:
   - matching
 - uid: 14487934-BECE-405E-AD48-B3E3CDB6A5F2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A detection rule designed for frequent evaluation."
-
-
-    **Proposed solution:** Use Scheduled analytics rule.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"A detection rule designed for frequent evaluation.\"\n\n**Proposed solution:** Use Scheduled analytics rule.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Near-real-time analytics rule.
 
@@ -2472,11 +2120,7 @@ cards:
   - solution-evaluation
 - uid: E559840C-2A03-489D-8659-467FC009B10F
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Near-real-time analytics rule?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Near-real-time analytics rule?\n\n{{CHOICE}}"
   answer: >-
     Near-real-time analytics rule: A detection rule designed for frequent evaluation.
 
@@ -2503,11 +2147,7 @@ cards:
   - single-choice
 - uid: C315A279-C573-41AF-9B50-5D29E2C64B25
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A grouping of related security alerts or evidence.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nA grouping of related security alerts or evidence."
   answer: >-
     Incident
 
@@ -2520,7 +2160,7 @@ cards:
   - fill-in-the-blank
 - uid: B72EA610-9A4C-44BC-BD9E-E83DF39D16B5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Incident is and when you would use it.
+  question: "Define Incident and explain when it is appropriate to use."
   answer: >-
     A grouping of related security alerts or evidence.
 
@@ -2533,14 +2173,7 @@ cards:
   - open-question
 - uid: 8B0BBDE3-5052-49EB-BDAD-6EFAF062F27F
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A grouping of related security alerts or evidence."
-
-
-    {{CHOICE}}
+  question: "Which option names the Microsoft security operations capability described below?\n\n\"A grouping of related security alerts or evidence.\"\n\n{{CHOICE}}"
   answer: >-
     Incident: A grouping of related security alerts or evidence.
 
@@ -2567,7 +2200,7 @@ cards:
   - single-choice
 - uid: CE30C373-74FF-421A-BAD9-899DFD8B59AC
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Identify the two accurate matches between each concept and its description."
   answer: >-
     Correct statements:
 
@@ -2604,14 +2237,7 @@ cards:
   - multiple-choice
 - uid: 5475F5B3-D864-417A-9019-817DE9E77EF7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A grouping of related security alerts or evidence."
-
-
-    {{CHOICE}}
+  question: "What Microsoft security operations term best captures the capability described below?\n\n\"A grouping of related security alerts or evidence.\"\n\n{{CHOICE}}"
   answer: >-
     Incident: A grouping of related security alerts or evidence.
 
@@ -2637,15 +2263,7 @@ cards:
   - drop-down
 - uid: 7C59909F-B6D9-4684-A769-41E83A3F5770
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Entity mapping: Protection and investigation for email and collaboration threats. {{S1}}
-
-    - Alert severity: Protection and investigation for email and collaboration threats. {{S2}}
-
-    - Microsoft Defender XDR: A unified extended detection and response solution. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Entity mapping: Protection and investigation for email and collaboration threats. {{S1}}\n- Alert severity: Protection and investigation for email and collaboration threats. {{S2}}\n- Microsoft Defender XDR: A unified extended detection and response solution. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2694,15 +2312,7 @@ cards:
   - yes-no
 - uid: F8C75A8D-C615-474A-94D6-5D0C681A96ED
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Linking alert results to users, hosts, IP addresses, or other entities. {{M1}}
-
-    - Visibility, governance, and threat detection for cloud app usage. {{M2}}
-
-    - A classification of potential security impact. {{M3}}
+  question: "Use the available choices to pair every description with the correct Microsoft security operations term.\n\n- Linking alert results to users, hosts, IP addresses, or other entities. {{M1}}\n- Visibility, governance, and threat detection for cloud app usage. {{M2}}\n- A classification of potential security impact. {{M3}}"
   answer: >-
     - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
 
@@ -2758,14 +2368,7 @@ cards:
   - matching
 - uid: 3A3039D7-1457-431D-A649-8C3054FF4BF1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A classification of potential security impact."
-
-
-    **Proposed solution:** Use Alert severity.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"A classification of potential security impact.\"\n\n**Proposed solution:** Use Alert severity.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Alert severity: A classification of potential security impact.
 
@@ -2788,11 +2391,7 @@ cards:
   - solution-evaluation
 - uid: 756F56C4-A5FD-4027-AA83-39E434ECA5C4
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Alert severity?
-
-
-    {{CHOICE}}
+  question: "How should Alert severity be characterized?\n\n{{CHOICE}}"
   answer: >-
     Alert severity: A classification of potential security impact.
 
@@ -2819,11 +2418,7 @@ cards:
   - single-choice
 - uid: 4AC44D41-9120-4A97-A659-EDB1539F842A
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A classification of potential security impact.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nA classification of potential security impact."
   answer: >-
     Alert severity
 
@@ -2836,7 +2431,7 @@ cards:
   - fill-in-the-blank
 - uid: 3693737D-FF27-4ADF-9091-9A7506371782
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Entity mapping is and when you would use it.
+  question: "Describe what Entity mapping does and the circumstances in which it is useful."
   answer: >-
     Linking alert results to users, hosts, IP addresses, or other entities.
 
@@ -2849,14 +2444,7 @@ cards:
   - open-question
 - uid: 79A5544C-CFD9-40BD-89CE-C534CDAFEAAF
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Linking alert results to users, hosts, IP addresses, or other entities."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations term is represented by the following description?\n\n\"Linking alert results to users, hosts, IP addresses, or other entities.\"\n\n{{CHOICE}}"
   answer: >-
     Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
 
@@ -2883,7 +2471,7 @@ cards:
   - single-choice
 - uid: AD19CF9C-5950-452D-B12A-0573C72D23A1
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two of these term–description combinations are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -2920,14 +2508,7 @@ cards:
   - multiple-choice
 - uid: C4108BFB-2C3B-4746-BF7F-110BC117D175
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Linking alert results to users, hosts, IP addresses, or other entities."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"Linking alert results to users, hosts, IP addresses, or other entities.\"\n\n{{CHOICE}}"
   answer: >-
     Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities.
 
@@ -2953,15 +2534,7 @@ cards:
   - drop-down
 - uid: DF845645-95B4-458D-9771-870F62825109
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities. {{S1}}
-
-    - Advanced hunting: An Azure resource that stores and queries logs. {{S2}}
-
-    - Attack surface reduction rules: Granting permissions through assigned roles. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Entity mapping: Linking alert results to users, hosts, IP addresses, or other entities. {{S1}}\n- Advanced hunting: An Azure resource that stores and queries logs. {{S2}}\n- Attack surface reduction rules: Granting permissions through assigned roles. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3010,15 +2583,7 @@ cards:
   - yes-no
 - uid: 88A79B2D-9FB5-461E-90D3-E258BF454628
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Proactively searching for suspicious behavior not yet confirmed by alerts. {{M1}}
-
-    - Protection and investigation for email and collaboration threats. {{M2}}
-
-    - A detection rule designed for frequent evaluation. {{M3}}
+  question: "For each definition, choose its corresponding Microsoft security operations concept or service.\n\n- Proactively searching for suspicious behavior not yet confirmed by alerts. {{M1}}\n- Protection and investigation for email and collaboration threats. {{M2}}\n- A detection rule designed for frequent evaluation. {{M3}}"
   answer: >-
     - Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
 
@@ -3074,14 +2639,7 @@ cards:
   - matching
 - uid: 42089FFA-6EC9-4DF9-8C1B-4765656F5841
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Proactively searching for suspicious behavior not yet confirmed by alerts."
-
-
-    **Proposed solution:** Use Incident.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Proactively searching for suspicious behavior not yet confirmed by alerts.\"\n\n**Proposed solution:** Use Incident.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Threat hunting.
 
@@ -3104,11 +2662,7 @@ cards:
   - solution-evaluation
 - uid: FDA1B868-A876-4DD3-AA92-C6EBD03D38C7
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Threat hunting?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Threat hunting.\n\n{{CHOICE}}"
   answer: >-
     Threat hunting: Proactively searching for suspicious behavior not yet confirmed by alerts.
 
@@ -3135,11 +2689,7 @@ cards:
   - single-choice
 - uid: C09E2667-44FA-481D-8303-EC4BE39D2AC8
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Proactively searching for suspicious behavior not yet confirmed by alerts.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nProactively searching for suspicious behavior not yet confirmed by alerts."
   answer: >-
     Threat hunting
 
@@ -3152,7 +2702,7 @@ cards:
   - fill-in-the-blank
 - uid: 7B1FB890-DBD7-4B1D-BA98-C0B419926505
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Threat hunting is and when you would use it.
+  question: "Describe what Threat hunting does and the circumstances in which it is useful."
   answer: >-
     Proactively searching for suspicious behavior not yet confirmed by alerts.
 
@@ -3165,14 +2715,7 @@ cards:
   - open-question
 - uid: 26A34644-1503-4C76-B2D3-5F9ED891E691
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A reusable query for investigating threat hypotheses."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in Microsoft security operations corresponds to the capability described here?\n\n\"A reusable query for investigating threat hypotheses.\"\n\n{{CHOICE}}"
   answer: >-
     Hunting query: A reusable query for investigating threat hypotheses.
 
@@ -3199,7 +2742,7 @@ cards:
   - single-choice
 - uid: 168095B7-3EBF-41BD-84EC-055A2047D69F
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two term-and-meaning pairings should be considered correct?"
   answer: >-
     Correct statements:
 
@@ -3236,14 +2779,7 @@ cards:
   - multiple-choice
 - uid: 11D54E30-7B93-4FC9-BC4A-FA2489018A86
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A reusable query for investigating threat hypotheses."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"A reusable query for investigating threat hypotheses.\"\n\n{{CHOICE}}"
   answer: >-
     Hunting query: A reusable query for investigating threat hypotheses.
 
@@ -3269,15 +2805,7 @@ cards:
   - drop-down
 - uid: AB644AD4-7148-4408-8903-905AE866E8B3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Hunting query: Endpoint rules restricting common risky behaviors. {{S1}}
-
-    - Watchlist: Endpoint rules restricting common risky behaviors. {{S2}}
-
-    - Post-incident review: A retrospective examination of detection and response performance. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Hunting query: Endpoint rules restricting common risky behaviors. {{S1}}\n- Watchlist: Endpoint rules restricting common risky behaviors. {{S2}}\n- Post-incident review: A retrospective examination of detection and response performance. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3326,15 +2854,7 @@ cards:
   - yes-no
 - uid: A97C08BE-1155-4292-BF3D-9BFBEC76DCA2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A detection corresponding to genuine malicious activity. {{M1}}
-
-    - A classification of potential security impact. {{M2}}
-
-    - A reusable query for investigating threat hypotheses. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- A detection corresponding to genuine malicious activity. {{M1}}\n- A classification of potential security impact. {{M2}}\n- A reusable query for investigating threat hypotheses. {{M3}}"
   answer: >-
     - True positive: A detection corresponding to genuine malicious activity.
 
@@ -3390,14 +2910,7 @@ cards:
   - matching
 - uid: 589B477A-DC08-418E-9165-C940EE88E238
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Reference data used to enrich Sentinel analysis."
-
-
-    **Proposed solution:** Use Watchlist.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Reference data used to enrich Sentinel analysis.\"\n\n**Proposed solution:** Use Watchlist.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Watchlist: Reference data used to enrich Sentinel analysis.
 
@@ -3420,11 +2933,7 @@ cards:
   - solution-evaluation
 - uid: DC8CD05B-8F53-4FF7-894F-35FB1E90B7CE
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Watchlist?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Watchlist.\n\n{{CHOICE}}"
   answer: >-
     Watchlist: Reference data used to enrich Sentinel analysis.
 
@@ -3451,11 +2960,7 @@ cards:
   - single-choice
 - uid: 648F1ECD-CD48-415C-8FF4-D40A7F120764
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Reference data used to enrich Sentinel analysis.
+  question: "State the Microsoft security operations term represented by the following description.\n\nReference data used to enrich Sentinel analysis."
   answer: >-
     Watchlist
 
@@ -3468,7 +2973,7 @@ cards:
   - fill-in-the-blank
 - uid: 498077AE-83EB-4FE2-A87F-B121395C2912
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Watchlist is and when you would use it.
+  question: "Describe what Watchlist does and the circumstances in which it is useful."
   answer: >-
     Reference data used to enrich Sentinel analysis.
 
@@ -3481,14 +2986,7 @@ cards:
   - open-question
 - uid: 6A07DF1A-C4C4-4399-B836-EE2A81FC4B0D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Reference data used to enrich Sentinel analysis."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"Reference data used to enrich Sentinel analysis.\"\n\n{{CHOICE}}"
   answer: >-
     Watchlist: Reference data used to enrich Sentinel analysis.
 
@@ -3515,7 +3013,7 @@ cards:
   - single-choice
 - uid: C05134FC-12CE-4B9E-8175-E589DB451A88
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two listed concept-and-definition pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -3552,14 +3050,7 @@ cards:
   - multiple-choice
 - uid: 8198AC4F-7574-43BD-BBB5-2E50FAC9F616
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An interactive security data visualization."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"An interactive security data visualization.\"\n\n{{CHOICE}}"
   answer: >-
     Workbook: An interactive security data visualization.
 
@@ -3585,15 +3076,7 @@ cards:
   - drop-down
 - uid: ACCB7982-0054-45BC-A02E-C4AE5D0E2669
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Workbook: An interactive security data visualization. {{S1}}
-
-    - Near-real-time analytics rule: Remote investigation and remediation actions on supported endpoints. {{S2}}
-
-    - Investigation graph: A knowledge base of adversary tactics and techniques. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Workbook: An interactive security data visualization. {{S1}}\n- Near-real-time analytics rule: Remote investigation and remediation actions on supported endpoints. {{S2}}\n- Investigation graph: A knowledge base of adversary tactics and techniques. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3642,15 +3125,7 @@ cards:
   - yes-no
 - uid: E644CD29-543E-4C49-9095-3FADBAE7B58E
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Evaluating alerts for validity, scope, and urgency. {{M1}}
-
-    - An interactive security data visualization. {{M2}}
-
-    - Proactive querying of security telemetry across available data. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- Evaluating alerts for validity, scope, and urgency. {{M1}}\n- An interactive security data visualization. {{M2}}\n- Proactive querying of security telemetry across available data. {{M3}}"
   answer: >-
     - Incident triage: Evaluating alerts for validity, scope, and urgency.
 
@@ -3706,14 +3181,7 @@ cards:
   - matching
 - uid: 1E9E95C3-3D6B-4F47-AB80-A80764541AB6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "An interactive security data visualization."
-
-
-    **Proposed solution:** Use Workbook.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"An interactive security data visualization.\"\n\n**Proposed solution:** Use Workbook.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Workbook: An interactive security data visualization.
 
@@ -3736,11 +3204,7 @@ cards:
   - solution-evaluation
 - uid: 290A067B-8C2A-46B8-A92C-F3EF5148FD2F
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Playbook?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Playbook?\n\n{{CHOICE}}"
   answer: >-
     Playbook: An automation workflow commonly implemented with Azure Logic Apps.
 
@@ -3767,11 +3231,7 @@ cards:
   - single-choice
 - uid: F5D4474E-775B-467E-9247-B466C01BF228
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An automation workflow commonly implemented with Azure Logic Apps.
+  question: "State the Microsoft security operations term represented by the following description.\n\nAn automation workflow commonly implemented with Azure Logic Apps."
   answer: >-
     Playbook
 
@@ -3784,7 +3244,7 @@ cards:
   - fill-in-the-blank
 - uid: 2BAEBDB3-864E-4E75-8CD9-E2837C4888BA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Playbook is and when you would use it.
+  question: "What is Playbook, and in what situation would it be useful?"
   answer: >-
     An automation workflow commonly implemented with Azure Logic Apps.
 
@@ -3797,14 +3257,7 @@ cards:
   - open-question
 - uid: 2DCAD9B4-97FB-4F96-A4A8-7C3E0EB6AE09
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An automation workflow commonly implemented with Azure Logic Apps."
-
-
-    {{CHOICE}}
+  question: "Which option names the Microsoft security operations capability described below?\n\n\"An automation workflow commonly implemented with Azure Logic Apps.\"\n\n{{CHOICE}}"
   answer: >-
     Playbook: An automation workflow commonly implemented with Azure Logic Apps.
 
@@ -3831,7 +3284,7 @@ cards:
   - single-choice
 - uid: 90797A69-48C9-4BD6-87DE-B206A482A0F5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two proposed definitions correctly describe their associated concepts?"
   answer: >-
     Correct statements:
 
@@ -3868,14 +3321,7 @@ cards:
   - multiple-choice
 - uid: 9933F064-432E-4D61-8FFF-268AB34F6F0C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A Sentinel rule for incident handling and orchestration."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"A Sentinel rule for incident handling and orchestration.\"\n\n{{CHOICE}}"
   answer: >-
     Automation rule: A Sentinel rule for incident handling and orchestration.
 
@@ -3901,15 +3347,7 @@ cards:
   - drop-down
 - uid: C78B69B3-F69B-4C68-A412-5D9613AAA26E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Automation rule: A retrospective examination of detection and response performance. {{S1}}
-
-    - Microsoft Defender XDR: A unified extended detection and response solution. {{S2}}
-
-    - Live response: Remote investigation and remediation actions on supported endpoints. {{S3}}
+  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Automation rule: A retrospective examination of detection and response performance. {{S1}}\n- Microsoft Defender XDR: A unified extended detection and response solution. {{S2}}\n- Live response: Remote investigation and remediation actions on supported endpoints. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3958,15 +3396,7 @@ cards:
   - yes-no
 - uid: 666CDA2D-239E-47ED-8C8C-E3A1E2FC0023
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Disconnecting a compromised device from most network traffic. {{M1}}
-
-    - Remote investigation and remediation actions on supported endpoints. {{M2}}
-
-    - A Sentinel rule for incident handling and orchestration. {{M3}}
+  question: "Which Microsoft security operations term corresponds to each description? Select a match for every item.\n\n- Disconnecting a compromised device from most network traffic. {{M1}}\n- Remote investigation and remediation actions on supported endpoints. {{M2}}\n- A Sentinel rule for incident handling and orchestration. {{M3}}"
   answer: >-
     - Endpoint isolation: Disconnecting a compromised device from most network traffic.
 
@@ -4022,14 +3452,7 @@ cards:
   - matching
 - uid: 1D4FAD8D-CAB7-407D-8486-45F6265539EB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A Sentinel rule for incident handling and orchestration."
-
-
-    **Proposed solution:** Use Incident.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"A Sentinel rule for incident handling and orchestration.\"\n\n**Proposed solution:** Use Incident.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Automation rule.
 
@@ -4052,11 +3475,7 @@ cards:
   - solution-evaluation
 - uid: 04437BBB-48C3-453A-8385-2D295074758C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Automation rule?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Automation rule?\n\n{{CHOICE}}"
   answer: >-
     Automation rule: A Sentinel rule for incident handling and orchestration.
 
@@ -4083,11 +3502,7 @@ cards:
   - single-choice
 - uid: D3675BFA-BEDD-46F6-BBC4-0850341433F9
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A knowledge base of adversary tactics and techniques.
+  question: "State the Microsoft security operations term represented by the following description.\n\nA knowledge base of adversary tactics and techniques."
   answer: >-
     MITRE ATT&CK
 
@@ -4100,7 +3515,7 @@ cards:
   - fill-in-the-blank
 - uid: 014378FA-F45F-49FE-9AFB-4B9BC4D3FFDF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what MITRE ATT&CK is and when you would use it.
+  question: "Define MITRE ATT&CK and explain when it is appropriate to use."
   answer: >-
     A knowledge base of adversary tactics and techniques.
 
@@ -4113,14 +3528,7 @@ cards:
   - open-question
 - uid: C03C4DDC-6F0C-4265-A909-0C15BF5DB102
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A knowledge base of adversary tactics and techniques."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"A knowledge base of adversary tactics and techniques.\"\n\n{{CHOICE}}"
   answer: >-
     MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
 
@@ -4147,7 +3555,7 @@ cards:
   - single-choice
 - uid: 3112DBBC-A4D6-4EB3-854C-98777D9908AF
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Review the listed Microsoft security terms and select two accurate descriptions."
   answer: >-
     Correct statements:
 
@@ -4184,14 +3592,7 @@ cards:
   - multiple-choice
 - uid: 84B85F16-0EA0-4094-8858-2A1AA4685AA0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A knowledge base of adversary tactics and techniques."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in Microsoft security operations corresponds to the capability described here?\n\n\"A knowledge base of adversary tactics and techniques.\"\n\n{{CHOICE}}"
   answer: >-
     MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
 
@@ -4217,15 +3618,7 @@ cards:
   - drop-down
 - uid: AA1EBE36-5B15-4F37-A4A2-AA9F0157A51F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Security orchestration: Linking alert results to users, hosts, IP addresses, or other entities. {{S1}}
-
-    - Incident triage: Evaluating alerts for validity, scope, and urgency. {{S2}}
-
-    - Advanced hunting: Proactive querying of security telemetry across available data. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Security orchestration: Linking alert results to users, hosts, IP addresses, or other entities. {{S1}}\n- Incident triage: Evaluating alerts for validity, scope, and urgency. {{S2}}\n- Advanced hunting: Proactive querying of security telemetry across available data. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4274,15 +3667,7 @@ cards:
   - yes-no
 - uid: A3BF12D3-F18F-41C6-A19E-60FBD0E38887
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A unified extended detection and response solution. {{M1}}
-
-    - A cloud-native SIEM and SOAR platform. {{M2}}
-
-    - Evaluating alerts for validity, scope, and urgency. {{M3}}
+  question: "Which Microsoft security operations term corresponds to each description? Select a match for every item.\n\n- A unified extended detection and response solution. {{M1}}\n- A cloud-native SIEM and SOAR platform. {{M2}}\n- Evaluating alerts for validity, scope, and urgency. {{M3}}"
   answer: >-
     - Microsoft Defender XDR: A unified extended detection and response solution.
 
@@ -4338,14 +3723,7 @@ cards:
   - matching
 - uid: 6E2523DB-6056-45F9-A2A8-A4B11683723E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Evaluating alerts for validity, scope, and urgency."
-
-
-    **Proposed solution:** Use Incident triage.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Evaluating alerts for validity, scope, and urgency.\"\n\n**Proposed solution:** Use Incident triage.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Incident triage: Evaluating alerts for validity, scope, and urgency.
 
@@ -4368,11 +3746,7 @@ cards:
   - solution-evaluation
 - uid: 6BAF7D3C-1782-42B3-A643-290ACE191413
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Incident triage?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Incident triage?\n\n{{CHOICE}}"
   answer: >-
     Incident triage: Evaluating alerts for validity, scope, and urgency.
 
@@ -4399,11 +3773,7 @@ cards:
   - single-choice
 - uid: 8A532E61-57F7-4D3C-8314-337968074372
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Evaluating alerts for validity, scope, and urgency.
+  question: "What Microsoft security operations concept or service does this definition describe?\n\nEvaluating alerts for validity, scope, and urgency."
   answer: >-
     Incident triage
 
@@ -4416,7 +3786,7 @@ cards:
   - fill-in-the-blank
 - uid: 0B0FA640-A01D-4A33-8336-E1AC0EE68817
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what False positive is and when you would use it.
+  question: "Describe what False positive does and the circumstances in which it is useful."
   answer: >-
     A detection that incorrectly identifies benign activity as a threat.
 
@@ -4429,14 +3799,7 @@ cards:
   - open-question
 - uid: 5CD94388-0C39-475F-830E-16B7B6A63948
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A detection that incorrectly identifies benign activity as a threat."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"A detection that incorrectly identifies benign activity as a threat.\"\n\n{{CHOICE}}"
   answer: >-
     False positive: A detection that incorrectly identifies benign activity as a threat.
 
@@ -4463,7 +3826,7 @@ cards:
   - single-choice
 - uid: EDC4FD35-0373-4D86-9DBC-58E1460AE4CE
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Choose the two options that pair a Microsoft security concept with its correct description."
   answer: >-
     Correct statements:
 
@@ -4500,14 +3863,7 @@ cards:
   - multiple-choice
 - uid: 22763B9A-0162-45EF-B6C9-9B1548A4773D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A detection that incorrectly identifies benign activity as a threat."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"A detection that incorrectly identifies benign activity as a threat.\"\n\n{{CHOICE}}"
   answer: >-
     False positive: A detection that incorrectly identifies benign activity as a threat.
 
@@ -4533,15 +3889,7 @@ cards:
   - drop-down
 - uid: B0720CB5-7050-41BC-812D-50F1A009E0EC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - False positive: A detection that incorrectly identifies benign activity as a threat. {{S1}}
-
-    - Playbook: An Azure resource that stores and queries logs. {{S2}}
-
-    - Incident: A grouping of related security alerts or evidence. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- False positive: A detection that incorrectly identifies benign activity as a threat. {{S1}}\n- Playbook: An Azure resource that stores and queries logs. {{S2}}\n- Incident: A grouping of related security alerts or evidence. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4590,15 +3938,7 @@ cards:
   - yes-no
 - uid: E58D87F8-280F-4DE2-8CDA-B6F48B2FBFE3
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A cloud-native SIEM and SOAR platform. {{M1}}
-
-    - A detection corresponding to genuine malicious activity. {{M2}}
-
-    - An automation workflow commonly implemented with Azure Logic Apps. {{M3}}
+  question: "Which Microsoft security operations term corresponds to each description? Select a match for every item.\n\n- A cloud-native SIEM and SOAR platform. {{M1}}\n- A detection corresponding to genuine malicious activity. {{M2}}\n- An automation workflow commonly implemented with Azure Logic Apps. {{M3}}"
   answer: >-
     - Microsoft Sentinel: A cloud-native SIEM and SOAR platform.
 
@@ -4654,14 +3994,7 @@ cards:
   - matching
 - uid: CBFEB377-5C6D-4590-BADC-E50D839473A0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A detection corresponding to genuine malicious activity."
-
-
-    **Proposed solution:** Use True positive.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"A detection corresponding to genuine malicious activity.\"\n\n**Proposed solution:** Use True positive.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. True positive: A detection corresponding to genuine malicious activity.
 
@@ -4684,11 +4017,7 @@ cards:
   - solution-evaluation
 - uid: A576EE0F-400F-4923-8302-E692DB445523
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes True positive?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains True positive.\n\n{{CHOICE}}"
   answer: >-
     True positive: A detection corresponding to genuine malicious activity.
 
@@ -4715,11 +4044,7 @@ cards:
   - single-choice
 - uid: 0245A15C-A571-42DC-91AB-200C60D65342
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A detection corresponding to genuine malicious activity.
+  question: "State the Microsoft security operations term represented by the following description.\n\nA detection corresponding to genuine malicious activity."
   answer: >-
     True positive
 
@@ -4732,7 +4057,7 @@ cards:
   - fill-in-the-blank
 - uid: 966812C4-771E-4B8E-9A28-492CC7398098
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what True positive is and when you would use it.
+  question: "What is True positive, and in what situation would it be useful?"
   answer: >-
     A detection corresponding to genuine malicious activity.
 
@@ -4745,14 +4070,7 @@ cards:
   - open-question
 - uid: 81EC37F8-0617-4418-9831-65C5A442A9D6
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A visual view of relationships among incidents and entities."
-
-
-    {{CHOICE}}
+  question: "Which concept or service in Microsoft security operations corresponds to the capability described here?\n\n\"A visual view of relationships among incidents and entities.\"\n\n{{CHOICE}}"
   answer: >-
     Investigation graph: A visual view of relationships among incidents and entities.
 
@@ -4779,7 +4097,7 @@ cards:
   - single-choice
 - uid: ED6AF27E-0024-4056-9121-9460E12AE7EC
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two options correctly connect each service with its described capability?"
   answer: >-
     Correct statements:
 
@@ -4816,14 +4134,7 @@ cards:
   - multiple-choice
 - uid: D538D8C8-A957-49C2-B1DB-EDE38F97BF40
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A visual view of relationships among incidents and entities."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"A visual view of relationships among incidents and entities.\"\n\n{{CHOICE}}"
   answer: >-
     Investigation graph: A visual view of relationships among incidents and entities.
 
@@ -4849,15 +4160,7 @@ cards:
   - drop-down
 - uid: C9DA8454-31E1-4C44-B344-1BC0A066DED9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Investigation graph: A visual view of relationships among incidents and entities. {{S1}}
-
-    - Advanced hunting: Proactively searching for suspicious behavior not yet confirmed by alerts. {{S2}}
-
-    - KQL summarize operator: Aggregates rows into counts or statistics. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Investigation graph: A visual view of relationships among incidents and entities. {{S1}}\n- Advanced hunting: Proactively searching for suspicious behavior not yet confirmed by alerts. {{S2}}\n- KQL summarize operator: Aggregates rows into counts or statistics. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4906,15 +4209,7 @@ cards:
   - yes-no
 - uid: CA5ECA90-739D-40C1-91CE-514E20F2C354
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - An automation workflow commonly implemented with Azure Logic Apps. {{M1}}
-
-    - An Azure resource that stores and queries logs. {{M2}}
-
-    - A visual view of relationships among incidents and entities. {{M3}}
+  question: "For each definition, choose its corresponding Microsoft security operations concept or service.\n\n- An automation workflow commonly implemented with Azure Logic Apps. {{M1}}\n- An Azure resource that stores and queries logs. {{M2}}\n- A visual view of relationships among incidents and entities. {{M3}}"
   answer: >-
     - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
 
@@ -4970,14 +4265,7 @@ cards:
   - matching
 - uid: 5631A45F-FAE4-4BBB-BC2D-3B2C41893989
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Disconnecting a compromised device from most network traffic."
-
-
-    **Proposed solution:** Use Endpoint isolation.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Disconnecting a compromised device from most network traffic.\"\n\n**Proposed solution:** Use Endpoint isolation.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Endpoint isolation: Disconnecting a compromised device from most network traffic.
 
@@ -5000,11 +4288,7 @@ cards:
   - solution-evaluation
 - uid: 5F7B6038-06FE-4308-A4FA-17248AC69666
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Endpoint isolation?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Endpoint isolation?\n\n{{CHOICE}}"
   answer: >-
     Endpoint isolation: Disconnecting a compromised device from most network traffic.
 
@@ -5031,11 +4315,7 @@ cards:
   - single-choice
 - uid: 832309FC-D428-4D14-9676-C63659AC0205
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Disconnecting a compromised device from most network traffic.
+  question: "What Microsoft security operations concept or service does this definition describe?\n\nDisconnecting a compromised device from most network traffic."
   answer: >-
     Endpoint isolation
 
@@ -5048,7 +4328,7 @@ cards:
   - fill-in-the-blank
 - uid: 6D079AA0-515D-496A-A9B6-51F1E37F658F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Endpoint isolation is and when you would use it.
+  question: "Describe what Endpoint isolation does and the circumstances in which it is useful."
   answer: >-
     Disconnecting a compromised device from most network traffic.
 
@@ -5061,14 +4341,7 @@ cards:
   - open-question
 - uid: 6C0CEEBB-4BE3-494C-BFF9-55D28FDAD8BE
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Disconnecting a compromised device from most network traffic."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"Disconnecting a compromised device from most network traffic.\"\n\n{{CHOICE}}"
   answer: >-
     Endpoint isolation: Disconnecting a compromised device from most network traffic.
 
@@ -5095,7 +4368,7 @@ cards:
   - single-choice
 - uid: 9C7F0A25-7581-4CD4-91B6-AD77A3216809
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Choose two correctly matched concept-and-description statements."
   answer: >-
     Correct statements:
 
@@ -5132,14 +4405,7 @@ cards:
   - multiple-choice
 - uid: CD512FCA-632D-4995-9AF1-FC0D02012483
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Remote investigation and remediation actions on supported endpoints."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"Remote investigation and remediation actions on supported endpoints.\"\n\n{{CHOICE}}"
   answer: >-
     Live response: Remote investigation and remediation actions on supported endpoints.
 
@@ -5165,15 +4431,7 @@ cards:
   - drop-down
 - uid: 278EB01F-4604-43B6-8F22-460354FC65DF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Live response: ______ that runs a query on a schedule. {{S1}}
-
-    - Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S2}}
-
-    - Least privilege: ______ that runs a query on a schedule. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Live response: ______ that runs a query on a schedule. {{S1}}\n- Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S2}}\n- Least privilege: ______ that runs a query on a schedule. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5222,15 +4480,7 @@ cards:
   - yes-no
 - uid: 4417A0DA-F83C-4285-9D77-6FA99EA7D958
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Remote investigation and remediation actions on supported endpoints. {{M1}}
-
-    - Filters rows based on conditions. {{M2}}
-
-    - Evaluating alerts for validity, scope, and urgency. {{M3}}
+  question: "For each definition, choose its corresponding Microsoft security operations concept or service.\n\n- Remote investigation and remediation actions on supported endpoints. {{M1}}\n- Filters rows based on conditions. {{M2}}\n- Evaluating alerts for validity, scope, and urgency. {{M3}}"
   answer: >-
     - Live response: Remote investigation and remediation actions on supported endpoints.
 
@@ -5286,14 +4536,7 @@ cards:
   - matching
 - uid: F29A3D82-890F-4820-A0A9-3A1EEBAF4358
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Remote investigation and remediation actions on supported endpoints."
-
-
-    **Proposed solution:** Use Post-incident review.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Remote investigation and remediation actions on supported endpoints.\"\n\n**Proposed solution:** Use Post-incident review.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Live response.
 
@@ -5316,11 +4559,7 @@ cards:
   - solution-evaluation
 - uid: 8E1A272C-DA3F-4F81-A73C-6A9BA3A258E9
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Attack surface reduction rules?
-
-
-    {{CHOICE}}
+  question: "How should Attack surface reduction rules be characterized?\n\n{{CHOICE}}"
   answer: >-
     Attack surface reduction rules: Endpoint rules restricting common risky behaviors.
 
@@ -5347,11 +4586,7 @@ cards:
   - single-choice
 - uid: DD563F86-01BE-456E-B5FC-DA7410369EDA
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Endpoint rules restricting common risky behaviors.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nEndpoint rules restricting common risky behaviors."
   answer: >-
     Attack surface reduction rules
 
@@ -5364,7 +4599,7 @@ cards:
   - fill-in-the-blank
 - uid: 677DC179-858B-4228-A628-DE9816F85BD7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Attack surface reduction rules is and when you would use it.
+  question: "Define Attack surface reduction rules and explain when it is appropriate to use."
   answer: >-
     Endpoint rules restricting common risky behaviors.
 
@@ -5377,14 +4612,7 @@ cards:
   - open-question
 - uid: 55D68AE1-8268-4B87-A0FF-118C9729D210
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Endpoint rules restricting common risky behaviors."
-
-
-    {{CHOICE}}
+  question: "What Microsoft security operations term best captures the capability described below?\n\n\"Endpoint rules restricting common risky behaviors.\"\n\n{{CHOICE}}"
   answer: >-
     Attack surface reduction rules: Endpoint rules restricting common risky behaviors.
 
@@ -5411,7 +4639,7 @@ cards:
   - single-choice
 - uid: 94C1CB38-6EF3-488C-BFD7-DB61FAF310EA
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Choose the two valid concept-to-definition matches."
   answer: >-
     Correct statements:
 
@@ -5448,14 +4676,7 @@ cards:
   - multiple-choice
 - uid: 21CA18CE-D75C-418E-8AC2-394ED293400B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Proactive querying of security telemetry across available data."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"Proactive querying of security telemetry across available data.\"\n\n{{CHOICE}}"
   answer: >-
     Advanced hunting: Proactive querying of security telemetry across available data.
 
@@ -5481,15 +4702,7 @@ cards:
   - drop-down
 - uid: 90476C60-6835-4087-B477-433C406064E7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Investigation graph: The query language used to analyze many Microsoft security logs. {{S1}}
-
-    - Advanced hunting: The query language used to analyze many Microsoft security logs. {{S2}}
-
-    - Incident triage: Evaluating alerts for validity, scope, and urgency. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Investigation graph: The query language used to analyze many Microsoft security logs. {{S1}}\n- Advanced hunting: The query language used to analyze many Microsoft security logs. {{S2}}\n- Incident triage: Evaluating alerts for validity, scope, and urgency. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5538,15 +4751,7 @@ cards:
   - yes-no
 - uid: 59CFEAFA-ECEB-4E58-9365-F6F44EF5DFEE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Proactive querying of security telemetry across available data. {{M1}}
-
-    - A visual view of relationships among incidents and entities. {{M2}}
-
-    - Disconnecting a compromised device from most network traffic. {{M3}}
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- Proactive querying of security telemetry across available data. {{M1}}\n- A visual view of relationships among incidents and entities. {{M2}}\n- Disconnecting a compromised device from most network traffic. {{M3}}"
   answer: >-
     - Advanced hunting: Proactive querying of security telemetry across available data.
 
@@ -5602,14 +4807,7 @@ cards:
   - matching
 - uid: 32015F41-1470-473E-B4EA-77B52BB41959
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Proactive querying of security telemetry across available data."
-
-
-    **Proposed solution:** Use Advanced hunting.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Proactive querying of security telemetry across available data.\"\n\n**Proposed solution:** Use Advanced hunting.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     Yes. Advanced hunting: Proactive querying of security telemetry across available data.
 
@@ -5632,11 +4830,7 @@ cards:
   - solution-evaluation
 - uid: 880C8615-2246-486C-B2FA-2DF470C21077
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Advanced hunting?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Advanced hunting?\n\n{{CHOICE}}"
   answer: >-
     Advanced hunting: Proactive querying of security telemetry across available data.
 
@@ -5663,11 +4857,7 @@ cards:
   - single-choice
 - uid: 0FB10340-B944-4C70-B48A-518FE8411776
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ built from a defined hunting query or logic.
+  question: "A detection built from a defined hunting query or logic is called ______."
   answer: >-
     Custom detection
 
@@ -5680,7 +4870,7 @@ cards:
   - fill-in-the-blank
 - uid: 4C5139FF-A8D2-46E8-A768-759F7A99BFBE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Custom detection is and when you would use it.
+  question: "What is Custom detection, and in what situation would it be useful?"
   answer: >-
     A detection built from a defined hunting query or logic.
 
@@ -5693,14 +4883,7 @@ cards:
   - open-question
 - uid: 4AB4274B-956F-42C2-B249-550A7CAD4558
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ built from a defined hunting query or logic."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"______ built from a defined hunting query or logic.\"\n\n{{CHOICE}}"
   answer: >-
     Custom detection: A detection built from a defined hunting query or logic.
 
@@ -5727,7 +4910,7 @@ cards:
   - single-choice
 - uid: 530870A4-26BD-43BD-B887-BA9C2DA77D8F
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two listed descriptions accurately define the concepts they follow?"
   answer: >-
     Correct statements:
 
@@ -5764,14 +4947,7 @@ cards:
   - multiple-choice
 - uid: 01403ABD-648E-4248-9E3F-56FE1828777D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ built from a defined hunting query or logic."
-
-
-    {{CHOICE}}
+  question: "Choose the Microsoft security operations term that corresponds to this description.\n\n\"______ built from a defined hunting query or logic.\"\n\n{{CHOICE}}"
   answer: >-
     Custom detection: A detection built from a defined hunting query or logic.
 
@@ -5797,15 +4973,7 @@ cards:
   - drop-down
 - uid: 6FC09566-678D-42BF-8896-A28F96231EBF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Entity mapping: Granting only permissions necessary for security duties. {{S1}}
-
-    - Microsoft Defender XDR: Visibility, governance, and threat detection for cloud app usage. {{S2}}
-
-    - Data connector: An integration that ingests data from a source into Sentinel. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Entity mapping: Granting only permissions necessary for security duties. {{S1}}\n- Microsoft Defender XDR: Visibility, governance, and threat detection for cloud app usage. {{S2}}\n- Data connector: An integration that ingests data from a source into Sentinel. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5854,15 +5022,7 @@ cards:
   - yes-no
 - uid: A27F2A83-4EAC-42AD-AACD-7892E3461EA1
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - An integration that ingests data from a source into Sentinel. {{M1}}
-
-    - The query language used to analyze many Microsoft security logs. {{M2}}
-
-    - A detection corresponding to genuine malicious activity. {{M3}}
+  question: "Use the available choices to pair every description with the correct Microsoft security operations term.\n\n- An integration that ingests data from a source into Sentinel. {{M1}}\n- The query language used to analyze many Microsoft security logs. {{M2}}\n- A detection corresponding to genuine malicious activity. {{M3}}"
   answer: >-
     - Data connector: An integration that ingests data from a source into Sentinel.
 
@@ -5918,14 +5078,7 @@ cards:
   - matching
 - uid: FBB77866-E209-4D52-A45C-513B0F77D29B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "An integration that ingests data from a source into Sentinel."
-
-
-    **Proposed solution:** Use Watchlist.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"An integration that ingests data from a source into Sentinel.\"\n\n**Proposed solution:** Use Watchlist.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Data connector.
 
@@ -5948,11 +5101,7 @@ cards:
   - solution-evaluation
 - uid: 827F0F89-074F-46B6-808C-019C65880C96
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data connector?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Data connector?\n\n{{CHOICE}}"
   answer: >-
     Data connector: An integration that ingests data from a source into Sentinel.
 
@@ -5979,11 +5128,7 @@ cards:
   - single-choice
 - uid: B9AAD512-6082-4A31-8EB6-1BE4140DD1BA
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An integration that ingests data from a source into Sentinel.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nAn integration that ingests data from a source into Sentinel."
   answer: >-
     Data connector
 
@@ -5996,7 +5141,7 @@ cards:
   - fill-in-the-blank
 - uid: 12E9F04D-055A-4665-BDF4-A229534C2AF1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Retention policy is and when you would use it.
+  question: "Describe what Retention policy does and the circumstances in which it is useful."
   answer: >-
     A rule controlling how long log data remains available.
 
@@ -6009,14 +5154,7 @@ cards:
   - open-question
 - uid: 749AF4A6-2331-47E7-B4F0-BC1EFE0B27A3
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A rule controlling how long log data remains available."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations term is represented by the following description?\n\n\"A rule controlling how long log data remains available.\"\n\n{{CHOICE}}"
   answer: >-
     Retention policy: A rule controlling how long log data remains available.
 
@@ -6043,7 +5181,7 @@ cards:
   - single-choice
 - uid: 8D83E0A7-9C98-41A3-8CE1-6DA2B3E5AF2A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select the two statements that correctly pair a term with its meaning."
   answer: >-
     Correct statements:
 
@@ -6080,14 +5218,7 @@ cards:
   - multiple-choice
 - uid: F8E4A148-00A8-4BC1-8737-C39BD3FBAF0D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A rule controlling how long log data remains available."
-
-
-    {{CHOICE}}
+  question: "Choose the Microsoft security operations term that corresponds to this description.\n\n\"A rule controlling how long log data remains available.\"\n\n{{CHOICE}}"
   answer: >-
     Retention policy: A rule controlling how long log data remains available.
 
@@ -6113,15 +5244,7 @@ cards:
   - drop-down
 - uid: 06FB19F0-C5C5-4E9A-A2E4-084232D14B17
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Least privilege: A visual view of relationships among incidents and entities. {{S1}}
-
-    - False positive: A detection that incorrectly identifies benign activity as a threat. {{S2}}
-
-    - Retention policy: A visual view of relationships among incidents and entities. {{S3}}
+  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Least privilege: A visual view of relationships among incidents and entities. {{S1}}\n- False positive: A detection that incorrectly identifies benign activity as a threat. {{S2}}\n- Retention policy: A visual view of relationships among incidents and entities. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6170,15 +5293,7 @@ cards:
   - yes-no
 - uid: 3209DE38-FBE9-4418-A703-151826A3BB9D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Granting only permissions necessary for security duties. {{M1}}
-
-    - Proactive querying of security telemetry across available data. {{M2}}
-
-    - Visibility, governance, and threat detection for cloud app usage. {{M3}}
+  question: "Use the available choices to pair every description with the correct Microsoft security operations term.\n\n- Granting only permissions necessary for security duties. {{M1}}\n- Proactive querying of security telemetry across available data. {{M2}}\n- Visibility, governance, and threat detection for cloud app usage. {{M3}}"
   answer: >-
     - Least privilege: Granting only permissions necessary for security duties.
 
@@ -6234,14 +5349,7 @@ cards:
   - matching
 - uid: 1BFE0E83-0E85-454C-8CDF-472693C26912
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Granting only permissions necessary for security duties."
-
-
-    **Proposed solution:** Use Workbook.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Granting only permissions necessary for security duties.\"\n\n**Proposed solution:** Use Workbook.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Least privilege.
 
@@ -6264,11 +5372,7 @@ cards:
   - solution-evaluation
 - uid: 1FFC7FB7-FDEF-4C12-86C8-657BB22B1360
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Least privilege?
-
-
-    {{CHOICE}}
+  question: "Which option gives the most accurate description of Least privilege?\n\n{{CHOICE}}"
   answer: >-
     Least privilege: Granting only permissions necessary for security duties.
 
@@ -6295,11 +5399,7 @@ cards:
   - single-choice
 - uid: 7E189F3A-E113-4F0F-A34A-692DF92B07DD
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Granting only permissions necessary for security duties.
+  question: "What Microsoft security operations concept or service does this definition describe?\n\nGranting only permissions necessary for security duties."
   answer: >-
     Least privilege
 
@@ -6312,7 +5412,7 @@ cards:
   - fill-in-the-blank
 - uid: DBA92397-96FE-468B-856B-6F41FFD75409
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Least privilege is and when you would use it.
+  question: "What is Least privilege, and in what situation would it be useful?"
   answer: >-
     Granting only permissions necessary for security duties.
 
@@ -6325,14 +5425,7 @@ cards:
   - open-question
 - uid: 942EC758-559F-4CF0-B93E-2437B203A589
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Granting permissions through assigned roles."
-
-
-    {{CHOICE}}
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"Granting permissions through assigned roles.\"\n\n{{CHOICE}}"
   answer: >-
     Role-based access control (RBAC): Granting permissions through assigned roles.
 
@@ -6359,7 +5452,7 @@ cards:
   - single-choice
 - uid: 9AAC7CE8-0B4D-4BD9-9CD6-51E33740DA82
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Review the proposed term/definition pairs. Which two are correct?"
   answer: >-
     Correct statements:
 
@@ -6396,14 +5489,7 @@ cards:
   - multiple-choice
 - uid: DADB8EB8-1D48-4182-8612-6CA51833CF97
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Granting permissions through assigned roles."
-
-
-    {{CHOICE}}
+  question: "Which Microsoft security operations concept is defined by the statement below?\n\n\"Granting permissions through assigned roles.\"\n\n{{CHOICE}}"
   answer: >-
     Role-based access control (RBAC): Granting permissions through assigned roles.
 
@@ -6429,15 +5515,7 @@ cards:
   - drop-down
 - uid: 05D266CA-8A43-45F2-8B19-056A91BCA519
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Role-based access control (RBAC): Granting permissions through assigned roles. {{S1}}
-
-    - Microsoft Defender for Office 365: A detection that incorrectly identifies benign activity as a threat. {{S2}}
-
-    - Microsoft Defender for Cloud Apps: A detection rule designed for frequent evaluation. {{S3}}
+  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Role-based access control (RBAC): Granting permissions through assigned roles. {{S1}}\n- Microsoft Defender for Office 365: A detection that incorrectly identifies benign activity as a threat. {{S2}}\n- Microsoft Defender for Cloud Apps: A detection rule designed for frequent evaluation. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6486,15 +5564,7 @@ cards:
   - yes-no
 - uid: 7ADE5759-6172-4DCD-B53C-6C8AEE29877D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Remote investigation and remediation actions on supported endpoints. {{M1}}
-
-    - Endpoint rules restricting common risky behaviors. {{M2}}
-
-    - Granting permissions through assigned roles. {{M3}}
+  question: "Use the available choices to pair every description with the correct Microsoft security operations term.\n\n- Remote investigation and remediation actions on supported endpoints. {{M1}}\n- Endpoint rules restricting common risky behaviors. {{M2}}\n- Granting permissions through assigned roles. {{M3}}"
   answer: >-
     - Live response: Remote investigation and remediation actions on supported endpoints.
 
@@ -6550,14 +5620,7 @@ cards:
   - matching
 - uid: 934600E5-7BB0-4204-BFB3-29909C27BD8C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A contextual artifact such as a suspicious IP, domain, or hash."
-
-
-    **Proposed solution:** Use Workbook.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"A contextual artifact such as a suspicious IP, domain, or hash.\"\n\n**Proposed solution:** Use Workbook.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Threat intelligence indicator.
 
@@ -6580,11 +5643,7 @@ cards:
   - solution-evaluation
 - uid: CA615AEB-C47D-440C-BAF7-B1720EF8B992
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Threat intelligence indicator?
-
-
-    {{CHOICE}}
+  question: "Select the statement that best explains Threat intelligence indicator.\n\n{{CHOICE}}"
   answer: >-
     Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.
 
@@ -6611,11 +5670,7 @@ cards:
   - single-choice
 - uid: E38C4F7F-7012-4B7F-99A5-4E53DA0A09E7
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A contextual artifact such as a suspicious IP, domain, or hash.
+  question: "State the Microsoft security operations term represented by the following description.\n\nA contextual artifact such as a suspicious IP, domain, or hash."
   answer: >-
     Threat intelligence indicator
 
@@ -6628,7 +5683,7 @@ cards:
   - fill-in-the-blank
 - uid: AFE8CB53-D46D-45BE-9BAA-33F76ACBA37D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Threat intelligence indicator is and when you would use it.
+  question: "Define Threat intelligence indicator and explain when it is appropriate to use."
   answer: >-
     A contextual artifact such as a suspicious IP, domain, or hash.
 
@@ -6641,14 +5696,7 @@ cards:
   - open-question
 - uid: 0DE90532-ABDE-4965-A725-F65839327AD3
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A contextual artifact such as a suspicious IP, domain, or hash."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"A contextual artifact such as a suspicious IP, domain, or hash.\"\n\n{{CHOICE}}"
   answer: >-
     Threat intelligence indicator: A contextual artifact such as a suspicious IP, domain, or hash.
 
@@ -6675,7 +5723,7 @@ cards:
   - single-choice
 - uid: 80D252DD-A8C8-40B1-84D6-DAAA0F08EAF2
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which pairings correctly link the named service or concept to its role? Choose two."
   answer: >-
     Correct statements:
 
@@ -6712,14 +5760,7 @@ cards:
   - multiple-choice
 - uid: 67687F27-15BC-44C4-A2A4-6CD00F3278E4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Coordinating security tools and response steps in a workflow."
-
-
-    {{CHOICE}}
+  question: "What Microsoft security operations term best captures the capability described below?\n\n\"Coordinating security tools and response steps in a workflow.\"\n\n{{CHOICE}}"
   answer: >-
     Security orchestration: Coordinating security tools and response steps in a workflow.
 
@@ -6745,15 +5786,7 @@ cards:
   - drop-down
 - uid: 50CED871-FF8D-458F-AC99-55C30191BCE8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage. {{S1}}
-
-    - Hunting query: Endpoint rules restricting common risky behaviors. {{S2}}
-
-    - Security orchestration: Endpoint rules restricting common risky behaviors. {{S3}}
+  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Microsoft Defender for Cloud Apps: Visibility, governance, and threat detection for cloud app usage. {{S1}}\n- Hunting query: Endpoint rules restricting common risky behaviors. {{S2}}\n- Security orchestration: Endpoint rules restricting common risky behaviors. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6802,15 +5835,7 @@ cards:
   - yes-no
 - uid: 97281390-E7B8-449E-963D-6487069CBB29
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A rule controlling how long log data remains available. {{M1}}
-
-    - The query language used to analyze many Microsoft security logs. {{M2}}
-
-    - Coordinating security tools and response steps in a workflow. {{M3}}
+  question: "Use the available choices to pair every description with the correct Microsoft security operations term.\n\n- A rule controlling how long log data remains available. {{M1}}\n- The query language used to analyze many Microsoft security logs. {{M2}}\n- Coordinating security tools and response steps in a workflow. {{M3}}"
   answer: >-
     - Retention policy: A rule controlling how long log data remains available.
 
@@ -6866,14 +5891,7 @@ cards:
   - matching
 - uid: 2AE5152F-D13A-42CD-9B41-CD7982316E5C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Coordinating security tools and response steps in a workflow."
-
-
-    **Proposed solution:** Use Microsoft Defender for Endpoint.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Goal:** You need the capability described as follows: \"Coordinating security tools and response steps in a workflow.\"\n\n**Proposed solution:** Use Microsoft Defender for Endpoint.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Security orchestration.
 
@@ -6896,11 +5914,7 @@ cards:
   - solution-evaluation
 - uid: EE855ECF-59F0-4B37-928D-A95C2A9809CB
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Post-incident review?
-
-
-    {{CHOICE}}
+  question: "How should Post-incident review be characterized?\n\n{{CHOICE}}"
   answer: >-
     Post-incident review: A retrospective examination of detection and response performance.
 
@@ -6927,11 +5941,7 @@ cards:
   - single-choice
 - uid: F010EF94-7F37-4F35-AEEC-93D0E108CEFD
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A retrospective examination of detection and response performance.
+  question: "Identify the Microsoft security operations capability that matches the description below.\n\nA retrospective examination of detection and response performance."
   answer: >-
     Post-incident review
 
@@ -6944,7 +5954,7 @@ cards:
   - fill-in-the-blank
 - uid: CEBC331C-D6BC-4101-B371-DA08E62D2781
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Post-incident review is and when you would use it.
+  question: "What is Post-incident review, and in what situation would it be useful?"
   answer: >-
     A retrospective examination of detection and response performance.
 
@@ -6957,14 +5967,7 @@ cards:
   - open-question
 - uid: AABB2E89-B097-4BE2-9EC5-89FA4DE10B7C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A retrospective examination of detection and response performance."
-
-
-    {{CHOICE}}
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"A retrospective examination of detection and response performance.\"\n\n{{CHOICE}}"
   answer: >-
     Post-incident review: A retrospective examination of detection and response performance.
 
@@ -6991,7 +5994,7 @@ cards:
   - single-choice
 - uid: B5D0E5F8-FF1C-4ABD-A35D-7EB2360E0ED0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements match the concept to the right description?"
   answer: >-
     Correct statements:
 

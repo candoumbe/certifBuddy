@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: 10B59C11-FD68-40BC-BE3B-D5F8B77458AE
   instructions: Choose the best answer.
-  question: >-
-    What are Scrum's three empirical pillars?
-
-
-    {{CHOICE}}
+  question: "Which three pillars underpin Scrum's empirical approach?\n\n{{CHOICE}}"
   answer: >-
     Transparency, inspection, and adaptation.
 
@@ -36,7 +32,7 @@ cards:
   - single-choice
 - uid: 3C4EA73B-A367-406D-A211-170CB8AD8E83
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the empiricism topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -73,15 +69,7 @@ cards:
   - multiple-choice
 - uid: F2FF538F-D805-41AA-9CB4-8FA2AC22437F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why agree on coaching goals with a Scrum Team and its stakeholders? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S1}}
-
-    - What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S2}}
-
-    - What is inspected during the Sprint Review? Answer: Clarify accountability and route product ordering decisions through the Product Owner. {{S3}}
+  question: "Are the listed question-and-answer pairs accurate?"
   answer: >-
     Correct pairings:
 
@@ -130,15 +118,7 @@ cards:
   - yes-no
 - uid: 6600E761-9793-4FD6-A140-16E5D62143BC
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should persistent technical debt be treated in Scrum? {{M1}}
-
-    - What are Scrum's three empirical pillars? {{M2}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M3}}
+  question: "Match each Scrum question with its correct answer."
   answer: >-
     - How should persistent technical debt be treated in Scrum? Answer: Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously.
 
@@ -194,14 +174,7 @@ cards:
   - matching
 - uid: D12A5F90-D332-43D7-81D0-264F451A78ED
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three empirical pillars?
-
-
-    **Proposed answer:** Investigate forecasting, dependencies, quality, and interruptions through empirical inspection.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which three pillars underpin Scrum's empirical approach?\n\n**Suggested response:** Investigate forecasting, dependencies, quality, and interruptions through empirical inspection.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Transparency, inspection, and adaptation.
 
@@ -224,11 +197,7 @@ cards:
   - solution-evaluation
 - uid: EB072D0E-726B-4632-BB5B-F8596FB9FC68
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "What makes an empirical approach appropriate for complex product work?\n\n{{CHOICE}}"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -254,7 +223,7 @@ cards:
   - drop-down
 - uid: C4BC1820-1539-4451-A5E0-B889E9D27C33
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is an empirical approach appropriate for complex product work?
+  question: "Why should an empirical approach be considered appropriate for complex product work?"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -267,11 +236,7 @@ cards:
   - open-question
 - uid: 5A94DB2E-D03C-4853-8371-9AE36217CF63
   instructions: Choose the best answer.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "What is the reason an empirical approach is appropriate for complex product work?\n\n{{CHOICE}}"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -298,7 +263,7 @@ cards:
   - single-choice
 - uid: FA765E85-1F46-4D15-9EFA-0F049C71EEFE
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the complexity topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -335,15 +300,7 @@ cards:
   - multiple-choice
 - uid: 1DA6718C-9130-437C-B926-AD6823C13859
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Explain trade-offs openly and propose frequent evidence-based planning and risk reviews. {{S1}}
-
-    - How should persistent technical debt be treated in Scrum? Answer: Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously. {{S2}}
-
-    - How does Scrum Master support change as a team becomes more capable? Answer: Shift from direct teaching toward coaching and enabling autonomous improvement. {{S3}}
+  question: "Does each question below have the proposed correct answer?"
   answer: >-
     Correct pairings:
 
@@ -392,15 +349,7 @@ cards:
   - yes-no
 - uid: 35EE8DAC-949C-4821-9A8B-6A9BE2A390F1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Which five values underpin Scrum? {{M1}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? {{M2}}
-
-    - What if the Sprint Review has become a slide presentation with no stakeholder dialogue? {{M3}}
+  question: "Pair every Scrum prompt below with the response that fits."
   answer: >-
     - Which five values underpin Scrum? Answer: Commitment, Focus, Openness, Respect, and Courage.
 
@@ -456,14 +405,7 @@ cards:
   - matching
 - uid: 8E945199-101C-43F9-BF24-37CE6C1C80C5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Which five values underpin Scrum?
-
-
-    **Proposed answer:** The outcome of the Sprint and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which five values guide behavior in Scrum?\n\n**Suggested response:** The outcome of the Sprint and progress toward the Product Goal.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Commitment, Focus, Openness, Respect, and Courage.
 
@@ -486,11 +428,7 @@ cards:
   - solution-evaluation
 - uid: E1560D70-3FB8-4F46-B74D-88139AF39EC5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "Which five values guide behavior in Scrum?\n\n{{CHOICE}}"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -516,7 +454,7 @@ cards:
   - drop-down
 - uid: 4E9A8F93-2B4F-436B-8756-7E998EF4A403
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Which five values underpin Scrum?
+  question: "Name the five values that underpin Scrum."
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -529,11 +467,7 @@ cards:
   - open-question
 - uid: 99D5C370-8C13-4151-A5B1-91EC64B99397
   instructions: Choose the best answer.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "What are the five values at the heart of Scrum?\n\n{{CHOICE}}"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -560,7 +494,7 @@ cards:
   - single-choice
 - uid: 383AE5F6-8CA7-4F97-AE7E-C5683C994CDA
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the accountabilities topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -597,15 +531,7 @@ cards:
   - multiple-choice
 - uid: 6881DBC3-824C-466C-B8D3-C42861D56418
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should a Scrum Master help after a team repeatedly misses Sprint Goals? Answer: Plan ways to increase quality and effectiveness. {{S1}}
-
-    - What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers. {{S2}}
-
-    - What if the Sprint Review has become a slide presentation with no stakeholder dialogue? Answer: The outcome of the Sprint and progress toward the Product Goal. {{S3}}
+  question: "Check the paired answers: are they accurate for the listed questions?"
   answer: >-
     Correct pairings:
 
@@ -654,15 +580,7 @@ cards:
   - yes-no
 - uid: 74946980-7A1E-4CEB-8CA0-F1C23394BAB9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What if the Sprint Review has become a slide presentation with no stakeholder dialogue? {{M1}}
-
-    - How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty? {{M2}}
-
-    - What are Scrum's three accountabilities? {{M3}}
+  question: "Which answer belongs with each Scrum question?"
   answer: >-
     - What if the Sprint Review has become a slide presentation with no stakeholder dialogue? Answer: Refocus it on inspecting the usable product outcome and adapting the Product Backlog.
 
@@ -718,14 +636,7 @@ cards:
   - matching
 - uid: 21BFF447-ECBE-45BA-A254-165369733F9E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three accountabilities?
-
-
-    **Proposed answer:** Product Owner, Scrum Master, and Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which three accountabilities make up a Scrum Team?\n\n**Suggested response:** Product Owner, Scrum Master, and Developers.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Product Owner, Scrum Master, and Developers.
 
@@ -748,11 +659,7 @@ cards:
   - solution-evaluation
 - uid: 058966A4-CD9A-41D9-8EEC-0A2793F3769E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What are Scrum's three accountabilities?
-
-
-    {{CHOICE}}
+  question: "Which three accountabilities make up a Scrum Team?\n\n{{CHOICE}}"
   answer: >-
     Product Owner, Scrum Master, and Developers.
 
@@ -778,7 +685,7 @@ cards:
   - drop-down
 - uid: B33163F4-B2F4-4C6E-8E6A-43EE1F2186DA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who determines how selected Product Backlog items are turned into an Increment?
+  question: "Who decides how to turn selected Product Backlog items into an Increment?"
   answer: >-
     The Developers.
 
@@ -791,11 +698,7 @@ cards:
   - open-question
 - uid: EB613F1E-E1CB-4A8E-9BFE-3E42AB677138
   instructions: Choose the best answer.
-  question: >-
-    Who determines how selected Product Backlog items are turned into an Increment?
-
-
-    {{CHOICE}}
+  question: "Which accountability determines how selected Product Backlog items become an Increment?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -822,7 +725,7 @@ cards:
   - single-choice
 - uid: 8BA59AB7-D8E8-494F-9757-8D0457527ABE
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the self management topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -859,15 +762,7 @@ cards:
   - multiple-choice
 - uid: 611BE16F-78B7-457D-9E37-E8DF35E9E72B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of the Sprint Retrospective? Answer: Plan ways to increase quality and effectiveness. {{S1}}
-
-    - What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? Answer: Expose the incentive conflict and work with leadership to reinforce team outcomes. {{S3}}
+  question: "Are these Scrum questions matched to the right answers?"
   answer: >-
     Correct pairings:
 
@@ -916,15 +811,7 @@ cards:
   - yes-no
 - uid: 0B5008C7-1ED3-4F8C-B7E1-A0F5AE1D72FC
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the purpose of the Sprint Retrospective? {{M1}}
-
-    - How should a Scrum Master respond when a team repeatedly asks for solutions? {{M2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M3}}
+  question: "Connect each prompt to its corresponding Scrum answer."
   answer: >-
     - What is the purpose of the Sprint Retrospective? Answer: Plan ways to increase quality and effectiveness.
 
@@ -980,14 +867,7 @@ cards:
   - matching
 - uid: D73BF083-E449-4688-A28E-851E05CC7F1B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who is accountable for maximizing the value of the product?
-
-
-    **Proposed answer:** The Product Owner.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which Scrum accountability is responsible for maximizing product value?\n\n**Suggested response:** The Product Owner.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. The Product Owner.
 
@@ -1010,11 +890,7 @@ cards:
   - solution-evaluation
 - uid: 667DCEDB-3260-449D-8B96-D232853C7CD9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "Which Scrum accountability is responsible for maximizing product value?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -1040,7 +916,7 @@ cards:
   - drop-down
 - uid: A48A594D-19FB-404B-A892-8D737EE67C77
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for maximizing the value of the product?
+  question: "Who owns the accountability for maximizing the product's value?"
   answer: >-
     The Product Owner.
 
@@ -1053,11 +929,7 @@ cards:
   - open-question
 - uid: 191D5E81-A17F-4A85-B728-9C8D26B917D0
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "Which role is accountable for achieving the greatest possible product value?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -1084,7 +956,7 @@ cards:
   - single-choice
 - uid: 8C436015-F868-49C8-9049-8A7288B9C00E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the product owner topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1121,15 +993,7 @@ cards:
   - multiple-choice
 - uid: 5CCB494E-9BA4-4FCF-86AF-E0A31950DFDC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should a Scrum Master do when team members fear speaking honestly in Retrospectives? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S1}}
-
-    - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S2}}
-
-    - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S3}}
+  question: "Is each proposed answer correct for its accompanying question?"
   answer: >-
     Correct pairings:
 
@@ -1178,15 +1042,7 @@ cards:
   - yes-no
 - uid: B84156AE-2BCE-4040-B58A-7020CBD45CE6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - What is the purpose of a Sprint Goal? {{M2}}
-
-    - How does the Definition of Done affect an Increment? {{M3}}
+  question: "For every question below, select the matching answer."
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1242,14 +1098,7 @@ cards:
   - matching
 - uid: 134E2EB5-A726-4956-A472-4E0969D299FC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a Scrum Master's core accountability?
-
-
-    **Proposed answer:** Promote a shared Product Goal, Product Backlog, and integrated Increment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which responsibility is central to the Scrum Master's accountability?\n\n**Suggested response:** Promote a shared Product Goal, Product Backlog, and integrated Increment.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1272,11 +1121,7 @@ cards:
   - solution-evaluation
 - uid: 0314BFA7-B498-4402-8520-11DE11B139F3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a Scrum Master's core accountability?
-
-
-    {{CHOICE}}
+  question: "Which responsibility is central to the Scrum Master's accountability?\n\n{{CHOICE}}"
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1302,7 +1147,7 @@ cards:
   - drop-down
 - uid: 1F5525B6-90B0-4AC0-A60B-424FBCF1E017
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a Scrum Master's core accountability?
+  question: "What is the Scrum Master primarily accountable for?"
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1315,11 +1160,7 @@ cards:
   - open-question
 - uid: 1226623A-2D7F-4E70-92DC-8F87A5C67E4F
   instructions: Choose the best answer.
-  question: >-
-    What purpose does a Product Goal serve?
-
-
-    {{CHOICE}}
+  question: "What is the Product Goal intended to accomplish?\n\n{{CHOICE}}"
   answer: >-
     It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1346,7 +1187,7 @@ cards:
   - single-choice
 - uid: 24FB90AB-415D-4BED-BC95-95B157CC2960
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the product goal topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1383,15 +1224,7 @@ cards:
   - multiple-choice
 - uid: 93CC7EF1-5576-4D14-8A27-D7F2D5864C30
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What purpose does a Product Goal serve? Answer: Refuse misleading reporting and surface accurate information respectfully. {{S1}}
-
-    - How should a Scrum Master address organizational resistance to Scrum? Answer: Understand concerns, run evidence-based experiments, and involve affected stakeholders. {{S2}}
-
-    - How can a Scrum Master help resolve persistent interpersonal conflict? Answer: Facilitate direct, respectful dialogue about observable behaviors and shared goals. {{S3}}
+  question: "Do the question-and-answer pairings below hold up?"
   answer: >-
     Correct pairings:
 
@@ -1440,15 +1273,7 @@ cards:
   - yes-no
 - uid: 9D0119E9-148F-454D-8CDE-12B05E70554E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty? {{M2}}
-
-    - What purpose does a Product Goal serve? {{M3}}
+  question: "Link each Scrum prompt to the answer that addresses it."
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1504,14 +1329,7 @@ cards:
   - matching
 - uid: 43EFA99B-D6E3-4108-9C41-27C0B0D41E6B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What purpose does a Product Goal serve?
-
-
-    **Proposed answer:** It describes a future state of the product and provides a long-term target for the Scrum Team.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is the Product Goal intended to accomplish?\n\n**Suggested response:** It describes a future state of the product and provides a long-term target for the Scrum Team.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1534,11 +1352,7 @@ cards:
   - solution-evaluation
 - uid: 835D447B-C556-43BB-99A4-9A9B49E963D8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "What outcome does the Sprint Goal provide for the Sprint?\n\n{{CHOICE}}"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1564,7 +1378,7 @@ cards:
   - drop-down
 - uid: B59A5713-5AD4-4060-8355-17619D5C1ED3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of a Sprint Goal?
+  question: "Why does the Scrum Team establish a Sprint Goal?"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1577,11 +1391,7 @@ cards:
   - open-question
 - uid: 5BDCA21C-0869-4DF2-BF35-540603C0095C
   instructions: Choose the best answer.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "What is the Sprint Goal intended to achieve?\n\n{{CHOICE}}"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1608,7 +1418,7 @@ cards:
   - single-choice
 - uid: AE6AC3F3-5168-41F0-BE09-B20297D173E6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint goal topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1645,15 +1455,7 @@ cards:
   - multiple-choice
 - uid: 4CE6C447-19AF-49E3-80BA-4F066F16E92B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of a Sprint Goal? Answer: Facilitate direct, respectful dialogue about observable behaviors and shared goals. {{S1}}
-
-    - What if the Sprint Review has become a slide presentation with no stakeholder dialogue? Answer: Refocus it on inspecting the usable product outcome and adapting the Product Backlog. {{S2}}
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}
+  question: "Are the stated responses accurate for the listed Scrum prompts?"
   answer: >-
     Correct pairings:
 
@@ -1702,15 +1504,7 @@ cards:
   - yes-no
 - uid: 85236E8B-6E9B-433C-8E5F-A2F587EC0D20
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does the Definition of Done affect an Increment? {{M1}}
-
-    - How should a Scrum Master help after a team repeatedly misses Sprint Goals? {{M2}}
-
-    - What distinguishes a Scrum Master's leadership from command-and-control management? {{M3}}
+  question: "Choose the response that matches each question."
   answer: >-
     - How does the Definition of Done affect an Increment? Answer: An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1766,14 +1560,7 @@ cards:
   - matching
 - uid: 6881FF3C-C457-4F2D-884C-63E03A84DB5A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does the Definition of Done affect an Increment?
-
-
-    **Proposed answer:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What does the Definition of Done establish about an Increment?\n\n**Suggested response:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1796,11 +1583,7 @@ cards:
   - solution-evaluation
 - uid: 550DF05C-065B-4313-8585-A219DA0492A1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "What does the Definition of Done establish about an Increment?\n\n{{CHOICE}}"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1826,7 +1609,7 @@ cards:
   - drop-down
 - uid: 97A05F51-308D-4606-898B-0675EA87A43D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does the Definition of Done affect an Increment?
+  question: "How does the Definition of Done determine whether an Increment is complete?"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1839,11 +1622,7 @@ cards:
   - open-question
 - uid: E44E5042-EFD4-4336-A5D3-936E86640B73
   instructions: Choose the best answer.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "What role does the Definition of Done play in judging an Increment?\n\n{{CHOICE}}"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1870,7 +1649,7 @@ cards:
   - single-choice
 - uid: 319AE562-EE16-4FC3-9D07-9D3B81923F99
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint planning topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -1907,15 +1686,7 @@ cards:
   - multiple-choice
 - uid: FBBFDD08-4E46-4A80-811D-C9BB6FD5D38D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should a Scrum Master do if a requested status report would knowingly conceal defects? Answer: Refuse misleading reporting and surface accurate information respectfully. {{S1}}
-
-    - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S2}}
-
-    - What should a Scrum Master do when team members fear speaking honestly in Retrospectives? Answer: Influence through service, coaching, facilitation, and removing systemic barriers. {{S3}}
+  question: "For each question, is the answer shown correct?"
   answer: >-
     Correct pairings:
 
@@ -1964,15 +1735,7 @@ cards:
   - yes-no
 - uid: ACA8ACAB-A342-4CD6-BFFC-EAD610CA708B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is the Daily Scrum primarily for? {{M1}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M2}}
-
-    - What three topics are addressed in Sprint Planning? {{M3}}
+  question: "Match the Scrum questions below to their respective answers."
   answer: >-
     - Who is the Daily Scrum primarily for? Answer: The Developers.
 
@@ -2028,14 +1791,7 @@ cards:
   - matching
 - uid: E4D8F365-9E8E-4C3F-985A-C3A80E3B156F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What three topics are addressed in Sprint Planning?
-
-
-    **Proposed answer:** It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which three subjects does Sprint Planning address?\n\n**Suggested response:** It communicates the single objective for the Sprint and gives flexibility in the exact work performed.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2058,11 +1814,7 @@ cards:
   - solution-evaluation
 - uid: 68388D9D-2E67-4718-B65B-563B3975B387
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What three topics are addressed in Sprint Planning?
-
-
-    {{CHOICE}}
+  question: "Which three subjects does Sprint Planning address?\n\n{{CHOICE}}"
   answer: >-
     Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2088,7 +1840,7 @@ cards:
   - drop-down
 - uid: DED3C0FD-6C07-4EBA-A9C8-F6DFA1715B34
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is the Daily Scrum primarily for?
+  question: "Who should the Daily Scrum primarily serve?"
   answer: >-
     The Developers.
 
@@ -2101,11 +1853,7 @@ cards:
   - open-question
 - uid: 88B5AF53-9321-48B8-8E67-24F541A40F63
   instructions: Choose the best answer.
-  question: >-
-    Who is the Daily Scrum primarily for?
-
-
-    {{CHOICE}}
+  question: "Which group is the Daily Scrum intended to support?"
   answer: >-
     The Developers.
 
@@ -2132,7 +1880,7 @@ cards:
   - single-choice
 - uid: 65085920-3D08-4FA7-84B1-980BE5115E5D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the daily scrum topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2169,15 +1917,7 @@ cards:
   - multiple-choice
 - uid: E81D64AE-2A7A-464F-8468-F91E664974D1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is the Daily Scrum primarily for? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S1}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S3}}
+  question: "Are the answers paired with these questions accurate?"
   answer: >-
     Correct pairings:
 
@@ -2226,15 +1966,7 @@ cards:
   - yes-no
 - uid: F03AF230-D4F2-4EE4-BCE3-5DA26BE0A3C0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should a Scrum Master do when team members fear speaking honestly in Retrospectives? {{M1}}
-
-    - Who is the Daily Scrum primarily for? {{M2}}
-
-    - Which five values underpin Scrum? {{M3}}
+  question: "Which response corresponds to each prompt?"
   answer: >-
     - What should a Scrum Master do when team members fear speaking honestly in Retrospectives? Answer: Model respectful candor, address the causes of fear, and build a safe environment for inspection.
 
@@ -2290,14 +2022,7 @@ cards:
   - matching
 - uid: 8E66C54B-B7A5-4B3C-835C-ED9F80792042
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is inspected during the Sprint Review?
-
-
-    **Proposed answer:** The outcome of the Sprint and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which outcomes and progress are examined at the Sprint Review?\n\n**Suggested response:** The outcome of the Sprint and progress toward the Product Goal.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2320,11 +2045,7 @@ cards:
   - solution-evaluation
 - uid: 93A3E8C1-E294-4441-9CC1-7762E925A69D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "Which outcomes and progress are examined at the Sprint Review?\n\n{{CHOICE}}"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2350,7 +2071,7 @@ cards:
   - drop-down
 - uid: 933A2F82-8BE3-4B26-B21D-2C267E3B0143
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is inspected during the Sprint Review?
+  question: "What does the Scrum Team and its stakeholders inspect during the Sprint Review?"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2363,11 +2084,7 @@ cards:
   - open-question
 - uid: AB80115B-6DB5-4716-BFCA-196D89997303
   instructions: Choose the best answer.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "At the Sprint Review, what is inspected?\n\n{{CHOICE}}"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2394,7 +2111,7 @@ cards:
   - single-choice
 - uid: C629B880-E33C-4A16-A95A-CE4A5179E194
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint review topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2431,15 +2148,7 @@ cards:
   - multiple-choice
 - uid: CAF993A6-D03A-4AC0-A8F0-4613D7921346
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is the Daily Scrum primarily for? Answer: Understand concerns, run evidence-based experiments, and involve affected stakeholders. {{S1}}
-
-    - What are Scrum's three accountabilities? Answer: An Increment is usable only when it meets the agreed Definition of Done. {{S2}}
-
-    - What is the purpose of the Sprint Retrospective? Answer: Plan ways to increase quality and effectiveness. {{S3}}
+  question: "Does every listed prompt have a correct answer beside it?"
   answer: >-
     Correct pairings:
 
@@ -2488,15 +2197,7 @@ cards:
   - yes-no
 - uid: BF7F4FEA-5DC3-427A-9124-651E8EB760C5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the purpose of the Sprint Retrospective? {{M1}}
-
-    - Who is the Daily Scrum primarily for? {{M2}}
-
-    - How should a Scrum Master support several teams sharing one product? {{M3}}
+  question: "Pair the questions with the answers that complete them."
   answer: >-
     - What is the purpose of the Sprint Retrospective? Answer: Plan ways to increase quality and effectiveness.
 
@@ -2552,14 +2253,7 @@ cards:
   - matching
 - uid: E1B21692-4B63-4FA6-A49C-EB39DC4B5761
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the purpose of the Sprint Retrospective?
-
-
-    **Proposed answer:** It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What improvement is the Sprint Retrospective intended to support?\n\n**Suggested response:** It communicates the single objective for the Sprint and gives flexibility in the exact work performed.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Plan ways to increase quality and effectiveness.
 
@@ -2582,11 +2276,7 @@ cards:
   - solution-evaluation
 - uid: 6F0197D0-894D-485E-89B0-1CE7F02B0F16
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of the Sprint Retrospective?
-
-
-    {{CHOICE}}
+  question: "What improvement is the Sprint Retrospective intended to support?\n\n{{CHOICE}}"
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2612,7 +2302,7 @@ cards:
   - drop-down
 - uid: 2378BF9F-EA3B-4578-9D77-3F25BC5BFDE6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of the Sprint Retrospective?
+  question: "Why does the Scrum Team hold a Sprint Retrospective?"
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2625,11 +2315,7 @@ cards:
   - open-question
 - uid: 3927418B-CAAE-4353-975D-5B311509362B
   instructions: Choose the best answer.
-  question: >-
-    Can multiple Increments be created during one Sprint?
-
-
-    {{CHOICE}}
+  question: "May a Scrum Team create more than one Increment during a Sprint?\n\n{{CHOICE}}"
   answer: >-
     Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2656,7 +2342,7 @@ cards:
   - single-choice
 - uid: 7D8AD81F-6E66-4C64-9CF4-1EB95588C6DD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the increment topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2693,15 +2379,7 @@ cards:
   - multiple-choice
 - uid: A05DF257-414D-4273-AC57-719B0C7FB965
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Explain trade-offs openly and propose frequent evidence-based planning and risk reviews. {{S1}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Explain trade-offs openly and propose frequent evidence-based planning and risk reviews. {{S2}}
-
-    - What should a Scrum Master do if a requested status report would knowingly conceal defects? Answer: Refuse misleading reporting and surface accurate information respectfully. {{S3}}
+  question: "Are the proposed Scrum responses correct for their questions?"
   answer: >-
     Correct pairings:
 
@@ -2750,15 +2428,7 @@ cards:
   - yes-no
 - uid: 59CC7EE4-9B82-46C8-8075-BF8EBCBCBCBE
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Can multiple Increments be created during one Sprint? {{M1}}
-
-    - Which five values underpin Scrum? {{M2}}
-
-    - What is the Product Backlog? {{M3}}
+  question: "For each Scrum question, identify its matching response."
   answer: >-
     - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2814,14 +2484,7 @@ cards:
   - matching
 - uid: EDCA4316-EB90-4B2A-A9C9-0834C4D1E6B0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Can multiple Increments be created during one Sprint?
-
-
-    **Proposed answer:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** May a Scrum Team create more than one Increment during a Sprint?\n\n**Suggested response:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2844,11 +2507,7 @@ cards:
   - solution-evaluation
 - uid: 46A5C8BA-2F7F-4F97-9DB9-4EBDA0BC14C1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "Under the Scrum Guide, how long may a Sprint last at most?\n\n{{CHOICE}}"
   answer: >-
     One month or less.
 
@@ -2874,7 +2533,7 @@ cards:
   - drop-down
 - uid: 6D553C50-2B44-4E75-B363-7350CCB4D8F4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the maximum length of a Sprint under the Scrum Guide?
+  question: "What is the longest duration allowed for a Sprint by the Scrum Guide?"
   answer: >-
     One month or less.
 
@@ -2887,11 +2546,7 @@ cards:
   - open-question
 - uid: D7738FD7-D02C-4C4B-81F2-B7232E5E448E
   instructions: Choose the best answer.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "According to the Scrum Guide, what is the upper limit for Sprint duration?\n\n{{CHOICE}}"
   answer: >-
     One month or less.
 
@@ -2918,7 +2573,7 @@ cards:
   - single-choice
 - uid: 287D4CB0-A1CE-473E-8B69-6111E732F8B7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint boundary topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -2955,15 +2610,7 @@ cards:
   - multiple-choice
 - uid: 8A451612-921F-40BE-A5C1-064D91D18936
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: One month or less. {{S1}}
-
-    - Why might a highly detailed progress dashboard still fail to provide transparency? Answer: Metrics can conceal quality problems or omit meaningful outcomes. {{S2}}
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: Shift from direct teaching toward coaching and enabling autonomous improvement. {{S3}}
+  question: "Is each answer an accurate match for its paired prompt?"
   answer: >-
     Correct pairings:
 
@@ -3012,15 +2659,7 @@ cards:
   - yes-no
 - uid: FF9047B6-8692-4F37-B1A8-2160D8715202
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the Product Backlog? {{M1}}
-
-    - How should a Scrum Master approach an impediment rooted in organizational policy? {{M2}}
-
-    - How should a Scrum Master address organizational resistance to Scrum? {{M3}}
+  question: "Assign the correct answer to every prompt below."
   answer: >-
     - What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product.
 
@@ -3076,14 +2715,7 @@ cards:
   - matching
 - uid: 02AF6B0C-4DD3-421E-8E23-7D12A7B1C2AC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the Product Backlog?
-
-
-    **Proposed answer:** Promote a shared Product Goal, Product Backlog, and integrated Increment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which description best defines the Product Backlog?\n\n**Suggested response:** Promote a shared Product Goal, Product Backlog, and integrated Increment.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: An emergent, ordered list of what is needed to improve the product.
 
@@ -3106,11 +2738,7 @@ cards:
   - solution-evaluation
 - uid: DB6F18D8-22B7-44E1-8476-C7748C8FE36B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "Which description best defines the Product Backlog?\n\n{{CHOICE}}"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3136,7 +2764,7 @@ cards:
   - drop-down
 - uid: 7D783F62-5900-4255-A177-16048C703C2C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the Product Backlog?
+  question: "How is the Product Backlog characterized in Scrum?"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3149,11 +2777,7 @@ cards:
   - open-question
 - uid: 3E5FB66C-82DC-411C-A140-C63BBD81771A
   instructions: Choose the best answer.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "What does Scrum mean by the Product Backlog?\n\n{{CHOICE}}"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3180,7 +2804,7 @@ cards:
   - single-choice
 - uid: 2B032A3E-7357-42B4-B0DE-005E8E972BEF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the refinement topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -3217,15 +2841,7 @@ cards:
   - multiple-choice
 - uid: 5096FAC6-5D32-463D-AD82-146F945151FC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should a Scrum Master do when individual bonuses discourage cross-functional collaboration? Answer: Model respectful candor, address the causes of fear, and build a safe environment for inspection. {{S1}}
-
-    - What is Product Backlog refinement? Answer: Model respectful candor, address the causes of fear, and build a safe environment for inspection. {{S2}}
-
-    - Which five values underpin Scrum? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}
+  question: "Do the answers shown correctly address the questions?"
   answer: >-
     Correct pairings:
 
@@ -3274,15 +2890,7 @@ cards:
   - yes-no
 - uid: 63D9B3B5-1F38-4CBA-B1DF-C908A65F5D18
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Product Backlog refinement? {{M1}}
-
-    - What is the purpose of the Sprint Retrospective? {{M2}}
-
-    - How can a Scrum Master help resolve persistent interpersonal conflict? {{M3}}
+  question: "Connect the questions to the answers that best fit."
   answer: >-
     - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3338,14 +2946,7 @@ cards:
   - matching
 - uid: 10C812AF-7D3D-4C88-93FC-52041A653AC1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Product Backlog refinement?
-
-
-    **Proposed answer:** The Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which description best captures Product Backlog refinement?\n\n**Suggested response:** The Developers.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3368,11 +2969,7 @@ cards:
   - solution-evaluation
 - uid: FE4A19F7-C56E-4DA3-9BC2-435778F5E59F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is Product Backlog refinement?
-
-
-    {{CHOICE}}
+  question: "Which description best captures Product Backlog refinement?\n\n{{CHOICE}}"
   answer: >-
     The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3398,7 +2995,7 @@ cards:
   - drop-down
 - uid: B328C249-BFDF-4C60-ADFF-A9B917CD99A3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for the Sprint Backlog and updates it during the Sprint?
+  question: "Which accountability owns and updates the Sprint Backlog during a Sprint?"
   answer: >-
     The Developers.
 
@@ -3411,11 +3008,7 @@ cards:
   - open-question
 - uid: BCC5B3A6-A1E7-4FBE-8129-F16E78FA7981
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for the Sprint Backlog and updates it during the Sprint?
-
-
-    {{CHOICE}}
+  question: "Who is responsible for maintaining the Sprint Backlog throughout the Sprint?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -3442,7 +3035,7 @@ cards:
   - single-choice
 - uid: 144D0C62-1642-478F-A74D-927F898DC577
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint backlog topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -3479,15 +3072,7 @@ cards:
   - multiple-choice
 - uid: 0ACEC18E-7EAF-4734-A27D-908CB29A5E6C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Transparency, inspection, and adaptation. {{S1}}
-
-    - What should happen when an executive bypasses the Product Owner to assign Developers new work? Answer: Clarify accountability and route product ordering decisions through the Product Owner. {{S2}}
-
-    - How does Scrum Master support change as a team becomes more capable? Answer: Transparency, inspection, and adaptation. {{S3}}
+  question: "Are these question-answer matches accurate?"
   answer: >-
     Correct pairings:
 
@@ -3536,15 +3121,7 @@ cards:
   - yes-no
 - uid: 1D9397EC-48A0-4396-BB14-E74893FEC2F9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does Scrum Master support change as a team becomes more capable? {{M1}}
-
-    - What three topics are addressed in Sprint Planning? {{M2}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}
+  question: "Select the corresponding answer for each Scrum prompt."
   answer: >-
     - How does Scrum Master support change as a team becomes more capable? Answer: Shift from direct teaching toward coaching and enabling autonomous improvement.
 
@@ -3600,14 +3177,7 @@ cards:
   - matching
 - uid: ECB4F9D1-F0C5-48D3-ACB2-9B0B9F5EE2B8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    **Proposed answer:** The Product Owner.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Who may cancel a Sprint if its goal becomes obsolete?\n\n**Suggested response:** The Product Owner.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. The Product Owner.
 
@@ -3630,11 +3200,7 @@ cards:
   - solution-evaluation
 - uid: 1496A90C-69D3-4D04-A87C-FAE1B6B67074
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Who may cancel a Sprint if its goal becomes obsolete?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -3660,7 +3226,7 @@ cards:
   - drop-down
 - uid: B31DB6D2-C3BF-4616-99B1-97043D40FB4C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who has authority to cancel a Sprint when its goal becomes obsolete?
+  question: "Which Scrum accountability can end a Sprint when its goal is no longer relevant?"
   answer: >-
     The Product Owner.
 
@@ -3673,11 +3239,7 @@ cards:
   - open-question
 - uid: 94D7B41A-E67F-4074-B840-7A1BF4EEFC10
   instructions: Choose the best answer.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Who is empowered to cancel a Sprint whose goal has become obsolete?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -3704,7 +3266,7 @@ cards:
   - single-choice
 - uid: 762C6D9C-1C9F-4EE1-BDB2-AAF3F3586A3D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint cancellation topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -3741,15 +3303,7 @@ cards:
   - multiple-choice
 - uid: D325FA12-F886-4A8D-8E0B-21790DCB0CD8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should a Scrum Master respond when a team repeatedly asks for solutions? Answer: Use coaching questions and observations to help the team generate and test its own solutions. {{S1}}
-
-    - Who is accountable for maximizing the value of the product? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - How does the Definition of Done affect an Increment? Answer: Plan ways to increase quality and effectiveness. {{S3}}
+  question: "Should each listed answer be accepted for its question?"
   answer: >-
     Correct pairings:
 
@@ -3798,15 +3352,7 @@ cards:
   - yes-no
 - uid: 5E5C7FA2-549C-4DB0-8168-8380F99EE78F
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the purpose of a Sprint Goal? {{M1}}
-
-    - Why might a highly detailed progress dashboard still fail to provide transparency? {{M2}}
-
-    - How should a Scrum Master respond when a team repeatedly asks for solutions? {{M3}}
+  question: "Which answer should be paired with each question?"
   answer: >-
     - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -3862,14 +3408,7 @@ cards:
   - matching
 - uid: 01516A1A-21F8-4874-ADB2-146BE2E1C5BC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a Scrum Master respond when a team repeatedly asks for solutions?
-
-
-    **Proposed answer:** Influence through service, coaching, facilitation, and removing systemic barriers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is a suitable way for a Scrum Master to respond when a team repeatedly asks for solutions?\n\n**Suggested response:** Influence through service, coaching, facilitation, and removing systemic barriers.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Use coaching questions and observations to help the team generate and test its own solutions.
 
@@ -3892,11 +3431,7 @@ cards:
   - solution-evaluation
 - uid: 3CA1C4A7-F7F1-4CC3-B68F-361B2BD3D349
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should a Scrum Master respond when a team repeatedly asks for solutions?
-
-
-    {{CHOICE}}
+  question: "What is a suitable way for a Scrum Master to respond when a team repeatedly asks for solutions?\n\n{{CHOICE}}"
   answer: >-
     Use coaching questions and observations to help the team generate and test its own solutions.
 
@@ -3922,7 +3457,7 @@ cards:
   - drop-down
 - uid: 2A68D014-83B4-422E-A00F-5C376DCA360D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a Scrum Master respond when a team repeatedly asks for solutions?
+  question: "How ought a Scrum Master respond when a team repeatedly asks for solutions?"
   answer: >-
     Use coaching questions and observations to help the team generate and test its own solutions.
 
@@ -3935,11 +3470,7 @@ cards:
   - open-question
 - uid: 7470CFF2-FFBC-4352-9FCD-981196B11A43
   instructions: Choose the best answer.
-  question: >-
-    How should a Scrum Master approach an impediment rooted in organizational policy?
-
-
-    {{CHOICE}}
+  question: "What is a suitable way for a Scrum Master to approach an impediment rooted in organizational policy?\n\n{{CHOICE}}"
   answer: >-
     Make its impact transparent and collaborate with leaders to change the system.
 
@@ -3966,7 +3497,7 @@ cards:
   - single-choice
 - uid: 3A61F171-A2E2-4407-AF9B-8B21E5CA684A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the organizational impediments topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4003,15 +3534,7 @@ cards:
   - multiple-choice
 - uid: 66F7F3A9-5886-4A73-BA6A-0FA505FDC5A5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is the Daily Scrum primarily for? Answer: The Developers. {{S1}}
-
-    - How should a Scrum Master approach an impediment rooted in organizational policy? Answer: The outcome of the Sprint and progress toward the Product Goal. {{S2}}
-
-    - What purpose does a Product Goal serve? Answer: The outcome of the Sprint and progress toward the Product Goal. {{S3}}
+  question: "Are the accompanying answers right for the Scrum questions shown?"
   answer: >-
     Correct pairings:
 
@@ -4060,15 +3583,7 @@ cards:
   - yes-no
 - uid: E0E6E292-2801-4168-8565-704525CB4B3A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why is an empirical approach appropriate for complex product work? {{M1}}
-
-    - How should a Scrum Master approach an impediment rooted in organizational policy? {{M2}}
-
-    - Who is the Daily Scrum primarily for? {{M3}}
+  question: "Match the prompts to the correct Scrum responses."
   answer: >-
     - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -4124,14 +3639,7 @@ cards:
   - matching
 - uid: 8C460567-59E6-4340-B9D2-2BA0AC85071A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a Scrum Master approach an impediment rooted in organizational policy?
-
-
-    **Proposed answer:** Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is a suitable way for a Scrum Master to approach an impediment rooted in organizational policy?\n\n**Suggested response:** Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Make its impact transparent and collaborate with leaders to change the system.
 
@@ -4154,11 +3662,7 @@ cards:
   - solution-evaluation
 - uid: 37B441E2-1988-43C8-AB9B-ED913B72ACFF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should a Scrum Master do when individual bonuses discourage cross-functional collaboration?
-
-
-    {{CHOICE}}
+  question: "When individual bonuses discourage cross-functional collaboration, what should a Scrum Master do?\n\n{{CHOICE}}"
   answer: >-
     Expose the incentive conflict and work with leadership to reinforce team outcomes.
 
@@ -4184,7 +3688,7 @@ cards:
   - drop-down
 - uid: 87BD5464-6BB1-4191-A589-00E8C806DB7B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should a Scrum Master do when individual bonuses discourage cross-functional collaboration?
+  question: "How should a Scrum Master respond when individual bonuses discourage cross-functional collaboration?"
   answer: >-
     Expose the incentive conflict and work with leadership to reinforce team outcomes.
 
@@ -4197,11 +3701,7 @@ cards:
   - open-question
 - uid: 5E8E41EA-54BE-42AC-B264-C4EAB0FC09E7
   instructions: Choose the best answer.
-  question: >-
-    What should a Scrum Master do when individual bonuses discourage cross-functional collaboration?
-
-
-    {{CHOICE}}
+  question: "If individual bonuses discourage cross-functional collaboration, what action should a Scrum Master take?\n\n{{CHOICE}}"
   answer: >-
     Expose the incentive conflict and work with leadership to reinforce team outcomes.
 
@@ -4228,7 +3728,7 @@ cards:
   - single-choice
 - uid: B9714142-DB1C-4840-B661-F3D7D1F231FC
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the conflicting incentives topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4265,15 +3765,7 @@ cards:
   - multiple-choice
 - uid: FB6F7CC4-3776-41D2-916E-4AD7B90C7464
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Which five values underpin Scrum? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S1}}
-
-    - What should a Scrum Master do when individual bonuses discourage cross-functional collaboration? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - How should a Scrum Master support several teams sharing one product? Answer: Promote a shared Product Goal, Product Backlog, and integrated Increment. {{S3}}
+  question: "Is each provided answer correct as paired with its prompt?"
   answer: >-
     Correct pairings:
 
@@ -4322,15 +3814,7 @@ cards:
   - yes-no
 - uid: 8C84620D-4BFF-4C04-A52A-E581E644DD79
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? {{M1}}
-
-    - How should a Scrum Master respond to leaders using velocity as a cross-team performance ranking? {{M2}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M3}}
+  question: "For each question, choose the answer that goes with it."
   answer: >-
     - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: Integration, dependencies, and one coherent product direction require explicit management.
 
@@ -4386,14 +3870,7 @@ cards:
   - matching
 - uid: BAEEA7C3-EBF5-4361-A85E-452C241450BE
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a Scrum Master respond to leaders using velocity as a cross-team performance ranking?
-
-
-    **Proposed answer:** Explain that velocity is local planning information, not a comparable measure of value or productivity.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is a suitable way for a Scrum Master to respond to leaders using velocity as a cross-team performance ranking?\n\n**Suggested response:** Explain that velocity is local planning information, not a comparable measure of value or productivity.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Explain that velocity is local planning information, not a comparable measure of value or productivity.
 
@@ -4416,11 +3893,7 @@ cards:
   - solution-evaluation
 - uid: 4A3F2707-897F-46B0-A66D-22C8D607B28F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should a Scrum Master respond to leaders using velocity as a cross-team performance ranking?
-
-
-    {{CHOICE}}
+  question: "What is a suitable way for a Scrum Master to respond to leaders using velocity as a cross-team performance ranking?\n\n{{CHOICE}}"
   answer: >-
     Explain that velocity is local planning information, not a comparable measure of value or productivity.
 
@@ -4446,7 +3919,7 @@ cards:
   - drop-down
 - uid: B6BB5B89-DB66-4D94-9269-5E6599A0D114
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a Scrum Master respond to leaders using velocity as a cross-team performance ranking?
+  question: "How ought a Scrum Master respond to leaders using velocity as a cross-team performance ranking?"
   answer: >-
     Explain that velocity is local planning information, not a comparable measure of value or productivity.
 
@@ -4459,11 +3932,7 @@ cards:
   - open-question
 - uid: C24AA171-E235-4237-9D98-B4332A92A938
   instructions: Choose the best answer.
-  question: >-
-    How should a Scrum Master respond to leaders using velocity as a cross-team performance ranking?
-
-
-    {{CHOICE}}
+  question: "In professional Scrum, how should a Scrum Master respond to leaders using velocity as a cross-team performance ranking?\n\n{{CHOICE}}"
   answer: >-
     Explain that velocity is local planning information, not a comparable measure of value or productivity.
 
@@ -4490,7 +3959,7 @@ cards:
   - single-choice
 - uid: 48FE91A4-0D3F-4355-AB82-D92D65911746
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the psychological safety topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4527,15 +3996,7 @@ cards:
   - multiple-choice
 - uid: D9527C05-7C0E-4D6C-B886-05BD3B433ABF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should a Scrum Master do when team members fear speaking honestly in Retrospectives? Answer: Model respectful candor, address the causes of fear, and build a safe environment for inspection. {{S1}}
-
-    - Which five values underpin Scrum? Answer: The Product Owner. {{S2}}
-
-    - What three topics are addressed in Sprint Planning? Answer: Explain trade-offs openly and propose frequent evidence-based planning and risk reviews. {{S3}}
+  question: "Do these Scrum prompts have the answers shown beside them?"
   answer: >-
     Correct pairings:
 
@@ -4584,15 +4045,7 @@ cards:
   - yes-no
 - uid: 4CC5CB92-ED54-4E69-B535-C681D454B8DC
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should persistent technical debt be treated in Scrum? {{M1}}
-
-    - What should a Scrum Master do when team members fear speaking honestly in Retrospectives? {{M2}}
-
-    - Why agree on coaching goals with a Scrum Team and its stakeholders? {{M3}}
+  question: "Pair each question below with its appropriate answer."
   answer: >-
     - How should persistent technical debt be treated in Scrum? Answer: Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously.
 
@@ -4648,14 +4101,7 @@ cards:
   - matching
 - uid: E14C2314-AD76-496C-8AC6-2F90BAC0C820
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should a Scrum Master do when team members fear speaking honestly in Retrospectives?
-
-
-    **Proposed answer:** Model respectful candor, address the causes of fear, and build a safe environment for inspection.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** When team members fear speaking honestly in Retrospectives, what should a Scrum Master do?\n\n**Suggested response:** Model respectful candor, address the causes of fear, and build a safe environment for inspection.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Model respectful candor, address the causes of fear, and build a safe environment for inspection.
 
@@ -4678,11 +4124,7 @@ cards:
   - solution-evaluation
 - uid: 02A972A5-310C-423F-A69C-DF42959F0171
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should a Scrum Master do when team members fear speaking honestly in Retrospectives?
-
-
-    {{CHOICE}}
+  question: "When team members fear speaking honestly in Retrospectives, what should a Scrum Master do?\n\n{{CHOICE}}"
   answer: >-
     Model respectful candor, address the causes of fear, and build a safe environment for inspection.
 
@@ -4708,7 +4150,7 @@ cards:
   - drop-down
 - uid: 4875F519-AB09-430E-AC46-DBADBF1F9F27
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can a Scrum Master help resolve persistent interpersonal conflict?
+  question: "What is one way for a Scrum Master to help resolve persistent interpersonal conflict?"
   answer: >-
     Facilitate direct, respectful dialogue about observable behaviors and shared goals.
 
@@ -4721,11 +4163,7 @@ cards:
   - open-question
 - uid: CEEE9046-22A3-4A62-AB94-F669DA162953
   instructions: Choose the best answer.
-  question: >-
-    How can a Scrum Master help resolve persistent interpersonal conflict?
-
-
-    {{CHOICE}}
+  question: "By what means can a Scrum Master help resolve persistent interpersonal conflict?\n\n{{CHOICE}}"
   answer: >-
     Facilitate direct, respectful dialogue about observable behaviors and shared goals.
 
@@ -4752,7 +4190,7 @@ cards:
   - single-choice
 - uid: C5F83A52-2CA4-4AE9-8DAD-641E5A48866D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the conflict facilitation topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -4789,15 +4227,7 @@ cards:
   - multiple-choice
 - uid: 3557DF48-3A68-4A7D-88D6-505D90B11AC1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should a Scrum Master address organizational resistance to Scrum? Answer: The Developers. {{S1}}
-
-    - How can a Scrum Master help resolve persistent interpersonal conflict? Answer: The Developers. {{S2}}
-
-    - How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty? Answer: Explain trade-offs openly and propose frequent evidence-based planning and risk reviews. {{S3}}
+  question: "Are the listed responses correctly matched to their questions?"
   answer: >-
     Correct pairings:
 
@@ -4846,15 +4276,7 @@ cards:
   - yes-no
 - uid: BD34F756-1E58-4A28-981A-6D3D187B01F0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the purpose of a Sprint Goal? {{M1}}
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? {{M2}}
-
-    - How can a Scrum Master help resolve persistent interpersonal conflict? {{M3}}
+  question: "Identify the response linked to each Scrum question."
   answer: >-
     - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -4910,14 +4332,7 @@ cards:
   - matching
 - uid: EBEF0003-7DCD-4C57-99DF-AC65EB889481
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should happen when an executive bypasses the Product Owner to assign Developers new work?
-
-
-    **Proposed answer:** The Product Owner.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** When an executive bypasses the Product Owner to assign Developers new work, what response should follow?\n\n**Suggested response:** The Product Owner.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Clarify accountability and route product ordering decisions through the Product Owner.
 
@@ -4940,11 +4355,7 @@ cards:
   - solution-evaluation
 - uid: 1125DF33-8606-430A-9061-F29D82E9A2E2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should happen when an executive bypasses the Product Owner to assign Developers new work?
-
-
-    {{CHOICE}}
+  question: "When an executive bypasses the Product Owner to assign Developers new work, what response should follow?\n\n{{CHOICE}}"
   answer: >-
     Clarify accountability and route product ordering decisions through the Product Owner.
 
@@ -4970,7 +4381,7 @@ cards:
   - drop-down
 - uid: 14F8BE9C-8702-4810-B1CC-8483773A41AF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should happen when an executive bypasses the Product Owner to assign Developers new work?
+  question: "How should the Scrum Team respond when an executive bypasses the Product Owner to assign Developers new work?"
   answer: >-
     Clarify accountability and route product ordering decisions through the Product Owner.
 
@@ -4983,11 +4394,7 @@ cards:
   - open-question
 - uid: FE2A6C78-4D37-4955-A70A-79C6D9F27C65
   instructions: Choose the best answer.
-  question: >-
-    What should happen when an executive bypasses the Product Owner to assign Developers new work?
-
-
-    {{CHOICE}}
+  question: "What action is appropriate when an executive bypasses the Product Owner to assign Developers new work?\n\n{{CHOICE}}"
   answer: >-
     Clarify accountability and route product ordering decisions through the Product Owner.
 
@@ -5014,7 +4421,7 @@ cards:
   - single-choice
 - uid: E6E0C163-5A12-4BE9-A84C-F3354844C28E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the product owner interference topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5051,15 +4458,7 @@ cards:
   - multiple-choice
 - uid: 59F46B88-CC19-497F-B9BB-8E91003A792D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should happen when an executive bypasses the Product Owner to assign Developers new work? Answer: Clarify accountability and route product ordering decisions through the Product Owner. {{S1}}
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: Transparency, inspection, and adaptation. {{S2}}
-
-    - How should a Scrum Master support several teams sharing one product? Answer: Transparency, inspection, and adaptation. {{S3}}
+  question: "Does each proposed response accurately answer its question?"
   answer: >-
     Correct pairings:
 
@@ -5108,15 +4507,7 @@ cards:
   - yes-no
 - uid: E68ED5C0-054A-4255-8FD4-BA662F042309
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why might a highly detailed progress dashboard still fail to provide transparency? {{M1}}
-
-    - How should a Scrum Master support several teams sharing one product? {{M2}}
-
-    - Why is an empirical approach appropriate for complex product work? {{M3}}
+  question: "Which Scrum answer corresponds to each listed prompt?"
   answer: >-
     - Why might a highly detailed progress dashboard still fail to provide transparency? Answer: Metrics can conceal quality problems or omit meaningful outcomes.
 
@@ -5172,14 +4563,7 @@ cards:
   - matching
 - uid: B720E1BD-A631-4B66-93D1-4273162FB9EE
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a Scrum Master support several teams sharing one product?
-
-
-    **Proposed answer:** It describes a future state of the product and provides a long-term target for the Scrum Team.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is a suitable way for a Scrum Master to support several teams sharing one product?\n\n**Suggested response:** It describes a future state of the product and provides a long-term target for the Scrum Team.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Promote a shared Product Goal, Product Backlog, and integrated Increment.
 
@@ -5202,11 +4586,7 @@ cards:
   - solution-evaluation
 - uid: F3E1FD86-5192-4942-A527-A5E3E340A0CB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should a Scrum Master support several teams sharing one product?
-
-
-    {{CHOICE}}
+  question: "What is a suitable way for a Scrum Master to support several teams sharing one product?\n\n{{CHOICE}}"
   answer: >-
     Promote a shared Product Goal, Product Backlog, and integrated Increment.
 
@@ -5232,7 +4612,7 @@ cards:
   - drop-down
 - uid: 18396024-2D5E-4AB5-ADFD-DEEA1384F22B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a Scrum Master support several teams sharing one product?
+  question: "How ought a Scrum Master support several teams sharing one product?"
   answer: >-
     Promote a shared Product Goal, Product Backlog, and integrated Increment.
 
@@ -5245,11 +4625,7 @@ cards:
   - open-question
 - uid: B8E3EB1D-D413-45F5-B2B4-33AEB85A2110
   instructions: Choose the best answer.
-  question: >-
-    Why might a highly detailed progress dashboard still fail to provide transparency?
-
-
-    {{CHOICE}}
+  question: "For what reason might a highly detailed progress dashboard still fail to provide transparency?\n\n{{CHOICE}}"
   answer: >-
     Metrics can conceal quality problems or omit meaningful outcomes.
 
@@ -5276,7 +4652,7 @@ cards:
   - single-choice
 - uid: 2D08000E-15FB-4C39-9921-FA3987264CDF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the false transparency topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5313,15 +4689,7 @@ cards:
   - multiple-choice
 - uid: 1A4FC86E-03D4-433C-B8B1-BD6E85E5046A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of a Sprint Goal? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S1}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: The Product Owner. {{S2}}
-
-    - Why might a highly detailed progress dashboard still fail to provide transparency? Answer: Metrics can conceal quality problems or omit meaningful outcomes. {{S3}}
+  question: "Are these Scrum answer pairings correct?"
   answer: >-
     Correct pairings:
 
@@ -5370,15 +4738,7 @@ cards:
   - yes-no
 - uid: 2C0D1697-3DDB-4FEE-A462-F4B17AA4D0FF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M1}}
-
-    - What should a Scrum Master do when team members fear speaking honestly in Retrospectives? {{M2}}
-
-    - Why might a highly detailed progress dashboard still fail to provide transparency? {{M3}}
+  question: "Pair each prompt with the answer that addresses it."
   answer: >-
     - Who has authority to cancel a Sprint when its goal becomes obsolete? Answer: The Product Owner.
 
@@ -5434,14 +4794,7 @@ cards:
   - matching
 - uid: E88053ED-65D7-47A3-A81C-98C4F9C5E5D0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why might a highly detailed progress dashboard still fail to provide transparency?
-
-
-    **Proposed answer:** Expose the incentive conflict and work with leadership to reinforce team outcomes.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** For what reason might a highly detailed progress dashboard still fail to provide transparency?\n\n**Suggested response:** Expose the incentive conflict and work with leadership to reinforce team outcomes.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Metrics can conceal quality problems or omit meaningful outcomes.
 
@@ -5464,11 +4817,7 @@ cards:
   - solution-evaluation
 - uid: C7A3CE31-BBFE-44CD-95F5-268746B7D989
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What distinguishes a Scrum Master's leadership from command-and-control management?
-
-
-    {{CHOICE}}
+  question: "How does a Scrum Master's leadership differ from command-and-control management?\n\n{{CHOICE}}"
   answer: >-
     Influence through service, coaching, facilitation, and removing systemic barriers.
 
@@ -5494,7 +4843,7 @@ cards:
   - drop-down
 - uid: 0808ECF9-20FF-4EC2-A084-1FD917BCF518
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What distinguishes a Scrum Master's leadership from command-and-control management?
+  question: "What sets a Scrum Master's leadership apart from command-and-control management?"
   answer: >-
     Influence through service, coaching, facilitation, and removing systemic barriers.
 
@@ -5507,11 +4856,7 @@ cards:
   - open-question
 - uid: 8E6BAA7C-9B7E-4112-8EE8-AD603BE98C82
   instructions: Choose the best answer.
-  question: >-
-    What distinguishes a Scrum Master's leadership from command-and-control management?
-
-
-    {{CHOICE}}
+  question: "In what ways does a Scrum Master's leadership differ from command-and-control management?\n\n{{CHOICE}}"
   answer: >-
     Influence through service, coaching, facilitation, and removing systemic barriers.
 
@@ -5538,7 +4883,7 @@ cards:
   - single-choice
 - uid: 3AFEE4DB-1171-494E-91E9-8AB6B4EBEC0D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the servant leadership topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5575,15 +4920,7 @@ cards:
   - multiple-choice
 - uid: 10AE1ABD-29E6-4BFB-A6F5-6E5FF84745C6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can a Scrum Master help resolve persistent interpersonal conflict? Answer: Facilitate direct, respectful dialogue about observable behaviors and shared goals. {{S1}}
-
-    - How should a Scrum Master approach an impediment rooted in organizational policy? Answer: Make its impact transparent and collaborate with leaders to change the system. {{S2}}
-
-    - What distinguishes a Scrum Master's leadership from command-and-control management? Answer: Explain that velocity is local planning information, not a comparable measure of value or productivity. {{S3}}
+  question: "Is the answer paired with each question accurate?"
   answer: >-
     Correct pairings:
 
@@ -5632,15 +4969,7 @@ cards:
   - yes-no
 - uid: D581B6BC-9C5C-4883-B83B-02B0218DACE0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is the Daily Scrum primarily for? {{M1}}
-
-    - How should a Scrum Master address organizational resistance to Scrum? {{M2}}
-
-    - What should a Scrum Master do if a requested status report would knowingly conceal defects? {{M3}}
+  question: "Associate every question below with the correct answer."
   answer: >-
     - Who is the Daily Scrum primarily for? Answer: The Developers.
 
@@ -5696,14 +5025,7 @@ cards:
   - matching
 - uid: 1B5890DF-781F-47C2-8252-57634461657D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a Scrum Master address organizational resistance to Scrum?
-
-
-    **Proposed answer:** Understand concerns, run evidence-based experiments, and involve affected stakeholders.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is a suitable way for a Scrum Master to address organizational resistance to Scrum?\n\n**Suggested response:** Understand concerns, run evidence-based experiments, and involve affected stakeholders.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Understand concerns, run evidence-based experiments, and involve affected stakeholders.
 
@@ -5726,11 +5048,7 @@ cards:
   - solution-evaluation
 - uid: 86A65E97-A25E-4F38-9637-7145183F1EF1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should a Scrum Master address organizational resistance to Scrum?
-
-
-    {{CHOICE}}
+  question: "What is a suitable way for a Scrum Master to address organizational resistance to Scrum?\n\n{{CHOICE}}"
   answer: >-
     Understand concerns, run evidence-based experiments, and involve affected stakeholders.
 
@@ -5756,7 +5074,7 @@ cards:
   - drop-down
 - uid: 4DB8D0BC-9269-4BB2-82EC-E622CA3082F7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a Scrum Master address organizational resistance to Scrum?
+  question: "How ought a Scrum Master address organizational resistance to Scrum?"
   answer: >-
     Understand concerns, run evidence-based experiments, and involve affected stakeholders.
 
@@ -5769,11 +5087,7 @@ cards:
   - open-question
 - uid: 12930A16-AF2A-4316-BB03-5140441F9DD3
   instructions: Choose the best answer.
-  question: >-
-    How should a Scrum Master address organizational resistance to Scrum?
-
-
-    {{CHOICE}}
+  question: "In professional Scrum, how should a Scrum Master address organizational resistance to Scrum?\n\n{{CHOICE}}"
   answer: >-
     Understand concerns, run evidence-based experiments, and involve affected stakeholders.
 
@@ -5800,7 +5114,7 @@ cards:
   - single-choice
 - uid: CBF569DA-DE02-47EF-8ADC-0152C7868629
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the technical debt topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5837,15 +5151,7 @@ cards:
   - multiple-choice
 - uid: 1E968319-F0D5-4A81-B30D-84D07D57BDF4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should a Scrum Master respond to leaders using velocity as a cross-team performance ranking? Answer: Explain that velocity is local planning information, not a comparable measure of value or productivity. {{S1}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: One month or less. {{S2}}
-
-    - How should persistent technical debt be treated in Scrum? Answer: Expose the incentive conflict and work with leadership to reinforce team outcomes. {{S3}}
+  question: "Are the provided answers valid matches for the questions?"
   answer: >-
     Correct pairings:
 
@@ -5894,15 +5200,7 @@ cards:
   - yes-no
 - uid: 84225955-0428-4EC7-A59C-CC09F15BAC70
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - What is inspected during the Sprint Review? {{M2}}
-
-    - How should persistent technical debt be treated in Scrum? {{M3}}
+  question: "Select a matching answer for each Scrum question."
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -5958,14 +5256,7 @@ cards:
   - matching
 - uid: 4C7CE5DC-3F0E-4EA6-A20F-64234C097F57
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should persistent technical debt be treated in Scrum?
-
-
-    **Proposed answer:** Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** In what way should persistent technical debt be treated in Scrum?\n\n**Suggested response:** Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously.
 
@@ -5988,11 +5279,7 @@ cards:
   - solution-evaluation
 - uid: 888B6237-03F6-4FC9-A32C-6EC411F15256
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should persistent technical debt be treated in Scrum?
-
-
-    {{CHOICE}}
+  question: "In what way should persistent technical debt be treated in Scrum?\n\n{{CHOICE}}"
   answer: >-
     Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously.
 
@@ -6018,7 +5305,7 @@ cards:
   - drop-down
 - uid: 886D6CF9-4F59-4DA4-A017-771E0AD4415D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a Scrum Master help after a team repeatedly misses Sprint Goals?
+  question: "What is a suitable way for a Scrum Master to help after a team repeatedly misses Sprint Goals?"
   answer: >-
     Investigate forecasting, dependencies, quality, and interruptions through empirical inspection.
 
@@ -6031,11 +5318,7 @@ cards:
   - open-question
 - uid: 2E9B79D4-D7B3-4292-A2AA-610E9A4A383A
   instructions: Choose the best answer.
-  question: >-
-    How should a Scrum Master help after a team repeatedly misses Sprint Goals?
-
-
-    {{CHOICE}}
+  question: "How ought a Scrum Master help after a team repeatedly misses Sprint Goals?\n\n{{CHOICE}}"
   answer: >-
     Investigate forecasting, dependencies, quality, and interruptions through empirical inspection.
 
@@ -6062,7 +5345,7 @@ cards:
   - single-choice
 - uid: 5B0391C4-7698-491B-9E98-BBF4050F1BCD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the sprint goal failure topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6099,15 +5382,7 @@ cards:
   - multiple-choice
 - uid: 5FEF005A-5855-445C-B1F7-13497D626918
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is accountable for maximizing the value of the product? Answer: The Product Owner. {{S1}}
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: Integration, dependencies, and one coherent product direction require explicit management. {{S2}}
-
-    - How should a Scrum Master help after a team repeatedly misses Sprint Goals? Answer: One month or less. {{S3}}
+  question: "For the questions below, are the proposed answers correct?"
   answer: >-
     Correct pairings:
 
@@ -6156,15 +5431,7 @@ cards:
   - yes-no
 - uid: A75FD709-A220-42BF-AD9B-2653E773224D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should a Scrum Master help after a team repeatedly misses Sprint Goals? {{M1}}
-
-    - What should happen when an executive bypasses the Product Owner to assign Developers new work? {{M2}}
-
-    - How should persistent technical debt be treated in Scrum? {{M3}}
+  question: "Which answer completes the pairing for each prompt?"
   answer: >-
     - How should a Scrum Master help after a team repeatedly misses Sprint Goals? Answer: Investigate forecasting, dependencies, quality, and interruptions through empirical inspection.
 
@@ -6220,14 +5487,7 @@ cards:
   - matching
 - uid: 64A04724-CA45-4367-BF9A-5FEC5E83F895
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What if the Sprint Review has become a slide presentation with no stakeholder dialogue?
-
-
-    **Proposed answer:** Refocus it on inspecting the usable product outcome and adapting the Product Backlog.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** If the Sprint Review has become a slide presentation without stakeholder dialogue, how can the event be made collaborative?\n\n**Suggested response:** Refocus it on inspecting the usable product outcome and adapting the Product Backlog.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Refocus it on inspecting the usable product outcome and adapting the Product Backlog.
 
@@ -6250,11 +5510,7 @@ cards:
   - solution-evaluation
 - uid: CE66E537-4C8F-4B86-87AB-1366C2EC4A07
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What if the Sprint Review has become a slide presentation with no stakeholder dialogue?
-
-
-    {{CHOICE}}
+  question: "If the Sprint Review has become a slide presentation without stakeholder dialogue, how can the event be made collaborative?\n\n{{CHOICE}}"
   answer: >-
     Refocus it on inspecting the usable product outcome and adapting the Product Backlog.
 
@@ -6280,7 +5536,7 @@ cards:
   - drop-down
 - uid: 0C993554-C626-4E96-84A4-1E4360E291A3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What if the Sprint Review has become a slide presentation with no stakeholder dialogue?
+  question: "How should the Sprint Review be refocused when it has turned into slides without stakeholder discussion?"
   answer: >-
     Refocus it on inspecting the usable product outcome and adapting the Product Backlog.
 
@@ -6293,11 +5549,7 @@ cards:
   - open-question
 - uid: EAB4517C-9916-4A39-8234-571CF14F138E
   instructions: Choose the best answer.
-  question: >-
-    What if the Sprint Review has become a slide presentation with no stakeholder dialogue?
-
-
-    {{CHOICE}}
+  question: "What response would restore meaningful dialogue if the Sprint Review is only a slide presentation?\n\n{{CHOICE}}"
   answer: >-
     Refocus it on inspecting the usable product outcome and adapting the Product Backlog.
 
@@ -6324,7 +5576,7 @@ cards:
   - single-choice
 - uid: EB5AAAF7-1709-43B5-9015-E270E8888CA4
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the event dysfunction topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6361,15 +5613,7 @@ cards:
   - multiple-choice
 - uid: 0721D51D-673D-45EE-A4CD-55107FA6F951
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S1}}
-
-    - How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty? Answer: Explain trade-offs openly and propose frequent evidence-based planning and risk reviews. {{S2}}
-
-    - What is the response when management pressures Developers to label unfinished work Done? Answer: Promote a shared Product Goal, Product Backlog, and integrated Increment. {{S3}}
+  question: "Do the listed question-and-answer pairs give accurate answers?"
   answer: >-
     Correct pairings:
 
@@ -6418,15 +5662,7 @@ cards:
   - yes-no
 - uid: 970B968D-C8B3-46EF-AC01-DE3490CA3BFF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What if the Sprint Review has become a slide presentation with no stakeholder dialogue? {{M1}}
-
-    - How does Scrum Master support change as a team becomes more capable? {{M2}}
-
-    - How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty? {{M3}}
+  question: "Link the listed questions to their corresponding answers."
   answer: >-
     - What if the Sprint Review has become a slide presentation with no stakeholder dialogue? Answer: Refocus it on inspecting the usable product outcome and adapting the Product Backlog.
 
@@ -6482,14 +5718,7 @@ cards:
   - matching
 - uid: 3D3FA5C1-C568-4BEC-B8B9-19FE1518D08E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty?
-
-
-    **Proposed answer:** Explain trade-offs openly and propose frequent evidence-based planning and risk reviews.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What is a suitable way for a Scrum Master to challenge senior leaders who demand fixed scope and dates amid high uncertainty?\n\n**Suggested response:** Explain trade-offs openly and propose frequent evidence-based planning and risk reviews.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Explain trade-offs openly and propose frequent evidence-based planning and risk reviews.
 
@@ -6512,11 +5741,7 @@ cards:
   - solution-evaluation
 - uid: 1633333A-540F-4C7F-951B-5D89111C85C6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty?
-
-
-    {{CHOICE}}
+  question: "What is a suitable way for a Scrum Master to challenge senior leaders who demand fixed scope and dates amid high uncertainty?\n\n{{CHOICE}}"
   answer: >-
     Explain trade-offs openly and propose frequent evidence-based planning and risk reviews.
 
@@ -6542,7 +5767,7 @@ cards:
   - drop-down
 - uid: 5CB270A4-B562-46D1-80BD-AD1CA6AB6916
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty?
+  question: "How ought a Scrum Master challenge senior leaders who demand fixed scope and dates amid high uncertainty?"
   answer: >-
     Explain trade-offs openly and propose frequent evidence-based planning and risk reviews.
 
@@ -6555,11 +5780,7 @@ cards:
   - open-question
 - uid: 968C2816-210A-4DEB-A35F-AEB6E22C3A69
   instructions: Choose the best answer.
-  question: >-
-    Why is copying Scrum events across many teams insufficient to scale Scrum?
-
-
-    {{CHOICE}}
+  question: "What makes copying Scrum events across many teams insufficient to scale Scrum?\n\n{{CHOICE}}"
   answer: >-
     Integration, dependencies, and one coherent product direction require explicit management.
 
@@ -6586,7 +5807,7 @@ cards:
   - single-choice
 - uid: 504C3EC6-D37F-40C6-9A3F-451A3E636B02
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the scaling dysfunction topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6623,15 +5844,7 @@ cards:
   - multiple-choice
 - uid: 79094AFC-6F46-4611-98E3-F8CAFB737A08
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: Integration, dependencies, and one coherent product direction require explicit management. {{S1}}
-
-    - How should a Scrum Master approach an impediment rooted in organizational policy? Answer: Model respectful candor, address the causes of fear, and build a safe environment for inspection. {{S2}}
-
-    - How does the Definition of Done affect an Increment? Answer: An Increment is usable only when it meets the agreed Definition of Done. {{S3}}
+  question: "Are the Scrum responses shown correct for the prompts?"
   answer: >-
     Correct pairings:
 
@@ -6680,15 +5893,7 @@ cards:
   - yes-no
 - uid: 11D1D644-C710-4DE2-8609-3CE914FA5DE3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? {{M1}}
-
-    - How should a Scrum Master respond to leaders using velocity as a cross-team performance ranking? {{M2}}
-
-    - How should a Scrum Master respond when a team repeatedly asks for solutions? {{M3}}
+  question: "Match each Scrum prompt with the response that answers it."
   answer: >-
     - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: Integration, dependencies, and one coherent product direction require explicit management.
 
@@ -6744,14 +5949,7 @@ cards:
   - matching
 - uid: 32DB96FC-0245-42D5-9A9D-3E7B800BBB09
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why is copying Scrum events across many teams insufficient to scale Scrum?
-
-
-    **Proposed answer:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** What makes copying Scrum events across many teams insufficient to scale Scrum?\n\n**Suggested response:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Integration, dependencies, and one coherent product direction require explicit management.
 
@@ -6774,11 +5972,7 @@ cards:
   - solution-evaluation
 - uid: 2759436A-9F68-4736-B6B1-04CDA41DA5C1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does Scrum Master support change as a team becomes more capable?
-
-
-    {{CHOICE}}
+  question: "As the Scrum Team becomes more capable, how should the Scrum Master adapt their support?"
   answer: >-
     Shift from direct teaching toward coaching and enabling autonomous improvement.
 
@@ -6804,7 +5998,7 @@ cards:
   - drop-down
 - uid: C89D201B-C058-4808-8237-1D7503C23512
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does Scrum Master support change as a team becomes more capable?
+  question: "What shift in approach should a Scrum Master make as the team grows more self-sufficient?"
   answer: >-
     Shift from direct teaching toward coaching and enabling autonomous improvement.
 
@@ -6817,11 +6011,7 @@ cards:
   - open-question
 - uid: BC2097DB-AF6A-4DA0-BB65-E07B891796C9
   instructions: Choose the best answer.
-  question: >-
-    How does Scrum Master support change as a team becomes more capable?
-
-
-    {{CHOICE}}
+  question: "How should a Scrum Master adjust their guidance as the team develops greater capability?"
   answer: >-
     Shift from direct teaching toward coaching and enabling autonomous improvement.
 
@@ -6848,7 +6038,7 @@ cards:
   - single-choice
 - uid: 72602D30-5521-4606-B986-CCE5EB3EF7F8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the team maturity topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -6885,15 +6075,7 @@ cards:
   - multiple-choice
 - uid: 74308B86-AD03-4C76-AD25-23D1F0AF542F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How does Scrum Master support change as a team becomes more capable? Answer: Shift from direct teaching toward coaching and enabling autonomous improvement. {{S1}}
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: The Product Owner. {{S2}}
-
-    - What is the Product Backlog? Answer: Make its effects visible and collaborate with the Product Owner and Developers to address quality continuously. {{S3}}
+  question: "Is every paired answer accurate?"
   answer: >-
     Correct pairings:
 
@@ -6942,15 +6124,7 @@ cards:
   - yes-no
 - uid: D3478159-D915-4D5E-8D54-076A61A36A6A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the response when management pressures Developers to label unfinished work Done? {{M1}}
-
-    - How should a Scrum Master respond when a team repeatedly asks for solutions? {{M2}}
-
-    - How can a Scrum Master help resolve persistent interpersonal conflict? {{M3}}
+  question: "For each listed question, find its correct answer."
   answer: >-
     - What is the response when management pressures Developers to label unfinished work Done? Answer: Protect the Definition of Done and make unfinished work transparent.
 
@@ -7006,14 +6180,7 @@ cards:
   - matching
 - uid: 62EB2105-231A-4BA4-8716-22AFA55B2020
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the response when management pressures Developers to label unfinished work Done?
-
-
-    **Proposed answer:** Protect the Definition of Done and make unfinished work transparent.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** Which description best captures the response when management pressures Developers to label unfinished work Done?\n\n**Suggested response:** Protect the Definition of Done and make unfinished work transparent.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Protect the Definition of Done and make unfinished work transparent.
 
@@ -7036,11 +6203,7 @@ cards:
   - solution-evaluation
 - uid: A3017054-FD7B-450F-A2A8-F6358C461A99
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the response when management pressures Developers to label unfinished work Done?
-
-
-    {{CHOICE}}
+  question: "Which description best captures the response when management pressures Developers to label unfinished work Done?\n\n{{CHOICE}}"
   answer: >-
     Protect the Definition of Done and make unfinished work transparent.
 
@@ -7066,7 +6229,7 @@ cards:
   - drop-down
 - uid: F1AEEBF0-DF5D-4377-8522-A80BD2B1B1D0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the response when management pressures Developers to label unfinished work Done?
+  question: "How does Scrum define the response when management pressures Developers to label unfinished work Done?"
   answer: >-
     Protect the Definition of Done and make unfinished work transparent.
 
@@ -7079,11 +6242,7 @@ cards:
   - open-question
 - uid: 0AF1A125-A06B-45AF-8CB4-A594AC102801
   instructions: Choose the best answer.
-  question: >-
-    What is the response when management pressures Developers to label unfinished work Done?
-
-
-    {{CHOICE}}
+  question: "What does Scrum mean by the response when management pressures Developers to label unfinished work Done?\n\n{{CHOICE}}"
   answer: >-
     Protect the Definition of Done and make unfinished work transparent.
 
@@ -7110,7 +6269,7 @@ cards:
   - single-choice
 - uid: 7EE62F75-FE9B-44D5-A612-F56563C85D4C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the ethical leadership topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -7147,15 +6306,7 @@ cards:
   - multiple-choice
 - uid: 10D415A9-520E-4FB9-B026-FF995C7D89F5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why agree on coaching goals with a Scrum Team and its stakeholders? Answer: It clarifies desired outcomes, boundaries, and how progress will be inspected. {{S1}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Refocus it on inspecting the usable product outcome and adapting the Product Backlog. {{S2}}
-
-    - What should a Scrum Master do if a requested status report would knowingly conceal defects? Answer: Refuse misleading reporting and surface accurate information respectfully. {{S3}}
+  question: "Check whether each response correctly answers its paired question."
   answer: >-
     Correct pairings:
 
@@ -7204,15 +6355,7 @@ cards:
   - yes-no
 - uid: 726F8E73-DCBA-4EC1-91C9-96E4969E4299
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the Product Backlog? {{M1}}
-
-    - What should a Scrum Master do if a requested status report would knowingly conceal defects? {{M2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M3}}
+  question: "Pair the Scrum questions below with their best-fit answers."
   answer: >-
     - What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product.
 
@@ -7268,14 +6411,7 @@ cards:
   - matching
 - uid: 60BDF48A-E4FE-4C4E-9082-DB02FDC1AB09
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should a Scrum Master do if a requested status report would knowingly conceal defects?
-
-
-    **Proposed answer:** Refuse misleading reporting and surface accurate information respectfully.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Scrum prompt:** If a requested status report would knowingly conceal defects, what should a Scrum Master do?\n\n**Suggested response:** Refuse misleading reporting and surface accurate information respectfully.\n\nDoes the response answer the prompt accurately? {{SOLUTION}}"
   answer: >-
     Yes. Refuse misleading reporting and surface accurate information respectfully.
 
@@ -7298,11 +6434,7 @@ cards:
   - solution-evaluation
 - uid: EAF4781C-ADAB-4A1C-B4D3-D78DA8F1CA47
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should a Scrum Master do if a requested status report would knowingly conceal defects?
-
-
-    {{CHOICE}}
+  question: "If a requested status report would knowingly conceal defects, what should a Scrum Master do?\n\n{{CHOICE}}"
   answer: >-
     Refuse misleading reporting and surface accurate information respectfully.
 
@@ -7328,7 +6460,7 @@ cards:
   - drop-down
 - uid: 35BCB877-6ED1-422E-96EC-9C1CCC906182
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why agree on coaching goals with a Scrum Team and its stakeholders?
+  question: "What makes it important to agree on coaching goals with a Scrum Team and its stakeholders?"
   answer: >-
     It clarifies desired outcomes, boundaries, and how progress will be inspected.
 
@@ -7341,11 +6473,7 @@ cards:
   - open-question
 - uid: EE8DB7A8-C2C1-4A15-941D-8579529D3969
   instructions: Choose the best answer.
-  question: >-
-    Why agree on coaching goals with a Scrum Team and its stakeholders?
-
-
-    {{CHOICE}}
+  question: "Why is it useful to agree on coaching goals with a Scrum Team and its stakeholders?\n\n{{CHOICE}}"
   answer: >-
     It clarifies desired outcomes, boundaries, and how progress will be inspected.
 
@@ -7372,7 +6500,7 @@ cards:
   - single-choice
 - uid: 264B9804-87DE-40D3-A39B-81EBB553332A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the coaching contract topic, which listed question-and-answer pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -7409,15 +6537,7 @@ cards:
   - multiple-choice
 - uid: 75074460-8F61-4A16-9ABC-801961E2EB32
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S1}}
-
-    - Why agree on coaching goals with a Scrum Team and its stakeholders? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}
+  question: "Are all of the answers correctly paired with the questions?"
   answer: >-
     Correct pairings:
 
@@ -7466,15 +6586,7 @@ cards:
   - yes-no
 - uid: FD198BC8-9047-4548-A067-7B8E707976F8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why is copying Scrum events across many teams insufficient to scale Scrum? {{M1}}
-
-    - Can multiple Increments be created during one Sprint? {{M2}}
-
-    - Why agree on coaching goals with a Scrum Team and its stakeholders? {{M3}}
+  question: "Choose the matching response for every question shown."
   answer: >-
     - Why is copying Scrum events across many teams insufficient to scale Scrum? Answer: Integration, dependencies, and one coherent product direction require explicit management.
 

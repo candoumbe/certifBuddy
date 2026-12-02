@@ -5,14 +5,8 @@ language: en
 cards:
 - uid: 6B01C5C6-86E8-4E17-B171-6F42E96F9B51
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Store customer accounts in a relational table.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Store customer accounts in a relational table. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Structured data: Structured data follows a defined schema such as rows and columns.
 
@@ -39,7 +33,8 @@ cards:
   - single-choice
 - uid: 07CA54AB-99DC-493D-8DF6-4786448B5AB4
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Structured data", "Data pipeline monitoring", "Azure SQL Managed Instance". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -76,14 +71,8 @@ cards:
   - multiple-choice
 - uid: 72611558-EADA-467E-B49F-5E720B2AD270
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ follows a defined schema such as rows and columns."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ follows a defined schema such as rows and columns." {{CHOICE}}
   answer: >-
     Structured data: Structured data follows a defined schema such as rows and columns.
 
@@ -109,15 +98,12 @@ cards:
   - drop-down
 - uid: B65C4A5E-1756-4387-895F-5BD890B25CB8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Data visualization: ______ uses charts and visual elements to communicate patterns and findings. {{S1}}
-
-    - ACID: ______ stands for atomicity, consistency, isolation, and durability in transactional processing. {{S2}}
-
-    - Structured data: ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Data visualization is "Data visualization uses charts and visual elements to communicate patterns and findings.". {{S1}}
+    - The proposed definition of ACID is "ACID stands for atomicity, consistency, isolation, and durability in transactional processing.". {{S2}}
+    - The proposed definition of Structured data is "Structured data organizes relational tables to reduce unnecessary duplication and update anomalies.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -166,14 +152,14 @@ cards:
   - yes-no
 - uid: 47F200BE-371F-4B28-A27F-609D31E11B59
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Persist event payloads whose fields may differ by record.
-
-
-    **Proposed solution:** Use Semi-structured data.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Persist event payloads whose fields may differ by record.
+    
+    Proposal: Use Semi-structured data
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Semi-structured data: Semi-structured data has flexible organization with markers such as JSON properties.
 
@@ -196,11 +182,8 @@ cards:
   - solution-evaluation
 - uid: ECE212ED-67AA-4B29-BE96-1DFED2FE820D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Semi-structured data?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Semi-structured data in Azure data solutions? {{CHOICE}}
   answer: >-
     Semi-structured data: Semi-structured data has flexible organization with markers such as JSON properties.
 
@@ -227,11 +210,8 @@ cards:
   - single-choice
 - uid: 53572E89-14BF-417B-AEE7-B6BF489F16CD
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ has flexible organization with markers such as JSON properties.
+  question: |-
+    In Azure data solutions, ______ has flexible organization with markers such as JSON properties.
   answer: >-
     Semi-structured data
 
@@ -244,7 +224,8 @@ cards:
   - fill-in-the-blank
 - uid: 489597F0-683A-45DE-BC1D-6865CADE9146
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Semi-structured data is and when you would use it.
+  question: |-
+    An administrator is evaluating Semi-structured data in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Semi-structured data has flexible organization with markers such as JSON properties.
 
@@ -257,7 +238,8 @@ cards:
   - open-question
 - uid: D3AE078D-5FCB-4C75-A541-F636AD4EDF21
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Unstructured data", "OLAP", "SQL GROUP BY". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -294,14 +276,8 @@ cards:
   - multiple-choice
 - uid: 13BD7C88-15C5-4429-9960-E18C89AD2640
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ does not use a fixed tabular schema."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ does not use a fixed tabular schema." {{CHOICE}}
   answer: >-
     Unstructured data: Unstructured data does not use a fixed tabular schema.
 
@@ -327,15 +303,12 @@ cards:
   - drop-down
 - uid: 6E7E49DA-25FB-4D6F-B987-878E10F7646B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Business intelligence lifecycle: ______ analyzes incoming events continuously or with low latency. {{S1}}
-
-    - Unstructured data: ______ does not use a fixed tabular schema. {{S2}}
-
-    - SQL SELECT: ______ stores self-contained records such as JSON documents. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Business intelligence lifecycle is "Business intelligence lifecycle analyzes incoming events continuously or with low latency.". {{S1}}
+    - The proposed definition of Unstructured data is "Unstructured data does not use a fixed tabular schema.". {{S2}}
+    - The proposed definition of SQL SELECT is "SQL SELECT stores self-contained records such as JSON documents.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -384,15 +357,12 @@ cards:
   - yes-no
 - uid: 996FCBAD-A8BF-484A-B2B0-C3EEA5076409
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ does not use a fixed tabular schema. {{M1}}
-
-    - ______ retrieves values using unique keys. {{M2}}
-
-    - ______ links a row to a key in another table and supports referential integrity. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ does not use a fixed tabular schema. {{M1}}
+    - In Azure data solutions, ______ retrieves values using unique keys. {{M2}}
+    - In Azure data solutions, ______ links a row to a key in another table and supports referential integrity. {{M3}}
   answer: >-
     - Unstructured data: Unstructured data does not use a fixed tabular schema.
 
@@ -448,11 +418,8 @@ cards:
   - matching
 - uid: AE303C87-B6A8-415F-B979-4CF51F0085F5
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Relational database?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Relational database in Azure data solutions? {{CHOICE}}
   answer: >-
     Relational database: A relational database organizes data into related tables with keys and schema.
 
@@ -479,11 +446,8 @@ cards:
   - single-choice
 - uid: EBA7D08B-5629-4663-9FC6-4AA2EA0DFDFC
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ organizes data into related tables with keys and schema.
+  question: |-
+    In Azure data solutions, ______ organizes data into related tables with keys and schema.
   answer: >-
     Relational database
 
@@ -496,7 +460,8 @@ cards:
   - fill-in-the-blank
 - uid: 21751E73-CE36-460B-AEF7-A0A50E0123DD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Relational database is and when you would use it.
+  question: |-
+    An administrator is evaluating Relational database in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A relational database organizes data into related tables with keys and schema.
 
@@ -509,14 +474,8 @@ cards:
   - open-question
 - uid: 2F0AD708-49D3-4D2F-991E-D5F7220E162C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Store orders and customers in linked tables.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Store orders and customers in linked tables. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Relational database: A relational database organizes data into related tables with keys and schema.
 
@@ -543,14 +502,8 @@ cards:
   - single-choice
 - uid: BBE1204D-C3C8-4503-9BE3-DC21A73C5DAD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ uniquely identifies a row in a relational table."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ uniquely identifies a row in a relational table." {{CHOICE}}
   answer: >-
     Primary key: A primary key uniquely identifies a row in a relational table.
 
@@ -576,15 +529,12 @@ cards:
   - drop-down
 - uid: 8CE2298B-9C1F-4FF5-9B6B-3A6D9E310108
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Fabric: ______ unifies data engineering, integration, warehousing, and BI experiences. {{S1}}
-
-    - Document database: ______ handles accumulated data at scheduled or discrete intervals. {{S2}}
-
-    - Primary key: ______ handles accumulated data at scheduled or discrete intervals. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Microsoft Fabric is "Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.". {{S1}}
+    - The proposed definition of Document database is "Document database handles accumulated data at scheduled or discrete intervals.". {{S2}}
+    - The proposed definition of Primary key is "Primary key handles accumulated data at scheduled or discrete intervals.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -633,15 +583,12 @@ cards:
   - yes-no
 - uid: 5C6959EA-0366-484A-9894-12DD04B723DE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{M1}}
-
-    - ______ uniquely identifies a row in a relational table. {{M2}}
-
-    - ______ combines related rows from multiple tables according to a condition. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{M1}}
+    - In Azure data solutions, ______ uniquely identifies a row in a relational table. {{M2}}
+    - In Azure data solutions, ______ combines related rows from multiple tables according to a condition. {{M3}}
   answer: >-
     - Azure Cosmos DB: Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
 
@@ -697,14 +644,14 @@ cards:
   - matching
 - uid: ADBC18CF-0998-4B03-B8CF-53011D0B6FB4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Assign each customer a stable unique identifier.
-
-
-    **Proposed solution:** Use Key-value database.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Assign each customer a stable unique identifier.
+    
+    Proposal: Use Key-value database
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Primary key.
 
@@ -727,11 +674,8 @@ cards:
   - solution-evaluation
 - uid: DAF31AD4-6FDC-41BC-B888-AB3B8FA28983
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ links a row to a key in another table and supports referential integrity.
+  question: |-
+    In Azure data solutions, ______ links a row to a key in another table and supports referential integrity.
   answer: >-
     Foreign key
 
@@ -744,7 +688,8 @@ cards:
   - fill-in-the-blank
 - uid: 37DD898C-94F7-4648-9074-CDA97EFE0614
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Foreign key is and when you would use it.
+  question: |-
+    An administrator is evaluating Foreign key in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A foreign key links a row to a key in another table and supports referential integrity.
 
@@ -757,14 +702,8 @@ cards:
   - open-question
 - uid: 573CDC9E-8CC4-4827-B694-027A48017B42
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Link an order to the customer who placed it.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Link an order to the customer who placed it. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
 
@@ -791,7 +730,8 @@ cards:
   - single-choice
 - uid: CF395CBC-669C-4165-B272-57F27D401184
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Batch processing", "Data lake", "Foreign key". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -828,15 +768,12 @@ cards:
   - multiple-choice
 - uid: 88E31B9E-AD35-4509-B9E1-BF27132F8571
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Normalization: ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{S1}}
-
-    - Database transactions: ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{S2}}
-
-    - Azure Synapse Analytics: ______ analyzes incoming events continuously or with low latency. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Normalization is "Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.". {{S1}}
+    - The proposed definition of Database transactions is "Database transactions is a globally distributed NoSQL database platform with multiple APIs and flexible models.". {{S2}}
+    - The proposed definition of Azure Synapse Analytics is "Azure Synapse Analytics analyzes incoming events continuously or with low latency.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -885,15 +822,12 @@ cards:
   - yes-no
 - uid: 81433D82-A357-4F90-A6D0-6DF1138521AD
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{M1}}
-
-    - BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{M2}}
-
-    - The data model, query patterns, scale, and consistency requirements determine database selection. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{M1}}
+    - The Azure data solutions term for "BI work typically includes connecting, preparing, modeling, visualizing, and sharing data" is ______. {{M2}}
+    - The Azure data solutions term for "The data model, query patterns, scale, and consistency requirements determine database selection" is ______. {{M3}}
   answer: >-
     - Normalization: Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.
 
@@ -949,14 +883,14 @@ cards:
   - matching
 - uid: 8CA93551-926D-41EA-AB05-4F478A141FDF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Separate customer details from repeated order lines.
-
-
-    **Proposed solution:** Use Azure Data Factory.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Separate customer details from repeated order lines.
+    
+    Proposal: Use Azure Data Factory
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Normalization.
 
@@ -979,11 +913,8 @@ cards:
   - solution-evaluation
 - uid: C9513B6E-E46C-47CE-A1FB-F0CFF8E96C6B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Normalization?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Normalization in Azure data solutions? {{CHOICE}}
   answer: >-
     Normalization: Normalization organizes relational tables to reduce unnecessary duplication and update anomalies.
 
@@ -1010,7 +941,8 @@ cards:
   - single-choice
 - uid: 062ECEC8-4D81-4835-9D54-7EF0E9F2F412
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what SQL SELECT is and when you would use it.
+  question: |-
+    An administrator is evaluating SQL SELECT in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     SELECT retrieves selected data from database tables or views.
 
@@ -1023,14 +955,8 @@ cards:
   - open-question
 - uid: FB59402C-4E40-4BDF-B506-DB7DB13273D6
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Query customer names from a database.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Query customer names from a database. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     SQL SELECT: SELECT retrieves selected data from database tables or views.
 
@@ -1057,7 +983,8 @@ cards:
   - single-choice
 - uid: 8EDFEB94-9FBB-41E1-B090-0BE647396731
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Business intelligence lifecycle", "SQL SELECT", "Azure Data Factory". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -1094,14 +1021,8 @@ cards:
   - multiple-choice
 - uid: 7890A288-1C98-462E-92CF-A44753C37643
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ retrieves selected data from database tables or views."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ retrieves selected data from database tables or views." {{CHOICE}}
   answer: >-
     SQL SELECT: SELECT retrieves selected data from database tables or views.
 
@@ -1127,15 +1048,12 @@ cards:
   - drop-down
 - uid: 5CDF0D64-BEE1-448D-997B-6D04EBA03B47
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Extract, load, transform loads raw data first and transforms it in the target system. {{M1}}
-
-    - ______ protects data from unauthorized access, use, or disclosure. {{M2}}
-
-    - ______ combines related rows from multiple tables according to a condition. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - The Azure data solutions term for "Extract, load, transform loads raw data first and transforms it in the target system" is ______. {{M1}}
+    - In Azure data solutions, ______ protects data from unauthorized access, use, or disclosure. {{M2}}
+    - In Azure data solutions, ______ combines related rows from multiple tables according to a condition. {{M3}}
   answer: >-
     - ELT: Extract, load, transform loads raw data first and transforms it in the target system.
 
@@ -1191,14 +1109,14 @@ cards:
   - matching
 - uid: 5BF62233-F085-4FE3-BCA4-AD5AC8E7E99C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Combine orders with customer records in a report.
-
-
-    **Proposed solution:** Use Relational database.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Combine orders with customer records in a report.
+    
+    Proposal: Use Relational database
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: SQL JOIN.
 
@@ -1221,11 +1139,8 @@ cards:
   - solution-evaluation
 - uid: AB081FAD-38B9-4095-AC5C-ABD760A13D2E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes SQL JOIN?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes SQL JOIN in Azure data solutions? {{CHOICE}}
   answer: >-
     SQL JOIN: JOIN combines related rows from multiple tables according to a condition.
 
@@ -1252,11 +1167,8 @@ cards:
   - single-choice
 - uid: A8BFC0D9-BF44-4BC2-A6F3-A23F5634582F
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ combines related rows from multiple tables according to a condition.
+  question: |-
+    In Azure data solutions, ______ combines related rows from multiple tables according to a condition.
   answer: >-
     SQL JOIN
 
@@ -1269,14 +1181,8 @@ cards:
   - fill-in-the-blank
 - uid: BBD71ABA-A6ED-47AF-BDB2-499B0DDC5BFC
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Calculate sales totals by region.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Calculate sales totals by region. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
 
@@ -1303,7 +1209,8 @@ cards:
   - single-choice
 - uid: B8649C34-B3B5-4F75-8243-A7A527C877C0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "ETL", "SQL GROUP BY", "Consistency models". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -1340,14 +1247,8 @@ cards:
   - multiple-choice
 - uid: 8A03A887-1053-43B7-81AB-82BC81F386BF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ aggregates rows according to one or more grouping columns."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ aggregates rows according to one or more grouping columns." {{CHOICE}}
   answer: >-
     SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
 
@@ -1373,15 +1274,12 @@ cards:
   - drop-down
 - uid: 98725E83-EFAE-4A8B-9603-FD95FD1D451D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - ELT: Extract, load, transform loads raw data first and transforms it in the target system. {{S1}}
-
-    - Foreign key: ______ links a row to a key in another table and supports referential integrity. {{S2}}
-
-    - SQL GROUP BY: ______ handles accumulated data at scheduled or discrete intervals. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of ELT is "Extract, load, transform loads raw data first and transforms it in the target system.". {{S1}}
+    - The proposed definition of Foreign key is "Foreign key links a row to a key in another table and supports referential integrity.". {{S2}}
+    - The proposed definition of SQL GROUP BY is "SQL GROUP BY handles accumulated data at scheduled or discrete intervals.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1430,14 +1328,14 @@ cards:
   - yes-no
 - uid: 44E9C54E-A299-4968-9735-BFF477D1F9EA
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Create an index for frequently filtered customer IDs.
-
-
-    **Proposed solution:** Use Lakehouse.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Create an index for frequently filtered customer IDs.
+    
+    Proposal: Use Lakehouse
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Indexes.
 
@@ -1460,11 +1358,8 @@ cards:
   - solution-evaluation
 - uid: 74D12C72-EE92-4A14-9574-77A99CA68C19
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Indexes?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Indexes in Azure data solutions? {{CHOICE}}
   answer: >-
     Indexes: An index can improve lookup performance at a storage and write overhead.
 
@@ -1491,11 +1386,8 @@ cards:
   - single-choice
 - uid: E380B2BE-F81C-4160-AAC1-3657E4424518
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An index can improve lookup performance at a storage and write overhead.
+  question: |-
+    Which Azure data solutions capability provides this function: an index can improve lookup performance at a storage and write overhead?
   answer: >-
     Indexes
 
@@ -1508,7 +1400,8 @@ cards:
   - fill-in-the-blank
 - uid: 74AEC972-3882-42FE-816D-0DF1D0FF0892
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Indexes is and when you would use it.
+  question: |-
+    An administrator is evaluating Indexes in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     An index can improve lookup performance at a storage and write overhead.
 
@@ -1521,7 +1414,8 @@ cards:
   - open-question
 - uid: C4BFA4FD-4AF2-4A91-8FB5-52E3F975F373
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Database transactions", "OneLake", "Azure SQL Managed Instance". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -1558,14 +1452,8 @@ cards:
   - multiple-choice
 - uid: 1256A84F-26F5-47DA-9435-7431B8F32D34
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ group changes into a unit that succeeds or rolls back."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ group changes into a unit that succeeds or rolls back." {{CHOICE}}
   answer: >-
     Database transactions: Transactions group changes into a unit that succeeds or rolls back.
 
@@ -1591,15 +1479,12 @@ cards:
   - drop-down
 - uid: 0F3C459E-DDC3-4E25-9169-6F1FF4FF4456
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Database transactions: ______ distributes data across storage or compute partitions to scale. {{S1}}
-
-    - Azure Blob Storage: ______ is object storage for large amounts of unstructured data. {{S2}}
-
-    - Data lake: ______ distributes data across storage or compute partitions to scale. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Database transactions is "Database transactions distributes data across storage or compute partitions to scale.". {{S1}}
+    - The proposed definition of Azure Blob Storage is "Azure Blob Storage is object storage for large amounts of unstructured data.". {{S2}}
+    - The proposed definition of Data lake is "Data lake distributes data across storage or compute partitions to scale.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1648,15 +1533,12 @@ cards:
   - yes-no
 - uid: 283229C4-6621-47F1-84EC-E6869CCDF271
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ uniquely identifies a row in a relational table. {{M1}}
-
-    - ______ group changes into a unit that succeeds or rolls back. {{M2}}
-
-    - ______ unifies data engineering, integration, warehousing, and BI experiences. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ uniquely identifies a row in a relational table. {{M1}}
+    - In Azure data solutions, ______ group changes into a unit that succeeds or rolls back. {{M2}}
+    - In Azure data solutions, ______ unifies data engineering, integration, warehousing, and BI experiences. {{M3}}
   answer: >-
     - Primary key: A primary key uniquely identifies a row in a relational table.
 
@@ -1712,11 +1594,8 @@ cards:
   - matching
 - uid: 985748C6-87CD-4360-978D-88526CB89070
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes ACID?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes ACID in Azure data solutions? {{CHOICE}}
   answer: >-
     ACID: ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
 
@@ -1743,11 +1622,8 @@ cards:
   - single-choice
 - uid: A7CC8006-7F12-4341-B9A9-B45A1DECEFF0
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ stands for atomicity, consistency, isolation, and durability in transactional processing.
+  question: |-
+    In Azure data solutions, ______ stands for atomicity, consistency, isolation, and durability in transactional processing.
   answer: >-
     ACID
 
@@ -1760,7 +1636,8 @@ cards:
   - fill-in-the-blank
 - uid: B17FC320-C63B-4A42-A2B1-085E71E5D843
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what ACID is and when you would use it.
+  question: |-
+    An administrator is evaluating ACID in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
 
@@ -1773,14 +1650,8 @@ cards:
   - open-question
 - uid: 983E7E71-EA50-4F4E-9D4E-B74D4DC75E7C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Choose transactional guarantees for financial records.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Choose transactional guarantees for financial records. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     ACID: ACID stands for atomicity, consistency, isolation, and durability in transactional processing.
 
@@ -1807,14 +1678,8 @@ cards:
   - single-choice
 - uid: 03FE553B-9393-4905-9312-99507A09CCBF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Online transaction processing handles frequent short business transactions."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Azure data solutions capability for "Online transaction processing handles frequent short business transactions" is {{CHOICE}}
   answer: >-
     OLTP: Online transaction processing handles frequent short business transactions.
 
@@ -1840,15 +1705,12 @@ cards:
   - drop-down
 - uid: EB71FA7B-105F-424E-BB03-15970BF15405
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Files: ______ offers managed SMB and NFS file shares. {{S1}}
-
-    - OLTP: ______ orchestrates data movement and transformation workflows. {{S2}}
-
-    - Consistency models: ______ describe how quickly distributed replicas agree on a value. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Azure Files is "Azure Files offers managed SMB and NFS file shares.". {{S1}}
+    - The proposed definition of OLTP is "OLTP orchestrates data movement and transformation workflows.". {{S2}}
+    - The proposed definition of Consistency models is "Consistency models describe how quickly distributed replicas agree on a value.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1897,15 +1759,12 @@ cards:
   - yes-no
 - uid: 7915F835-D068-489C-ABB2-49D655AF82DB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ distributes data across storage or compute partitions to scale. {{M1}}
-
-    - ______ retrieves selected data from database tables or views. {{M2}}
-
-    - Online transaction processing handles frequent short business transactions. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ distributes data across storage or compute partitions to scale. {{M1}}
+    - In Azure data solutions, ______ retrieves selected data from database tables or views. {{M2}}
+    - The Azure data solutions term for "Online transaction processing handles frequent short business transactions" is ______. {{M3}}
   answer: >-
     - Partitioning: Partitioning distributes data across storage or compute partitions to scale.
 
@@ -1961,14 +1820,14 @@ cards:
   - matching
 - uid: 49A6BF69-EC71-4BE3-AFB5-3C4B3B5FBC40
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Process individual retail purchases.
-
-
-    **Proposed solution:** Use OLTP.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Process individual retail purchases.
+    
+    Proposal: Use OLTP
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. OLTP: Online transaction processing handles frequent short business transactions.
 
@@ -1991,11 +1850,8 @@ cards:
   - solution-evaluation
 - uid: CC92F274-562F-459B-AF54-25DA470AD3C9
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Online analytical processing supports aggregations and complex analysis over larger datasets.
+  question: |-
+    Which Azure data solutions capability provides this function: online analytical processing supports aggregations and complex analysis over larger datasets?
   answer: >-
     OLAP
 
@@ -2008,7 +1864,8 @@ cards:
   - fill-in-the-blank
 - uid: 8F1CC58D-FD43-43E9-9101-B2E67C3FE9D3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what OLAP is and when you would use it.
+  question: |-
+    An administrator is evaluating OLAP in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Online analytical processing supports aggregations and complex analysis over larger datasets.
 
@@ -2021,14 +1878,8 @@ cards:
   - open-question
 - uid: B41BD9D8-C1B6-4999-8A3E-8F34572276F3
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Analyze year-over-year revenue trends.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Analyze year-over-year revenue trends. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     OLAP: Online analytical processing supports aggregations and complex analysis over larger datasets.
 
@@ -2055,7 +1906,8 @@ cards:
   - single-choice
 - uid: 1A2F5706-D386-4CDC-9270-116E4659E1A1
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "OLAP", "Power BI", "Data governance". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -2092,15 +1944,12 @@ cards:
   - multiple-choice
 - uid: 382DE602-0940-4217-9246-C135F0BFB731
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Data warehouse: ______ represents entities and relationships for connected-data queries. {{S1}}
-
-    - SQL GROUP BY: ______ aggregates rows according to one or more grouping columns. {{S2}}
-
-    - Batch processing: ______ represents entities and relationships for connected-data queries. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Data warehouse is "Data warehouse represents entities and relationships for connected-data queries.". {{S1}}
+    - The proposed definition of SQL GROUP BY is "SQL GROUP BY aggregates rows according to one or more grouping columns.". {{S2}}
+    - The proposed definition of Batch processing is "Batch processing represents entities and relationships for connected-data queries.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2149,15 +1998,12 @@ cards:
   - yes-no
 - uid: 3A2CCD4F-580E-432C-8627-BC0CDAA2CDB8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ organizes data into related tables with keys and schema. {{M1}}
-
-    - ______ handles accumulated data at scheduled or discrete intervals. {{M2}}
-
-    - ______ retrieves selected data from database tables or views. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ organizes data into related tables with keys and schema. {{M1}}
+    - In Azure data solutions, ______ handles accumulated data at scheduled or discrete intervals. {{M2}}
+    - In Azure data solutions, ______ retrieves selected data from database tables or views. {{M3}}
   answer: >-
     - Relational database: A relational database organizes data into related tables with keys and schema.
 
@@ -2213,14 +2059,14 @@ cards:
   - matching
 - uid: 3E64FD0F-9DFB-4F84-81D4-9FD33895CCC2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Calculate nightly sales summaries.
-
-
-    **Proposed solution:** Use Batch processing.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Calculate nightly sales summaries.
+    
+    Proposal: Use Batch processing
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
 
@@ -2243,11 +2089,8 @@ cards:
   - solution-evaluation
 - uid: 9FFF741E-DAAB-489F-9F35-A7FA06115A04
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Batch processing?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Batch processing in Azure data solutions? {{CHOICE}}
   answer: >-
     Batch processing: Batch processing handles accumulated data at scheduled or discrete intervals.
 
@@ -2274,7 +2117,8 @@ cards:
   - single-choice
 - uid: 554C2595-F212-445B-9006-A3E7325881FA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Stream processing is and when you would use it.
+  question: |-
+    An administrator is evaluating Stream processing in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Stream processing analyzes incoming events continuously or with low latency.
 
@@ -2287,14 +2131,8 @@ cards:
   - open-question
 - uid: 06E0F95A-87DC-4803-9B6C-6FE9F67D7067
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Flag anomalous sensor readings shortly after arrival.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Flag anomalous sensor readings shortly after arrival. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Stream processing: Stream processing analyzes incoming events continuously or with low latency.
 
@@ -2321,7 +2159,8 @@ cards:
   - single-choice
 - uid: F57EC171-A586-4095-B46D-142DDA044676
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Stream processing", "Azure SQL Database", "Data pipeline monitoring". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -2358,14 +2197,8 @@ cards:
   - multiple-choice
 - uid: 42BA8B7D-CC7A-4EAF-8FE5-41B940FA9F48
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ analyzes incoming events continuously or with low latency."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ analyzes incoming events continuously or with low latency." {{CHOICE}}
   answer: >-
     Stream processing: Stream processing analyzes incoming events continuously or with low latency.
 
@@ -2391,15 +2224,12 @@ cards:
   - drop-down
 - uid: E1BE6311-575F-4F49-9EDB-0793BF9DFE00
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ retrieves values using unique keys. {{M1}}
-
-    - Online analytical processing supports aggregations and complex analysis over larger datasets. {{M2}}
-
-    - Extract, transform, load transforms data before loading it into the target destination. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ retrieves values using unique keys. {{M1}}
+    - The Azure data solutions term for "Online analytical processing supports aggregations and complex analysis over larger datasets" is ______. {{M2}}
+    - The Azure data solutions term for "Extract, transform, load transforms data before loading it into the target destination" is ______. {{M3}}
   answer: >-
     - Key-value database: A key-value database retrieves values using unique keys.
 
@@ -2455,14 +2285,14 @@ cards:
   - matching
 - uid: 5F164A50-57DE-44BF-BBC8-D76DFAE67668
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Clean incoming fields before inserting them into a warehouse.
-
-
-    **Proposed solution:** Use ETL.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Clean incoming fields before inserting them into a warehouse.
+    
+    Proposal: Use ETL
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. ETL: Extract, transform, load transforms data before loading it into the target destination.
 
@@ -2485,11 +2315,8 @@ cards:
   - solution-evaluation
 - uid: 40A5DA9B-9C13-4A32-AD7B-4748736150B5
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes ETL?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes ETL in Azure data solutions? {{CHOICE}}
   answer: >-
     ETL: Extract, transform, load transforms data before loading it into the target destination.
 
@@ -2516,11 +2343,8 @@ cards:
   - single-choice
 - uid: 7B40AE9F-0CB6-4146-8454-24846253F7B9
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Extract, transform, load transforms data before loading it into the target destination.
+  question: |-
+    Which Azure data solutions capability provides this function: extract, transform, load transforms data before loading it into the target destination?
   answer: >-
     ETL
 
@@ -2533,14 +2357,8 @@ cards:
   - fill-in-the-blank
 - uid: 4356D0B0-CDA5-4EC8-A2AA-9068EB689E06
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Land raw data in a scalable warehouse before modeling it.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Land raw data in a scalable warehouse before modeling it. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     ELT: Extract, load, transform loads raw data first and transforms it in the target system.
 
@@ -2567,7 +2385,8 @@ cards:
   - single-choice
 - uid: 37E46924-001A-45FB-9A1B-A273196DAECD
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "ELT", "Analytical versus operational store", "Database transactions". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -2604,14 +2423,8 @@ cards:
   - multiple-choice
 - uid: 6B97BFEC-080F-4E95-942D-E25F4CB56904
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Extract, load, transform loads raw data first and transforms it in the target system."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Azure data solutions capability for "Extract, load, transform loads raw data first and transforms it in the target system" is {{CHOICE}}
   answer: >-
     ELT: Extract, load, transform loads raw data first and transforms it in the target system.
 
@@ -2637,15 +2450,12 @@ cards:
   - drop-down
 - uid: B713314A-E124-4433-B411-997FCC7725DC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - ELT: Extract, load, transform loads raw data first and transforms it in the target system. {{S1}}
-
-    - Power BI: ______ provides managed SQL Server compatibility for many instance-level features. {{S2}}
-
-    - Batch processing: ______ handles accumulated data at scheduled or discrete intervals. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of ELT is "Extract, load, transform loads raw data first and transforms it in the target system.". {{S1}}
+    - The proposed definition of Power BI is "Power BI provides managed SQL Server compatibility for many instance-level features.". {{S2}}
+    - The proposed definition of Batch processing is "Batch processing handles accumulated data at scheduled or discrete intervals.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2694,14 +2504,14 @@ cards:
   - yes-no
 - uid: 8EB72C51-2A82-4970-B8C9-E8C6B12B80BC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Build enterprise reporting across sales and operations.
-
-
-    **Proposed solution:** Use Graph database.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Build enterprise reporting across sales and operations.
+    
+    Proposal: Use Graph database
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Data warehouse.
 
@@ -2724,11 +2534,8 @@ cards:
   - solution-evaluation
 - uid: A5A3A92D-F508-4E85-805D-48F9814968AD
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data warehouse?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Data warehouse in Azure data solutions? {{CHOICE}}
   answer: >-
     Data warehouse: A data warehouse stores curated data for cross-source analytical queries.
 
@@ -2755,11 +2562,8 @@ cards:
   - single-choice
 - uid: B9275BAB-D260-4047-9A11-426DC0FAA1E6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ stores curated data for cross-source analytical queries.
+  question: |-
+    In Azure data solutions, ______ stores curated data for cross-source analytical queries.
   answer: >-
     Data warehouse
 
@@ -2772,7 +2576,8 @@ cards:
   - fill-in-the-blank
 - uid: E4F90DFC-E222-4FF9-9F22-F806E2921EB7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data warehouse is and when you would use it.
+  question: |-
+    An administrator is evaluating Data warehouse in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A data warehouse stores curated data for cross-source analytical queries.
 
@@ -2785,7 +2590,8 @@ cards:
   - open-question
 - uid: C9D543CE-A85A-4B36-9D51-D1A4BD7C0BD2
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Data lake", "Azure SQL Managed Instance", "Power BI". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -2822,14 +2628,8 @@ cards:
   - multiple-choice
 - uid: BEEB35EE-761D-49D7-89B7-A158E58F5C57
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ stores large volumes of raw structured and unstructured data."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ stores large volumes of raw structured and unstructured data." {{CHOICE}}
   answer: >-
     Data lake: A data lake stores large volumes of raw structured and unstructured data.
 
@@ -2855,15 +2655,12 @@ cards:
   - drop-down
 - uid: C2EAB103-6FA7-45C0-A4D7-ACDE892BB259
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure SQL Managed Instance: ______ provides managed SQL Server compatibility for many instance-level features. {{S1}}
-
-    - Data lake: ______ is a managed relational database service based on SQL Server. {{S2}}
-
-    - Stream processing: ______ analyzes incoming events continuously or with low latency. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Azure SQL Managed Instance is "Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.". {{S1}}
+    - The proposed definition of Data lake is "Data lake is a managed relational database service based on SQL Server.". {{S2}}
+    - The proposed definition of Stream processing is "Stream processing analyzes incoming events continuously or with low latency.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2912,15 +2709,12 @@ cards:
   - yes-no
 - uid: 0B55BBC9-477F-45DA-AB26-60E9C1B322E5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ protects data from unauthorized access, use, or disclosure. {{M1}}
-
-    - ______ stores large volumes of raw structured and unstructured data. {{M2}}
-
-    - ______ tracks runs, failures, and performance of ingestion workflows. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ protects data from unauthorized access, use, or disclosure. {{M1}}
+    - In Azure data solutions, ______ stores large volumes of raw structured and unstructured data. {{M2}}
+    - In Azure data solutions, ______ tracks runs, failures, and performance of ingestion workflows. {{M3}}
   answer: >-
     - Data security: Data security protects data from unauthorized access, use, or disclosure.
 
@@ -2976,11 +2770,8 @@ cards:
   - matching
 - uid: 07891198-F75D-4EB4-8C66-398E057D9CF6
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Lakehouse?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Lakehouse in Azure data solutions? {{CHOICE}}
   answer: >-
     Lakehouse: A lakehouse combines lake-style storage with capabilities for analytics and structured tables.
 
@@ -3007,11 +2798,8 @@ cards:
   - single-choice
 - uid: 1E3DC743-8FC1-421F-86BC-ECF5283D8B27
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ combines lake-style storage with capabilities for analytics and structured tables.
+  question: |-
+    In Azure data solutions, ______ combines lake-style storage with capabilities for analytics and structured tables.
   answer: >-
     Lakehouse
 
@@ -3024,7 +2812,8 @@ cards:
   - fill-in-the-blank
 - uid: A8D07AA2-7658-4DF2-B938-649D8152E4FA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Lakehouse is and when you would use it.
+  question: |-
+    An administrator is evaluating Lakehouse in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A lakehouse combines lake-style storage with capabilities for analytics and structured tables.
 
@@ -3037,14 +2826,8 @@ cards:
   - open-question
 - uid: 245E096E-3243-43D1-80E4-7A07BBE62993
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Run SQL analytics over managed lake files.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Run SQL analytics over managed lake files. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Lakehouse: A lakehouse combines lake-style storage with capabilities for analytics and structured tables.
 
@@ -3071,14 +2854,8 @@ cards:
   - single-choice
 - uid: F06DE346-89E5-4BF5-86DB-2BC8138F9B61
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ is object storage for large amounts of unstructured data."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ is object storage for large amounts of unstructured data." {{CHOICE}}
   answer: >-
     Azure Blob Storage: Azure Blob Storage is object storage for large amounts of unstructured data.
 
@@ -3104,15 +2881,12 @@ cards:
   - drop-down
 - uid: 1744F524-3C0B-46E0-9BB1-436658BE6111
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection. {{S1}}
-
-    - Azure Blob Storage: ______ follows a defined schema such as rows and columns. {{S2}}
-
-    - Graph database: ______ follows a defined schema such as rows and columns. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Relational versus NoSQL choice is "The data model, query patterns, scale, and consistency requirements determine database selection.". {{S1}}
+    - The proposed definition of Azure Blob Storage is "Azure Blob Storage follows a defined schema such as rows and columns.". {{S2}}
+    - The proposed definition of Graph database is "Graph database follows a defined schema such as rows and columns.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3161,15 +2935,12 @@ cards:
   - yes-no
 - uid: 339ADA1B-75D2-46FD-BDDA-B40D21517599
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ unifies data engineering, integration, warehousing, and BI experiences. {{M1}}
-
-    - ______ is object storage for large amounts of unstructured data. {{M2}}
-
-    - ______ handles changes to fields and structure over time. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ unifies data engineering, integration, warehousing, and BI experiences. {{M1}}
+    - In Azure data solutions, ______ is object storage for large amounts of unstructured data. {{M2}}
+    - In Azure data solutions, ______ handles changes to fields and structure over time. {{M3}}
   answer: >-
     - Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
 
@@ -3225,14 +2996,14 @@ cards:
   - matching
 - uid: EC1A5ACC-3A9E-4259-B1D5-8C2EB7E70D78
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Store backups, logs, and documents.
-
-
-    **Proposed solution:** Use Azure Blob Storage.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Store backups, logs, and documents.
+    
+    Proposal: Use Azure Blob Storage
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Azure Blob Storage: Azure Blob Storage is object storage for large amounts of unstructured data.
 
@@ -3255,11 +3026,8 @@ cards:
   - solution-evaluation
 - uid: 1CC9DFA8-2D4C-4DF1-93E8-3C2BF424AEDC
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ offers managed SMB and NFS file shares.
+  question: |-
+    In Azure data solutions, ______ offers managed SMB and NFS file shares.
   answer: >-
     Azure Files
 
@@ -3272,7 +3040,8 @@ cards:
   - fill-in-the-blank
 - uid: B03B2E2F-032B-4364-A872-D21BA67D9490
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Files is and when you would use it.
+  question: |-
+    An administrator is evaluating Azure Files in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Azure Files offers managed SMB and NFS file shares.
 
@@ -3285,14 +3054,8 @@ cards:
   - open-question
 - uid: 527FC015-7DFC-4031-B9CB-472C26B46F81
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Provide shared file storage to several virtual machines.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Provide shared file storage to several virtual machines. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Azure Files: Azure Files offers managed SMB and NFS file shares.
 
@@ -3319,7 +3082,8 @@ cards:
   - single-choice
 - uid: 537D83FE-ED5D-46E1-830A-1525A6B08335
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Azure Files", "Primary key", "SQL JOIN". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -3356,15 +3120,12 @@ cards:
   - multiple-choice
 - uid: FEDB2C0A-23FE-4653-914B-3C85AC5E37B9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Unstructured data: ______ does not use a fixed tabular schema. {{S1}}
-
-    - Business intelligence lifecycle: ______ handles changes to fields and structure over time. {{S2}}
-
-    - Azure SQL Database: ______ is a managed relational database service based on SQL Server. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Unstructured data is "Unstructured data does not use a fixed tabular schema.". {{S1}}
+    - The proposed definition of Business intelligence lifecycle is "Business intelligence lifecycle handles changes to fields and structure over time.". {{S2}}
+    - The proposed definition of Azure SQL Database is "Azure SQL Database is a managed relational database service based on SQL Server.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3413,15 +3174,12 @@ cards:
   - yes-no
 - uid: 94ED9D64-985B-4993-AC32-3E837AE927BC
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ is a managed relational database service based on SQL Server. {{M1}}
-
-    - Extract, load, transform loads raw data first and transforms it in the target system. {{M2}}
-
-    - ______ handles accumulated data at scheduled or discrete intervals. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ is a managed relational database service based on SQL Server. {{M1}}
+    - The Azure data solutions term for "Extract, load, transform loads raw data first and transforms it in the target system" is ______. {{M2}}
+    - In Azure data solutions, ______ handles accumulated data at scheduled or discrete intervals. {{M3}}
   answer: >-
     - Azure SQL Database: Azure SQL Database is a managed relational database service based on SQL Server.
 
@@ -3477,14 +3235,14 @@ cards:
   - matching
 - uid: FE3D3117-D786-466C-99F1-0BFD92332C67
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Run a cloud application database without managing the database host OS.
-
-
-    **Proposed solution:** Use Azure SQL Database.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Run a cloud application database without managing the database host OS.
+    
+    Proposal: Use Azure SQL Database
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Azure SQL Database: Azure SQL Database is a managed relational database service based on SQL Server.
 
@@ -3507,11 +3265,8 @@ cards:
   - solution-evaluation
 - uid: 1DB2B3E3-211B-4CF0-BA8A-086E17706F4D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure SQL Database?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Azure SQL Database in Azure data solutions? {{CHOICE}}
   answer: >-
     Azure SQL Database: Azure SQL Database is a managed relational database service based on SQL Server.
 
@@ -3538,7 +3293,8 @@ cards:
   - single-choice
 - uid: 304E85E7-8E8C-4BE7-B635-4F38915E7FB1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure SQL Managed Instance is and when you would use it.
+  question: |-
+    An administrator is evaluating Azure SQL Managed Instance in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
 
@@ -3551,14 +3307,8 @@ cards:
   - open-question
 - uid: 6023BDBB-6928-49D5-A375-863EC9442A52
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Migrate a SQL Server workload that requires instance-oriented capabilities.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Migrate a SQL Server workload that requires instance-oriented capabilities. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Azure SQL Managed Instance: Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
 
@@ -3585,7 +3335,8 @@ cards:
   - single-choice
 - uid: B0AA53C5-E103-48C4-BDAA-58F96728E06F
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Schema evolution", "Lakehouse", "Azure SQL Managed Instance". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -3622,14 +3373,8 @@ cards:
   - multiple-choice
 - uid: 29B567DB-B091-4228-A89B-50F9143BA46D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provides managed SQL Server compatibility for many instance-level features."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ provides managed SQL Server compatibility for many instance-level features." {{CHOICE}}
   answer: >-
     Azure SQL Managed Instance: Azure SQL Managed Instance provides managed SQL Server compatibility for many instance-level features.
 
@@ -3655,15 +3400,12 @@ cards:
   - drop-down
 - uid: C06A5FC9-8A76-4E18-A74E-C1A1AD26743C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ concerns accuracy, completeness, consistency, and timeliness. {{M1}}
-
-    - ______ gives greater operating-system and instance control with more management responsibility. {{M2}}
-
-    - ______ tracks runs, failures, and performance of ingestion workflows. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ concerns accuracy, completeness, consistency, and timeliness. {{M1}}
+    - In Azure data solutions, ______ gives greater operating-system and instance control with more management responsibility. {{M2}}
+    - In Azure data solutions, ______ tracks runs, failures, and performance of ingestion workflows. {{M3}}
   answer: >-
     - Data quality: Data quality concerns accuracy, completeness, consistency, and timeliness.
 
@@ -3719,14 +3461,14 @@ cards:
   - matching
 - uid: 66362368-A711-4F3F-90D2-CA59ED44F5CA
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Lift and shift a SQL Server deployment with custom host requirements.
-
-
-    **Proposed solution:** Use SQL Server on Azure VMs.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Lift and shift a SQL Server deployment with custom host requirements.
+    
+    Proposal: Use SQL Server on Azure VMs
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
 
@@ -3749,11 +3491,8 @@ cards:
   - solution-evaluation
 - uid: 33CC6112-46B0-4668-B35B-A9DA40F356AD
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes SQL Server on Azure VMs?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes SQL Server on Azure VMs in Azure data solutions? {{CHOICE}}
   answer: >-
     SQL Server on Azure VMs: SQL Server on Azure VMs gives greater operating-system and instance control with more management responsibility.
 
@@ -3780,11 +3519,8 @@ cards:
   - single-choice
 - uid: 3110115F-7CF9-40AF-BB14-9E8E651B12A3
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ gives greater operating-system and instance control with more management responsibility.
+  question: |-
+    In Azure data solutions, ______ gives greater operating-system and instance control with more management responsibility.
   answer: >-
     SQL Server on Azure VMs
 
@@ -3797,14 +3533,8 @@ cards:
   - fill-in-the-blank
 - uid: F82EF681-7DFC-444A-A1F4-C349BB616554
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Host an application built for PostgreSQL with managed platform operations.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Host an application built for PostgreSQL with managed platform operations. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Azure Database for PostgreSQL: Azure Database for PostgreSQL provides a managed PostgreSQL database service.
 
@@ -3831,7 +3561,8 @@ cards:
   - single-choice
 - uid: 7C8B71C7-67E1-4476-B26F-F1C47C1983DD
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Semi-structured data", "Azure Database for PostgreSQL", "Data visualization". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -3868,14 +3599,8 @@ cards:
   - multiple-choice
 - uid: 923E3D3E-0A9E-4808-8420-2C3E3D2DFAE9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provides a managed PostgreSQL database service."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ provides a managed PostgreSQL database service." {{CHOICE}}
   answer: >-
     Azure Database for PostgreSQL: Azure Database for PostgreSQL provides a managed PostgreSQL database service.
 
@@ -3901,15 +3626,12 @@ cards:
   - drop-down
 - uid: EEB6E4D9-3F5A-4004-8908-59A9671C6A5A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Data governance: ______ sets policies for quality, ownership, security, and acceptable data use. {{S1}}
-
-    - Azure Database for PostgreSQL: An index can improve lookup performance at a storage and write overhead. {{S2}}
-
-    - SQL GROUP BY: ______ aggregates rows according to one or more grouping columns. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Data governance is "Data governance sets policies for quality, ownership, security, and acceptable data use.". {{S1}}
+    - The proposed definition of Azure Database for PostgreSQL is "An index can improve lookup performance at a storage and write overhead.". {{S2}}
+    - The proposed definition of SQL GROUP BY is "SQL GROUP BY aggregates rows according to one or more grouping columns.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3958,14 +3680,14 @@ cards:
   - yes-no
 - uid: E6584E09-134D-4D45-9A28-B74F0C4B9337
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Store application data needing low-latency access at global scale.
-
-
-    **Proposed solution:** Use Azure Cosmos DB.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Store application data needing low-latency access at global scale.
+    
+    Proposal: Use Azure Cosmos DB
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Azure Cosmos DB: Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
 
@@ -3988,11 +3710,8 @@ cards:
   - solution-evaluation
 - uid: EFA6B31B-2EC1-4342-9591-B0D507A1BDFC
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Cosmos DB?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Azure Cosmos DB in Azure data solutions? {{CHOICE}}
   answer: >-
     Azure Cosmos DB: Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
 
@@ -4019,11 +3738,8 @@ cards:
   - single-choice
 - uid: 1E84EFC1-1A85-4E58-9EB9-58D5DC4490FE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models.
+  question: |-
+    In Azure data solutions, ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models.
   answer: >-
     Azure Cosmos DB
 
@@ -4036,7 +3752,8 @@ cards:
   - fill-in-the-blank
 - uid: F2132C41-52CF-4519-8501-ABA8F2A086F6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Cosmos DB is and when you would use it.
+  question: |-
+    An administrator is evaluating Azure Cosmos DB in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Azure Cosmos DB is a globally distributed NoSQL database platform with multiple APIs and flexible models.
 
@@ -4049,7 +3766,8 @@ cards:
   - open-question
 - uid: 3494A2D0-EFDC-4091-BF15-1CCEAE664D24
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Document database", "Data quality", "Data visualization". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -4086,14 +3804,8 @@ cards:
   - multiple-choice
 - uid: 21E0AE4B-A9EC-445A-A953-D05F14867ADC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ stores self-contained records such as JSON documents."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ stores self-contained records such as JSON documents." {{CHOICE}}
   answer: >-
     Document database: A document database stores self-contained records such as JSON documents.
 
@@ -4119,15 +3831,12 @@ cards:
   - drop-down
 - uid: 5B9BE31F-C1A6-4CEE-AC52-CF82F67249F5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Schema evolution: ______ handles changes to fields and structure over time. {{S1}}
-
-    - OLAP: An index can improve lookup performance at a storage and write overhead. {{S2}}
-
-    - Document database: ______ stores self-contained records such as JSON documents. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Schema evolution is "Schema evolution handles changes to fields and structure over time.". {{S1}}
+    - The proposed definition of OLAP is "An index can improve lookup performance at a storage and write overhead.". {{S2}}
+    - The proposed definition of Document database is "Document database stores self-contained records such as JSON documents.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4176,15 +3885,12 @@ cards:
   - yes-no
 - uid: 80F7892A-DC6B-46FB-BF51-A73746C1A796
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ unifies data engineering, integration, warehousing, and BI experiences. {{M1}}
-
-    - ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{M2}}
-
-    - ______ stores self-contained records such as JSON documents. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ unifies data engineering, integration, warehousing, and BI experiences. {{M1}}
+    - In Azure data solutions, ______ organizes relational tables to reduce unnecessary duplication and update anomalies. {{M2}}
+    - In Azure data solutions, ______ stores self-contained records such as JSON documents. {{M3}}
   answer: >-
     - Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
 
@@ -4240,11 +3946,8 @@ cards:
   - matching
 - uid: 861837DF-1334-470D-BF3A-3C6E0DDB160E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Key-value database?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Key-value database in Azure data solutions? {{CHOICE}}
   answer: >-
     Key-value database: A key-value database retrieves values using unique keys.
 
@@ -4271,11 +3974,8 @@ cards:
   - single-choice
 - uid: 00E402C5-7358-4BFA-A968-B39264169C9C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ retrieves values using unique keys.
+  question: |-
+    In Azure data solutions, ______ retrieves values using unique keys.
   answer: >-
     Key-value database
 
@@ -4288,7 +3988,8 @@ cards:
   - fill-in-the-blank
 - uid: 2DE010FA-A944-486F-88EB-8FAD48D4C426
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Key-value database is and when you would use it.
+  question: |-
+    An administrator is evaluating Key-value database in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     A key-value database retrieves values using unique keys.
 
@@ -4301,14 +4002,8 @@ cards:
   - open-question
 - uid: 30B2347E-38A7-4605-A8AB-B573D1A58643
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Cache session information by session ID.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Cache session information by session ID. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Key-value database: A key-value database retrieves values using unique keys.
 
@@ -4335,14 +4030,8 @@ cards:
   - single-choice
 - uid: 91D19D56-1D91-4543-B9A6-753C3B3974F4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ represents entities and relationships for connected-data queries."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ represents entities and relationships for connected-data queries." {{CHOICE}}
   answer: >-
     Graph database: A graph database represents entities and relationships for connected-data queries.
 
@@ -4368,15 +4057,12 @@ cards:
   - drop-down
 - uid: 03BEE379-A739-491D-A597-97729B3B047F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Structured data: ______ analyzes incoming events continuously or with low latency. {{S1}}
-
-    - Indexes: Extract, transform, load transforms data before loading it into the target destination. {{S2}}
-
-    - Graph database: ______ represents entities and relationships for connected-data queries. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Structured data is "Structured data analyzes incoming events continuously or with low latency.". {{S1}}
+    - The proposed definition of Indexes is "Extract, transform, load transforms data before loading it into the target destination.". {{S2}}
+    - The proposed definition of Graph database is "Graph database represents entities and relationships for connected-data queries.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4425,15 +4111,12 @@ cards:
   - yes-no
 - uid: C39FC035-28F4-4A6F-B2D1-244461511BBA
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ represents entities and relationships for connected-data queries. {{M1}}
-
-    - ______ aggregates rows according to one or more grouping columns. {{M2}}
-
-    - ______ sets policies for quality, ownership, security, and acceptable data use. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ represents entities and relationships for connected-data queries. {{M1}}
+    - In Azure data solutions, ______ aggregates rows according to one or more grouping columns. {{M2}}
+    - In Azure data solutions, ______ sets policies for quality, ownership, security, and acceptable data use. {{M3}}
   answer: >-
     - Graph database: A graph database represents entities and relationships for connected-data queries.
 
@@ -4489,14 +4172,14 @@ cards:
   - matching
 - uid: ABDF453B-A225-4345-BD09-018A08BD398A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Analyze social connections or dependency networks.
-
-
-    **Proposed solution:** Use Data warehouse.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Analyze social connections or dependency networks.
+    
+    Proposal: Use Data warehouse
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Graph database.
 
@@ -4519,11 +4202,8 @@ cards:
   - solution-evaluation
 - uid: 7D8B85E7-9773-41DD-8310-6DC19D012D90
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ distributes data across storage or compute partitions to scale.
+  question: |-
+    In Azure data solutions, ______ distributes data across storage or compute partitions to scale.
   answer: >-
     Partitioning
 
@@ -4536,7 +4216,8 @@ cards:
   - fill-in-the-blank
 - uid: 30EF8553-281E-42A2-84A4-AB664A178EA2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Partitioning is and when you would use it.
+  question: |-
+    An administrator is evaluating Partitioning in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Partitioning distributes data across storage or compute partitions to scale.
 
@@ -4549,14 +4230,8 @@ cards:
   - open-question
 - uid: B262BCF9-8C01-475E-9EBB-F50A1CB1D2E6
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Choose a partition key that spreads workload evenly.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Choose a partition key that spreads workload evenly. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Partitioning: Partitioning distributes data across storage or compute partitions to scale.
 
@@ -4583,7 +4258,8 @@ cards:
   - single-choice
 - uid: 7423F9AC-3D23-43AE-B135-168BD6249350
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Primary key", "Partitioning", "SQL JOIN". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -4620,15 +4296,12 @@ cards:
   - multiple-choice
 - uid: 783E7D21-3BAA-4EFA-9805-F3622F8241B4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Relational versus NoSQL choice: ______ analyzes incoming events continuously or with low latency. {{S1}}
-
-    - ETL: ______ provides managed SQL Server compatibility for many instance-level features. {{S2}}
-
-    - Consistency models: ______ describe how quickly distributed replicas agree on a value. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Relational versus NoSQL choice is "Relational versus NoSQL choice analyzes incoming events continuously or with low latency.". {{S1}}
+    - The proposed definition of ETL is "ETL provides managed SQL Server compatibility for many instance-level features.". {{S2}}
+    - The proposed definition of Consistency models is "Consistency models describe how quickly distributed replicas agree on a value.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4677,15 +4350,12 @@ cards:
   - yes-no
 - uid: F1F17A87-042A-4D8E-A42A-4A6134CD6BCC
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ links a row to a key in another table and supports referential integrity. {{M1}}
-
-    - The data model, query patterns, scale, and consistency requirements determine database selection. {{M2}}
-
-    - ______ describe how quickly distributed replicas agree on a value. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ links a row to a key in another table and supports referential integrity. {{M1}}
+    - The Azure data solutions term for "The data model, query patterns, scale, and consistency requirements determine database selection" is ______. {{M2}}
+    - In Azure data solutions, ______ describe how quickly distributed replicas agree on a value. {{M3}}
   answer: >-
     - Foreign key: A foreign key links a row to a key in another table and supports referential integrity.
 
@@ -4741,14 +4411,14 @@ cards:
   - matching
 - uid: CE036BB4-9DF9-4645-A89E-2F7E301FC19D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Choose a consistency level appropriate to an application’s tolerance for stale reads.
-
-
-    **Proposed solution:** Use Consistency models.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Choose a consistency level appropriate to an application’s tolerance for stale reads.
+    
+    Proposal: Use Consistency models
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
 
@@ -4771,11 +4441,8 @@ cards:
   - solution-evaluation
 - uid: B1A89098-CA62-442C-9EBB-F7C8B475759E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Consistency models?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Consistency models in Azure data solutions? {{CHOICE}}
   answer: >-
     Consistency models: Consistency models describe how quickly distributed replicas agree on a value.
 
@@ -4802,7 +4469,8 @@ cards:
   - single-choice
 - uid: BD31209F-AD7B-46BA-A83E-57490ED95774
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data ingestion is and when you would use it.
+  question: |-
+    An administrator is evaluating Data ingestion in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Data ingestion brings source data into a platform for storage or processing.
 
@@ -4815,14 +4483,8 @@ cards:
   - open-question
 - uid: 3694F738-BAC6-41BB-B838-C4E92209C05C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Collect device telemetry from multiple producers.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Collect device telemetry from multiple producers. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Data ingestion: Data ingestion brings source data into a platform for storage or processing.
 
@@ -4849,7 +4511,8 @@ cards:
   - single-choice
 - uid: 9960D3C1-39F1-4493-B578-0839E16B760D
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Data ingestion", "Analytical versus operational store", "Database transactions". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -4886,14 +4549,8 @@ cards:
   - multiple-choice
 - uid: 202C3B08-CD2B-46C7-AB92-7C4B9F7146C5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ brings source data into a platform for storage or processing."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ brings source data into a platform for storage or processing." {{CHOICE}}
   answer: >-
     Data ingestion: Data ingestion brings source data into a platform for storage or processing.
 
@@ -4919,15 +4576,12 @@ cards:
   - drop-down
 - uid: FF74A6C7-4530-491D-81D9-C627CA850E68
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ stores self-contained records such as JSON documents. {{M1}}
-
-    - ______ retrieves selected data from database tables or views. {{M2}}
-
-    - ______ orchestrates data movement and transformation workflows. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ stores self-contained records such as JSON documents. {{M1}}
+    - In Azure data solutions, ______ retrieves selected data from database tables or views. {{M2}}
+    - In Azure data solutions, ______ orchestrates data movement and transformation workflows. {{M3}}
   answer: >-
     - Document database: A document database stores self-contained records such as JSON documents.
 
@@ -4983,14 +4637,14 @@ cards:
   - matching
 - uid: 1B1F99FE-944C-4756-BDD9-913A30427D59
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Schedule data pipelines between storage and database systems.
-
-
-    **Proposed solution:** Use Azure Data Factory.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Schedule data pipelines between storage and database systems.
+    
+    Proposal: Use Azure Data Factory
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Azure Data Factory: Azure Data Factory orchestrates data movement and transformation workflows.
 
@@ -5013,11 +4667,8 @@ cards:
   - solution-evaluation
 - uid: EC83D91E-A1D8-4E7F-A1ED-97AD10CB5BD0
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Data Factory?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Azure Data Factory in Azure data solutions? {{CHOICE}}
   answer: >-
     Azure Data Factory: Azure Data Factory orchestrates data movement and transformation workflows.
 
@@ -5044,11 +4695,8 @@ cards:
   - single-choice
 - uid: D4787059-B698-4D24-B5D6-8EA67B2F7319
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ orchestrates data movement and transformation workflows.
+  question: |-
+    In Azure data solutions, the capability described as "orchestrates data movement and transformation workflows" is ______.
   answer: >-
     Azure Data Factory
 
@@ -5061,14 +4709,8 @@ cards:
   - fill-in-the-blank
 - uid: FA23902E-8C4C-4D58-BB0F-0E15810271DF
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Analyze curated datasets with SQL-based analytical tools.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Analyze curated datasets with SQL-based analytical tools. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Azure Synapse Analytics: Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.
 
@@ -5095,7 +4737,8 @@ cards:
   - single-choice
 - uid: 26F16263-86C9-4B54-AE06-BFC31D7E8B30
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Key-value database", "ELT", "Azure Synapse Analytics". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -5132,14 +4775,8 @@ cards:
   - multiple-choice
 - uid: 15C99E27-780F-42B0-84B6-EBB737CD2BE7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ combines enterprise analytics capabilities for SQL and large-scale data processing."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ combines enterprise analytics capabilities for SQL and large-scale data processing." {{CHOICE}}
   answer: >-
     Azure Synapse Analytics: Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.
 
@@ -5165,15 +4802,12 @@ cards:
   - drop-down
 - uid: 2F092C49-FC55-4C4D-B808-2E7138F64961
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{S1}}
-
-    - Azure Synapse Analytics: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S2}}
-
-    - Relational versus NoSQL choice: ______ defines relationships, measures, and business meaning for analysis. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Business intelligence lifecycle is "BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.". {{S1}}
+    - The proposed definition of Azure Synapse Analytics is "Azure Synapse Analytics combines enterprise analytics capabilities for SQL and large-scale data processing.". {{S2}}
+    - The proposed definition of Relational versus NoSQL choice is "Relational versus NoSQL choice defines relationships, measures, and business meaning for analysis.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5222,14 +4856,14 @@ cards:
   - yes-no
 - uid: CCA04951-A580-4E1D-A0DA-FCC54522ECB1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use OneLake-backed analytics in a shared environment.
-
-
-    **Proposed solution:** Use Microsoft Fabric.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Use OneLake-backed analytics in a shared environment.
+    
+    Proposal: Use Microsoft Fabric
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
 
@@ -5252,11 +4886,8 @@ cards:
   - solution-evaluation
 - uid: 776017DF-2804-483E-9B7B-B89B94A80272
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Fabric?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Microsoft Fabric in Azure data solutions? {{CHOICE}}
   answer: >-
     Microsoft Fabric: Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
 
@@ -5283,11 +4914,8 @@ cards:
   - single-choice
 - uid: 2C20E24A-5226-49D4-BE1E-C8E2540E6BF2
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ unifies data engineering, integration, warehousing, and BI experiences.
+  question: |-
+    In Azure data solutions, ______ unifies data engineering, integration, warehousing, and BI experiences.
   answer: >-
     Microsoft Fabric
 
@@ -5300,7 +4928,8 @@ cards:
   - fill-in-the-blank
 - uid: 6D962618-BBFB-4890-BFAB-A4886BDA5292
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Fabric is and when you would use it.
+  question: |-
+    An administrator is evaluating Microsoft Fabric in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Microsoft Fabric unifies data engineering, integration, warehousing, and BI experiences.
 
@@ -5313,7 +4942,8 @@ cards:
   - open-question
 - uid: EA9FCBF3-7C36-4CC6-B3D4-4C9914F258F7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "OneLake", "SQL JOIN", "SQL GROUP BY". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -5350,14 +4980,8 @@ cards:
   - multiple-choice
 - uid: C1C5EBCA-9225-48A9-8330-6D46BAE0F572
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ is the unified logical data lake for Microsoft Fabric."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ is the unified logical data lake for Microsoft Fabric." {{CHOICE}}
   answer: >-
     OneLake: OneLake is the unified logical data lake for Microsoft Fabric.
 
@@ -5383,15 +5007,12 @@ cards:
   - drop-down
 - uid: 4BFEFB16-6B04-48CE-B95B-65BABEE5C6F7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Batch processing: ______ handles accumulated data at scheduled or discrete intervals. {{S1}}
-
-    - OneLake: ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{S2}}
-
-    - Foreign key: ______ links a row to a key in another table and supports referential integrity. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Batch processing is "Batch processing handles accumulated data at scheduled or discrete intervals.". {{S1}}
+    - The proposed definition of OneLake is "OneLake is a globally distributed NoSQL database platform with multiple APIs and flexible models.". {{S2}}
+    - The proposed definition of Foreign key is "Foreign key links a row to a key in another table and supports referential integrity.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5440,15 +5061,12 @@ cards:
   - yes-no
 - uid: E9C2E3D7-6203-430D-82E3-E6CA375BDC98
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ handles changes to fields and structure over time. {{M1}}
-
-    - ______ is the unified logical data lake for Microsoft Fabric. {{M2}}
-
-    - The data model, query patterns, scale, and consistency requirements determine database selection. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ handles changes to fields and structure over time. {{M1}}
+    - In Azure data solutions, ______ is the unified logical data lake for Microsoft Fabric. {{M2}}
+    - The Azure data solutions term for "The data model, query patterns, scale, and consistency requirements determine database selection" is ______. {{M3}}
   answer: >-
     - Schema evolution: Schema evolution handles changes to fields and structure over time.
 
@@ -5504,11 +5122,8 @@ cards:
   - matching
 - uid: 9AF9ACEA-3B00-44E1-8B03-ADEFD469C0FF
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Power BI?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Power BI in Azure data solutions? {{CHOICE}}
   answer: >-
     Power BI: Power BI creates semantic models, reports, and interactive visualizations.
 
@@ -5535,11 +5150,8 @@ cards:
   - single-choice
 - uid: BF21605B-5550-489A-BF0B-ADAC04866ED6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ creates semantic models, reports, and interactive visualizations.
+  question: |-
+    In Azure data solutions, ______ creates semantic models, reports, and interactive visualizations.
   answer: >-
     Power BI
 
@@ -5552,7 +5164,8 @@ cards:
   - fill-in-the-blank
 - uid: 5B025D18-42A3-4AEA-9050-B6F66D122A05
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Power BI is and when you would use it.
+  question: |-
+    An administrator is evaluating Power BI in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Power BI creates semantic models, reports, and interactive visualizations.
 
@@ -5565,14 +5178,8 @@ cards:
   - open-question
 - uid: 99DE98B5-D39B-4E8A-BCD6-CD08A6DF055E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Present sales KPIs through an interactive dashboard.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Present sales KPIs through an interactive dashboard. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Power BI: Power BI creates semantic models, reports, and interactive visualizations.
 
@@ -5599,14 +5206,8 @@ cards:
   - single-choice
 - uid: BA1F5178-32EA-435A-ABA8-DB01EFA9FB4B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ defines relationships, measures, and business meaning for analysis."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ defines relationships, measures, and business meaning for analysis." {{CHOICE}}
   answer: >-
     Semantic model: A semantic model defines relationships, measures, and business meaning for analysis.
 
@@ -5632,15 +5233,12 @@ cards:
   - drop-down
 - uid: 3B94049E-2304-439A-8E89-A6BDB3C8A0CE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Normalization: ______ is a globally distributed NoSQL database platform with multiple APIs and flexible models. {{S1}}
-
-    - Semantic model: ______ defines relationships, measures, and business meaning for analysis. {{S2}}
-
-    - Schema evolution: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Normalization is "Normalization is a globally distributed NoSQL database platform with multiple APIs and flexible models.". {{S1}}
+    - The proposed definition of Semantic model is "Semantic model defines relationships, measures, and business meaning for analysis.". {{S2}}
+    - The proposed definition of Schema evolution is "Schema evolution combines enterprise analytics capabilities for SQL and large-scale data processing.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5689,15 +5287,12 @@ cards:
   - yes-no
 - uid: AF98BBA1-E836-4463-B5B8-9442BF832051
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ defines relationships, measures, and business meaning for analysis. {{M1}}
-
-    - ______ combines related rows from multiple tables according to a condition. {{M2}}
-
-    - ______ uniquely identifies a row in a relational table. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ defines relationships, measures, and business meaning for analysis. {{M1}}
+    - In Azure data solutions, ______ combines related rows from multiple tables according to a condition. {{M2}}
+    - In Azure data solutions, ______ uniquely identifies a row in a relational table. {{M3}}
   answer: >-
     - Semantic model: A semantic model defines relationships, measures, and business meaning for analysis.
 
@@ -5753,14 +5348,14 @@ cards:
   - matching
 - uid: 4297D90F-BDA1-45EE-86FE-B2B49F5A05F9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Make consistent revenue measures available to multiple reports.
-
-
-    **Proposed solution:** Use Semantic model.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Make consistent revenue measures available to multiple reports.
+    
+    Proposal: Use Semantic model
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Semantic model: A semantic model defines relationships, measures, and business meaning for analysis.
 
@@ -5783,11 +5378,8 @@ cards:
   - solution-evaluation
 - uid: E18F18FC-5979-4605-A6B0-1D46EF5E3D40
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ uses charts and visual elements to communicate patterns and findings.
+  question: |-
+    In Azure data solutions, ______ uses charts and visual elements to communicate patterns and findings.
   answer: >-
     Data visualization
 
@@ -5800,7 +5392,8 @@ cards:
   - fill-in-the-blank
 - uid: E557C0A5-96F2-4B67-A988-09811A79C095
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data visualization is and when you would use it.
+  question: |-
+    An administrator is evaluating Data visualization in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Data visualization uses charts and visual elements to communicate patterns and findings.
 
@@ -5813,14 +5406,8 @@ cards:
   - open-question
 - uid: 9537A7D4-6FD5-4DD1-9EB4-DD9CEAAB46B6
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Use a trend chart for monthly sales changes.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Use a trend chart for monthly sales changes. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
 
@@ -5847,7 +5434,8 @@ cards:
   - single-choice
 - uid: 984F2E3A-8850-48FA-82C0-9A112DF3BB9A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Data visualization", "Indexes", "SQL SELECT". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -5884,15 +5472,12 @@ cards:
   - multiple-choice
 - uid: 4026C60B-0F84-4BB2-BF75-FB9D81852170
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Document database: ______ defines relationships, measures, and business meaning for analysis. {{S1}}
-
-    - Data lake: ______ stores large volumes of raw structured and unstructured data. {{S2}}
-
-    - Data governance: ______ sets policies for quality, ownership, security, and acceptable data use. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Document database is "Document database defines relationships, measures, and business meaning for analysis.". {{S1}}
+    - The proposed definition of Data lake is "Data lake stores large volumes of raw structured and unstructured data.". {{S2}}
+    - The proposed definition of Data governance is "Data governance sets policies for quality, ownership, security, and acceptable data use.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5941,15 +5526,12 @@ cards:
   - yes-no
 - uid: 7891326B-C944-4D15-B470-6FB65B14B095
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ sets policies for quality, ownership, security, and acceptable data use. {{M1}}
-
-    - ______ gives greater operating-system and instance control with more management responsibility. {{M2}}
-
-    - ______ uses charts and visual elements to communicate patterns and findings. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ sets policies for quality, ownership, security, and acceptable data use. {{M1}}
+    - In Azure data solutions, ______ gives greater operating-system and instance control with more management responsibility. {{M2}}
+    - In Azure data solutions, ______ uses charts and visual elements to communicate patterns and findings. {{M3}}
   answer: >-
     - Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
 
@@ -6005,14 +5587,14 @@ cards:
   - matching
 - uid: 3DF202FE-D5A1-4654-BCD9-FCB558677055
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Define who owns a customer dataset and who may access it.
-
-
-    **Proposed solution:** Use Data governance.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Define who owns a customer dataset and who may access it.
+    
+    Proposal: Use Data governance
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
 
@@ -6035,11 +5617,8 @@ cards:
   - solution-evaluation
 - uid: 254487B5-8789-4C93-A9A4-1420ABECC65B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data governance?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Data governance in Azure data solutions? {{CHOICE}}
   answer: >-
     Data governance: Data governance sets policies for quality, ownership, security, and acceptable data use.
 
@@ -6066,7 +5645,8 @@ cards:
   - single-choice
 - uid: 540CD6DF-6230-44C1-92D8-53721580F044
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data quality is and when you would use it.
+  question: |-
+    An administrator is evaluating Data quality in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Data quality concerns accuracy, completeness, consistency, and timeliness.
 
@@ -6079,14 +5659,8 @@ cards:
   - open-question
 - uid: 2A7F58E9-ABCD-44E1-947B-FB96BD961DD2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Detect missing customer identifiers before publishing reports.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Detect missing customer identifiers before publishing reports. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Data quality: Data quality concerns accuracy, completeness, consistency, and timeliness.
 
@@ -6113,7 +5687,8 @@ cards:
   - single-choice
 - uid: 5ED238E8-87DD-47D4-BC45-19FB1FAB4F34
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "Data quality", "Analytical versus operational store", "ETL". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -6150,14 +5725,8 @@ cards:
   - multiple-choice
 - uid: A797F7DE-353F-4C72-973D-2B47BD0AA3D0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ concerns accuracy, completeness, consistency, and timeliness."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ concerns accuracy, completeness, consistency, and timeliness." {{CHOICE}}
   answer: >-
     Data quality: Data quality concerns accuracy, completeness, consistency, and timeliness.
 
@@ -6183,15 +5752,12 @@ cards:
   - drop-down
 - uid: 05E10AF3-48E4-4EF4-A383-31182821EAA1
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ uses charts and visual elements to communicate patterns and findings. {{M1}}
-
-    - ______ protects data from unauthorized access, use, or disclosure. {{M2}}
-
-    - ______ represents entities and relationships for connected-data queries. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ uses charts and visual elements to communicate patterns and findings. {{M1}}
+    - In Azure data solutions, ______ protects data from unauthorized access, use, or disclosure. {{M2}}
+    - In Azure data solutions, ______ represents entities and relationships for connected-data queries. {{M3}}
   answer: >-
     - Data visualization: Data visualization uses charts and visual elements to communicate patterns and findings.
 
@@ -6247,14 +5813,14 @@ cards:
   - matching
 - uid: 145A3D61-249F-45CD-BCE6-A34EE717D265
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Restrict access to payroll records using least privilege.
-
-
-    **Proposed solution:** Use Data security.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Restrict access to payroll records using least privilege.
+    
+    Proposal: Use Data security
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Data security: Data security protects data from unauthorized access, use, or disclosure.
 
@@ -6277,11 +5843,8 @@ cards:
   - solution-evaluation
 - uid: 3C1833A2-F054-4878-ABC2-281DB9EB4A8D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data security?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Data security in Azure data solutions? {{CHOICE}}
   answer: >-
     Data security: Data security protects data from unauthorized access, use, or disclosure.
 
@@ -6308,11 +5871,8 @@ cards:
   - single-choice
 - uid: FEF7D3C9-35DA-45B1-A055-0ADC1C4A3EB6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ protects data from unauthorized access, use, or disclosure.
+  question: |-
+    In Azure data solutions, ______ protects data from unauthorized access, use, or disclosure.
   answer: >-
     Data security
 
@@ -6325,14 +5885,8 @@ cards:
   - fill-in-the-blank
 - uid: 36CC388E-40C3-4D05-9A77-0AC9C27170B5
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Choose relational storage for complex joins and a document store for flexible JSON records.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Choose relational storage for complex joins and a document store for flexible JSON records. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
 
@@ -6359,7 +5913,8 @@ cards:
   - single-choice
 - uid: 4789B82D-3F29-4997-8A6B-6BA8CD589D50
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "ELT", "Data security", "Relational versus NoSQL choice". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -6396,14 +5951,8 @@ cards:
   - multiple-choice
 - uid: 4F7645B6-D28D-4178-AD27-BF1B71EF5C27
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "The data model, query patterns, scale, and consistency requirements determine database selection."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Azure data solutions capability for "The data model, query patterns, scale, and consistency requirements determine database selection" is {{CHOICE}}
   answer: >-
     Relational versus NoSQL choice: The data model, query patterns, scale, and consistency requirements determine database selection.
 
@@ -6429,15 +5978,12 @@ cards:
   - drop-down
 - uid: 270DCF53-FB0E-44E1-A516-F06E7F2F00B9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Data pipeline monitoring: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S1}}
-
-    - Batch processing: ______ handles accumulated data at scheduled or discrete intervals. {{S2}}
-
-    - Relational versus NoSQL choice: ______ combines enterprise analytics capabilities for SQL and large-scale data processing. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Data pipeline monitoring is "Data pipeline monitoring combines enterprise analytics capabilities for SQL and large-scale data processing.". {{S1}}
+    - The proposed definition of Batch processing is "Batch processing handles accumulated data at scheduled or discrete intervals.". {{S2}}
+    - The proposed definition of Relational versus NoSQL choice is "Relational versus NoSQL choice combines enterprise analytics capabilities for SQL and large-scale data processing.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6486,14 +6032,14 @@ cards:
   - yes-no
 - uid: 7D8664A9-AD67-4B09-8A7F-B2E3DE517BDB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Separate checkout transactions from long-term business intelligence queries.
-
-
-    **Proposed solution:** Use Analytical versus operational store.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Separate checkout transactions from long-term business intelligence queries.
+    
+    Proposal: Use Analytical versus operational store
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     Yes. Analytical versus operational store: Operational stores optimize application transactions while analytical stores optimize broad aggregation.
 
@@ -6516,11 +6062,8 @@ cards:
   - solution-evaluation
 - uid: 5AEE3903-D4CD-4CF7-ACF9-C15197FC5E2B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Analytical versus operational store?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Analytical versus operational store in Azure data solutions? {{CHOICE}}
   answer: >-
     Analytical versus operational store: Operational stores optimize application transactions while analytical stores optimize broad aggregation.
 
@@ -6547,11 +6090,8 @@ cards:
   - single-choice
 - uid: F610AF40-94BA-4BF0-9C69-C708C06B012F
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Operational stores optimize application transactions while analytical stores optimize broad aggregation.
+  question: |-
+    Which Azure data solutions capability provides this function: operational stores optimize application transactions while analytical stores optimize broad aggregation?
   answer: >-
     Analytical versus operational store
 
@@ -6564,7 +6104,8 @@ cards:
   - fill-in-the-blank
 - uid: B85AF925-E39F-4147-8397-4462219D4B5B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Analytical versus operational store is and when you would use it.
+  question: |-
+    An administrator is evaluating Analytical versus operational store in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Operational stores optimize application transactions while analytical stores optimize broad aggregation.
 
@@ -6577,7 +6118,8 @@ cards:
   - open-question
 - uid: 31062424-1A63-430B-9A91-B46B6E62BA4C
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: |-
+    Check the proposed mappings for "SQL Server on Azure VMs", "Data pipeline monitoring", "Lakehouse". Which concept-to-description pairings are correct in Azure data solutions?
   answer: >-
     Correct statements:
 
@@ -6614,14 +6156,8 @@ cards:
   - multiple-choice
 - uid: 1F23D16F-4C87-4ED4-8EFA-FF99DA33BB4F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ tracks runs, failures, and performance of ingestion workflows."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete this Azure data solutions definition by selecting a term: "______ tracks runs, failures, and performance of ingestion workflows." {{CHOICE}}
   answer: >-
     Data pipeline monitoring: Pipeline monitoring tracks runs, failures, and performance of ingestion workflows.
 
@@ -6647,15 +6183,12 @@ cards:
   - drop-down
 - uid: 24557989-6A1C-4CFC-83C3-A0440D05C90F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - ACID: Operational stores optimize application transactions while analytical stores optimize broad aggregation. {{S1}}
-
-    - Data pipeline monitoring: ______ tracks runs, failures, and performance of ingestion workflows. {{S2}}
-
-    - Graph database: ______ stores curated data for cross-source analytical queries. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of ACID is "Operational stores optimize application transactions while analytical stores optimize broad aggregation.". {{S1}}
+    - The proposed definition of Data pipeline monitoring is "Data pipeline monitoring tracks runs, failures, and performance of ingestion workflows.". {{S2}}
+    - The proposed definition of Graph database is "Graph database stores curated data for cross-source analytical queries.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6704,15 +6237,12 @@ cards:
   - yes-no
 - uid: F74C30C5-C626-4AF2-84A9-A559B554BCA8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ stores self-contained records such as JSON documents. {{M1}}
-
-    - ______ tracks runs, failures, and performance of ingestion workflows. {{M2}}
-
-    - Online transaction processing handles frequent short business transactions. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ stores self-contained records such as JSON documents. {{M1}}
+    - In Azure data solutions, ______ tracks runs, failures, and performance of ingestion workflows. {{M2}}
+    - The Azure data solutions term for "Online transaction processing handles frequent short business transactions" is ______. {{M3}}
   answer: >-
     - Document database: A document database stores self-contained records such as JSON documents.
 
@@ -6768,11 +6298,8 @@ cards:
   - matching
 - uid: BE6E38EF-6982-4519-93DC-EFCECD55A990
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Schema evolution?
-
-
-    {{CHOICE}}
+  question: |-
+    Which explanation accurately characterizes Schema evolution in Azure data solutions? {{CHOICE}}
   answer: >-
     Schema evolution: Schema evolution handles changes to fields and structure over time.
 
@@ -6799,11 +6326,8 @@ cards:
   - single-choice
 - uid: 7737332E-7226-4636-AF49-1F77273A53B7
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ handles changes to fields and structure over time.
+  question: |-
+    In Azure data solutions, ______ handles changes to fields and structure over time.
   answer: >-
     Schema evolution
 
@@ -6816,7 +6340,8 @@ cards:
   - fill-in-the-blank
 - uid: 2324D0C8-8A9A-489C-9664-5713D98DEF66
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Schema evolution is and when you would use it.
+  question: |-
+    An administrator is evaluating Schema evolution in Azure data solutions. Describe the capability it provides and identify a situation in which it is a suitable choice.
   answer: >-
     Schema evolution handles changes to fields and structure over time.
 
@@ -6829,14 +6354,8 @@ cards:
   - open-question
 - uid: D2448EE7-36EE-4DB9-812E-614ECF4584C9
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Add optional fields without breaking existing document readers.
-
-
-    {{CHOICE}}
+  question: |-
+    A data project must satisfy this scenario: Add optional fields without breaking existing document readers. Which Azure data solutions concept or service best fits? {{CHOICE}}
   answer: >-
     Schema evolution: Schema evolution handles changes to fields and structure over time.
 
@@ -6863,14 +6382,8 @@ cards:
   - single-choice
 - uid: E06F36A6-F4AA-49B5-B11E-AF2F3F01B80A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "BI work typically includes connecting, preparing, modeling, visualizing, and sharing data."
-
-
-    {{CHOICE}}
+  question: |-
+    Complete the identification: The Azure data solutions capability for "BI work typically includes connecting, preparing, modeling, visualizing, and sharing data" is {{CHOICE}}
   answer: >-
     Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.
 
@@ -6896,15 +6409,12 @@ cards:
   - drop-down
 - uid: 95BE7192-FE30-4364-8B30-9BFC8DD75C19
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Foreign key: Extract, load, transform loads raw data first and transforms it in the target system. {{S1}}
-
-    - Business intelligence lifecycle: BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{S2}}
-
-    - Data pipeline monitoring: ______ provides managed SQL Server compatibility for many instance-level features. {{S3}}
+  question: |-
+    For each proposed Azure data solutions claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed definition of Foreign key is "Extract, load, transform loads raw data first and transforms it in the target system.". {{S1}}
+    - The proposed definition of Business intelligence lifecycle is "BI work typically includes connecting, preparing, modeling, visualizing, and sharing data.". {{S2}}
+    - The proposed definition of Data pipeline monitoring is "Data pipeline monitoring provides managed SQL Server compatibility for many instance-level features.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6953,15 +6463,12 @@ cards:
   - yes-no
 - uid: 95CA7BEB-4A97-401A-BEA6-BFC5054AA48A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ aggregates rows according to one or more grouping columns. {{M1}}
-
-    - BI work typically includes connecting, preparing, modeling, visualizing, and sharing data. {{M2}}
-
-    - ______ gives greater operating-system and instance control with more management responsibility. {{M3}}
+  question: |-
+    Match each Azure data solutions description to its corresponding concept or service.
+    
+    - In Azure data solutions, ______ aggregates rows according to one or more grouping columns. {{M1}}
+    - The Azure data solutions term for "BI work typically includes connecting, preparing, modeling, visualizing, and sharing data" is ______. {{M2}}
+    - In Azure data solutions, ______ gives greater operating-system and instance control with more management responsibility. {{M3}}
   answer: >-
     - SQL GROUP BY: GROUP BY aggregates rows according to one or more grouping columns.
 
@@ -7017,14 +6524,14 @@ cards:
   - matching
 - uid: 87E16FFC-D90A-48AC-A934-15B07ABADBA7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Build reports only after validating model relationships and measures.
-
-
-    **Proposed solution:** Use Azure Data Factory.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: |-
+    Review the proposed solution against the requirement.
+    
+    Requirement: Build reports only after validating model relationships and measures.
+    
+    Proposal: Use Azure Data Factory
+    
+    Does the proposal satisfy the requirement? {{SOLUTION}}
   answer: >-
     No. The correct answer is: Business intelligence lifecycle.
 
