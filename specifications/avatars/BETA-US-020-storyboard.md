@@ -83,6 +83,12 @@ structure exécutable est décrite par le [JSON Schema](../schemas/avatar-asset-
 et la compatibilité WPF sont vérifiées par l'outil du spike. Le normaliseur Atelier peut évoluer sans changer le format
 lu par le runtime.
 
+Le manifeste peut également déclarer `mirrorMoveWhenGoingLeft` (booléen facultatif, `false` par défaut). Si cette
+option est vraie, les frames `move` sont dessinées vers la droite et retournées horizontalement lors d'un déplacement
+vers la gauche. Seule `move` est retournée ; une direction horizontale inchangée conserve la dernière direction connue,
+initialement la droite. Les pixels et leurs empreintes restent inchangés. Les anciens manifestes restent valides, mais
+les anciens lecteurs stricts rejettent un manifeste contenant cette nouvelle propriété.
+
 ## Provenance, droits et régénération
 
 | Source / export          | État                                                             | Provenance et droits                                                                                                                                                                 | Régénération                                                                                                                                                                                                            |
