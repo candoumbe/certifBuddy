@@ -101,7 +101,7 @@ begin
     'It does not guarantee SmartScreen reputation.' + #13#10#13#10 +
     'Thumbprint: FF1CD364810D7A45AF980D136D97FD1263232824',
     False, False);
-  CertificatePage.Add('I trust this certificate and want to install it for my account.');
+  CertificatePage.Add('I trust the publisher of this application and want to install its certificate.');
   CertificatePage.Values[0] := True;
 end;
 
