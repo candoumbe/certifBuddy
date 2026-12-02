@@ -20,7 +20,7 @@ La pipeline télécharge le runtime Microsoft .NET Desktop 10.0.15 x64 depuis le
 
 Configurer `certifbuddy-azure`, le conteneur `certifbuddy`, le Secure File de signature `certifbuddy-clickonce.pfx`, la variable secrète `ClickOnceCertificatePassword`, `AuthenticodeExpectedPublisher`, ainsi que l’environnement verrouillé `certifbuddy-production`. Autoriser le pipeline à utiliser le Secure File.
 
-La pipeline vérifie que le PFX correspond au certificat public approuvé, puis ajoute temporairement ce certificat au magasin de confiance de l’utilisateur de l’agent. Elle retire uniquement le certificat qu’elle a elle-même ajouté, y compris en cas d’échec. La vérification Authenticode reste obligatoire.
+La pipeline vérifie que le PFX correspond au certificat public approuvé, puis ajoute temporairement ce certificat au magasin de confiance de la machine de l'agent. L'agent doit disposer des droits nécessaires et être éphémère : cette confiance s'applique à tous les comptes de sa machine. La pipeline tente de retirer uniquement le certificat qu'elle a elle-même ajouté, y compris en cas d'échec, mais une interruption brutale peut empêcher le nettoyage. La vérification Authenticode reste obligatoire.
 
 Le déploiement écrit d’abord `releases/<version>/CertifBuddy-<version>-Setup.exe` et `releases/<version>/CertifBuddySigningCertificate.cer`, vérifie leurs téléchargements publics et leurs SHA-256, puis publie `latest.json` en dernier. Aucun ancien artefact n’est écrasé.
 

@@ -143,7 +143,7 @@ stages:
                           throw 'The signing PFX does not match the approved public certificate.'
                       }
                       Write-Host 'Checking the agent trust store.'
-                      $rootStore = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'CurrentUser')
+                      $rootStore = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'LocalMachine')
                       $rootStore.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
                       try {
                           $existing = @($rootStore.Certificates | Where-Object Thumbprint -eq $publicCertificate.Thumbprint)
@@ -155,8 +155,7 @@ stages:
                           if ($existing.Count -eq 0) {
                               Write-Host "##vso[task.setvariable variable=ReleaseTrustAdded]true"
                               Write-Host 'Adding the approved certificate to the agent trust store.'
-                              & certutil.exe -f -user -addstore Root '.\tools\installer\CertifBuddySigningCertificate.cer'
-                              if ($LASTEXITCODE -ne 0) { throw 'Unable to add the approved certificate to the agent trust store.' }
+                              $rootStore.Add($publicCertificate)
                           }
                       }
                       finally {
@@ -296,7 +295,7 @@ stages:
                     script: |
                       $ErrorActionPreference = 'Stop'
                       if ($env:RELEASE_TRUST_ADDED -eq 'true') {
-                          $rootStore = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'CurrentUser')
+                          $rootStore = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'LocalMachine')
                           $rootStore.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
                           try {
                               $certificates = @($rootStore.Certificates | Where-Object Thumbprint -eq 'FF1CD364810D7A45AF980D136D97FD1263232824')
