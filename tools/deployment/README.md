@@ -16,6 +16,8 @@ La pipeline prépare une copie de staging du skill, injecte la version commune, 
 
 La pipeline télécharge le runtime Microsoft .NET Desktop 10.0.15 x64 depuis les métadonnées officielles .NET, vérifie son SHA-512 et sa signature Authenticode, puis l’embarque hors ligne dans l’installateur. Il est exécuté uniquement si nécessaire.
 
+En fin d'installation interactive, une case cochée par défaut permet de lancer Certif Buddy. Une installation silencieuse ne lance pas l'application.
+
 ## Azure
 
 Configurer `certifbuddy-azure`, le conteneur `certifbuddy`, le Secure File de signature `certifbuddy-clickonce.pfx`, la variable secrète `ClickOnceCertificatePassword`, `AuthenticodeExpectedPublisher`, ainsi que l’environnement verrouillé `certifbuddy-production`. Autoriser le pipeline à utiliser le Secure File.
