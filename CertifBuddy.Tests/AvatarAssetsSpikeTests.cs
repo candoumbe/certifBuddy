@@ -1,4 +1,6 @@
 using CertifBuddy.AvatarAssets;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace CertifBuddy.Tests;
 
@@ -45,6 +47,45 @@ public sealed class AvatarAssetsSpikeTests
             new byte[] { 0, 0, 255, 96, 0, 255, 0, 255 },
             preset.Frames["idle/01.png"].Rgba[..8]);
         Assert.AreEqual(preset.Frames["idle/01.png"].Sha256(), animation.Frames[1].RgbaSha256);
+    }
+
+    [TestMethod]
+    public void KitMirrorSetting_IsPropagatedByDraftAndNormalizeAndCompared()
+    {
+        var kitPath = Path.Combine(_testDirectory, "kit.json");
+        var source = Path.Combine(FindRepositoryRoot(), "tools", "avatar-assets", "presets", "preset-owl.kit.json");
+        var kitJson = JsonNode.Parse(File.ReadAllText(source), documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip })!.AsObject();
+        File.WriteAllText(kitPath, kitJson.ToJsonString());
+        Assert.IsFalse(PoseKit.Load(kitPath).MirrorMoveWhenGoingLeft);
+
+        kitJson["mirrorMoveWhenGoingLeft"] = true;
+        File.WriteAllText(kitPath, kitJson.ToJsonString());
+        var kit = PoseKit.Load(kitPath);
+        Assert.IsTrue(kit.MirrorMoveWhenGoingLeft);
+        var draft = Path.Combine(_testDirectory, "draft");
+        PresetSheet.WriteDraft(kit, draft);
+        Assert.IsTrue(AvatarAssetManifest.Load(draft).MirrorMoveWhenGoingLeft);
+
+        var sheetPath = Path.Combine(_testDirectory, "sheet.json");
+        File.WriteAllText(sheetPath, JsonSerializer.Serialize(CreateSheet()));
+        CreateSheetImage().SavePng(Path.Combine(_testDirectory, "sheet.png"));
+        var output = Path.Combine(_testDirectory, "normalized");
+        Assert.AreEqual(0, CertifBuddy.AvatarAssets.Program.Main(["normalize", sheetPath, output, "--preset", "preset-owl", "--recipe", "r", "--kit", kitPath]));
+        var manifest = AvatarAssetManifest.Load(output);
+        Assert.IsTrue(manifest.MirrorMoveWhenGoingLeft);
+        var other = Path.Combine(_testDirectory, "other");
+        var normalized = AssetNormalizer.Normalize(CreateSheet(), CreateSheetImage(), "preset-owl", "r");
+        AssetNormalizer.Write(normalized, other);
+        Assert.IsFalse(AvatarAssetManifest.Load(other).MirrorMoveWhenGoingLeft);
+        Assert.IsTrue(AssetComparer.Compare(output, other).Any(problem => problem.StartsWith("Manifestes différents", StringComparison.Ordinal)));
+        Assert.AreEqual(1, CertifBuddy.AvatarAssets.Program.Main(["normalize", sheetPath, output, "--preset", "preset-fox", "--recipe", "r", "--kit", kitPath]));
+
+        kitJson["mirrorMoveWhenGoingLeft"] = null;
+        File.WriteAllText(kitPath, kitJson.ToJsonString());
+        Assert.ThrowsExactly<InvalidDataException>(() => PoseKit.Load(kitPath));
+        kitJson["mirrorMoveWhenGoingLeft"] = "true";
+        File.WriteAllText(kitPath, kitJson.ToJsonString());
+        Assert.ThrowsExactly<InvalidDataException>(() => PoseKit.Load(kitPath));
     }
 
     [TestMethod]

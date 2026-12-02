@@ -28,13 +28,16 @@ public sealed class LoadedAvatarPreset
 {
     private readonly IReadOnlyDictionary<string, AvatarSequence> _sequences;
 
-    internal LoadedAvatarPreset(string presetId, IReadOnlyDictionary<string, AvatarSequence> sequences)
+    internal LoadedAvatarPreset(string presetId, IReadOnlyDictionary<string, AvatarSequence> sequences, bool mirrorMoveWhenGoingLeft)
     {
         PresetId = presetId;
         _sequences = sequences;
+        MirrorMoveWhenGoingLeft = mirrorMoveWhenGoingLeft;
     }
 
     public string PresetId { get; }
+
+    public bool MirrorMoveWhenGoingLeft { get; }
 
     public IEnumerable<string> AnimationIds => _sequences.Keys;
 
@@ -87,7 +90,7 @@ public static class AvatarPresetLoader
             sequences.Add(animation.Id, new AvatarSequence(animation.Id, timeline, frames));
         }
 
-        return new LoadedAvatarPreset(presetId, sequences);
+        return new LoadedAvatarPreset(presetId, sequences, manifest.MirrorMoveWhenGoingLeft);
     }
 
     private static BitmapSource LoadFrame(string directory, string presetId, AvatarManifestFrame frame)

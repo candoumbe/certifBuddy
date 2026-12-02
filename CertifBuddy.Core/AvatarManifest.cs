@@ -24,7 +24,8 @@ public sealed record AvatarManifest(
     int LogicalWidth,
     int LogicalHeight,
     AvatarManifestSource Source,
-    IReadOnlyList<AvatarManifestAnimation> Animations)
+    IReadOnlyList<AvatarManifestAnimation> Animations,
+    bool MirrorMoveWhenGoingLeft = false)
 {
     public const string FileName = "manifest.json";
 

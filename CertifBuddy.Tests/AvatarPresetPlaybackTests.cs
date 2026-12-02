@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using System.Text.Json.Nodes;
 using CertifBuddy.AvatarAssets;
 using CertifBuddy.Core;
 using CertifBuddy.Desktop;
@@ -125,6 +126,52 @@ public sealed class AvatarPresetPlaybackTests
             Assert.AreEqual(0, control.FrameIndex, "1160 ms : la boucle repart sur la première frame.");
             Assert.AreSame(idle.Frames[0], control.CharacterImage.Source);
             Assert.IsTrue(control.IsAnimationTimerRunning);
+        });
+    }
+
+    [STATestMethod]
+    public void Control_MirrorsOnlyMoveForEnabledPresetAndPreservesPlaybackPosition()
+    {
+        var root = CopyPreset();
+        var manifestPath = Path.Combine(root, "preset-owl", "manifest.json");
+        var manifest = JsonNode.Parse(File.ReadAllText(manifestPath))!.AsObject();
+        manifest["mirrorMoveWhenGoingLeft"] = true;
+        File.WriteAllText(manifestPath, manifest.ToJsonString());
+        var mirroredPreset = AvatarPresetLoader.Load("preset-owl", root);
+        Assert.IsTrue(mirroredPreset.MirrorMoveWhenGoingLeft);
+
+        RunWithShownControl(control =>
+        {
+            control.UpdateMovementDirection(10, 9);
+            control.Play(AvatarStoryboard.Move);
+            Assert.AreEqual(1, control.CharacterDirection.ScaleX, "L'ancien preset ne demande pas le miroir.");
+
+            control.Preset = mirroredPreset;
+            Assert.AreEqual(-1, control.CharacterDirection.ScaleX);
+            var imageTransform = control.CharacterImage.TransformToAncestor(control);
+            Assert.AreEqual(control.CharacterImage.ActualWidth, imageTransform.Transform(new Point(0, 0)).X, 0.01);
+            Assert.AreEqual(0, imageTransform.Transform(new Point(control.CharacterImage.ActualWidth, 0)).X, 0.01);
+            Advance(control, 150);
+            Assert.AreEqual(1, control.FrameIndex);
+
+            control.UpdateMovementDirection(9, 9);
+            Assert.AreEqual(-1, control.CharacterDirection.ScaleX, "Un déplacement vertical conserve la direction.");
+            control.UpdateMovementDirection(9, 10);
+            Assert.AreEqual(1, control.CharacterDirection.ScaleX);
+            Advance(control, 50);
+            Assert.AreEqual(2, control.FrameIndex, "Le changement de direction ne relance pas l'animation.");
+
+            control.UpdateMovementDirection(10, 9);
+            Assert.AreEqual(-1, control.CharacterDirection.ScaleX);
+            control.Play(AvatarStoryboard.Request);
+            Assert.AreEqual(1, control.CharacterDirection.ScaleX);
+            control.Play(AvatarStoryboard.Move);
+            Assert.AreEqual(-1, control.CharacterDirection.ScaleX);
+
+            control.Preset = AvatarPresetLoader.Load("preset-fox");
+            Assert.AreEqual(1, control.CharacterDirection.ScaleX);
+            control.Preset = null;
+            Assert.AreEqual(1, control.CharacterDirection.ScaleX);
         });
     }
 
