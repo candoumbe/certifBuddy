@@ -55,7 +55,7 @@ try {
     }
     Assert-Fails {
         & (Join-Path $PSScriptRoot 'Deploy-InnoSetupRelease.ps1') `
-            -Installer (Join-Path $root 'missing.exe') -Version '1.2.0.4' `
+            -Installer (Join-Path $root 'missing.exe') -PublicCertificate (Join-Path $root 'missing.cer') -Version '1.2.0.4' `
             -StorageAccount 'certifbuddy' -Container 'certifbuddy' -ExpectedPublisher 'test'
     } 'Installer not found'
     Write-Host 'Release version tests passed.'

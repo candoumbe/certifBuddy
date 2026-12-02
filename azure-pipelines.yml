@@ -97,6 +97,7 @@ stages:
                       }
                       else {
                           & .\tools\deployment\Test-ResolveReleaseVersion.ps1
+                          & .\tools\deployment\Test-DeployInnoSetupRelease.ps1
                           dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --configuration Release --logger trx --results-directory "$(Agent.TempDirectory)\test-results"
                           if ($LASTEXITCODE -ne 0) { throw 'Application tests failed.' }
                       }
@@ -131,6 +132,30 @@ stages:
                       $now = Get-Date
                       if ($certificate.NotBefore -gt $now -or $certificate.NotAfter -le $now) {
                           throw 'The Authenticode signing certificate is not currently valid.'
+                      }
+                      $publicCertificate = [Security.Cryptography.X509Certificates.X509Certificate2]::CreateFromPem(
+                          (Get-Content '.\tools\installer\CertifBuddySigningCertificate.cer' -Raw))
+                      $publicHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($publicCertificate.RawData))
+                      if ($publicHash -ne 'DDDA89C5F71C84870BB5535F4E6828E286B80A7ACAC530EDE61F12C1C88132B6' -or
+                          -not [Linq.Enumerable]::SequenceEqual([byte[]]$certificate.RawData, [byte[]]$publicCertificate.RawData)) {
+                          throw 'The signing PFX does not match the approved public certificate.'
+                      }
+                      $rootStore = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'CurrentUser')
+                      $rootStore.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+                      try {
+                          $existing = @($rootStore.Certificates | Where-Object Thumbprint -eq $publicCertificate.Thumbprint)
+                          foreach ($trusted in $existing) {
+                              if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$trusted.RawData, [byte[]]$publicCertificate.RawData)) {
+                                  throw 'An unexpected certificate has the approved thumbprint.'
+                              }
+                          }
+                          if ($existing.Count -eq 0) {
+                              $rootStore.Add($publicCertificate)
+                              Write-Host "##vso[task.setvariable variable=ReleaseTrustAdded]true"
+                          }
+                      }
+                      finally {
+                          $rootStore.Close()
                       }
                       Write-Host "##vso[task.setvariable variable=AuthenticodeSignerThumbprint;isReadonly=true]$($certificate.Thumbprint)"
                   env:
@@ -255,4 +280,32 @@ stages:
                       $files = Get-ChildItem "$(publishDirectory)\output" -Filter "CertifBuddy-$(CertifBuddyVersion)-Setup.exe" -File
                       if ($files.Count -ne 1) { throw 'Expected exactly one signed installer.' }
                       $initialize = '${{ parameters.initializeLatest }}' -eq 'true'
-                      & tools\deployment\Deploy-InnoSetupRelease.ps1 -Installer $files[0].FullName -Version "$(CertifBuddyVersion)" -StorageAccount "$(storageAccount)" -Container "$(storageContainer)" -ExpectedPublisher "$(AuthenticodeExpectedPublisher)" -InitializeLatest:$initialize
+                      & tools\deployment\Deploy-InnoSetupRelease.ps1 -Installer $files[0].FullName -PublicCertificate ".\tools\installer\CertifBuddySigningCertificate.cer" -Version "$(CertifBuddyVersion)" -StorageAccount "$(storageAccount)" -Container "$(storageContainer)" -ExpectedPublisher "$(AuthenticodeExpectedPublisher)" -InitializeLatest:$initialize
+
+                - task: PowerShell@2
+                  displayName: Remove temporary agent trust
+                  condition: always()
+                  inputs:
+                    pwsh: true
+                    targetType: inline
+                    script: |
+                      $ErrorActionPreference = 'Stop'
+                      if ($env:RELEASE_TRUST_ADDED -eq 'true') {
+                          $rootStore = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'CurrentUser')
+                          $rootStore.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+                          try {
+                              $certificates = @($rootStore.Certificates | Where-Object Thumbprint -eq 'FF1CD364810D7A45AF980D136D97FD1263232824')
+                              foreach ($certificate in $certificates) {
+                                  $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($certificate.RawData))
+                                  if ($hash -ne 'DDDA89C5F71C84870BB5535F4E6828E286B80A7ACAC530EDE61F12C1C88132B6') {
+                                      throw 'Unexpected certificate in the agent trust store.'
+                                  }
+                                  $rootStore.Remove($certificate)
+                              }
+                          }
+                          finally {
+                              $rootStore.Close()
+                          }
+                      }
+                  env:
+                    RELEASE_TRUST_ADDED: $(ReleaseTrustAdded)

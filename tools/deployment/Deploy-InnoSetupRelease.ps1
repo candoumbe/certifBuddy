@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string] $Installer,
+    [Parameter(Mandatory)][string] $PublicCertificate,
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+\.\d+$')][string] $Version,
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9]{3,24}$')][string] $StorageAccount,
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$')][string] $Container,
@@ -19,15 +20,23 @@ if ($installerSignature.Status -ne 'Valid' -or
     $installerSignature.SignerCertificate.Subject -notlike "*$ExpectedPublisher*") {
     throw 'The installer signature is invalid or its publisher is unexpected.'
 }
+$publicCertificateObject = [Security.Cryptography.X509Certificates.X509Certificate2]::CreateFromPem(
+    (Get-Content -LiteralPath $PublicCertificate -Raw))
+if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$installerSignature.SignerCertificate.RawData, [byte[]]$publicCertificateObject.RawData)) {
+    throw 'The installer signer does not match the public certificate.'
+}
 
 $baseUrl = "https://$StorageAccount.blob.core.windows.net/$Container"
 $sha256 = (Get-FileHash -LiteralPath $Installer -Algorithm SHA256).Hash.ToLowerInvariant()
 $releaseDirectory = "releases/$Version"
 $installerName = "CertifBuddy-$Version-Setup.exe"
+$certificateName = 'CertifBuddySigningCertificate.cer'
+$certificateSha256 = (Get-FileHash -LiteralPath $PublicCertificate -Algorithm SHA256).Hash.ToLowerInvariant()
 $metadataName = 'latest.json'
 $metadataPath = Join-Path ([IO.Path]::GetTempPath()) "certifbuddy-$([guid]::NewGuid().ToString('N')).json"
 $latestPath = Join-Path ([IO.Path]::GetTempPath()) "certifbuddy-latest-$([guid]::NewGuid().ToString('N')).json"
 $publicPayloadPath = Join-Path ([IO.Path]::GetTempPath()) "certifbuddy-public-$([guid]::NewGuid().ToString('N')).exe"
+$publicCertificatePath = Join-Path ([IO.Path]::GetTempPath()) "certifbuddy-public-$([guid]::NewGuid().ToString('N')).cer"
 
 try {
     $metadata = [ordered]@{
@@ -75,6 +84,13 @@ try {
     & az storage blob upload --account-name $StorageAccount --container-name $Container --name "$releaseDirectory/$installerName" --file $Installer --overwrite false --auth-mode login --content-type application/octet-stream --content-cache-control public,immutable --output none --only-show-errors
     if ($LASTEXITCODE -ne 0) { throw 'Installer upload failed; latest.json was not changed.' }
 
+    & az storage blob upload --account-name $StorageAccount --container-name $Container --name "$releaseDirectory/$certificateName" --file $PublicCertificate --overwrite false --auth-mode login --content-type application/pkix-cert --content-cache-control public,immutable --output none --only-show-errors
+    if ($LASTEXITCODE -ne 0) { throw 'Public certificate upload failed; latest.json was not changed.' }
+    Invoke-WebRequest -Uri "$baseUrl/$releaseDirectory/$certificateName" -OutFile $publicCertificatePath
+    if ((Get-FileHash -LiteralPath $publicCertificatePath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $certificateSha256) {
+        throw 'Public certificate download does not match the approved certificate.'
+    }
+
     Invoke-WebRequest -Uri $metadata.url -OutFile $publicPayloadPath
     if ((Get-FileHash -LiteralPath $publicPayloadPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $sha256) {
         throw 'Public installer download does not match its SHA-256 metadata.'
@@ -121,7 +137,7 @@ try {
     Write-Host "Verified and published Certif Buddy $Version"
 }
 finally {
-    foreach ($path in @($metadataPath, $latestPath, $publicPayloadPath)) {
+    foreach ($path in @($metadataPath, $latestPath, $publicPayloadPath, $publicCertificatePath)) {
         Remove-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
     }
 }

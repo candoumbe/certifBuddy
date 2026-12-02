@@ -20,6 +20,19 @@ La pipeline télécharge le runtime Microsoft .NET Desktop 10.0.15 x64 depuis le
 
 Configurer `certifbuddy-azure`, le conteneur `certifbuddy`, le Secure File de signature `certifbuddy-clickonce.pfx`, la variable secrète `ClickOnceCertificatePassword`, `AuthenticodeExpectedPublisher`, ainsi que l’environnement verrouillé `certifbuddy-production`. Autoriser le pipeline à utiliser le Secure File.
 
-Le déploiement écrit d’abord `releases/<version>/CertifBuddy-<version>-Setup.exe`, vérifie le téléchargement public et son SHA-256, puis publie `latest.json` en dernier. Aucun ancien artefact n’est écrasé.
+La pipeline vérifie que le PFX correspond au certificat public approuvé, puis ajoute temporairement ce certificat au magasin de confiance de l’utilisateur de l’agent. Elle retire uniquement le certificat qu’elle a elle-même ajouté, y compris en cas d’échec. La vérification Authenticode reste obligatoire.
+
+Le déploiement écrit d’abord `releases/<version>/CertifBuddy-<version>-Setup.exe` et `releases/<version>/CertifBuddySigningCertificate.cer`, vérifie leurs téléchargements publics et leurs SHA-256, puis publie `latest.json` en dernier. Aucun ancien artefact n’est écrasé.
+
+## Confiance sur les postes individuels
+
+Avant d’installer ou de mettre à jour l’application, chaque utilisateur qui choisit de faire confiance au certificat doit :
+
+1. Télécharger le certificat public de la version depuis `https://certifbuddy.blob.core.windows.net/certifbuddy/releases/<version>/CertifBuddySigningCertificate.cer`.
+2. Ouvrir ses propriétés et vérifier, dans **Détails > Empreinte**, la valeur `FF1CD364810D7A45AF980D136D97FD1263232824` (sans les espaces). En cas de différence, ne pas installer le certificat et contacter l’équipe Certif Buddy.
+3. Choisir **Installer le certificat**, puis **Utilisateur actuel**, et sélectionner explicitement le magasin **Autorités de certification racines de confiance**. Accepter l’avertissement Windows seulement après avoir vérifié l’empreinte et décidé de faire confiance au certificat.
+4. Installer l’application. Une installation dans le magasin de l’utilisateur actuel ne s’applique pas aux autres comptes Windows.
+
+Cette opération approuve également les autres logiciels signés avec la même clé. Elle ne garantit pas la réputation SmartScreen. Ne jamais distribuer le PFX ou sa clé privée aux utilisateurs.
 
 En cas d’échec, conserver les journaux, vérifier quel payload a été transféré et relancer avec une nouvelle version réservée. L’absence de `latest.json` avant vérification complète est obligatoire.
