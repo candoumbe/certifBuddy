@@ -1,5 +1,9 @@
 using System.Windows;
 using System.Windows.Threading;
+using System.IO;
+using System.Diagnostics;
+using System.ComponentModel;
+using System.Security;
 using CertifBuddy.Core;
 using CertifBuddy.Infrastructure;
 
@@ -10,6 +14,7 @@ public partial class App : Application
     private SingleInstanceCoordinator? _singleInstanceCoordinator;
     private LocalDatabase? _localDatabase;
     private bool _isClosingAfterUnexpectedError;
+    private bool _isUpdateCheckRunning;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -53,6 +58,7 @@ public partial class App : Application
             SynchronizeStartupRegistration(startupRegistration, settings.LaunchAtStartup);
             var mainWindow = new MainWindow(assistantSession, localStore, startupRegistration);
             MainWindow = mainWindow;
+            _ = CheckForUpdatesAsync(userInitiated: false);
             var listenerTask = _singleInstanceCoordinator.StartActivationListener(
                 () => Dispatcher.BeginInvoke(ActivateMainWindow));
             _ = ObserveActivationListenerAsync(listenerTask);
@@ -155,6 +161,83 @@ public partial class App : Application
         }
 
         mainWindow.Activate();
+    }
+
+    internal async Task CheckForUpdatesAsync(bool userInitiated)
+    {
+        if (_isUpdateCheckRunning)
+        {
+            if (userInitiated)
+            {
+                MessageBox.Show(
+                    UiText.Get("UpdateCheckInProgress", UiResources.CurrentLanguage),
+                    UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            return;
+        }
+
+        _isUpdateCheckRunning = true;
+        try
+        {
+            await CheckForUpdatesCoreAsync(userInitiated);
+        }
+        finally
+        {
+            _isUpdateCheckRunning = false;
+        }
+    }
+
+    private async Task CheckForUpdatesCoreAsync(bool userInitiated)
+    {
+        using var updateClient = new UpdateClient();
+        var downloadDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "CertifBuddy",
+            "Updates");
+        var result = await updateClient.CheckAndOfferAsync(
+            downloadDirectory,
+            async metadata => await Dispatcher.InvokeAsync(() => MessageBox.Show(
+                UiText.Format("UpdateAvailablePrompt", UiResources.CurrentLanguage, metadata.Version),
+                UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Information) == MessageBoxResult.Yes));
+        if (result.Kind == UpdateResultKind.Failed)
+        {
+            await Dispatcher.InvokeAsync(() => MessageBox.Show(
+                UiText.Get(result.MessageKey!, UiResources.CurrentLanguage),
+                UiText.Get("UpdateCheckFailedTitle", UiResources.CurrentLanguage),
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning));
+            return;
+        }
+        if (result.Kind == UpdateResultKind.Current && userInitiated)
+        {
+            await Dispatcher.InvokeAsync(() => MessageBox.Show(
+                UiText.Get("UpdateAlreadyCurrent", UiResources.CurrentLanguage),
+                UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
+                MessageBoxButton.OK,
+                MessageBoxImage.Information));
+        }
+        if (result.Kind != UpdateResultKind.Ready)
+        {
+            return;
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo(result.InstallerPath!) { UseShellExecute = true });
+        }
+        catch (Exception exception) when (exception is
+            Win32Exception or InvalidOperationException or UnauthorizedAccessException or IOException or SecurityException)
+        {
+            await Dispatcher.InvokeAsync(() => MessageBox.Show(
+                UiText.Format("UpdateLaunchFailed", UiResources.CurrentLanguage, exception.Message),
+                UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning));
+        }
     }
 
     private async Task ObserveActivationListenerAsync(Task listenerTask)

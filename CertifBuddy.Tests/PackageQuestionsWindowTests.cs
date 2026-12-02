@@ -447,7 +447,6 @@ public sealed partial class PackageQuestionsWindowTests : LocalStoreTestBase
             VerifyReviewPromptTail_TracksCompanionAtScreenEdgesAndAfterResizing(first.Cards[0]);
             VerifyReviewPromptScroll_PreservesPrecisionDeltasAndMouseWheel();
             VerifyAvatarSizeSliders_ApplyIndependentlyAndRestoreSavedSizes();
-            VerifyOptionsAndTeamsBehavior();
             VerifyTrayIconBehavior();
             VerifyPackageFrequencies_ValidatesSavesCancelsAndRebalancesSelection();
             VerifyLibrary_ViewsCardsDownloadsPackagesAndTracksDownloadedEntries();

@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private readonly CompanionDisplayStateMachine _companionDisplayStateMachine = new();
     private readonly CompanionWindow _companionWindow;
     private readonly StartupRegistration? _startupRegistration;
+    private readonly Func<Task> _checkForUpdates;
     private bool _isClosed;
     private bool _isCompanionStarted;
     private bool _keepCompanionVisibleAfterSeries;
@@ -40,9 +41,11 @@ public partial class MainWindow : Window
         Func<bool> detectTeamsMeeting,
         StartupRegistration? startupRegistration = null,
         bool createTrayIcon = false,
-        Action<Uri>? openExternalLink = null)
+        Action<Uri>? openExternalLink = null,
+        Func<Task>? checkForUpdates = null)
     {
         _openExternalLink = openExternalLink ?? ExternalBrowser.Open;
+        _checkForUpdates = checkForUpdates ?? (() => ((App)Application.Current).CheckForUpdatesAsync(userInitiated: true));
         _detectTeamsMeeting = detectTeamsMeeting ?? throw new ArgumentNullException(nameof(detectTeamsMeeting));
         _assistantSession = assistantSession ?? throw new ArgumentNullException(nameof(assistantSession));
         _localStore = localStore ?? throw new ArgumentNullException(nameof(localStore));
@@ -57,6 +60,7 @@ public partial class MainWindow : Window
         _clickReviewMode = settings.ClickReviewMode;
         UiResources.SetLanguage(_uiLanguage);
         InitializeComponent();
+        ApplicationVersionText.Text = UpdateClient.GetApplicationVersion();
         SetInitialWindowBounds(SystemParameters.WorkArea);
         InitializeStatisticsFilters();
         UpdateNavigation(_currentPage);

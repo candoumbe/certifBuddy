@@ -12,6 +12,26 @@ namespace CertifBuddy.Tests;
 public sealed partial class PackageQuestionsWindowTests
 {
     [WpfApplicationTestMethod]
+    public void OptionsAndTeamsBehavior_TracksMeetingAndDetectionFailures()
+    {
+        var application = Application.Current;
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/MagellanTokens.xaml")
+        });
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/CertifBuddy.Desktop;component/Styles/SharedStyles.xaml")
+        });
+        MagellanTheme.SetPreference(ThemePreference.Light);
+        var package = CreatePackageData(1);
+        Store.CreatePackage(package.Package, package.Cards, package.Package.CreatedAt);
+        Store.SaveSettings(Store.GetSettings() with { ActivePackageId = package.Package.Id });
+
+        VerifyOptionsAndTeamsBehavior();
+    }
+
+    [WpfApplicationTestMethod]
     public void LockingTheSession_DoesNotResetCountdownAndDefersReviewUntilUnlock()
     {
         var application = Application.Current;
@@ -84,20 +104,37 @@ public sealed partial class PackageQuestionsWindowTests
         var session = new AssistantSession(initiallyActive: true, timeProvider: clock);
         var meetingActive = false;
         var detectorCalls = 0;
+        var updateChecks = 0;
+        var updateCheck = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var failDetection = false;
         var companions = Application.Current.Windows.OfType<CompanionWindow>().ToHashSet();
-        var window = new MainWindow(session, Store, () =>
-        {
-            Interlocked.Increment(ref detectorCalls);
-            if (failDetection)
+        var window = new MainWindow(
+            session,
+            Store,
+            () =>
             {
-                throw new InvalidOperationException("Teams accessibility unavailable");
-            }
+                Interlocked.Increment(ref detectorCalls);
+                if (failDetection)
+                {
+                    throw new InvalidOperationException("Teams accessibility unavailable");
+                }
 
-            return meetingActive;
-        });
+                return meetingActive;
+            },
+            checkForUpdates: () =>
+            {
+                updateChecks++;
+                return updateCheck.Task;
+            });
+        const System.Reflection.BindingFlags flags =
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var timerField = typeof(MainWindow).GetField("_teamsTimer", flags);
+        var runningField = typeof(MainWindow).GetField("_isTeamsDetectionRunning", flags);
         try
         {
+            Assert.IsNotNull(timerField);
+            Assert.IsNotNull(runningField);
+            Assert.IsInstanceOfType<DispatcherTimer>(timerField.GetValue(window)).Stop();
             var companion = Application.Current.Windows.OfType<CompanionWindow>()
                 .Single(candidate => !companions.Contains(candidate));
             companion.SetCompanionVisible(true);
@@ -142,6 +179,19 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(Visibility.Visible, options.Visibility);
             Assert.AreEqual(Visibility.Collapsed, reviews.Visibility);
             Assert.IsTrue(Control<RadioButton>(window, "SettingsApplicationTab").IsChecked);
+            var version = Control<TextBlock>(window, "ApplicationVersionText");
+            var updateButton = Control<Button>(window, "CheckForUpdatesButton");
+            Assert.IsTrue(IsDescendantOf(version, options));
+            Assert.IsTrue(IsDescendantOf(updateButton, options));
+            Assert.AreEqual(UpdateClient.GetApplicationVersion(), version.Text);
+            updateButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(1, updateChecks);
+            Assert.IsFalse(updateButton.IsEnabled);
+            Assert.AreEqual(Visibility.Visible, Control<TextBlock>(window, "UpdateCheckingText").Visibility);
+            updateCheck.SetResult();
+            PumpUntil(() => updateButton.IsEnabled);
+            Assert.IsTrue(updateButton.IsEnabled);
+            Assert.AreEqual(Visibility.Collapsed, Control<TextBlock>(window, "UpdateCheckingText").Visibility);
             var applicationTab = Control<RadioButton>(window, "SettingsApplicationTab");
             applicationTab.ApplyTemplate();
             var tabSurface = Assert.IsInstanceOfType<Border>(
@@ -262,8 +312,12 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.IsFalse(Application.Current.Windows.OfType<ReviewPromptWindow>().Any());
             Assert.IsFalse(session.IsSeriesActive);
 
+            var callsBeforeFailure = detectorCalls;
+            var pendingDetection = window.RefreshTeamsMeetingAsync();
             failDetection = true;
             DetectMeeting();
+            Assert.IsTrue(pendingDetection.IsCompleted);
+            Assert.IsGreaterThanOrEqualTo(callsBeforeFailure + 2, detectorCalls);
             Assert.IsFalse(session.IsActive, "Detection failure must retain the last known meeting state.");
             Assert.IsFalse(companion.IsVisible);
             Assert.AreEqual(Visibility.Visible, Control<TextBlock>(window, "TeamsDetectionStatus").Visibility);
@@ -299,6 +353,7 @@ public sealed partial class PackageQuestionsWindowTests
 
         void DetectMeeting()
         {
+            PumpUntil(() => !(bool)runningField!.GetValue(window)!);
             var task = window.RefreshTeamsMeetingAsync();
             PumpUntil(() => task.IsCompleted);
             task.GetAwaiter().GetResult();
