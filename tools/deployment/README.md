@@ -14,9 +14,13 @@ Le paramètre manuel `skipTests` est désactivé par défaut. L'activer ignore l
 
 La pipeline prépare une copie de staging du skill, injecte la version commune, publie l’application WPF et le CLI Windows x64, vérifie les `.bdeck`, compile avec Inno Setup 6 puis signe l’exécutable distribué avec Authenticode.
 
-La pipeline télécharge le runtime Microsoft .NET Desktop 10.0.15 x64 depuis les métadonnées officielles .NET, vérifie son SHA-512 et sa signature Authenticode, puis l’embarque hors ligne dans l’installateur. Il est exécuté uniquement si nécessaire.
+La pipeline télécharge le runtime Microsoft .NET Desktop 10.0.15 x64 depuis les métadonnées officielles .NET, vérifie son SHA-512 et sa signature Authenticode, puis l’embarque hors ligne dans l’installateur. Celui-ci vérifie les runtimes Desktop et .NET 10 x64 dans le répertoire système standard et lance le runtime embarqué s’ils sont absents.
 
 En fin d'installation interactive, une case cochée par défaut permet de lancer Certif Buddy. Une installation silencieuse ne lance pas l'application.
+
+Avant de copier les fichiers, l’installateur arrête le serveur MCP `CertifBuddy.Decks.exe` s’il est en cours d’exécution (lancé par Copilot ou VS Code), au lieu de laisser Restart Manager le fermer : les échecs `0xC0000142` observés n’apparaissaient que dans ce cas. Les clients MCP relancent le serveur au besoin.
+
+Si le processus de configuration du PATH et du MCP ou celui d’approbation du certificat ne démarre pas ou renvoie une erreur, l’installation de l’application reste en place et l’échec est signalé. L’installateur renvoie alors le code de sortie `20`, y compris en mode silencieux pour la configuration du PATH et du MCP. Le journal Inno, activé avec `/LOG`, indique le code d’erreur ou de sortie du processus concerné.
 
 Dans l'application, **Paramètres > Application** affiche la version installée et permet de rechercher une mise à jour manuellement. La recherche automatique au démarrage reste active.
 

@@ -43,7 +43,6 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"
 
 [Run]
 Filename: "{tmp}\windowsdesktop-runtime-10-x64.exe"; Parameters: "/install /quiet /norestart"; Verb: "runas"; Description: "Install the Microsoft .NET Desktop 10 x64 runtime"; Check: NeedsDesktopRuntime; Flags: shellexec waituntilterminated; StatusMsg: "Installing the Microsoft .NET Desktop 10 x64 runtime..."
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Configure-CertifBuddy.ps1"" -CliPath ""{app}\{#CliExeName}""{code:GetConfigurationSwitches}"; Flags: runhidden waituntilterminated; StatusMsg: "Configuring PATH and GitHub Copilot CLI..."
 Filename: "{app}\{#AppExeName}"; Description: "Launch Certif Buddy"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
@@ -57,24 +56,31 @@ Name: registermcp; Description: "Register Certif Buddy MCP with GitHub Copilot C
 var
   PreviousTasks: String;
   CertificatePage: TInputOptionWizardPage;
+  PostInstallFailed: Boolean;
 
 function NeedsDesktopRuntime: Boolean;
 var
-  Versions: TArrayOfString;
-  I: Integer;
+  RuntimeRoot, Version: String;
+  FindRec: TFindRec;
 begin
   Result := True;
-  if RegGetSubkeyNames(HKLM64,
-     'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App',
-     Versions) then
-  begin
-    for I := 0 to GetArrayLength(Versions) - 1 do
-      if (Versions[I] = '10.0') or (Pos('10.0.', Versions[I]) = 1) then
-      begin
-        Result := False;
-        Exit;
-      end;
-  end;
+  RuntimeRoot := ExpandConstant('{commonpf64}\dotnet\shared\');
+  if FindFirst(RuntimeRoot + 'Microsoft.WindowsDesktop.App\10.0.*', FindRec) then
+    try
+      repeat
+        Version := FindRec.Name;
+        if (FindRec.Attributes and FILE_ATTRIBUTE_DIRECTORY <> 0) and
+           (StrToIntDef(Copy(Version, 6, Length(Version)), -1) >= 0) and
+           FileExists(RuntimeRoot + 'Microsoft.WindowsDesktop.App\' + Version + '\Microsoft.WindowsDesktop.App.deps.json') and
+           FileExists(RuntimeRoot + 'Microsoft.NETCore.App\' + Version + '\Microsoft.NETCore.App.deps.json') then
+        begin
+          Result := False;
+          Exit;
+        end;
+      until not FindNext(FindRec);
+    finally
+      FindClose(FindRec);
+    end;
 end;
 
 function GetConfigurationSwitches(Param: String): String;
@@ -114,7 +120,30 @@ procedure CurStepChanged(CurStep: TSetupStep);
 var
   ResultCode: Integer;
 begin
-  if (CurStep = ssPostInstall) and not WizardSilent and CertificatePage.Values[0] then
+  if CurStep <> ssPostInstall then
+    Exit;
+
+  WizardForm.StatusLabel.Caption := 'Configuring PATH and GitHub Copilot CLI...';
+  if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    '-NoProfile -ExecutionPolicy Bypass -File "' +
+    ExpandConstant('{app}\Configure-CertifBuddy.ps1') + '" -CliPath "' +
+    ExpandConstant('{app}\{#CliExeName}') + '"' + GetConfigurationSwitches(''),
+    '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+  begin
+    PostInstallFailed := True;
+    Log('Could not launch PATH and MCP configuration. Error: ' + IntToStr(ResultCode));
+    if not WizardSilent then
+      MsgBox('Certif Buddy is installed, but PATH and GitHub Copilot CLI configuration could not start. Error code: ' + IntToStr(ResultCode), mbError, MB_OK);
+  end
+  else if ResultCode <> 0 then
+  begin
+    PostInstallFailed := True;
+    Log('PATH and MCP configuration failed. Exit code: ' + IntToStr(ResultCode));
+    if not WizardSilent then
+      MsgBox('Certif Buddy is installed, but PATH and GitHub Copilot CLI configuration failed. Exit code: ' + Format('0x%.8x', [ResultCode]), mbError, MB_OK);
+  end;
+
+  if not WizardSilent and CertificatePage.Values[0] then
   begin
     if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
       '-NoProfile -ExecutionPolicy Bypass -File "' +
@@ -122,15 +151,39 @@ begin
       ExpandConstant('{tmp}\CertifBuddySigningCertificate.cer') + '"',
       '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
     begin
+      PostInstallFailed := True;
       Log('Could not launch certificate installation. Error: ' + IntToStr(ResultCode));
-      MsgBox('Certif Buddy is installed, but certificate installation could not start. Automatic updates cannot be verified.', mbError, MB_OK);
+      MsgBox('Certif Buddy is installed, but certificate installation could not start. Automatic updates cannot be verified.' + #13#10 + 'Error code: ' + IntToStr(ResultCode), mbError, MB_OK);
     end
     else if ResultCode <> 0 then
     begin
+      PostInstallFailed := True;
       Log('Certificate installation failed. Exit code: ' + IntToStr(ResultCode));
-      MsgBox('Certif Buddy is installed, but the certificate could not be trusted. Automatic updates cannot be verified.', mbError, MB_OK);
+      MsgBox('Certif Buddy is installed, but the certificate could not be trusted. Automatic updates cannot be verified.' + #13#10 + 'Exit code: ' + Format('0x%.8x', [ResultCode]), mbError, MB_OK);
     end;
+
   end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  ResultCode: Integer;
+begin
+  { A running MCP server (started by Copilot or VS Code) must not be left to Restart Manager:
+    the installs where it was shut down by Restart Manager are the ones where the following
+    PowerShell steps failed with 0xC0000142. Stop it here, before any Restart Manager shutdown. }
+  Result := '';
+  if Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM {#CliExeName}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+    Log('Stopped running Certif Buddy MCP servers. taskkill exit code: ' + IntToStr(ResultCode))
+  else
+    Log('Could not run taskkill for the Certif Buddy MCP server. Error: ' + IntToStr(ResultCode));
+end;
+
+function GetCustomSetupExitCode: Integer;
+begin
+  Result := 0;
+  if PostInstallFailed then
+    Result := 20;
 end;
 
 procedure RegisterPreviousData(PreviousDataKey: Integer);
