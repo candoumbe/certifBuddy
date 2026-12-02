@@ -89,6 +89,17 @@ public sealed class AvatarAssetsSpikeTests
     }
 
     [TestMethod]
+    public void DeliveredCat_EnablesMirrorInBothKitAndManifest()
+    {
+        var root = FindRepositoryRoot();
+        var kit = PoseKit.Load(Path.Combine(root, "tools", "avatar-assets", "presets", "preset-cat.kit.json"));
+        var manifest = AvatarAssetManifest.Load(Path.Combine(root, "assets", "avatars", "preset-cat"));
+
+        Assert.IsTrue(kit.MirrorMoveWhenGoingLeft);
+        Assert.IsTrue(manifest.MirrorMoveWhenGoingLeft);
+    }
+
+    [TestMethod]
     public void Normalize_NonPositiveDuration_IsRejected()
     {
         var sheet = CreateSheet(secondDuration: 0);

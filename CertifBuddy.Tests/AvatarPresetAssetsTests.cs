@@ -85,7 +85,7 @@ public sealed class AvatarPresetAssetsTests
             ["preset-fox"] = ["#c85b35", "#f2c35d", "#fff0d7"],
             ["preset-axolotl"] = ["#4d9f98", "#e77991", "#e9f4f2"],
             ["preset-sun"] = ["#c4a854", "#f0f0f0", "#375f8c", "#d7263d", "#fff8f8"],
-            ["preset-cat"] = ["#a3a8c0", "#f8f3fa", "#ef8fb0"],
+            ["preset-cat"] = ["#6b6d78", "#f5f2ec", "#f2a0b0"],
             ["preset-dog"] = ["#b98154", "#3f7fd1", "#f6e3c6"],
             ["preset-panda"] = ["#f7f7f2", "#2c2c34", "#6cbf4a"],
             ["preset-gibbon"] = ["#7a5a43", "#efe2cf", "#f3d34a"],
