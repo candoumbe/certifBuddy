@@ -118,6 +118,7 @@ stages:
 
                 - task: PowerShell@2
                   displayName: Read trusted Authenticode signer
+                  timeoutInMinutes: 3
                   inputs:
                     pwsh: true
                     targetType: inline
@@ -125,6 +126,7 @@ stages:
                       $ErrorActionPreference = 'Stop'
                       if ([string]::IsNullOrWhiteSpace($env:PFX_PASSWORD) -or $env:PFX_PASSWORD -match '^\$\([^)]+\)$') { throw 'Configure secret variable ClickOnceCertificatePassword.' }
                       $password = ConvertTo-SecureString $env:PFX_PASSWORD -AsPlainText -Force
+                      Write-Host 'Reading the signing certificate.'
                       $pfxData = Get-PfxData -FilePath $env:PFX_PATH -Password $password
                       $certificates = @($pfxData.EndEntityCertificates)
                       if ($certificates.Count -ne 1) { throw 'The signing PFX must have exactly one end-entity certificate.' }
@@ -140,6 +142,7 @@ stages:
                           -not [Linq.Enumerable]::SequenceEqual([byte[]]$certificate.RawData, [byte[]]$publicCertificate.RawData)) {
                           throw 'The signing PFX does not match the approved public certificate.'
                       }
+                      Write-Host 'Checking the agent trust store.'
                       $rootStore = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'CurrentUser')
                       $rootStore.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
                       try {
@@ -150,8 +153,10 @@ stages:
                               }
                           }
                           if ($existing.Count -eq 0) {
-                              $rootStore.Add($publicCertificate)
                               Write-Host "##vso[task.setvariable variable=ReleaseTrustAdded]true"
+                              Write-Host 'Adding the approved certificate to the agent trust store.'
+                              & certutil.exe -f -user -addstore Root '.\tools\installer\CertifBuddySigningCertificate.cer'
+                              if ($LASTEXITCODE -ne 0) { throw 'Unable to add the approved certificate to the agent trust store.' }
                           }
                       }
                       finally {
