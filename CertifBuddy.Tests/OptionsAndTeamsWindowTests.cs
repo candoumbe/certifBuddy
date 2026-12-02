@@ -104,18 +104,28 @@ public sealed partial class PackageQuestionsWindowTests
         var session = new AssistantSession(initiallyActive: true, timeProvider: clock);
         var meetingActive = false;
         var detectorCalls = 0;
+        var updateChecks = 0;
+        var updateCheck = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var failDetection = false;
         var companions = Application.Current.Windows.OfType<CompanionWindow>().ToHashSet();
-        var window = new MainWindow(session, Store, () =>
-        {
-            Interlocked.Increment(ref detectorCalls);
-            if (failDetection)
+        var window = new MainWindow(
+            session,
+            Store,
+            () =>
             {
-                throw new InvalidOperationException("Teams accessibility unavailable");
-            }
+                Interlocked.Increment(ref detectorCalls);
+                if (failDetection)
+                {
+                    throw new InvalidOperationException("Teams accessibility unavailable");
+                }
 
-            return meetingActive;
-        });
+                return meetingActive;
+            },
+            checkForUpdates: () =>
+            {
+                updateChecks++;
+                return updateCheck.Task;
+            });
         const System.Reflection.BindingFlags flags =
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
         var timerField = typeof(MainWindow).GetField("_teamsTimer", flags);
@@ -169,6 +179,19 @@ public sealed partial class PackageQuestionsWindowTests
             Assert.AreEqual(Visibility.Visible, options.Visibility);
             Assert.AreEqual(Visibility.Collapsed, reviews.Visibility);
             Assert.IsTrue(Control<RadioButton>(window, "SettingsApplicationTab").IsChecked);
+            var version = Control<TextBlock>(window, "ApplicationVersionText");
+            var updateButton = Control<Button>(window, "CheckForUpdatesButton");
+            Assert.IsTrue(IsDescendantOf(version, options));
+            Assert.IsTrue(IsDescendantOf(updateButton, options));
+            Assert.AreEqual(UpdateClient.GetApplicationVersion(), version.Text);
+            updateButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(1, updateChecks);
+            Assert.IsFalse(updateButton.IsEnabled);
+            Assert.AreEqual(Visibility.Visible, Control<TextBlock>(window, "UpdateCheckingText").Visibility);
+            updateCheck.SetResult();
+            PumpUntil(() => updateButton.IsEnabled);
+            Assert.IsTrue(updateButton.IsEnabled);
+            Assert.AreEqual(Visibility.Collapsed, Control<TextBlock>(window, "UpdateCheckingText").Visibility);
             var applicationTab = Control<RadioButton>(window, "SettingsApplicationTab");
             applicationTab.ApplyTemplate();
             var tabSurface = Assert.IsInstanceOfType<Border>(

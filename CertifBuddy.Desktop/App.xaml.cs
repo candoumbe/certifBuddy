@@ -14,6 +14,7 @@ public partial class App : Application
     private SingleInstanceCoordinator? _singleInstanceCoordinator;
     private LocalDatabase? _localDatabase;
     private bool _isClosingAfterUnexpectedError;
+    private bool _isUpdateCheckRunning;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -57,7 +58,7 @@ public partial class App : Application
             SynchronizeStartupRegistration(startupRegistration, settings.LaunchAtStartup);
             var mainWindow = new MainWindow(assistantSession, localStore, startupRegistration);
             MainWindow = mainWindow;
-            _ = CheckForUpdateAfterStartupAsync();
+            _ = CheckForUpdatesAsync(userInitiated: false);
             var listenerTask = _singleInstanceCoordinator.StartActivationListener(
                 () => Dispatcher.BeginInvoke(ActivateMainWindow));
             _ = ObserveActivationListenerAsync(listenerTask);
@@ -162,7 +163,33 @@ public partial class App : Application
         mainWindow.Activate();
     }
 
-    private async Task CheckForUpdateAfterStartupAsync()
+    internal async Task CheckForUpdatesAsync(bool userInitiated)
+    {
+        if (_isUpdateCheckRunning)
+        {
+            if (userInitiated)
+            {
+                MessageBox.Show(
+                    UiText.Get("UpdateCheckInProgress", UiResources.CurrentLanguage),
+                    UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            return;
+        }
+
+        _isUpdateCheckRunning = true;
+        try
+        {
+            await CheckForUpdatesCoreAsync(userInitiated);
+        }
+        finally
+        {
+            _isUpdateCheckRunning = false;
+        }
+    }
+
+    private async Task CheckForUpdatesCoreAsync(bool userInitiated)
     {
         using var updateClient = new UpdateClient();
         var downloadDirectory = Path.Combine(
@@ -184,6 +211,14 @@ public partial class App : Application
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning));
             return;
+        }
+        if (result.Kind == UpdateResultKind.Current && userInitiated)
+        {
+            await Dispatcher.InvokeAsync(() => MessageBox.Show(
+                UiText.Get("UpdateAlreadyCurrent", UiResources.CurrentLanguage),
+                UiText.Get("ApplicationTitle", UiResources.CurrentLanguage),
+                MessageBoxButton.OK,
+                MessageBoxImage.Information));
         }
         if (result.Kind != UpdateResultKind.Ready)
         {

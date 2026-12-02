@@ -18,6 +18,8 @@ La pipeline télécharge le runtime Microsoft .NET Desktop 10.0.15 x64 depuis le
 
 En fin d'installation interactive, une case cochée par défaut permet de lancer Certif Buddy. Une installation silencieuse ne lance pas l'application.
 
+Dans l'application, **Paramètres > Application** affiche la version installée et permet de rechercher une mise à jour manuellement. La recherche automatique au démarrage reste active.
+
 ## Azure
 
 Configurer `certifbuddy-azure`, le conteneur `certifbuddy`, le Secure File de signature `certifbuddy-clickonce.pfx`, la variable secrète `ClickOnceCertificatePassword`, `AuthenticodeExpectedPublisher`, ainsi que l’environnement verrouillé `certifbuddy-production`. Autoriser le pipeline à utiliser le Secure File.

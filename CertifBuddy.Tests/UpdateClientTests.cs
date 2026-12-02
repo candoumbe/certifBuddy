@@ -42,6 +42,23 @@ public sealed class UpdateClientTests
     }
 
     [TestMethod]
+    public async Task CheckAndOfferAsync_ReportsCurrentVersionWithoutDownloading()
+    {
+        var version = UpdateClient.GetApplicationVersion();
+        var metadata = $$"""
+            {"version":"{{version}}","url":"https://certifbuddy.blob.core.windows.net/certifbuddy/releases/{{version}}/CertifBuddy-{{version}}-Setup.exe","sha256":"0000000000000000000000000000000000000000000000000000000000000000"}
+            """;
+        var handler = new UpdateHandler(metadata, []);
+        using var httpClient = new HttpClient(handler);
+        using var updateClient = new UpdateClient(httpClient, _ => true);
+
+        var result = await updateClient.CheckAndOfferAsync(Path.GetTempPath());
+
+        Assert.AreEqual(UpdateResultKind.Current, result.Kind);
+        Assert.AreEqual(0, handler.InstallerRequestCount);
+    }
+
+    [TestMethod]
     public async Task CheckAndOfferAsync_OffersHigherBuildOfSameRelease()
     {
         var current = Version.Parse(UpdateClient.GetApplicationVersion());
