@@ -18,7 +18,6 @@ variables:
   signingSecureFile: certifbuddy-clickonce.pfx
   desktopRuntimeVersion: '10.0.15'
   publishDirectory: '$(Build.ArtifactStagingDirectory)\installer'
-  authenticodeExpectedPublisher: $(AuthenticodeExpectedPublisher)
 
 pool:
   name: certifbuddy-mdp
@@ -149,7 +148,7 @@ stages:
                     script: |
                       $ErrorActionPreference = 'Stop'
                       if ([string]::IsNullOrWhiteSpace($env:PFX_PASSWORD)) { throw 'Configure secret variable AuthenticodeCertificatePassword.' }
-                      if ([string]::IsNullOrWhiteSpace($env:EXPECTED_PUBLISHER)) { throw 'Configure AuthenticodeExpectedPublisher.' }
+                      if ([string]::IsNullOrWhiteSpace($env:EXPECTED_PUBLISHER) -or $env:EXPECTED_PUBLISHER -match '^\$\([^)]+\)$') { throw 'Configure AuthenticodeExpectedPublisher.' }
                       $runtimeVersion = '$(desktopRuntimeVersion)'
                       $releaseMetadata = Invoke-RestMethod -Uri 'https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json'
                       $runtimeRelease = $releaseMetadata.releases |
@@ -191,7 +190,7 @@ stages:
                       $env:PFX_PASSWORD = $null
                   env:
                     PFX_PASSWORD: $(AuthenticodeCertificatePassword)
-                    EXPECTED_PUBLISHER: $(authenticodeExpectedPublisher)
+                    EXPECTED_PUBLISHER: $(AuthenticodeExpectedPublisher)
 
                 - task: PowerShell@2
                   displayName: Compile and sign Inno Setup installer
@@ -227,7 +226,7 @@ stages:
                       $env:PFX_PASSWORD = $null
                   env:
                     PFX_PASSWORD: $(AuthenticodeCertificatePassword)
-                    EXPECTED_PUBLISHER: $(authenticodeExpectedPublisher)
+                    EXPECTED_PUBLISHER: $(AuthenticodeExpectedPublisher)
 
                 - task: PublishPipelineArtifact@1
                   displayName: Retain signed installer and release metadata
@@ -245,4 +244,4 @@ stages:
                       $files = Get-ChildItem "$(publishDirectory)\output" -Filter "CertifBuddy-$(CertifBuddyVersion)-Setup.exe" -File
                       if ($files.Count -ne 1) { throw 'Expected exactly one signed installer.' }
                       $initialize = '${{ parameters.initializeLatest }}' -eq 'true'
-                      & tools\deployment\Deploy-InnoSetupRelease.ps1 -Installer $files[0].FullName -Version "$(CertifBuddyVersion)" -StorageAccount "$(storageAccount)" -Container "$(storageContainer)" -ExpectedPublisher "$(authenticodeExpectedPublisher)" -InitializeLatest:$initialize
+                      & tools\deployment\Deploy-InnoSetupRelease.ps1 -Installer $files[0].FullName -Version "$(CertifBuddyVersion)" -StorageAccount "$(storageAccount)" -Container "$(storageContainer)" -ExpectedPublisher "$(AuthenticodeExpectedPublisher)" -InitializeLatest:$initialize
