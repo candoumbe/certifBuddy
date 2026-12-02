@@ -4,9 +4,9 @@ La pipeline `azure-pipelines.yml` remplace la distribution ClickOnce. Elle ne se
 
 ## Version
 
-Le lancement exige une valeur majeure.mineure explicite, par exemple `1.2`. La composante build est réservée automatiquement et ajoutée à l’historique sous verrou. Une saisie absente ou invalide bloque la compilation.
+Le lancement exige une version majeure.mineure.correctif explicite, par exemple `1.2.0`. Le numéro de build est réservé automatiquement pour cette version et ajouté à l’historique sous verrou : les tentatives successives produisent `1.2.0.0`, `1.2.0.1`, etc. Une saisie absente ou invalide bloque la compilation.
 
-Une valeur majeure.mineure inférieure à l’historique précédent émet un avertissement Azure DevOps visible, mais ne bloque pas le build. Elle ne contourne pas le refus de publication d’une version réutilisée ou obsolète.
+Les anciennes réservations à trois composantes, où la dernière représentait le build, sont interprétées comme des builds du correctif zéro : `1.2.1` devient `1.2.0.1` pour la réservation. Une version majeure.mineure.correctif inférieure à l’historique précédent émet un avertissement Azure DevOps visible, mais ne bloque pas le build. Elle ne contourne pas le refus de publication d’une version réutilisée ou obsolète.
 
 Le paramètre manuel `skipTests` est désactivé par défaut. L'activer ignore les tests et affiche un avertissement : une publication peut alors avoir lieu sans validation de la suite de tests.
 

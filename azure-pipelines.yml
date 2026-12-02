@@ -2,8 +2,8 @@ trigger: none
 pr: none
 
 parameters:
-  - name: majorMinor
-    displayName: 'Version majeure.mineure (exemple: 1.2)'
+  - name: releaseVersion
+    displayName: 'Version majeure.mineure.correctif (exemple: 1.2.0)'
     type: string
     default: ''
   - name: initializeLatest
@@ -50,21 +50,22 @@ stages:
                     includePreviewVersions: false
 
                 - task: PowerShell@2
-                  displayName: Validate major and minor
+                  displayName: Validate release version
                   inputs:
                     pwsh: true
                     targetType: inline
                     script: |
-                      if ([string]::IsNullOrWhiteSpace($env:MAJOR_MINOR) -or $env:MAJOR_MINOR -notmatch '^\d+\.\d+$') {
-                          throw 'Major and minor are required, for example 1.2.'
+                      if ([string]::IsNullOrWhiteSpace($env:RELEASE_VERSION) -or $env:RELEASE_VERSION -notmatch '^\d+\.\d+\.\d+$') {
+                          throw 'Major, minor and patch are required, for example 1.2.0.'
                       }
-                      $parts = $env:MAJOR_MINOR.Split('.')
-                      if ([long]$parts[0] -gt 65534 -or [long]$parts[1] -gt 65534) {
-                          throw 'Major and minor components must be between 0 and 65534.'
+                      $parsedVersion = $null
+                      if (-not [version]::TryParse($env:RELEASE_VERSION, [ref]$parsedVersion) -or
+                          $parsedVersion.Major -gt 65534 -or $parsedVersion.Minor -gt 65534 -or $parsedVersion.Build -gt 65534) {
+                          throw 'Major, minor and patch components must be between 0 and 65534.'
                       }
-                      Write-Host "##vso[task.setvariable variable=MajorMinor;isReadonly=true]$env:MAJOR_MINOR"
+                      Write-Host "##vso[task.setvariable variable=ReleaseVersion;isReadonly=true]$parsedVersion"
                   env:
-                    MAJOR_MINOR: ${{ parameters.majorMinor }}
+                    RELEASE_VERSION: ${{ parameters.releaseVersion }}
 
                 - task: AzureCLI@2
                   displayName: Resolve and reserve release version
@@ -73,7 +74,7 @@ stages:
                     scriptType: pscore
                     scriptLocation: scriptPath
                     scriptPath: tools\deployment\Resolve-ReleaseVersion.ps1
-                    arguments: '-MajorMinor "$(MajorMinor)" -StorageAccount "$(storageAccount)" -Container "$(storageContainer)"'
+                    arguments: '-ReleaseVersion "$(ReleaseVersion)" -StorageAccount "$(storageAccount)" -Container "$(storageContainer)"'
 
                 - task: PowerShell@2
                   displayName: Prepare versioned skill
@@ -95,6 +96,7 @@ stages:
                           Write-Host '##vso[task.logissue type=warning]Application tests were explicitly skipped.'
                       }
                       else {
+                          & .\tools\deployment\Test-ResolveReleaseVersion.ps1
                           dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --configuration Release --logger trx --results-directory "$(Agent.TempDirectory)\test-results"
                           if ($LASTEXITCODE -ne 0) { throw 'Application tests failed.' }
                       }

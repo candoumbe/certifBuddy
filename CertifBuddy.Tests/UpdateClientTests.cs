@@ -10,12 +10,14 @@ namespace CertifBuddy.Tests;
 public sealed class UpdateClientTests
 {
     [TestMethod]
-    public async Task CheckAndOfferAsync_VerifiesHashAndRequiresConfirmation()
+    [DataRow("9.0.0")]
+    [DataRow("9.0.0.7")]
+    public async Task CheckAndOfferAsync_VerifiesHashAndRequiresConfirmation(string version)
     {
         var installerBytes = Encoding.UTF8.GetBytes("signed installer");
         var sha256 = Convert.ToHexString(SHA256.HashData(installerBytes)).ToLowerInvariant();
         var metadata = $$"""
-            {"version":"9.0.0","url":"https://certifbuddy.blob.core.windows.net/certifbuddy/releases/9.0.0/CertifBuddy-9.0.0-Setup.exe","sha256":"{{sha256}}"}
+            {"version":"{{version}}","url":"https://certifbuddy.blob.core.windows.net/certifbuddy/releases/{{version}}/CertifBuddy-{{version}}-Setup.exe","sha256":"{{sha256}}"}
             """;
         var handler = new UpdateHandler(metadata, installerBytes);
         using var httpClient = new HttpClient(handler);
@@ -37,6 +39,22 @@ public sealed class UpdateClientTests
         {
             Directory.Delete(directory, recursive: true);
         }
+    }
+
+    [TestMethod]
+    public async Task CheckAndOfferAsync_OffersHigherBuildOfSameRelease()
+    {
+        var current = Version.Parse(UpdateClient.GetApplicationVersion());
+        var version = new Version(current.Major, current.Minor, current.Build, Math.Max(0, current.Revision) + 1);
+        var metadata = $$"""
+            {"version":"{{version}}","url":"https://certifbuddy.blob.core.windows.net/certifbuddy/releases/{{version}}/CertifBuddy-{{version}}-Setup.exe","sha256":"0000000000000000000000000000000000000000000000000000000000000000"}
+            """;
+        using var httpClient = new HttpClient(new UpdateHandler(metadata, []));
+        using var updateClient = new UpdateClient(httpClient, _ => true);
+
+        var result = await updateClient.CheckAndOfferAsync(Path.GetTempPath(), _ => Task.FromResult(false));
+
+        Assert.AreEqual(UpdateResultKind.Cancelled, result.Kind);
     }
 
     [TestMethod]

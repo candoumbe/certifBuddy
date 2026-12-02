@@ -107,7 +107,7 @@ internal sealed class UpdateClient : IDisposable
     {
         var informationalVersion =
             typeof(App).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
-            ?? typeof(App).Assembly.GetName().Version?.ToString(3)
+            ?? typeof(App).Assembly.GetName().Version?.ToString()
             ?? "0.0.0";
         var metadataSeparator = informationalVersion.IndexOf('+');
         return metadataSeparator >= 0

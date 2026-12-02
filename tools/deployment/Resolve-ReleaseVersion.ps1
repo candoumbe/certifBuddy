@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidatePattern('^\d+\.\d+$')]
-    [string] $MajorMinor,
+    [ValidatePattern('^\d+\.\d+\.\d+$')]
+    [string] $ReleaseVersion,
 
     [string] $HistoryDirectory,
 
@@ -19,12 +19,14 @@ if ([string]::IsNullOrWhiteSpace($HistoryDirectory) -and
     throw 'Provide either HistoryDirectory or both StorageAccount and Container.'
 }
 
-$inputParts = $MajorMinor.Split('.')
-$major = [long]$inputParts[0]
-$minor = [long]$inputParts[1]
-if ($major -gt 65534 -or $minor -gt 65534) {
-    throw 'Major and minor components must be between 0 and 65534.'
+$requestedVersion = $null
+if (-not [version]::TryParse($ReleaseVersion, [ref]$requestedVersion) -or
+    $requestedVersion.Major -gt 65534 -or $requestedVersion.Minor -gt 65534 -or $requestedVersion.Build -gt 65534) {
+    throw 'Major, minor and patch components must be between 0 and 65534.'
 }
+$major = $requestedVersion.Major
+$minor = $requestedVersion.Minor
+$patch = $requestedVersion.Build
 
 $temporaryHistory = $null
 $historyFile = $null
@@ -78,37 +80,44 @@ try {
     if (Test-Path -LiteralPath $historyFile) {
         $historyLines = @(Get-Content -LiteralPath $historyFile)
         foreach ($line in $historyLines) {
-            if ($line -notmatch '^\d+\.\d+\.\d+$') {
+            $parsed = $null
+            if ($line -notmatch '^\d+\.\d+\.\d+(\.\d+)?$' -or
+                -not [version]::TryParse($line, [ref]$parsed) -or
+                $parsed.Major -gt 65534 -or $parsed.Minor -gt 65534 -or
+                $parsed.Build -gt 65534 -or $parsed.Revision -gt 65534) {
                 throw "Persistent release history contains an invalid version: $line"
             }
+            if ($parsed.Revision -lt 0) {
+                $parsed = [version]::new($parsed.Major, $parsed.Minor, 0, $parsed.Build)
+            }
+            $builds += $parsed
         }
-        $builds = @($historyLines | ForEach-Object { [version]$_ })
     }
 
     $highest = $null
     foreach ($build in $builds) {
-        if ($null -eq $highest -or $build.Major -gt $highest.Major -or
-            ($build.Major -eq $highest.Major -and $build.Minor -gt $highest.Minor)) {
-            $highest = $build
+        $release = [version]::new($build.Major, $build.Minor, $build.Build)
+        if ($null -eq $highest -or $release -gt $highest) {
+            $highest = $release
         }
     }
     $warning = $null
-    if ($highest -and ($major -lt $highest.Major -or ($major -eq $highest.Major -and $minor -lt $highest.Minor))) {
-        $warning = "Requested version $MajorMinor is lower than the highest previous build $($highest.Major).$($highest.Minor)."
+    if ($highest -and $requestedVersion -lt $highest) {
+        $warning = "Requested version $requestedVersion is lower than the highest previous release $highest."
         Write-Host "##vso[task.logissue type=warning]$warning"
     }
 
     $maxBuild = -1
     foreach ($build in $builds) {
-        if ($build.Major -eq $major -and $build.Minor -eq $minor) {
-            $maxBuild = [Math]::Max($maxBuild, $build.Build)
+        if ($build.Major -eq $major -and $build.Minor -eq $minor -and $build.Build -eq $patch) {
+            $maxBuild = [Math]::Max($maxBuild, $build.Revision)
         }
     }
     $buildNumber = $maxBuild + 1
     if ($buildNumber -gt 65534) {
-        throw "Build number overflow for version series $major.$minor."
+        throw "Build number overflow for version $requestedVersion."
     }
-    $version = "$major.$minor.$buildNumber"
+    $version = "$major.$minor.$patch.$buildNumber"
 
     Add-Content -LiteralPath $historyFile -Value $version -Encoding utf8NoBOM
 
@@ -121,7 +130,7 @@ try {
 
     Write-Host "Resolved release version: $version"
     Write-Host "##vso[task.setvariable variable=CertifBuddyVersion]$version"
-    Write-Host "##vso[task.setvariable variable=CertifBuddyMajorMinor]$MajorMinor"
+    Write-Host "##vso[task.setvariable variable=CertifBuddyReleaseVersion]$requestedVersion"
     Write-Host "##vso[build.updatebuildnumber]$version"
     $summaryPath = Join-Path ([IO.Path]::GetTempPath()) "certifbuddy-release-summary-$([guid]::NewGuid().ToString('N')).md"
     $summary = "# Certif Buddy release`n`nVersion: **$version**"
