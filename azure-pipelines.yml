@@ -10,6 +10,10 @@ parameters:
     displayName: 'Initialiser explicitement latest.json (première publication uniquement)'
     type: boolean
     default: false
+  - name: skipTests
+    displayName: 'Ignorer les tests (publication sans validation de la suite)'
+    type: boolean
+    default: false
 
 variables:
   azureServiceConnection: certifbuddy-azure
@@ -87,12 +91,17 @@ stages:
                       $ErrorActionPreference = 'Stop'
                       dotnet restore .\CertifBuddy.sln
                       if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed.' }
-                      dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --configuration Release --logger trx --results-directory "$(Agent.TempDirectory)\test-results"
-                      if ($LASTEXITCODE -ne 0) { throw 'Application tests failed.' }
+                      if ('${{ parameters.skipTests }}' -eq 'true') {
+                          Write-Host '##vso[task.logissue type=warning]Application tests were explicitly skipped.'
+                      }
+                      else {
+                          dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --configuration Release --logger trx --results-directory "$(Agent.TempDirectory)\test-results"
+                          if ($LASTEXITCODE -ne 0) { throw 'Application tests failed.' }
+                      }
 
                 - task: PublishTestResults@2
                   displayName: Publish test results
-                  condition: succeededOrFailed()
+                  condition: and(succeededOrFailed(), eq('${{ parameters.skipTests }}', 'false'))
                   inputs:
                     testResultsFormat: VSTest
                     testResultsFiles: '$(Agent.TempDirectory)\test-results\*.trx'
@@ -111,7 +120,7 @@ stages:
                     targetType: inline
                     script: |
                       $ErrorActionPreference = 'Stop'
-                      if ([string]::IsNullOrWhiteSpace($env:PFX_PASSWORD)) { throw 'Configure secret variable AuthenticodeCertificatePassword.' }
+                      if ([string]::IsNullOrWhiteSpace($env:PFX_PASSWORD) -or $env:PFX_PASSWORD -match '^\$\([^)]+\)$') { throw 'Configure secret variable ClickOnceCertificatePassword.' }
                       $password = ConvertTo-SecureString $env:PFX_PASSWORD -AsPlainText -Force
                       $pfxData = Get-PfxData -FilePath $env:PFX_PATH -Password $password
                       $certificates = @($pfxData.EndEntityCertificates)
@@ -124,7 +133,7 @@ stages:
                       Write-Host "##vso[task.setvariable variable=AuthenticodeSignerThumbprint;isReadonly=true]$($certificate.Thumbprint)"
                   env:
                     PFX_PATH: $(authenticodeCertificate.secureFilePath)
-                    PFX_PASSWORD: $(AuthenticodeCertificatePassword)
+                    PFX_PASSWORD: $(ClickOnceCertificatePassword)
 
                 - task: PowerShell@2
                   displayName: Publish desktop and CLI
@@ -147,7 +156,7 @@ stages:
                     targetType: inline
                     script: |
                       $ErrorActionPreference = 'Stop'
-                      if ([string]::IsNullOrWhiteSpace($env:PFX_PASSWORD)) { throw 'Configure secret variable AuthenticodeCertificatePassword.' }
+                      if ([string]::IsNullOrWhiteSpace($env:PFX_PASSWORD) -or $env:PFX_PASSWORD -match '^\$\([^)]+\)$') { throw 'Configure secret variable ClickOnceCertificatePassword.' }
                       if ([string]::IsNullOrWhiteSpace($env:EXPECTED_PUBLISHER) -or $env:EXPECTED_PUBLISHER -match '^\$\([^)]+\)$') { throw 'Configure AuthenticodeExpectedPublisher.' }
                       $runtimeVersion = '$(desktopRuntimeVersion)'
                       $releaseMetadata = Invoke-RestMethod -Uri 'https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json'
@@ -189,7 +198,7 @@ stages:
                       Copy-Item -LiteralPath $runtimePath -Destination "$(publishDirectory)\prerequisites\windowsdesktop-runtime-10-x64.exe"
                       $env:PFX_PASSWORD = $null
                   env:
-                    PFX_PASSWORD: $(AuthenticodeCertificatePassword)
+                    PFX_PASSWORD: $(ClickOnceCertificatePassword)
                     EXPECTED_PUBLISHER: $(AuthenticodeExpectedPublisher)
 
                 - task: PowerShell@2
@@ -225,7 +234,7 @@ stages:
                           Set-Content -LiteralPath (Join-Path "$(publishDirectory)\output" "CertifBuddy-$(CertifBuddyVersion).json") -Encoding utf8NoBOM
                       $env:PFX_PASSWORD = $null
                   env:
-                    PFX_PASSWORD: $(AuthenticodeCertificatePassword)
+                    PFX_PASSWORD: $(ClickOnceCertificatePassword)
                     EXPECTED_PUBLISHER: $(AuthenticodeExpectedPublisher)
 
                 - task: PublishPipelineArtifact@1
