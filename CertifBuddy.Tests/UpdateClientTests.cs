@@ -89,7 +89,7 @@ public sealed class UpdateClientTests
         {
             var result = await updateClient.CheckAndOfferAsync(directory, _ => Task.FromResult(true));
             Assert.AreEqual(UpdateResultKind.Failed, result.Kind);
-            Assert.AreEqual("L’empreinte de l’installateur ne correspond pas.", result.Message);
+            Assert.AreEqual("UpdateFailureHash", result.MessageKey);
             Assert.IsEmpty(Directory.GetFiles(directory));
         }
         finally
@@ -114,7 +114,33 @@ public sealed class UpdateClientTests
             var result = await updateClient.CheckAndOfferAsync(directory, _ => Task.FromResult(true));
 
             Assert.AreEqual(UpdateResultKind.Failed, result.Kind);
-            Assert.AreEqual("La signature de l’installateur n’a pas pu être vérifiée.", result.Message);
+            Assert.AreEqual("UpdateFailureSignature", result.MessageKey);
+            Assert.IsEmpty(Directory.GetFiles(directory));
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+    }
+
+    [TestMethod]
+    public async Task CheckAndOfferAsync_ReportsInstallerDownloadFailureAfterConfirmation()
+    {
+        var metadata = """
+            {"version":"9.0.0","url":"https://certifbuddy.blob.core.windows.net/certifbuddy/releases/9.0.0/CertifBuddy-9.0.0-Setup.exe","sha256":"0000000000000000000000000000000000000000000000000000000000000000"}
+            """;
+        using var httpClient = new HttpClient(new UpdateHandler(metadata, [], HttpStatusCode.ServiceUnavailable));
+        using var updateClient = new UpdateClient(httpClient, _ => true);
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        try
+        {
+            var result = await updateClient.CheckAndOfferAsync(directory, _ => Task.FromResult(true));
+
+            Assert.AreEqual(UpdateResultKind.Failed, result.Kind);
+            Assert.AreEqual("UpdateFailureDownload", result.MessageKey);
             Assert.IsEmpty(Directory.GetFiles(directory));
         }
         finally
@@ -153,7 +179,10 @@ public sealed class UpdateClientTests
         }
     }
 
-    private sealed class UpdateHandler(string metadata, byte[] installerBytes) : HttpMessageHandler
+    private sealed class UpdateHandler(
+        string metadata,
+        byte[] installerBytes,
+        HttpStatusCode installerStatus = HttpStatusCode.OK) : HttpMessageHandler
     {
         public int InstallerRequestCount { get; private set; }
 
@@ -169,7 +198,8 @@ public sealed class UpdateClientTests
             var content = isMetadataRequest
                 ? new ByteArrayContent(Encoding.UTF8.GetBytes(metadata))
                 : new ByteArrayContent(installerBytes);
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
+            return Task.FromResult(new HttpResponseMessage(isMetadataRequest ? HttpStatusCode.OK : installerStatus)
+                { Content = content });
         }
     }
 }

@@ -40,7 +40,7 @@ internal sealed class UpdateClient : IDisposable
             using var response = await _httpClient.GetAsync(MetadataUrl, metadataTimeout.Token);
             if (!response.IsSuccessStatusCode)
             {
-                return UpdateResult.Failed("Les informations de mise à jour sont indisponibles.");
+                return UpdateResult.Failed("UpdateFailureMetadataUnavailable");
             }
 
             await using var stream = await response.Content.ReadAsStreamAsync(metadataTimeout.Token);
@@ -48,15 +48,15 @@ internal sealed class UpdateClient : IDisposable
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true }, metadataTimeout.Token);
             if (metadata is null || !IsValidMetadata(metadata))
             {
-                return UpdateResult.Failed("Les informations de mise à jour sont invalides.");
+                return UpdateResult.Failed("UpdateFailureMetadataInvalid");
             }
             if (!Version.TryParse(GetApplicationVersion(), out var current))
             {
-                return UpdateResult.Failed("La version de Certif Buddy est invalide.");
+                return UpdateResult.Failed("UpdateFailureCurrentVersion");
             }
             if (!Version.TryParse(metadata.Version, out var available))
             {
-                return UpdateResult.Failed("La version de mise à jour est invalide.");
+                return UpdateResult.Failed("UpdateFailureMetadataInvalid");
             }
             if (available <= current)
             {
@@ -79,27 +79,27 @@ internal sealed class UpdateClient : IDisposable
         }
         catch (HttpRequestException)
         {
-            return UpdateResult.Failed("La recherche de mise à jour a échoué.");
+            return UpdateResult.Failed("UpdateFailureNetwork");
         }
         catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            return UpdateResult.Failed("L’opération de mise à jour a dépassé le délai imparti.");
+            return UpdateResult.Failed("UpdateFailureTimeout");
         }
         catch (JsonException)
         {
-            return UpdateResult.Failed("Les informations de mise à jour ne sont pas un JSON valide.");
+            return UpdateResult.Failed("UpdateFailureMetadataInvalid");
         }
         catch (IOException)
         {
-            return UpdateResult.Failed("L’installateur de mise à jour n’a pas pu être enregistré localement.");
+            return UpdateResult.Failed("UpdateFailureSave");
         }
         catch (UnauthorizedAccessException)
         {
-            return UpdateResult.Failed("L’accès au dossier de mise à jour est refusé.");
+            return UpdateResult.Failed("UpdateFailureAccess");
         }
         catch (CryptographicException)
         {
-            return UpdateResult.Failed("La signature de l’installateur n’a pas pu être vérifiée.");
+            return UpdateResult.Failed("UpdateFailureSignature");
         }
     }
 
@@ -157,7 +157,7 @@ internal sealed class UpdateClient : IDisposable
                 downloadTimeout.Token);
             if (!response.IsSuccessStatusCode)
             {
-                return "L’installateur de mise à jour n’a pas pu être téléchargé.";
+                return "UpdateFailureDownload";
             }
             await using (var source = await response.Content.ReadAsStreamAsync(downloadTimeout.Token))
             await using (var destination = File.Create(temporaryPath))
@@ -166,11 +166,11 @@ internal sealed class UpdateClient : IDisposable
             }
             if (!VerifySha256(temporaryPath, metadata.Sha256))
             {
-                return "L’empreinte de l’installateur ne correspond pas.";
+                return "UpdateFailureHash";
             }
             if (_verifySignature is not null && !_verifySignature(temporaryPath))
             {
-                return "La signature de l’installateur n’a pas pu être vérifiée.";
+                return "UpdateFailureSignature";
             }
 
             File.Move(temporaryPath, installerPath, overwrite: true);
@@ -304,17 +304,17 @@ internal sealed class UpdateResult
 {
     public UpdateResultKind Kind { get; }
     public string? InstallerPath { get; }
-    public string? Message { get; }
+    public string? MessageKey { get; }
 
-    private UpdateResult(UpdateResultKind kind, string? installerPath = null, string? message = null)
+    private UpdateResult(UpdateResultKind kind, string? installerPath = null, string? messageKey = null)
     {
         Kind = kind;
         InstallerPath = installerPath;
-        Message = message;
+        MessageKey = messageKey;
     }
 
     internal static UpdateResult Ready(string path) => new(UpdateResultKind.Ready, installerPath: path);
-    internal static UpdateResult Failed(string message) => new(UpdateResultKind.Failed, message: message);
+    internal static UpdateResult Failed(string messageKey) => new(UpdateResultKind.Failed, messageKey: messageKey);
     internal static UpdateResult Current() => new(UpdateResultKind.Current);
     internal static UpdateResult Cancelled() => new(UpdateResultKind.Cancelled);
 }

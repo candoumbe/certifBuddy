@@ -98,6 +98,7 @@ stages:
                       else {
                           & .\tools\deployment\Test-ResolveReleaseVersion.ps1
                           & .\tools\deployment\Test-DeployInnoSetupRelease.ps1
+                          & .\tools\deployment\Test-InstallCertifBuddyCertificate.ps1
                           dotnet test .\CertifBuddy.Tests\CertifBuddy.Tests.csproj --configuration Release --logger trx --results-directory "$(Agent.TempDirectory)\test-results"
                           if ($LASTEXITCODE -ne 0) { throw 'Application tests failed.' }
                       }

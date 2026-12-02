@@ -30,13 +30,20 @@ Le déploiement écrit d’abord `releases/<version>/CertifBuddy-<version>-Setup
 
 ## Confiance sur les postes individuels
 
-Avant d’installer ou de mettre à jour l’application, chaque utilisateur qui choisit de faire confiance au certificat doit :
+L’installateur interactif propose d’ajouter le certificat public embarqué aux autorités racines de confiance
+de l’utilisateur actuel. La case est cochée par défaut à chaque installation interactive et peut être
+décochée. L’installateur explique la portée de cette confiance, vérifie le SHA-256 du certificat avant
+l’ajout et signale tout échec. Une installation silencieuse ne modifie pas le magasin de confiance ;
+la désinstallation ne retire pas le certificat, qui peut servir à d’autres logiciels.
+
+Sur une version de l’installateur qui ne propose pas encore cette option, chaque utilisateur qui choisit
+de faire confiance au certificat peut l’installer manuellement :
 
 1. Télécharger le certificat public de la version depuis `https://certifbuddy.blob.core.windows.net/certifbuddy/releases/<version>/CertifBuddySigningCertificate.cer`.
 2. Ouvrir ses propriétés et vérifier, dans **Détails > Empreinte**, la valeur `FF1CD364810D7A45AF980D136D97FD1263232824` (sans les espaces). En cas de différence, ne pas installer le certificat et contacter l’équipe Certif Buddy.
 3. Choisir **Installer le certificat**, puis **Utilisateur actuel**, et sélectionner explicitement le magasin **Autorités de certification racines de confiance**. Accepter l’avertissement Windows seulement après avoir vérifié l’empreinte et décidé de faire confiance au certificat.
-4. Installer l’application. Une installation dans le magasin de l’utilisateur actuel ne s’applique pas aux autres comptes Windows.
+4. Installer ou mettre à jour l’application. Une installation dans le magasin de l’utilisateur actuel ne s’applique pas aux autres comptes Windows.
 
-Cette opération approuve également les autres logiciels signés avec la même clé. Elle ne garantit pas la réputation SmartScreen. Ne jamais distribuer le PFX ou sa clé privée aux utilisateurs.
+Cette opération approuve également les autres logiciels signés avec la même clé. Elle ne garantit pas la réputation SmartScreen, et le premier lancement de l’installateur peut provoquer un avertissement Windows avant l’ajout du certificat. Ne jamais distribuer le PFX ou sa clé privée aux utilisateurs.
 
 En cas d’échec, conserver les journaux, vérifier quel payload a été transféré et relancer avec une nouvelle version réservée. L’absence de `latest.json` avant vérification complète est obligatoire.

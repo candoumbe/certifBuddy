@@ -21,6 +21,8 @@ public sealed class UiTextTests
         Assert.AreEqual("Update unavailable", UiText.Get("UpdateCheckFailedTitle", "en"));
         StringAssert.Contains(UiText.Format("UpdateAvailablePrompt", "fr", "1.2.3"), "1.2.3");
         StringAssert.Contains(UiText.Format("UpdateAvailablePrompt", "en", "1.2.3"), "1.2.3");
+        StringAssert.Contains(UiText.Get("UpdateFailureSignature", "fr"), "certificat");
+        StringAssert.Contains(UiText.Get("UpdateFailureSignature", "en"), "certificate");
     }
 
     [TestMethod]

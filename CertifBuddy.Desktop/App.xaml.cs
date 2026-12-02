@@ -206,7 +206,7 @@ public partial class App : Application
         if (result.Kind == UpdateResultKind.Failed)
         {
             await Dispatcher.InvokeAsync(() => MessageBox.Show(
-                UiText.Get("UpdateCheckFailedMessage", UiResources.CurrentLanguage),
+                UiText.Get(result.MessageKey!, UiResources.CurrentLanguage),
                 UiText.Get("UpdateCheckFailedTitle", UiResources.CurrentLanguage),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning));
