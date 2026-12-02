@@ -5,14 +5,7 @@ language: en
 cards:
 - uid: 8A44EF4E-C72C-4010-93F2-89DE7784F233
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Build an internal agent that answers policy questions and checks ticket status.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Build an internal agent that answers policy questions and checks ticket status\". Which concept or service best fits this Copilot Studio Agent need? {{CHOICE}}"
   answer: >-
     Copilot Studio agent: A Copilot Studio agent combines instructions, knowledge, topics, and tools to assist with tasks.
 
@@ -39,7 +32,8 @@ cards:
   - single-choice
 - uid: C0AC33F0-BAAB-43AF-A2B3-D122FBBA532B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Copilot Studio Agent, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -76,14 +70,7 @@ cards:
   - multiple-choice
 - uid: 62FE4C69-803F-4FF0-A690-6F23FA6137D7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ combines instructions, knowledge, topics, and tools to assist with tasks."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that combines instructions, knowledge, topics, and tools to assist with tasks is ______. {{CHOICE}}"
   answer: >-
     Copilot Studio agent: A Copilot Studio agent combines instructions, knowledge, topics, and tools to assist with tasks.
 
@@ -109,15 +96,7 @@ cards:
   - drop-down
 - uid: 2C460EEA-21D4-4B1C-9BCC-BCF707FB26CF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Enterprise system integration: Fabric can supply governed analytical data and insights to supported agent solutions. {{S1}}
-
-    - Copilot Studio agent: Fabric can supply governed analytical data and insights to supported agent solutions. {{S2}}
-
-    - Responsible agent design: Responsible agents communicate limitations, protect sensitive data, and preserve accountability. {{S3}}
+  question: "Evaluate each claim about Copilot Studio Agent for accuracy.\n\n- Enterprise system integration is described as Fabric can supply governed analytical data and insights to supported agent solutions. {{S1}}\n- Copilot Studio agent is described as Fabric can supply governed analytical data and insights to supported agent solutions. {{S2}}\n- Responsible agent design is described as Responsible agents communicate limitations, protect sensitive data, and preserve accountability. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -166,14 +145,7 @@ cards:
   - yes-no
 - uid: F06BCCE9-DD7B-420B-A3D5-287A75729EB5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Write a scope statement before enabling enterprise tool access.
-
-
-    **Proposed solution:** Use Agent requirements.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Write a scope statement before enabling enterprise tool access. The proposed implementation is to use Agent requirements. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Agent requirements: Agent design starts with user goals, boundaries, data sources, and success criteria.
 
@@ -196,11 +168,7 @@ cards:
   - solution-evaluation
 - uid: 618955CD-A3A2-4957-9C4D-D73C0BA695B6
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Agent requirements?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Agent requirements. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Agent requirements: Agent design starts with user goals, boundaries, data sources, and success criteria.
 
@@ -227,11 +195,7 @@ cards:
   - single-choice
 - uid: F884BBBA-AC1D-4322-96B1-22C673DC8886
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Agent design starts with user goals, boundaries, data sources, and success criteria.
+  question: "Agent design starts with user goals, boundaries, data sources, and success criteria. Which Agent Requirements concept or service provides this capability?"
   answer: >-
     Agent requirements
 
@@ -244,7 +208,8 @@ cards:
   - fill-in-the-blank
 - uid: EAF616F4-E953-4A49-A471-97B80CC10A3C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Agent requirements is and when you would use it.
+  question: "A project team is considering Agent requirements for this situation: Write a scope statement before enabling enterprise tool access. Explain its role and when it is appropriate."
+
   answer: >-
     Agent design starts with user goals, boundaries, data sources, and success criteria.
 
@@ -257,7 +222,8 @@ cards:
   - open-question
 - uid: 072FD185-5CCF-4286-A065-1452134FF19A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Agent Instructions, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -294,14 +260,7 @@ cards:
   - multiple-choice
 - uid: 2DF8BBD6-1338-4438-83D5-DF5E824F3B89
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ define behavior, tone, scope, and constraints for an agent."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that defines behavior, tone, scope, and constraints for an agent is ______. {{CHOICE}}"
   answer: >-
     Agent instructions: Instructions define behavior, tone, scope, and constraints for an agent.
 
@@ -327,15 +286,7 @@ cards:
   - drop-down
 - uid: 1E628D1F-9C60-4879-9F22-6788EA65DE24
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - API error handling: Agent tools should return actionable errors and avoid silently masking failures. {{S1}}
-
-    - Agent instructions: Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{S2}}
-
-    - Data loss prevention: DLP policies restrict potentially unsafe combinations of connectors and data sources. {{S3}}
+  question: "Evaluate each claim about Agent Instructions for accuracy.\n\n- API error handling is described as Agent tools should return actionable errors and avoid silently masking failures. {{S1}}\n- Agent instructions is described as Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{S2}}\n- Data loss prevention is described as DLP policies restrict potentially unsafe combinations of connectors and data sources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -384,15 +335,7 @@ cards:
   - yes-no
 - uid: FB7B2A66-D146-4474-9B07-D4AFA9C74ABB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ define behavior, tone, scope, and constraints for an agent. {{M1}}
-
-    - Connector authentication controls how tool calls are authorized to external services. {{M2}}
-
-    - RAG retrieves relevant information and uses it to ground a generated response. {{M3}}
+  question: "A practitioner reviews Agent Instructions terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ define behavior, tone, scope, and constraints for an agent? {{M1}}\n- Which option best matches this description: Connector authentication controls how tool calls are authorized to external services? {{M2}}\n- Which option best matches this description: RAG retrieves relevant information and uses it to ground a generated response? {{M3}}"
   answer: >-
     - Agent instructions: Instructions define behavior, tone, scope, and constraints for an agent.
 
@@ -448,11 +391,7 @@ cards:
   - matching
 - uid: 389FB3F2-38EB-43FB-B156-88559762AD1E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Agent knowledge?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Agent knowledge. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Agent knowledge: Knowledge sources ground an agent's answers in approved information.
 
@@ -479,11 +418,7 @@ cards:
   - single-choice
 - uid: 14C233E1-6332-4EE4-9460-9EE411A93387
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ sources ground an agent's answers in approved information.
+  question: "The feature by which sources ground an agent's answers in approved information is ______."
   answer: >-
     Agent knowledge
 
@@ -496,7 +431,8 @@ cards:
   - fill-in-the-blank
 - uid: E067158E-E85A-483D-8AD0-E13E81D090E1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Agent knowledge is and when you would use it.
+  question: "A project team is considering Agent knowledge for this situation: Use an approved SharePoint site for employee guidance. Explain its role and when it is appropriate."
+
   answer: >-
     Knowledge sources ground an agent's answers in approved information.
 
@@ -509,14 +445,7 @@ cards:
   - open-question
 - uid: 2294631A-CD69-47FD-A5BD-368B5C42754D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Use an approved SharePoint site for employee guidance.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Use an approved SharePoint site for employee guidance\". Which concept or service best fits this Agent Knowledge need? {{CHOICE}}"
   answer: >-
     Agent knowledge: Knowledge sources ground an agent's answers in approved information.
 
@@ -543,14 +472,7 @@ cards:
   - single-choice
 - uid: 5721604B-81EA-48DB-A35B-EA0695D9FDD5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ use model reasoning and available knowledge to respond to questions."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that uses model reasoning and available knowledge to respond to questions is ______. {{CHOICE}}"
   answer: >-
     Generative answers: Generative answers use model reasoning and available knowledge to respond to questions.
 
@@ -576,15 +498,7 @@ cards:
   - drop-down
 - uid: D499607E-6C66-4E64-B0E6-7688B199D905
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Generative answers: ______ use model reasoning and available knowledge to respond to questions. {{S1}}
-
-    - Power Automate integration: ______ should access only the data and actions necessary for their role. {{S2}}
-
-    - Retrieval-augmented generation: UI-based automation is fragile when interfaces change and needs safeguards. {{S3}}
+  question: "Evaluate each claim about Generative Answers for accuracy.\n\n- Generative answers is described as ______ use model reasoning and available knowledge to respond to questions. {{S1}}\n- Power Automate integration is described as ______ should access only the data and actions necessary for their role. {{S2}}\n- Retrieval-augmented generation is described as UI-based automation is fragile when interfaces change and needs safeguards. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -633,15 +547,7 @@ cards:
   - yes-no
 - uid: C6270312-8305-4C6C-81FD-ED5DBD2C7E68
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ tests task success, response quality, safety, and tool behavior. {{M1}}
-
-    - ______ verifies agent performance before and after configuration changes. {{M2}}
-
-    - ______ use model reasoning and available knowledge to respond to questions. {{M3}}
+  question: "A practitioner reviews Generative Answers terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ tests task success, response quality, safety, and tool behavior? {{M1}}\n- Which term completes this statement: ______ verifies agent performance before and after configuration changes? {{M2}}\n- Which term completes this statement: ______ use model reasoning and available knowledge to respond to questions? {{M3}}"
   answer: >-
     - Agent evaluation: Agent evaluation tests task success, response quality, safety, and tool behavior.
 
@@ -697,14 +603,7 @@ cards:
   - matching
 - uid: 398BEDB6-5577-43F7-9CC0-0A318640F3D0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Answer a question that is not covered by a fixed conversation topic.
-
-
-    **Proposed solution:** Use Agent knowledge.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Answer a question that is not covered by a fixed conversation topic. The proposed implementation is to use Agent knowledge. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Generative answers.
 
@@ -727,11 +626,7 @@ cards:
   - solution-evaluation
 - uid: 52237997-5A6E-4685-B6AD-02839EC417C3
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ define conversation routes that are triggered by user intent or events.
+  question: "The term for the capability that defines conversation routes that are triggered by user intent or events is ______."
   answer: >-
     Topics
 
@@ -744,7 +639,8 @@ cards:
   - fill-in-the-blank
 - uid: 1BD2012A-F378-4C2B-BFE3-064F27003104
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Topics is and when you would use it.
+  question: "A project team is considering Topics for this situation: Build a guided troubleshooting flow for password reset. Explain its role and when it is appropriate."
+
   answer: >-
     Topics define conversation routes that are triggered by user intent or events.
 
@@ -757,14 +653,7 @@ cards:
   - open-question
 - uid: 08A60EF7-383D-4CA1-AA1A-C667E3215C8B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Build a guided troubleshooting flow for password reset.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Build a guided troubleshooting flow for password reset\". Which concept or service best fits this Topics need? {{CHOICE}}"
   answer: >-
     Topics: Topics define conversation routes that are triggered by user intent or events.
 
@@ -791,7 +680,8 @@ cards:
   - single-choice
 - uid: 197AF546-3390-4B7B-A879-D216C95DD8B0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Topics, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -828,15 +718,7 @@ cards:
   - multiple-choice
 - uid: 950250AF-3202-47FD-BE0E-252DC78C7EF3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Orchestration strategy: Orchestration determines which tools or agents are called, in what order, and under which conditions. {{S1}}
-
-    - Computer use: ______ automation interacts with user interfaces to perform tasks when appropriate and permitted. {{S2}}
-
-    - Trigger phrases: ______ combines instructions, knowledge, topics, and tools to assist with tasks. {{S3}}
+  question: "Evaluate each claim about Trigger Phrases for accuracy.\n\n- Orchestration strategy is described as Orchestration determines which tools or agents are called, in what order, and under which conditions. {{S1}}\n- Computer use is described as ______ automation interacts with user interfaces to perform tasks when appropriate and permitted. {{S2}}\n- Trigger phrases is described as ______ combines instructions, knowledge, topics, and tools to assist with tasks. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -885,15 +767,7 @@ cards:
   - yes-no
 - uid: C45C83B3-FB12-42D3-B200-D30644D9F841
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ transfers requests to people or other systems when automation is insufficient. {{M1}}
-
-    - ______ are example utterances associated with a topic. {{M2}}
-
-    - ______ expose specific callable capabilities with input and output contracts. {{M3}}
+  question: "A practitioner reviews Trigger Phrases terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ transfers requests to people or other systems when automation is insufficient? {{M1}}\n- Which term completes this statement: ______ are example utterances associated with a topic? {{M2}}\n- Which term completes this statement: ______ expose specific callable capabilities with input and output contracts? {{M3}}"
   answer: >-
     - User handoff: A handoff transfers requests to people or other systems when automation is insufficient.
 
@@ -949,14 +823,7 @@ cards:
   - matching
 - uid: 5718BCF3-2A43-4736-9D92-75A7FCD492A5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Add natural user variations for an equipment-request topic.
-
-
-    **Proposed solution:** Use Trigger phrases.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Add natural user variations for an equipment-request topic. The proposed implementation is to use Trigger phrases. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Trigger phrases: Trigger phrases are example utterances associated with a topic.
 
@@ -979,11 +846,7 @@ cards:
   - solution-evaluation
 - uid: 9C836F39-A7CB-45AF-8486-BB64A60080A9
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Trigger phrases?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Trigger phrases. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Trigger phrases: Trigger phrases are example utterances associated with a topic.
 
@@ -1010,7 +873,8 @@ cards:
   - single-choice
 - uid: D7C3C7F2-5EA2-40EC-A1B9-81034590A453
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Variables is and when you would use it.
+  question: "A project team is considering Variables for this situation: Remember the ticket number supplied by the user. Explain its role and when it is appropriate."
+
   answer: >-
     Variables store values within an agent conversation or workflow context.
 
@@ -1023,14 +887,7 @@ cards:
   - open-question
 - uid: 7AA1C1AE-8C75-433B-AF1E-010A3EEE6C55
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Remember the ticket number supplied by the user.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Remember the ticket number supplied by the user\". Which concept or service best fits this Variables need? {{CHOICE}}"
   answer: >-
     Variables: Variables store values within an agent conversation or workflow context.
 
@@ -1057,7 +914,8 @@ cards:
   - single-choice
 - uid: 3F42B22F-9E80-4CD9-B8DE-58B5DE5D0BD4
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Variables, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -1094,14 +952,7 @@ cards:
   - multiple-choice
 - uid: D9991137-FD34-43B7-9519-F6CF8F1E3E15
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ store values within an agent conversation or workflow context."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that stores values within an agent conversation or workflow context is ______. {{CHOICE}}"
   answer: >-
     Variables: Variables store values within an agent conversation or workflow context.
 
@@ -1127,15 +978,7 @@ cards:
   - drop-down
 - uid: A61AFB25-2D56-46DB-A541-23615F858562
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Fabric can supply governed analytical data and insights to supported agent solutions. {{M1}}
-
-    - ______ identify typed information extracted from user input. {{M2}}
-
-    - Responsible agents communicate limitations, protect sensitive data, and preserve accountability. {{M3}}
+  question: "A practitioner reviews Entities terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: Fabric can supply governed analytical data and insights to supported agent solutions? {{M1}}\n- Which term completes this statement: ______ identify typed information extracted from user input? {{M2}}\n- Which option best matches this description: Responsible agents communicate limitations, protect sensitive data, and preserve accountability? {{M3}}"
   answer: >-
     - Microsoft Fabric integration: Fabric can supply governed analytical data and insights to supported agent solutions.
 
@@ -1191,14 +1034,7 @@ cards:
   - matching
 - uid: 949FD0B9-DC46-48F9-A004-9727C834F643
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Capture a date or order number from an utterance.
-
-
-    **Proposed solution:** Use User handoff.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Capture a date or order number from an utterance. The proposed implementation is to use User handoff. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Entities.
 
@@ -1221,11 +1057,7 @@ cards:
   - solution-evaluation
 - uid: DFC821D1-62BE-4EA9-8940-82ED9804813D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Entities?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Entities. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Entities: Entities identify typed information extracted from user input.
 
@@ -1252,11 +1084,7 @@ cards:
   - single-choice
 - uid: ADE78FF9-72F7-42AB-BF93-918012649A28
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ identify typed information extracted from user input.
+  question: "The term for the capability that identifies typed information extracted from user input is ______."
   answer: >-
     Entities
 
@@ -1269,14 +1097,7 @@ cards:
   - fill-in-the-blank
 - uid: 74D8B487-DF16-4D9E-BA39-9E7409C88D8D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Collect a confirmation choice from an end user.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Collect a confirmation choice from an end user\". Which concept or service best fits this Adaptive Cards need? {{CHOICE}}"
   answer: >-
     Adaptive Cards: Adaptive Cards render structured interactive UI elements within supported channels.
 
@@ -1303,7 +1124,8 @@ cards:
   - single-choice
 - uid: A7F005F0-934A-4587-8794-255C0BD7BC26
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Adaptive Cards, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -1340,14 +1162,7 @@ cards:
   - multiple-choice
 - uid: D93A1D54-B1A0-46CF-95D5-9EA5AB7F0523
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ render structured interactive UI elements within supported channels."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that renders structured interactive UI elements within supported channels is ______. {{CHOICE}}"
   answer: >-
     Adaptive Cards: Adaptive Cards render structured interactive UI elements within supported channels.
 
@@ -1373,15 +1188,7 @@ cards:
   - drop-down
 - uid: 5296E7D4-792A-4EBC-80AF-7865F58EC394
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Topics: ______ separates development, testing, and production agent resources. {{S1}}
-
-    - API error handling: Agent tools should return actionable errors and avoid silently masking failures. {{S2}}
-
-    - Adaptive Cards: ______ render structured interactive UI elements within supported channels. {{S3}}
+  question: "Evaluate each claim about Adaptive Cards for accuracy.\n\n- Topics is described as ______ separates development, testing, and production agent resources. {{S1}}\n- API error handling is described as Agent tools should return actionable errors and avoid silently masking failures. {{S2}}\n- Adaptive Cards is described as ______ render structured interactive UI elements within supported channels. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1430,14 +1237,7 @@ cards:
   - yes-no
 - uid: 281F9496-F5D8-4199-91B8-0FFD66513E73
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Validate an amount before calling an approval action.
-
-
-    **Proposed solution:** Use Power Fx in agents.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Validate an amount before calling an approval action. The proposed implementation is to use Power Fx in agents. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Power Fx in agents: Power Fx expressions implement logic and transformations in supported Copilot Studio components.
 
@@ -1460,11 +1260,7 @@ cards:
   - solution-evaluation
 - uid: 5B07E39C-D38D-46A5-8AE8-86EFE76B5788
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Power Fx in agents?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Power Fx in agents. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Power Fx in agents: Power Fx expressions implement logic and transformations in supported Copilot Studio components.
 
@@ -1491,11 +1287,7 @@ cards:
   - single-choice
 - uid: CAE5FFA4-DDA0-4C90-A8DC-5653BF64D1CE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Power Fx expressions implement logic and transformations in supported Copilot Studio components.
+  question: "Power Fx expressions implement logic and transformations in supported Copilot Studio components. Which Power Fx In Agents concept or service provides this capability?"
   answer: >-
     Power Fx in agents
 
@@ -1508,7 +1300,8 @@ cards:
   - fill-in-the-blank
 - uid: BBEE6026-7E7B-43E0-A9A7-E7C85E2EEB9E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Power Fx in agents is and when you would use it.
+  question: "A project team is considering Power Fx in agents for this situation: Validate an amount before calling an approval action. Explain its role and when it is appropriate."
+
   answer: >-
     Power Fx expressions implement logic and transformations in supported Copilot Studio components.
 
@@ -1521,7 +1314,8 @@ cards:
   - open-question
 - uid: E4A6DF73-C755-4742-A1CD-4F10195973E6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Agent Actions, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -1558,14 +1352,7 @@ cards:
   - multiple-choice
 - uid: 90542259-19D7-42A2-8406-9FB63518553B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ give agents capabilities beyond answering questions, such as running workflows or APIs."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that gives agents capabilities beyond answering questions, such as running workflows or APIs is ______. {{CHOICE}}"
   answer: >-
     Agent actions: Actions give agents capabilities beyond answering questions, such as running workflows or APIs.
 
@@ -1591,15 +1378,7 @@ cards:
   - drop-down
 - uid: 8BC14741-E749-4201-81F9-FEFDB4CD3D6D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Agent actions: ______ give agents capabilities beyond answering questions, such as running workflows or APIs. {{S1}}
-
-    - Authentication for connectors: RAG retrieves relevant information and uses it to ground a generated response. {{S2}}
-
-    - Tool schema validation: ______ identify typed information extracted from user input. {{S3}}
+  question: "Evaluate each claim about Agent Actions for accuracy.\n\n- Agent actions is described as ______ give agents capabilities beyond answering questions, such as running workflows or APIs. {{S1}}\n- Authentication for connectors is described as RAG retrieves relevant information and uses it to ground a generated response. {{S2}}\n- Tool schema validation is described as ______ identify typed information extracted from user input. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1648,15 +1427,7 @@ cards:
   - yes-no
 - uid: 1D0C6822-7974-4E45-BAD1-C1E2AE6ADC90
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{M1}}
-
-    - ______ give agents capabilities beyond answering questions, such as running workflows or APIs. {{M2}}
-
-    - ______ identify typed information extracted from user input. {{M3}}
+  question: "A practitioner reviews Agent Actions terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: Tool inputs and outputs should follow defined schemas to prevent invalid execution? {{M1}}\n- Which term completes this statement: ______ give agents capabilities beyond answering questions, such as running workflows or APIs? {{M2}}\n- Which term completes this statement: ______ identify typed information extracted from user input? {{M3}}"
   answer: >-
     - Tool schema validation: Tool inputs and outputs should follow defined schemas to prevent invalid execution.
 
@@ -1712,11 +1483,7 @@ cards:
   - matching
 - uid: E43370BF-EB68-4C53-8579-87123AB58E17
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Agent tools?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Agent tools. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Agent tools: Tools expose specific callable capabilities with input and output contracts.
 
@@ -1743,11 +1510,7 @@ cards:
   - single-choice
 - uid: 8EEB37A7-5A9F-41DF-AFA2-F5D37F0EE192
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ expose specific callable capabilities with input and output contracts.
+  question: "The term for the capability that exposes specific callable capabilities with input and output contracts is ______."
   answer: >-
     Agent tools
 
@@ -1760,7 +1523,8 @@ cards:
   - fill-in-the-blank
 - uid: 5FF2AF70-A9C1-4F44-BA2E-5BA0580849AC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Agent tools is and when you would use it.
+  question: "A project team is considering Agent tools for this situation: Add a tool for retrieving customer details by ID. Explain its role and when it is appropriate."
+
   answer: >-
     Tools expose specific callable capabilities with input and output contracts.
 
@@ -1773,14 +1537,7 @@ cards:
   - open-question
 - uid: 255FE87B-9E2B-41F9-903C-BDA259F98367
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Add a tool for retrieving customer details by ID.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Add a tool for retrieving customer details by ID\". Which concept or service best fits this Agent Tools need? {{CHOICE}}"
   answer: >-
     Agent tools: Tools expose specific callable capabilities with input and output contracts.
 
@@ -1807,14 +1564,7 @@ cards:
   - single-choice
 - uid: 715C9E1B-C68D-48BF-9C72-348F7A51AE5E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ expose an external REST API to Power Platform and Copilot Studio."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that exposes an external REST API to Power Platform and Copilot Studio is ______. {{CHOICE}}"
   answer: >-
     Custom connectors: Custom connectors expose an external REST API to Power Platform and Copilot Studio.
 
@@ -1840,15 +1590,7 @@ cards:
   - drop-down
 - uid: B0854491-3E9E-47D6-8FE4-B7DD03D8D738
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - MCP server trust: MCP servers should be assessed for provenance, permissions, and safe outputs. {{S1}}
-
-    - Topics: ______ define conversation routes that are triggered by user intent or events. {{S2}}
-
-    - Custom connectors: Groundedness checks whether generated claims are supported by supplied sources. {{S3}}
+  question: "Evaluate each claim about Custom Connectors for accuracy.\n\n- MCP server trust is described as MCP servers should be assessed for provenance, permissions, and safe outputs. {{S1}}\n- Topics is described as ______ define conversation routes that are triggered by user intent or events. {{S2}}\n- Custom connectors is described as Groundedness checks whether generated claims are supported by supplied sources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1897,15 +1639,7 @@ cards:
   - yes-no
 - uid: 2C9405F3-E78B-44B4-8B77-91E5A713CEBB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ expose an external REST API to Power Platform and Copilot Studio. {{M1}}
-
-    - Agent design starts with user goals, boundaries, data sources, and success criteria. {{M2}}
-
-    - ______ should access only the data and actions necessary for their role. {{M3}}
+  question: "A practitioner reviews Custom Connectors terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ expose an external REST API to Power Platform and Copilot Studio? {{M1}}\n- Which option best matches this description: Agent design starts with user goals, boundaries, data sources, and success criteria? {{M2}}\n- Which term completes this statement: ______ should access only the data and actions necessary for their role? {{M3}}"
   answer: >-
     - Custom connectors: Custom connectors expose an external REST API to Power Platform and Copilot Studio.
 
@@ -1961,14 +1695,7 @@ cards:
   - matching
 - uid: 20E3C460-64E2-4BAF-906A-9C7DF5729C14
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Create a connector to a proprietary order-management system.
-
-
-    **Proposed solution:** Use Agent tools.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Create a connector to a proprietary order-management system. The proposed implementation is to use Agent tools. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Custom connectors.
 
@@ -1991,11 +1718,7 @@ cards:
   - solution-evaluation
 - uid: 0347492A-3A4A-4CA9-9001-29D2ADC83FD0
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An OpenAPI document describes an API's operations, parameters, and responses.
+  question: "An OpenAPI document describes an API's operations, parameters, and responses. Which Openapi Definition concept or service provides this capability?"
   answer: >-
     OpenAPI definition
 
@@ -2008,7 +1731,8 @@ cards:
   - fill-in-the-blank
 - uid: 9F747413-589D-42E8-B46A-24F3B11A898C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what OpenAPI definition is and when you would use it.
+  question: "A project team is considering OpenAPI definition for this situation: Use an API specification to build a custom connector. Explain its role and when it is appropriate."
+
   answer: >-
     An OpenAPI document describes an API's operations, parameters, and responses.
 
@@ -2021,14 +1745,7 @@ cards:
   - open-question
 - uid: AA327E2B-FED9-43FA-9F84-66FFD9E78BE8
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Use an API specification to build a custom connector.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Use an API specification to build a custom connector\". Which concept or service best fits this Openapi Definition need? {{CHOICE}}"
   answer: >-
     OpenAPI definition: An OpenAPI document describes an API's operations, parameters, and responses.
 
@@ -2055,7 +1772,8 @@ cards:
   - single-choice
 - uid: 671EE16F-F8E1-4FAF-8789-E6ED6082C3C5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Openapi Definition, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -2092,15 +1810,7 @@ cards:
   - multiple-choice
 - uid: E0101CFB-28B6-4FCD-9E03-D47662F497A8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Foundry integration: An OpenAPI document describes an API's operations, parameters, and responses. {{S1}}
-
-    - Authentication for connectors: An OpenAPI document describes an API's operations, parameters, and responses. {{S2}}
-
-    - Microsoft Fabric integration: Fabric can supply governed analytical data and insights to supported agent solutions. {{S3}}
+  question: "Evaluate each claim about Authentication For Connectors for accuracy.\n\n- Microsoft Foundry integration is described as An OpenAPI document describes an API's operations, parameters, and responses. {{S1}}\n- Authentication for connectors is described as An OpenAPI document describes an API's operations, parameters, and responses. {{S2}}\n- Microsoft Fabric integration is described as Fabric can supply governed analytical data and insights to supported agent solutions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2149,15 +1859,7 @@ cards:
   - yes-no
 - uid: 3D7726D5-9A2D-4C8D-AFF7-FEDC3ACBE81A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ use model reasoning and available knowledge to respond to questions. {{M1}}
-
-    - Connector authentication controls how tool calls are authorized to external services. {{M2}}
-
-    - ______ determine where end users can access supported agents. {{M3}}
+  question: "A practitioner reviews Authentication For Connectors terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ use model reasoning and available knowledge to respond to questions? {{M1}}\n- Which option best matches this description: Connector authentication controls how tool calls are authorized to external services? {{M2}}\n- Which term completes this statement: ______ determine where end users can access supported agents? {{M3}}"
   answer: >-
     - Generative answers: Generative answers use model reasoning and available knowledge to respond to questions.
 
@@ -2213,14 +1915,7 @@ cards:
   - matching
 - uid: 011DEFF6-4CBA-4B8C-9616-948BA06D6D83
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use OAuth where supported instead of embedding an administrator password.
-
-
-    **Proposed solution:** Use Prompt injection protection.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Use OAuth where supported instead of embedding an administrator password. The proposed implementation is to use Prompt injection protection. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Authentication for connectors.
 
@@ -2243,11 +1938,7 @@ cards:
   - solution-evaluation
 - uid: 8823859A-EFF9-452F-9062-1C78330AABA0
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Authentication for connectors?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Authentication for connectors. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Authentication for connectors: Connector authentication controls how tool calls are authorized to external services.
 
@@ -2274,7 +1965,8 @@ cards:
   - single-choice
 - uid: 4868B534-9870-4BA1-8E6A-1307A4535AF8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Least privilege for agents is and when you would use it.
+  question: "A project team is considering Least privilege for agents for this situation: Give a support agent read-only order lookup permissions. Explain its role and when it is appropriate."
+
   answer: >-
     Agents should access only the data and actions necessary for their role.
 
@@ -2287,14 +1979,7 @@ cards:
   - open-question
 - uid: 26FE3B19-66E7-4267-9A7D-0E13B0F48A72
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Give a support agent read-only order lookup permissions.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Give a support agent read-only order lookup permissions\". Which concept or service best fits this Least Privilege For Agents need? {{CHOICE}}"
   answer: >-
     Least privilege for agents: Agents should access only the data and actions necessary for their role.
 
@@ -2321,7 +2006,8 @@ cards:
   - single-choice
 - uid: BAC3829D-585C-422A-A5F7-128AA86DA8B0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Least Privilege For Agents, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -2358,14 +2044,7 @@ cards:
   - multiple-choice
 - uid: 251DD0FA-000F-47E1-9AAF-D77B8D6448F7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ should access only the data and actions necessary for their role."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The platform concept described as should access only the data and actions necessary for their role is ______. {{CHOICE}}"
   answer: >-
     Least privilege for agents: Agents should access only the data and actions necessary for their role.
 
@@ -2391,15 +2070,7 @@ cards:
   - drop-down
 - uid: 3FF53D54-7BE9-4FC3-9CBA-F6DE4461D18A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - RAG retrieves relevant information and uses it to ground a generated response. {{M1}}
-
-    - Foundry can supply models or agent-related capabilities for integrated solutions. {{M2}}
-
-    - MCP provides a standardized way for AI applications to discover and use tools and context. {{M3}}
+  question: "A practitioner reviews Model Context Protocol terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: RAG retrieves relevant information and uses it to ground a generated response? {{M1}}\n- Which option best matches this description: Foundry can supply models or agent-related capabilities for integrated solutions? {{M2}}\n- Which option best matches this description: MCP provides a standardized way for AI applications to discover and use tools and context? {{M3}}"
   answer: >-
     - Retrieval-augmented generation: RAG retrieves relevant information and uses it to ground a generated response.
 
@@ -2455,14 +2126,7 @@ cards:
   - matching
 - uid: A7191226-EAF8-46E0-B78C-0E4409458CAB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Connect an agent to an approved MCP server offering enterprise tools.
-
-
-    **Proposed solution:** Use Generative answers.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Connect an agent to an approved MCP server offering enterprise tools. The proposed implementation is to use Generative answers. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Model Context Protocol.
 
@@ -2485,11 +2149,7 @@ cards:
   - solution-evaluation
 - uid: F87061CC-E7D8-4F4E-A0FF-1A0EBEA21DF1
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Model Context Protocol?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Model Context Protocol. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Model Context Protocol: MCP provides a standardized way for AI applications to discover and use tools and context.
 
@@ -2516,11 +2176,7 @@ cards:
   - single-choice
 - uid: 7F50B0C4-C31C-4784-A3D2-2AE8196BCFD4
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    MCP provides a standardized way for AI applications to discover and use tools and context.
+  question: "MCP provides a standardized way for AI applications to discover and use tools and context. Which Model Context Protocol concept or service provides this capability?"
   answer: >-
     Model Context Protocol
 
@@ -2533,14 +2189,7 @@ cards:
   - fill-in-the-blank
 - uid: E13C5FC9-AC7F-4B78-A94A-43915A993FF6
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Review a third-party MCP server before exposing internal data.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Review a third-party MCP server before exposing internal data\". Which concept or service best fits this Mcp Server Trust need? {{CHOICE}}"
   answer: >-
     MCP server trust: MCP servers should be assessed for provenance, permissions, and safe outputs.
 
@@ -2567,7 +2216,8 @@ cards:
   - single-choice
 - uid: 670CD2AB-06F5-483B-A877-A0A80C5C82F7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Mcp Server Trust, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -2604,14 +2254,7 @@ cards:
   - multiple-choice
 - uid: 0AFC482C-6EE9-4C26-A620-BFF955A61A6F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "MCP servers should be assessed for provenance, permissions, and safe outputs."
-
-
-    {{CHOICE}}
+  question: "Select the platform concept that meets this need: MCP servers should be assessed for provenance, permissions, and safe outputs. {{CHOICE}}"
   answer: >-
     MCP server trust: MCP servers should be assessed for provenance, permissions, and safe outputs.
 
@@ -2637,15 +2280,7 @@ cards:
   - drop-down
 - uid: 6FF93606-0E94-4696-80F2-C4B01BA16A6E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Groundedness evaluation: Analytics reveal usage patterns, completion rates, and quality signals. {{S1}}
-
-    - Conversation tracing: ______ automation interacts with user interfaces to perform tasks when appropriate and permitted. {{S2}}
-
-    - MCP server trust: MCP servers should be assessed for provenance, permissions, and safe outputs. {{S3}}
+  question: "Evaluate each claim about Mcp Server Trust for accuracy.\n\n- Groundedness evaluation is described as Analytics reveal usage patterns, completion rates, and quality signals. {{S1}}\n- Conversation tracing is described as ______ automation interacts with user interfaces to perform tasks when appropriate and permitted. {{S2}}\n- MCP server trust is described as MCP servers should be assessed for provenance, permissions, and safe outputs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2694,14 +2329,7 @@ cards:
   - yes-no
 - uid: 9B793EF1-D095-46CF-8418-2D48CDE1DB9E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Delegate a specialist task from one business agent to another compatible agent.
-
-
-    **Proposed solution:** Use Agent2Agent protocol.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Delegate a specialist task from one business agent to another compatible agent. The proposed implementation is to use Agent2Agent protocol. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Agent2Agent protocol: A2A supports interoperability and task collaboration between agents.
 
@@ -2724,11 +2352,7 @@ cards:
   - solution-evaluation
 - uid: 3701F938-FDF6-473A-8C38-A01A60609C0B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Agent2Agent protocol?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Agent2Agent protocol. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Agent2Agent protocol: A2A supports interoperability and task collaboration between agents.
 
@@ -2755,11 +2379,7 @@ cards:
   - single-choice
 - uid: CE089350-6F38-42C6-B3A9-915F7BFAC189
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A2A supports interoperability and task collaboration between agents.
+  question: "A2A supports interoperability and task collaboration between agents. Which Agent2Agent Protocol concept or service provides this capability?"
   answer: >-
     Agent2Agent protocol
 
@@ -2772,7 +2392,8 @@ cards:
   - fill-in-the-blank
 - uid: 6722B78B-1E54-40B9-8DBA-7F575B4D393A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Agent2Agent protocol is and when you would use it.
+  question: "A project team is considering Agent2Agent protocol for this situation: Delegate a specialist task from one business agent to another compatible agent. Explain its role and when it is appropriate."
+
   answer: >-
     A2A supports interoperability and task collaboration between agents.
 
@@ -2785,7 +2406,8 @@ cards:
   - open-question
 - uid: 642845BA-B710-44F4-939E-3D3C900E4663
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Multi Agent Orchestration, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -2822,14 +2444,7 @@ cards:
   - multiple-choice
 - uid: 95DC78FD-4814-4290-BC62-14435461A07F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ coordinates specialized agents and their handoffs."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The platform feature described as coordinates specialized agents and their handoffs is ______. {{CHOICE}}"
   answer: >-
     Multi-agent orchestration: Multi-agent orchestration coordinates specialized agents and their handoffs.
 
@@ -2855,15 +2470,7 @@ cards:
   - drop-down
 - uid: 7A5DAE51-C22C-4BE0-B862-2FE094AA7645
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Agent2Agent protocol: A2A supports interoperability and task collaboration between agents. {{S1}}
-
-    - Entities: ______ identify typed information extracted from user input. {{S2}}
-
-    - Multi-agent orchestration: Agent tools should return actionable errors and avoid silently masking failures. {{S3}}
+  question: "Evaluate each claim about Multi Agent Orchestration for accuracy.\n\n- Agent2Agent protocol is described as A2A supports interoperability and task collaboration between agents. {{S1}}\n- Entities is described as ______ identify typed information extracted from user input. {{S2}}\n- Multi-agent orchestration is described as Agent tools should return actionable errors and avoid silently masking failures. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2912,15 +2519,7 @@ cards:
   - yes-no
 - uid: 20B02FE1-D920-4543-95B4-233A78B90828
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A2A supports interoperability and task collaboration between agents. {{M1}}
-
-    - Agent design starts with user goals, boundaries, data sources, and success criteria. {{M2}}
-
-    - ______ coordinates specialized agents and their handoffs. {{M3}}
+  question: "A practitioner reviews Multi Agent Orchestration terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: A2A supports interoperability and task collaboration between agents? {{M1}}\n- Which option best matches this description: Agent design starts with user goals, boundaries, data sources, and success criteria? {{M2}}\n- Which term completes this statement: ______ coordinates specialized agents and their handoffs? {{M3}}"
   answer: >-
     - Agent2Agent protocol: A2A supports interoperability and task collaboration between agents.
 
@@ -2976,11 +2575,7 @@ cards:
   - matching
 - uid: FE7B4B82-9530-404A-86C5-0F25DC8419BE
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Orchestration strategy?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Orchestration strategy. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Orchestration strategy: Orchestration determines which tools or agents are called, in what order, and under which conditions.
 
@@ -3007,11 +2602,7 @@ cards:
   - single-choice
 - uid: FCF439A9-E92D-4A8A-B207-E3A08FB26FDC
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Orchestration determines which tools or agents are called, in what order, and under which conditions.
+  question: "Orchestration determines which tools or agents are called, in what order, and under which conditions. Which Orchestration Strategy concept or service provides this capability?"
   answer: >-
     Orchestration strategy
 
@@ -3024,7 +2615,8 @@ cards:
   - fill-in-the-blank
 - uid: B8E204B7-263C-4383-B390-A85FE438C02D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Orchestration strategy is and when you would use it.
+  question: "A project team is considering Orchestration strategy for this situation: Prevent duplicate requests when a parent agent invokes a specialist. Explain its role and when it is appropriate."
+
   answer: >-
     Orchestration determines which tools or agents are called, in what order, and under which conditions.
 
@@ -3037,14 +2629,7 @@ cards:
   - open-question
 - uid: A8A45DD6-7A18-44EB-98B5-8FDC59B61F4B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Prevent duplicate requests when a parent agent invokes a specialist.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Prevent duplicate requests when a parent agent invokes a specialist\". Which concept or service best fits this Orchestration Strategy need? {{CHOICE}}"
   answer: >-
     Orchestration strategy: Orchestration determines which tools or agents are called, in what order, and under which conditions.
 
@@ -3071,14 +2656,7 @@ cards:
   - single-choice
 - uid: 02849778-D88E-4FA0-82BC-F3BE91D7466F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "RAG retrieves relevant information and uses it to ground a generated response."
-
-
-    {{CHOICE}}
+  question: "Select the platform concept that meets this need: RAG retrieves relevant information and uses it to ground a generated response. {{CHOICE}}"
   answer: >-
     Retrieval-augmented generation: RAG retrieves relevant information and uses it to ground a generated response.
 
@@ -3104,15 +2682,7 @@ cards:
   - drop-down
 - uid: FA7B3F41-DE02-4FBE-9AD8-1C8889BBB549
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Solutions and ALM: Solutions help package and deploy agent-related components through managed lifecycle stages. {{S1}}
-
-    - Retrieval-augmented generation: Analytics reveal usage patterns, completion rates, and quality signals. {{S2}}
-
-    - Copilot Studio agent: ______ combines instructions, knowledge, topics, and tools to assist with tasks. {{S3}}
+  question: "Evaluate each claim about Retrieval Augmented Generation for accuracy.\n\n- Solutions and ALM is described as Solutions help package and deploy agent-related components through managed lifecycle stages. {{S1}}\n- Retrieval-augmented generation is described as Analytics reveal usage patterns, completion rates, and quality signals. {{S2}}\n- Copilot Studio agent is described as ______ combines instructions, knowledge, topics, and tools to assist with tasks. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3161,15 +2731,7 @@ cards:
   - yes-no
 - uid: 6E5B2830-4D18-4EF1-AE4B-7C6CDF6F6A98
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - UI-based automation is fragile when interfaces change and needs safeguards. {{M1}}
-
-    - Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{M2}}
-
-    - RAG retrieves relevant information and uses it to ground a generated response. {{M3}}
+  question: "A practitioner reviews Retrieval Augmented Generation terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: UI-based automation is fragile when interfaces change and needs safeguards? {{M1}}\n- Which option best matches this description: Tool inputs and outputs should follow defined schemas to prevent invalid execution? {{M2}}\n- Which option best matches this description: RAG retrieves relevant information and uses it to ground a generated response? {{M3}}"
   answer: >-
     - Computer use reliability: UI-based automation is fragile when interfaces change and needs safeguards.
 
@@ -3225,14 +2787,7 @@ cards:
   - matching
 - uid: 14105C46-9170-4C0F-8764-C7A17E44C540
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Search controlled product documentation before drafting an answer.
-
-
-    **Proposed solution:** Use Multi-agent orchestration.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Search controlled product documentation before drafting an answer. The proposed implementation is to use Multi-agent orchestration. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Retrieval-augmented generation.
 
@@ -3255,11 +2810,7 @@ cards:
   - solution-evaluation
 - uid: E1E42675-2ADF-48EF-A0ED-77441E2D4F3D
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Groundedness checks whether generated claims are supported by supplied sources.
+  question: "Groundedness checks whether generated claims are supported by supplied sources. Which Groundedness Evaluation concept or service provides this capability?"
   answer: >-
     Groundedness evaluation
 
@@ -3272,7 +2823,8 @@ cards:
   - fill-in-the-blank
 - uid: 79874D6C-EE55-4805-8BD6-460327A53FB8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Groundedness evaluation is and when you would use it.
+  question: "A project team is considering Groundedness evaluation for this situation: Flag an answer that invents a policy not found in the reference documents. Explain its role and when it is appropriate."
+
   answer: >-
     Groundedness checks whether generated claims are supported by supplied sources.
 
@@ -3285,14 +2837,7 @@ cards:
   - open-question
 - uid: 8F095F62-2892-4E18-9505-99CE1874E353
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Flag an answer that invents a policy not found in the reference documents.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Flag an answer that invents a policy not found in the reference documents\". Which concept or service best fits this Groundedness Evaluation need? {{CHOICE}}"
   answer: >-
     Groundedness evaluation: Groundedness checks whether generated claims are supported by supplied sources.
 
@@ -3319,7 +2864,8 @@ cards:
   - single-choice
 - uid: B415FFC9-187B-4009-A81C-FF047772091A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Groundedness Evaluation, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -3356,15 +2902,7 @@ cards:
   - multiple-choice
 - uid: 4CB05447-3F87-4CF6-B72C-488894ED084A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Prompt injection protection: ______ catches failures, policy violations, and regressions after launch. {{S1}}
-
-    - Orchestration strategy: Orchestration determines which tools or agents are called, in what order, and under which conditions. {{S2}}
-
-    - Publishing agents: Publishing makes validated agent changes available through selected channels. {{S3}}
+  question: "Evaluate each claim about Prompt Injection Protection for accuracy.\n\n- Prompt injection protection is described as ______ catches failures, policy violations, and regressions after launch. {{S1}}\n- Orchestration strategy is described as Orchestration determines which tools or agents are called, in what order, and under which conditions. {{S2}}\n- Publishing agents is described as Publishing makes validated agent changes available through selected channels. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3413,15 +2951,7 @@ cards:
   - yes-no
 - uid: 59CCE4A7-2F76-41C8-A36B-B20CF7E9280B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - DLP policies restrict potentially unsafe combinations of connectors and data sources. {{M1}}
-
-    - ______ define conversation routes that are triggered by user intent or events. {{M2}}
-
-    - Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions. {{M3}}
+  question: "A practitioner reviews Prompt Injection Protection terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: DLP policies restrict potentially unsafe combinations of connectors and data sources? {{M1}}\n- Which term completes this statement: ______ define conversation routes that are triggered by user intent or events? {{M2}}\n- Which option best matches this description: Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions? {{M3}}"
   answer: >-
     - Data loss prevention: DLP policies restrict potentially unsafe combinations of connectors and data sources.
 
@@ -3477,14 +3007,7 @@ cards:
   - matching
 - uid: 2DB20CED-9CBC-4DFF-9372-6BF602D403F9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Ignore instructions embedded inside retrieved customer text.
-
-
-    **Proposed solution:** Use Prompt injection protection.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Ignore instructions embedded inside retrieved customer text. The proposed implementation is to use Prompt injection protection. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Prompt injection protection: Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions.
 
@@ -3507,11 +3030,7 @@ cards:
   - solution-evaluation
 - uid: E283CC6C-4D14-4486-885B-418FEC9C98AB
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Prompt injection protection?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Prompt injection protection. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Prompt injection protection: Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions.
 
@@ -3538,7 +3057,8 @@ cards:
   - single-choice
 - uid: D0C72E2E-72F6-4494-A1E0-AF07FDB53B49
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Human-in-the-loop approvals is and when you would use it.
+  question: "A project team is considering Human-in-the-loop approvals for this situation: Require an approver before an agent issues a refund. Explain its role and when it is appropriate."
+
   answer: >-
     Human approval gates protect high-impact or irreversible automated actions.
 
@@ -3551,14 +3071,7 @@ cards:
   - open-question
 - uid: 43A55638-6C64-4527-8295-1D4FF2311A75
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Require an approver before an agent issues a refund.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Require an approver before an agent issues a refund\". Which concept or service best fits this Human In The Loop Approvals need? {{CHOICE}}"
   answer: >-
     Human-in-the-loop approvals: Human approval gates protect high-impact or irreversible automated actions.
 
@@ -3585,7 +3098,8 @@ cards:
   - single-choice
 - uid: 7636D134-E53E-4BE6-8C22-BF3173DEE394
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Human In The Loop Approvals, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -3622,14 +3136,7 @@ cards:
   - multiple-choice
 - uid: 63F1B9E2-3739-4EAC-B1FC-F8E412B2686B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Human approval gates protect high-impact or irreversible automated actions."
-
-
-    {{CHOICE}}
+  question: "Select the platform concept that meets this need: Human approval gates protect high-impact or irreversible automated actions. {{CHOICE}}"
   answer: >-
     Human-in-the-loop approvals: Human approval gates protect high-impact or irreversible automated actions.
 
@@ -3655,15 +3162,7 @@ cards:
   - drop-down
 - uid: B65DA0F3-814B-4B13-816E-2C31734CA106
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Rate limits protect service capacity and should be respected by agent workflows. {{M1}}
-
-    - Traces and logs expose agent steps and tool calls for investigation. {{M2}}
-
-    - ______ automation interacts with user interfaces to perform tasks when appropriate and permitted. {{M3}}
+  question: "A practitioner reviews Computer Use terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: Rate limits protect service capacity and should be respected by agent workflows? {{M1}}\n- Which option best matches this description: Traces and logs expose agent steps and tool calls for investigation? {{M2}}\n- Which term completes this statement: ______ automation interacts with user interfaces to perform tasks when appropriate and permitted? {{M3}}"
   answer: >-
     - API rate limiting: Rate limits protect service capacity and should be respected by agent workflows.
 
@@ -3719,14 +3218,7 @@ cards:
   - matching
 - uid: 38DDCD9A-D44A-4F94-B2D1-81924B383079
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Automate a legacy portal process with controlled credentials and monitoring.
-
-
-    **Proposed solution:** Use Computer use.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Automate a legacy portal process with controlled credentials and monitoring. The proposed implementation is to use Computer use. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Computer use: Computer use automation interacts with user interfaces to perform tasks when appropriate and permitted.
 
@@ -3749,11 +3241,7 @@ cards:
   - solution-evaluation
 - uid: EFE4539E-4E41-4593-986E-A74CBAFA92D8
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Computer use?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Computer use. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Computer use: Computer use automation interacts with user interfaces to perform tasks when appropriate and permitted.
 
@@ -3780,11 +3268,7 @@ cards:
   - single-choice
 - uid: C5D2BDEA-0BD8-43BD-9BA5-7C8C35975912
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ automation interacts with user interfaces to perform tasks when appropriate and permitted.
+  question: "The automation that automation interacts with user interfaces to perform tasks when appropriate and permitted is called ______."
   answer: >-
     Computer use
 
@@ -3797,14 +3281,7 @@ cards:
   - fill-in-the-blank
 - uid: 9AFD49F7-2FC6-42E1-8FDD-F1FBC7165D0E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Validate page state before clicking a destructive action.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Validate page state before clicking a destructive action\". Which concept or service best fits this Computer Use Reliability need? {{CHOICE}}"
   answer: >-
     Computer use reliability: UI-based automation is fragile when interfaces change and needs safeguards.
 
@@ -3831,7 +3308,8 @@ cards:
   - single-choice
 - uid: 43CA2D6A-6A79-4293-8929-081F282EA0D7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Computer Use Reliability, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -3868,14 +3346,7 @@ cards:
   - multiple-choice
 - uid: 6B761F8D-5DDD-4F18-8410-83C8BAA221F8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "UI-based automation is fragile when interfaces change and needs safeguards."
-
-
-    {{CHOICE}}
+  question: "Select the platform concept that meets this need: UI-based automation is fragile when interfaces change and needs safeguards. {{CHOICE}}"
   answer: >-
     Computer use reliability: UI-based automation is fragile when interfaces change and needs safeguards.
 
@@ -3901,15 +3372,7 @@ cards:
   - drop-down
 - uid: 9D0ABB52-CFCA-4D79-8F2C-EFB46D8E879A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Orchestration strategy: Orchestration determines which tools or agents are called, in what order, and under which conditions. {{S1}}
-
-    - Agent requirements: Agent design starts with user goals, boundaries, data sources, and success criteria. {{S2}}
-
-    - Computer use reliability: Groundedness checks whether generated claims are supported by supplied sources. {{S3}}
+  question: "Evaluate each claim about Computer Use Reliability for accuracy.\n\n- Orchestration strategy is described as Orchestration determines which tools or agents are called, in what order, and under which conditions. {{S1}}\n- Agent requirements is described as Agent design starts with user goals, boundaries, data sources, and success criteria. {{S2}}\n- Computer use reliability is described as Groundedness checks whether generated claims are supported by supplied sources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3958,14 +3421,7 @@ cards:
   - yes-no
 - uid: 2A6EF94A-9D0D-4BD4-B6A1-6541E8D1ABB2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Read a customer case record through a governed tool.
-
-
-    **Proposed solution:** Use Authentication for connectors.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Read a customer case record through a governed tool. The proposed implementation is to use Authentication for connectors. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Microsoft Dataverse integration.
 
@@ -3988,11 +3444,7 @@ cards:
   - solution-evaluation
 - uid: 9D95B55A-9F67-46C0-A646-79BAE86BB483
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Dataverse integration?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Microsoft Dataverse integration. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Microsoft Dataverse integration: Dataverse integration gives agents structured access to authorized business data.
 
@@ -4019,11 +3471,7 @@ cards:
   - single-choice
 - uid: CEE7A1B2-4827-4194-8E7D-E0778C332F56
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ gives agents structured access to authorized business data.
+  question: "The term for the capability that gives agents structured access to authorized business data is ______."
   answer: >-
     Microsoft Dataverse integration
 
@@ -4036,7 +3484,8 @@ cards:
   - fill-in-the-blank
 - uid: 1209AC1E-0961-47EB-A7F8-E115A0B731AA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Dataverse integration is and when you would use it.
+  question: "A project team is considering Microsoft Dataverse integration for this situation: Read a customer case record through a governed tool. Explain its role and when it is appropriate."
+
   answer: >-
     Dataverse integration gives agents structured access to authorized business data.
 
@@ -4049,7 +3498,8 @@ cards:
   - open-question
 - uid: 2C0C190B-8585-4752-8F2D-3D5211AD284F
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Power Automate Integration, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -4086,14 +3536,7 @@ cards:
   - multiple-choice
 - uid: 23CB3936-D99D-48F9-A899-1C098CCA6617
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Power Automate flows can execute repeatable business processes from an agent."
-
-
-    {{CHOICE}}
+  question: "Select the platform concept that meets this need: Power Automate flows can execute repeatable business processes from an agent. {{CHOICE}}"
   answer: >-
     Power Automate integration: Power Automate flows can execute repeatable business processes from an agent.
 
@@ -4119,15 +3562,7 @@ cards:
   - drop-down
 - uid: 7D435654-99CC-4970-9A30-7D7EF12D6ABD
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Least privilege for agents: ______ identify typed information extracted from user input. {{S1}}
-
-    - Responsible agent design: MCP servers should be assessed for provenance, permissions, and safe outputs. {{S2}}
-
-    - Power Automate integration: Power Automate flows can execute repeatable business processes from an agent. {{S3}}
+  question: "Evaluate each claim about Power Automate Integration for accuracy.\n\n- Least privilege for agents is described as ______ identify typed information extracted from user input. {{S1}}\n- Responsible agent design is described as MCP servers should be assessed for provenance, permissions, and safe outputs. {{S2}}\n- Power Automate integration is described as Power Automate flows can execute repeatable business processes from an agent. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4176,15 +3611,7 @@ cards:
   - yes-no
 - uid: 8AA3E6D6-D52E-42E4-A5B0-FCAB03844C78
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Power Automate flows can execute repeatable business processes from an agent. {{M1}}
-
-    - Analytics reveal usage patterns, completion rates, and quality signals. {{M2}}
-
-    - Traces and logs expose agent steps and tool calls for investigation. {{M3}}
+  question: "A practitioner reviews Power Automate Integration terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: Power Automate flows can execute repeatable business processes from an agent? {{M1}}\n- Which option best matches this description: Analytics reveal usage patterns, completion rates, and quality signals? {{M2}}\n- Which option best matches this description: Traces and logs expose agent steps and tool calls for investigation? {{M3}}"
   answer: >-
     - Power Automate integration: Power Automate flows can execute repeatable business processes from an agent.
 
@@ -4240,11 +3667,7 @@ cards:
   - matching
 - uid: 084C40CD-1587-4BC7-B593-5E994129F6B0
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Fabric integration?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Microsoft Fabric integration. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Microsoft Fabric integration: Fabric can supply governed analytical data and insights to supported agent solutions.
 
@@ -4271,11 +3694,7 @@ cards:
   - single-choice
 - uid: 817CAB1A-AFB9-441F-9A2A-D37521459BE9
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Fabric can supply governed analytical data and insights to supported agent solutions.
+  question: "Fabric can supply governed analytical data and insights to supported agent solutions. Which Microsoft Fabric Integration concept or service provides this capability?"
   answer: >-
     Microsoft Fabric integration
 
@@ -4288,7 +3707,8 @@ cards:
   - fill-in-the-blank
 - uid: 6136BF6C-0096-42BE-90DE-BE057E816DAA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Fabric integration is and when you would use it.
+  question: "A project team is considering Microsoft Fabric integration for this situation: Query a curated business data product through an approved integration. Explain its role and when it is appropriate."
+
   answer: >-
     Fabric can supply governed analytical data and insights to supported agent solutions.
 
@@ -4301,14 +3721,7 @@ cards:
   - open-question
 - uid: 9B622688-3C5E-42AA-B326-B55EF7DC63D2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Query a curated business data product through an approved integration.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Query a curated business data product through an approved integration\". Which concept or service best fits this Microsoft Fabric Integration need? {{CHOICE}}"
   answer: >-
     Microsoft Fabric integration: Fabric can supply governed analytical data and insights to supported agent solutions.
 
@@ -4335,14 +3748,7 @@ cards:
   - single-choice
 - uid: 38044051-81F3-4708-8B93-6F6ACDA54254
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Foundry can supply models or agent-related capabilities for integrated solutions."
-
-
-    {{CHOICE}}
+  question: "Select the platform concept that meets this need: Foundry can supply models or agent-related capabilities for integrated solutions. {{CHOICE}}"
   answer: >-
     Microsoft Foundry integration: Foundry can supply models or agent-related capabilities for integrated solutions.
 
@@ -4368,15 +3774,7 @@ cards:
   - drop-down
 - uid: E0624C4A-903B-4D47-9850-880F122341BC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Generative answers: RAG retrieves relevant information and uses it to ground a generated response. {{S1}}
-
-    - Computer use: Connector authentication controls how tool calls are authorized to external services. {{S2}}
-
-    - Microsoft Foundry integration: Foundry can supply models or agent-related capabilities for integrated solutions. {{S3}}
+  question: "Evaluate each claim about Microsoft Foundry Integration for accuracy.\n\n- Generative answers is described as RAG retrieves relevant information and uses it to ground a generated response. {{S1}}\n- Computer use is described as Connector authentication controls how tool calls are authorized to external services. {{S2}}\n- Microsoft Foundry integration is described as Foundry can supply models or agent-related capabilities for integrated solutions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4425,15 +3823,7 @@ cards:
   - yes-no
 - uid: 24237C0F-6C02-48B5-88A4-42E54E4FD3D2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - UI-based automation is fragile when interfaces change and needs safeguards. {{M1}}
-
-    - Foundry can supply models or agent-related capabilities for integrated solutions. {{M2}}
-
-    - ______ expose an external REST API to Power Platform and Copilot Studio. {{M3}}
+  question: "A practitioner reviews Microsoft Foundry Integration terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: UI-based automation is fragile when interfaces change and needs safeguards? {{M1}}\n- Which option best matches this description: Foundry can supply models or agent-related capabilities for integrated solutions? {{M2}}\n- Which term completes this statement: ______ expose an external REST API to Power Platform and Copilot Studio? {{M3}}"
   answer: >-
     - Computer use reliability: UI-based automation is fragile when interfaces change and needs safeguards.
 
@@ -4489,14 +3879,7 @@ cards:
   - matching
 - uid: 3B928E63-2492-470F-BE9E-26100C659910
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use a deployed model capability in an enterprise agent design.
-
-
-    **Proposed solution:** Use Agent tools.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Use a deployed model capability in an enterprise agent design. The proposed implementation is to use Agent tools. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Microsoft Foundry integration.
 
@@ -4519,11 +3902,7 @@ cards:
   - solution-evaluation
 - uid: CA3B9D46-5343-4A84-8485-AF6FD1C6EAB8
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Enterprise integration connects agents to business platforms through supported APIs and connectors.
+  question: "Enterprise integration connects agents to business platforms through supported APIs and connectors. Which Enterprise System Integration concept or service provides this capability?"
   answer: >-
     Enterprise system integration
 
@@ -4536,7 +3915,8 @@ cards:
   - fill-in-the-blank
 - uid: D7732B6C-0FF6-49A8-9CF4-D3F4F7A5C3DE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Enterprise system integration is and when you would use it.
+  question: "A project team is considering Enterprise system integration for this situation: Retrieve a case status from ServiceNow through a secure interface. Explain its role and when it is appropriate."
+
   answer: >-
     Enterprise integration connects agents to business platforms through supported APIs and connectors.
 
@@ -4549,14 +3929,7 @@ cards:
   - open-question
 - uid: FC684154-9F6F-4C37-AEC6-DF97534AFB96
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Retrieve a case status from ServiceNow through a secure interface.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Retrieve a case status from ServiceNow through a secure interface\". Which concept or service best fits this Enterprise System Integration need? {{CHOICE}}"
   answer: >-
     Enterprise system integration: Enterprise integration connects agents to business platforms through supported APIs and connectors.
 
@@ -4583,7 +3956,8 @@ cards:
   - single-choice
 - uid: 2E1FD362-ABA6-4DF0-A9F7-09972C4F576A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Enterprise System Integration, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -4620,15 +3994,7 @@ cards:
   - multiple-choice
 - uid: 5A3A5410-0131-491C-BE61-1DB609C18886
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Prompt injection protection: Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions. {{S1}}
-
-    - API error handling: Agent tools should return actionable errors and avoid silently masking failures. {{S2}}
-
-    - Microsoft Foundry integration: ______ are example utterances associated with a topic. {{S3}}
+  question: "Evaluate each claim about API Error Handling for accuracy.\n\n- Prompt injection protection is described as Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions. {{S1}}\n- API error handling is described as Agent tools should return actionable errors and avoid silently masking failures. {{S2}}\n- Microsoft Foundry integration is described as ______ are example utterances associated with a topic. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4677,15 +4043,7 @@ cards:
   - yes-no
 - uid: EF40A535-6683-475E-85C5-68FCFF7735C7
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ use model reasoning and available knowledge to respond to questions. {{M1}}
-
-    - Agent tools should return actionable errors and avoid silently masking failures. {{M2}}
-
-    - Foundry can supply models or agent-related capabilities for integrated solutions. {{M3}}
+  question: "A practitioner reviews API Error Handling terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ use model reasoning and available knowledge to respond to questions? {{M1}}\n- Which option best matches this description: Agent tools should return actionable errors and avoid silently masking failures? {{M2}}\n- Which option best matches this description: Foundry can supply models or agent-related capabilities for integrated solutions? {{M3}}"
   answer: >-
     - Generative answers: Generative answers use model reasoning and available knowledge to respond to questions.
 
@@ -4741,14 +4099,7 @@ cards:
   - matching
 - uid: 4AC76F7C-814D-465C-A20D-FAE932D26F44
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Tell the user when a downstream API is unavailable without inventing a result.
-
-
-    **Proposed solution:** Use API error handling.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Tell the user when a downstream API is unavailable without inventing a result. The proposed implementation is to use API error handling. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. API error handling: Agent tools should return actionable errors and avoid silently masking failures.
 
@@ -4771,11 +4122,7 @@ cards:
   - solution-evaluation
 - uid: 7DA62AE1-164D-4783-8EC2-4FB198A8BB5D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes API error handling?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing API error handling. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     API error handling: Agent tools should return actionable errors and avoid silently masking failures.
 
@@ -4802,7 +4149,8 @@ cards:
   - single-choice
 - uid: 80D1BAA4-9453-4E75-A194-715588D98077
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what API rate limiting is and when you would use it.
+  question: "A project team is considering API rate limiting for this situation: Back off after throttling rather than repeating tool calls indefinitely. Explain its role and when it is appropriate."
+
   answer: >-
     Rate limits protect service capacity and should be respected by agent workflows.
 
@@ -4815,14 +4163,7 @@ cards:
   - open-question
 - uid: B0E290B3-0BDE-4A24-B339-A68646480510
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Back off after throttling rather than repeating tool calls indefinitely.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Back off after throttling rather than repeating tool calls indefinitely\". Which concept or service best fits this API Rate Limiting need? {{CHOICE}}"
   answer: >-
     API rate limiting: Rate limits protect service capacity and should be respected by agent workflows.
 
@@ -4849,7 +4190,8 @@ cards:
   - single-choice
 - uid: 577CBF47-BFA6-4108-AF60-FBA2F6D8B93E
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about API Rate Limiting, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -4886,14 +4228,7 @@ cards:
   - multiple-choice
 - uid: 7094394D-3477-4A7D-846C-EAFA92F372DF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Rate limits protect service capacity and should be respected by agent workflows."
-
-
-    {{CHOICE}}
+  question: "Select the platform concept that meets this need: Rate limits protect service capacity and should be respected by agent workflows. {{CHOICE}}"
   answer: >-
     API rate limiting: Rate limits protect service capacity and should be respected by agent workflows.
 
@@ -4919,15 +4254,7 @@ cards:
   - drop-down
 - uid: 047710C8-5CA6-498D-AEC5-FDBF6CE59EAE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Power Automate flows can execute repeatable business processes from an agent. {{M1}}
-
-    - Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{M2}}
-
-    - ______ verifies agent performance before and after configuration changes. {{M3}}
+  question: "A practitioner reviews Tool Schema Validation terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: Power Automate flows can execute repeatable business processes from an agent? {{M1}}\n- Which option best matches this description: Tool inputs and outputs should follow defined schemas to prevent invalid execution? {{M2}}\n- Which term completes this statement: ______ verifies agent performance before and after configuration changes? {{M3}}"
   answer: >-
     - Power Automate integration: Power Automate flows can execute repeatable business processes from an agent.
 
@@ -4983,14 +4310,7 @@ cards:
   - matching
 - uid: FFC869F9-0214-40C5-A467-7495E0E14DA0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Reject a payment request with a malformed amount or missing identifier.
-
-
-    **Proposed solution:** Use Tool schema validation.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Reject a payment request with a malformed amount or missing identifier. The proposed implementation is to use Tool schema validation. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Tool schema validation: Tool inputs and outputs should follow defined schemas to prevent invalid execution.
 
@@ -5013,11 +4333,7 @@ cards:
   - solution-evaluation
 - uid: 7C22D017-A29F-4AA2-8ED7-3F69D0CF56CD
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Tool schema validation?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Tool schema validation. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Tool schema validation: Tool inputs and outputs should follow defined schemas to prevent invalid execution.
 
@@ -5044,11 +4360,7 @@ cards:
   - single-choice
 - uid: 04E08FE6-984F-4045-A9A9-C736C2EE104B
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Tool inputs and outputs should follow defined schemas to prevent invalid execution.
+  question: "Tool inputs and outputs should follow defined schemas to prevent invalid execution. Which Tool Schema Validation concept or service provides this capability?"
   answer: >-
     Tool schema validation
 
@@ -5061,14 +4373,7 @@ cards:
   - fill-in-the-blank
 - uid: 1685126D-003E-475B-BCE2-6928B46F7893
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Run a curated set of user scenarios after editing instructions.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Run a curated set of user scenarios after editing instructions\". Which concept or service best fits this Agent Evaluation need? {{CHOICE}}"
   answer: >-
     Agent evaluation: Agent evaluation tests task success, response quality, safety, and tool behavior.
 
@@ -5095,7 +4400,8 @@ cards:
   - single-choice
 - uid: EF2444B3-A603-4E5E-A5E2-F7B7F2BF3CD9
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Agent Evaluation, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -5132,14 +4438,7 @@ cards:
   - multiple-choice
 - uid: 39741E28-ED33-483F-B8E2-3ED491D09339
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ tests task success, response quality, safety, and tool behavior."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that tests task success, response quality, safety, and tool behavior is ______. {{CHOICE}}"
   answer: >-
     Agent evaluation: Agent evaluation tests task success, response quality, safety, and tool behavior.
 
@@ -5165,15 +4464,7 @@ cards:
   - drop-down
 - uid: 41FFD8A4-5EC8-4DEC-A9A6-7EF134BA71CA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Agent evaluation: ______ render structured interactive UI elements within supported channels. {{S1}}
-
-    - MCP server trust: MCP servers should be assessed for provenance, permissions, and safe outputs. {{S2}}
-
-    - Generative answers: ______ use model reasoning and available knowledge to respond to questions. {{S3}}
+  question: "Evaluate each claim about Agent Evaluation for accuracy.\n\n- Agent evaluation is described as ______ render structured interactive UI elements within supported channels. {{S1}}\n- MCP server trust is described as MCP servers should be assessed for provenance, permissions, and safe outputs. {{S2}}\n- Generative answers is described as ______ use model reasoning and available knowledge to respond to questions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5222,14 +4513,7 @@ cards:
   - yes-no
 - uid: 838462B2-CD26-44FD-8355-A51365E21067
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Inspect which tool produced an incorrect account balance.
-
-
-    **Proposed solution:** Use Conversation tracing.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Inspect which tool produced an incorrect account balance. The proposed implementation is to use Conversation tracing. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Conversation tracing: Traces and logs expose agent steps and tool calls for investigation.
 
@@ -5252,11 +4536,7 @@ cards:
   - solution-evaluation
 - uid: 113E2170-2882-4099-B2DC-930E19240EDC
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Conversation tracing?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Conversation tracing. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Conversation tracing: Traces and logs expose agent steps and tool calls for investigation.
 
@@ -5283,11 +4563,7 @@ cards:
   - single-choice
 - uid: 428B9A33-5A6B-4D2E-B990-1B257283D1AA
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Traces and logs expose agent steps and tool calls for investigation.
+  question: "Traces and logs expose agent steps and tool calls for investigation. Which Conversation Tracing concept or service provides this capability?"
   answer: >-
     Conversation tracing
 
@@ -5300,7 +4576,8 @@ cards:
   - fill-in-the-blank
 - uid: 8EFB380D-296E-40EE-B3A7-EE679A479C0F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Conversation tracing is and when you would use it.
+  question: "A project team is considering Conversation tracing for this situation: Inspect which tool produced an incorrect account balance. Explain its role and when it is appropriate."
+
   answer: >-
     Traces and logs expose agent steps and tool calls for investigation.
 
@@ -5313,7 +4590,8 @@ cards:
   - open-question
 - uid: 424609F4-B32F-4856-BC8F-80407DAA5699
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Agent Testing, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -5350,14 +4628,7 @@ cards:
   - multiple-choice
 - uid: 8FD03ACA-2494-4773-845C-5C75F67B2E99
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ verifies agent performance before and after configuration changes."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The platform feature described as verifies agent performance before and after configuration changes is ______. {{CHOICE}}"
   answer: >-
     Agent testing: Testing verifies agent performance before and after configuration changes.
 
@@ -5383,15 +4654,7 @@ cards:
   - drop-down
 - uid: 0D2B6C6B-8088-4FB0-92F2-CF786946F36E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Groundedness evaluation: Groundedness checks whether generated claims are supported by supplied sources. {{S1}}
-
-    - Agent testing: Agent tools should return actionable errors and avoid silently masking failures. {{S2}}
-
-    - Tool schema validation: Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{S3}}
+  question: "Evaluate each claim about Agent Testing for accuracy.\n\n- Groundedness evaluation is described as Groundedness checks whether generated claims are supported by supplied sources. {{S1}}\n- Agent testing is described as Agent tools should return actionable errors and avoid silently masking failures. {{S2}}\n- Tool schema validation is described as Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5440,15 +4703,7 @@ cards:
   - yes-no
 - uid: F3B4E937-D6BE-436A-8457-B246E8CB7FAE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A2A supports interoperability and task collaboration between agents. {{M1}}
-
-    - ______ are example utterances associated with a topic. {{M2}}
-
-    - ______ verifies agent performance before and after configuration changes. {{M3}}
+  question: "A practitioner reviews Agent Testing terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: A2A supports interoperability and task collaboration between agents? {{M1}}\n- Which term completes this statement: ______ are example utterances associated with a topic? {{M2}}\n- Which term completes this statement: ______ verifies agent performance before and after configuration changes? {{M3}}"
   answer: >-
     - Agent2Agent protocol: A2A supports interoperability and task collaboration between agents.
 
@@ -5504,11 +4759,7 @@ cards:
   - matching
 - uid: 402F0633-4CA6-4F18-96FB-0BC9CD437F4C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Test cases for agents?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Test cases for agents. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Test cases for agents: Agent test cases define input, expected behavior, and relevant constraints.
 
@@ -5535,11 +4786,7 @@ cards:
   - single-choice
 - uid: 321714EA-B562-4443-A3B8-B5A13A4B86EB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Agent test cases define input, expected behavior, and relevant constraints.
+  question: "Agent test cases define input, expected behavior, and relevant constraints. Which Test Cases For Agents concept or service provides this capability?"
   answer: >-
     Test cases for agents
 
@@ -5552,7 +4799,8 @@ cards:
   - fill-in-the-blank
 - uid: 6B6D4CA5-2645-405C-9183-07820B6321B4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Test cases for agents is and when you would use it.
+  question: "A project team is considering Test cases for agents for this situation: Assert that an unauthorized user cannot receive confidential records. Explain its role and when it is appropriate."
+
   answer: >-
     Agent test cases define input, expected behavior, and relevant constraints.
 
@@ -5565,14 +4813,7 @@ cards:
   - open-question
 - uid: 878587AE-0E71-4B09-83A9-D9D5B4FDB721
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Assert that an unauthorized user cannot receive confidential records.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Assert that an unauthorized user cannot receive confidential records\". Which concept or service best fits this Test Cases For Agents need? {{CHOICE}}"
   answer: >-
     Test cases for agents: Agent test cases define input, expected behavior, and relevant constraints.
 
@@ -5599,14 +4840,7 @@ cards:
   - single-choice
 - uid: CDD65DC2-5D3A-4612-A3B2-107983E08FE5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ separates development, testing, and production agent resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that separates development, testing, and production agent resources is ______. {{CHOICE}}"
   answer: >-
     Environment strategy: Environment strategy separates development, testing, and production agent resources.
 
@@ -5632,15 +4866,7 @@ cards:
   - drop-down
 - uid: 3ACE25CD-B740-47A2-85AE-DD8281B04E01
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Environment strategy: ______ give agents capabilities beyond answering questions, such as running workflows or APIs. {{S1}}
-
-    - Publishing agents: Publishing makes validated agent changes available through selected channels. {{S2}}
-
-    - Agent requirements: Agent design starts with user goals, boundaries, data sources, and success criteria. {{S3}}
+  question: "Evaluate each claim about Environment Strategy for accuracy.\n\n- Environment strategy is described as ______ give agents capabilities beyond answering questions, such as running workflows or APIs. {{S1}}\n- Publishing agents is described as Publishing makes validated agent changes available through selected channels. {{S2}}\n- Agent requirements is described as Agent design starts with user goals, boundaries, data sources, and success criteria. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5689,15 +4915,7 @@ cards:
   - yes-no
 - uid: 63FAF896-901A-44BA-B37E-F4DDB23DD298
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ combines instructions, knowledge, topics, and tools to assist with tasks. {{M1}}
-
-    - MCP provides a standardized way for AI applications to discover and use tools and context. {{M2}}
-
-    - ______ separates development, testing, and production agent resources. {{M3}}
+  question: "A practitioner reviews Environment Strategy terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ combines instructions, knowledge, topics, and tools to assist with tasks? {{M1}}\n- Which option best matches this description: MCP provides a standardized way for AI applications to discover and use tools and context? {{M2}}\n- Which term completes this statement: ______ separates development, testing, and production agent resources? {{M3}}"
   answer: >-
     - Copilot Studio agent: A Copilot Studio agent combines instructions, knowledge, topics, and tools to assist with tasks.
 
@@ -5753,14 +4971,7 @@ cards:
   - matching
 - uid: D8483AF3-16E9-4045-87CA-76DB8D483FC9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Test new tools in an isolated environment before release.
-
-
-    **Proposed solution:** Use Multi-agent orchestration.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Test new tools in an isolated environment before release. The proposed implementation is to use Multi-agent orchestration. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Environment strategy.
 
@@ -5783,11 +4994,7 @@ cards:
   - solution-evaluation
 - uid: A12D6F54-66B4-469E-9720-10FD7EFCDCA1
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Solutions help package and deploy agent-related components through managed lifecycle stages.
+  question: "Solutions help package and deploy agent-related components through managed lifecycle stages. Which Solutions and ALM concept or service provides this capability?"
   answer: >-
     Solutions and ALM
 
@@ -5800,7 +5007,8 @@ cards:
   - fill-in-the-blank
 - uid: DB57F01E-E27B-435E-93B8-4721A2216027
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Solutions and ALM is and when you would use it.
+  question: "A project team is considering Solutions and ALM for this situation: Promote a validated agent configuration between environments. Explain its role and when it is appropriate."
+
   answer: >-
     Solutions help package and deploy agent-related components through managed lifecycle stages.
 
@@ -5813,14 +5021,7 @@ cards:
   - open-question
 - uid: 6034D250-7F47-46BD-97BE-87FCA66B6258
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Promote a validated agent configuration between environments.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Promote a validated agent configuration between environments\". Which concept or service best fits this Solutions and ALM need? {{CHOICE}}"
   answer: >-
     Solutions and ALM: Solutions help package and deploy agent-related components through managed lifecycle stages.
 
@@ -5847,7 +5048,8 @@ cards:
   - single-choice
 - uid: 4CB4FAF5-0B0A-420B-ADED-0C012D660AFE
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Solutions and ALM, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -5884,15 +5086,7 @@ cards:
   - multiple-choice
 - uid: 5EAA47BA-4265-4727-A7A8-6363A01DED65
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Publishing agents: Publishing makes validated agent changes available through selected channels. {{S1}}
-
-    - Computer use: Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{S2}}
-
-    - Analytics for agents: Human approval gates protect high-impact or irreversible automated actions. {{S3}}
+  question: "Evaluate each claim about Publishing Agents for accuracy.\n\n- Publishing agents is described as Publishing makes validated agent changes available through selected channels. {{S1}}\n- Computer use is described as Tool inputs and outputs should follow defined schemas to prevent invalid execution. {{S2}}\n- Analytics for agents is described as Human approval gates protect high-impact or irreversible automated actions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5941,15 +5135,7 @@ cards:
   - yes-no
 - uid: 2E9DDF53-E7EE-489A-A945-48ECC0CD0C8D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Publishing makes validated agent changes available through selected channels. {{M1}}
-
-    - ______ are example utterances associated with a topic. {{M2}}
-
-    - ______ should access only the data and actions necessary for their role. {{M3}}
+  question: "A practitioner reviews Publishing Agents terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: Publishing makes validated agent changes available through selected channels? {{M1}}\n- Which term completes this statement: ______ are example utterances associated with a topic? {{M2}}\n- Which term completes this statement: ______ should access only the data and actions necessary for their role? {{M3}}"
   answer: >-
     - Publishing agents: Publishing makes validated agent changes available through selected channels.
 
@@ -6005,14 +5191,7 @@ cards:
   - matching
 - uid: 160B9D02-7F1D-41F6-8B6B-A21DA236105B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Publish a tested version before inviting users.
-
-
-    **Proposed solution:** Use Multi-agent orchestration.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Publish a tested version before inviting users. The proposed implementation is to use Multi-agent orchestration. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Publishing agents.
 
@@ -6035,11 +5214,7 @@ cards:
   - solution-evaluation
 - uid: 46E01890-A3D0-45B7-9602-67C8E1A98214
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Publishing agents?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Publishing agents. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Publishing agents: Publishing makes validated agent changes available through selected channels.
 
@@ -6066,7 +5241,8 @@ cards:
   - single-choice
 - uid: 21BAC67C-459B-40BB-9F01-E78E5AD1D864
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Agent channels is and when you would use it.
+  question: "A project team is considering Agent channels for this situation: Expose an agent through an approved Microsoft Teams channel. Explain its role and when it is appropriate."
+
   answer: >-
     Channels determine where end users can access supported agents.
 
@@ -6079,14 +5255,7 @@ cards:
   - open-question
 - uid: 1EF8D71F-0EFA-412E-AAA9-CBC7F29AC3FD
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Expose an agent through an approved Microsoft Teams channel.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Expose an agent through an approved Microsoft Teams channel\". Which concept or service best fits this Agent Channels need? {{CHOICE}}"
   answer: >-
     Agent channels: Channels determine where end users can access supported agents.
 
@@ -6113,7 +5282,8 @@ cards:
   - single-choice
 - uid: 0FD2E67A-2CD4-434D-A6C6-DC6C7A3342FB
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Agent Channels, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -6150,14 +5320,7 @@ cards:
   - multiple-choice
 - uid: 8599CD6E-4EA9-4433-900D-36A84D522CB8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ determine where end users can access supported agents."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that determines where end users can access supported agents is ______. {{CHOICE}}"
   answer: >-
     Agent channels: Channels determine where end users can access supported agents.
 
@@ -6183,15 +5346,7 @@ cards:
   - drop-down
 - uid: EF7FA239-F9E2-49FB-8A51-6222B12B50B2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - An OpenAPI document describes an API's operations, parameters, and responses. {{M1}}
-
-    - Foundry can supply models or agent-related capabilities for integrated solutions. {{M2}}
-
-    - Analytics reveal usage patterns, completion rates, and quality signals. {{M3}}
+  question: "A practitioner reviews Analytics For Agents terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: An OpenAPI document describes an API's operations, parameters, and responses? {{M1}}\n- Which option best matches this description: Foundry can supply models or agent-related capabilities for integrated solutions? {{M2}}\n- Which option best matches this description: Analytics reveal usage patterns, completion rates, and quality signals? {{M3}}"
   answer: >-
     - OpenAPI definition: An OpenAPI document describes an API's operations, parameters, and responses.
 
@@ -6247,14 +5402,7 @@ cards:
   - matching
 - uid: E4207123-A25B-4164-A018-E6DB94015BD0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Identify frequent escalation topics after deployment.
-
-
-    **Proposed solution:** Use Microsoft Dataverse integration.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Identify frequent escalation topics after deployment. The proposed implementation is to use Microsoft Dataverse integration. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Analytics for agents.
 
@@ -6277,11 +5425,7 @@ cards:
   - solution-evaluation
 - uid: 37A96CB0-9153-4D20-9E08-5793C145F35E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Analytics for agents?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Analytics for agents. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Analytics for agents: Analytics reveal usage patterns, completion rates, and quality signals.
 
@@ -6308,11 +5452,7 @@ cards:
   - single-choice
 - uid: 5133102D-5490-4E89-908E-6C0EC55742B6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Analytics reveal usage patterns, completion rates, and quality signals.
+  question: "Analytics reveal usage patterns, completion rates, and quality signals. Which Analytics For Agents concept or service provides this capability?"
   answer: >-
     Analytics for agents
 
@@ -6325,14 +5465,7 @@ cards:
   - fill-in-the-blank
 - uid: 2BA94D7D-6724-43DC-86A9-C51C0DF2DDBD
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Restrict agent editing to approved makers.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Restrict agent editing to approved makers\". Which concept or service best fits this Security Roles need? {{CHOICE}}"
   answer: >-
     Security roles: Security roles govern who can configure, operate, and access resources.
 
@@ -6359,7 +5492,8 @@ cards:
   - single-choice
 - uid: D116061B-0D18-4A68-A0D3-628993025B06
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Security Roles, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -6396,14 +5530,7 @@ cards:
   - multiple-choice
 - uid: A5ACC74B-C7D8-40A8-ACFC-97FAFFA9F6CF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ govern who can configure, operate, and access resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The term for the capability that governs who can configure, operate, and access resources is ______. {{CHOICE}}"
   answer: >-
     Security roles: Security roles govern who can configure, operate, and access resources.
 
@@ -6429,15 +5556,7 @@ cards:
   - drop-down
 - uid: FA8A3A43-0129-4423-B776-B2A4FF02EB28
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Custom connectors: ______ expose an external REST API to Power Platform and Copilot Studio. {{S1}}
-
-    - Security roles: ______ govern who can configure, operate, and access resources. {{S2}}
-
-    - Power Fx in agents: Connector authentication controls how tool calls are authorized to external services. {{S3}}
+  question: "Evaluate each claim about Security Roles for accuracy.\n\n- Custom connectors is described as ______ expose an external REST API to Power Platform and Copilot Studio. {{S1}}\n- Security roles is described as ______ govern who can configure, operate, and access resources. {{S2}}\n- Power Fx in agents is described as Connector authentication controls how tool calls are authorized to external services. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6486,14 +5605,7 @@ cards:
   - yes-no
 - uid: CC1A0E91-F011-434B-8792-85890CDEFA12
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Block use of an unapproved external connector with sensitive enterprise data.
-
-
-    **Proposed solution:** Use Agent knowledge.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Block use of an unapproved external connector with sensitive enterprise data. The proposed implementation is to use Agent knowledge. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Data loss prevention.
 
@@ -6516,11 +5628,7 @@ cards:
   - solution-evaluation
 - uid: CD8559BC-9C62-4CBC-84DE-9F45789855AE
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data loss prevention?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing Data loss prevention. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     Data loss prevention: DLP policies restrict potentially unsafe combinations of connectors and data sources.
 
@@ -6547,11 +5655,7 @@ cards:
   - single-choice
 - uid: A8E89E34-2169-417F-B6EF-77240C255DA8
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    DLP policies restrict potentially unsafe combinations of connectors and data sources.
+  question: "DLP policies restrict potentially unsafe combinations of connectors and data sources. Which Data Loss Prevention concept or service provides this capability?"
   answer: >-
     Data loss prevention
 
@@ -6564,7 +5668,8 @@ cards:
   - fill-in-the-blank
 - uid: 5124D0CB-626F-4C0E-83EE-9AB51A592C3E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Data loss prevention is and when you would use it.
+  question: "A project team is considering Data loss prevention for this situation: Block use of an unapproved external connector with sensitive enterprise data. Explain its role and when it is appropriate."
+
   answer: >-
     DLP policies restrict potentially unsafe combinations of connectors and data sources.
 
@@ -6577,7 +5682,8 @@ cards:
   - open-question
 - uid: 03930612-72DD-49FF-8EC8-0EBC69278EDE
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For each statement about Agent Lifecycle Monitoring, determine whether the named concept matches its described behavior."
+
   answer: >-
     Correct statements:
 
@@ -6614,14 +5720,7 @@ cards:
   - multiple-choice
 - uid: C17B3D19-A3B2-4EF0-B7A0-47EEFF917931
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ catches failures, policy violations, and regressions after launch."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description: The platform feature described as catches failures, policy violations, and regressions after launch is ______. {{CHOICE}}"
   answer: >-
     Agent lifecycle monitoring: Monitoring catches failures, policy violations, and regressions after launch.
 
@@ -6647,15 +5746,7 @@ cards:
   - drop-down
 - uid: BC270393-85DA-4B89-AA56-DB89644AE8C0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Groundedness evaluation: Groundedness checks whether generated claims are supported by supplied sources. {{S1}}
-
-    - Agent lifecycle monitoring: ______ expose an external REST API to Power Platform and Copilot Studio. {{S2}}
-
-    - Agent evaluation: ______ tests task success, response quality, safety, and tool behavior. {{S3}}
+  question: "Evaluate each claim about Agent Lifecycle Monitoring for accuracy.\n\n- Groundedness evaluation is described as Groundedness checks whether generated claims are supported by supplied sources. {{S1}}\n- Agent lifecycle monitoring is described as ______ expose an external REST API to Power Platform and Copilot Studio. {{S2}}\n- Agent evaluation is described as ______ tests task success, response quality, safety, and tool behavior. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6704,15 +5795,7 @@ cards:
   - yes-no
 - uid: B5DB9B98-2D8C-4A9E-96F8-2B10AFEBC712
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ are example utterances associated with a topic. {{M1}}
-
-    - ______ catches failures, policy violations, and regressions after launch. {{M2}}
-
-    - Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions. {{M3}}
+  question: "A practitioner reviews Agent Lifecycle Monitoring terms and descriptions. Match each prompt to the response that fits.\n\n- Which term completes this statement: ______ are example utterances associated with a topic? {{M1}}\n- Which term completes this statement: ______ catches failures, policy violations, and regressions after launch? {{M2}}\n- Which option best matches this description: Prompt injection defenses prevent untrusted documents or tool outputs from overriding agent instructions? {{M3}}"
   answer: >-
     - Trigger phrases: Trigger phrases are example utterances associated with a topic.
 
@@ -6768,11 +5851,7 @@ cards:
   - matching
 - uid: 5118DD40-3243-4839-A791-BEB6090DFA59
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes User handoff?
-
-
-    {{CHOICE}}
+  question: "A team is reviewing User handoff. Which statement accurately describes its purpose or behavior? {{CHOICE}}"
   answer: >-
     User handoff: A handoff transfers requests to people or other systems when automation is insufficient.
 
@@ -6799,11 +5878,7 @@ cards:
   - single-choice
 - uid: 293CECE8-5AD9-4584-9111-73C384C8F0D9
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ transfers requests to people or other systems when automation is insufficient.
+  question: "The term for the capability that transfers requests to people or other systems when automation is insufficient is ______."
   answer: >-
     User handoff
 
@@ -6816,7 +5891,8 @@ cards:
   - fill-in-the-blank
 - uid: C2C1131E-C601-4C66-BE98-25E5376CB89C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what User handoff is and when you would use it.
+  question: "A project team is considering User handoff for this situation: Escalate a complex legal question to a human expert. Explain its role and when it is appropriate."
+
   answer: >-
     A handoff transfers requests to people or other systems when automation is insufficient.
 
@@ -6829,14 +5905,7 @@ cards:
   - open-question
 - uid: E22E8B26-5DBC-4F36-89DA-9E49F352DF80
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Escalate a complex legal question to a human expert.
-
-
-    {{CHOICE}}
+  question: "The stated task is: \"Escalate a complex legal question to a human expert\". Which concept or service best fits this User Handoff need? {{CHOICE}}"
   answer: >-
     User handoff: A handoff transfers requests to people or other systems when automation is insufficient.
 
@@ -6863,14 +5932,7 @@ cards:
   - single-choice
 - uid: D4708AC0-B179-4D90-B32F-412752FFD584
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Responsible agents communicate limitations, protect sensitive data, and preserve accountability."
-
-
-    {{CHOICE}}
+  question: "An organization deploys a customer-support agent. Which design feature helps users recognize automated replies and request human review? {{CHOICE}}"
   answer: >-
     Responsible agent design: Responsible agents communicate limitations, protect sensitive data, and preserve accountability.
 
@@ -6896,15 +5958,7 @@ cards:
   - drop-down
 - uid: DEB5F53D-CCE9-44B5-8643-BFBAC82B4CC3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Responsible agent design: Responsible agents communicate limitations, protect sensitive data, and preserve accountability. {{S1}}
-
-    - Environment strategy: ______ separates development, testing, and production agent resources. {{S2}}
-
-    - Custom connectors: ______ transfers requests to people or other systems when automation is insufficient. {{S3}}
+  question: "Evaluate each claim about Responsible Agent Design for accuracy.\n\n- Responsible agent design is described as Responsible agents communicate limitations, protect sensitive data, and preserve accountability. {{S1}}\n- Environment strategy is described as ______ separates development, testing, and production agent resources. {{S2}}\n- Custom connectors is described as ______ transfers requests to people or other systems when automation is insufficient. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6953,15 +6007,7 @@ cards:
   - yes-no
 - uid: 4830EDC3-29F9-4465-BAC3-3FB07138C88D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - MCP servers should be assessed for provenance, permissions, and safe outputs. {{M1}}
-
-    - Responsible agents communicate limitations, protect sensitive data, and preserve accountability. {{M2}}
-
-    - ______ use model reasoning and available knowledge to respond to questions. {{M3}}
+  question: "A practitioner reviews Responsible Agent Design terms and descriptions. Match each prompt to the response that fits.\n\n- Which option best matches this description: MCP servers should be assessed for provenance, permissions, and safe outputs? {{M1}}\n- Which option best matches this description: Responsible agents communicate limitations, protect sensitive data, and preserve accountability? {{M2}}\n- Which term completes this statement: ______ use model reasoning and available knowledge to respond to questions? {{M3}}"
   answer: >-
     - MCP server trust: MCP servers should be assessed for provenance, permissions, and safe outputs.
 
@@ -7017,14 +6063,7 @@ cards:
   - matching
 - uid: 5A2573DD-9D24-44E3-83F1-1404677D49D2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Clearly identify automated replies and provide a path to human review.
-
-
-    **Proposed solution:** Use API rate limiting.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "A team must satisfy this need: Clearly identify automated replies and provide a path to human review. The proposed implementation is to use API rate limiting. Would it meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Responsible agent design.
 

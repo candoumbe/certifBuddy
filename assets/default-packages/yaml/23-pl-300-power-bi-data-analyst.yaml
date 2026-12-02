@@ -5,14 +5,7 @@ language: en
 cards:
 - uid: A0FB3A2F-B004-4DCE-9A83-6033FC219EDB
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Build a local report before publishing to the service.
-
-
-    {{CHOICE}}
+  question: "Which Power BI capability best fits the task below?\n\nBuild a local report before publishing to the service.\n\n{{CHOICE}}"
   answer: >-
     Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
 
@@ -39,7 +32,7 @@ cards:
   - single-choice
 - uid: 4319F545-97B8-4232-A856-5E7F243DE1A6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Power BI Desktop, Star schema, Drillthrough."
   answer: >-
     Correct statements:
 
@@ -76,14 +69,7 @@ cards:
   - multiple-choice
 - uid: 217ECD5C-206B-4FE2-871B-6BB89AFE700C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ supports data connection, preparation, modeling, and report design."
-
-
-    {{CHOICE}}
+  question: "Select the Power BI capability that matches the statement below.\n\n\"______ supports data connection, preparation, modeling, and report design.\"\n\n{{CHOICE}}"
   answer: >-
     Power BI Desktop: Power BI Desktop supports data connection, preparation, modeling, and report design.
 
@@ -109,15 +95,7 @@ cards:
   - drop-down
 - uid: 94D4F31E-8EEF-467D-BD87-8E963812AECC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Workspaces: ______ provides a complete calendar for consistent time intelligence. {{S1}}
-
-    - Power BI Desktop: ______ supports data connection, preparation, modeling, and report design. {{S2}}
-
-    - Handling nulls: Missing values need deliberate treatment based on business meaning. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Workspaces: ______ provides a complete calendar for consistent time intelligence. {{S1}}\n- Power BI Desktop: ______ supports data connection, preparation, modeling, and report design. {{S2}}\n- Handling nulls: Missing values need deliberate treatment based on business meaning. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -166,14 +144,7 @@ cards:
   - yes-no
 - uid: F5CC676C-1CD7-4A1B-B321-73A1BBCFFDBA
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Share a report through a workspace or app.
-
-
-    **Proposed solution:** Use Analyze in Excel.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Share a report through a workspace or app.\n\n**Suggested solution:** Use Analyze in Excel.\n\nDoes the solution satisfy the stated requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Power BI service.
 
@@ -196,11 +167,7 @@ cards:
   - solution-evaluation
 - uid: DD8D44D6-1850-4D78-97D5-98D588D8F5E0
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Power BI service?
-
-
-    {{CHOICE}}
+  question: "What does Power BI service do in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Power BI service: The Power BI service hosts and distributes published semantic models and reports.
 
@@ -227,11 +194,7 @@ cards:
   - single-choice
 - uid: 46403A7D-165F-4B07-B5D4-3B030D8E8E0C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ hosts and distributes published semantic models and reports.
+  question: "Fill in the missing Power BI term:\n\n______ hosts and distributes published semantic models and reports."
   answer: >-
     Power BI service
 
@@ -244,7 +207,7 @@ cards:
   - fill-in-the-blank
 - uid: 54BEB814-C986-4697-99A0-6EA4271F5111
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Power BI service is and when you would use it.
+  question: "Describe Power BI service and give one situation where it is useful."
   answer: >-
     The Power BI service hosts and distributes published semantic models and reports.
 
@@ -257,7 +220,7 @@ cards:
   - open-question
 - uid: A06BB71B-FCB5-4F99-A78D-87C9090512C6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Bookmarks, Import mode, Measure formatting."
   answer: >-
     Correct statements:
 
@@ -294,14 +257,7 @@ cards:
   - multiple-choice
 - uid: 27E92CE2-13BD-455D-BF7E-EBC53FD5B52D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ stores a copy of source data in the semantic model for fast in-memory queries."
-
-
-    {{CHOICE}}
+  question: "Identify the Power BI concept or service represented by this description.\n\n\"______ stores a copy of source data in the semantic model for fast in-memory queries.\"\n\n{{CHOICE}}"
   answer: >-
     Import mode: Import mode stores a copy of source data in the semantic model for fast in-memory queries.
 
@@ -327,15 +283,7 @@ cards:
   - drop-down
 - uid: 13F23BC3-C372-4576-B6BE-EC09633E1E89
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Data profiling: ______ examines quality, distribution, and values of columns. {{S1}}
-
-    - Row context: ______ refers to the current row during a DAX row-wise evaluation. {{S2}}
-
-    - Import mode: ______ provides a complete calendar for consistent time intelligence. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Data profiling: ______ examines quality, distribution, and values of columns. {{S1}}\n- Row context: ______ refers to the current row during a DAX row-wise evaluation. {{S2}}\n- Import mode: ______ provides a complete calendar for consistent time intelligence. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -384,15 +332,7 @@ cards:
   - yes-no
 - uid: BBF7BF41-3D50-421E-B58A-17F6AD8BE613
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}
-
-    - ______ formulas compare measures across calendar periods. {{M2}}
-
-    - ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}
+  question: "Choose the Power BI concept or service that corresponds to every description.\n\n- Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}\n- ______ formulas compare measures across calendar periods. {{M2}}\n- ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}"
   answer: >-
     - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
 
@@ -448,11 +388,7 @@ cards:
   - matching
 - uid: 677A60C9-6F7C-4BBF-A5F2-E62FD7E7910C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes DirectQuery?
-
-
-    {{CHOICE}}
+  question: "Which description accurately characterizes DirectQuery?\n\n{{CHOICE}}"
   answer: >-
     DirectQuery: DirectQuery issues queries to the underlying data source when users interact with reports.
 
@@ -479,11 +415,7 @@ cards:
   - single-choice
 - uid: 0436B07E-2919-4A97-BECF-8C76B2CB4836
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ issues queries to the underlying data source when users interact with reports.
+  question: "Which Power BI term belongs in the blank below?\n\n______ issues queries to the underlying data source when users interact with reports."
   answer: >-
     DirectQuery
 
@@ -496,7 +428,7 @@ cards:
   - fill-in-the-blank
 - uid: DBC4D0ED-1B03-4605-A16C-39CD8D0819FB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what DirectQuery is and when you would use it.
+  question: "Describe DirectQuery and give one situation where it is useful."
   answer: >-
     DirectQuery issues queries to the underlying data source when users interact with reports.
 
@@ -509,14 +441,7 @@ cards:
   - open-question
 - uid: EC7B687F-011C-4F4D-81AC-B876F9C87B1C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Use DirectQuery when keeping data at the source is required.
-
-
-    {{CHOICE}}
+  question: "For the task described, which Power BI capability should be selected?\n\nUse DirectQuery when keeping data at the source is required.\n\n{{CHOICE}}"
   answer: >-
     DirectQuery: DirectQuery issues queries to the underlying data source when users interact with reports.
 
@@ -543,14 +468,7 @@ cards:
   - single-choice
 - uid: 2154034A-C79D-4E34-9EA1-E2123E8E8619
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ uses an existing semantic model or supported analytical engine."
-
-
-    {{CHOICE}}
+  question: "Which Power BI concept or service is described below?\n\n\"______ uses an existing semantic model or supported analytical engine.\"\n\n{{CHOICE}}"
   answer: >-
     Live connection: A live connection uses an existing semantic model or supported analytical engine.
 
@@ -576,15 +494,7 @@ cards:
   - drop-down
 - uid: A9D564F8-E107-42F9-BB17-40F72F0CFBB7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Visual interactions: ______ iterates a table and adds evaluated expressions across its rows. {{S1}}
-
-    - Dimension table: ______ stores descriptive attributes used to filter and group facts. {{S2}}
-
-    - Live connection: ______ iterates a table and adds evaluated expressions across its rows. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Visual interactions: ______ iterates a table and adds evaluated expressions across its rows. {{S1}}\n- Dimension table: ______ stores descriptive attributes used to filter and group facts. {{S2}}\n- Live connection: ______ iterates a table and adds evaluated expressions across its rows. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -633,15 +543,7 @@ cards:
   - yes-no
 - uid: 84349891-F45B-47C8-9381-A52C1E942F57
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ uses an existing semantic model or supported analytical engine. {{M1}}
-
-    - ______ enable interactive filtering directly on report pages. {{M2}}
-
-    - ______ processes only selected partitions rather than all historical data. {{M3}}
+  question: "Pair each description with the appropriate Power BI concept or service.\n\n- ______ uses an existing semantic model or supported analytical engine. {{M1}}\n- ______ enable interactive filtering directly on report pages. {{M2}}\n- ______ processes only selected partitions rather than all historical data. {{M3}}"
   answer: >-
     - Live connection: A live connection uses an existing semantic model or supported analytical engine.
 
@@ -697,14 +599,7 @@ cards:
   - matching
 - uid: EFB68525-B6BF-4479-9CE7-C44A3EE2DA36
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Build a new report over an established organizational model.
-
-
-    **Proposed solution:** Use Live connection.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Build a new report over an established organizational model.\n\n**Proposed response:** Use Live connection.\n\nDoes this response fulfill the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Live connection: A live connection uses an existing semantic model or supported analytical engine.
 
@@ -727,11 +622,7 @@ cards:
   - solution-evaluation
 - uid: 62C5BA74-2FE4-4592-8D31-85314106F79D
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ transforms and cleans data before it is loaded into the model.
+  question: "Supply the Power BI term that completes this statement:\n\n______ transforms and cleans data before it is loaded into the model."
   answer: >-
     Power Query
 
@@ -744,7 +635,7 @@ cards:
   - fill-in-the-blank
 - uid: 421F2637-2B40-4AB7-A41A-72AD29629F5D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Power Query is and when you would use it.
+  question: "Describe Power Query and give one situation where it is useful."
   answer: >-
     Power Query transforms and cleans data before it is loaded into the model.
 
@@ -757,14 +648,7 @@ cards:
   - open-question
 - uid: BF89EC2C-8AD8-4F48-A7CD-AECF68A94D9A
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Remove invalid rows and standardize column values.
-
-
-    {{CHOICE}}
+  question: "Which Power BI option most directly addresses the following need?\n\nRemove invalid rows and standardize column values.\n\n{{CHOICE}}"
   answer: >-
     Power Query: Power Query transforms and cleans data before it is loaded into the model.
 
@@ -791,7 +675,7 @@ cards:
   - single-choice
 - uid: 4CD8CB75-20AD-4279-A711-E10D37DB1B7C
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Power Query, Lineage view, Handling nulls."
   answer: >-
     Correct statements:
 
@@ -828,15 +712,7 @@ cards:
   - multiple-choice
 - uid: B7E7BD2C-EA01-4B80-96DD-CBDD7CC735D2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Data types: Correct ______ ensure accurate calculations, relationships, and visualizations. {{S1}}
-
-    - M language: ______ updates imported semantic models from their sources. {{S2}}
-
-    - DirectQuery: ______ updates imported semantic models from their sources. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- Data types: Correct ______ ensure accurate calculations, relationships, and visualizations. {{S1}}\n- M language: ______ updates imported semantic models from their sources. {{S2}}\n- DirectQuery: ______ updates imported semantic models from their sources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -885,15 +761,7 @@ cards:
   - yes-no
 - uid: ED19D13F-E36D-428E-A6FC-94E684F483D5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ includes filters from visuals, slicers, relationships, and DAX. {{M1}}
-
-    - Power Query M defines data transformation expressions and steps. {{M2}}
-
-    - ______ capture report state for navigation and storytelling. {{M3}}
+  question: "For each description, select its matching Power BI concept or service.\n\n- ______ includes filters from visuals, slicers, relationships, and DAX. {{M1}}\n- Power Query M defines data transformation expressions and steps. {{M2}}\n- ______ capture report state for navigation and storytelling. {{M3}}"
   answer: >-
     - Filter context: Filter context includes filters from visuals, slicers, relationships, and DAX.
 
@@ -949,14 +817,7 @@ cards:
   - matching
 - uid: 4E33C5DE-6387-4F4E-9026-8BE583185D71
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Create a custom column transformation in Power Query.
-
-
-    **Proposed solution:** Use Power BI service.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Create a custom column transformation in Power Query.\n\n**Solution to assess:** Use Power BI service.\n\nIs this a suitable way to meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: M language.
 
@@ -979,11 +840,7 @@ cards:
   - solution-evaluation
 - uid: 9058CDDE-2F09-4FDE-92E7-3D5862BFE36B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes M language?
-
-
-    {{CHOICE}}
+  question: "Which statement correctly explains M language?\n\n{{CHOICE}}"
   answer: >-
     M language: Power Query M defines data transformation expressions and steps.
 
@@ -1010,7 +867,7 @@ cards:
   - single-choice
 - uid: F9689846-F208-492D-8AF3-70C6D54D7588
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Query folding is and when you would use it.
+  question: "Describe Query folding and give one situation where it is useful."
   answer: >-
     Query folding pushes supported transformation steps back to the source engine.
 
@@ -1023,14 +880,7 @@ cards:
   - open-question
 - uid: 4A09EFA9-A091-4ADC-A3AB-6EDD201D7EBF
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Keep filter steps foldable to reduce transferred data.
-
-
-    {{CHOICE}}
+  question: "Given the situation, which Power BI concept or service is the best fit?\n\nKeep filter steps foldable to reduce transferred data.\n\n{{CHOICE}}"
   answer: >-
     Query folding: Query folding pushes supported transformation steps back to the source engine.
 
@@ -1057,7 +907,7 @@ cards:
   - single-choice
 - uid: AEC9AADF-6696-44A7-AA21-0ACD33AA302E
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: CALCULATE, Handling nulls, Query folding."
   answer: >-
     Correct statements:
 
@@ -1094,14 +944,7 @@ cards:
   - multiple-choice
 - uid: D7A4EFAD-C88F-44F4-A170-998388287FBC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ pushes supported transformation steps back to the source engine."
-
-
-    {{CHOICE}}
+  question: "Which Power BI term best completes the description that follows?\n\n\"______ pushes supported transformation steps back to the source engine.\"\n\n{{CHOICE}}"
   answer: >-
     Query folding: Query folding pushes supported transformation steps back to the source engine.
 
@@ -1127,15 +970,7 @@ cards:
   - drop-down
 - uid: BFD2590F-8F25-4A78-B11F-860D468635F1
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Publishing sends content to the service, while sharing controls access for consumers. {{M1}}
-
-    - ______ examines quality, distribution, and values of columns. {{M2}}
-
-    - ______ stores descriptive attributes used to filter and group facts. {{M3}}
+  question: "Identify the Power BI concept or service represented by each item.\n\n- Publishing sends content to the service, while sharing controls access for consumers. {{M1}}\n- ______ examines quality, distribution, and values of columns. {{M2}}\n- ______ stores descriptive attributes used to filter and group facts. {{M3}}"
   answer: >-
     - Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
 
@@ -1191,14 +1026,7 @@ cards:
   - matching
 - uid: 90B2A9D8-0493-423E-9014-136E2D7D8E72
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Identify unexpected null rates before modeling.
-
-
-    **Proposed solution:** Use Power Query.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Identify unexpected null rates before modeling.\n\n**Candidate solution:** Use Power Query.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Data profiling.
 
@@ -1221,11 +1049,7 @@ cards:
   - solution-evaluation
 - uid: 0FC254A3-D31E-45A1-AE4A-B281AD89A8C8
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Data profiling?
-
-
-    {{CHOICE}}
+  question: "How should Data profiling be understood in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Data profiling: Data profiling examines quality, distribution, and values of columns.
 
@@ -1252,11 +1076,7 @@ cards:
   - single-choice
 - uid: FB87636E-D404-4049-888A-0D09CAE6F423
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ examines quality, distribution, and values of columns.
+  question: "Identify the Power BI term needed to complete the statement:\n\n______ examines quality, distribution, and values of columns."
   answer: >-
     Data profiling
 
@@ -1269,14 +1089,7 @@ cards:
   - fill-in-the-blank
 - uid: 93E06C7E-3487-4DAB-B644-146F2AC2C2D6
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Convert text timestamps to date-time columns.
-
-
-    {{CHOICE}}
+  question: "Which Power BI capability best fits the task below?\n\nConvert text timestamps to date-time columns.\n\n{{CHOICE}}"
   answer: >-
     Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
 
@@ -1303,7 +1116,7 @@ cards:
   - single-choice
 - uid: E567BCE0-8B00-4F34-A932-F2548D7AF222
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Data types, Date table, Calculated columns."
   answer: >-
     Correct statements:
 
@@ -1340,14 +1153,7 @@ cards:
   - multiple-choice
 - uid: 3E807353-0C2A-4A27-A527-9DFD691C95D9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Correct ______ ensure accurate calculations, relationships, and visualizations."
-
-
-    {{CHOICE}}
+  question: "Select the Power BI capability that matches the statement below.\n\n\"Correct ______ ensure accurate calculations, relationships, and visualizations.\"\n\n{{CHOICE}}"
   answer: >-
     Data types: Correct data types ensure accurate calculations, relationships, and visualizations.
 
@@ -1373,15 +1179,7 @@ cards:
   - drop-down
 - uid: 5660F484-7C17-4A04-90EE-91589A86EC0A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Star schema: ______ supports data connection, preparation, modeling, and report design. {{S1}}
-
-    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers. {{S2}}
-
-    - Data types: ______ supports data connection, preparation, modeling, and report design. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- Star schema: ______ supports data connection, preparation, modeling, and report design. {{S1}}\n- Publish and share: Publishing sends content to the service, while sharing controls access for consumers. {{S2}}\n- Data types: ______ supports data connection, preparation, modeling, and report design. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1430,14 +1228,7 @@ cards:
   - yes-no
 - uid: 6FB0DF58-7228-4FD9-9BDA-9078AA058561
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Join a product lookup table to a sales extract in Power Query.
-
-
-    **Proposed solution:** Use Cardinality.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Join a product lookup table to a sales extract in Power Query.\n\n**Suggested solution:** Use Cardinality.\n\nDoes the solution satisfy the stated requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Merge queries.
 
@@ -1460,11 +1251,7 @@ cards:
   - solution-evaluation
 - uid: F58AB50F-197B-44A2-B83D-C0422FBF8E5D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Merge queries?
-
-
-    {{CHOICE}}
+  question: "What does Merge queries do in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Merge queries: Merging queries combines rows from different queries using matching keys.
 
@@ -1491,11 +1278,7 @@ cards:
   - single-choice
 - uid: DB0FDF7F-9103-43E9-ABCA-3D86FC830369
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Merging queries combines rows from different queries using matching keys.
+  question: "Identify the Power BI concept or service represented by the description below.\n\nMerging queries combines rows from different queries using matching keys."
   answer: >-
     Merge queries
 
@@ -1508,7 +1291,7 @@ cards:
   - fill-in-the-blank
 - uid: 3A609A57-1A37-4705-9E44-8C0E14E24FD4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Merge queries is and when you would use it.
+  question: "Describe Merge queries and give one situation where it is useful."
   answer: >-
     Merging queries combines rows from different queries using matching keys.
 
@@ -1521,7 +1304,7 @@ cards:
   - open-question
 - uid: 2A0DFCCC-0C43-4E81-8E37-9C86F2491078
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Tooltips, Append queries, Measure formatting."
   answer: >-
     Correct statements:
 
@@ -1558,14 +1341,7 @@ cards:
   - multiple-choice
 - uid: 0DD96FBD-6AC7-461A-A895-44B97BB2EAEB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Appending queries stacks rows from similarly structured queries."
-
-
-    {{CHOICE}}
+  question: "Identify the Power BI concept or service represented by this description.\n\n\"Appending queries stacks rows from similarly structured queries.\"\n\n{{CHOICE}}"
   answer: >-
     Append queries: Appending queries stacks rows from similarly structured queries.
 
@@ -1591,15 +1367,7 @@ cards:
   - drop-down
 - uid: 0CB148CF-D551-41CF-A268-B2C9EE7779F6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Gateway: ______ changes visual appearance based on values or rules. {{S1}}
-
-    - Append queries: Appending queries stacks rows from similarly structured queries. {{S2}}
-
-    - Object-level security: ______ highlights trusted or certified Power BI content in an organization. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Gateway: ______ changes visual appearance based on values or rules. {{S1}}\n- Append queries: Appending queries stacks rows from similarly structured queries. {{S2}}\n- Object-level security: ______ highlights trusted or certified Power BI content in an organization. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1648,15 +1416,7 @@ cards:
   - yes-no
 - uid: AC7C83D2-1421-4D33-86C2-86C6E2F34CC7
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Appending queries stacks rows from similarly structured queries. {{M1}}
-
-    - ______ depends on model design, query efficiency, and visual complexity. {{M2}}
-
-    - OLS restricts access to selected model tables or columns. {{M3}}
+  question: "Identify the Power BI concept or service represented by each item.\n\n- Appending queries stacks rows from similarly structured queries. {{M1}}\n- ______ depends on model design, query efficiency, and visual complexity. {{M2}}\n- OLS restricts access to selected model tables or columns. {{M3}}"
   answer: >-
     - Append queries: Appending queries stacks rows from similarly structured queries.
 
@@ -1712,11 +1472,7 @@ cards:
   - matching
 - uid: 3DC6AD3D-9FB9-4C05-9DE2-AF059C4367A2
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Handling nulls?
-
-
-    {{CHOICE}}
+  question: "Which description accurately characterizes Handling nulls?\n\n{{CHOICE}}"
   answer: >-
     Handling nulls: Missing values need deliberate treatment based on business meaning.
 
@@ -1743,11 +1499,7 @@ cards:
   - single-choice
 - uid: 65DB019F-76EF-4018-A81F-7A3E0913AEA3
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Missing values need deliberate treatment based on business meaning.
+  question: "Identify the Power BI concept or service represented by the description below.\n\nMissing values need deliberate treatment based on business meaning."
   answer: >-
     Handling nulls
 
@@ -1760,7 +1512,7 @@ cards:
   - fill-in-the-blank
 - uid: 0F0B6DEF-E4BE-4D34-BED2-2CB1F993A333
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Handling nulls is and when you would use it.
+  question: "Describe Handling nulls and give one situation where it is useful."
   answer: >-
     Missing values need deliberate treatment based on business meaning.
 
@@ -1773,14 +1525,7 @@ cards:
   - open-question
 - uid: D6CA9E56-BCC7-4E93-8FD5-F61EAD673520
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Replace missing categories with an explicit Unknown where appropriate.
-
-
-    {{CHOICE}}
+  question: "For the task described, which Power BI capability should be selected?\n\nReplace missing categories with an explicit Unknown where appropriate.\n\n{{CHOICE}}"
   answer: >-
     Handling nulls: Missing values need deliberate treatment based on business meaning.
 
@@ -1807,14 +1552,7 @@ cards:
   - single-choice
 - uid: 8CAC9915-E503-443E-9BF6-187D7FCF5B7F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ organizes fact tables around descriptive dimension tables."
-
-
-    {{CHOICE}}
+  question: "Which Power BI concept or service is described below?\n\n\"______ organizes fact tables around descriptive dimension tables.\"\n\n{{CHOICE}}"
   answer: >-
     Star schema: A star schema organizes fact tables around descriptive dimension tables.
 
@@ -1840,15 +1578,7 @@ cards:
   - drop-down
 - uid: C12F8E6D-1A69-4C49-94FE-947FAFEDD4A7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Sensitivity labels: ______ enable interactive filtering directly on report pages. {{S1}}
-
-    - Tooltips: ______ iterates a table and adds evaluated expressions across its rows. {{S2}}
-
-    - Star schema: ______ organizes fact tables around descriptive dimension tables. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Sensitivity labels: ______ enable interactive filtering directly on report pages. {{S1}}\n- Tooltips: ______ iterates a table and adds evaluated expressions across its rows. {{S2}}\n- Star schema: ______ organizes fact tables around descriptive dimension tables. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1897,15 +1627,7 @@ cards:
   - yes-no
 - uid: E40D8A08-B00D-4E55-893A-7284DB4AED46
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ securely bridges supported cloud services to on-premises sources. {{M1}}
-
-    - ______ provide extra information when users hover over report visuals. {{M2}}
-
-    - ______ organizes fact tables around descriptive dimension tables. {{M3}}
+  question: "Select the best Power BI match for each description.\n\n- ______ securely bridges supported cloud services to on-premises sources. {{M1}}\n- ______ provide extra information when users hover over report visuals. {{M2}}\n- ______ organizes fact tables around descriptive dimension tables. {{M3}}"
   answer: >-
     - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
 
@@ -1961,14 +1683,7 @@ cards:
   - matching
 - uid: 66C918EB-A03F-45B0-8E65-276F18FE4A37
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Model sales facts related to date, customer, and product dimensions.
-
-
-    **Proposed solution:** Use Calculated tables.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Model sales facts related to date, customer, and product dimensions.\n\n**Proposed response:** Use Calculated tables.\n\nDoes this response fulfill the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Star schema.
 
@@ -1991,11 +1706,7 @@ cards:
   - solution-evaluation
 - uid: E0352E90-55DB-4447-83A4-3E621595EB09
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ stores measurable events and foreign keys to dimensions.
+  question: "Supply the Power BI term that completes this statement:\n\n______ stores measurable events and foreign keys to dimensions."
   answer: >-
     Fact table
 
@@ -2008,7 +1719,7 @@ cards:
   - fill-in-the-blank
 - uid: C79B27BF-E3F5-4FED-867F-8B0E4CE415D4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Fact table is and when you would use it.
+  question: "Describe Fact table and give one situation where it is useful."
   answer: >-
     A fact table stores measurable events and foreign keys to dimensions.
 
@@ -2021,14 +1732,7 @@ cards:
   - open-question
 - uid: 567BF779-7282-486E-B9EA-BAE344008473
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Store invoice line amounts and quantities in a sales fact.
-
-
-    {{CHOICE}}
+  question: "Which Power BI option most directly addresses the following need?\n\nStore invoice line amounts and quantities in a sales fact.\n\n{{CHOICE}}"
   answer: >-
     Fact table: A fact table stores measurable events and foreign keys to dimensions.
 
@@ -2055,7 +1759,7 @@ cards:
   - single-choice
 - uid: FCE7BBA4-AF8B-4EE4-BACE-84720AAC2243
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Fact table, Analyze in Excel, Cardinality."
   answer: >-
     Correct statements:
 
@@ -2092,15 +1796,7 @@ cards:
   - multiple-choice
 - uid: 17FD1F78-EB73-4FBF-8BAC-4A8245A8E2E8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - DIVIDE: ______ performs division while handling zero or blank denominators safely. {{S1}}
-
-    - Dimension table: ______ stores descriptive attributes used to filter and group facts. {{S2}}
-
-    - Workspaces: ______ shows dependencies among datasets, reports, and related artifacts. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- DIVIDE: ______ performs division while handling zero or blank denominators safely. {{S1}}\n- Dimension table: ______ stores descriptive attributes used to filter and group facts. {{S2}}\n- Workspaces: ______ shows dependencies among datasets, reports, and related artifacts. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2149,15 +1845,7 @@ cards:
   - yes-no
 - uid: 6B0B35DB-68D4-420E-ACFF-6556457A0FFC
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ stores descriptive attributes used to filter and group facts. {{M1}}
-
-    - ______ classify and protect supported Power BI content. {{M2}}
-
-    - Publishing sends content to the service, while sharing controls access for consumers. {{M3}}
+  question: "Choose the Power BI concept or service that corresponds to every description.\n\n- ______ stores descriptive attributes used to filter and group facts. {{M1}}\n- ______ classify and protect supported Power BI content. {{M2}}\n- Publishing sends content to the service, while sharing controls access for consumers. {{M3}}"
   answer: >-
     - Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
 
@@ -2213,14 +1901,7 @@ cards:
   - matching
 - uid: 9E36E9E4-281D-4C00-A51B-6EE3F111D2F7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Maintain a product dimension with category and brand.
-
-
-    **Proposed solution:** Use DAX measures.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Maintain a product dimension with category and brand.\n\n**Solution to assess:** Use DAX measures.\n\nIs this a suitable way to meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Dimension table.
 
@@ -2243,11 +1924,7 @@ cards:
   - solution-evaluation
 - uid: 82632E48-0929-4AF3-B482-AFC786410B7D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Dimension table?
-
-
-    {{CHOICE}}
+  question: "Which statement correctly explains Dimension table?\n\n{{CHOICE}}"
   answer: >-
     Dimension table: A dimension table stores descriptive attributes used to filter and group facts.
 
@@ -2274,7 +1951,7 @@ cards:
   - single-choice
 - uid: 679B742F-5F50-428A-ACBB-50E060170802
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Cardinality is and when you would use it.
+  question: "Describe Cardinality and give one situation where it is useful."
   answer: >-
     Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
 
@@ -2287,14 +1964,7 @@ cards:
   - open-question
 - uid: 96604AE6-BB87-4090-958D-F4FBE07CC2F8
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Relate a unique customer dimension key to many sales rows.
-
-
-    {{CHOICE}}
+  question: "Given the situation, which Power BI concept or service is the best fit?\n\nRelate a unique customer dimension key to many sales rows.\n\n{{CHOICE}}"
   answer: >-
     Cardinality: Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
 
@@ -2321,7 +1991,7 @@ cards:
   - single-choice
 - uid: A402C83F-C4A8-44D2-9D7F-A22BB23323E4
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Object-level security, Cardinality, Sensitivity labels."
   answer: >-
     Correct statements:
 
@@ -2358,14 +2028,7 @@ cards:
   - multiple-choice
 - uid: 9F40E350-2611-449C-938E-239D8C7C97FD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Relationship ______ describes matching patterns, such as one-to-many or many-to-many."
-
-
-    {{CHOICE}}
+  question: "Which Power BI term best completes the description that follows?\n\n\"Relationship ______ describes matching patterns, such as one-to-many or many-to-many.\"\n\n{{CHOICE}}"
   answer: >-
     Cardinality: Relationship cardinality describes matching patterns, such as one-to-many or many-to-many.
 
@@ -2391,15 +2054,7 @@ cards:
   - drop-down
 - uid: 700C2BA2-1CC2-4C0D-A49A-43708244D6E5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Relationship ______ controls how filters propagate between tables. {{M1}}
-
-    - Missing values need deliberate treatment based on business meaning. {{M2}}
-
-    - ______ supports data connection, preparation, modeling, and report design. {{M3}}
+  question: "Pair each description with the appropriate Power BI concept or service.\n\n- Relationship ______ controls how filters propagate between tables. {{M1}}\n- Missing values need deliberate treatment based on business meaning. {{M2}}\n- ______ supports data connection, preparation, modeling, and report design. {{M3}}"
   answer: >-
     - Filter direction: Relationship filter direction controls how filters propagate between tables.
 
@@ -2455,14 +2110,7 @@ cards:
   - matching
 - uid: BE83E7CF-B56D-46D7-AC5A-9E3007124500
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Prefer clear single-direction filtering where possible to avoid ambiguity.
-
-
-    **Proposed solution:** Use Filter direction.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Prefer clear single-direction filtering where possible to avoid ambiguity.\n\n**Candidate solution:** Use Filter direction.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Filter direction: Relationship filter direction controls how filters propagate between tables.
 
@@ -2485,11 +2133,7 @@ cards:
   - solution-evaluation
 - uid: 30F1A253-EF73-45B5-BB8A-D4F85B46F64E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Filter direction?
-
-
-    {{CHOICE}}
+  question: "How should Filter direction be understood in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Filter direction: Relationship filter direction controls how filters propagate between tables.
 
@@ -2516,11 +2160,7 @@ cards:
   - single-choice
 - uid: CB8C540B-D6BB-49CD-B413-A05F4BFD11A5
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    Relationship ______ controls how filters propagate between tables.
+  question: "Identify the Power BI term needed to complete the statement:\n\nRelationship ______ controls how filters propagate between tables."
   answer: >-
     Filter direction
 
@@ -2533,14 +2173,7 @@ cards:
   - fill-in-the-blank
 - uid: 1ACE5C11-3ECA-4A58-ACAC-03939B7C949D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Create a marked date table to support year-to-date measures.
-
-
-    {{CHOICE}}
+  question: "Which Power BI capability best fits the task below?\n\nCreate a marked date table to support year-to-date measures.\n\n{{CHOICE}}"
   answer: >-
     Date table: A date table provides a complete calendar for consistent time intelligence.
 
@@ -2567,7 +2200,7 @@ cards:
   - single-choice
 - uid: EAFA8569-D5FD-443F-B113-CA0E42FDE3C0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Date table, Object-level security, CALCULATE."
   answer: >-
     Correct statements:
 
@@ -2604,14 +2237,7 @@ cards:
   - multiple-choice
 - uid: 0ABFA1B9-6313-4FDE-8746-59B94D8E68D9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provides a complete calendar for consistent time intelligence."
-
-
-    {{CHOICE}}
+  question: "Select the Power BI capability that matches the statement below.\n\n\"______ provides a complete calendar for consistent time intelligence.\"\n\n{{CHOICE}}"
   answer: >-
     Date table: A date table provides a complete calendar for consistent time intelligence.
 
@@ -2637,15 +2263,7 @@ cards:
   - drop-down
 - uid: 566FE22F-676F-45A7-805A-39282989520F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Lineage view: ______ makes measures interpretable as currency, percentages, or other units. {{S1}}
-
-    - DIVIDE: ______ determine how a selection affects other visuals on a page. {{S2}}
-
-    - Date table: ______ provides a complete calendar for consistent time intelligence. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Lineage view: ______ makes measures interpretable as currency, percentages, or other units. {{S1}}\n- DIVIDE: ______ determine how a selection affects other visuals on a page. {{S2}}\n- Date table: ______ provides a complete calendar for consistent time intelligence. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2694,14 +2312,7 @@ cards:
   - yes-no
 - uid: 76C5741E-5BDD-41F0-B2A4-CD0AFAB88B74
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Define a Total Sales measure using SUM.
-
-
-    **Proposed solution:** Use Calculated tables.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Define a Total Sales measure using SUM.\n\n**Suggested solution:** Use Calculated tables.\n\nDoes the solution satisfy the stated requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: DAX measures.
 
@@ -2724,11 +2335,7 @@ cards:
   - solution-evaluation
 - uid: C2F5957B-7B0E-411B-B14F-0BD11D77F383
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes DAX measures?
-
-
-    {{CHOICE}}
+  question: "What does DAX measures do in Power BI?\n\n{{CHOICE}}"
   answer: >-
     DAX measures: DAX measures evaluate dynamically in report filter context.
 
@@ -2755,11 +2362,7 @@ cards:
   - single-choice
 - uid: D137C53C-6B7D-41D3-85A7-A7D4A0EFCF3C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ evaluate dynamically in report filter context.
+  question: "Fill in the missing Power BI term:\n\n______ evaluate dynamically in report filter context."
   answer: >-
     DAX measures
 
@@ -2772,7 +2375,7 @@ cards:
   - fill-in-the-blank
 - uid: D9AA1657-5798-484D-A049-796DA1E753AA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what DAX measures is and when you would use it.
+  question: "Describe DAX measures and give one situation where it is useful."
   answer: >-
     DAX measures evaluate dynamically in report filter context.
 
@@ -2785,7 +2388,7 @@ cards:
   - open-question
 - uid: FFB26BD3-2E17-46B9-988C-C25177F4EC1A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Visual interactions, Calculated columns, DirectQuery."
   answer: >-
     Correct statements:
 
@@ -2822,14 +2425,7 @@ cards:
   - multiple-choice
 - uid: 8A17A65A-206A-4C45-906E-3FCA023E4A6D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ compute values at data refresh or model processing and store the result."
-
-
-    {{CHOICE}}
+  question: "Identify the Power BI concept or service represented by this description.\n\n\"______ compute values at data refresh or model processing and store the result.\"\n\n{{CHOICE}}"
   answer: >-
     Calculated columns: Calculated columns compute values at data refresh or model processing and store the result.
 
@@ -2855,15 +2451,7 @@ cards:
   - drop-down
 - uid: 15C3016C-EA67-48D0-BC15-D0B8B40B66F5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Calculated columns: ______ compute values at data refresh or model processing and store the result. {{S1}}
-
-    - Workspaces: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}
-
-    - Slicers: ______ pushes supported transformation steps back to the source engine. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Calculated columns: ______ compute values at data refresh or model processing and store the result. {{S1}}\n- Workspaces: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}\n- Slicers: ______ pushes supported transformation steps back to the source engine. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2912,15 +2500,7 @@ cards:
   - yes-no
 - uid: 40E2913F-27BD-4AF6-9672-CBC452868FAA
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Appending queries stacks rows from similarly structured queries. {{M1}}
-
-    - ______ compute values at data refresh or model processing and store the result. {{M2}}
-
-    - ______ provide extra information when users hover over report visuals. {{M3}}
+  question: "Pair each description with the appropriate Power BI concept or service.\n\n- Appending queries stacks rows from similarly structured queries. {{M1}}\n- ______ compute values at data refresh or model processing and store the result. {{M2}}\n- ______ provide extra information when users hover over report visuals. {{M3}}"
   answer: >-
     - Append queries: Appending queries stacks rows from similarly structured queries.
 
@@ -2976,11 +2556,7 @@ cards:
   - matching
 - uid: 568791E9-54FF-402C-B017-BBBAFE6C8454
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Calculated tables?
-
-
-    {{CHOICE}}
+  question: "Which description accurately characterizes Calculated tables?\n\n{{CHOICE}}"
   answer: >-
     Calculated tables: Calculated tables are model tables defined with DAX expressions.
 
@@ -3007,11 +2583,7 @@ cards:
   - single-choice
 - uid: 6DD28737-0B29-490D-9A38-1E4BAD2ED445
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ are model tables defined with DAX expressions.
+  question: "Which Power BI term belongs in the blank below?\n\n______ are model tables defined with DAX expressions."
   answer: >-
     Calculated tables
 
@@ -3024,7 +2596,7 @@ cards:
   - fill-in-the-blank
 - uid: 50E980A1-DC66-438F-91C9-A4D2C611BF5A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Calculated tables is and when you would use it.
+  question: "Describe Calculated tables and give one situation where it is useful."
   answer: >-
     Calculated tables are model tables defined with DAX expressions.
 
@@ -3037,14 +2609,7 @@ cards:
   - open-question
 - uid: 23C96B34-A7F0-4B89-9749-8E70BF1A072B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Generate a supporting calculated table for modeling needs.
-
-
-    {{CHOICE}}
+  question: "For the task described, which Power BI capability should be selected?\n\nGenerate a supporting calculated table for modeling needs.\n\n{{CHOICE}}"
   answer: >-
     Calculated tables: Calculated tables are model tables defined with DAX expressions.
 
@@ -3071,14 +2636,7 @@ cards:
   - single-choice
 - uid: CEED6B60-4718-4560-93AC-B4C75F2B7FEB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ refers to the current row during a DAX row-wise evaluation."
-
-
-    {{CHOICE}}
+  question: "Which Power BI concept or service is described below?\n\n\"______ refers to the current row during a DAX row-wise evaluation.\"\n\n{{CHOICE}}"
   answer: >-
     Row context: Row context refers to the current row during a DAX row-wise evaluation.
 
@@ -3104,15 +2662,7 @@ cards:
   - drop-down
 - uid: DA216634-B01F-4883-ACAE-AC5D11ACC8D8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Power BI Desktop: ______ performs division while handling zero or blank denominators safely. {{S1}}
-
-    - Row context: ______ performs division while handling zero or blank denominators safely. {{S2}}
-
-    - Cardinality: Relationship ______ describes matching patterns, such as one-to-many or many-to-many. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- Power BI Desktop: ______ performs division while handling zero or blank denominators safely. {{S1}}\n- Row context: ______ performs division while handling zero or blank denominators safely. {{S2}}\n- Cardinality: Relationship ______ describes matching patterns, such as one-to-many or many-to-many. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3161,15 +2711,7 @@ cards:
   - yes-no
 - uid: A55C4978-5B3C-4815-91B9-249D4C3A9B8A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ securely bridges supported cloud services to on-premises sources. {{M1}}
-
-    - ______ distribute curated content to intended audiences. {{M2}}
-
-    - ______ refers to the current row during a DAX row-wise evaluation. {{M3}}
+  question: "For each description, select its matching Power BI concept or service.\n\n- ______ securely bridges supported cloud services to on-premises sources. {{M1}}\n- ______ distribute curated content to intended audiences. {{M2}}\n- ______ refers to the current row during a DAX row-wise evaluation. {{M3}}"
   answer: >-
     - Gateway: A gateway securely bridges supported cloud services to on-premises sources.
 
@@ -3225,14 +2767,7 @@ cards:
   - matching
 - uid: 52D95EAA-3E77-4553-A9CA-AAA28C12E33D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use it in a calculated column expression.
-
-
-    **Proposed solution:** Use Row context.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Use it in a calculated column expression.\n\n**Proposed response:** Use Row context.\n\nDoes this response fulfill the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Row context: Row context refers to the current row during a DAX row-wise evaluation.
 
@@ -3255,11 +2790,7 @@ cards:
   - solution-evaluation
 - uid: E1DD9754-3041-4F2A-AAD1-0088223EAF08
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ includes filters from visuals, slicers, relationships, and DAX.
+  question: "Supply the Power BI term that completes this statement:\n\n______ includes filters from visuals, slicers, relationships, and DAX."
   answer: >-
     Filter context
 
@@ -3272,7 +2803,7 @@ cards:
   - fill-in-the-blank
 - uid: 4AF68A5D-264A-42FD-9A31-0E00830F19CC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Filter context is and when you would use it.
+  question: "Describe Filter context and give one situation where it is useful."
   answer: >-
     Filter context includes filters from visuals, slicers, relationships, and DAX.
 
@@ -3285,14 +2816,7 @@ cards:
   - open-question
 - uid: 074F95DF-8440-4331-B380-93D8885BEED1
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Observe that a sales measure changes when region is selected.
-
-
-    {{CHOICE}}
+  question: "Which Power BI option most directly addresses the following need?\n\nObserve that a sales measure changes when region is selected.\n\n{{CHOICE}}"
   answer: >-
     Filter context: Filter context includes filters from visuals, slicers, relationships, and DAX.
 
@@ -3319,7 +2843,7 @@ cards:
   - single-choice
 - uid: A27BF4DC-ED0C-47DB-9B06-81D04762453A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Filter context, Data profiling, Analyze in Excel."
   answer: >-
     Correct statements:
 
@@ -3356,15 +2880,7 @@ cards:
   - multiple-choice
 - uid: F05778FA-C351-4378-8997-8823C2150BD1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Analyze in Excel: ______ lets authorized users explore a Power BI semantic model from Excel. {{S1}}
-
-    - CALCULATE: Accessible reports use sufficient contrast, alt text, and logical navigation. {{S2}}
-
-    - Tooltips: ______ provide extra information when users hover over report visuals. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Analyze in Excel: ______ lets authorized users explore a Power BI semantic model from Excel. {{S1}}\n- CALCULATE: Accessible reports use sufficient contrast, alt text, and logical navigation. {{S2}}\n- Tooltips: ______ provide extra information when users hover over report visuals. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3413,15 +2929,7 @@ cards:
   - yes-no
 - uid: D41E778E-E7F0-45A7-A49F-4D69D609CF50
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}
-
-    - ______ evaluates a DAX expression under modified filter context. {{M2}}
-
-    - ______ shows dependencies among datasets, reports, and related artifacts. {{M3}}
+  question: "Identify the Power BI concept or service represented by each item.\n\n- Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}\n- ______ evaluates a DAX expression under modified filter context. {{M2}}\n- ______ shows dependencies among datasets, reports, and related artifacts. {{M3}}"
   answer: >-
     - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
 
@@ -3477,14 +2985,7 @@ cards:
   - matching
 - uid: EB03AB84-5729-43B9-A593-35AC0A9E166F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Compute total sales only for the current year's orders.
-
-
-    **Proposed solution:** Use CALCULATE.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Compute total sales only for the current year's orders.\n\n**Solution to assess:** Use CALCULATE.\n\nIs this a suitable way to meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
 
@@ -3507,11 +3008,7 @@ cards:
   - solution-evaluation
 - uid: 1AAC9239-D224-4198-A037-7FC2B36C1EAF
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes CALCULATE?
-
-
-    {{CHOICE}}
+  question: "Which statement correctly explains CALCULATE?\n\n{{CHOICE}}"
   answer: >-
     CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
 
@@ -3538,7 +3035,7 @@ cards:
   - single-choice
 - uid: B307AF4B-E983-4CBF-9571-74D3D698C25F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what SUMX is and when you would use it.
+  question: "Describe SUMX and give one situation where it is useful."
   answer: >-
     SUMX iterates a table and adds evaluated expressions across its rows.
 
@@ -3551,14 +3048,7 @@ cards:
   - open-question
 - uid: 8B256FDC-7A19-4315-B27D-52B4007D35EC
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Calculate extended amount by summing quantity times price per line.
-
-
-    {{CHOICE}}
+  question: "Given the situation, which Power BI concept or service is the best fit?\n\nCalculate extended amount by summing quantity times price per line.\n\n{{CHOICE}}"
   answer: >-
     SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
 
@@ -3585,7 +3075,7 @@ cards:
   - single-choice
 - uid: B05566D9-7C24-457E-8481-41D759A2FCAF
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Object-level security, SUMX, Data types."
   answer: >-
     Correct statements:
 
@@ -3622,14 +3112,7 @@ cards:
   - multiple-choice
 - uid: B42276F9-048C-4104-97D8-3A6C0B81047B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ iterates a table and adds evaluated expressions across its rows."
-
-
-    {{CHOICE}}
+  question: "Which Power BI term best completes the description that follows?\n\n\"______ iterates a table and adds evaluated expressions across its rows.\"\n\n{{CHOICE}}"
   answer: >-
     SUMX: SUMX iterates a table and adds evaluated expressions across its rows.
 
@@ -3655,15 +3138,7 @@ cards:
   - drop-down
 - uid: 7EEC624F-A11B-488E-80D0-FBAC0F23E54D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ are pinned visual snapshots or artifacts in the Power BI service. {{M1}}
-
-    - ______ performs division while handling zero or blank denominators safely. {{M2}}
-
-    - ______ lets authorized users explore a Power BI semantic model from Excel. {{M3}}
+  question: "Select the best Power BI match for each description.\n\n- ______ are pinned visual snapshots or artifacts in the Power BI service. {{M1}}\n- ______ performs division while handling zero or blank denominators safely. {{M2}}\n- ______ lets authorized users explore a Power BI semantic model from Excel. {{M3}}"
   answer: >-
     - Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
 
@@ -3719,14 +3194,7 @@ cards:
   - matching
 - uid: 69534578-E5C8-4B8F-A1FC-B46644F59F28
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Compute a profit margin without errors on zero sales.
-
-
-    **Proposed solution:** Use Dimension table.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Compute a profit margin without errors on zero sales.\n\n**Candidate solution:** Use Dimension table.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: DIVIDE.
 
@@ -3749,11 +3217,7 @@ cards:
   - solution-evaluation
 - uid: 5532D9DB-645D-4C74-B10A-247F246B1919
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes DIVIDE?
-
-
-    {{CHOICE}}
+  question: "How should DIVIDE be understood in Power BI?\n\n{{CHOICE}}"
   answer: >-
     DIVIDE: DIVIDE performs division while handling zero or blank denominators safely.
 
@@ -3780,11 +3244,7 @@ cards:
   - single-choice
 - uid: F3CFE919-3A45-4F81-A9B6-53FB18D661F7
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ performs division while handling zero or blank denominators safely.
+  question: "Identify the Power BI term needed to complete the statement:\n\n______ performs division while handling zero or blank denominators safely."
   answer: >-
     DIVIDE
 
@@ -3797,14 +3257,7 @@ cards:
   - fill-in-the-blank
 - uid: BDDB6961-AE60-4B50-9927-4F49F5B2F5CE
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Calculate year-to-date revenue and prior-year performance.
-
-
-    {{CHOICE}}
+  question: "Which Power BI capability best fits the task below?\n\nCalculate year-to-date revenue and prior-year performance.\n\n{{CHOICE}}"
   answer: >-
     Time intelligence: Time intelligence formulas compare measures across calendar periods.
 
@@ -3831,7 +3284,7 @@ cards:
   - single-choice
 - uid: 746ECD02-B425-4A6E-BE86-64DB0CA26CD5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Time intelligence, Object-level security, Power BI apps."
   answer: >-
     Correct statements:
 
@@ -3868,14 +3321,7 @@ cards:
   - multiple-choice
 - uid: 9B4BDEBF-0D87-4195-B926-9BF9FDC5A750
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ formulas compare measures across calendar periods."
-
-
-    {{CHOICE}}
+  question: "Select the Power BI capability that matches the statement below.\n\n\"______ formulas compare measures across calendar periods.\"\n\n{{CHOICE}}"
   answer: >-
     Time intelligence: Time intelligence formulas compare measures across calendar periods.
 
@@ -3901,15 +3347,7 @@ cards:
   - drop-down
 - uid: 326D48EC-B99F-4C1D-8EEF-3B9BFA9D8536
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Power BI Desktop: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S1}}
-
-    - Row-level security: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}
-
-    - Time intelligence: ______ formulas compare measures across calendar periods. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Power BI Desktop: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S1}}\n- Row-level security: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}\n- Time intelligence: ______ formulas compare measures across calendar periods. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3958,14 +3396,7 @@ cards:
   - yes-no
 - uid: 7C0F4D7B-E9B0-4755-B7CA-11D7ABD74E3A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Display a margin measure as a percentage.
-
-
-    **Proposed solution:** Use DAX measures.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Display a margin measure as a percentage.\n\n**Suggested solution:** Use DAX measures.\n\nDoes the solution satisfy the stated requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Measure formatting.
 
@@ -3988,11 +3419,7 @@ cards:
   - solution-evaluation
 - uid: 2778FE31-654D-429F-84DE-8A4198C8E8F3
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Measure formatting?
-
-
-    {{CHOICE}}
+  question: "What does Measure formatting do in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Measure formatting: Formatting makes measures interpretable as currency, percentages, or other units.
 
@@ -4019,11 +3446,7 @@ cards:
   - single-choice
 - uid: 08DDCB82-63AE-4B3D-81F0-50FC35510296
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ makes measures interpretable as currency, percentages, or other units.
+  question: "Fill in the missing Power BI term:\n\n______ makes measures interpretable as currency, percentages, or other units."
   answer: >-
     Measure formatting
 
@@ -4036,7 +3459,7 @@ cards:
   - fill-in-the-blank
 - uid: 42B19642-A931-4D67-83EF-6EDC49609CE0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Measure formatting is and when you would use it.
+  question: "Describe Measure formatting and give one situation where it is useful."
   answer: >-
     Formatting makes measures interpretable as currency, percentages, or other units.
 
@@ -4049,7 +3472,7 @@ cards:
   - open-question
 - uid: 0EBCDBAB-B12B-483E-9D10-DBE8930E7E2B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Slicers, Append queries, Dimension table."
   answer: >-
     Correct statements:
 
@@ -4086,14 +3509,7 @@ cards:
   - multiple-choice
 - uid: BE667F56-DFEF-432D-9CED-C661627A7A22
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ enable interactive filtering directly on report pages."
-
-
-    {{CHOICE}}
+  question: "Identify the Power BI concept or service represented by this description.\n\n\"______ enable interactive filtering directly on report pages.\"\n\n{{CHOICE}}"
   answer: >-
     Slicers: Slicers enable interactive filtering directly on report pages.
 
@@ -4119,15 +3535,7 @@ cards:
   - drop-down
 - uid: 87F14285-84A2-4F9A-B86E-BF6AFFABEB65
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Slicers: ______ enable interactive filtering directly on report pages. {{S1}}
-
-    - Handling nulls: ______ issues queries to the underlying data source when users interact with reports. {{S2}}
-
-    - Merge queries: ______ stores descriptive attributes used to filter and group facts. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Slicers: ______ enable interactive filtering directly on report pages. {{S1}}\n- Handling nulls: ______ issues queries to the underlying data source when users interact with reports. {{S2}}\n- Merge queries: ______ stores descriptive attributes used to filter and group facts. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4176,15 +3584,7 @@ cards:
   - yes-no
 - uid: FD470B2A-EDD3-4C88-B4BC-400E641AE7EE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ enable interactive filtering directly on report pages. {{M1}}
-
-    - ______ issues queries to the underlying data source when users interact with reports. {{M2}}
-
-    - ______ stores descriptive attributes used to filter and group facts. {{M3}}
+  question: "Select the best Power BI match for each description.\n\n- ______ enable interactive filtering directly on report pages. {{M1}}\n- ______ issues queries to the underlying data source when users interact with reports. {{M2}}\n- ______ stores descriptive attributes used to filter and group facts. {{M3}}"
   answer: >-
     - Slicers: Slicers enable interactive filtering directly on report pages.
 
@@ -4240,11 +3640,7 @@ cards:
   - matching
 - uid: 1424A25C-2E88-4AD3-ABFF-4CB3AA43EF9A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Drillthrough?
-
-
-    {{CHOICE}}
+  question: "Which description accurately characterizes Drillthrough?\n\n{{CHOICE}}"
   answer: >-
     Drillthrough: Drillthrough navigates to a target detail page with relevant filter context.
 
@@ -4271,11 +3667,7 @@ cards:
   - single-choice
 - uid: 0794CB03-9A27-4645-86B3-22BCFF0A459B
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ navigates to a target detail page with relevant filter context.
+  question: "Which Power BI term belongs in the blank below?\n\n______ navigates to a target detail page with relevant filter context."
   answer: >-
     Drillthrough
 
@@ -4288,7 +3680,7 @@ cards:
   - fill-in-the-blank
 - uid: 6C313EF0-FED5-40F9-A1D6-17F2774663AF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Drillthrough is and when you would use it.
+  question: "Describe Drillthrough and give one situation where it is useful."
   answer: >-
     Drillthrough navigates to a target detail page with relevant filter context.
 
@@ -4301,14 +3693,7 @@ cards:
   - open-question
 - uid: 454A8970-286E-4D29-8CCD-7FC3ED013134
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Open a customer detail view from a regional overview.
-
-
-    {{CHOICE}}
+  question: "For the task described, which Power BI capability should be selected?\n\nOpen a customer detail view from a regional overview.\n\n{{CHOICE}}"
   answer: >-
     Drillthrough: Drillthrough navigates to a target detail page with relevant filter context.
 
@@ -4335,14 +3720,7 @@ cards:
   - single-choice
 - uid: 9B050749-4349-4C8E-AAA1-A8035DDDD498
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ capture report state for navigation and storytelling."
-
-
-    {{CHOICE}}
+  question: "Which Power BI concept or service is described below?\n\n\"______ capture report state for navigation and storytelling.\"\n\n{{CHOICE}}"
   answer: >-
     Bookmarks: Bookmarks capture report state for navigation and storytelling.
 
@@ -4368,15 +3746,7 @@ cards:
   - drop-down
 - uid: AF3013EF-86F9-4EE1-A912-C5FE7269F2CE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Append queries: ______ refers to the current row during a DAX row-wise evaluation. {{S1}}
-
-    - Bookmarks: ______ refers to the current row during a DAX row-wise evaluation. {{S2}}
-
-    - Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Append queries: ______ refers to the current row during a DAX row-wise evaluation. {{S1}}\n- Bookmarks: ______ refers to the current row during a DAX row-wise evaluation. {{S2}}\n- Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4425,15 +3795,7 @@ cards:
   - yes-no
 - uid: A1E03485-50DB-41AA-8A40-38D08DA3D2F8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ capture report state for navigation and storytelling. {{M1}}
-
-    - ______ refers to the current row during a DAX row-wise evaluation. {{M2}}
-
-    - ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}
+  question: "Choose the Power BI concept or service that corresponds to every description.\n\n- ______ capture report state for navigation and storytelling. {{M1}}\n- ______ refers to the current row during a DAX row-wise evaluation. {{M2}}\n- ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}"
   answer: >-
     - Bookmarks: Bookmarks capture report state for navigation and storytelling.
 
@@ -4489,14 +3851,7 @@ cards:
   - matching
 - uid: 1EF3F5FF-7534-4D05-AF29-FC10F167EA8F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Offer a toggle between report views.
-
-
-    **Proposed solution:** Use Slicers.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Offer a toggle between report views.\n\n**Proposed response:** Use Slicers.\n\nDoes this response fulfill the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Bookmarks.
 
@@ -4519,11 +3874,7 @@ cards:
   - solution-evaluation
 - uid: 2A548263-EBB0-400E-9821-AE2DBB3B1FCE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ provide extra information when users hover over report visuals.
+  question: "Supply the Power BI term that completes this statement:\n\n______ provide extra information when users hover over report visuals."
   answer: >-
     Tooltips
 
@@ -4536,7 +3887,7 @@ cards:
   - fill-in-the-blank
 - uid: 978ADA08-790C-450F-A578-D81139E345A7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Tooltips is and when you would use it.
+  question: "Describe Tooltips and give one situation where it is useful."
   answer: >-
     Tooltips provide extra information when users hover over report visuals.
 
@@ -4549,14 +3900,7 @@ cards:
   - open-question
 - uid: CE21024E-F1FE-4122-8336-5BCDB91BD74E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Show margin and order count while hovering over a data point.
-
-
-    {{CHOICE}}
+  question: "Which Power BI option most directly addresses the following need?\n\nShow margin and order count while hovering over a data point.\n\n{{CHOICE}}"
   answer: >-
     Tooltips: Tooltips provide extra information when users hover over report visuals.
 
@@ -4583,7 +3927,7 @@ cards:
   - single-choice
 - uid: 809C8127-4802-4CA8-B072-658D180236B3
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Tooltips, Gateway, Fact table."
   answer: >-
     Correct statements:
 
@@ -4620,15 +3964,7 @@ cards:
   - multiple-choice
 - uid: 6E1D02D9-726E-4FF8-8368-A1261EFFA31E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation. {{S1}}
-
-    - Publish and share: Publishing sends content to the service, while sharing controls access for consumers. {{S2}}
-
-    - Filter direction: ______ stores a copy of source data in the semantic model for fast in-memory queries. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation. {{S1}}\n- Publish and share: Publishing sends content to the service, while sharing controls access for consumers. {{S2}}\n- Filter direction: ______ stores a copy of source data in the semantic model for fast in-memory queries. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4677,15 +4013,7 @@ cards:
   - yes-no
 - uid: 884347EC-1CB4-4A9E-A6B0-95EC3317F53B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}
-
-    - ______ supports data connection, preparation, modeling, and report design. {{M2}}
-
-    - ______ iterates a table and adds evaluated expressions across its rows. {{M3}}
+  question: "Pair each description with the appropriate Power BI concept or service.\n\n- Accessible reports use sufficient contrast, alt text, and logical navigation. {{M1}}\n- ______ supports data connection, preparation, modeling, and report design. {{M2}}\n- ______ iterates a table and adds evaluated expressions across its rows. {{M3}}"
   answer: >-
     - Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
 
@@ -4741,14 +4069,7 @@ cards:
   - matching
 - uid: 886F7BA8-0276-4990-9766-8F04129930EE
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Add alt text and avoid relying on color alone.
-
-
-    **Proposed solution:** Use Accessibility.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Add alt text and avoid relying on color alone.\n\n**Solution to assess:** Use Accessibility.\n\nIs this a suitable way to meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
 
@@ -4771,11 +4092,7 @@ cards:
   - solution-evaluation
 - uid: DD8826C1-707A-4F9F-9E68-F8DD188ACAD4
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Accessibility?
-
-
-    {{CHOICE}}
+  question: "Which statement correctly explains Accessibility?\n\n{{CHOICE}}"
   answer: >-
     Accessibility: Accessible reports use sufficient contrast, alt text, and logical navigation.
 
@@ -4802,7 +4119,7 @@ cards:
   - single-choice
 - uid: C9A6E25D-4C7D-4C14-8A86-A35AA504A884
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Conditional formatting is and when you would use it.
+  question: "Describe Conditional formatting and give one situation where it is useful."
   answer: >-
     Conditional formatting changes visual appearance based on values or rules.
 
@@ -4815,14 +4132,7 @@ cards:
   - open-question
 - uid: 9F0F7196-5BF8-422A-9CDD-5CC9AFBE0A97
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Highlight late deliveries in a table.
-
-
-    {{CHOICE}}
+  question: "Given the situation, which Power BI concept or service is the best fit?\n\nHighlight late deliveries in a table.\n\n{{CHOICE}}"
   answer: >-
     Conditional formatting: Conditional formatting changes visual appearance based on values or rules.
 
@@ -4849,7 +4159,7 @@ cards:
   - single-choice
 - uid: 54C041BA-C5DD-4723-8747-A9A57D12F7D7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: M language, Conditional formatting, Object-level security."
   answer: >-
     Correct statements:
 
@@ -4886,14 +4196,7 @@ cards:
   - multiple-choice
 - uid: 08E84F8F-53AA-4593-AB57-5C18140D94CA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ changes visual appearance based on values or rules."
-
-
-    {{CHOICE}}
+  question: "Which Power BI term best completes the description that follows?\n\n\"______ changes visual appearance based on values or rules.\"\n\n{{CHOICE}}"
   answer: >-
     Conditional formatting: Conditional formatting changes visual appearance based on values or rules.
 
@@ -4919,15 +4222,7 @@ cards:
   - drop-down
 - uid: 6CF4D941-B84B-4DE3-B722-B199DD159171
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - OLS restricts access to selected model tables or columns. {{M1}}
-
-    - ______ determine how a selection affects other visuals on a page. {{M2}}
-
-    - ______ transforms and cleans data before it is loaded into the model. {{M3}}
+  question: "For each description, select its matching Power BI concept or service.\n\n- OLS restricts access to selected model tables or columns. {{M1}}\n- ______ determine how a selection affects other visuals on a page. {{M2}}\n- ______ transforms and cleans data before it is loaded into the model. {{M3}}"
   answer: >-
     - Object-level security: OLS restricts access to selected model tables or columns.
 
@@ -4983,14 +4278,7 @@ cards:
   - matching
 - uid: 667CB8E1-C335-416E-81DA-45342F0B2EB4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Configure a chart to filter rather than highlight another visual.
-
-
-    **Proposed solution:** Use Visual interactions.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Configure a chart to filter rather than highlight another visual.\n\n**Candidate solution:** Use Visual interactions.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Visual interactions: Visual interactions determine how a selection affects other visuals on a page.
 
@@ -5013,11 +4301,7 @@ cards:
   - solution-evaluation
 - uid: 93C3B690-3B8E-48E4-B30A-28E7D81D7F16
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Visual interactions?
-
-
-    {{CHOICE}}
+  question: "How should Visual interactions be understood in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Visual interactions: Visual interactions determine how a selection affects other visuals on a page.
 
@@ -5044,11 +4328,7 @@ cards:
   - single-choice
 - uid: BE3F2628-34A1-4F9C-94A4-722DDFE64F26
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ determine how a selection affects other visuals on a page.
+  question: "Identify the Power BI term needed to complete the statement:\n\n______ determine how a selection affects other visuals on a page."
   answer: >-
     Visual interactions
 
@@ -5061,14 +4341,7 @@ cards:
   - fill-in-the-blank
 - uid: C3A38E3D-A538-4835-8429-2A390E2C1E12
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Use Performance Analyzer to investigate slow visuals.
-
-
-    {{CHOICE}}
+  question: "Which Power BI capability best fits the task below?\n\nUse Performance Analyzer to investigate slow visuals.\n\n{{CHOICE}}"
   answer: >-
     Report performance: Report performance depends on model design, query efficiency, and visual complexity.
 
@@ -5095,7 +4368,7 @@ cards:
   - single-choice
 - uid: 7EAFF79B-944E-4A34-82B9-8781FEC15D13
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Report performance, Accessibility, Power BI service."
   answer: >-
     Correct statements:
 
@@ -5132,14 +4405,7 @@ cards:
   - multiple-choice
 - uid: 28477DEE-7B3A-4A14-8998-50D3709261F8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ depends on model design, query efficiency, and visual complexity."
-
-
-    {{CHOICE}}
+  question: "Select the Power BI capability that matches the statement below.\n\n\"______ depends on model design, query efficiency, and visual complexity.\"\n\n{{CHOICE}}"
   answer: >-
     Report performance: Report performance depends on model design, query efficiency, and visual complexity.
 
@@ -5165,15 +4431,7 @@ cards:
   - drop-down
 - uid: 7D93D59D-8433-41BF-91C6-969FA5A6A83A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Report performance: ______ depends on model design, query efficiency, and visual complexity. {{S1}}
-
-    - Accessibility: ______ organizes fact tables around descriptive dimension tables. {{S2}}
-
-    - SUMX: Merging queries combines rows from different queries using matching keys. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Report performance: ______ depends on model design, query efficiency, and visual complexity. {{S1}}\n- Accessibility: ______ organizes fact tables around descriptive dimension tables. {{S2}}\n- SUMX: Merging queries combines rows from different queries using matching keys. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5222,14 +4480,7 @@ cards:
   - yes-no
 - uid: 0FF9D89C-91FC-4F9A-83A8-F66057C7D283
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Restrict regional managers to their own region's records.
-
-
-    **Proposed solution:** Use Power Query.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Restrict regional managers to their own region's records.\n\n**Suggested solution:** Use Power Query.\n\nDoes the solution satisfy the stated requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Row-level security.
 
@@ -5252,11 +4503,7 @@ cards:
   - solution-evaluation
 - uid: C7A52831-757D-4983-8263-5255990F1517
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Row-level security?
-
-
-    {{CHOICE}}
+  question: "What does Row-level security do in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Row-level security: RLS filters model data according to the viewing user's role.
 
@@ -5283,11 +4530,7 @@ cards:
   - single-choice
 - uid: 3707FD33-BF23-4942-B0E8-C7A9642EB1A6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    RLS filters model data according to the viewing user's role.
+  question: "Identify the Power BI concept or service represented by the description below.\n\nRLS filters model data according to the viewing user's role."
   answer: >-
     Row-level security
 
@@ -5300,7 +4543,7 @@ cards:
   - fill-in-the-blank
 - uid: AEB643C0-3AFC-4A50-AA8F-830BE0602A66
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Row-level security is and when you would use it.
+  question: "Describe Row-level security and give one situation where it is useful."
   answer: >-
     RLS filters model data according to the viewing user's role.
 
@@ -5313,7 +4556,7 @@ cards:
   - open-question
 - uid: 74A58C33-B441-4EA9-B513-B9DB28207F2E
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Visual interactions, Publish and share, Object-level security."
   answer: >-
     Correct statements:
 
@@ -5350,14 +4593,7 @@ cards:
   - multiple-choice
 - uid: 4299EFB9-BCC1-46C1-AD1D-C61DDEAB767C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "OLS restricts access to selected model tables or columns."
-
-
-    {{CHOICE}}
+  question: "Identify the Power BI concept or service represented by this description.\n\n\"OLS restricts access to selected model tables or columns.\"\n\n{{CHOICE}}"
   answer: >-
     Object-level security: OLS restricts access to selected model tables or columns.
 
@@ -5383,15 +4619,7 @@ cards:
   - drop-down
 - uid: E47CBAA4-1C37-475C-BCE2-34492BF947E0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - DAX measures: ______ evaluate dynamically in report filter context. {{S1}}
-
-    - Object-level security: ______ classify and protect supported Power BI content. {{S2}}
-
-    - Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S3}}
+  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- DAX measures: ______ evaluate dynamically in report filter context. {{S1}}\n- Object-level security: ______ classify and protect supported Power BI content. {{S2}}\n- Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5440,15 +4668,7 @@ cards:
   - yes-no
 - uid: 115DDA4A-EF77-4D88-A2AD-D898811CCD81
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - OLS restricts access to selected model tables or columns. {{M1}}
-
-    - Appending queries stacks rows from similarly structured queries. {{M2}}
-
-    - ______ iterates a table and adds evaluated expressions across its rows. {{M3}}
+  question: "For each description, select its matching Power BI concept or service.\n\n- OLS restricts access to selected model tables or columns. {{M1}}\n- Appending queries stacks rows from similarly structured queries. {{M2}}\n- ______ iterates a table and adds evaluated expressions across its rows. {{M3}}"
   answer: >-
     - Object-level security: OLS restricts access to selected model tables or columns.
 
@@ -5504,11 +4724,7 @@ cards:
   - matching
 - uid: 4C9F5B01-A93F-4474-834F-762DDEF58505
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Workspaces?
-
-
-    {{CHOICE}}
+  question: "Which description accurately characterizes Workspaces?\n\n{{CHOICE}}"
   answer: >-
     Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
 
@@ -5535,11 +4751,7 @@ cards:
   - single-choice
 - uid: 6EC4A08A-F876-43B4-9EA4-5F6F48B29A40
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ organize collaboration, permissions, reports, and semantic models.
+  question: "Which Power BI term belongs in the blank below?\n\n______ organize collaboration, permissions, reports, and semantic models."
   answer: >-
     Workspaces
 
@@ -5552,7 +4764,7 @@ cards:
   - fill-in-the-blank
 - uid: 09E4C0AC-A85E-4105-A78A-57D5EA45BCC5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Workspaces is and when you would use it.
+  question: "Describe Workspaces and give one situation where it is useful."
   answer: >-
     Workspaces organize collaboration, permissions, reports, and semantic models.
 
@@ -5565,14 +4777,7 @@ cards:
   - open-question
 - uid: 977F4AF9-82B0-4C33-8DAA-D2F58CC1D172
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Give contributors a workspace role appropriate to their duties.
-
-
-    {{CHOICE}}
+  question: "For the task described, which Power BI capability should be selected?\n\nGive contributors a workspace role appropriate to their duties.\n\n{{CHOICE}}"
   answer: >-
     Workspaces: Workspaces organize collaboration, permissions, reports, and semantic models.
 
@@ -5599,14 +4804,7 @@ cards:
   - single-choice
 - uid: E59C7865-AE8F-49AC-A9A6-2D82A9D7513C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ distribute curated content to intended audiences."
-
-
-    {{CHOICE}}
+  question: "Which Power BI concept or service is described below?\n\n\"______ distribute curated content to intended audiences.\"\n\n{{CHOICE}}"
   answer: >-
     Power BI apps: Power BI apps distribute curated content to intended audiences.
 
@@ -5632,15 +4830,7 @@ cards:
   - drop-down
 - uid: 6B4BB9BE-EE0E-4E31-89C1-A7842ACDDEE4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Slicers: ______ enable interactive filtering directly on report pages. {{S1}}
-
-    - Date table: ______ provides a complete calendar for consistent time intelligence. {{S2}}
-
-    - Power BI apps: ______ determine how a selection affects other visuals on a page. {{S3}}
+  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Slicers: ______ enable interactive filtering directly on report pages. {{S1}}\n- Date table: ______ provides a complete calendar for consistent time intelligence. {{S2}}\n- Power BI apps: ______ determine how a selection affects other visuals on a page. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5689,15 +4879,7 @@ cards:
   - yes-no
 - uid: DDAFD097-3C0C-45B3-AF07-493395D6A1DF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ evaluates a DAX expression under modified filter context. {{M1}}
-
-    - Missing values need deliberate treatment based on business meaning. {{M2}}
-
-    - ______ distribute curated content to intended audiences. {{M3}}
+  question: "Identify the Power BI concept or service represented by each item.\n\n- ______ evaluates a DAX expression under modified filter context. {{M1}}\n- Missing values need deliberate treatment based on business meaning. {{M2}}\n- ______ distribute curated content to intended audiences. {{M3}}"
   answer: >-
     - CALCULATE: CALCULATE evaluates a DAX expression under modified filter context.
 
@@ -5753,14 +4935,7 @@ cards:
   - matching
 - uid: CA0135D8-731A-4424-8FAA-491F5C510B01
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Publish a stable set of executive reports through an app.
-
-
-    **Proposed solution:** Use Power BI apps.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Publish a stable set of executive reports through an app.\n\n**Proposed response:** Use Power BI apps.\n\nDoes this response fulfill the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Power BI apps: Power BI apps distribute curated content to intended audiences.
 
@@ -5783,11 +4958,7 @@ cards:
   - solution-evaluation
 - uid: 2386E83A-0C3A-4771-8ACB-DB6ED24DA949
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ updates imported semantic models from their sources.
+  question: "Supply the Power BI term that completes this statement:\n\n______ updates imported semantic models from their sources."
   answer: >-
     Scheduled refresh
 
@@ -5800,7 +4971,7 @@ cards:
   - fill-in-the-blank
 - uid: 92D46B65-7DA7-48C6-9577-7456F185296A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Scheduled refresh is and when you would use it.
+  question: "Describe Scheduled refresh and give one situation where it is useful."
   answer: >-
     Scheduled refresh updates imported semantic models from their sources.
 
@@ -5813,14 +4984,7 @@ cards:
   - open-question
 - uid: 3BAD1061-DFD5-4D51-9ECB-E0F31BCD5EAB
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Refresh an Import model after nightly data loads.
-
-
-    {{CHOICE}}
+  question: "Which Power BI option most directly addresses the following need?\n\nRefresh an Import model after nightly data loads.\n\n{{CHOICE}}"
   answer: >-
     Scheduled refresh: Scheduled refresh updates imported semantic models from their sources.
 
@@ -5847,7 +5011,7 @@ cards:
   - single-choice
 - uid: 85547C92-9CE4-4A6E-90A0-D8470CBFEEAD
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Tooltips, Scheduled refresh, Data types."
   answer: >-
     Correct statements:
 
@@ -5884,15 +5048,7 @@ cards:
   - multiple-choice
 - uid: C8707F96-E9A2-4EAD-9EF7-420121D8753E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Gateway: ______ includes filters from visuals, slicers, relationships, and DAX. {{S1}}
-
-    - Workspaces: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}
-
-    - Power BI Desktop: ______ includes filters from visuals, slicers, relationships, and DAX. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Gateway: ______ includes filters from visuals, slicers, relationships, and DAX. {{S1}}\n- Workspaces: ______ organize collaboration, permissions, reports, and semantic models. {{S2}}\n- Power BI Desktop: ______ includes filters from visuals, slicers, relationships, and DAX. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5941,15 +5097,7 @@ cards:
   - yes-no
 - uid: FA8626AB-5877-4231-8578-CC4F385AF53E
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ distribute curated content to intended audiences. {{M1}}
-
-    - ______ securely bridges supported cloud services to on-premises sources. {{M2}}
-
-    - Publishing sends content to the service, while sharing controls access for consumers. {{M3}}
+  question: "Select the best Power BI match for each description.\n\n- ______ distribute curated content to intended audiences. {{M1}}\n- ______ securely bridges supported cloud services to on-premises sources. {{M2}}\n- Publishing sends content to the service, while sharing controls access for consumers. {{M3}}"
   answer: >-
     - Power BI apps: Power BI apps distribute curated content to intended audiences.
 
@@ -6005,14 +5153,7 @@ cards:
   - matching
 - uid: 0BA4FC43-1276-4D5A-8D01-F68E8547267A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Refresh a semantic model based on a private SQL Server.
-
-
-    **Proposed solution:** Use Gateway.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Refresh a semantic model based on a private SQL Server.\n\n**Solution to assess:** Use Gateway.\n\nIs this a suitable way to meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Gateway: A gateway securely bridges supported cloud services to on-premises sources.
 
@@ -6035,11 +5176,7 @@ cards:
   - solution-evaluation
 - uid: 9FAC2DBE-324F-4633-AE16-B4A6D78CE6D0
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Gateway?
-
-
-    {{CHOICE}}
+  question: "Which statement correctly explains Gateway?\n\n{{CHOICE}}"
   answer: >-
     Gateway: A gateway securely bridges supported cloud services to on-premises sources.
 
@@ -6066,7 +5203,7 @@ cards:
   - single-choice
 - uid: D70ABB6F-5A7D-4029-9B90-2A462453BB74
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Incremental refresh is and when you would use it.
+  question: "Describe Incremental refresh and give one situation where it is useful."
   answer: >-
     Incremental refresh processes only selected partitions rather than all historical data.
 
@@ -6079,14 +5216,7 @@ cards:
   - open-question
 - uid: E009DC46-8154-4EBB-85DB-2353DB47574A
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Refresh recent transactions while retaining archived history.
-
-
-    {{CHOICE}}
+  question: "Given the situation, which Power BI concept or service is the best fit?\n\nRefresh recent transactions while retaining archived history.\n\n{{CHOICE}}"
   answer: >-
     Incremental refresh: Incremental refresh processes only selected partitions rather than all historical data.
 
@@ -6113,7 +5243,7 @@ cards:
   - single-choice
 - uid: B250AE27-4667-4383-9245-C1C4524E19DF
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Cardinality, Incremental refresh, Merge queries."
   answer: >-
     Correct statements:
 
@@ -6150,14 +5280,7 @@ cards:
   - multiple-choice
 - uid: 958AA7ED-400A-4BF7-8B88-62F3829F630C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ processes only selected partitions rather than all historical data."
-
-
-    {{CHOICE}}
+  question: "Which Power BI term best completes the description that follows?\n\n\"______ processes only selected partitions rather than all historical data.\"\n\n{{CHOICE}}"
   answer: >-
     Incremental refresh: Incremental refresh processes only selected partitions rather than all historical data.
 
@@ -6183,15 +5306,7 @@ cards:
   - drop-down
 - uid: A8261CFE-F81E-4057-AB26-B969CE2D2D62
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ classify and protect supported Power BI content. {{M1}}
-
-    - ______ shows dependencies among datasets, reports, and related artifacts. {{M2}}
-
-    - ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}
+  question: "Choose the Power BI concept or service that corresponds to every description.\n\n- ______ classify and protect supported Power BI content. {{M1}}\n- ______ shows dependencies among datasets, reports, and related artifacts. {{M2}}\n- ______ stores a copy of source data in the semantic model for fast in-memory queries. {{M3}}"
   answer: >-
     - Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
 
@@ -6247,14 +5362,7 @@ cards:
   - matching
 - uid: 75C306A6-B7CD-4B7C-AD55-E90C4996404F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Label an executive report as confidential.
-
-
-    **Proposed solution:** Use Sensitivity labels.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Label an executive report as confidential.\n\n**Candidate solution:** Use Sensitivity labels.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
 
@@ -6277,11 +5385,7 @@ cards:
   - solution-evaluation
 - uid: 84241EA0-CB00-47D9-8095-CC34BBDB98B8
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Sensitivity labels?
-
-
-    {{CHOICE}}
+  question: "How should Sensitivity labels be understood in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Sensitivity labels: Sensitivity labels classify and protect supported Power BI content.
 
@@ -6308,11 +5412,7 @@ cards:
   - single-choice
 - uid: 3A557D3F-1BDE-4AB6-991E-684034D07720
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ classify and protect supported Power BI content.
+  question: "Identify the Power BI term needed to complete the statement:\n\n______ classify and protect supported Power BI content."
   answer: >-
     Sensitivity labels
 
@@ -6325,14 +5425,7 @@ cards:
   - fill-in-the-blank
 - uid: 1836D8EC-9EB8-4642-A44D-01EFCB5CAED8
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Mark a validated semantic model as certified.
-
-
-    {{CHOICE}}
+  question: "Which Power BI capability best fits the task below?\n\nMark a validated semantic model as certified.\n\n{{CHOICE}}"
   answer: >-
     Endorsement: Endorsement highlights trusted or certified Power BI content in an organization.
 
@@ -6359,7 +5452,7 @@ cards:
   - single-choice
 - uid: 4F7062DD-B8BE-4E9B-838C-AD624A6771E5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Endorsement, Lineage view, SUMX."
   answer: >-
     Correct statements:
 
@@ -6396,14 +5489,7 @@ cards:
   - multiple-choice
 - uid: 879AB308-0340-4CCD-A056-8B3BABC2354C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ highlights trusted or certified Power BI content in an organization."
-
-
-    {{CHOICE}}
+  question: "Select the Power BI capability that matches the statement below.\n\n\"______ highlights trusted or certified Power BI content in an organization.\"\n\n{{CHOICE}}"
   answer: >-
     Endorsement: Endorsement highlights trusted or certified Power BI content in an organization.
 
@@ -6429,15 +5515,7 @@ cards:
   - drop-down
 - uid: 34675C35-86C9-499A-BB62-102C3E207786
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Drillthrough: ______ navigates to a target detail page with relevant filter context. {{S1}}
-
-    - Endorsement: ______ provide extra information when users hover over report visuals. {{S2}}
-
-    - Bookmarks: ______ provide extra information when users hover over report visuals. {{S3}}
+  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Drillthrough: ______ navigates to a target detail page with relevant filter context. {{S1}}\n- Endorsement: ______ provide extra information when users hover over report visuals. {{S2}}\n- Bookmarks: ______ provide extra information when users hover over report visuals. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6486,14 +5564,7 @@ cards:
   - yes-no
 - uid: B5DDA25D-6AA1-4EE2-A728-0F7B3D96CD3B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Understand which reports may be affected by changing a model.
-
-
-    **Proposed solution:** Use Lineage view.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Understand which reports may be affected by changing a model.\n\n**Suggested solution:** Use Lineage view.\n\nDoes the solution satisfy the stated requirement? {{SOLUTION}}"
   answer: >-
     Yes. Lineage view: Lineage view shows dependencies among datasets, reports, and related artifacts.
 
@@ -6516,11 +5587,7 @@ cards:
   - solution-evaluation
 - uid: 08C4E0A3-EC60-4CF2-9C29-0C916D323138
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Lineage view?
-
-
-    {{CHOICE}}
+  question: "What does Lineage view do in Power BI?\n\n{{CHOICE}}"
   answer: >-
     Lineage view: Lineage view shows dependencies among datasets, reports, and related artifacts.
 
@@ -6547,11 +5614,7 @@ cards:
   - single-choice
 - uid: 5B13F358-3036-4E46-A7F6-7EB64CF58EEB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ shows dependencies among datasets, reports, and related artifacts.
+  question: "Fill in the missing Power BI term:\n\n______ shows dependencies among datasets, reports, and related artifacts."
   answer: >-
     Lineage view
 
@@ -6564,7 +5627,7 @@ cards:
   - fill-in-the-blank
 - uid: AB7FEF50-3EAD-4740-89B0-53EA1EA4C2AF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Lineage view is and when you would use it.
+  question: "Describe Lineage view and give one situation where it is useful."
   answer: >-
     Lineage view shows dependencies among datasets, reports, and related artifacts.
 
@@ -6577,7 +5640,7 @@ cards:
   - open-question
 - uid: 0B10F1D4-50C1-4FB5-A3A8-C8EEF4A378C8
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Select every accurate concept-and-description pairing for these Power BI topics: Analyze in Excel, CALCULATE, Filter context."
   answer: >-
     Correct statements:
 
@@ -6614,14 +5677,7 @@ cards:
   - multiple-choice
 - uid: 0619B865-828F-4DE1-B94B-9A53B59AE1E7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ lets authorized users explore a Power BI semantic model from Excel."
-
-
-    {{CHOICE}}
+  question: "Identify the Power BI concept or service represented by this description.\n\n\"______ lets authorized users explore a Power BI semantic model from Excel.\"\n\n{{CHOICE}}"
   answer: >-
     Analyze in Excel: Analyze in Excel lets authorized users explore a Power BI semantic model from Excel.
 
@@ -6647,15 +5703,7 @@ cards:
   - drop-down
 - uid: BBAADCAD-F4F9-4DCD-B478-7B4602137789
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Analyze in Excel: ______ formulas compare measures across calendar periods. {{S1}}
-
-    - Tooltips: ______ provide extra information when users hover over report visuals. {{S2}}
-
-    - Append queries: ______ formulas compare measures across calendar periods. {{S3}}
+  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Analyze in Excel: ______ formulas compare measures across calendar periods. {{S1}}\n- Tooltips: ______ provide extra information when users hover over report visuals. {{S2}}\n- Append queries: ______ formulas compare measures across calendar periods. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6704,15 +5752,7 @@ cards:
   - yes-no
 - uid: CD234248-A38F-4DC5-8076-8D2626854AEB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ makes measures interpretable as currency, percentages, or other units. {{M1}}
-
-    - OLS restricts access to selected model tables or columns. {{M2}}
-
-    - ______ lets authorized users explore a Power BI semantic model from Excel. {{M3}}
+  question: "Choose the Power BI concept or service that corresponds to every description.\n\n- ______ makes measures interpretable as currency, percentages, or other units. {{M1}}\n- OLS restricts access to selected model tables or columns. {{M2}}\n- ______ lets authorized users explore a Power BI semantic model from Excel. {{M3}}"
   answer: >-
     - Measure formatting: Formatting makes measures interpretable as currency, percentages, or other units.
 
@@ -6768,11 +5808,7 @@ cards:
   - matching
 - uid: 8DC34BE4-EF17-45DE-B0EA-34FFF7368F55
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Publish and share?
-
-
-    {{CHOICE}}
+  question: "Which description accurately characterizes Publish and share?\n\n{{CHOICE}}"
   answer: >-
     Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
 
@@ -6799,11 +5835,7 @@ cards:
   - single-choice
 - uid: 66A9DE9B-529C-45E5-A7A3-059FCB625596
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Publishing sends content to the service, while sharing controls access for consumers.
+  question: "Identify the Power BI concept or service represented by the description below.\n\nPublishing sends content to the service, while sharing controls access for consumers."
   answer: >-
     Publish and share
 
@@ -6816,7 +5848,7 @@ cards:
   - fill-in-the-blank
 - uid: B8B217E3-3A0F-4802-B9DD-7967CE6EA444
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Publish and share is and when you would use it.
+  question: "Describe Publish and share and give one situation where it is useful."
   answer: >-
     Publishing sends content to the service, while sharing controls access for consumers.
 
@@ -6829,14 +5861,7 @@ cards:
   - open-question
 - uid: A9A4ED68-FDD7-4669-A6E8-E912C5DDAFC7
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Publish a report and grant access through an approved audience.
-
-
-    {{CHOICE}}
+  question: "For the task described, which Power BI capability should be selected?\n\nPublish a report and grant access through an approved audience.\n\n{{CHOICE}}"
   answer: >-
     Publish and share: Publishing sends content to the service, while sharing controls access for consumers.
 
@@ -6863,14 +5888,7 @@ cards:
   - single-choice
 - uid: 15059A41-C858-4A12-BCBE-55D6E5F1312D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ are pinned visual snapshots or artifacts in the Power BI service."
-
-
-    {{CHOICE}}
+  question: "Which Power BI concept or service is described below?\n\n\"______ are pinned visual snapshots or artifacts in the Power BI service.\"\n\n{{CHOICE}}"
   answer: >-
     Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
 
@@ -6896,15 +5914,7 @@ cards:
   - drop-down
 - uid: E5F87020-F0DF-4BB6-A40D-CCF6B0D61296
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S1}}
-
-    - Slicers: ______ provides a complete calendar for consistent time intelligence. {{S2}}
-
-    - DIVIDE: ______ performs division while handling zero or blank denominators safely. {{S3}}
+  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Dashboard tiles: ______ are pinned visual snapshots or artifacts in the Power BI service. {{S1}}\n- Slicers: ______ provides a complete calendar for consistent time intelligence. {{S2}}\n- DIVIDE: ______ performs division while handling zero or blank denominators safely. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6953,15 +5963,7 @@ cards:
   - yes-no
 - uid: 02F0EEB5-BC63-461B-A5C4-DC9016E87820
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ stores measurable events and foreign keys to dimensions. {{M1}}
-
-    - ______ organize collaboration, permissions, reports, and semantic models. {{M2}}
-
-    - ______ are pinned visual snapshots or artifacts in the Power BI service. {{M3}}
+  question: "Pair each description with the appropriate Power BI concept or service.\n\n- ______ stores measurable events and foreign keys to dimensions. {{M1}}\n- ______ organize collaboration, permissions, reports, and semantic models. {{M2}}\n- ______ are pinned visual snapshots or artifacts in the Power BI service. {{M3}}"
   answer: >-
     - Fact table: A fact table stores measurable events and foreign keys to dimensions.
 
@@ -7017,14 +6019,7 @@ cards:
   - matching
 - uid: 15DC0A25-57B2-453F-9B9F-50D7CF45DBE5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Pin a key KPI to a management dashboard.
-
-
-    **Proposed solution:** Use Dashboard tiles.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Requirement:** Pin a key KPI to a management dashboard.\n\n**Proposed response:** Use Dashboard tiles.\n\nDoes this response fulfill the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Dashboard tiles: Dashboard tiles are pinned visual snapshots or artifacts in the Power BI service.
 

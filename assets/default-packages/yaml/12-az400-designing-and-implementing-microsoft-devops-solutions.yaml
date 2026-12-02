@@ -5,11 +5,8 @@ language: en
 cards:
 - uid: B2A53D88-460D-483F-8308-B14312E2DEDA
   instructions: Choose the best answer.
-  question: >-
-    What does lead time for changes measure?
+  question: "For the AZ-400 Flow Metrics objective, which quantity or outcome is measured by lead time for changes? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: The time from a code change being committed to that change running successfully in production.
   elements:
   - id: CHOICE
@@ -32,7 +29,9 @@ cards:
   - single-choice
 - uid: 0C83D8BB-997E-4CB6-BB4E-B7A9702C0F13
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Flow Metrics objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -66,15 +65,8 @@ cards:
   - multiple-choice
 - uid: A9681A65-F658-4206-958C-3E4A79CD8A19
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Flow Metrics review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is a pipeline artifact?\", is this proposed response correct? \"A versioned output of a build or pipeline stage that downstream stages can consume\" {{S1}}\n- For the prompt \"Why use workload identity federation in deployment pipelines?\", is this proposed response correct? \"To apply consistent steps and reduce duplication across many pipelines\" {{S2}}\n- For the prompt \"What does lead time for changes measure?\", is this proposed response correct? \"To apply consistent steps and reduce duplication across many pipelines\" {{S3}}"
 
-
-    - What is a pipeline artifact? Answer: A versioned output of a build or pipeline stage that downstream stages can consume. {{S1}}
-
-    - Why use workload identity federation in deployment pipelines? Answer: To apply consistent steps and reduce duplication across many pipelines. {{S2}}
-
-    - What does lead time for changes measure? Answer: To apply consistent steps and reduce duplication across many pipelines. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -120,15 +112,8 @@ cards:
   - yes-no
 - uid: 073BEAD6-090D-4E5B-BE6C-A91342D7D77C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Flow Metrics review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why use workload identity federation in deployment pipelines?\" {{M1}}\n- Select the best explanation for this prompt: \"Why introduce reusable YAML templates?\" {{M2}}\n- Select the best explanation for this prompt: \"What does lead time for changes measure?\" {{M3}}"
 
-
-    - Why use workload identity federation in deployment pipelines? {{M1}}
-
-    - Why introduce reusable YAML templates? {{M2}}
-
-    - What does lead time for changes measure? {{M3}}
   answer: >-
     - Why use workload identity federation in deployment pipelines? Answer: It exchanges trusted identity tokens for cloud access without storing long-lived client secrets.
 
@@ -181,11 +166,8 @@ cards:
   - matching
 - uid: D9F9FEEE-68CA-42D0-A981-2E3FA670E604
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does mean time to restore service measure?
+  question: "For the AZ-400 Recovery Metric objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: The average time required to restore service after a production failure.
   elements:
   - id: CHOICE
@@ -207,7 +189,9 @@ cards:
   - drop-down
 - uid: E7977FE0-E531-4213-A56E-AE846F51F199
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does mean time to restore service measure?
+  question: "For the AZ-400 Recovery Metric objective, answer this question in your own words: What does mean time to restore service measure?"
+
+
   answer: The average time required to restore service after a production failure.
   elements: []
   tags:
@@ -216,11 +200,8 @@ cards:
   - open-question
 - uid: 8844B220-6607-477C-8E2B-A6656444699D
   instructions: Choose the best answer.
-  question: >-
-    What does mean time to restore service measure?
+  question: "For the AZ-400 Recovery Metric objective, which quantity or outcome is measured by mean time to restore service? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: The average time required to restore service after a production failure.
   elements:
   - id: CHOICE
@@ -243,7 +224,9 @@ cards:
   - single-choice
 - uid: 338599CD-181E-446B-B042-A49717F34EC0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Recovery Metric objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -277,15 +260,8 @@ cards:
   - multiple-choice
 - uid: 45DD31AB-EF2E-4996-866E-FC5E6459B1C9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Deployment Frequency review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does CodeQL contribute to a secure pipeline?\" {{M1}}\n- Select the best explanation for this prompt: \"When should Git Large File Storage be considered?\" {{M2}}\n- Select the best explanation for this prompt: \"What does deployment frequency indicate?\" {{M3}}"
 
-
-    - What does CodeQL contribute to a secure pipeline? {{M1}}
-
-    - When should Git Large File Storage be considered? {{M2}}
-
-    - What does deployment frequency indicate? {{M3}}
   answer: >-
     - What does CodeQL contribute to a secure pipeline? Answer: Static analysis of source code to identify certain classes of security vulnerabilities.
 
@@ -338,14 +314,8 @@ cards:
   - matching
 - uid: 5BAE8FF8-FACB-4D69-A21E-EDB08B8B7E2A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does deployment frequency indicate?
+  question: "In an AZ-400 review, assess this response to \"What does deployment frequency indicate\": \"The time from a code change being committed to that change running successfully in production\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** The time from a code change being committed to that change running successfully in production.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: How often an organization successfully deploys changes to production.'
   elements:
   - id: SOLUTION
@@ -364,11 +334,8 @@ cards:
   - solution-evaluation
 - uid: 31E6B794-11E2-4C07-B2AF-EFA4E3E6C318
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does deployment frequency indicate?
+  question: "For the AZ-400 Deployment Frequency objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: How often an organization successfully deploys changes to production.
   elements:
   - id: CHOICE
@@ -390,7 +357,9 @@ cards:
   - drop-down
 - uid: E05AF6C9-EACC-4897-98E7-47B9D77321DE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does deployment frequency indicate?
+  question: "For the AZ-400 Deployment Frequency objective, answer this question in your own words: What does deployment frequency indicate?"
+
+
   answer: How often an organization successfully deploys changes to production.
   elements: []
   tags:
@@ -399,7 +368,9 @@ cards:
   - open-question
 - uid: EED536B4-0DC3-4836-B37C-5842B47CCA23
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Change Failure Rate objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -433,15 +404,8 @@ cards:
   - multiple-choice
 - uid: 08F1EBAF-D634-47FF-8B58-1465F67F1E56
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Change Failure Rate review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"How should pipeline deployment permissions be scoped?\", is this proposed response correct? \"Grant only the minimum required access to the intended environments and actions\" {{S1}}\n- For the prompt \"What does change failure rate represent?\", is this proposed response correct? \"A configured authentication link that lets pipelines access an external resource or service\" {{S2}}\n- For the prompt \"How does blue-green deployment reduce release risk?\", is this proposed response correct? \"It switches traffic between two provisioned environments, allowing a rapid rollback\" {{S3}}"
 
-
-    - How should pipeline deployment permissions be scoped? Answer: Grant only the minimum required access to the intended environments and actions. {{S1}}
-
-    - What does change failure rate represent? Answer: A configured authentication link that lets pipelines access an external resource or service. {{S2}}
-
-    - How does blue-green deployment reduce release risk? Answer: It switches traffic between two provisioned environments, allowing a rapid rollback. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -487,15 +451,8 @@ cards:
   - yes-no
 - uid: 54D3428E-88CD-4252-9C11-1243AE1702C3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Change Failure Rate review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is a pipeline artifact?\" {{M1}}\n- Select the best explanation for this prompt: \"What does change failure rate represent?\" {{M2}}\n- Select the best explanation for this prompt: \"How can Azure App Service deployment slots support safer releases?\" {{M3}}"
 
-
-    - What is a pipeline artifact? {{M1}}
-
-    - What does change failure rate represent? {{M2}}
-
-    - How can Azure App Service deployment slots support safer releases? {{M3}}
   answer: >-
     - What is a pipeline artifact? Answer: A versioned output of a build or pipeline stage that downstream stages can consume.
 
@@ -548,14 +505,8 @@ cards:
   - matching
 - uid: 42C161B9-E6CA-4B1A-9F76-D99FFB6BB9BB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does change failure rate represent?
+  question: "In an AZ-400 review, assess this response to \"What does change failure rate represent\": \"Run them early on each relevant change to catch small regressions quickly\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Run them early on each relevant change to catch small regressions quickly.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: The percentage of deployments that cause a failure requiring remediation.'
   elements:
   - id: SOLUTION
@@ -574,7 +525,9 @@ cards:
   - solution-evaluation
 - uid: A3DCB7FF-4AE7-4B97-92D3-8680276C2855
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the core branching pattern of GitHub Flow?
+  question: "For the AZ-400 Github Flow objective, give a concise definition of the core branching pattern of GitHub Flow."
+
+
   answer: Create a short-lived branch, open a pull request, review it, and merge to the main branch.
   elements: []
   tags:
@@ -583,11 +536,8 @@ cards:
   - open-question
 - uid: 996E0A12-D222-44C5-BD02-979E5587973C
   instructions: Choose the best answer.
-  question: >-
-    What is the core branching pattern of GitHub Flow?
+  question: "For the AZ-400 Github Flow objective, which description correctly defines the core branching pattern of GitHub Flow? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Create a short-lived branch, open a pull request, review it, and merge to the main branch.
   elements:
   - id: CHOICE
@@ -610,7 +560,9 @@ cards:
   - single-choice
 - uid: 805DA55E-AD16-4912-8CDF-61632E3E538E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Github Flow objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -644,15 +596,8 @@ cards:
   - multiple-choice
 - uid: D03E7219-7766-4344-B65F-BD231374D56F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Github Flow review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why run load testing before a significant release?\", is this proposed response correct? \"To evaluate response times, capacity, and reliability under expected or peak demand\" {{S1}}\n- For the prompt \"What is the core branching pattern of GitHub Flow?\", is this proposed response correct? \"Create a short-lived branch, open a pull request, review it, and merge to the main branch\" {{S2}}\n- For the prompt \"When is a self-hosted pipeline agent useful?\", is this proposed response correct? \"To detect accidentally committed credentials and reduce credential exposure\" {{S3}}"
 
-
-    - Why run load testing before a significant release? Answer: To evaluate response times, capacity, and reliability under expected or peak demand. {{S1}}
-
-    - What is the core branching pattern of GitHub Flow? Answer: Create a short-lived branch, open a pull request, review it, and merge to the main branch. {{S2}}
-
-    - When is a self-hosted pipeline agent useful? Answer: To detect accidentally committed credentials and reduce credential exposure. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -698,14 +643,8 @@ cards:
   - yes-no
 - uid: 8AAF7021-0782-4AE4-848F-669E9A19714F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why require pull request reviews before merging?
+  question: "In an AZ-400 review, assess this response to \"Why require pull request reviews before merging\": \"To require authorized review before deploying to sensitive environments\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To require authorized review before deploying to sensitive environments.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To introduce peer evaluation and catch defects before changes enter a protected branch.'
   elements:
   - id: SOLUTION
@@ -724,11 +663,8 @@ cards:
   - solution-evaluation
 - uid: 1109D2CC-D16E-4A47-BC7B-1936DD14A476
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why require pull request reviews before merging?
+  question: "For the AZ-400 Pull Request Review objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To introduce peer evaluation and catch defects before changes enter a protected branch.
   elements:
   - id: CHOICE
@@ -750,7 +686,9 @@ cards:
   - drop-down
 - uid: 5A05B4CA-3AC4-4052-B182-0E9E62D8852B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why require pull request reviews before merging?
+  question: "For the AZ-400 Pull Request Review objective, explain the purpose of require pull request reviews before merging."
+
+
   answer: To introduce peer evaluation and catch defects before changes enter a protected branch.
   elements: []
   tags:
@@ -759,11 +697,8 @@ cards:
   - open-question
 - uid: D5EB6F5F-87C9-4001-A1D5-49589C8991E2
   instructions: Choose the best answer.
-  question: >-
-    Why require pull request reviews before merging?
+  question: "For the AZ-400 Pull Request Review objective, what purpose is served by requireing pull request reviews before merging? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To introduce peer evaluation and catch defects before changes enter a protected branch.
   elements:
   - id: CHOICE
@@ -786,15 +721,8 @@ cards:
   - single-choice
 - uid: 438A1416-AED7-4CAD-8572-06B84AE6DBDB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Branch Protection review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What do GitHub branch protection rules enforce?\", is this proposed response correct? \"Controls such as required reviews, passing status checks, and restrictions on force pushes\" {{S1}}\n- For the prompt \"What do CI triggers do in an automated pipeline?\", is this proposed response correct? \"Work items, backlogs, sprint planning, and traceability of development work\" {{S2}}\n- For the prompt \"What do integration tests validate in a pipeline?\", is this proposed response correct? \"To query and analyze log and telemetry data efficiently\" {{S3}}"
 
-
-    - What do GitHub branch protection rules enforce? Answer: Controls such as required reviews, passing status checks, and restrictions on force pushes. {{S1}}
-
-    - What do CI triggers do in an automated pipeline? Answer: Work items, backlogs, sprint planning, and traceability of development work. {{S2}}
-
-    - What do integration tests validate in a pipeline? Answer: To query and analyze log and telemetry data efficiently. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -840,15 +768,8 @@ cards:
   - yes-no
 - uid: FE37FE57-7E01-4F9F-BDD3-64432ABC30B6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Branch Protection review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does CodeQL contribute to a secure pipeline?\" {{M1}}\n- Select the best explanation for this prompt: \"What do GitHub branch protection rules enforce?\" {{M2}}\n- Select the best explanation for this prompt: \"What does code coverage show?\" {{M3}}"
 
-
-    - What does CodeQL contribute to a secure pipeline? {{M1}}
-
-    - What do GitHub branch protection rules enforce? {{M2}}
-
-    - What does code coverage show? {{M3}}
   answer: >-
     - What does CodeQL contribute to a secure pipeline? Answer: Static analysis of source code to identify certain classes of security vulnerabilities.
 
@@ -901,14 +822,8 @@ cards:
   - matching
 - uid: 68DE5862-7BDA-4183-BF3B-6DF4A221CD79
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What do GitHub branch protection rules enforce?
+  question: "In an AZ-400 review, assess this response to \"What do GitHub branch protection rules enforce\": \"Grant only the minimum required access to the intended environments and actions\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Grant only the minimum required access to the intended environments and actions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Controls such as required reviews, passing status checks, and restrictions on force pushes.'
   elements:
   - id: SOLUTION
@@ -927,11 +842,8 @@ cards:
   - solution-evaluation
 - uid: 38E46969-6168-4E1B-AB14-2078BFB1683A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What do GitHub branch protection rules enforce?
+  question: "For the AZ-400 Branch Protection objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Controls such as required reviews, passing status checks, and restrictions on force pushes.
   elements:
   - id: CHOICE
@@ -953,11 +865,8 @@ cards:
   - drop-down
 - uid: 4D03741E-3EB7-401D-B23C-5A23EE84915A
   instructions: Choose the best answer.
-  question: >-
-    When should Git Large File Storage be considered?
+  question: "For the AZ-400 Git Lfs objective, under what circumstances should Git Large File Storage be considered? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When a repository contains large binary assets that would otherwise bloat Git history.
   elements:
   - id: CHOICE
@@ -980,7 +889,9 @@ cards:
   - single-choice
 - uid: F9202C21-6023-48FE-AC08-07F8368C5343
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Git Lfs objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1014,15 +925,8 @@ cards:
   - multiple-choice
 - uid: 66DE5FE7-D3AD-42AF-8125-9A49AFDB14A1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Git Lfs review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is a key advantage of defining pipelines in YAML?\", is this proposed response correct? \"Pipeline definitions can be version-controlled and reviewed alongside application code\" {{S1}}\n- For the prompt \"When should Git Large File Storage be considered?\", is this proposed response correct? \"They enforce checks such as required reviews and successful builds before pull requests complete\" {{S2}}\n- For the prompt \"Why plan a rollback mechanism before a release?\", is this proposed response correct? \"They enforce checks such as required reviews and successful builds before pull requests complete\" {{S3}}"
 
-
-    - What is a key advantage of defining pipelines in YAML? Answer: Pipeline definitions can be version-controlled and reviewed alongside application code. {{S1}}
-
-    - When should Git Large File Storage be considered? Answer: They enforce checks such as required reviews and successful builds before pull requests complete. {{S2}}
-
-    - Why plan a rollback mechanism before a release? Answer: They enforce checks such as required reviews and successful builds before pull requests complete. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1068,15 +972,8 @@ cards:
   - yes-no
 - uid: CB97DA78-8C8D-4D6C-829E-800C37919AD0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Git Lfs review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is an Azure DevOps service connection?\" {{M1}}\n- Select the best explanation for this prompt: \"Why choose Microsoft- or GitHub-hosted build runners?\" {{M2}}\n- Select the best explanation for this prompt: \"When should Git Large File Storage be considered?\" {{M3}}"
 
-
-    - What is an Azure DevOps service connection? {{M1}}
-
-    - Why choose Microsoft- or GitHub-hosted build runners? {{M2}}
-
-    - When should Git Large File Storage be considered? {{M3}}
   answer: >-
     - What is an Azure DevOps service connection? Answer: A configured authentication link that lets pipelines access an external resource or service.
 
@@ -1129,11 +1026,8 @@ cards:
   - matching
 - uid: 02495BF6-2557-42B7-9CB1-422796317BF6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does git revert do?
+  question: "For the AZ-400 Git Revert objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: It creates a new commit that undoes changes introduced by an earlier commit without rewriting published history.
   elements:
   - id: CHOICE
@@ -1155,7 +1049,9 @@ cards:
   - drop-down
 - uid: 1D9E892A-2BFD-472C-B408-F2F3B35B3CE9
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does git revert do?
+  question: "For the AZ-400 Git Revert objective, answer this question in your own words: What does git revert do?"
+
+
   answer: It creates a new commit that undoes changes introduced by an earlier commit without rewriting published history.
   elements: []
   tags:
@@ -1164,11 +1060,8 @@ cards:
   - open-question
 - uid: 9C9AE8AF-989E-489D-9B52-5EB957C47B67
   instructions: Choose the best answer.
-  question: >-
-    What does git revert do?
+  question: "For the AZ-400 Git Revert objective, what function does git revert perform? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: It creates a new commit that undoes changes introduced by an earlier commit without rewriting published history.
   elements:
   - id: CHOICE
@@ -1191,7 +1084,9 @@ cards:
   - single-choice
 - uid: 86EB4C9F-4649-411A-A60E-AE54760D5EF4
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Git Revert objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1225,15 +1120,8 @@ cards:
   - multiple-choice
 - uid: 9C00E6FB-6244-43F7-913A-2D19F1432862
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Azure Boards review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What do feature flags enable?\" {{M1}}\n- Select the best explanation for this prompt: \"Why run load testing before a significant release?\" {{M2}}\n- Select the best explanation for this prompt: \"What does Azure Boards primarily manage?\" {{M3}}"
 
-
-    - What do feature flags enable? {{M1}}
-
-    - Why run load testing before a significant release? {{M2}}
-
-    - What does Azure Boards primarily manage? {{M3}}
   answer: >-
     - What do feature flags enable? Answer: Separating feature activation from deployment and controlling exposure without redeploying.
 
@@ -1286,14 +1174,8 @@ cards:
   - matching
 - uid: 98FA0F1B-0DCA-4DBC-A2FD-186217616EA2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does Azure Boards primarily manage?
+  question: "In an AZ-400 review, assess this response to \"What does Azure Boards primarily manage\": \"Work items, backlogs, sprint planning, and traceability of development work\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Work items, backlogs, sprint planning, and traceability of development work.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Work items, backlogs, sprint planning, and traceability of development work.
   elements:
   - id: SOLUTION
@@ -1312,11 +1194,8 @@ cards:
   - solution-evaluation
 - uid: ADD336C2-A07F-4F7F-A566-5C32A0723B33
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does Azure Boards primarily manage?
+  question: "For the AZ-400 Azure Boards objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Work items, backlogs, sprint planning, and traceability of development work.
   elements:
   - id: CHOICE
@@ -1338,7 +1217,9 @@ cards:
   - drop-down
 - uid: A4476935-49B1-454A-823E-50CAF74D930E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does Azure Boards primarily manage?
+  question: "For the AZ-400 Azure Boards objective, answer this question in your own words: What does Azure Boards primarily manage?"
+
+
   answer: Work items, backlogs, sprint planning, and traceability of development work.
   elements: []
   tags:
@@ -1347,7 +1228,9 @@ cards:
   - open-question
 - uid: C854C7FB-EB3A-4E2C-90D4-1B02FFEF0A66
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Azure Artifacts objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1381,15 +1264,8 @@ cards:
   - multiple-choice
 - uid: 2A01A6FC-4C5F-4694-8C6B-B06C820FC0BA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Azure Artifacts review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What security problem can Dependabot alerts highlight?\", is this proposed response correct? \"Application requests, failures, dependencies, latency, and distributed traces\" {{S1}}\n- For the prompt \"What is a release quality gate?\", is this proposed response correct? \"Separating feature activation from deployment and controlling exposure without redeploying\" {{S2}}\n- For the prompt \"What is Azure Artifacts used for?\", is this proposed response correct? \"Hosting and sharing versioned packages and managing package feeds\" {{S3}}"
 
-
-    - What security problem can Dependabot alerts highlight? Answer: Application requests, failures, dependencies, latency, and distributed traces. {{S1}}
-
-    - What is a release quality gate? Answer: Separating feature activation from deployment and controlling exposure without redeploying. {{S2}}
-
-    - What is Azure Artifacts used for? Answer: Hosting and sharing versioned packages and managing package feeds. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1435,15 +1311,8 @@ cards:
   - yes-no
 - uid: 15BDDA2B-B715-44F5-BE6A-ED808DD9EFAF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Azure Artifacts review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Application Insights help observe?\" {{M1}}\n- Select the best explanation for this prompt: \"When is a self-hosted pipeline agent useful?\" {{M2}}\n- Select the best explanation for this prompt: \"What is Azure Artifacts used for?\" {{M3}}"
 
-
-    - What does Application Insights help observe? {{M1}}
-
-    - When is a self-hosted pipeline agent useful? {{M2}}
-
-    - What is Azure Artifacts used for? {{M3}}
   answer: >-
     - What does Application Insights help observe? Answer: Application requests, failures, dependencies, latency, and distributed traces.
 
@@ -1496,14 +1365,8 @@ cards:
   - matching
 - uid: 710A6502-4355-4687-9B25-97ACE9560A0A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Azure Artifacts used for?
+  question: "In an AZ-400 review, assess this response to \"What is Azure Artifacts used for\": \"Pipeline definitions can be version-controlled and reviewed alongside application code\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Pipeline definitions can be version-controlled and reviewed alongside application code.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Hosting and sharing versioned packages and managing package feeds.'
   elements:
   - id: SOLUTION
@@ -1522,7 +1385,9 @@ cards:
   - solution-evaluation
 - uid: 3EF77EB8-5700-4BC1-83F8-1F81875E0A9C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What do major, minor, and patch versions signal in SemVer?
+  question: "For the AZ-400 Semantic Versioning objective, answer this question in your own words: What do major, minor, and patch versions signal in SemVer?"
+
+
   answer: Major is breaking changes, minor is backward-compatible features, and patch is backward-compatible fixes.
   elements: []
   tags:
@@ -1531,11 +1396,8 @@ cards:
   - open-question
 - uid: F5FB28EB-0D96-4ECA-8FC8-B5E823A0DA19
   instructions: Choose the best answer.
-  question: >-
-    What do major, minor, and patch versions signal in SemVer?
+  question: "For the AZ-400 Semantic Versioning objective, what do major, minor, and patch versions signal in SemVer? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Major is breaking changes, minor is backward-compatible features, and patch is backward-compatible fixes.
   elements:
   - id: CHOICE
@@ -1558,7 +1420,9 @@ cards:
   - single-choice
 - uid: 056600FC-B45F-4E66-B08C-C916D4C196F5
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Semantic Versioning objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1592,15 +1456,8 @@ cards:
   - multiple-choice
 - uid: 3E9956CD-3DA1-4124-905E-118F3DDECDB8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Semantic Versioning review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"How can Azure App Service deployment slots support safer releases?\", is this proposed response correct? \"To find vulnerable packages and misconfigurations before deployment\" {{S1}}\n- For the prompt \"Why use workload identity federation in deployment pipelines?\", is this proposed response correct? \"It exchanges trusted identity tokens for cloud access without storing long-lived client secrets\" {{S2}}\n- For the prompt \"What do major, minor, and patch versions signal in SemVer?\", is this proposed response correct? \"To find vulnerable packages and misconfigurations before deployment\" {{S3}}"
 
-
-    - How can Azure App Service deployment slots support safer releases? Answer: To find vulnerable packages and misconfigurations before deployment. {{S1}}
-
-    - Why use workload identity federation in deployment pipelines? Answer: It exchanges trusted identity tokens for cloud access without storing long-lived client secrets. {{S2}}
-
-    - What do major, minor, and patch versions signal in SemVer? Answer: To find vulnerable packages and misconfigurations before deployment. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1646,14 +1503,8 @@ cards:
   - yes-no
 - uid: 650E98A9-7D31-4E2B-8F95-F79374E2BABF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a key advantage of defining pipelines in YAML?
+  question: "In an AZ-400 review, assess this response to \"What is a key advantage of defining pipelines in YAML\": \"Pipeline definitions can be version-controlled and reviewed alongside application code\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Pipeline definitions can be version-controlled and reviewed alongside application code.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Pipeline definitions can be version-controlled and reviewed alongside application code.
   elements:
   - id: SOLUTION
@@ -1672,11 +1523,8 @@ cards:
   - solution-evaluation
 - uid: F0EFCBF5-2151-423B-A761-594CBDDC57BE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a key advantage of defining pipelines in YAML?
+  question: "For the AZ-400 Yaml Pipelines objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Pipeline definitions can be version-controlled and reviewed alongside application code.
   elements:
   - id: CHOICE
@@ -1698,7 +1546,9 @@ cards:
   - drop-down
 - uid: 62BFA3D7-A66F-4E8E-9687-4A9B62F96ADA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a key advantage of defining pipelines in YAML?
+  question: "For the AZ-400 Yaml Pipelines objective, give a concise definition of a key advantage of defining pipelines in YAML."
+
+
   answer: Pipeline definitions can be version-controlled and reviewed alongside application code.
   elements: []
   tags:
@@ -1707,11 +1557,8 @@ cards:
   - open-question
 - uid: 6798B17A-83DF-4191-AA70-85FB3CAC47E2
   instructions: Choose the best answer.
-  question: >-
-    What is a key advantage of defining pipelines in YAML?
+  question: "For the AZ-400 Yaml Pipelines objective, which description correctly defines a key advantage of defining pipelines in YAML? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Pipeline definitions can be version-controlled and reviewed alongside application code.
   elements:
   - id: CHOICE
@@ -1734,15 +1581,8 @@ cards:
   - single-choice
 - uid: 5FD7CD17-7075-4BE6-9B0A-E6EE592D6E4B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Pipeline Triggers review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What do CI triggers do in an automated pipeline?\", is this proposed response correct? \"The percentage of deployments that cause a failure requiring remediation\" {{S1}}\n- For the prompt \"Why use Kusto Query Language in operational monitoring?\", is this proposed response correct? \"The percentage of deployments that cause a failure requiring remediation\" {{S2}}\n- For the prompt \"What do GitHub branch protection rules enforce?\", is this proposed response correct? \"Controls such as required reviews, passing status checks, and restrictions on force pushes\" {{S3}}"
 
-
-    - What do CI triggers do in an automated pipeline? Answer: The percentage of deployments that cause a failure requiring remediation. {{S1}}
-
-    - Why use Kusto Query Language in operational monitoring? Answer: The percentage of deployments that cause a failure requiring remediation. {{S2}}
-
-    - What do GitHub branch protection rules enforce? Answer: Controls such as required reviews, passing status checks, and restrictions on force pushes. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1788,15 +1628,8 @@ cards:
   - yes-no
 - uid: AA88D7D1-FA11-48F0-8630-1D2C3665C135
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Pipeline Triggers review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What do CI triggers do in an automated pipeline?\" {{M1}}\n- Select the best explanation for this prompt: \"What is a key advantage of defining pipelines in YAML?\" {{M2}}\n- Select the best explanation for this prompt: \"Why use Kusto Query Language in operational monitoring?\" {{M3}}"
 
-
-    - What do CI triggers do in an automated pipeline? {{M1}}
-
-    - What is a key advantage of defining pipelines in YAML? {{M2}}
-
-    - Why use Kusto Query Language in operational monitoring? {{M3}}
   answer: >-
     - What do CI triggers do in an automated pipeline? Answer: Start a pipeline when specified repository changes occur.
 
@@ -1849,14 +1682,8 @@ cards:
   - matching
 - uid: 87BB2299-8AE3-471C-9958-1F2E4F72EB51
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What do CI triggers do in an automated pipeline?
+  question: "In an AZ-400 review, assess this response to \"What do CI triggers do in an automated pipeline\": \"Start a pipeline when specified repository changes occur\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Start a pipeline when specified repository changes occur.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Start a pipeline when specified repository changes occur.
   elements:
   - id: SOLUTION
@@ -1875,11 +1702,8 @@ cards:
   - solution-evaluation
 - uid: 873053E2-4474-4853-A9D1-34CCCFF33303
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What do CI triggers do in an automated pipeline?
+  question: "For the AZ-400 Pipeline Triggers objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Start a pipeline when specified repository changes occur.
   elements:
   - id: CHOICE
@@ -1901,11 +1725,8 @@ cards:
   - drop-down
 - uid: 3FC23141-D834-43EA-BFF1-9DC0E60D6AF2
   instructions: Choose the best answer.
-  question: >-
-    Why use stages in deployment pipelines?
+  question: "For the AZ-400 Pipeline Stages objective, what is the rationale for stagesing in deployment pipelines? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To separate build, test, validation, and deployment with clear dependencies and controls.
   elements:
   - id: CHOICE
@@ -1928,7 +1749,9 @@ cards:
   - single-choice
 - uid: 0E51E75F-715C-4447-95FE-AD024E746F31
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Pipeline Stages objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1962,15 +1785,8 @@ cards:
   - multiple-choice
 - uid: 21D5FEBB-3C32-463A-9BDE-D2441A50E067
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Pipeline Stages review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is a hotfix release path?\", is this proposed response correct? \"They simplify infrastructure management for jobs that can run in standard hosted environments\" {{S1}}\n- For the prompt \"What is Azure Artifacts used for?\", is this proposed response correct? \"It creates a new commit that undoes changes introduced by an earlier commit without rewriting published history\" {{S2}}\n- For the prompt \"Why use stages in deployment pipelines?\", is this proposed response correct? \"To separate build, test, validation, and deployment with clear dependencies and controls\" {{S3}}"
 
-
-    - What is a hotfix release path? Answer: They simplify infrastructure management for jobs that can run in standard hosted environments. {{S1}}
-
-    - What is Azure Artifacts used for? Answer: It creates a new commit that undoes changes introduced by an earlier commit without rewriting published history. {{S2}}
-
-    - Why use stages in deployment pipelines? Answer: To separate build, test, validation, and deployment with clear dependencies and controls. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2016,15 +1832,8 @@ cards:
   - yes-no
 - uid: 643D183E-9397-4923-BA2D-A1B5687248DF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Pipeline Stages review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why plan a rollback mechanism before a release?\" {{M1}}\n- Select the best explanation for this prompt: \"Why use stages in deployment pipelines?\" {{M2}}\n- Select the best explanation for this prompt: \"Why run load testing before a significant release?\" {{M3}}"
 
-
-    - Why plan a rollback mechanism before a release? {{M1}}
-
-    - Why use stages in deployment pipelines? {{M2}}
-
-    - Why run load testing before a significant release? {{M3}}
   answer: >-
     - Why plan a rollback mechanism before a release? Answer: To restore a known-good version quickly if production validation detects a severe issue.
 
@@ -2077,11 +1886,8 @@ cards:
   - matching
 - uid: 127AFA8D-1D01-4D8B-A353-7D176B11220A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why introduce reusable YAML templates?
+  question: "For the AZ-400 Pipeline Templates objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To apply consistent steps and reduce duplication across many pipelines.
   elements:
   - id: CHOICE
@@ -2103,7 +1909,9 @@ cards:
   - drop-down
 - uid: 21A8C2D8-602D-476A-9AF0-41C84E7D1CB5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why introduce reusable YAML templates?
+  question: "For the AZ-400 Pipeline Templates objective, explain the purpose of introduce reusable YAML templates."
+
+
   answer: To apply consistent steps and reduce duplication across many pipelines.
   elements: []
   tags:
@@ -2112,11 +1920,8 @@ cards:
   - open-question
 - uid: 89048AAF-107E-442A-B8EF-4FA36013CAE5
   instructions: Choose the best answer.
-  question: >-
-    Why introduce reusable YAML templates?
+  question: "For the AZ-400 Pipeline Templates objective, what purpose is served by introducing reusable YAML templates? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To apply consistent steps and reduce duplication across many pipelines.
   elements:
   - id: CHOICE
@@ -2139,7 +1944,9 @@ cards:
   - single-choice
 - uid: F3C13543-9BEB-4903-A942-B7DE7671772B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Pipeline Templates objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2173,15 +1980,8 @@ cards:
   - multiple-choice
 - uid: 06CDD747-EEF7-4513-AAEC-7D63217E5E85
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Self Hosted Agents review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Application Insights help observe?\" {{M1}}\n- Select the best explanation for this prompt: \"When is a self-hosted pipeline agent useful?\" {{M2}}\n- Select the best explanation for this prompt: \"What security problem can Dependabot alerts highlight?\" {{M3}}"
 
-
-    - What does Application Insights help observe? {{M1}}
-
-    - When is a self-hosted pipeline agent useful? {{M2}}
-
-    - What security problem can Dependabot alerts highlight? {{M3}}
   answer: >-
     - What does Application Insights help observe? Answer: Application requests, failures, dependencies, latency, and distributed traces.
 
@@ -2234,14 +2034,8 @@ cards:
   - matching
 - uid: EF1161CE-00FD-4763-AD52-067342C3E2E2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is a self-hosted pipeline agent useful?
+  question: "In an AZ-400 review, assess this response to \"When is a self-hosted pipeline agent useful\": \"A configured authentication link that lets pipelines access an external resource or service\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A configured authentication link that lets pipelines access an external resource or service.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: When builds need private network access, custom tools, or specialized hardware.'
   elements:
   - id: SOLUTION
@@ -2260,11 +2054,8 @@ cards:
   - solution-evaluation
 - uid: AF4B658E-F80E-4DF8-8B0B-808C7DC40AFC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is a self-hosted pipeline agent useful?
+  question: "For the AZ-400 Self Hosted Agents objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: When builds need private network access, custom tools, or specialized hardware.
   elements:
   - id: CHOICE
@@ -2286,7 +2077,9 @@ cards:
   - drop-down
 - uid: 02C98459-EEDF-4F6A-9042-1D83CDDDC41C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is a self-hosted pipeline agent useful?
+  question: "For the AZ-400 Self Hosted Agents objective, answer this question in your own words: When is a self-hosted pipeline agent useful?"
+
+
   answer: When builds need private network access, custom tools, or specialized hardware.
   elements: []
   tags:
@@ -2295,7 +2088,9 @@ cards:
   - open-question
 - uid: 3572A68C-C6E8-4DF3-8E9A-9DAEBE5E6068
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Hosted Runners objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2329,15 +2124,8 @@ cards:
   - multiple-choice
 - uid: 5B895498-ECFA-469B-AC81-306EE9AD4D52
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Hosted Runners review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why introduce reusable YAML templates?\", is this proposed response correct? \"To apply consistent steps and reduce duplication across many pipelines\" {{S1}}\n- For the prompt \"Why choose Microsoft- or GitHub-hosted build runners?\", is this proposed response correct? \"Deploy and validate an application in a nonproduction slot, then swap it into production\" {{S2}}\n- For the prompt \"What is a flaky automated test?\", is this proposed response correct? \"Deploy and validate an application in a nonproduction slot, then swap it into production\" {{S3}}"
 
-
-    - Why introduce reusable YAML templates? Answer: To apply consistent steps and reduce duplication across many pipelines. {{S1}}
-
-    - Why choose Microsoft- or GitHub-hosted build runners? Answer: Deploy and validate an application in a nonproduction slot, then swap it into production. {{S2}}
-
-    - What is a flaky automated test? Answer: Deploy and validate an application in a nonproduction slot, then swap it into production. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2383,15 +2171,8 @@ cards:
   - yes-no
 - uid: 76C63D33-756D-4A95-9920-CE71CB8AC520
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Hosted Runners review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why choose Microsoft- or GitHub-hosted build runners?\" {{M1}}\n- Select the best explanation for this prompt: \"Why scan container images in CI/CD?\" {{M2}}\n- Select the best explanation for this prompt: \"Why introduce reusable YAML templates?\" {{M3}}"
 
-
-    - Why choose Microsoft- or GitHub-hosted build runners? {{M1}}
-
-    - Why scan container images in CI/CD? {{M2}}
-
-    - Why introduce reusable YAML templates? {{M3}}
   answer: >-
     - Why choose Microsoft- or GitHub-hosted build runners? Answer: They simplify infrastructure management for jobs that can run in standard hosted environments.
 
@@ -2444,14 +2225,8 @@ cards:
   - matching
 - uid: AA57BCB4-4773-4268-8D7F-0E75BDF7A9BC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why choose Microsoft- or GitHub-hosted build runners?
+  question: "In an AZ-400 review, assess this response to \"Why choose Microsoft- or GitHub-hosted build runners\": \"Repository-driven jobs such as build, test, security scanning, and deployment\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Repository-driven jobs such as build, test, security scanning, and deployment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: They simplify infrastructure management for jobs that can run in standard hosted environments.'
   elements:
   - id: SOLUTION
@@ -2470,7 +2245,9 @@ cards:
   - solution-evaluation
 - uid: 801093BA-526E-4BAA-A54D-1EAEA69A2AC7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does parallel pipeline execution improve?
+  question: "For the AZ-400 Parallel Jobs objective, answer this question in your own words: What does parallel pipeline execution improve?"
+
+
   answer: It can shorten delivery time by executing independent jobs concurrently.
   elements: []
   tags:
@@ -2479,11 +2256,8 @@ cards:
   - open-question
 - uid: EE122696-73CC-418D-8387-94F913414BCE
   instructions: Choose the best answer.
-  question: >-
-    What does parallel pipeline execution improve?
+  question: "For the AZ-400 Parallel Jobs objective, what does parallel pipeline execution improve? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: It can shorten delivery time by executing independent jobs concurrently.
   elements:
   - id: CHOICE
@@ -2506,7 +2280,9 @@ cards:
   - single-choice
 - uid: 81A9F407-CAC1-4D5C-B7ED-118D97E2A85D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Parallel Jobs objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2540,15 +2316,8 @@ cards:
   - multiple-choice
 - uid: E6F49BC5-D0DB-418F-BA0F-84E73F1DCA55
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Parallel Jobs review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does parallel pipeline execution improve?\", is this proposed response correct? \"It can shorten delivery time by executing independent jobs concurrently\" {{S1}}\n- For the prompt \"How does blue-green deployment reduce release risk?\", is this proposed response correct? \"It switches traffic between two provisioned environments, allowing a rapid rollback\" {{S2}}\n- For the prompt \"What does change failure rate represent?\", is this proposed response correct? \"Application requests, failures, dependencies, latency, and distributed traces\" {{S3}}"
 
-
-    - What does parallel pipeline execution improve? Answer: It can shorten delivery time by executing independent jobs concurrently. {{S1}}
-
-    - How does blue-green deployment reduce release risk? Answer: It switches traffic between two provisioned environments, allowing a rapid rollback. {{S2}}
-
-    - What does change failure rate represent? Answer: Application requests, failures, dependencies, latency, and distributed traces. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2594,14 +2363,8 @@ cards:
   - yes-no
 - uid: 3DCDC856-D997-4544-8FDC-F18A5458F32B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a pipeline artifact?
+  question: "In an AZ-400 review, assess this response to \"What is a pipeline artifact\": \"A versioned output of a build or pipeline stage that downstream stages can consume\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A versioned output of a build or pipeline stage that downstream stages can consume.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. A versioned output of a build or pipeline stage that downstream stages can consume.
   elements:
   - id: SOLUTION
@@ -2620,11 +2383,8 @@ cards:
   - solution-evaluation
 - uid: DD3299EF-CF02-4854-B2C4-2982E2D3A62F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a pipeline artifact?
+  question: "For the AZ-400 Artifacts objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: A versioned output of a build or pipeline stage that downstream stages can consume.
   elements:
   - id: CHOICE
@@ -2646,7 +2406,9 @@ cards:
   - drop-down
 - uid: 3AD3DB53-A9E9-4A34-99B3-FCB7B8AD39DE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a pipeline artifact?
+  question: "For the AZ-400 Artifacts objective, give a concise definition of a pipeline artifact."
+
+
   answer: A versioned output of a build or pipeline stage that downstream stages can consume.
   elements: []
   tags:
@@ -2655,11 +2417,8 @@ cards:
   - open-question
 - uid: 3903B1D1-8AEE-41FC-B081-31169051CEE2
   instructions: Choose the best answer.
-  question: >-
-    What is a pipeline artifact?
+  question: "For the AZ-400 Artifacts objective, which description correctly defines a pipeline artifact? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A versioned output of a build or pipeline stage that downstream stages can consume.
   elements:
   - id: CHOICE
@@ -2682,15 +2441,8 @@ cards:
   - single-choice
 - uid: 1E27E291-BF05-449B-8FE8-75D937E8E95A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Unit Tests review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Where do unit tests belong in CI?\", is this proposed response correct? \"When a repository contains large binary assets that would otherwise bloat Git history\" {{S1}}\n- For the prompt \"What do GitHub branch protection rules enforce?\", is this proposed response correct? \"When a repository contains large binary assets that would otherwise bloat Git history\" {{S2}}\n- For the prompt \"Why configure environment approvals?\", is this proposed response correct? \"To require authorized review before deploying to sensitive environments\" {{S3}}"
 
-
-    - Where do unit tests belong in CI? Answer: When a repository contains large binary assets that would otherwise bloat Git history. {{S1}}
-
-    - What do GitHub branch protection rules enforce? Answer: When a repository contains large binary assets that would otherwise bloat Git history. {{S2}}
-
-    - Why configure environment approvals? Answer: To require authorized review before deploying to sensitive environments. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2736,15 +2488,8 @@ cards:
   - yes-no
 - uid: 9B1E288B-8FE1-4329-9949-7C39810EA078
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Unit Tests review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is a key advantage of defining pipelines in YAML?\" {{M1}}\n- Select the best explanation for this prompt: \"What do feature flags enable?\" {{M2}}\n- Select the best explanation for this prompt: \"Where do unit tests belong in CI?\" {{M3}}"
 
-
-    - What is a key advantage of defining pipelines in YAML? {{M1}}
-
-    - What do feature flags enable? {{M2}}
-
-    - Where do unit tests belong in CI? {{M3}}
   answer: >-
     - What is a key advantage of defining pipelines in YAML? Answer: Pipeline definitions can be version-controlled and reviewed alongside application code.
 
@@ -2797,14 +2542,8 @@ cards:
   - matching
 - uid: E41A287E-1B8A-44A9-9E87-A7B5EF27BB17
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Where do unit tests belong in CI?
+  question: "In an AZ-400 review, assess this response to \"Where do unit tests belong in CI\": \"Run them early on each relevant change to catch small regressions quickly\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Run them early on each relevant change to catch small regressions quickly.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Run them early on each relevant change to catch small regressions quickly.
   elements:
   - id: SOLUTION
@@ -2823,11 +2562,8 @@ cards:
   - solution-evaluation
 - uid: 8026E285-1A4A-4AA7-91AD-F54D92E49C49
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Where do unit tests belong in CI?
+  question: "For the AZ-400 Unit Tests objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Run them early on each relevant change to catch small regressions quickly.
   elements:
   - id: CHOICE
@@ -2849,11 +2585,8 @@ cards:
   - drop-down
 - uid: 89D28E42-51A1-4DF6-A824-FB4018189A1D
   instructions: Choose the best answer.
-  question: >-
-    What do integration tests validate in a pipeline?
+  question: "For the AZ-400 Integration Tests objective, what do integration tests validate in a pipeline? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Interactions between components, services, or external dependencies.
   elements:
   - id: CHOICE
@@ -2876,7 +2609,9 @@ cards:
   - single-choice
 - uid: 81000AF8-313B-4475-8A9C-85BE12909A77
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Integration Tests objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2910,15 +2645,8 @@ cards:
   - multiple-choice
 - uid: 1C7F9FAD-AF14-4685-8C7F-348417157276
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Integration Tests review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does a GitHub Actions workflow automate?\", is this proposed response correct? \"Repository-driven jobs such as build, test, security scanning, and deployment\" {{S1}}\n- For the prompt \"What do integration tests validate in a pipeline?\", is this proposed response correct? \"Deploy and validate an application in a nonproduction slot, then swap it into production\" {{S2}}\n- For the prompt \"What does lead time for changes measure?\", is this proposed response correct? \"The time from a code change being committed to that change running successfully in production\" {{S3}}"
 
-
-    - What does a GitHub Actions workflow automate? Answer: Repository-driven jobs such as build, test, security scanning, and deployment. {{S1}}
-
-    - What do integration tests validate in a pipeline? Answer: Deploy and validate an application in a nonproduction slot, then swap it into production. {{S2}}
-
-    - What does lead time for changes measure? Answer: The time from a code change being committed to that change running successfully in production. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2964,15 +2692,8 @@ cards:
   - yes-no
 - uid: AD5ACBF7-2D11-420D-BE14-555E2A2BA436
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Integration Tests review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is the core branching pattern of GitHub Flow?\" {{M1}}\n- Select the best explanation for this prompt: \"Why scan container images in CI/CD?\" {{M2}}\n- Select the best explanation for this prompt: \"What do integration tests validate in a pipeline?\" {{M3}}"
 
-
-    - What is the core branching pattern of GitHub Flow? {{M1}}
-
-    - Why scan container images in CI/CD? {{M2}}
-
-    - What do integration tests validate in a pipeline? {{M3}}
   answer: >-
     - What is the core branching pattern of GitHub Flow? Answer: Create a short-lived branch, open a pull request, review it, and merge to the main branch.
 
@@ -3025,11 +2746,8 @@ cards:
   - matching
 - uid: 6BEC361E-0A9C-405C-AF4F-33CF06E02BF3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why run load testing before a significant release?
+  question: "For the AZ-400 Load Tests objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To evaluate response times, capacity, and reliability under expected or peak demand.
   elements:
   - id: CHOICE
@@ -3051,7 +2769,9 @@ cards:
   - drop-down
 - uid: 3E258442-D64F-4200-A850-D6D3022A76B8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why run load testing before a significant release?
+  question: "For the AZ-400 Load Tests objective, explain the purpose of run load testing before a significant release."
+
+
   answer: To evaluate response times, capacity, and reliability under expected or peak demand.
   elements: []
   tags:
@@ -3060,11 +2780,8 @@ cards:
   - open-question
 - uid: 42E33633-B725-4E1F-8076-9DFE965C4375
   instructions: Choose the best answer.
-  question: >-
-    Why run load testing before a significant release?
+  question: "For the AZ-400 Load Tests objective, what purpose is served by running load testing before a significant release? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To evaluate response times, capacity, and reliability under expected or peak demand.
   elements:
   - id: CHOICE
@@ -3087,7 +2804,9 @@ cards:
   - single-choice
 - uid: 40F058AF-9CD0-4D3B-A7FA-9BC9B3658B1F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Load Tests objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3121,15 +2840,8 @@ cards:
   - multiple-choice
 - uid: 263BB7EB-04AA-4C46-81B1-068ECD27A4AC
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Code Coverage review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When is a self-hosted pipeline agent useful?\" {{M1}}\n- Select the best explanation for this prompt: \"What does code coverage show?\" {{M2}}\n- Select the best explanation for this prompt: \"What is a release quality gate?\" {{M3}}"
 
-
-    - When is a self-hosted pipeline agent useful? {{M1}}
-
-    - What does code coverage show? {{M2}}
-
-    - What is a release quality gate? {{M3}}
   answer: >-
     - When is a self-hosted pipeline agent useful? Answer: When builds need private network access, custom tools, or specialized hardware.
 
@@ -3182,14 +2894,8 @@ cards:
   - matching
 - uid: B3634D99-8678-47B1-A9E5-6C4F83481949
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does code coverage show?
+  question: "In an AZ-400 review, assess this response to \"What does code coverage show\": \"To connect requirements and defects to the code changes and builds addressing them\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To connect requirements and defects to the code changes and builds addressing them.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Which code paths or lines execute during tests; it does not prove the tests are effective.'
   elements:
   - id: SOLUTION
@@ -3208,11 +2914,8 @@ cards:
   - solution-evaluation
 - uid: 0FD1A682-2F33-44A3-9199-E0A48BB18DBE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does code coverage show?
+  question: "For the AZ-400 Code Coverage objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Which code paths or lines execute during tests; it does not prove the tests are effective.
   elements:
   - id: CHOICE
@@ -3234,7 +2937,9 @@ cards:
   - drop-down
 - uid: 10B473FA-B2AC-40D5-9B16-96FD7EA258C0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does code coverage show?
+  question: "For the AZ-400 Code Coverage objective, answer this question in your own words: What does code coverage show?"
+
+
   answer: Which code paths or lines execute during tests; it does not prove the tests are effective.
   elements: []
   tags:
@@ -3243,7 +2948,9 @@ cards:
   - open-question
 - uid: 877FFFB8-EC74-4A57-9DB6-3A83E32F1E6E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Quality Gates objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3277,15 +2984,8 @@ cards:
   - multiple-choice
 - uid: 5C5121DF-0B91-414D-9A85-F9683D985EB7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Quality Gates review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the primary role of Azure Pipelines?\", is this proposed response correct? \"Automating continuous integration, testing, and delivery across applications and platforms\" {{S1}}\n- For the prompt \"Why enable repository secret scanning?\", is this proposed response correct? \"To detect accidentally committed credentials and reduce credential exposure\" {{S2}}\n- For the prompt \"What is a release quality gate?\", is this proposed response correct? \"Application requests, failures, dependencies, latency, and distributed traces\" {{S3}}"
 
-
-    - What is the primary role of Azure Pipelines? Answer: Automating continuous integration, testing, and delivery across applications and platforms. {{S1}}
-
-    - Why enable repository secret scanning? Answer: To detect accidentally committed credentials and reduce credential exposure. {{S2}}
-
-    - What is a release quality gate? Answer: Application requests, failures, dependencies, latency, and distributed traces. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3331,15 +3031,8 @@ cards:
   - yes-no
 - uid: 72E81E79-082F-47D7-AD25-1F2DF363F659
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Quality Gates review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why introduce reusable YAML templates?\" {{M1}}\n- Select the best explanation for this prompt: \"What is a release quality gate?\" {{M2}}\n- Select the best explanation for this prompt: \"Why configure artifact retention policies?\" {{M3}}"
 
-
-    - Why introduce reusable YAML templates? {{M1}}
-
-    - What is a release quality gate? {{M2}}
-
-    - Why configure artifact retention policies? {{M3}}
   answer: >-
     - Why introduce reusable YAML templates? Answer: To apply consistent steps and reduce duplication across many pipelines.
 
@@ -3392,14 +3085,8 @@ cards:
   - matching
 - uid: B3B50CF0-70E6-4A89-9E2E-9792E9CA137E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a release quality gate?
+  question: "In an AZ-400 review, assess this response to \"What is a release quality gate\": \"A policy-based check that must pass before a release can proceed\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A policy-based check that must pass before a release can proceed.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. A policy-based check that must pass before a release can proceed.
   elements:
   - id: SOLUTION
@@ -3418,7 +3105,9 @@ cards:
   - solution-evaluation
 - uid: A2D447E4-19DE-487F-8C55-DF432047C824
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why configure environment approvals?
+  question: "For the AZ-400 Approval Checks objective, explain the purpose of configure environment approvals."
+
+
   answer: To require authorized review before deploying to sensitive environments.
   elements: []
   tags:
@@ -3427,11 +3116,8 @@ cards:
   - open-question
 - uid: 7A2DD608-6F77-4222-A91D-2347996059B0
   instructions: Choose the best answer.
-  question: >-
-    Why configure environment approvals?
+  question: "For the AZ-400 Approval Checks objective, what purpose is served by configuring environment approvals? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To require authorized review before deploying to sensitive environments.
   elements:
   - id: CHOICE
@@ -3454,7 +3140,9 @@ cards:
   - single-choice
 - uid: F439D0EF-5CCE-424D-B302-6C0A4EDDF3B8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Approval Checks objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3488,15 +3176,8 @@ cards:
   - multiple-choice
 - uid: 0D28D559-D402-4D87-B353-15E72947E8A7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Approval Checks review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the primary role of Azure Pipelines?\", is this proposed response correct? \"The time from a code change being committed to that change running successfully in production\" {{S1}}\n- For the prompt \"Why link commits and pull requests to work items?\", is this proposed response correct? \"To connect requirements and defects to the code changes and builds addressing them\" {{S2}}\n- For the prompt \"Why configure environment approvals?\", is this proposed response correct? \"The time from a code change being committed to that change running successfully in production\" {{S3}}"
 
-
-    - What is the primary role of Azure Pipelines? Answer: The time from a code change being committed to that change running successfully in production. {{S1}}
-
-    - Why link commits and pull requests to work items? Answer: To connect requirements and defects to the code changes and builds addressing them. {{S2}}
-
-    - Why configure environment approvals? Answer: The time from a code change being committed to that change running successfully in production. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3542,14 +3223,8 @@ cards:
   - yes-no
 - uid: 076C051A-9E03-4AC7-8AA4-76D66F434D52
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does blue-green deployment reduce release risk?
+  question: "In an AZ-400 review, assess this response to \"How does blue-green deployment reduce release risk\": \"Grant only the minimum required access to the intended environments and actions\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Grant only the minimum required access to the intended environments and actions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: It switches traffic between two provisioned environments, allowing a rapid rollback.'
   elements:
   - id: SOLUTION
@@ -3568,11 +3243,8 @@ cards:
   - solution-evaluation
 - uid: C09A40C6-F94C-4A1A-8DEC-D1626DD6451E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does blue-green deployment reduce release risk?
+  question: "For the AZ-400 Blue Green Deployment objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: It switches traffic between two provisioned environments, allowing a rapid rollback.
   elements:
   - id: CHOICE
@@ -3594,7 +3266,9 @@ cards:
   - drop-down
 - uid: DB0DEF85-8BAE-4683-BEAB-F62DFBE1594F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does blue-green deployment reduce release risk?
+  question: "For the AZ-400 Blue Green Deployment objective, explain how blue-green deployment reduces release risk."
+
+
   answer: It switches traffic between two provisioned environments, allowing a rapid rollback.
   elements: []
   tags:
@@ -3603,11 +3277,8 @@ cards:
   - open-question
 - uid: 5B0380EF-376F-45BF-8939-0DC271879133
   instructions: Choose the best answer.
-  question: >-
-    How does blue-green deployment reduce release risk?
+  question: "For the AZ-400 Blue Green Deployment objective, how does blue-green deployment reduce release risk? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: It switches traffic between two provisioned environments, allowing a rapid rollback.
   elements:
   - id: CHOICE
@@ -3630,15 +3301,8 @@ cards:
   - single-choice
 - uid: EBD45701-65BB-48D4-A80D-FEFC1E58D836
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Canary Deployment review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does lead time for changes measure?\", is this proposed response correct? \"The time from a code change being committed to that change running successfully in production\" {{S1}}\n- For the prompt \"Why use workload identity federation in deployment pipelines?\", is this proposed response correct? \"Static analysis of source code to identify certain classes of security vulnerabilities\" {{S2}}\n- For the prompt \"What is the idea behind a canary release?\", is this proposed response correct? \"Static analysis of source code to identify certain classes of security vulnerabilities\" {{S3}}"
 
-
-    - What does lead time for changes measure? Answer: The time from a code change being committed to that change running successfully in production. {{S1}}
-
-    - Why use workload identity federation in deployment pipelines? Answer: Static analysis of source code to identify certain classes of security vulnerabilities. {{S2}}
-
-    - What is the idea behind a canary release? Answer: Static analysis of source code to identify certain classes of security vulnerabilities. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3684,15 +3348,8 @@ cards:
   - yes-no
 - uid: A51C9468-94B9-49D0-A6FC-1C706CDE1A60
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Canary Deployment review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What do GitHub branch protection rules enforce?\" {{M1}}\n- Select the best explanation for this prompt: \"Why configure artifact retention policies?\" {{M2}}\n- Select the best explanation for this prompt: \"What is the idea behind a canary release?\" {{M3}}"
 
-
-    - What do GitHub branch protection rules enforce? {{M1}}
-
-    - Why configure artifact retention policies? {{M2}}
-
-    - What is the idea behind a canary release? {{M3}}
   answer: >-
     - What do GitHub branch protection rules enforce? Answer: Controls such as required reviews, passing status checks, and restrictions on force pushes.
 
@@ -3745,14 +3402,8 @@ cards:
   - matching
 - uid: 562E1DBC-1CF7-419B-B73F-00D121DC4A4E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the idea behind a canary release?
+  question: "In an AZ-400 review, assess this response to \"What is the idea behind a canary release\": \"Expose a new version to a small share of users, observe it, then expand exposure\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Expose a new version to a small share of users, observe it, then expand exposure.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Expose a new version to a small share of users, observe it, then expand exposure.
   elements:
   - id: SOLUTION
@@ -3771,11 +3422,8 @@ cards:
   - solution-evaluation
 - uid: 1C682B9E-085F-4005-B9EF-9A5FBEC64851
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the idea behind a canary release?
+  question: "For the AZ-400 Canary Deployment objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Expose a new version to a small share of users, observe it, then expand exposure.
   elements:
   - id: CHOICE
@@ -3797,11 +3445,8 @@ cards:
   - drop-down
 - uid: C35BFC18-9713-4354-B427-BAE715474CC0
   instructions: Choose the best answer.
-  question: >-
-    What do feature flags enable?
+  question: "For the AZ-400 Feature Flags objective, what do feature flags enable? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Separating feature activation from deployment and controlling exposure without redeploying.
   elements:
   - id: CHOICE
@@ -3824,7 +3469,9 @@ cards:
   - single-choice
 - uid: 8D527453-2F7D-4C61-B2DD-24727A4B37AD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Feature Flags objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3858,15 +3505,8 @@ cards:
   - multiple-choice
 - uid: 8D3D4986-710D-4E32-A990-50DFEB7B3134
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Feature Flags review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What security problem can Dependabot alerts highlight?\", is this proposed response correct? \"Automating continuous integration, testing, and delivery across applications and platforms\" {{S1}}\n- For the prompt \"When is a self-hosted pipeline agent useful?\", is this proposed response correct? \"When a repository contains large binary assets that would otherwise bloat Git history\" {{S2}}\n- For the prompt \"What do feature flags enable?\", is this proposed response correct? \"Separating feature activation from deployment and controlling exposure without redeploying\" {{S3}}"
 
-
-    - What security problem can Dependabot alerts highlight? Answer: Automating continuous integration, testing, and delivery across applications and platforms. {{S1}}
-
-    - When is a self-hosted pipeline agent useful? Answer: When a repository contains large binary assets that would otherwise bloat Git history. {{S2}}
-
-    - What do feature flags enable? Answer: Separating feature activation from deployment and controlling exposure without redeploying. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3912,15 +3552,8 @@ cards:
   - yes-no
 - uid: BE5AEC30-B8AA-45DD-B080-0ADB18CBBA47
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Feature Flags review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What do feature flags enable?\" {{M1}}\n- Select the best explanation for this prompt: \"What do branch policies provide in Azure Repos?\" {{M2}}\n- Select the best explanation for this prompt: \"What does lead time for changes measure?\" {{M3}}"
 
-
-    - What do feature flags enable? {{M1}}
-
-    - What do branch policies provide in Azure Repos? {{M2}}
-
-    - What does lead time for changes measure? {{M3}}
   answer: >-
     - What do feature flags enable? Answer: Separating feature activation from deployment and controlling exposure without redeploying.
 
@@ -3973,11 +3606,8 @@ cards:
   - matching
 - uid: 52FD0A44-FA36-41DE-A3D5-95517761BA65
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a hotfix release path?
+  question: "For the AZ-400 Hotfix Strategy objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: An expedited, controlled process to deliver urgent production corrections.
   elements:
   - id: CHOICE
@@ -3999,7 +3629,9 @@ cards:
   - drop-down
 - uid: 90DDDCFA-2FAE-4900-9F46-8118A3D355E5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a hotfix release path?
+  question: "For the AZ-400 Hotfix Strategy objective, give a concise definition of a hotfix release path."
+
+
   answer: An expedited, controlled process to deliver urgent production corrections.
   elements: []
   tags:
@@ -4008,11 +3640,8 @@ cards:
   - open-question
 - uid: 1280DB6E-BCAC-4520-B163-B5FEFF768150
   instructions: Choose the best answer.
-  question: >-
-    What is a hotfix release path?
+  question: "For the AZ-400 Hotfix Strategy objective, which description correctly defines a hotfix release path? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: An expedited, controlled process to deliver urgent production corrections.
   elements:
   - id: CHOICE
@@ -4035,7 +3664,9 @@ cards:
   - single-choice
 - uid: 25DB776A-5C97-43AB-A446-E0F00613419D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Hotfix Strategy objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4069,15 +3700,8 @@ cards:
   - multiple-choice
 - uid: 6FA42FD6-89A4-4348-BA4D-FF88844DF3EC
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Deployment Slots review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"How can Azure App Service deployment slots support safer releases?\" {{M1}}\n- Select the best explanation for this prompt: \"Why require pull request reviews before merging?\" {{M2}}\n- Select the best explanation for this prompt: \"When should Git Large File Storage be considered?\" {{M3}}"
 
-
-    - How can Azure App Service deployment slots support safer releases? {{M1}}
-
-    - Why require pull request reviews before merging? {{M2}}
-
-    - When should Git Large File Storage be considered? {{M3}}
   answer: >-
     - How can Azure App Service deployment slots support safer releases? Answer: Deploy and validate an application in a nonproduction slot, then swap it into production.
 
@@ -4130,14 +3754,8 @@ cards:
   - matching
 - uid: 4AF5E688-B328-4080-B91A-C711534D0333
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can Azure App Service deployment slots support safer releases?
+  question: "In an AZ-400 review, assess this response to \"How can Azure App Service deployment slots support safer releases\": \"Deploy and validate an application in a nonproduction slot, then swap it into production\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Deploy and validate an application in a nonproduction slot, then swap it into production.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Deploy and validate an application in a nonproduction slot, then swap it into production.
   elements:
   - id: SOLUTION
@@ -4156,11 +3774,8 @@ cards:
   - solution-evaluation
 - uid: F051800E-490A-43E9-9D3E-616F50F16AAC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can Azure App Service deployment slots support safer releases?
+  question: "For the AZ-400 Deployment Slots objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Deploy and validate an application in a nonproduction slot, then swap it into production.
   elements:
   - id: CHOICE
@@ -4182,7 +3797,9 @@ cards:
   - drop-down
 - uid: DB6C0341-1929-4D91-BFFC-2445CB600B34
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can Azure App Service deployment slots support safer releases?
+  question: "For the AZ-400 Deployment Slots objective, explain how Azure App Service deployment slots can support safer releases."
+
+
   answer: Deploy and validate an application in a nonproduction slot, then swap it into production.
   elements: []
   tags:
@@ -4191,7 +3808,9 @@ cards:
   - open-question
 - uid: 04F4C86A-989F-4EAB-BC23-298FEC1650B9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Bicep objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4225,15 +3844,8 @@ cards:
   - multiple-choice
 - uid: FF8B55E1-F092-48A2-802E-5B522257B662
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Bicep review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is Bicep used for in Azure DevOps?\", is this proposed response correct? \"A policy-based check that must pass before a release can proceed\" {{S1}}\n- For the prompt \"What do branch policies provide in Azure Repos?\", is this proposed response correct? \"They enforce checks such as required reviews and successful builds before pull requests complete\" {{S2}}\n- For the prompt \"What do GitHub branch protection rules enforce?\", is this proposed response correct? \"A policy-based check that must pass before a release can proceed\" {{S3}}"
 
-
-    - What is Bicep used for in Azure DevOps? Answer: A policy-based check that must pass before a release can proceed. {{S1}}
-
-    - What do branch policies provide in Azure Repos? Answer: They enforce checks such as required reviews and successful builds before pull requests complete. {{S2}}
-
-    - What do GitHub branch protection rules enforce? Answer: A policy-based check that must pass before a release can proceed. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4279,15 +3891,8 @@ cards:
   - yes-no
 - uid: B2FD71DA-3F69-4B24-9E5E-F0C31E822120
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Bicep review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When should Git Large File Storage be considered?\" {{M1}}\n- Select the best explanation for this prompt: \"What is a flaky automated test?\" {{M2}}\n- Select the best explanation for this prompt: \"What is Bicep used for in Azure DevOps?\" {{M3}}"
 
-
-    - When should Git Large File Storage be considered? {{M1}}
-
-    - What is a flaky automated test? {{M2}}
-
-    - What is Bicep used for in Azure DevOps? {{M3}}
   answer: >-
     - When should Git Large File Storage be considered? Answer: When a repository contains large binary assets that would otherwise bloat Git history.
 
@@ -4340,14 +3945,8 @@ cards:
   - matching
 - uid: B56EA357-90B4-4947-AB8E-5C0FC20F0C5B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Bicep used for in Azure DevOps?
+  question: "In an AZ-400 review, assess this response to \"What is Bicep used for in Azure DevOps\": \"Which code paths or lines execute during tests; it does not prove the tests are effective\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Which code paths or lines execute during tests; it does not prove the tests are effective.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Declaring and deploying Azure infrastructure as code.'
   elements:
   - id: SOLUTION
@@ -4366,7 +3965,9 @@ cards:
   - solution-evaluation
 - uid: 67EF8519-28F2-4884-A412-7B3EF5F430E6
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is infrastructure configuration drift?
+  question: "For the AZ-400 Infrastructure Drift objective, give a concise definition of infrastructure configuration drift."
+
+
   answer: When actual deployed configuration diverges from the declared desired state.
   elements: []
   tags:
@@ -4375,11 +3976,8 @@ cards:
   - open-question
 - uid: 1490ECE0-B196-4C50-B546-4C56A52E2AFA
   instructions: Choose the best answer.
-  question: >-
-    What is infrastructure configuration drift?
+  question: "For the AZ-400 Infrastructure Drift objective, which description correctly defines infrastructure configuration drift? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When actual deployed configuration diverges from the declared desired state.
   elements:
   - id: CHOICE
@@ -4402,7 +4000,9 @@ cards:
   - single-choice
 - uid: 5D945475-1D96-494C-AF01-EC7404C999C9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Infrastructure Drift objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4436,15 +4036,8 @@ cards:
   - multiple-choice
 - uid: E1509D44-944C-4847-94E6-326F3B7F5A4C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Infrastructure Drift review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"How does blue-green deployment reduce release risk?\", is this proposed response correct? \"Run them early on each relevant change to catch small regressions quickly\" {{S1}}\n- For the prompt \"What is infrastructure configuration drift?\", is this proposed response correct? \"When actual deployed configuration diverges from the declared desired state\" {{S2}}\n- For the prompt \"What is Azure Artifacts used for?\", is this proposed response correct? \"Start a pipeline when specified repository changes occur\" {{S3}}"
 
-
-    - How does blue-green deployment reduce release risk? Answer: Run them early on each relevant change to catch small regressions quickly. {{S1}}
-
-    - What is infrastructure configuration drift? Answer: When actual deployed configuration diverges from the declared desired state. {{S2}}
-
-    - What is Azure Artifacts used for? Answer: Start a pipeline when specified repository changes occur. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4490,14 +4083,8 @@ cards:
   - yes-no
 - uid: 27084274-FB24-4495-891E-3D2381B0A465
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why use workload identity federation in deployment pipelines?
+  question: "In an AZ-400 review, assess this response to \"Why use workload identity federation in deployment pipelines\": \"Repository-driven jobs such as build, test, security scanning, and deployment\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Repository-driven jobs such as build, test, security scanning, and deployment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: It exchanges trusted identity tokens for cloud access without storing long-lived client secrets.'
   elements:
   - id: SOLUTION
@@ -4516,11 +4103,8 @@ cards:
   - solution-evaluation
 - uid: CBD456AA-D417-4F21-87B8-6027955A9AD7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why use workload identity federation in deployment pipelines?
+  question: "For the AZ-400 Secretless Auth objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: It exchanges trusted identity tokens for cloud access without storing long-lived client secrets.
   elements:
   - id: CHOICE
@@ -4542,7 +4126,9 @@ cards:
   - drop-down
 - uid: E164A32D-B841-4394-AE4D-8F5C0AB57767
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why use workload identity federation in deployment pipelines?
+  question: "For the AZ-400 Secretless Auth objective, explain why workload identity federation in deployment pipelines is used."
+
+
   answer: It exchanges trusted identity tokens for cloud access without storing long-lived client secrets.
   elements: []
   tags:
@@ -4551,11 +4137,8 @@ cards:
   - open-question
 - uid: 0DAC1DC8-6657-4A2C-8ADC-7A7C383E50F7
   instructions: Choose the best answer.
-  question: >-
-    Why use workload identity federation in deployment pipelines?
+  question: "For the AZ-400 Secretless Auth objective, what is the rationale for using workload identity federation in deployment pipelines? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: It exchanges trusted identity tokens for cloud access without storing long-lived client secrets.
   elements:
   - id: CHOICE
@@ -4578,15 +4161,8 @@ cards:
   - single-choice
 - uid: 54ACAA34-8ABA-4099-8935-B7BD41884ABA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Key Vault review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What should Azure Key Vault store for automation?\", is this proposed response correct? \"A versioned output of a build or pipeline stage that downstream stages can consume\" {{S1}}\n- For the prompt \"Why introduce reusable YAML templates?\", is this proposed response correct? \"To apply consistent steps and reduce duplication across many pipelines\" {{S2}}\n- For the prompt \"When is a self-hosted pipeline agent useful?\", is this proposed response correct? \"A versioned output of a build or pipeline stage that downstream stages can consume\" {{S3}}"
 
-
-    - What should Azure Key Vault store for automation? Answer: A versioned output of a build or pipeline stage that downstream stages can consume. {{S1}}
-
-    - Why introduce reusable YAML templates? Answer: To apply consistent steps and reduce duplication across many pipelines. {{S2}}
-
-    - When is a self-hosted pipeline agent useful? Answer: A versioned output of a build or pipeline stage that downstream stages can consume. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4632,15 +4208,8 @@ cards:
   - yes-no
 - uid: 30328E18-B0B0-4E20-904C-F9551DA55FAA
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Key Vault review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why configure artifact retention policies?\" {{M1}}\n- Select the best explanation for this prompt: \"What should Azure Key Vault store for automation?\" {{M2}}\n- Select the best explanation for this prompt: \"What is a pipeline artifact?\" {{M3}}"
 
-
-    - Why configure artifact retention policies? {{M1}}
-
-    - What should Azure Key Vault store for automation? {{M2}}
-
-    - What is a pipeline artifact? {{M3}}
   answer: >-
     - Why configure artifact retention policies? Answer: To control storage costs while preserving artifacts needed for audit and rollback.
 
@@ -4693,14 +4262,8 @@ cards:
   - matching
 - uid: 82010072-0A84-4629-83A9-99BD1162BED5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should Azure Key Vault store for automation?
+  question: "In an AZ-400 review, assess this response to \"What should Azure Key Vault store for automation\": \"Sensitive keys, secrets, and certificates rather than embedding them in repository code\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Sensitive keys, secrets, and certificates rather than embedding them in repository code.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Sensitive keys, secrets, and certificates rather than embedding them in repository code.
   elements:
   - id: SOLUTION
@@ -4719,11 +4282,8 @@ cards:
   - solution-evaluation
 - uid: 8EB7B3FD-DD3F-4F92-9FFF-1896CE7C5C38
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should Azure Key Vault store for automation?
+  question: "For the AZ-400 Key Vault objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Sensitive keys, secrets, and certificates rather than embedding them in repository code.
   elements:
   - id: CHOICE
@@ -4745,11 +4305,8 @@ cards:
   - drop-down
 - uid: D29891FD-DDE2-4B97-A439-213F69A3A3E2
   instructions: Choose the best answer.
-  question: >-
-    What is an Azure DevOps service connection?
+  question: "For the AZ-400 Service Connections objective, which description correctly defines an Azure DevOps service connection? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A configured authentication link that lets pipelines access an external resource or service.
   elements:
   - id: CHOICE
@@ -4772,7 +4329,9 @@ cards:
   - single-choice
 - uid: 19C0469A-DB30-44DB-9983-3CB97C5C3A9D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Service Connections objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4806,15 +4365,8 @@ cards:
   - multiple-choice
 - uid: DA5931EF-D19E-4CE4-8477-488F0C5D8887
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Service Connections review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is an Azure DevOps service connection?\", is this proposed response correct? \"A configured authentication link that lets pipelines access an external resource or service\" {{S1}}\n- For the prompt \"What is a flaky automated test?\", is this proposed response correct? \"A test that passes and fails intermittently without a meaningful product change\" {{S2}}\n- For the prompt \"What does git revert do?\", is this proposed response correct? \"Which code paths or lines execute during tests; it does not prove the tests are effective\" {{S3}}"
 
-
-    - What is an Azure DevOps service connection? Answer: A configured authentication link that lets pipelines access an external resource or service. {{S1}}
-
-    - What is a flaky automated test? Answer: A test that passes and fails intermittently without a meaningful product change. {{S2}}
-
-    - What does git revert do? Answer: Which code paths or lines execute during tests; it does not prove the tests are effective. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4860,15 +4412,8 @@ cards:
   - yes-no
 - uid: 7ABC116B-F0F3-4431-93CC-B1BDC2F41302
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Service Connections review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is an Azure DevOps service connection?\" {{M1}}\n- Select the best explanation for this prompt: \"Where do unit tests belong in CI?\" {{M2}}\n- Select the best explanation for this prompt: \"What does change failure rate represent?\" {{M3}}"
 
-
-    - What is an Azure DevOps service connection? {{M1}}
-
-    - Where do unit tests belong in CI? {{M2}}
-
-    - What does change failure rate represent? {{M3}}
   answer: >-
     - What is an Azure DevOps service connection? Answer: A configured authentication link that lets pipelines access an external resource or service.
 
@@ -4921,11 +4466,8 @@ cards:
   - matching
 - uid: A7154679-BA85-450E-B636-DE51B07F7174
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should pipeline deployment permissions be scoped?
+  question: "For the AZ-400 Least Privilege objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Grant only the minimum required access to the intended environments and actions.
   elements:
   - id: CHOICE
@@ -4947,7 +4489,9 @@ cards:
   - drop-down
 - uid: F1EFD6E5-0194-456A-9262-D2743F78058C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should pipeline deployment permissions be scoped?
+  question: "For the AZ-400 Least Privilege objective, explain the recommended approach for pipeline deployment permissions be scoped."
+
+
   answer: Grant only the minimum required access to the intended environments and actions.
   elements: []
   tags:
@@ -4956,11 +4500,8 @@ cards:
   - open-question
 - uid: FE99A9E8-714E-4068-AC63-E97A5BF70918
   instructions: Choose the best answer.
-  question: >-
-    How should pipeline deployment permissions be scoped?
+  question: "For the AZ-400 Least Privilege objective, how should pipeline deployment permissions be scoped? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Grant only the minimum required access to the intended environments and actions.
   elements:
   - id: CHOICE
@@ -4983,7 +4524,9 @@ cards:
   - single-choice
 - uid: DCC13956-DEF2-4410-8E65-68E6EAE361E5
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Least Privilege objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5017,15 +4560,8 @@ cards:
   - multiple-choice
 - uid: ACAC4A39-BA0E-4E4C-ACE3-7C3916D4E774
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Dependabot review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What do CI triggers do in an automated pipeline?\" {{M1}}\n- Select the best explanation for this prompt: \"What is Azure Artifacts used for?\" {{M2}}\n- Select the best explanation for this prompt: \"What security problem can Dependabot alerts highlight?\" {{M3}}"
 
-
-    - What do CI triggers do in an automated pipeline? {{M1}}
-
-    - What is Azure Artifacts used for? {{M2}}
-
-    - What security problem can Dependabot alerts highlight? {{M3}}
   answer: >-
     - What do CI triggers do in an automated pipeline? Answer: Start a pipeline when specified repository changes occur.
 
@@ -5078,14 +4614,8 @@ cards:
   - matching
 - uid: AE16FD31-59C9-4593-A1DE-4F5817060EAF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What security problem can Dependabot alerts highlight?
+  question: "In an AZ-400 review, assess this response to \"What security problem can Dependabot alerts highlight\": \"Static analysis of source code to identify certain classes of security vulnerabilities\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Static analysis of source code to identify certain classes of security vulnerabilities.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Known vulnerabilities in declared third-party software dependencies.'
   elements:
   - id: SOLUTION
@@ -5104,11 +4634,8 @@ cards:
   - solution-evaluation
 - uid: 6E85E17B-DB39-4A55-88A3-F7624386D6B8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What security problem can Dependabot alerts highlight?
+  question: "For the AZ-400 Dependabot objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Known vulnerabilities in declared third-party software dependencies.
   elements:
   - id: CHOICE
@@ -5130,7 +4657,9 @@ cards:
   - drop-down
 - uid: 79DF80A8-8CAC-4FD9-B6A2-D1F63360FD85
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What security problem can Dependabot alerts highlight?
+  question: "For the AZ-400 Dependabot objective, answer this question in your own words: What security problem can Dependabot alerts highlight?"
+
+
   answer: Known vulnerabilities in declared third-party software dependencies.
   elements: []
   tags:
@@ -5139,7 +4668,9 @@ cards:
   - open-question
 - uid: E7F7C4DA-D069-4C52-8E94-F84102EE0E77
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Secret Scanning objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5173,15 +4704,8 @@ cards:
   - multiple-choice
 - uid: 01621F05-B5BB-4EF2-9F31-100193D18178
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Secret Scanning review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is Bicep used for in Azure DevOps?\", is this proposed response correct? \"Automating continuous integration, testing, and delivery across applications and platforms\" {{S1}}\n- For the prompt \"Why enable repository secret scanning?\", is this proposed response correct? \"To detect accidentally committed credentials and reduce credential exposure\" {{S2}}\n- For the prompt \"Where do unit tests belong in CI?\", is this proposed response correct? \"Which code paths or lines execute during tests; it does not prove the tests are effective\" {{S3}}"
 
-
-    - What is Bicep used for in Azure DevOps? Answer: Automating continuous integration, testing, and delivery across applications and platforms. {{S1}}
-
-    - Why enable repository secret scanning? Answer: To detect accidentally committed credentials and reduce credential exposure. {{S2}}
-
-    - Where do unit tests belong in CI? Answer: Which code paths or lines execute during tests; it does not prove the tests are effective. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5227,15 +4751,8 @@ cards:
   - yes-no
 - uid: 2E761815-F7AF-4688-96BA-5377588B5997
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Secret Scanning review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why plan a rollback mechanism before a release?\" {{M1}}\n- Select the best explanation for this prompt: \"What does Azure Boards primarily manage?\" {{M2}}\n- Select the best explanation for this prompt: \"Why enable repository secret scanning?\" {{M3}}"
 
-
-    - Why plan a rollback mechanism before a release? {{M1}}
-
-    - What does Azure Boards primarily manage? {{M2}}
-
-    - Why enable repository secret scanning? {{M3}}
   answer: >-
     - Why plan a rollback mechanism before a release? Answer: To restore a known-good version quickly if production validation detects a severe issue.
 
@@ -5288,14 +4805,8 @@ cards:
   - matching
 - uid: 68C07655-531E-4E72-B223-0426624B1CCC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why enable repository secret scanning?
+  question: "In an AZ-400 review, assess this response to \"Why enable repository secret scanning\": \"Repository-driven jobs such as build, test, security scanning, and deployment\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Repository-driven jobs such as build, test, security scanning, and deployment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To detect accidentally committed credentials and reduce credential exposure.'
   elements:
   - id: SOLUTION
@@ -5314,7 +4825,9 @@ cards:
   - solution-evaluation
 - uid: E122D02D-A498-456D-AC72-A6A14E3136C2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does CodeQL contribute to a secure pipeline?
+  question: "For the AZ-400 Codeql objective, answer this question in your own words: What does CodeQL contribute to a secure pipeline?"
+
+
   answer: Static analysis of source code to identify certain classes of security vulnerabilities.
   elements: []
   tags:
@@ -5323,11 +4836,8 @@ cards:
   - open-question
 - uid: D7FDDF55-3A16-4D05-9BA0-9F449A82022C
   instructions: Choose the best answer.
-  question: >-
-    What does CodeQL contribute to a secure pipeline?
+  question: "For the AZ-400 Codeql objective, what does CodeQL contribute to a secure pipeline? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Static analysis of source code to identify certain classes of security vulnerabilities.
   elements:
   - id: CHOICE
@@ -5350,7 +4860,9 @@ cards:
   - single-choice
 - uid: FDB138DA-F9E1-4630-B42B-C851DE6B8D00
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Codeql objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5384,15 +4896,8 @@ cards:
   - multiple-choice
 - uid: D2B1911B-4DAE-41D1-8D91-AD637B8B59B7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Codeql review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does change failure rate represent?\", is this proposed response correct? \"To query and analyze log and telemetry data efficiently\" {{S1}}\n- For the prompt \"What does CodeQL contribute to a secure pipeline?\", is this proposed response correct? \"Static analysis of source code to identify certain classes of security vulnerabilities\" {{S2}}\n- For the prompt \"Why plan a rollback mechanism before a release?\", is this proposed response correct? \"They enforce checks such as required reviews and successful builds before pull requests complete\" {{S3}}"
 
-
-    - What does change failure rate represent? Answer: To query and analyze log and telemetry data efficiently. {{S1}}
-
-    - What does CodeQL contribute to a secure pipeline? Answer: Static analysis of source code to identify certain classes of security vulnerabilities. {{S2}}
-
-    - Why plan a rollback mechanism before a release? Answer: They enforce checks such as required reviews and successful builds before pull requests complete. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5438,14 +4943,8 @@ cards:
   - yes-no
 - uid: CDBA29E1-BB2F-4CF7-B518-B80ABD77DF8A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why scan container images in CI/CD?
+  question: "In an AZ-400 review, assess this response to \"Why scan container images in CI/CD\": \"To find vulnerable packages and misconfigurations before deployment\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To find vulnerable packages and misconfigurations before deployment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To find vulnerable packages and misconfigurations before deployment.
   elements:
   - id: SOLUTION
@@ -5464,11 +4963,8 @@ cards:
   - solution-evaluation
 - uid: 079F53C1-CA4F-487C-9A36-0C3F821CD0E0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why scan container images in CI/CD?
+  question: "For the AZ-400 Container Scans objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To find vulnerable packages and misconfigurations before deployment.
   elements:
   - id: CHOICE
@@ -5490,7 +4986,9 @@ cards:
   - drop-down
 - uid: 177BE6BB-3DCF-4DB9-97B3-7D6655707D7B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why scan container images in CI/CD?
+  question: "For the AZ-400 Container Scans objective, explain the purpose of scan container images in CI/CD."
+
+
   answer: To find vulnerable packages and misconfigurations before deployment.
   elements: []
   tags:
@@ -5499,11 +4997,8 @@ cards:
   - open-question
 - uid: AAD8126B-D73A-4ED0-A007-2B7B5C7B1ADF
   instructions: Choose the best answer.
-  question: >-
-    Why scan container images in CI/CD?
+  question: "For the AZ-400 Container Scans objective, what purpose is served by scaning container images in CI/CD? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To find vulnerable packages and misconfigurations before deployment.
   elements:
   - id: CHOICE
@@ -5526,15 +5021,8 @@ cards:
   - single-choice
 - uid: F2A5E181-69F5-48D6-A152-1A1C18F23313
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Application Insights review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is a release quality gate?\", is this proposed response correct? \"A policy-based check that must pass before a release can proceed\" {{S1}}\n- For the prompt \"What does Application Insights help observe?\", is this proposed response correct? \"To control storage costs while preserving artifacts needed for audit and rollback\" {{S2}}\n- For the prompt \"What is infrastructure configuration drift?\", is this proposed response correct? \"When actual deployed configuration diverges from the declared desired state\" {{S3}}"
 
-
-    - What is a release quality gate? Answer: A policy-based check that must pass before a release can proceed. {{S1}}
-
-    - What does Application Insights help observe? Answer: To control storage costs while preserving artifacts needed for audit and rollback. {{S2}}
-
-    - What is infrastructure configuration drift? Answer: When actual deployed configuration diverges from the declared desired state. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5580,15 +5068,8 @@ cards:
   - yes-no
 - uid: 4786FB77-CAB1-4081-81CF-A12144CD0D84
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Application Insights review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Application Insights help observe?\" {{M1}}\n- Select the best explanation for this prompt: \"Why enable repository secret scanning?\" {{M2}}\n- Select the best explanation for this prompt: \"When is a self-hosted pipeline agent useful?\" {{M3}}"
 
-
-    - What does Application Insights help observe? {{M1}}
-
-    - Why enable repository secret scanning? {{M2}}
-
-    - When is a self-hosted pipeline agent useful? {{M3}}
   answer: >-
     - What does Application Insights help observe? Answer: Application requests, failures, dependencies, latency, and distributed traces.
 
@@ -5641,14 +5122,8 @@ cards:
   - matching
 - uid: 1EC0DDEC-660F-4EED-9F4B-64302DC7F501
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does Application Insights help observe?
+  question: "In an AZ-400 review, assess this response to \"What does Application Insights help observe\": \"Application requests, failures, dependencies, latency, and distributed traces\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Application requests, failures, dependencies, latency, and distributed traces.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Application requests, failures, dependencies, latency, and distributed traces.
   elements:
   - id: SOLUTION
@@ -5667,11 +5142,8 @@ cards:
   - solution-evaluation
 - uid: C28B05B8-EE97-4BAE-B3DA-F9A6ACE14C75
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does Application Insights help observe?
+  question: "For the AZ-400 Application Insights objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Application requests, failures, dependencies, latency, and distributed traces.
   elements:
   - id: CHOICE
@@ -5693,11 +5165,8 @@ cards:
   - drop-down
 - uid: 67E089BF-5074-4DD4-B483-A917FA322112
   instructions: Choose the best answer.
-  question: >-
-    Why use Kusto Query Language in operational monitoring?
+  question: "For the AZ-400 Kql objective, what is the rationale for Kustoing Query Language in operational monitoring? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To query and analyze log and telemetry data efficiently.
   elements:
   - id: CHOICE
@@ -5720,7 +5189,9 @@ cards:
   - single-choice
 - uid: 74B1EB03-2D2F-40BE-A237-434615BBBE75
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Kql objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5754,15 +5225,8 @@ cards:
   - multiple-choice
 - uid: D14F1878-9382-42A1-AFC5-DC567283750B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Kql review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why use Kusto Query Language in operational monitoring?\", is this proposed response correct? \"Declaring and deploying Azure infrastructure as code\" {{S1}}\n- For the prompt \"What security problem can Dependabot alerts highlight?\", is this proposed response correct? \"Known vulnerabilities in declared third-party software dependencies\" {{S2}}\n- For the prompt \"Why run load testing before a significant release?\", is this proposed response correct? \"To evaluate response times, capacity, and reliability under expected or peak demand\" {{S3}}"
 
-
-    - Why use Kusto Query Language in operational monitoring? Answer: Declaring and deploying Azure infrastructure as code. {{S1}}
-
-    - What security problem can Dependabot alerts highlight? Answer: Known vulnerabilities in declared third-party software dependencies. {{S2}}
-
-    - Why run load testing before a significant release? Answer: To evaluate response times, capacity, and reliability under expected or peak demand. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5808,15 +5272,8 @@ cards:
   - yes-no
 - uid: 050297E4-4EF3-4699-A65A-B47967DE0F63
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Kql review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why use Kusto Query Language in operational monitoring?\" {{M1}}\n- Select the best explanation for this prompt: \"What does Application Insights help observe?\" {{M2}}\n- Select the best explanation for this prompt: \"What is a flaky automated test?\" {{M3}}"
 
-
-    - Why use Kusto Query Language in operational monitoring? {{M1}}
-
-    - What does Application Insights help observe? {{M2}}
-
-    - What is a flaky automated test? {{M3}}
   answer: >-
     - Why use Kusto Query Language in operational monitoring? Answer: To query and analyze log and telemetry data efficiently.
 
@@ -5869,11 +5326,8 @@ cards:
   - matching
 - uid: 4A54C18D-2DEA-4E6F-8F36-F8430277522F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a flaky automated test?
+  question: "For the AZ-400 Flaky Tests objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: A test that passes and fails intermittently without a meaningful product change.
   elements:
   - id: CHOICE
@@ -5895,7 +5349,9 @@ cards:
   - drop-down
 - uid: 457533E1-A1E6-4A76-B206-588AFDD951C9
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a flaky automated test?
+  question: "For the AZ-400 Flaky Tests objective, give a concise definition of a flaky automated test."
+
+
   answer: A test that passes and fails intermittently without a meaningful product change.
   elements: []
   tags:
@@ -5904,11 +5360,8 @@ cards:
   - open-question
 - uid: 8E7E0CE5-AEC2-4CFB-BF5D-123F481D5B79
   instructions: Choose the best answer.
-  question: >-
-    What is a flaky automated test?
+  question: "For the AZ-400 Flaky Tests objective, which description correctly defines a flaky automated test? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A test that passes and fails intermittently without a meaningful product change.
   elements:
   - id: CHOICE
@@ -5931,7 +5384,9 @@ cards:
   - single-choice
 - uid: 477AB90D-FE04-4CEF-9935-0A19D5589A2C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Flaky Tests objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5965,15 +5420,8 @@ cards:
   - multiple-choice
 - uid: 96D6B45E-179C-447C-BE9F-D224F67EC3DF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Pipeline Retention review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is Bicep used for in Azure DevOps?\" {{M1}}\n- Select the best explanation for this prompt: \"Why configure artifact retention policies?\" {{M2}}\n- Select the best explanation for this prompt: \"What does Application Insights help observe?\" {{M3}}"
 
-
-    - What is Bicep used for in Azure DevOps? {{M1}}
-
-    - Why configure artifact retention policies? {{M2}}
-
-    - What does Application Insights help observe? {{M3}}
   answer: >-
     - What is Bicep used for in Azure DevOps? Answer: Declaring and deploying Azure infrastructure as code.
 
@@ -6026,14 +5474,8 @@ cards:
   - matching
 - uid: 5E1868EE-B7F9-4801-8FD4-EE9F5003051A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why configure artifact retention policies?
+  question: "In an AZ-400 review, assess this response to \"Why configure artifact retention policies\": \"They enforce checks such as required reviews and successful builds before pull requests complete\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** They enforce checks such as required reviews and successful builds before pull requests complete.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To control storage costs while preserving artifacts needed for audit and rollback.'
   elements:
   - id: SOLUTION
@@ -6052,11 +5494,8 @@ cards:
   - solution-evaluation
 - uid: 5BB5D954-F078-47EF-A545-3927C8CD7605
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why configure artifact retention policies?
+  question: "For the AZ-400 Pipeline Retention objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To control storage costs while preserving artifacts needed for audit and rollback.
   elements:
   - id: CHOICE
@@ -6078,7 +5517,9 @@ cards:
   - drop-down
 - uid: 4AE5F6F6-0801-4AF3-A855-2911E29B7B47
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why configure artifact retention policies?
+  question: "For the AZ-400 Pipeline Retention objective, explain the purpose of configure artifact retention policies."
+
+
   answer: To control storage costs while preserving artifacts needed for audit and rollback.
   elements: []
   tags:
@@ -6087,7 +5528,9 @@ cards:
   - open-question
 - uid: 0AB232E1-3C13-46B8-9F55-018316320936
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Github Actions objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6121,15 +5564,8 @@ cards:
   - multiple-choice
 - uid: F2764288-0545-4BE6-B770-B4DED0B599D4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Github Actions review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does lead time for changes measure?\", is this proposed response correct? \"The time from a code change being committed to that change running successfully in production\" {{S1}}\n- For the prompt \"What does a GitHub Actions workflow automate?\", is this proposed response correct? \"Repository-driven jobs such as build, test, security scanning, and deployment\" {{S2}}\n- For the prompt \"Why introduce reusable YAML templates?\", is this proposed response correct? \"Run them early on each relevant change to catch small regressions quickly\" {{S3}}"
 
-
-    - What does lead time for changes measure? Answer: The time from a code change being committed to that change running successfully in production. {{S1}}
-
-    - What does a GitHub Actions workflow automate? Answer: Repository-driven jobs such as build, test, security scanning, and deployment. {{S2}}
-
-    - Why introduce reusable YAML templates? Answer: Run them early on each relevant change to catch small regressions quickly. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6175,15 +5611,8 @@ cards:
   - yes-no
 - uid: C186F1A9-F4B0-4352-9060-23BEBDBF1341
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Github Actions review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does mean time to restore service measure?\" {{M1}}\n- Select the best explanation for this prompt: \"When is a self-hosted pipeline agent useful?\" {{M2}}\n- Select the best explanation for this prompt: \"What does a GitHub Actions workflow automate?\" {{M3}}"
 
-
-    - What does mean time to restore service measure? {{M1}}
-
-    - When is a self-hosted pipeline agent useful? {{M2}}
-
-    - What does a GitHub Actions workflow automate? {{M3}}
   answer: >-
     - What does mean time to restore service measure? Answer: The average time required to restore service after a production failure.
 
@@ -6236,14 +5665,8 @@ cards:
   - matching
 - uid: 6B84ECDF-93D6-4B4B-9576-3E0D0806B8E1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does a GitHub Actions workflow automate?
+  question: "In an AZ-400 review, assess this response to \"What does a GitHub Actions workflow automate\": \"Repository-driven jobs such as build, test, security scanning, and deployment\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Repository-driven jobs such as build, test, security scanning, and deployment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Repository-driven jobs such as build, test, security scanning, and deployment.
   elements:
   - id: SOLUTION
@@ -6262,7 +5685,9 @@ cards:
   - solution-evaluation
 - uid: EA816788-83F9-430A-BE91-277354385D73
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the primary role of Azure Pipelines?
+  question: "For the AZ-400 Azure Pipelines objective, give a concise definition of the primary role of Azure Pipelines."
+
+
   answer: Automating continuous integration, testing, and delivery across applications and platforms.
   elements: []
   tags:
@@ -6271,11 +5696,8 @@ cards:
   - open-question
 - uid: FB105C52-F5D8-4B7C-80DF-A8E3001C0606
   instructions: Choose the best answer.
-  question: >-
-    What is the primary role of Azure Pipelines?
+  question: "For the AZ-400 Azure Pipelines objective, which description correctly defines the primary role of Azure Pipelines? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Automating continuous integration, testing, and delivery across applications and platforms.
   elements:
   - id: CHOICE
@@ -6298,7 +5720,9 @@ cards:
   - single-choice
 - uid: BD6DD789-AA7F-402B-A7F6-C49762EB968B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Azure Pipelines objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6332,15 +5756,8 @@ cards:
   - multiple-choice
 - uid: 3BC18E67-6BBE-4B7E-9DDD-04B860A4E7FA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Azure Pipelines review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the primary role of Azure Pipelines?\", is this proposed response correct? \"Automating continuous integration, testing, and delivery across applications and platforms\" {{S1}}\n- For the prompt \"What should Azure Key Vault store for automation?\", is this proposed response correct? \"It switches traffic between two provisioned environments, allowing a rapid rollback\" {{S2}}\n- For the prompt \"What is a pipeline artifact?\", is this proposed response correct? \"A versioned output of a build or pipeline stage that downstream stages can consume\" {{S3}}"
 
-
-    - What is the primary role of Azure Pipelines? Answer: Automating continuous integration, testing, and delivery across applications and platforms. {{S1}}
-
-    - What should Azure Key Vault store for automation? Answer: It switches traffic between two provisioned environments, allowing a rapid rollback. {{S2}}
-
-    - What is a pipeline artifact? Answer: A versioned output of a build or pipeline stage that downstream stages can consume. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6386,14 +5803,8 @@ cards:
   - yes-no
 - uid: 81156D91-ABB8-4DB6-97DA-7C8E1B665143
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why link commits and pull requests to work items?
+  question: "In an AZ-400 review, assess this response to \"Why link commits and pull requests to work items\": \"Sensitive keys, secrets, and certificates rather than embedding them in repository code\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Sensitive keys, secrets, and certificates rather than embedding them in repository code.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To connect requirements and defects to the code changes and builds addressing them.'
   elements:
   - id: SOLUTION
@@ -6412,11 +5823,8 @@ cards:
   - solution-evaluation
 - uid: 027E6C63-4A12-47CE-894D-A1DEA539DAA5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why link commits and pull requests to work items?
+  question: "For the AZ-400 Work Item Traceability objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To connect requirements and defects to the code changes and builds addressing them.
   elements:
   - id: CHOICE
@@ -6438,7 +5846,9 @@ cards:
   - drop-down
 - uid: D6B10180-F352-4D00-AFC5-7D5F7CD0E148
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why link commits and pull requests to work items?
+  question: "For the AZ-400 Work Item Traceability objective, explain the purpose of link commits and pull requests to work items."
+
+
   answer: To connect requirements and defects to the code changes and builds addressing them.
   elements: []
   tags:
@@ -6447,11 +5857,8 @@ cards:
   - open-question
 - uid: 8CD158AF-519A-4DB9-8B27-F2605225B165
   instructions: Choose the best answer.
-  question: >-
-    Why link commits and pull requests to work items?
+  question: "For the AZ-400 Work Item Traceability objective, what purpose is served by linking commits and pull requests to work items? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To connect requirements and defects to the code changes and builds addressing them.
   elements:
   - id: CHOICE
@@ -6474,15 +5881,8 @@ cards:
   - single-choice
 - uid: F1CF7BA9-DD56-4D63-8BCB-17121287A40A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Rollbacks review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"When is a self-hosted pipeline agent useful?\", is this proposed response correct? \"When builds need private network access, custom tools, or specialized hardware\" {{S1}}\n- For the prompt \"Why plan a rollback mechanism before a release?\", is this proposed response correct? \"To restore a known-good version quickly if production validation detects a severe issue\" {{S2}}\n- For the prompt \"What do branch policies provide in Azure Repos?\", is this proposed response correct? \"To query and analyze log and telemetry data efficiently\" {{S3}}"
 
-
-    - When is a self-hosted pipeline agent useful? Answer: When builds need private network access, custom tools, or specialized hardware. {{S1}}
-
-    - Why plan a rollback mechanism before a release? Answer: To restore a known-good version quickly if production validation detects a severe issue. {{S2}}
-
-    - What do branch policies provide in Azure Repos? Answer: To query and analyze log and telemetry data efficiently. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6528,15 +5928,8 @@ cards:
   - yes-no
 - uid: 6CE32346-777B-44BD-9ADC-E03EBB011360
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Rollbacks review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why plan a rollback mechanism before a release?\" {{M1}}\n- Select the best explanation for this prompt: \"What do major, minor, and patch versions signal in SemVer?\" {{M2}}\n- Select the best explanation for this prompt: \"What does git revert do?\" {{M3}}"
 
-
-    - Why plan a rollback mechanism before a release? {{M1}}
-
-    - What do major, minor, and patch versions signal in SemVer? {{M2}}
-
-    - What does git revert do? {{M3}}
   answer: >-
     - Why plan a rollback mechanism before a release? Answer: To restore a known-good version quickly if production validation detects a severe issue.
 
@@ -6589,14 +5982,8 @@ cards:
   - matching
 - uid: 8A02FF66-83C8-4D0D-8EAB-8439E9E1B5C4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why plan a rollback mechanism before a release?
+  question: "In an AZ-400 review, assess this response to \"Why plan a rollback mechanism before a release\": \"To restore a known-good version quickly if production validation detects a severe issue\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To restore a known-good version quickly if production validation detects a severe issue.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To restore a known-good version quickly if production validation detects a severe issue.
   elements:
   - id: SOLUTION
@@ -6615,11 +6002,8 @@ cards:
   - solution-evaluation
 - uid: EC8FCED8-5475-4E20-A93C-95F2C07FCC83
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why plan a rollback mechanism before a release?
+  question: "For the AZ-400 Rollbacks objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To restore a known-good version quickly if production validation detects a severe issue.
   elements:
   - id: CHOICE
@@ -6641,11 +6025,8 @@ cards:
   - drop-down
 - uid: 512713E8-CCE3-4047-8E2C-8BA76A6012E8
   instructions: Choose the best answer.
-  question: >-
-    What do branch policies provide in Azure Repos?
+  question: "For the AZ-400 Branch Policies objective, what do branch policies provide in Azure Repos? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: They enforce checks such as required reviews and successful builds before pull requests complete.
   elements:
   - id: CHOICE
@@ -6668,7 +6049,9 @@ cards:
   - single-choice
 - uid: 6548BA74-EDB1-4D4B-83D1-73C0A59543ED
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-400 Branch Policies objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6702,15 +6085,8 @@ cards:
   - multiple-choice
 - uid: D6789670-1F2F-4B79-A2D9-B4E991D46B9B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-400 Branch Policies review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is infrastructure configuration drift?\", is this proposed response correct? \"To evaluate response times, capacity, and reliability under expected or peak demand\" {{S1}}\n- For the prompt \"What do branch policies provide in Azure Repos?\", is this proposed response correct? \"To evaluate response times, capacity, and reliability under expected or peak demand\" {{S2}}\n- For the prompt \"What is a pipeline artifact?\", is this proposed response correct? \"A versioned output of a build or pipeline stage that downstream stages can consume\" {{S3}}"
 
-
-    - What is infrastructure configuration drift? Answer: To evaluate response times, capacity, and reliability under expected or peak demand. {{S1}}
-
-    - What do branch policies provide in Azure Repos? Answer: To evaluate response times, capacity, and reliability under expected or peak demand. {{S2}}
-
-    - What is a pipeline artifact? Answer: A versioned output of a build or pipeline stage that downstream stages can consume. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6756,15 +6132,8 @@ cards:
   - yes-no
 - uid: 3EBD01CD-0726-47C2-94BB-52853AF79C36
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-400 Branch Policies review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What do branch policies provide in Azure Repos?\" {{M1}}\n- Select the best explanation for this prompt: \"Why plan a rollback mechanism before a release?\" {{M2}}\n- Select the best explanation for this prompt: \"What is the idea behind a canary release?\" {{M3}}"
 
-
-    - What do branch policies provide in Azure Repos? {{M1}}
-
-    - Why plan a rollback mechanism before a release? {{M2}}
-
-    - What is the idea behind a canary release? {{M3}}
   answer: >-
     - What do branch policies provide in Azure Repos? Answer: They enforce checks such as required reviews and successful builds before pull requests complete.
 

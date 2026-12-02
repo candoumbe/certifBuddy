@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: 2DBF1DD5-FC1D-46C4-BDBB-AAE13D48F633
   instructions: Choose the best answer.
-  question: >-
-    What is the focus of planning SAP workloads on Azure?
-
-
-    {{CHOICE}}
+  question: "Which design priorities guide planning SAP workloads on Azure?\n\n{{CHOICE}}"
   answer: Meeting SAP application and database requirements for performance, reliability, security, and cost.
   elements:
   - id: CHOICE
@@ -32,7 +28,7 @@ cards:
   - single-choice
 - uid: A68D802A-E7A5-4DA9-92D7-23E9DBFC3227
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the SAP On Azure review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -66,15 +62,7 @@ cards:
   - multiple-choice
 - uid: 2CB917CF-C866-4A43-8F03-691D48757025
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What can availability sets improve for supported SAP VMs? Answer: Separation across fault and update domains within an Azure datacenter. {{S1}}
-
-    - Why collect performance metrics before migration? Answer: To compare performance after migration and identify regressions. {{S2}}
-
-    - What is the focus of planning SAP workloads on Azure? Answer: SAP-supported services, capacity, data residency, latency, and recovery needs. {{S3}}
+  question: "For each SAP On Azure question-and-answer pair, decide whether the response is accurate.\n\n- What can availability sets improve for supported SAP VMs? Answer: Separation across fault and update domains within an Azure datacenter. {{S1}}\n- Why collect performance metrics before migration? Answer: To compare performance after migration and identify regressions. {{S2}}\n- What is the focus of planning SAP workloads on Azure? Answer: SAP-supported services, capacity, data residency, latency, and recovery needs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -120,15 +108,7 @@ cards:
   - yes-no
 - uid: 8611C3A2-0AA9-4A53-A948-117DF3C6486C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why apply change management to SAP production environments? {{M1}}
-
-    - What is the focus of planning SAP workloads on Azure? {{M2}}
-
-    - What is an SAP system refresh? {{M3}}
+  question: "Pair each SAP On Azure prompt with the response that correctly answers it.\n\n- Why apply change management to SAP production environments? {{M1}}\n- What is the focus of planning SAP workloads on Azure? {{M2}}\n- What is an SAP system refresh? {{M3}}"
   answer: >-
     - Why apply change management to SAP production environments? Answer: Complex dependencies make unreviewed changes a source of significant business risk.
 
@@ -181,11 +161,7 @@ cards:
   - matching
 - uid: DA30EA43-5BDF-4FF1-A307-D27A77FDEC1F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why perform sizing before migrating SAP HANA?
-
-
-    {{CHOICE}}
+  question: "Why should you assess SAP HANA resource requirements before migration?\n\n{{CHOICE}}"
   answer: Memory, CPU, storage throughput, and supported VM choices determine feasibility.
   elements:
   - id: CHOICE
@@ -207,7 +183,7 @@ cards:
   - drop-down
 - uid: EB19CC2B-9F4C-4045-80BB-A65761A31853
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why perform sizing before migrating SAP HANA?
+  question: "Why is SAP HANA sizing an important step before migration?"
   answer: Memory, CPU, storage throughput, and supported VM choices determine feasibility.
   elements: []
   tags:
@@ -216,11 +192,7 @@ cards:
   - open-question
 - uid: 99DD9981-A93F-4224-ABE6-A84DB25CD7F0
   instructions: Choose the best answer.
-  question: >-
-    Why perform sizing before migrating SAP HANA?
-
-
-    {{CHOICE}}
+  question: "Which option explains why SAP HANA must be sized before migration?\n\n{{CHOICE}}"
   answer: Memory, CPU, storage throughput, and supported VM choices determine feasibility.
   elements:
   - id: CHOICE
@@ -243,7 +215,7 @@ cards:
   - single-choice
 - uid: 9A7AA0F4-FDD4-4E72-8889-749E40DD430F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Hana Sizing review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -277,15 +249,7 @@ cards:
   - multiple-choice
 - uid: 7036EDAC-A806-439B-AFDB-14F2F21EC2C6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why verify SAP-certified Azure VM sizes? {{M1}}
-
-    - Why review SAP and database licensing before moving to Azure? {{M2}}
-
-    - Why encrypt SAP data at rest and in transit? {{M3}}
+  question: "Pair each Certified VMs prompt with the response that correctly answers it.\n\n- Why verify SAP-certified Azure VM sizes? {{M1}}\n- Why review SAP and database licensing before moving to Azure? {{M2}}\n- Why encrypt SAP data at rest and in transit? {{M3}}"
   answer: >-
     - Why verify SAP-certified Azure VM sizes? Answer: Not every VM family or size is supported for every SAP workload.
 
@@ -338,14 +302,7 @@ cards:
   - matching
 - uid: E178F5A5-583B-4D5B-9A9E-9A0AEA1E98BF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why verify SAP-certified Azure VM sizes?
-
-
-    **Proposed answer:** Not every VM family or size is supported for every SAP workload.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why verify SAP-certified Azure VM sizes?\n\n**Suggested answer:** Not every VM family or size is supported for every SAP workload.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. Not every VM family or size is supported for every SAP workload.
   elements:
   - id: SOLUTION
@@ -364,11 +321,7 @@ cards:
   - solution-evaluation
 - uid: 48FD6B29-47DD-4B47-92DF-8AAED97617B8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why verify SAP-certified Azure VM sizes?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for verifying SAP-certified Azure VM sizes.\n\n{{CHOICE}}"
   answer: Not every VM family or size is supported for every SAP workload.
   elements:
   - id: CHOICE
@@ -390,7 +343,7 @@ cards:
   - drop-down
 - uid: E84F2F50-7799-4A80-9D16-520283D9A7F7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why verify SAP-certified Azure VM sizes?
+  question: "What is the purpose of verifying SAP-certified Azure VM sizes?"
   answer: Not every VM family or size is supported for every SAP workload.
   elements: []
   tags:
@@ -399,7 +352,7 @@ cards:
   - open-question
 - uid: 309F5501-B37F-4113-88B2-0B63D4157F5D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the SAP Notes review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -433,15 +386,7 @@ cards:
   - multiple-choice
 - uid: F6D8F624-0A51-4FBB-973A-F63B3BE8436F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why encrypt SAP data at rest and in transit? Answer: Storage latency, throughput, and IOPS have a direct impact on database performance. {{S1}}
-
-    - Why consult applicable SAP Notes during Azure design? Answer: They document supported platforms, restrictions, and configuration guidance. {{S2}}
-
-    - Why coordinate VM patching with SAP maintenance windows? Answer: Licensing rules can differ by deployment model, instance type, and contract. {{S3}}
+  question: "For each SAP Notes question-and-answer pair, decide whether the response is accurate.\n\n- Why encrypt SAP data at rest and in transit? Answer: Storage latency, throughput, and IOPS have a direct impact on database performance. {{S1}}\n- Why consult applicable SAP Notes during Azure design? Answer: They document supported platforms, restrictions, and configuration guidance. {{S2}}\n- Why coordinate VM patching with SAP maintenance windows? Answer: Licensing rules can differ by deployment model, instance type, and contract. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -487,15 +432,7 @@ cards:
   - yes-no
 - uid: 03761DB3-83A4-45F5-A20A-95B069BBE0AE
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why perform actual restore tests rather than only checking backup job success? {{M1}}
-
-    - What should an SAP migration assessment capture? {{M2}}
-
-    - Why consult applicable SAP Notes during Azure design? {{M3}}
+  question: "Pair each SAP Notes prompt with the response that correctly answers it.\n\n- Why perform actual restore tests rather than only checking backup job success? {{M1}}\n- What should an SAP migration assessment capture? {{M2}}\n- Why consult applicable SAP Notes during Azure design? {{M3}}"
   answer: >-
     - Why perform actual restore tests rather than only checking backup job success? Answer: Successful backups do not guarantee that recovery works as expected.
 
@@ -548,14 +485,7 @@ cards:
   - matching
 - uid: 195BAA3F-752E-4818-9511-A6706719C448
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why consult applicable SAP Notes during Azure design?
-
-
-    **Proposed answer:** SAP-supported services, capacity, data residency, latency, and recovery needs.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why consult applicable SAP Notes during Azure design?\n\n**Suggested answer:** SAP-supported services, capacity, data residency, latency, and recovery needs.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: They document supported platforms, restrictions, and configuration guidance.'
   elements:
   - id: SOLUTION
@@ -574,7 +504,7 @@ cards:
   - solution-evaluation
 - uid: 758535EF-BEA8-4D6C-96BB-94A94CCBD0A7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should an SAP migration assessment capture?
+  question: "Which information belongs in an SAP migration assessment?"
   answer: Current workload size, dependencies, downtime tolerance, licensing, and target requirements.
   elements: []
   tags:
@@ -583,11 +513,7 @@ cards:
   - open-question
 - uid: 0C526445-5BEF-440C-922F-C3F6BFAB381E
   instructions: Choose the best answer.
-  question: >-
-    What should an SAP migration assessment capture?
-
-
-    {{CHOICE}}
+  question: "Which information belongs in an SAP migration assessment?\n\n{{CHOICE}}"
   answer: Current workload size, dependencies, downtime tolerance, licensing, and target requirements.
   elements:
   - id: CHOICE
@@ -610,7 +536,7 @@ cards:
   - single-choice
 - uid: 68DB18DC-2C7E-4EB3-BEA8-1BD9207A9BAB
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Migration Assessment review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -644,15 +570,7 @@ cards:
   - multiple-choice
 - uid: 58A4C52D-42B2-410B-86AA-273B58FD83B7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should an SAP migration assessment capture? Answer: Current workload size, dependencies, downtime tolerance, licensing, and target requirements. {{S1}}
-
-    - Why select storage tiers carefully for SAP databases? Answer: Storage latency, throughput, and IOPS have a direct impact on database performance. {{S2}}
-
-    - What should actionable SAP infrastructure alerts include? Answer: Replication lag, supported architecture, networking, cost, and failover procedures. {{S3}}
+  question: "For each Migration Assessment question-and-answer pair, decide whether the response is accurate.\n\n- What should an SAP migration assessment capture? Answer: Current workload size, dependencies, downtime tolerance, licensing, and target requirements. {{S1}}\n- Why select storage tiers carefully for SAP databases? Answer: Storage latency, throughput, and IOPS have a direct impact on database performance. {{S2}}\n- What should actionable SAP infrastructure alerts include? Answer: Replication lag, supported architecture, networking, cost, and failover procedures. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -698,14 +616,7 @@ cards:
   - yes-no
 - uid: D7C5A722-A907-4151-A351-435BBF06339E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does lift-and-shift mean for SAP migration?
-
-
-    **Proposed answer:** To coordinate data synchronization, application validation, downtime, and rollback decisions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What does lift-and-shift mean for SAP migration?\n\n**Suggested answer:** To coordinate data synchronization, application validation, downtime, and rollback decisions.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Move the workload with minimal application architecture changes.'
   elements:
   - id: SOLUTION
@@ -724,11 +635,7 @@ cards:
   - solution-evaluation
 - uid: D513D12A-94B6-4231-B2CB-9C406199C852
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does lift-and-shift mean for SAP migration?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what does lift-and-shift mean for SAP migration?\n\n{{CHOICE}}"
   answer: Move the workload with minimal application architecture changes.
   elements:
   - id: CHOICE
@@ -750,7 +657,7 @@ cards:
   - drop-down
 - uid: 8338800F-B4BC-4F5E-989B-B23E3A4269F4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does lift-and-shift mean for SAP migration?
+  question: "In this Azure planning context, what does lift-and-shift mean for SAP migration?"
   answer: Move the workload with minimal application architecture changes.
   elements: []
   tags:
@@ -759,11 +666,7 @@ cards:
   - open-question
 - uid: 35D7BD35-F716-40BF-B3F0-853AA6DCDB0C
   instructions: Choose the best answer.
-  question: >-
-    What does lift-and-shift mean for SAP migration?
-
-
-    {{CHOICE}}
+  question: "For an SAP deployment focused on Lift And Shift, in this Azure planning context, what does lift-and-shift mean for SAP migration?\n\n{{CHOICE}}"
   answer: Move the workload with minimal application architecture changes.
   elements:
   - id: CHOICE
@@ -786,15 +689,7 @@ cards:
   - single-choice
 - uid: ADA344FC-1241-4DB4-9366-DE1CC15EC253
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What extra consideration applies when moving to SAP HANA? Answer: Use least privilege, secure network paths, patching, encryption, and monitored access. {{S1}}
-
-    - What should the network design consider for SAP tiers? Answer: Use least privilege, secure network paths, patching, encryption, and monitored access. {{S2}}
-
-    - When might commitment-based Azure pricing help SAP costs? Answer: For predictable long-running workloads with stable capacity needs. {{S3}}
+  question: "For each Hana Migration question-and-answer pair, decide whether the response is accurate.\n\n- What extra consideration applies when moving to SAP HANA? Answer: Use least privilege, secure network paths, patching, encryption, and monitored access. {{S1}}\n- What should the network design consider for SAP tiers? Answer: Use least privilege, secure network paths, patching, encryption, and monitored access. {{S2}}\n- When might commitment-based Azure pricing help SAP costs? Answer: For predictable long-running workloads with stable capacity needs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -840,15 +735,7 @@ cards:
   - yes-no
 - uid: 3F70E522-FB79-4FF9-91BD-98581DA6E3BF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What extra consideration applies when moving to SAP HANA? {{M1}}
-
-    - What does recovery point objective specify? {{M2}}
-
-    - What does recovery time objective specify? {{M3}}
+  question: "Pair each Hana Migration prompt with the response that correctly answers it.\n\n- What extra consideration applies when moving to SAP HANA? {{M1}}\n- What does recovery point objective specify? {{M2}}\n- What does recovery time objective specify? {{M3}}"
   answer: >-
     - What extra consideration applies when moving to SAP HANA? Answer: Database conversion and related application compatibility may be required.
 
@@ -901,14 +788,7 @@ cards:
   - matching
 - uid: D12D42AA-F1EA-4E77-B431-F3AB8E5D20FC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What extra consideration applies when moving to SAP HANA?
-
-
-    **Proposed answer:** Database conversion and related application compatibility may be required.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What extra consideration applies when moving to SAP HANA?\n\n**Suggested answer:** Database conversion and related application compatibility may be required.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. Database conversion and related application compatibility may be required.
   elements:
   - id: SOLUTION
@@ -927,11 +807,7 @@ cards:
   - solution-evaluation
 - uid: 64A1065A-D618-40AD-89C2-830CD6B3765B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What extra consideration applies when moving to SAP HANA?
-
-
-    {{CHOICE}}
+  question: "When moving to SAP HANA, what additional planning factor should be evaluated?\n\n{{CHOICE}}"
   answer: Database conversion and related application compatibility may be required.
   elements:
   - id: CHOICE
@@ -953,11 +829,7 @@ cards:
   - drop-down
 - uid: 8D84C862-5778-45C9-BB0E-653C067B9413
   instructions: Choose the best answer.
-  question: >-
-    Why validate regional VM quotas before deployment?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of validating regional VM quotas before deployment?\n\n{{CHOICE}}"
   answer: Insufficient quota can block deployment of required SAP-certified VM sizes.
   elements:
   - id: CHOICE
@@ -980,7 +852,7 @@ cards:
   - single-choice
 - uid: 1696FD1A-F7A9-418E-8498-3D2222026B90
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Subscription Quota review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -1014,15 +886,7 @@ cards:
   - multiple-choice
 - uid: F0D85993-F36F-4856-B929-663E37B5CBBA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why prepare a detailed SAP migration cutover plan? Answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity. {{S1}}
-
-    - Why validate regional VM quotas before deployment? Answer: Insufficient quota can block deployment of required SAP-certified VM sizes. {{S2}}
-
-    - Why select storage tiers carefully for SAP databases? Answer: They document supported platforms, restrictions, and configuration guidance. {{S3}}
+  question: "For each Subscription Quota question-and-answer pair, decide whether the response is accurate.\n\n- Why prepare a detailed SAP migration cutover plan? Answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity. {{S1}}\n- Why validate regional VM quotas before deployment? Answer: Insufficient quota can block deployment of required SAP-certified VM sizes. {{S2}}\n- Why select storage tiers carefully for SAP databases? Answer: They document supported platforms, restrictions, and configuration guidance. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1068,15 +932,7 @@ cards:
   - yes-no
 - uid: DC4BF53C-6DCA-4702-A0B0-9DC81859788B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why validate regional VM quotas before deployment? {{M1}}
-
-    - Why prepare a detailed SAP migration cutover plan? {{M2}}
-
-    - What is the purpose of storage write optimization where supported? {{M3}}
+  question: "Pair each Subscription Quota prompt with the response that correctly answers it.\n\n- Why validate regional VM quotas before deployment? {{M1}}\n- Why prepare a detailed SAP migration cutover plan? {{M2}}\n- What is the purpose of storage write optimization where supported? {{M3}}"
   answer: >-
     - Why validate regional VM quotas before deployment? Answer: Insufficient quota can block deployment of required SAP-certified VM sizes.
 
@@ -1129,11 +985,7 @@ cards:
   - matching
 - uid: AC76B1CA-36F1-4473-8DB2-CDB2A5FE96FE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should the network design consider for SAP tiers?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what should the network design consider for SAP tiers?\n\n{{CHOICE}}"
   answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity.
   elements:
   - id: CHOICE
@@ -1155,7 +1007,7 @@ cards:
   - drop-down
 - uid: F6231DC4-E951-4FB4-A301-E5B29ECDE81C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should the network design consider for SAP tiers?
+  question: "In this Azure planning context, what should the network design consider for SAP tiers?"
   answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity.
   elements: []
   tags:
@@ -1164,11 +1016,7 @@ cards:
   - open-question
 - uid: 2F92985E-A28E-4BBD-B852-161C532FC982
   instructions: Choose the best answer.
-  question: >-
-    What should the network design consider for SAP tiers?
-
-
-    {{CHOICE}}
+  question: "For an SAP deployment focused on Networking, in this Azure planning context, what should the network design consider for SAP tiers?\n\n{{CHOICE}}"
   answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity.
   elements:
   - id: CHOICE
@@ -1191,7 +1039,7 @@ cards:
   - single-choice
 - uid: 565AD31C-3DDD-451E-94C4-C070D9AAAED1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Networking review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -1225,15 +1073,7 @@ cards:
   - multiple-choice
 - uid: 0D907ED1-EEA8-488F-AE46-FFB3BDA90281
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What factors drive SAP infrastructure cost on Azure? {{M1}}
-
-    - What extra consideration applies when moving to SAP HANA? {{M2}}
-
-    - Why place SAP components across availability zones? {{M3}}
+  question: "Pair each Availability Zones prompt with the response that correctly answers it.\n\n- What factors drive SAP infrastructure cost on Azure? {{M1}}\n- What extra consideration applies when moving to SAP HANA? {{M2}}\n- Why place SAP components across availability zones? {{M3}}"
   answer: >-
     - What factors drive SAP infrastructure cost on Azure? Answer: Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.
 
@@ -1286,14 +1126,7 @@ cards:
   - matching
 - uid: 82AA1B92-A9D7-4274-AA3D-8F57C45CBB10
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why place SAP components across availability zones?
-
-
-    **Proposed answer:** To reduce the risk that a single zone failure disrupts the full system.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why place SAP components across availability zones?\n\n**Suggested answer:** To reduce the risk that a single zone failure disrupts the full system.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. To reduce the risk that a single zone failure disrupts the full system.
   elements:
   - id: SOLUTION
@@ -1312,11 +1145,7 @@ cards:
   - solution-evaluation
 - uid: FA2707DD-184B-4020-9256-59F690158E6B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why place SAP components across availability zones?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for placing SAP components across availability zones.\n\n{{CHOICE}}"
   answer: To reduce the risk that a single zone failure disrupts the full system.
   elements:
   - id: CHOICE
@@ -1338,7 +1167,7 @@ cards:
   - drop-down
 - uid: 05D31851-A5DC-4EB8-A230-12D38D860ACD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why place SAP components across availability zones?
+  question: "What is the purpose of placing SAP components across availability zones?"
   answer: To reduce the risk that a single zone failure disrupts the full system.
   elements: []
   tags:
@@ -1347,7 +1176,7 @@ cards:
   - open-question
 - uid: A0CE757D-C673-4676-A399-25CB428E6937
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Availability Sets review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -1381,15 +1210,7 @@ cards:
   - multiple-choice
 - uid: B33DF40C-FFC7-483C-A598-10604A861031
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What can availability sets improve for supported SAP VMs? Answer: Separation across fault and update domains within an Azure datacenter. {{S1}}
-
-    - Why minimize latency between SAP application and database tiers? Answer: Different redundancy choices offer different resilience characteristics and costs. {{S2}}
-
-    - What should an SAP migration assessment capture? Answer: The central services instance supporting key functions such as enqueue and message services. {{S3}}
+  question: "For each Availability Sets question-and-answer pair, decide whether the response is accurate.\n\n- What can availability sets improve for supported SAP VMs? Answer: Separation across fault and update domains within an Azure datacenter. {{S1}}\n- Why minimize latency between SAP application and database tiers? Answer: Different redundancy choices offer different resilience characteristics and costs. {{S2}}\n- What should an SAP migration assessment capture? Answer: The central services instance supporting key functions such as enqueue and message services. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1435,15 +1256,7 @@ cards:
   - yes-no
 - uid: CAC060CD-6266-4DAD-B357-19D498DFE21D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is SAP ASCS in a typical SAP system? {{M1}}
-
-    - What does recovery time objective specify? {{M2}}
-
-    - What can availability sets improve for supported SAP VMs? {{M3}}
+  question: "Pair each Availability Sets prompt with the response that correctly answers it.\n\n- What is SAP ASCS in a typical SAP system? {{M1}}\n- What does recovery time objective specify? {{M2}}\n- What can availability sets improve for supported SAP VMs? {{M3}}"
   answer: >-
     - What is SAP ASCS in a typical SAP system? Answer: The central services instance supporting key functions such as enqueue and message services.
 
@@ -1496,14 +1309,7 @@ cards:
   - matching
 - uid: C021DE8D-487C-417F-94D8-C19B422B995D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What can availability sets improve for supported SAP VMs?
-
-
-    **Proposed answer:** Improve write latency for eligible database workloads and VM configurations.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What can availability sets improve for supported SAP VMs?\n\n**Suggested answer:** Improve write latency for eligible database workloads and VM configurations.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Separation across fault and update domains within an Azure datacenter.'
   elements:
   - id: SOLUTION
@@ -1522,7 +1328,7 @@ cards:
   - solution-evaluation
 - uid: A420618F-5F86-474C-A03D-E93EECA3F381
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is SAP ASCS in a typical SAP system?
+  question: "In this Azure planning context, what is SAP ASCS in a typical SAP system?"
   answer: The central services instance supporting key functions such as enqueue and message services.
   elements: []
   tags:
@@ -1531,11 +1337,7 @@ cards:
   - open-question
 - uid: 188ABC14-C9C7-45FD-B51C-9D61EAF1578F
   instructions: Choose the best answer.
-  question: >-
-    What is SAP ASCS in a typical SAP system?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what is SAP ASCS in a typical SAP system?\n\n{{CHOICE}}"
   answer: The central services instance supporting key functions such as enqueue and message services.
   elements:
   - id: CHOICE
@@ -1558,7 +1360,7 @@ cards:
   - single-choice
 - uid: CBE37969-FC79-4C4A-A1B7-E25964782F28
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the SAP Ascs review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -1592,15 +1394,7 @@ cards:
   - multiple-choice
 - uid: 0C6D5334-0B32-4639-ACFD-0D3C7DE471B2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should the network design consider for SAP tiers? Answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity. {{S1}}
-
-    - What must be considered in SAP cross-region recovery? Answer: Replication lag, supported architecture, networking, cost, and failover procedures. {{S2}}
-
-    - What is SAP ASCS in a typical SAP system? Answer: Operational ownership, support boundaries, and responsibilities may differ. {{S3}}
+  question: "For each SAP Ascs question-and-answer pair, decide whether the response is accurate.\n\n- What should the network design consider for SAP tiers? Answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity. {{S1}}\n- What must be considered in SAP cross-region recovery? Answer: Replication lag, supported architecture, networking, cost, and failover procedures. {{S2}}\n- What is SAP ASCS in a typical SAP system? Answer: Operational ownership, support boundaries, and responsibilities may differ. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1646,14 +1440,7 @@ cards:
   - yes-no
 - uid: 382BBB39-8BA4-438B-8100-EBC42125A2D4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why design replication for SAP enqueue services?
-
-
-    **Proposed answer:** Replication lag, supported architecture, networking, cost, and failover procedures.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why design replication for SAP enqueue services?\n\n**Suggested answer:** Replication lag, supported architecture, networking, cost, and failover procedures.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: To reduce disruption to lock management during central-service failover.'
   elements:
   - id: SOLUTION
@@ -1672,11 +1459,7 @@ cards:
   - solution-evaluation
 - uid: 8DC10E9E-D712-4464-9B0E-15417893C331
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why design replication for SAP enqueue services?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for designing replication for SAP enqueue services.\n\n{{CHOICE}}"
   answer: To reduce disruption to lock management during central-service failover.
   elements:
   - id: CHOICE
@@ -1698,7 +1481,7 @@ cards:
   - drop-down
 - uid: B7E47865-56C7-4556-93F4-FEB22539EDF0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why design replication for SAP enqueue services?
+  question: "What is the purpose of designing replication for SAP enqueue services?"
   answer: To reduce disruption to lock management during central-service failover.
   elements: []
   tags:
@@ -1707,11 +1490,7 @@ cards:
   - open-question
 - uid: 6AD557C4-1BFA-439B-A68E-5A7D79AFD8BF
   instructions: Choose the best answer.
-  question: >-
-    Why design replication for SAP enqueue services?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of designing replication for SAP enqueue services?\n\n{{CHOICE}}"
   answer: To reduce disruption to lock management during central-service failover.
   elements:
   - id: CHOICE
@@ -1734,15 +1513,7 @@ cards:
   - single-choice
 - uid: 6E3EFA9A-D163-474C-A8AE-B39EB7B5CE31
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does SAP HANA System Replication provide? Answer: Successful backups do not guarantee that recovery works as expected. {{S1}}
-
-    - Why review SAP and database licensing before moving to Azure? Answer: Licensing rules can differ by deployment model, instance type, and contract. {{S2}}
-
-    - What does lift-and-shift mean for SAP migration? Answer: Successful backups do not guarantee that recovery works as expected. {{S3}}
+  question: "For each Hana System Replication question-and-answer pair, decide whether the response is accurate.\n\n- What does SAP HANA System Replication provide? Answer: Successful backups do not guarantee that recovery works as expected. {{S1}}\n- Why review SAP and database licensing before moving to Azure? Answer: Licensing rules can differ by deployment model, instance type, and contract. {{S2}}\n- What does lift-and-shift mean for SAP migration? Answer: Successful backups do not guarantee that recovery works as expected. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1788,15 +1559,7 @@ cards:
   - yes-no
 - uid: 22146D52-931D-4327-A0C5-28177897C373
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why select storage tiers carefully for SAP databases? {{M1}}
-
-    - What does SAP HANA System Replication provide? {{M2}}
-
-    - What is the purpose of storage write optimization where supported? {{M3}}
+  question: "Pair each Hana System Replication prompt with the response that correctly answers it.\n\n- Why select storage tiers carefully for SAP databases? {{M1}}\n- What does SAP HANA System Replication provide? {{M2}}\n- What is the purpose of storage write optimization where supported? {{M3}}"
   answer: >-
     - Why select storage tiers carefully for SAP databases? Answer: Storage latency, throughput, and IOPS have a direct impact on database performance.
 
@@ -1849,14 +1612,7 @@ cards:
   - matching
 - uid: 1B233F56-7018-422A-94B7-E1AE9780623C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does SAP HANA System Replication provide?
-
-
-    **Proposed answer:** Replacing a nonproduction system's data or state with a copy from another system under controls.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What does SAP HANA System Replication provide?\n\n**Suggested answer:** Replacing a nonproduction system's data or state with a copy from another system under controls.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Replication of HANA database data to a secondary system for availability or recovery.'
   elements:
   - id: SOLUTION
@@ -1875,11 +1631,7 @@ cards:
   - solution-evaluation
 - uid: 41A5B839-4AE6-464D-AEE5-83116A0E4FE6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does SAP HANA System Replication provide?
-
-
-    {{CHOICE}}
+  question: "Which capability does SAP HANA System Replication provide?\n\n{{CHOICE}}"
   answer: Replication of HANA database data to a secondary system for availability or recovery.
   elements:
   - id: CHOICE
@@ -1901,11 +1653,7 @@ cards:
   - drop-down
 - uid: A7CC5B4E-2ABB-4CDB-B183-CB880FAA8C00
   instructions: Choose the best answer.
-  question: >-
-    Why use a supported failover cluster for SAP critical components?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of using a supported failover cluster for SAP critical components?\n\n{{CHOICE}}"
   answer: To detect failures and coordinate supported service failover.
   elements:
   - id: CHOICE
@@ -1928,7 +1676,7 @@ cards:
   - single-choice
 - uid: 6465DFDA-4EAA-44A8-BBF1-9F153619748F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Cluster review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -1962,15 +1710,7 @@ cards:
   - multiple-choice
 - uid: 49D7A765-9974-4329-815E-94C4102E76F2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the focus of planning SAP workloads on Azure? Answer: Meeting SAP application and database requirements for performance, reliability, security, and cost. {{S1}}
-
-    - Why use a supported failover cluster for SAP critical components? Answer: Runs application logic and handles user or service requests to the SAP system. {{S2}}
-
-    - Why choose storage redundancy based on recovery objectives? Answer: Different redundancy choices offer different resilience characteristics and costs. {{S3}}
+  question: "For each Cluster question-and-answer pair, decide whether the response is accurate.\n\n- What is the focus of planning SAP workloads on Azure? Answer: Meeting SAP application and database requirements for performance, reliability, security, and cost. {{S1}}\n- Why use a supported failover cluster for SAP critical components? Answer: Runs application logic and handles user or service requests to the SAP system. {{S2}}\n- Why choose storage redundancy based on recovery objectives? Answer: Different redundancy choices offer different resilience characteristics and costs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2016,15 +1756,7 @@ cards:
   - yes-no
 - uid: C5FB7F64-C821-4308-B1B0-5E7DF880C7F6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should actionable SAP infrastructure alerts include? {{M1}}
-
-    - How does disaster recovery differ from local high availability? {{M2}}
-
-    - Why use a supported failover cluster for SAP critical components? {{M3}}
+  question: "Pair each Cluster prompt with the response that correctly answers it.\n\n- What should actionable SAP infrastructure alerts include? {{M1}}\n- How does disaster recovery differ from local high availability? {{M2}}\n- Why use a supported failover cluster for SAP critical components? {{M3}}"
   answer: >-
     - What should actionable SAP infrastructure alerts include? Answer: A meaningful condition, severity, affected resource, and operational response guidance.
 
@@ -2077,11 +1809,7 @@ cards:
   - matching
 - uid: 5E4188AD-A0DC-4E2A-AE5B-777DCD020AF9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why is an Azure Load Balancer often part of clustered SAP architecture?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for ising an Azure Load Balancer often part of clustered SAP architecture.\n\n{{CHOICE}}"
   answer: It directs traffic toward the currently active endpoint for supported clustered services.
   elements:
   - id: CHOICE
@@ -2103,7 +1831,7 @@ cards:
   - drop-down
 - uid: C06CAFD7-C2F8-430F-926B-0A4AB6F0398A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is an Azure Load Balancer often part of clustered SAP architecture?
+  question: "What role does an Azure Load Balancer often part of clustered SAP architecture play?"
   answer: It directs traffic toward the currently active endpoint for supported clustered services.
   elements: []
   tags:
@@ -2112,11 +1840,7 @@ cards:
   - open-question
 - uid: D60074F1-5E2F-4392-B398-D21BC9BE11D3
   instructions: Choose the best answer.
-  question: >-
-    Why is an Azure Load Balancer often part of clustered SAP architecture?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of ising an Azure Load Balancer often part of clustered SAP architecture?\n\n{{CHOICE}}"
   answer: It directs traffic toward the currently active endpoint for supported clustered services.
   elements:
   - id: CHOICE
@@ -2139,7 +1863,7 @@ cards:
   - single-choice
 - uid: 622E272D-BA7F-4C85-A9F1-2B6F824E711A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Load Balancer review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -2173,15 +1897,7 @@ cards:
   - multiple-choice
 - uid: 2564F3D7-93F1-44C3-B089-E31306FE9236
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What must be considered in SAP cross-region recovery? {{M1}}
-
-    - When might SAP central services require shared storage? {{M2}}
-
-    - Why perform actual restore tests rather than only checking backup job success? {{M3}}
+  question: "Pair each Shared Storage prompt with the response that correctly answers it.\n\n- What must be considered in SAP cross-region recovery? {{M1}}\n- When might SAP central services require shared storage? {{M2}}\n- Why perform actual restore tests rather than only checking backup job success? {{M3}}"
   answer: >-
     - What must be considered in SAP cross-region recovery? Answer: Replication lag, supported architecture, networking, cost, and failover procedures.
 
@@ -2234,14 +1950,7 @@ cards:
   - matching
 - uid: B1B8DAA9-52B9-48AD-9B53-5D513284002B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When might SAP central services require shared storage?
-
-
-    **Proposed answer:** They document supported platforms, restrictions, and configuration guidance.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** When might SAP central services require shared storage?\n\n**Suggested answer:** They document supported platforms, restrictions, and configuration guidance.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: When the chosen cluster design uses shared file systems or replicated shared data paths.'
   elements:
   - id: SOLUTION
@@ -2260,11 +1969,7 @@ cards:
   - solution-evaluation
 - uid: 18EAB6BA-D7C7-4CF3-AE65-F4FBE0E02E7F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When might SAP central services require shared storage?
-
-
-    {{CHOICE}}
+  question: "Under what circumstances could SAP central services require shared storage be appropriate?\n\n{{CHOICE}}"
   answer: When the chosen cluster design uses shared file systems or replicated shared data paths.
   elements:
   - id: CHOICE
@@ -2286,7 +1991,7 @@ cards:
   - drop-down
 - uid: E209157E-6FDE-4B1F-8FD3-A24C3003894D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When might SAP central services require shared storage?
+  question: "Under what circumstances could SAP central services require shared storage be appropriate?"
   answer: When the chosen cluster design uses shared file systems or replicated shared data paths.
   elements: []
   tags:
@@ -2295,7 +2000,7 @@ cards:
   - open-question
 - uid: 08981BE2-D44D-4F38-9884-B8DB5C5617D4
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Premium Storage review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -2329,15 +2034,7 @@ cards:
   - multiple-choice
 - uid: 8AA4AB4E-3754-409B-8395-6E408AE6E26D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does an SAP failover runbook document? Answer: Current workload size, dependencies, downtime tolerance, licensing, and target requirements. {{S1}}
-
-    - Why select storage tiers carefully for SAP databases? Answer: Storage latency, throughput, and IOPS have a direct impact on database performance. {{S2}}
-
-    - What can Azure Monitor contribute to SAP operations? Answer: For predictable long-running workloads with stable capacity needs. {{S3}}
+  question: "For each Premium Storage question-and-answer pair, decide whether the response is accurate.\n\n- What does an SAP failover runbook document? Answer: Current workload size, dependencies, downtime tolerance, licensing, and target requirements. {{S1}}\n- Why select storage tiers carefully for SAP databases? Answer: Storage latency, throughput, and IOPS have a direct impact on database performance. {{S2}}\n- What can Azure Monitor contribute to SAP operations? Answer: For predictable long-running workloads with stable capacity needs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2383,15 +2080,7 @@ cards:
   - yes-no
 - uid: A437A452-0C90-4361-BE4B-CE312B222A8A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does recovery point objective specify? {{M1}}
-
-    - Why select storage tiers carefully for SAP databases? {{M2}}
-
-    - What does an SAP failover runbook document? {{M3}}
+  question: "Pair each Premium Storage prompt with the response that correctly answers it.\n\n- What does recovery point objective specify? {{M1}}\n- Why select storage tiers carefully for SAP databases? {{M2}}\n- What does an SAP failover runbook document? {{M3}}"
   answer: >-
     - What does recovery point objective specify? Answer: The maximum acceptable amount of data loss measured in time.
 
@@ -2444,14 +2133,7 @@ cards:
   - matching
 - uid: 5FEAADAF-7990-4F30-A818-07DCB23505D3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why select storage tiers carefully for SAP databases?
-
-
-    **Proposed answer:** Meeting SAP application and database requirements for performance, reliability, security, and cost.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why select storage tiers carefully for SAP databases?\n\n**Suggested answer:** Meeting SAP application and database requirements for performance, reliability, security, and cost.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Storage latency, throughput, and IOPS have a direct impact on database performance.'
   elements:
   - id: SOLUTION
@@ -2470,7 +2152,7 @@ cards:
   - solution-evaluation
 - uid: 0627FF16-2C12-41E9-A2B1-93015320EE4F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of storage write optimization where supported?
+  question: "In this Azure planning context, what is the purpose of storage write optimization where supported?"
   answer: Improve write latency for eligible database workloads and VM configurations.
   elements: []
   tags:
@@ -2479,11 +2161,7 @@ cards:
   - open-question
 - uid: 332CA78C-20DC-47EF-90E7-0DDAEB8AE27B
   instructions: Choose the best answer.
-  question: >-
-    What is the purpose of storage write optimization where supported?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what is the purpose of storage write optimization where supported?\n\n{{CHOICE}}"
   answer: Improve write latency for eligible database workloads and VM configurations.
   elements:
   - id: CHOICE
@@ -2506,7 +2184,7 @@ cards:
   - single-choice
 - uid: 078E8D7B-5D2C-4A09-8C16-EAD71C0B930B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Write Acceleration review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -2540,15 +2218,7 @@ cards:
   - multiple-choice
 - uid: 9030BB2F-5302-486E-AE65-F140CE2A8BCF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of storage write optimization where supported? Answer: Improve write latency for eligible database workloads and VM configurations. {{S1}}
-
-    - What should actionable SAP infrastructure alerts include? Answer: The central services instance supporting key functions such as enqueue and message services. {{S2}}
-
-    - What should be documented in a managed SAP engagement? Answer: Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response. {{S3}}
+  question: "For each Write Acceleration question-and-answer pair, decide whether the response is accurate.\n\n- What is the purpose of storage write optimization where supported? Answer: Improve write latency for eligible database workloads and VM configurations. {{S1}}\n- What should actionable SAP infrastructure alerts include? Answer: The central services instance supporting key functions such as enqueue and message services. {{S2}}\n- What should be documented in a managed SAP engagement? Answer: Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2594,14 +2264,7 @@ cards:
   - yes-no
 - uid: FC9C6ACD-3178-4CF9-A861-57A4B51F7EF7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why define backup policy separately from high availability?
-
-
-    **Proposed answer:** The maximum acceptable amount of data loss measured in time.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why define backup policy separately from high availability?\n\n**Suggested answer:** The maximum acceptable amount of data loss measured in time.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: High availability does not replace point-in-time recovery after corruption or data loss.'
   elements:
   - id: SOLUTION
@@ -2620,11 +2283,7 @@ cards:
   - solution-evaluation
 - uid: 7CE167AC-5D6F-4898-A701-2C34FB4F2F0A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why define backup policy separately from high availability?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for defining backup policy separately from high availability.\n\n{{CHOICE}}"
   answer: High availability does not replace point-in-time recovery after corruption or data loss.
   elements:
   - id: CHOICE
@@ -2646,7 +2305,7 @@ cards:
   - drop-down
 - uid: 35BA96B1-D8EA-4F6C-85B0-98D830FA88F4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why define backup policy separately from high availability?
+  question: "What is the purpose of defining backup policy separately from high availability?"
   answer: High availability does not replace point-in-time recovery after corruption or data loss.
   elements: []
   tags:
@@ -2655,11 +2314,7 @@ cards:
   - open-question
 - uid: AAF7861B-F1E9-49B9-B349-38C50ADCB255
   instructions: Choose the best answer.
-  question: >-
-    Why define backup policy separately from high availability?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of defining backup policy separately from high availability?\n\n{{CHOICE}}"
   answer: High availability does not replace point-in-time recovery after corruption or data loss.
   elements:
   - id: CHOICE
@@ -2682,15 +2337,7 @@ cards:
   - single-choice
 - uid: FDDF30AA-83F5-491A-BEE1-7133516C9EB3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the role of the SAP database tier? Answer: Replacing a nonproduction system's data or state with a copy from another system under controls. {{S1}}
-
-    - What does recovery point objective specify? Answer: The maximum acceptable amount of data loss measured in time. {{S2}}
-
-    - What is SAP ASCS in a typical SAP system? Answer: To compare performance after migration and identify regressions. {{S3}}
+  question: "For each RPO question-and-answer pair, decide whether the response is accurate.\n\n- What is the role of the SAP database tier? Answer: Replacing a nonproduction system's data or state with a copy from another system under controls. {{S1}}\n- What does recovery point objective specify? Answer: The maximum acceptable amount of data loss measured in time. {{S2}}\n- What is SAP ASCS in a typical SAP system? Answer: To compare performance after migration and identify regressions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2736,15 +2383,7 @@ cards:
   - yes-no
 - uid: A6CCEA16-ADCB-4EE5-8AD5-DE6A37556B85
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does recovery point objective specify? {{M1}}
-
-    - When might commitment-based Azure pricing help SAP costs? {{M2}}
-
-    - What is the role of the SAP database tier? {{M3}}
+  question: "Pair each RPO prompt with the response that correctly answers it.\n\n- What does recovery point objective specify? {{M1}}\n- When might commitment-based Azure pricing help SAP costs? {{M2}}\n- What is the role of the SAP database tier? {{M3}}"
   answer: >-
     - What does recovery point objective specify? Answer: The maximum acceptable amount of data loss measured in time.
 
@@ -2797,14 +2436,7 @@ cards:
   - matching
 - uid: DEEA013E-44D8-457C-B5C9-C11161B8BEAE
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does recovery point objective specify?
-
-
-    **Proposed answer:** Replication of HANA database data to a secondary system for availability or recovery.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What does recovery point objective specify?\n\n**Suggested answer:** Replication of HANA database data to a secondary system for availability or recovery.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: The maximum acceptable amount of data loss measured in time.'
   elements:
   - id: SOLUTION
@@ -2823,11 +2455,7 @@ cards:
   - solution-evaluation
 - uid: 20D7E994-EF3A-40DE-8486-36853E691794
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does recovery point objective specify?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what does recovery point objective specify?\n\n{{CHOICE}}"
   answer: The maximum acceptable amount of data loss measured in time.
   elements:
   - id: CHOICE
@@ -2849,11 +2477,7 @@ cards:
   - drop-down
 - uid: CAC14991-D343-477F-818A-879C5DA91103
   instructions: Choose the best answer.
-  question: >-
-    What does recovery time objective specify?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what does recovery time objective specify?\n\n{{CHOICE}}"
   answer: The target time to restore service following a disruption.
   elements:
   - id: CHOICE
@@ -2876,7 +2500,7 @@ cards:
   - single-choice
 - uid: C6596B23-2F08-49DD-B527-7F7BA39385C6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the RTO review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -2910,15 +2534,7 @@ cards:
   - multiple-choice
 - uid: 70F7060F-38FD-4086-80E3-A5E519845984
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does an SAP application server tier do? Answer: Runs application logic and handles user or service requests to the SAP system. {{S1}}
-
-    - What does lift-and-shift mean for SAP migration? Answer: Meeting SAP application and database requirements for performance, reliability, security, and cost. {{S2}}
-
-    - What does recovery time objective specify? Answer: The target time to restore service following a disruption. {{S3}}
+  question: "For each RTO question-and-answer pair, decide whether the response is accurate.\n\n- What does an SAP application server tier do? Answer: Runs application logic and handles user or service requests to the SAP system. {{S1}}\n- What does lift-and-shift mean for SAP migration? Answer: Meeting SAP application and database requirements for performance, reliability, security, and cost. {{S2}}\n- What does recovery time objective specify? Answer: The target time to restore service following a disruption. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2964,15 +2580,7 @@ cards:
   - yes-no
 - uid: 86987658-6C8D-4619-A135-BB51C9A9C732
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the purpose of storage write optimization where supported? {{M1}}
-
-    - What does recovery time objective specify? {{M2}}
-
-    - Why validate regional VM quotas before deployment? {{M3}}
+  question: "Pair each RTO prompt with the response that correctly answers it.\n\n- What is the purpose of storage write optimization where supported? {{M1}}\n- What does recovery time objective specify? {{M2}}\n- Why validate regional VM quotas before deployment? {{M3}}"
   answer: >-
     - What is the purpose of storage write optimization where supported? Answer: Improve write latency for eligible database workloads and VM configurations.
 
@@ -3025,11 +2633,7 @@ cards:
   - matching
 - uid: 07C0F8B8-A430-46DF-80CB-8FBF04AE66D9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does disaster recovery differ from local high availability?
-
-
-    {{CHOICE}}
+  question: "What distinguishes disaster recovery from local high availability?\n\n{{CHOICE}}"
   answer: It restores service after broader site or regional incidents rather than a single local failure.
   elements:
   - id: CHOICE
@@ -3051,7 +2655,7 @@ cards:
   - drop-down
 - uid: 65E493E0-C934-40CC-A6C9-CE3C0EDC1FE7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does disaster recovery differ from local high availability?
+  question: "What distinguishes disaster recovery from local high availability?"
   answer: It restores service after broader site or regional incidents rather than a single local failure.
   elements: []
   tags:
@@ -3060,11 +2664,7 @@ cards:
   - open-question
 - uid: 2B4548F1-E369-40AB-8613-19A9B5C024D5
   instructions: Choose the best answer.
-  question: >-
-    How does disaster recovery differ from local high availability?
-
-
-    {{CHOICE}}
+  question: "For an SAP deployment focused on Disaster Recovery, what distinguishes disaster recovery from local high availability?\n\n{{CHOICE}}"
   answer: It restores service after broader site or regional incidents rather than a single local failure.
   elements:
   - id: CHOICE
@@ -3087,7 +2687,7 @@ cards:
   - single-choice
 - uid: 71879C88-60F8-4A54-A51D-7D2DE8A1FFC6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Disaster Recovery review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -3121,15 +2721,7 @@ cards:
   - multiple-choice
 - uid: 837D246E-7472-4AF0-9DBD-13122F0E3304
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What must be considered in SAP cross-region recovery? {{M1}}
-
-    - What should an SAP migration assessment capture? {{M2}}
-
-    - Why choose storage redundancy based on recovery objectives? {{M3}}
+  question: "Pair each Cross Region Design prompt with the response that correctly answers it.\n\n- What must be considered in SAP cross-region recovery? {{M1}}\n- What should an SAP migration assessment capture? {{M2}}\n- Why choose storage redundancy based on recovery objectives? {{M3}}"
   answer: >-
     - What must be considered in SAP cross-region recovery? Answer: Replication lag, supported architecture, networking, cost, and failover procedures.
 
@@ -3182,14 +2774,7 @@ cards:
   - matching
 - uid: 0446AD08-FCBE-46A6-9F9E-19106B1A99CF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What must be considered in SAP cross-region recovery?
-
-
-    **Proposed answer:** Replication lag, supported architecture, networking, cost, and failover procedures.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What must be considered in SAP cross-region recovery?\n\n**Suggested answer:** Replication lag, supported architecture, networking, cost, and failover procedures.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. Replication lag, supported architecture, networking, cost, and failover procedures.
   elements:
   - id: SOLUTION
@@ -3208,11 +2793,7 @@ cards:
   - solution-evaluation
 - uid: 1E8BD4FE-8867-4FAA-88E6-BF1660B11813
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What must be considered in SAP cross-region recovery?
-
-
-    {{CHOICE}}
+  question: "Which factors must the team account for when planning SAP cross-region recovery?\n\n{{CHOICE}}"
   answer: Replication lag, supported architecture, networking, cost, and failover procedures.
   elements:
   - id: CHOICE
@@ -3234,7 +2815,7 @@ cards:
   - drop-down
 - uid: 0F83268F-02BE-4155-ACC0-05433804334C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What must be considered in SAP cross-region recovery?
+  question: "Which factors must the team account for when planning SAP cross-region recovery?"
   answer: Replication lag, supported architecture, networking, cost, and failover procedures.
   elements: []
   tags:
@@ -3243,7 +2824,7 @@ cards:
   - open-question
 - uid: 1DF468BC-EA03-4710-A957-3BECF16FD5E0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Dr Drills review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -3277,15 +2858,7 @@ cards:
   - multiple-choice
 - uid: 0337BD33-6C52-4441-90E3-6F669707B154
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why test SAP disaster recovery procedures regularly? Answer: To verify that people, systems, and dependencies can meet recovery objectives. {{S1}}
-
-    - Why perform actual restore tests rather than only checking backup job success? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S2}}
-
-    - Why distinguish RISE with SAP from customer-managed SAP on Azure? Answer: To centralize authorized administrative access and auditing. {{S3}}
+  question: "For each Dr Drills question-and-answer pair, decide whether the response is accurate.\n\n- Why test SAP disaster recovery procedures regularly? Answer: To verify that people, systems, and dependencies can meet recovery objectives. {{S1}}\n- Why perform actual restore tests rather than only checking backup job success? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S2}}\n- Why distinguish RISE with SAP from customer-managed SAP on Azure? Answer: To centralize authorized administrative access and auditing. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3331,15 +2904,7 @@ cards:
   - yes-no
 - uid: F15F114C-6095-4727-8E70-CDD9A1FDF6AD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why test SAP disaster recovery procedures regularly? {{M1}}
-
-    - What can availability sets improve for supported SAP VMs? {{M2}}
-
-    - Why monitor HANA memory utilization over time? {{M3}}
+  question: "Pair each Dr Drills prompt with the response that correctly answers it.\n\n- Why test SAP disaster recovery procedures regularly? {{M1}}\n- What can availability sets improve for supported SAP VMs? {{M2}}\n- Why monitor HANA memory utilization over time? {{M3}}"
   answer: >-
     - Why test SAP disaster recovery procedures regularly? Answer: To verify that people, systems, and dependencies can meet recovery objectives.
 
@@ -3392,14 +2957,7 @@ cards:
   - matching
 - uid: 3FD41288-B34A-42E6-BA7D-FC38A91B1335
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why test SAP disaster recovery procedures regularly?
-
-
-    **Proposed answer:** To verify that people, systems, and dependencies can meet recovery objectives.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why test SAP disaster recovery procedures regularly?\n\n**Suggested answer:** To verify that people, systems, and dependencies can meet recovery objectives.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. To verify that people, systems, and dependencies can meet recovery objectives.
   elements:
   - id: SOLUTION
@@ -3418,7 +2976,7 @@ cards:
   - solution-evaluation
 - uid: 9FBA43DC-0552-44D8-8D48-CAFAEC4A6139
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What can Azure Monitor contribute to SAP operations?
+  question: "How can Azure Monitor support SAP operations?"
   answer: Infrastructure metrics, alerts, and logs for dependent Azure resources.
   elements: []
   tags:
@@ -3427,11 +2985,7 @@ cards:
   - open-question
 - uid: F54F19E9-E883-462A-9010-D6A53FB26216
   instructions: Choose the best answer.
-  question: >-
-    What can Azure Monitor contribute to SAP operations?
-
-
-    {{CHOICE}}
+  question: "How can Azure Monitor support SAP operations?\n\n{{CHOICE}}"
   answer: Infrastructure metrics, alerts, and logs for dependent Azure resources.
   elements:
   - id: CHOICE
@@ -3454,7 +3008,7 @@ cards:
   - single-choice
 - uid: C79556B7-BD39-4A6E-A722-CAC14339A069
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Azure Monitor review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -3488,15 +3042,7 @@ cards:
   - multiple-choice
 - uid: 67EEE1F5-F469-47B7-A464-121B64E8D6B5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why perform actual restore tests rather than only checking backup job success? Answer: Successful backups do not guarantee that recovery works as expected. {{S1}}
-
-    - What can Azure Monitor contribute to SAP operations? Answer: Infrastructure metrics, alerts, and logs for dependent Azure resources. {{S2}}
-
-    - Why coordinate VM patching with SAP maintenance windows? Answer: SAP-supported services, capacity, data residency, latency, and recovery needs. {{S3}}
+  question: "For each Azure Monitor question-and-answer pair, decide whether the response is accurate.\n\n- Why perform actual restore tests rather than only checking backup job success? Answer: Successful backups do not guarantee that recovery works as expected. {{S1}}\n- What can Azure Monitor contribute to SAP operations? Answer: Infrastructure metrics, alerts, and logs for dependent Azure resources. {{S2}}\n- Why coordinate VM patching with SAP maintenance windows? Answer: SAP-supported services, capacity, data residency, latency, and recovery needs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3542,14 +3088,7 @@ cards:
   - yes-no
 - uid: 4DF81703-8EE4-45EC-B85C-39C361A129F2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why combine SAP application health data with Azure platform telemetry?
-
-
-    **Proposed answer:** Infrastructure can appear healthy while SAP application services are degraded.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why combine SAP application health data with Azure platform telemetry?\n\n**Suggested answer:** Infrastructure can appear healthy while SAP application services are degraded.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. Infrastructure can appear healthy while SAP application services are degraded.
   elements:
   - id: SOLUTION
@@ -3568,11 +3107,7 @@ cards:
   - solution-evaluation
 - uid: 3C651634-34DA-4620-8458-78082819E998
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why combine SAP application health data with Azure platform telemetry?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for combining SAP application health data with Azure platform telemetry.\n\n{{CHOICE}}"
   answer: Infrastructure can appear healthy while SAP application services are degraded.
   elements:
   - id: CHOICE
@@ -3594,7 +3129,7 @@ cards:
   - drop-down
 - uid: 19CDEB70-3826-4200-823A-ACD07E505703
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why combine SAP application health data with Azure platform telemetry?
+  question: "What is the purpose of combining SAP application health data with Azure platform telemetry?"
   answer: Infrastructure can appear healthy while SAP application services are degraded.
   elements: []
   tags:
@@ -3603,11 +3138,7 @@ cards:
   - open-question
 - uid: EDC4429D-2653-495C-940A-DE32D64A5BF0
   instructions: Choose the best answer.
-  question: >-
-    Why combine SAP application health data with Azure platform telemetry?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of combining SAP application health data with Azure platform telemetry?\n\n{{CHOICE}}"
   answer: Infrastructure can appear healthy while SAP application services are degraded.
   elements:
   - id: CHOICE
@@ -3630,15 +3161,7 @@ cards:
   - single-choice
 - uid: BB86B18A-0275-4F9A-A6AE-DB80CE6CC935
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why use Bicep or ARM templates for SAP infrastructure? Answer: Database conversion and related application compatibility may be required. {{S1}}
-
-    - What does an SAP failover runbook document? Answer: Triggers, roles, ordered steps, validation, and recovery or rollback actions. {{S2}}
-
-    - When might SAP central services require shared storage? Answer: When the chosen cluster design uses shared file systems or replicated shared data paths. {{S3}}
+  question: "For each Infrastructure As Code question-and-answer pair, decide whether the response is accurate.\n\n- Why use Bicep or ARM templates for SAP infrastructure? Answer: Database conversion and related application compatibility may be required. {{S1}}\n- What does an SAP failover runbook document? Answer: Triggers, roles, ordered steps, validation, and recovery or rollback actions. {{S2}}\n- When might SAP central services require shared storage? Answer: When the chosen cluster design uses shared file systems or replicated shared data paths. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3684,15 +3207,7 @@ cards:
   - yes-no
 - uid: 71BE6F1F-73D4-4FD5-AC6D-91B5706F6FB2
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does lift-and-shift mean for SAP migration? {{M1}}
-
-    - Why review SAP and database licensing before moving to Azure? {{M2}}
-
-    - Why use Bicep or ARM templates for SAP infrastructure? {{M3}}
+  question: "Pair each Infrastructure As Code prompt with the response that correctly answers it.\n\n- What does lift-and-shift mean for SAP migration? {{M1}}\n- Why review SAP and database licensing before moving to Azure? {{M2}}\n- Why use Bicep or ARM templates for SAP infrastructure? {{M3}}"
   answer: >-
     - What does lift-and-shift mean for SAP migration? Answer: Move the workload with minimal application architecture changes.
 
@@ -3745,14 +3260,7 @@ cards:
   - matching
 - uid: DFB9F099-61D3-42C7-AE6A-7ACABDA7AC5C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why use Bicep or ARM templates for SAP infrastructure?
-
-
-    **Proposed answer:** Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why use Bicep or ARM templates for SAP infrastructure?\n\n**Suggested answer:** Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: To create repeatable and reviewable Azure resource deployments.'
   elements:
   - id: SOLUTION
@@ -3771,11 +3279,7 @@ cards:
   - solution-evaluation
 - uid: CCB77C54-8FAA-4474-9C39-8A3B9876F80C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why use Bicep or ARM templates for SAP infrastructure?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for using Bicep or ARM templates for SAP infrastructure.\n\n{{CHOICE}}"
   answer: To create repeatable and reviewable Azure resource deployments.
   elements:
   - id: CHOICE
@@ -3797,11 +3301,7 @@ cards:
   - drop-down
 - uid: 555EDED6-09FB-41EC-A7F3-8BDC146FCBA3
   instructions: Choose the best answer.
-  question: >-
-    Why coordinate VM patching with SAP maintenance windows?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of coordinating VM patching with SAP maintenance windows?\n\n{{CHOICE}}"
   answer: Unplanned restarts can interrupt critical business processes.
   elements:
   - id: CHOICE
@@ -3824,7 +3324,7 @@ cards:
   - single-choice
 - uid: 5B71062D-43C7-4E3C-A7E1-F59FCD0A5AC9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Patch Orchestration review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -3858,15 +3358,7 @@ cards:
   - multiple-choice
 - uid: FCCE4C73-4CD1-4D96-B2A8-2A56E2370394
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why coordinate VM patching with SAP maintenance windows? Answer: Unplanned restarts can interrupt critical business processes. {{S1}}
-
-    - What influences the Azure region chosen for SAP? Answer: Higher network latency can slow transactions and overall response times. {{S2}}
-
-    - Why place SAP components across availability zones? Answer: To reduce the risk that a single zone failure disrupts the full system. {{S3}}
+  question: "For each Patch Orchestration question-and-answer pair, decide whether the response is accurate.\n\n- Why coordinate VM patching with SAP maintenance windows? Answer: Unplanned restarts can interrupt critical business processes. {{S1}}\n- What influences the Azure region chosen for SAP? Answer: Higher network latency can slow transactions and overall response times. {{S2}}\n- Why place SAP components across availability zones? Answer: To reduce the risk that a single zone failure disrupts the full system. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3912,15 +3404,7 @@ cards:
   - yes-no
 - uid: CA717B8D-2594-4E78-93CC-2D7808CABA34
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What extra consideration applies when moving to SAP HANA? {{M1}}
-
-    - Why coordinate VM patching with SAP maintenance windows? {{M2}}
-
-    - Why review SAP and database licensing before moving to Azure? {{M3}}
+  question: "Pair each Patch Orchestration prompt with the response that correctly answers it.\n\n- What extra consideration applies when moving to SAP HANA? {{M1}}\n- Why coordinate VM patching with SAP maintenance windows? {{M2}}\n- Why review SAP and database licensing before moving to Azure? {{M3}}"
   answer: >-
     - What extra consideration applies when moving to SAP HANA? Answer: Database conversion and related application compatibility may be required.
 
@@ -3973,11 +3457,7 @@ cards:
   - matching
 - uid: 09449829-4A57-4B9C-9A1C-617588EDBBD2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why perform actual restore tests rather than only checking backup job success?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for performing actual restore tests rather than only checking backup job success.\n\n{{CHOICE}}"
   answer: Successful backups do not guarantee that recovery works as expected.
   elements:
   - id: CHOICE
@@ -3999,7 +3479,7 @@ cards:
   - drop-down
 - uid: D3B744F5-B8D8-4C6B-8D6B-447120E2253A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why perform actual restore tests rather than only checking backup job success?
+  question: "What is the purpose of performing actual restore tests rather than only checking backup job success?"
   answer: Successful backups do not guarantee that recovery works as expected.
   elements: []
   tags:
@@ -4008,11 +3488,7 @@ cards:
   - open-question
 - uid: C91E23CB-3535-486B-B63E-EB2562C6A991
   instructions: Choose the best answer.
-  question: >-
-    Why perform actual restore tests rather than only checking backup job success?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of performing actual restore tests rather than only checking backup job success?\n\n{{CHOICE}}"
   answer: Successful backups do not guarantee that recovery works as expected.
   elements:
   - id: CHOICE
@@ -4035,7 +3511,7 @@ cards:
   - single-choice
 - uid: BBDA11F4-58C7-4F31-8973-15426C720B2F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Backup Testing review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -4069,15 +3545,7 @@ cards:
   - multiple-choice
 - uid: 6F7C6A90-ED7F-4743-B4D5-3EB3D55646AE
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does recovery time objective specify? {{M1}}
-
-    - What is a baseline security requirement for SAP on Azure? {{M2}}
-
-    - What should be documented in a managed SAP engagement? {{M3}}
+  question: "Pair each Security prompt with the response that correctly answers it.\n\n- What does recovery time objective specify? {{M1}}\n- What is a baseline security requirement for SAP on Azure? {{M2}}\n- What should be documented in a managed SAP engagement? {{M3}}"
   answer: >-
     - What does recovery time objective specify? Answer: The target time to restore service following a disruption.
 
@@ -4130,14 +3598,7 @@ cards:
   - matching
 - uid: FE877C5D-101C-4505-97F1-D70CC929800B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a baseline security requirement for SAP on Azure?
-
-
-    **Proposed answer:** Unplanned restarts can interrupt critical business processes.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What is a baseline security requirement for SAP on Azure?\n\n**Suggested answer:** Unplanned restarts can interrupt critical business processes.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Use least privilege, secure network paths, patching, encryption, and monitored access.'
   elements:
   - id: SOLUTION
@@ -4156,11 +3617,7 @@ cards:
   - solution-evaluation
 - uid: CD6BC20D-3193-4FE0-A2BF-1AD24DE0870F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a baseline security requirement for SAP on Azure?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what is a baseline security requirement for SAP on Azure?\n\n{{CHOICE}}"
   answer: Use least privilege, secure network paths, patching, encryption, and monitored access.
   elements:
   - id: CHOICE
@@ -4182,7 +3639,7 @@ cards:
   - drop-down
 - uid: 7EAAE3EF-D1DE-4447-AB87-3F1CE79F80F4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a baseline security requirement for SAP on Azure?
+  question: "In this Azure planning context, what is a baseline security requirement for SAP on Azure?"
   answer: Use least privilege, secure network paths, patching, encryption, and monitored access.
   elements: []
   tags:
@@ -4191,7 +3648,7 @@ cards:
   - open-question
 - uid: 8EFF7813-3E5F-4DCB-87D7-F8D2AC4D1D15
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Identity review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -4225,15 +3682,7 @@ cards:
   - multiple-choice
 - uid: 6BE86ABA-5B99-409B-8CA8-62309DE44562
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of storage write optimization where supported? Answer: Improve write latency for eligible database workloads and VM configurations. {{S1}}
-
-    - Why integrate SAP infrastructure operations with enterprise identity controls? Answer: For predictable long-running workloads with stable capacity needs. {{S2}}
-
-    - Why perform actual restore tests rather than only checking backup job success? Answer: Successful backups do not guarantee that recovery works as expected. {{S3}}
+  question: "For each Identity question-and-answer pair, decide whether the response is accurate.\n\n- What is the purpose of storage write optimization where supported? Answer: Improve write latency for eligible database workloads and VM configurations. {{S1}}\n- Why integrate SAP infrastructure operations with enterprise identity controls? Answer: For predictable long-running workloads with stable capacity needs. {{S2}}\n- Why perform actual restore tests rather than only checking backup job success? Answer: Successful backups do not guarantee that recovery works as expected. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4279,15 +3728,7 @@ cards:
   - yes-no
 - uid: DAADFBCD-A1A6-4DA5-B9D1-4507990D3B21
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why integrate SAP infrastructure operations with enterprise identity controls? {{M1}}
-
-    - Why is an Azure Load Balancer often part of clustered SAP architecture? {{M2}}
-
-    - Why collect performance metrics before migration? {{M3}}
+  question: "Pair each Identity prompt with the response that correctly answers it.\n\n- Why integrate SAP infrastructure operations with enterprise identity controls? {{M1}}\n- Why is an Azure Load Balancer often part of clustered SAP architecture? {{M2}}\n- Why collect performance metrics before migration? {{M3}}"
   answer: >-
     - Why integrate SAP infrastructure operations with enterprise identity controls? Answer: To centralize authorized administrative access and auditing.
 
@@ -4340,14 +3781,7 @@ cards:
   - matching
 - uid: 98972124-00E0-499E-A491-67837CE67731
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why integrate SAP infrastructure operations with enterprise identity controls?
-
-
-    **Proposed answer:** To centralize authorized administrative access and auditing.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why integrate SAP infrastructure operations with enterprise identity controls?\n\n**Suggested answer:** To centralize authorized administrative access and auditing.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. To centralize authorized administrative access and auditing.
   elements:
   - id: SOLUTION
@@ -4366,7 +3800,7 @@ cards:
   - solution-evaluation
 - uid: DAD0B556-4111-48DE-BE2B-8FC5B1DACC3D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why encrypt SAP data at rest and in transit?
+  question: "What is the purpose of encrypting SAP data at rest and in transit?"
   answer: To protect sensitive operational and business information.
   elements: []
   tags:
@@ -4375,11 +3809,7 @@ cards:
   - open-question
 - uid: 0996555A-4873-427D-A6C0-11ABAE89471B
   instructions: Choose the best answer.
-  question: >-
-    Why encrypt SAP data at rest and in transit?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of encrypting SAP data at rest and in transit?\n\n{{CHOICE}}"
   answer: To protect sensitive operational and business information.
   elements:
   - id: CHOICE
@@ -4402,7 +3832,7 @@ cards:
   - single-choice
 - uid: 0630404E-4D5B-4FB3-95DB-66A2A7CC644D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Encryption review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -4436,15 +3866,7 @@ cards:
   - multiple-choice
 - uid: B9E68DEB-44A1-4F43-BD26-C1B83D376330
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why encrypt SAP data at rest and in transit? Answer: To protect sensitive operational and business information. {{S1}}
-
-    - What is a baseline security requirement for SAP on Azure? Answer: To centralize authorized administrative access and auditing. {{S2}}
-
-    - Why prepare a detailed SAP migration cutover plan? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S3}}
+  question: "For each Encryption question-and-answer pair, decide whether the response is accurate.\n\n- Why encrypt SAP data at rest and in transit? Answer: To protect sensitive operational and business information. {{S1}}\n- What is a baseline security requirement for SAP on Azure? Answer: To centralize authorized administrative access and auditing. {{S2}}\n- Why prepare a detailed SAP migration cutover plan? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4490,14 +3912,7 @@ cards:
   - yes-no
 - uid: FE74F18D-D68F-4E61-9511-07A52622E01F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What factors drive SAP infrastructure cost on Azure?
-
-
-    **Proposed answer:** Storage latency, throughput, and IOPS have a direct impact on database performance.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What factors drive SAP infrastructure cost on Azure?\n\n**Suggested answer:** Storage latency, throughput, and IOPS have a direct impact on database performance.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.'
   elements:
   - id: SOLUTION
@@ -4516,11 +3931,7 @@ cards:
   - solution-evaluation
 - uid: F49B9D39-18FF-42A0-9989-E5E8E0F8C13E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What factors drive SAP infrastructure cost on Azure?
-
-
-    {{CHOICE}}
+  question: "Which factors contribute to SAP infrastructure cost on Azure?\n\n{{CHOICE}}"
   answer: Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.
   elements:
   - id: CHOICE
@@ -4542,7 +3953,7 @@ cards:
   - drop-down
 - uid: F2718971-7C94-4145-921D-F1B09020FE23
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What factors drive SAP infrastructure cost on Azure?
+  question: "Which factors contribute to SAP infrastructure cost on Azure?"
   answer: Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.
   elements: []
   tags:
@@ -4551,11 +3962,7 @@ cards:
   - open-question
 - uid: 1B0568A1-B058-4C03-858D-524650390FAC
   instructions: Choose the best answer.
-  question: >-
-    What factors drive SAP infrastructure cost on Azure?
-
-
-    {{CHOICE}}
+  question: "For an SAP deployment focused on Cost Management, which factors contribute to SAP infrastructure cost on Azure?\n\n{{CHOICE}}"
   answer: Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.
   elements:
   - id: CHOICE
@@ -4578,15 +3985,7 @@ cards:
   - single-choice
 - uid: D06B5F5C-791E-4103-92E5-61F9F86B47D3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why define backup policy separately from high availability? Answer: High availability does not replace point-in-time recovery after corruption or data loss. {{S1}}
-
-    - Why monitor HANA memory utilization over time? Answer: It supports early capacity planning and helps avoid memory-related failures. {{S2}}
-
-    - When might commitment-based Azure pricing help SAP costs? Answer: To compare performance after migration and identify regressions. {{S3}}
+  question: "For each Reserved Capacity question-and-answer pair, decide whether the response is accurate.\n\n- Why define backup policy separately from high availability? Answer: High availability does not replace point-in-time recovery after corruption or data loss. {{S1}}\n- Why monitor HANA memory utilization over time? Answer: It supports early capacity planning and helps avoid memory-related failures. {{S2}}\n- When might commitment-based Azure pricing help SAP costs? Answer: To compare performance after migration and identify regressions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4632,15 +4031,7 @@ cards:
   - yes-no
 - uid: EA599C2D-5534-479F-BDEA-7A3D39FEDD7B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What must be considered in SAP cross-region recovery? {{M1}}
-
-    - When might commitment-based Azure pricing help SAP costs? {{M2}}
-
-    - How does disaster recovery differ from local high availability? {{M3}}
+  question: "Pair each Reserved Capacity prompt with the response that correctly answers it.\n\n- What must be considered in SAP cross-region recovery? {{M1}}\n- When might commitment-based Azure pricing help SAP costs? {{M2}}\n- How does disaster recovery differ from local high availability? {{M3}}"
   answer: >-
     - What must be considered in SAP cross-region recovery? Answer: Replication lag, supported architecture, networking, cost, and failover procedures.
 
@@ -4693,14 +4084,7 @@ cards:
   - matching
 - uid: 3B84642E-098E-4D39-9704-3367792963F3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When might commitment-based Azure pricing help SAP costs?
-
-
-    **Proposed answer:** When the chosen cluster design uses shared file systems or replicated shared data paths.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** When might commitment-based Azure pricing help SAP costs?\n\n**Suggested answer:** When the chosen cluster design uses shared file systems or replicated shared data paths.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: For predictable long-running workloads with stable capacity needs.'
   elements:
   - id: SOLUTION
@@ -4719,11 +4103,7 @@ cards:
   - solution-evaluation
 - uid: 87B6F42E-BFE3-46D2-A355-72D1EA26F6C9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When might commitment-based Azure pricing help SAP costs?
-
-
-    {{CHOICE}}
+  question: "Under what circumstances could commitment-based Azure pricing help SAP costs be appropriate?\n\n{{CHOICE}}"
   answer: For predictable long-running workloads with stable capacity needs.
   elements:
   - id: CHOICE
@@ -4745,11 +4125,7 @@ cards:
   - drop-down
 - uid: 80779F27-C8CC-4E61-A66D-3417123208D3
   instructions: Choose the best answer.
-  question: >-
-    Why distinguish RISE with SAP from customer-managed SAP on Azure?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of distinguishing RISE with SAP from customer-managed SAP on Azure?\n\n{{CHOICE}}"
   answer: Operational ownership, support boundaries, and responsibilities may differ.
   elements:
   - id: CHOICE
@@ -4772,7 +4148,7 @@ cards:
   - single-choice
 - uid: 8DA2FCFC-4D55-43D0-B887-179860903434
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Rise With SAP review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -4806,15 +4182,7 @@ cards:
   - multiple-choice
 - uid: 9EA56F75-DCA1-4A78-B43F-A0F7AC8E0498
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why monitor HANA memory utilization over time? Answer: Complex dependencies make unreviewed changes a source of significant business risk. {{S1}}
-
-    - Why distinguish RISE with SAP from customer-managed SAP on Azure? Answer: Operational ownership, support boundaries, and responsibilities may differ. {{S2}}
-
-    - How does disaster recovery differ from local high availability? Answer: Infrastructure can appear healthy while SAP application services are degraded. {{S3}}
+  question: "For each Rise With SAP question-and-answer pair, decide whether the response is accurate.\n\n- Why monitor HANA memory utilization over time? Answer: Complex dependencies make unreviewed changes a source of significant business risk. {{S1}}\n- Why distinguish RISE with SAP from customer-managed SAP on Azure? Answer: Operational ownership, support boundaries, and responsibilities may differ. {{S2}}\n- How does disaster recovery differ from local high availability? Answer: Infrastructure can appear healthy while SAP application services are degraded. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4860,15 +4228,7 @@ cards:
   - yes-no
 - uid: AE73E16E-7757-4FB9-8BEC-36D101916130
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What influences the Azure region chosen for SAP? {{M1}}
-
-    - Why consult applicable SAP Notes during Azure design? {{M2}}
-
-    - Why distinguish RISE with SAP from customer-managed SAP on Azure? {{M3}}
+  question: "Pair each Rise With SAP prompt with the response that correctly answers it.\n\n- What influences the Azure region chosen for SAP? {{M1}}\n- Why consult applicable SAP Notes during Azure design? {{M2}}\n- Why distinguish RISE with SAP from customer-managed SAP on Azure? {{M3}}"
   answer: >-
     - What influences the Azure region chosen for SAP? Answer: SAP-supported services, capacity, data residency, latency, and recovery needs.
 
@@ -4921,11 +4281,7 @@ cards:
   - matching
 - uid: A1487D5B-9382-4509-9926-AF6EC0FFA683
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should be documented in a managed SAP engagement?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what should be documented in a managed SAP engagement?\n\n{{CHOICE}}"
   answer: Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response.
   elements:
   - id: CHOICE
@@ -4947,7 +4303,7 @@ cards:
   - drop-down
 - uid: DBD53025-EA8A-4B99-AABE-472A9A1B6E80
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should be documented in a managed SAP engagement?
+  question: "In this Azure planning context, what should be documented in a managed SAP engagement?"
   answer: Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response.
   elements: []
   tags:
@@ -4956,11 +4312,7 @@ cards:
   - open-question
 - uid: 964AC857-5CD7-4C70-A3E5-11C473908542
   instructions: Choose the best answer.
-  question: >-
-    What should be documented in a managed SAP engagement?
-
-
-    {{CHOICE}}
+  question: "For an SAP deployment focused on Vendor Responsibilities, in this Azure planning context, what should be documented in a managed SAP engagement?\n\n{{CHOICE}}"
   answer: Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response.
   elements:
   - id: CHOICE
@@ -4983,7 +4335,7 @@ cards:
   - single-choice
 - uid: 183BA615-89B2-49C9-9B5F-3B1B2CC6042E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Vendor Responsibilities review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -5017,15 +4369,7 @@ cards:
   - multiple-choice
 - uid: B3CBE922-4211-4E93-97BF-67692ECA35FB
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why prepare a detailed SAP migration cutover plan? {{M1}}
-
-    - Why minimize latency between SAP application and database tiers? {{M2}}
-
-    - What is an SAP system refresh? {{M3}}
+  question: "Pair each System Refresh prompt with the response that correctly answers it.\n\n- Why prepare a detailed SAP migration cutover plan? {{M1}}\n- Why minimize latency between SAP application and database tiers? {{M2}}\n- What is an SAP system refresh? {{M3}}"
   answer: >-
     - Why prepare a detailed SAP migration cutover plan? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions.
 
@@ -5078,14 +4422,7 @@ cards:
   - matching
 - uid: 51E569BA-AFE8-458C-8215-E677DDCCCC1A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is an SAP system refresh?
-
-
-    **Proposed answer:** Runs application logic and handles user or service requests to the SAP system.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What is an SAP system refresh?\n\n**Suggested answer:** Runs application logic and handles user or service requests to the SAP system.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: "No. The correct answer is: Replacing a nonproduction system's data or state with a copy from another system under controls."
   elements:
   - id: SOLUTION
@@ -5104,11 +4441,7 @@ cards:
   - solution-evaluation
 - uid: 0AB2D1BF-0A98-4A9C-800E-640A6A19F56B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is an SAP system refresh?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what is an SAP system refresh?\n\n{{CHOICE}}"
   answer: Replacing a nonproduction system's data or state with a copy from another system under controls.
   elements:
   - id: CHOICE
@@ -5130,7 +4463,7 @@ cards:
   - drop-down
 - uid: 2B547E72-13BF-4A0C-AADF-4B5F6B7DCC7D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is an SAP system refresh?
+  question: "In this Azure planning context, what is an SAP system refresh?"
   answer: Replacing a nonproduction system's data or state with a copy from another system under controls.
   elements: []
   tags:
@@ -5139,7 +4472,7 @@ cards:
   - open-question
 - uid: 52881A22-9D87-476D-830A-E0A2298EB2F4
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Performance Baseline review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -5173,15 +4506,7 @@ cards:
   - multiple-choice
 - uid: 3E44BD7C-812E-4A74-8E26-EEB33FF2202D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why collect performance metrics before migration? Answer: To compare performance after migration and identify regressions. {{S1}}
-
-    - What does SAP HANA System Replication provide? Answer: Triggers, roles, ordered steps, validation, and recovery or rollback actions. {{S2}}
-
-    - Why combine SAP application health data with Azure platform telemetry? Answer: Infrastructure can appear healthy while SAP application services are degraded. {{S3}}
+  question: "For each Performance Baseline question-and-answer pair, decide whether the response is accurate.\n\n- Why collect performance metrics before migration? Answer: To compare performance after migration and identify regressions. {{S1}}\n- What does SAP HANA System Replication provide? Answer: Triggers, roles, ordered steps, validation, and recovery or rollback actions. {{S2}}\n- Why combine SAP application health data with Azure platform telemetry? Answer: Infrastructure can appear healthy while SAP application services are degraded. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5227,15 +4552,7 @@ cards:
   - yes-no
 - uid: 1FD9FF28-9DCC-4D00-AA1E-56DF539C7C05
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When might commitment-based Azure pricing help SAP costs? {{M1}}
-
-    - Why collect performance metrics before migration? {{M2}}
-
-    - Why distinguish RISE with SAP from customer-managed SAP on Azure? {{M3}}
+  question: "Pair each Performance Baseline prompt with the response that correctly answers it.\n\n- When might commitment-based Azure pricing help SAP costs? {{M1}}\n- Why collect performance metrics before migration? {{M2}}\n- Why distinguish RISE with SAP from customer-managed SAP on Azure? {{M3}}"
   answer: >-
     - When might commitment-based Azure pricing help SAP costs? Answer: For predictable long-running workloads with stable capacity needs.
 
@@ -5288,14 +4605,7 @@ cards:
   - matching
 - uid: F884F16D-8B3B-40A6-BB5E-13FD931E4B53
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why collect performance metrics before migration?
-
-
-    **Proposed answer:** To compare performance after migration and identify regressions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why collect performance metrics before migration?\n\n**Suggested answer:** To compare performance after migration and identify regressions.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. To compare performance after migration and identify regressions.
   elements:
   - id: SOLUTION
@@ -5314,7 +4624,7 @@ cards:
   - solution-evaluation
 - uid: 4BEB2B59-E9D2-4D40-BFDD-898D31317903
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does an SAP application server tier do?
+  question: "In this Azure planning context, what does an SAP application server tier do?"
   answer: Runs application logic and handles user or service requests to the SAP system.
   elements: []
   tags:
@@ -5323,11 +4633,7 @@ cards:
   - open-question
 - uid: 7BE27A50-09B9-4D49-891A-5CD2C898C9A4
   instructions: Choose the best answer.
-  question: >-
-    What does an SAP application server tier do?
-
-
-    {{CHOICE}}
+  question: "In this Azure planning context, what does an SAP application server tier do?\n\n{{CHOICE}}"
   answer: Runs application logic and handles user or service requests to the SAP system.
   elements:
   - id: CHOICE
@@ -5350,7 +4656,7 @@ cards:
   - single-choice
 - uid: 3FA2D721-FFE6-449B-BA40-2729F73911C9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the SAP App Tier review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -5384,15 +4690,7 @@ cards:
   - multiple-choice
 - uid: A3B05851-56E1-4494-B138-EAD3822C073A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What factors drive SAP infrastructure cost on Azure? Answer: For predictable long-running workloads with stable capacity needs. {{S1}}
-
-    - Why define backup policy separately from high availability? Answer: High availability does not replace point-in-time recovery after corruption or data loss. {{S2}}
-
-    - What does an SAP application server tier do? Answer: Runs application logic and handles user or service requests to the SAP system. {{S3}}
+  question: "For each SAP App Tier question-and-answer pair, decide whether the response is accurate.\n\n- What factors drive SAP infrastructure cost on Azure? Answer: For predictable long-running workloads with stable capacity needs. {{S1}}\n- Why define backup policy separately from high availability? Answer: High availability does not replace point-in-time recovery after corruption or data loss. {{S2}}\n- What does an SAP application server tier do? Answer: Runs application logic and handles user or service requests to the SAP system. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5438,14 +4736,7 @@ cards:
   - yes-no
 - uid: 494D39D0-EBBB-43FB-B4C3-7183A22A1B1B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the role of the SAP database tier?
-
-
-    **Proposed answer:** Persist transactional and application data for the SAP landscape.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What is the role of the SAP database tier?\n\n**Suggested answer:** Persist transactional and application data for the SAP landscape.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. Persist transactional and application data for the SAP landscape.
   elements:
   - id: SOLUTION
@@ -5464,11 +4755,7 @@ cards:
   - solution-evaluation
 - uid: D3EB084C-5B5D-4719-BEEB-2EAB49C718AD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the role of the SAP database tier?
-
-
-    {{CHOICE}}
+  question: "Within an SAP landscape, what function does the SAP database tier perform?\n\n{{CHOICE}}"
   answer: Persist transactional and application data for the SAP landscape.
   elements:
   - id: CHOICE
@@ -5490,7 +4777,7 @@ cards:
   - drop-down
 - uid: 44ED8CAF-C6A4-4953-B26C-59246374C631
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the role of the SAP database tier?
+  question: "Within an SAP landscape, what function does the SAP database tier perform?"
   answer: Persist transactional and application data for the SAP landscape.
   elements: []
   tags:
@@ -5499,11 +4786,7 @@ cards:
   - open-question
 - uid: F0459275-9671-4C23-9081-A365B06624E4
   instructions: Choose the best answer.
-  question: >-
-    What is the role of the SAP database tier?
-
-
-    {{CHOICE}}
+  question: "For an SAP deployment focused on Database Tier, within an SAP landscape, what function does the SAP database tier perform?\n\n{{CHOICE}}"
   answer: Persist transactional and application data for the SAP landscape.
   elements:
   - id: CHOICE
@@ -5526,15 +4809,7 @@ cards:
   - single-choice
 - uid: BF475C72-9D01-408A-B9CD-554BDFA37B35
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does an SAP failover runbook document? Answer: Triggers, roles, ordered steps, validation, and recovery or rollback actions. {{S1}}
-
-    - Why minimize latency between SAP application and database tiers? Answer: It directs traffic toward the currently active endpoint for supported clustered services. {{S2}}
-
-    - Why distinguish RISE with SAP from customer-managed SAP on Azure? Answer: Operational ownership, support boundaries, and responsibilities may differ. {{S3}}
+  question: "For each Network Latency question-and-answer pair, decide whether the response is accurate.\n\n- What does an SAP failover runbook document? Answer: Triggers, roles, ordered steps, validation, and recovery or rollback actions. {{S1}}\n- Why minimize latency between SAP application and database tiers? Answer: It directs traffic toward the currently active endpoint for supported clustered services. {{S2}}\n- Why distinguish RISE with SAP from customer-managed SAP on Azure? Answer: Operational ownership, support boundaries, and responsibilities may differ. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5580,15 +4855,7 @@ cards:
   - yes-no
 - uid: 9A54A76E-EF84-445C-8E9E-74205DE21DE1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why encrypt SAP data at rest and in transit? {{M1}}
-
-    - Why monitor HANA memory utilization over time? {{M2}}
-
-    - Why minimize latency between SAP application and database tiers? {{M3}}
+  question: "Pair each Network Latency prompt with the response that correctly answers it.\n\n- Why encrypt SAP data at rest and in transit? {{M1}}\n- Why monitor HANA memory utilization over time? {{M2}}\n- Why minimize latency between SAP application and database tiers? {{M3}}"
   answer: >-
     - Why encrypt SAP data at rest and in transit? Answer: To protect sensitive operational and business information.
 
@@ -5641,14 +4908,7 @@ cards:
   - matching
 - uid: A240C818-37ED-4D9D-B1FB-6CADE07ACC05
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why minimize latency between SAP application and database tiers?
-
-
-    **Proposed answer:** Higher network latency can slow transactions and overall response times.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why minimize latency between SAP application and database tiers?\n\n**Suggested answer:** Higher network latency can slow transactions and overall response times.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. Higher network latency can slow transactions and overall response times.
   elements:
   - id: SOLUTION
@@ -5667,11 +4927,7 @@ cards:
   - solution-evaluation
 - uid: C07A8616-A97B-4DE7-9F40-32CFCE7474EB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why minimize latency between SAP application and database tiers?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for minimizing latency between SAP application and database tiers.\n\n{{CHOICE}}"
   answer: Higher network latency can slow transactions and overall response times.
   elements:
   - id: CHOICE
@@ -5693,11 +4949,7 @@ cards:
   - drop-down
 - uid: C475E5D2-EF32-4428-B1BE-1A547BDF13F3
   instructions: Choose the best answer.
-  question: >-
-    What should actionable SAP infrastructure alerts include?
-
-
-    {{CHOICE}}
+  question: "Which details should actionable SAP infrastructure alerts contain?\n\n{{CHOICE}}"
   answer: A meaningful condition, severity, affected resource, and operational response guidance.
   elements:
   - id: CHOICE
@@ -5720,7 +4972,7 @@ cards:
   - single-choice
 - uid: E320665A-FACC-428E-A7EE-B6BD881BFD97
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Monitoring Alerts review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -5754,15 +5006,7 @@ cards:
   - multiple-choice
 - uid: 589635F4-5A8A-49BB-8692-CAE304C621DD
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why prepare a detailed SAP migration cutover plan? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S1}}
-
-    - Why is an Azure Load Balancer often part of clustered SAP architecture? Answer: The central services instance supporting key functions such as enqueue and message services. {{S2}}
-
-    - What should actionable SAP infrastructure alerts include? Answer: The central services instance supporting key functions such as enqueue and message services. {{S3}}
+  question: "For each Monitoring Alerts question-and-answer pair, decide whether the response is accurate.\n\n- Why prepare a detailed SAP migration cutover plan? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S1}}\n- Why is an Azure Load Balancer often part of clustered SAP architecture? Answer: The central services instance supporting key functions such as enqueue and message services. {{S2}}\n- What should actionable SAP infrastructure alerts include? Answer: The central services instance supporting key functions such as enqueue and message services. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5808,15 +5052,7 @@ cards:
   - yes-no
 - uid: 81C9D07B-40A0-4028-BAF4-A6E880CC4453
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should actionable SAP infrastructure alerts include? {{M1}}
-
-    - Why coordinate VM patching with SAP maintenance windows? {{M2}}
-
-    - When might commitment-based Azure pricing help SAP costs? {{M3}}
+  question: "Pair each Monitoring Alerts prompt with the response that correctly answers it.\n\n- What should actionable SAP infrastructure alerts include? {{M1}}\n- Why coordinate VM patching with SAP maintenance windows? {{M2}}\n- When might commitment-based Azure pricing help SAP costs? {{M3}}"
   answer: >-
     - What should actionable SAP infrastructure alerts include? Answer: A meaningful condition, severity, affected resource, and operational response guidance.
 
@@ -5869,11 +5105,7 @@ cards:
   - matching
 - uid: 28417298-F4AF-4B56-AA9A-14CB443D1A42
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why monitor HANA memory utilization over time?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for monitoring HANA memory utilization over time.\n\n{{CHOICE}}"
   answer: It supports early capacity planning and helps avoid memory-related failures.
   elements:
   - id: CHOICE
@@ -5895,7 +5127,7 @@ cards:
   - drop-down
 - uid: 565D3B83-868C-49B2-BC91-91066AEBC14A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why monitor HANA memory utilization over time?
+  question: "What is the purpose of monitoring HANA memory utilization over time?"
   answer: It supports early capacity planning and helps avoid memory-related failures.
   elements: []
   tags:
@@ -5904,11 +5136,7 @@ cards:
   - open-question
 - uid: FBD372DE-6447-40E6-AED5-6D85DBFB788D
   instructions: Choose the best answer.
-  question: >-
-    Why monitor HANA memory utilization over time?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of monitoring HANA memory utilization over time?\n\n{{CHOICE}}"
   answer: It supports early capacity planning and helps avoid memory-related failures.
   elements:
   - id: CHOICE
@@ -5931,7 +5159,7 @@ cards:
   - single-choice
 - uid: 2A6FAC16-500B-42E1-A26B-E4CF82E767DD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Capacity Planning review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -5965,15 +5193,7 @@ cards:
   - multiple-choice
 - uid: 5C96E68D-F28B-4425-AD83-7E978E40481E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why review SAP and database licensing before moving to Azure? {{M1}}
-
-    - What should the network design consider for SAP tiers? {{M2}}
-
-    - Why choose storage redundancy based on recovery objectives? {{M3}}
+  question: "Pair each Storage Redundancy prompt with the response that correctly answers it.\n\n- Why review SAP and database licensing before moving to Azure? {{M1}}\n- What should the network design consider for SAP tiers? {{M2}}\n- Why choose storage redundancy based on recovery objectives? {{M3}}"
   answer: >-
     - Why review SAP and database licensing before moving to Azure? Answer: Licensing rules can differ by deployment model, instance type, and contract.
 
@@ -6026,14 +5246,7 @@ cards:
   - matching
 - uid: 537A168C-E332-48AE-8E76-0320572E0A49
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why choose storage redundancy based on recovery objectives?
-
-
-    **Proposed answer:** Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why choose storage redundancy based on recovery objectives?\n\n**Suggested answer:** Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Different redundancy choices offer different resilience characteristics and costs.'
   elements:
   - id: SOLUTION
@@ -6052,11 +5265,7 @@ cards:
   - solution-evaluation
 - uid: 84129E7D-1A1F-4974-BD80-7BBC912FB21E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why choose storage redundancy based on recovery objectives?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for choosing storage redundancy based on recovery objectives.\n\n{{CHOICE}}"
   answer: Different redundancy choices offer different resilience characteristics and costs.
   elements:
   - id: CHOICE
@@ -6078,7 +5287,7 @@ cards:
   - drop-down
 - uid: ECB07C4F-7FAB-4D36-BE49-09AA4D6429EF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why choose storage redundancy based on recovery objectives?
+  question: "What is the purpose of choosing storage redundancy based on recovery objectives?"
   answer: Different redundancy choices offer different resilience characteristics and costs.
   elements: []
   tags:
@@ -6087,7 +5296,7 @@ cards:
   - open-question
 - uid: 0A71FB25-B04D-43EA-ACDF-E9C4E337C847
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Operational Runbooks review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -6121,15 +5330,7 @@ cards:
   - multiple-choice
 - uid: 88BA3EC9-4664-45EE-B205-F10E6448C5EB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does an SAP failover runbook document? Answer: To create repeatable and reviewable Azure resource deployments. {{S1}}
-
-    - Why place SAP components across availability zones? Answer: To reduce the risk that a single zone failure disrupts the full system. {{S2}}
-
-    - Why integrate SAP infrastructure operations with enterprise identity controls? Answer: To centralize authorized administrative access and auditing. {{S3}}
+  question: "For each Operational Runbooks question-and-answer pair, decide whether the response is accurate.\n\n- What does an SAP failover runbook document? Answer: To create repeatable and reviewable Azure resource deployments. {{S1}}\n- Why place SAP components across availability zones? Answer: To reduce the risk that a single zone failure disrupts the full system. {{S2}}\n- Why integrate SAP infrastructure operations with enterprise identity controls? Answer: To centralize authorized administrative access and auditing. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6175,15 +5376,7 @@ cards:
   - yes-no
 - uid: AA3EBEA7-F10A-4BA9-97CB-11B57AEFEB13
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does an SAP failover runbook document? {{M1}}
-
-    - What does lift-and-shift mean for SAP migration? {{M2}}
-
-    - Why define backup policy separately from high availability? {{M3}}
+  question: "Pair each Operational Runbooks prompt with the response that correctly answers it.\n\n- What does an SAP failover runbook document? {{M1}}\n- What does lift-and-shift mean for SAP migration? {{M2}}\n- Why define backup policy separately from high availability? {{M3}}"
   answer: >-
     - What does an SAP failover runbook document? Answer: Triggers, roles, ordered steps, validation, and recovery or rollback actions.
 
@@ -6236,14 +5429,7 @@ cards:
   - matching
 - uid: 7A6E21E5-836A-456C-A9B9-ED613C3D2D0F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does an SAP failover runbook document?
-
-
-    **Proposed answer:** Replication of HANA database data to a secondary system for availability or recovery.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What does an SAP failover runbook document?\n\n**Suggested answer:** Replication of HANA database data to a secondary system for availability or recovery.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: 'No. The correct answer is: Triggers, roles, ordered steps, validation, and recovery or rollback actions.'
   elements:
   - id: SOLUTION
@@ -6262,7 +5448,7 @@ cards:
   - solution-evaluation
 - uid: 65AA6BAD-CD52-448B-B8F1-B202419B6568
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why apply change management to SAP production environments?
+  question: "What is the purpose of applying change management to SAP production environments?"
   answer: Complex dependencies make unreviewed changes a source of significant business risk.
   elements: []
   tags:
@@ -6271,11 +5457,7 @@ cards:
   - open-question
 - uid: 9C3601D3-307A-444E-B2EB-DBEE62C0B9EB
   instructions: Choose the best answer.
-  question: >-
-    Why apply change management to SAP production environments?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of applying change management to SAP production environments?\n\n{{CHOICE}}"
   answer: Complex dependencies make unreviewed changes a source of significant business risk.
   elements:
   - id: CHOICE
@@ -6298,7 +5480,7 @@ cards:
   - single-choice
 - uid: 01BA7E1D-BD23-4C86-B176-39AAF462F6B8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Change Control review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -6332,15 +5514,7 @@ cards:
   - multiple-choice
 - uid: 1CC83DEA-5190-4A47-AC5B-0367BBE7C209
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why apply change management to SAP production environments? Answer: Infrastructure can appear healthy while SAP application services are degraded. {{S1}}
-
-    - Why monitor HANA memory utilization over time? Answer: It supports early capacity planning and helps avoid memory-related failures. {{S2}}
-
-    - When might SAP central services require shared storage? Answer: When the chosen cluster design uses shared file systems or replicated shared data paths. {{S3}}
+  question: "For each Change Control question-and-answer pair, decide whether the response is accurate.\n\n- Why apply change management to SAP production environments? Answer: Infrastructure can appear healthy while SAP application services are degraded. {{S1}}\n- Why monitor HANA memory utilization over time? Answer: It supports early capacity planning and helps avoid memory-related failures. {{S2}}\n- When might SAP central services require shared storage? Answer: When the chosen cluster design uses shared file systems or replicated shared data paths. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6386,14 +5560,7 @@ cards:
   - yes-no
 - uid: 5CC98517-30D5-4C8E-B876-4B80EE4E61A1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What influences the Azure region chosen for SAP?
-
-
-    **Proposed answer:** SAP-supported services, capacity, data residency, latency, and recovery needs.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** What influences the Azure region chosen for SAP?\n\n**Suggested answer:** SAP-supported services, capacity, data residency, latency, and recovery needs.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. SAP-supported services, capacity, data residency, latency, and recovery needs.
   elements:
   - id: SOLUTION
@@ -6412,11 +5579,7 @@ cards:
   - solution-evaluation
 - uid: 8E9E7F7D-DFE3-4E15-8F15-BD5D5CBE534E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What influences the Azure region chosen for SAP?
-
-
-    {{CHOICE}}
+  question: "Which considerations guide the Azure region chosen for SAP?\n\n{{CHOICE}}"
   answer: SAP-supported services, capacity, data residency, latency, and recovery needs.
   elements:
   - id: CHOICE
@@ -6438,7 +5601,7 @@ cards:
   - drop-down
 - uid: BDE4EE6F-A5F6-4C1B-B632-5C0642AF2FE0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What influences the Azure region chosen for SAP?
+  question: "Which considerations guide the Azure region chosen for SAP?"
   answer: SAP-supported services, capacity, data residency, latency, and recovery needs.
   elements: []
   tags:
@@ -6447,11 +5610,7 @@ cards:
   - open-question
 - uid: 96DD94E1-B2B7-4E5A-A846-C5DE9DF09A2D
   instructions: Choose the best answer.
-  question: >-
-    What influences the Azure region chosen for SAP?
-
-
-    {{CHOICE}}
+  question: "For an SAP deployment focused on Region Choice, which considerations guide the Azure region chosen for SAP?\n\n{{CHOICE}}"
   answer: SAP-supported services, capacity, data residency, latency, and recovery needs.
   elements:
   - id: CHOICE
@@ -6474,15 +5633,7 @@ cards:
   - single-choice
 - uid: 20CA6DF5-6DBD-4BCE-AFAA-9500D6F49AD0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why prepare a detailed SAP migration cutover plan? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S1}}
-
-    - Why verify SAP-certified Azure VM sizes? Answer: Not every VM family or size is supported for every SAP workload. {{S2}}
-
-    - What factors drive SAP infrastructure cost on Azure? Answer: Different redundancy choices offer different resilience characteristics and costs. {{S3}}
+  question: "For each Migration Cutover question-and-answer pair, decide whether the response is accurate.\n\n- Why prepare a detailed SAP migration cutover plan? Answer: To coordinate data synchronization, application validation, downtime, and rollback decisions. {{S1}}\n- Why verify SAP-certified Azure VM sizes? Answer: Not every VM family or size is supported for every SAP workload. {{S2}}\n- What factors drive SAP infrastructure cost on Azure? Answer: Different redundancy choices offer different resilience characteristics and costs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6528,15 +5679,7 @@ cards:
   - yes-no
 - uid: 92368866-18FB-4CB9-990F-C40C528EDD3E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What factors drive SAP infrastructure cost on Azure? {{M1}}
-
-    - Why prepare a detailed SAP migration cutover plan? {{M2}}
-
-    - Why apply change management to SAP production environments? {{M3}}
+  question: "Pair each Migration Cutover prompt with the response that correctly answers it.\n\n- What factors drive SAP infrastructure cost on Azure? {{M1}}\n- Why prepare a detailed SAP migration cutover plan? {{M2}}\n- Why apply change management to SAP production environments? {{M3}}"
   answer: >-
     - What factors drive SAP infrastructure cost on Azure? Answer: Compute sizing and runtime, storage tiers, network transfer, licensing, and redundancy.
 
@@ -6589,14 +5732,7 @@ cards:
   - matching
 - uid: B2784470-E54E-4CD6-98CC-60595F952B94
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why prepare a detailed SAP migration cutover plan?
-
-
-    **Proposed answer:** To coordinate data synchronization, application validation, downtime, and rollback decisions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why prepare a detailed SAP migration cutover plan?\n\n**Suggested answer:** To coordinate data synchronization, application validation, downtime, and rollback decisions.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: Yes. To coordinate data synchronization, application validation, downtime, and rollback decisions.
   elements:
   - id: SOLUTION
@@ -6615,11 +5751,7 @@ cards:
   - solution-evaluation
 - uid: 40FB2ECE-76E2-4ED2-BF4B-26F5F71AF248
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why prepare a detailed SAP migration cutover plan?
-
-
-    {{CHOICE}}
+  question: "Select the rationale that explains the need for preparing a detailed SAP migration cutover plan.\n\n{{CHOICE}}"
   answer: To coordinate data synchronization, application validation, downtime, and rollback decisions.
   elements:
   - id: CHOICE
@@ -6641,11 +5773,7 @@ cards:
   - drop-down
 - uid: 78D8B2CC-F0B6-44D7-A499-52AD81237ECD
   instructions: Choose the best answer.
-  question: >-
-    Why review SAP and database licensing before moving to Azure?
-
-
-    {{CHOICE}}
+  question: "Which option best explains the purpose of reviewing SAP and database licensing before moving to Azure?\n\n{{CHOICE}}"
   answer: Licensing rules can differ by deployment model, instance type, and contract.
   elements:
   - id: CHOICE
@@ -6668,7 +5796,7 @@ cards:
   - single-choice
 - uid: C01C97D3-350B-43FD-A47E-7AE52E12E2A6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the License Assessment review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -6702,15 +5830,7 @@ cards:
   - multiple-choice
 - uid: 78FAB642-2681-47B0-9FC4-1B1AD47A8486
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why design replication for SAP enqueue services? Answer: Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response. {{S1}}
-
-    - Why review SAP and database licensing before moving to Azure? Answer: Licensing rules can differ by deployment model, instance type, and contract. {{S2}}
-
-    - What should the network design consider for SAP tiers? Answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity. {{S3}}
+  question: "For each License Assessment question-and-answer pair, decide whether the response is accurate.\n\n- Why design replication for SAP enqueue services? Answer: Responsibilities for infrastructure, SAP software, backups, monitoring, and incident response. {{S1}}\n- Why review SAP and database licensing before moving to Azure? Answer: Licensing rules can differ by deployment model, instance type, and contract. {{S2}}\n- What should the network design consider for SAP tiers? Answer: Latency, bandwidth, segmentation, name resolution, and hybrid connectivity. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6756,15 +5876,7 @@ cards:
   - yes-no
 - uid: 3843A141-D958-41F1-8E54-EB749B60792D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What can Azure Monitor contribute to SAP operations? {{M1}}
-
-    - How does disaster recovery differ from local high availability? {{M2}}
-
-    - Why review SAP and database licensing before moving to Azure? {{M3}}
+  question: "Pair each License Assessment prompt with the response that correctly answers it.\n\n- What can Azure Monitor contribute to SAP operations? {{M1}}\n- How does disaster recovery differ from local high availability? {{M2}}\n- Why review SAP and database licensing before moving to Azure? {{M3}}"
   answer: >-
     - What can Azure Monitor contribute to SAP operations? Answer: Infrastructure metrics, alerts, and logs for dependent Azure resources.
 

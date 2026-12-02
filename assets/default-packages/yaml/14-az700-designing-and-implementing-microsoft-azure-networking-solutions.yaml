@@ -5,11 +5,8 @@ language: en
 cards:
 - uid: F66E0181-10FD-4BF8-8784-31145667482F
   instructions: Choose the best answer.
-  question: >-
-    What is an Azure virtual network?
+  question: "For the AZ-700 Virtual Networks objective, which description correctly defines an Azure virtual network? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A private network boundary for Azure resources to communicate using IP addressing.
   elements:
   - id: CHOICE
@@ -32,7 +29,9 @@ cards:
   - single-choice
 - uid: 038310D7-71D8-46A0-80F2-F92FF383C8CA
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Virtual Networks objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -66,15 +65,8 @@ cards:
   - multiple-choice
 - uid: C1F9AD24-D81D-4C36-81E4-C17510E9E5B3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Virtual Networks review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What should be checked first when a private endpoint resolves to a public IP?\", is this proposed response correct? \"It provides browser-based RDP or SSH without public IP addresses on target VMs\" {{S1}}\n- For the prompt \"What does a CIDR prefix such as /24 represent?\", is this proposed response correct? \"Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses\" {{S2}}\n- For the prompt \"What is an Azure virtual network?\", is this proposed response correct? \"A private network boundary for Azure resources to communicate using IP addressing\" {{S3}}"
 
-
-    - What should be checked first when a private endpoint resolves to a public IP? Answer: It provides browser-based RDP or SSH without public IP addresses on target VMs. {{S1}}
-
-    - What does a CIDR prefix such as /24 represent? Answer: Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses. {{S2}}
-
-    - What is an Azure virtual network? Answer: A private network boundary for Azure resources to communicate using IP addressing. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -120,15 +112,8 @@ cards:
   - yes-no
 - uid: 6331F26D-E3BF-4A4C-8620-030F2FAE7B2F
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Virtual Networks review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is an Azure virtual network?\" {{M1}}\n- Select the best explanation for this prompt: \"When would an internal Azure Load Balancer be chosen?\" {{M2}}\n- Select the best explanation for this prompt: \"Why avoid overlapping private IP ranges between connected networks?\" {{M3}}"
 
-
-    - What is an Azure virtual network? {{M1}}
-
-    - When would an internal Azure Load Balancer be chosen? {{M2}}
-
-    - Why avoid overlapping private IP ranges between connected networks? {{M3}}
   answer: >-
     - What is an Azure virtual network? Answer: A private network boundary for Azure resources to communicate using IP addressing.
 
@@ -181,11 +166,8 @@ cards:
   - matching
 - uid: A36E2267-FEC0-41BA-B7EA-47B5B214A217
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why divide a virtual network into subnets?
+  question: "For the AZ-700 Subnets objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To organize address ranges and apply network controls to groups of resources.
   elements:
   - id: CHOICE
@@ -207,7 +189,9 @@ cards:
   - drop-down
 - uid: F7885228-CAC1-4C27-8D44-ABCDC2E8FC98
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why divide a virtual network into subnets?
+  question: "For the AZ-700 Subnets objective, explain the purpose of divide a virtual network into subnets."
+
+
   answer: To organize address ranges and apply network controls to groups of resources.
   elements: []
   tags:
@@ -216,11 +200,8 @@ cards:
   - open-question
 - uid: 58DED93C-C805-40FB-A62E-8966289B3520
   instructions: Choose the best answer.
-  question: >-
-    Why divide a virtual network into subnets?
+  question: "For the AZ-700 Subnets objective, what purpose is served by dividing a virtual network into subnets? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To organize address ranges and apply network controls to groups of resources.
   elements:
   - id: CHOICE
@@ -243,7 +224,9 @@ cards:
   - single-choice
 - uid: DA71F695-C367-4F29-8F6B-B646140B484C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Subnets objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -277,15 +260,8 @@ cards:
   - multiple-choice
 - uid: 2581A516-601C-4E6A-B05A-BE1E8A442C63
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Address Overlap review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is a network security group used for?\" {{M1}}\n- Select the best explanation for this prompt: \"Why avoid overlapping private IP ranges between connected networks?\" {{M2}}\n- Select the best explanation for this prompt: \"How are conflicting NSG rules evaluated?\" {{M3}}"
 
-
-    - What is a network security group used for? {{M1}}
-
-    - Why avoid overlapping private IP ranges between connected networks? {{M2}}
-
-    - How are conflicting NSG rules evaluated? {{M3}}
   answer: >-
     - What is a network security group used for? Answer: Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses.
 
@@ -338,14 +314,8 @@ cards:
   - matching
 - uid: D19D042D-8219-4203-B0EE-47F920B350FD
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why avoid overlapping private IP ranges between connected networks?
+  question: "In an AZ-700 review, assess this response to \"Why avoid overlapping private IP ranges between connected networks\": \"Overlapping prefixes complicate routing and can prevent reliable connectivity\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Overlapping prefixes complicate routing and can prevent reliable connectivity.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Overlapping prefixes complicate routing and can prevent reliable connectivity.
   elements:
   - id: SOLUTION
@@ -364,11 +334,8 @@ cards:
   - solution-evaluation
 - uid: 045DFFB6-E778-4D1B-A684-C223078B64FD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why avoid overlapping private IP ranges between connected networks?
+  question: "For the AZ-700 Address Overlap objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Overlapping prefixes complicate routing and can prevent reliable connectivity.
   elements:
   - id: CHOICE
@@ -390,7 +357,9 @@ cards:
   - drop-down
 - uid: 71F69C35-03C3-436B-A621-0DDC770690EA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why avoid overlapping private IP ranges between connected networks?
+  question: "For the AZ-700 Address Overlap objective, explain the purpose of avoid overlapping private IP ranges between connected networks."
+
+
   answer: Overlapping prefixes complicate routing and can prevent reliable connectivity.
   elements: []
   tags:
@@ -399,7 +368,9 @@ cards:
   - open-question
 - uid: F3AFCC0D-168D-48B4-8A8A-9037C3B7D8F4
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 virtual network Peering objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -433,15 +404,8 @@ cards:
   - multiple-choice
 - uid: 928F94EB-21BE-4C23-990D-9994CA1A0472
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 virtual network Peering review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does virtual network peering provide?\", is this proposed response correct? \"To see the actual routing decisions after system and custom routes are combined\" {{S1}}\n- For the prompt \"When is a site-to-site VPN appropriate?\", is this proposed response correct? \"To see the actual routing decisions after system and custom routes are combined\" {{S2}}\n- For the prompt \"What threat is Azure DDoS Protection designed to mitigate?\", is this proposed response correct? \"Distributed denial-of-service attacks that overwhelm network endpoints\" {{S3}}"
 
-
-    - What does virtual network peering provide? Answer: To see the actual routing decisions after system and custom routes are combined. {{S1}}
-
-    - When is a site-to-site VPN appropriate? Answer: To see the actual routing decisions after system and custom routes are combined. {{S2}}
-
-    - What threat is Azure DDoS Protection designed to mitigate? Answer: Distributed denial-of-service attacks that overwhelm network endpoints. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -487,15 +451,8 @@ cards:
   - yes-no
 - uid: 605CFF2F-853F-499F-A7A8-5085FD8AA812
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 virtual network Peering review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does virtual network peering provide?\" {{M1}}\n- Select the best explanation for this prompt: \"What do effective security rules reveal?\" {{M2}}\n- Select the best explanation for this prompt: \"When is a public IP address required?\" {{M3}}"
 
-
-    - What does virtual network peering provide? {{M1}}
-
-    - What do effective security rules reveal? {{M2}}
-
-    - When is a public IP address required? {{M3}}
   answer: >-
     - What does virtual network peering provide? Answer: Private connectivity between Azure virtual networks over Microsoft's backbone.
 
@@ -548,14 +505,8 @@ cards:
   - matching
 - uid: E0B26950-A7F1-4043-9E75-C4B1661AD44D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does virtual network peering provide?
+  question: "In an AZ-700 review, assess this response to \"What does virtual network peering provide\": \"Private connectivity between Azure virtual networks over Microsoft's backbone\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Private connectivity between Azure virtual networks over Microsoft's backbone.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Private connectivity between Azure virtual networks over Microsoft's backbone.
   elements:
   - id: SOLUTION
@@ -574,7 +525,9 @@ cards:
   - solution-evaluation
 - uid: 1E792EB5-A0D7-4264-A058-079483EAFC04
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is global VNet peering relevant?
+  question: "For the AZ-700 Global Peering objective, answer this question in your own words: When is global VNet peering relevant?"
+
+
   answer: When virtual networks in different Azure regions must communicate privately.
   elements: []
   tags:
@@ -583,11 +536,8 @@ cards:
   - open-question
 - uid: DC394CF8-84C6-4580-953A-9FEBDBD517B1
   instructions: Choose the best answer.
-  question: >-
-    When is global VNet peering relevant?
+  question: "For the AZ-700 Global Peering objective, when is global VNet peering relevant? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When virtual networks in different Azure regions must communicate privately.
   elements:
   - id: CHOICE
@@ -610,7 +560,9 @@ cards:
   - single-choice
 - uid: BCCB033C-63BE-44C6-8FA8-743296655D6E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Global Peering objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -644,15 +596,8 @@ cards:
   - multiple-choice
 - uid: B2B03DD4-E76D-48BD-B4BF-42977DDA24A8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Global Peering review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why design redundant ExpressRoute connectivity?\", is this proposed response correct? \"Scalable, predictable outbound internet connectivity for subnets\" {{S1}}\n- For the prompt \"When is global VNet peering relevant?\", is this proposed response correct? \"When virtual networks in different Azure regions must communicate privately\" {{S2}}\n- For the prompt \"What reduces public exposure for PaaS resources?\", is this proposed response correct? \"Use private endpoints and restrict or disable public network access where supported\" {{S3}}"
 
-
-    - Why design redundant ExpressRoute connectivity? Answer: Scalable, predictable outbound internet connectivity for subnets. {{S1}}
-
-    - When is global VNet peering relevant? Answer: When virtual networks in different Azure regions must communicate privately. {{S2}}
-
-    - What reduces public exposure for PaaS resources? Answer: Use private endpoints and restrict or disable public network access where supported. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -698,14 +643,8 @@ cards:
   - yes-no
 - uid: 5BBB5632-E62E-4CCF-BE9C-3764384E481E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Does VNet peering automatically provide transitive routing across three VNets?
+  question: "In an AZ-700 review, assess this response to \"Does VNet peering automatically provide transitive routing across three VNets\": \"Through DNS-based routing policies across endpoints\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Through DNS-based routing policies across endpoints.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: No. Additional network design, such as routing through an appliance, is required.'
   elements:
   - id: SOLUTION
@@ -724,11 +663,8 @@ cards:
   - solution-evaluation
 - uid: 81BED839-DA05-4A1C-9179-4F30337EA4E6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Does VNet peering automatically provide transitive routing across three VNets?
+  question: "For the AZ-700 Peering Transit objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: No. Additional network design, such as routing through an appliance, is required.
   elements:
   - id: CHOICE
@@ -750,7 +686,9 @@ cards:
   - drop-down
 - uid: D9CC0B66-8DD4-4B7B-A206-3D96E86B1BEA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Does VNet peering automatically provide transitive routing across three VNets?
+  question: "For the AZ-700 Peering Transit objective, answer this question in your own words: Does VNet peering automatically provide transitive routing across three VNets?"
+
+
   answer: No. Additional network design, such as routing through an appliance, is required.
   elements: []
   tags:
@@ -759,11 +697,8 @@ cards:
   - open-question
 - uid: 759699EA-53E4-4A3E-8EF0-49AAC58FC901
   instructions: Choose the best answer.
-  question: >-
-    Does VNet peering automatically provide transitive routing across three VNets?
+  question: "For the AZ-700 Peering Transit objective, does VNet peering automatically provide transitive routing across three VNets? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: No. Additional network design, such as routing through an appliance, is required.
   elements:
   - id: CHOICE
@@ -786,15 +721,8 @@ cards:
   - single-choice
 - uid: 2C2DF62D-D503-40F8-93FD-CE67B7B1F5A6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 User Defined Routes review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why is private DNS important with Private Endpoints?\", is this proposed response correct? \"Clients must resolve the service name to its private endpoint address\" {{S1}}\n- For the prompt \"What does a user-defined route control?\", is this proposed response correct? \"Use private endpoints and restrict or disable public network access where supported\" {{S2}}\n- For the prompt \"What is the distinguishing feature of Azure ExpressRoute?\", is this proposed response correct? \"Use private endpoints and restrict or disable public network access where supported\" {{S3}}"
 
-
-    - Why is private DNS important with Private Endpoints? Answer: Clients must resolve the service name to its private endpoint address. {{S1}}
-
-    - What does a user-defined route control? Answer: Use private endpoints and restrict or disable public network access where supported. {{S2}}
-
-    - What is the distinguishing feature of Azure ExpressRoute? Answer: Use private endpoints and restrict or disable public network access where supported. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -840,15 +768,8 @@ cards:
   - yes-no
 - uid: DF5A1811-E8C0-46A4-991E-1230ECBE12BF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 User Defined Routes review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What reduces public exposure for PaaS resources?\" {{M1}}\n- Select the best explanation for this prompt: \"What does a user-defined route control?\" {{M2}}\n- Select the best explanation for this prompt: \"What does Azure DNS Private Resolver support?\" {{M3}}"
 
-
-    - What reduces public exposure for PaaS resources? {{M1}}
-
-    - What does a user-defined route control? {{M2}}
-
-    - What does Azure DNS Private Resolver support? {{M3}}
   answer: >-
     - What reduces public exposure for PaaS resources? Answer: Use private endpoints and restrict or disable public network access where supported.
 
@@ -901,14 +822,8 @@ cards:
   - matching
 - uid: 084578D1-13C4-4C00-BAB8-A48585E4DDD9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does a user-defined route control?
+  question: "In an AZ-700 review, assess this response to \"What does a user-defined route control\": \"The next hop selected for traffic matching a specified destination prefix\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** The next hop selected for traffic matching a specified destination prefix.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. The next hop selected for traffic matching a specified destination prefix.
   elements:
   - id: SOLUTION
@@ -927,11 +842,8 @@ cards:
   - solution-evaluation
 - uid: 964558EB-B968-48E7-B402-EBDEFDCF5873
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does a user-defined route control?
+  question: "For the AZ-700 User Defined Routes objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: The next hop selected for traffic matching a specified destination prefix.
   elements:
   - id: CHOICE
@@ -953,11 +865,8 @@ cards:
   - drop-down
 - uid: F3905864-3FE4-4A1D-AB61-EBEF4EAE0A66
   instructions: Choose the best answer.
-  question: >-
-    Why inspect effective routes on a network interface?
+  question: "For the AZ-700 Route Precedence objective, what purpose is served by inspecting effective routes on a network interface? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To see the actual routing decisions after system and custom routes are combined.
   elements:
   - id: CHOICE
@@ -980,7 +889,9 @@ cards:
   - single-choice
 - uid: 303A56F7-9C36-48A4-BD51-22719E97A9E4
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Route Precedence objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1014,15 +925,8 @@ cards:
   - multiple-choice
 - uid: E017E0E6-6957-4BBB-B5EB-511864C7645E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Route Precedence review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"When is a public IP address required?\", is this proposed response correct? \"When a resource must be directly reachable from the public internet or expose a public endpoint\" {{S1}}\n- For the prompt \"What is the distinguishing feature of Azure ExpressRoute?\", is this proposed response correct? \"Private connectivity to Microsoft cloud services through a connectivity provider\" {{S2}}\n- For the prompt \"Why inspect effective routes on a network interface?\", is this proposed response correct? \"When virtual networks in different Azure regions must communicate privately\" {{S3}}"
 
-
-    - When is a public IP address required? Answer: When a resource must be directly reachable from the public internet or expose a public endpoint. {{S1}}
-
-    - What is the distinguishing feature of Azure ExpressRoute? Answer: Private connectivity to Microsoft cloud services through a connectivity provider. {{S2}}
-
-    - Why inspect effective routes on a network interface? Answer: When virtual networks in different Azure regions must communicate privately. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1068,15 +972,8 @@ cards:
   - yes-no
 - uid: 0E3A8445-2286-4C22-BF00-0EE4779F99F6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Route Precedence review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why inspect effective routes on a network interface?\" {{M1}}\n- Select the best explanation for this prompt: \"What problem can asymmetric routing cause with stateful firewalls?\" {{M2}}\n- Select the best explanation for this prompt: \"Why adopt a hub-and-spoke network topology?\" {{M3}}"
 
-
-    - Why inspect effective routes on a network interface? {{M1}}
-
-    - What problem can asymmetric routing cause with stateful firewalls? {{M2}}
-
-    - Why adopt a hub-and-spoke network topology? {{M3}}
   answer: >-
     - Why inspect effective routes on a network interface? Answer: To see the actual routing decisions after system and custom routes are combined.
 
@@ -1129,11 +1026,8 @@ cards:
   - matching
 - uid: 3BED9A91-BE9F-42A0-9EB6-771FBA5AB18D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a network security group used for?
+  question: "For the AZ-700 NSG objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses.
   elements:
   - id: CHOICE
@@ -1155,7 +1049,9 @@ cards:
   - drop-down
 - uid: 92655DE0-DE9C-43EE-9586-BD6BC20D3C2F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a network security group used for?
+  question: "For the AZ-700 NSG objective, give a concise definition of a network security group used for."
+
+
   answer: Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses.
   elements: []
   tags:
@@ -1164,11 +1060,8 @@ cards:
   - open-question
 - uid: 8DB42694-63C1-46A7-AB2A-34580B65D200
   instructions: Choose the best answer.
-  question: >-
-    What is a network security group used for?
+  question: "For the AZ-700 NSG objective, which description correctly defines a network security group used for? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses.
   elements:
   - id: CHOICE
@@ -1191,7 +1084,9 @@ cards:
   - single-choice
 - uid: 4F3F9CFC-F5D5-49E3-88A2-FCF11EF758F8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 NSG objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1225,15 +1120,8 @@ cards:
   - multiple-choice
 - uid: 580A85E5-EF58-4F6F-AA09-C8D8E72F3CE9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 NSG Priority review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When is point-to-site VPN most appropriate?\" {{M1}}\n- Select the best explanation for this prompt: \"How are conflicting NSG rules evaluated?\" {{M2}}\n- Select the best explanation for this prompt: \"What does Azure NAT Gateway provide?\" {{M3}}"
 
-
-    - When is point-to-site VPN most appropriate? {{M1}}
-
-    - How are conflicting NSG rules evaluated? {{M2}}
-
-    - What does Azure NAT Gateway provide? {{M3}}
   answer: >-
     - When is point-to-site VPN most appropriate? Answer: When individual remote devices need secure access to an Azure network.
 
@@ -1286,14 +1174,8 @@ cards:
   - matching
 - uid: 00E77FEE-90A6-4FF3-B42C-F909268DE01D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How are conflicting NSG rules evaluated?
+  question: "In an AZ-700 review, assess this response to \"How are conflicting NSG rules evaluated\": \"By numerical priority, with lower priority numbers evaluated first\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** By numerical priority, with lower priority numbers evaluated first.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. By numerical priority, with lower priority numbers evaluated first.
   elements:
   - id: SOLUTION
@@ -1312,11 +1194,8 @@ cards:
   - solution-evaluation
 - uid: 7C0D920B-77A8-434A-A5D8-A717754E261E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How are conflicting NSG rules evaluated?
+  question: "For the AZ-700 NSG Priority objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: By numerical priority, with lower priority numbers evaluated first.
   elements:
   - id: CHOICE
@@ -1338,7 +1217,9 @@ cards:
   - drop-down
 - uid: D1EF061B-488C-459F-91A6-C736F4F0F704
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How are conflicting NSG rules evaluated?
+  question: "For the AZ-700 NSG Priority objective, answer this question in your own words: How are conflicting NSG rules evaluated?"
+
+
   answer: By numerical priority, with lower priority numbers evaluated first.
   elements: []
   tags:
@@ -1347,7 +1228,9 @@ cards:
   - open-question
 - uid: 3ED4CEE6-D1AE-4C3A-A356-169BB2C638A8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Application Security Groups objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1381,15 +1264,8 @@ cards:
   - multiple-choice
 - uid: 55F39B41-0BA7-4E02-9F7A-3823374115F9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Application Security Groups review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What threat is Azure DDoS Protection designed to mitigate?\", is this proposed response correct? \"Distributed denial-of-service attacks that overwhelm network endpoints\" {{S1}}\n- For the prompt \"Why use application security groups?\", is this proposed response correct? \"The next hop selected for traffic matching a specified destination prefix\" {{S2}}\n- For the prompt \"Why inspect effective routes on a network interface?\", is this proposed response correct? \"To see the actual routing decisions after system and custom routes are combined\" {{S3}}"
 
-
-    - What threat is Azure DDoS Protection designed to mitigate? Answer: Distributed denial-of-service attacks that overwhelm network endpoints. {{S1}}
-
-    - Why use application security groups? Answer: The next hop selected for traffic matching a specified destination prefix. {{S2}}
-
-    - Why inspect effective routes on a network interface? Answer: To see the actual routing decisions after system and custom routes are combined. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1435,15 +1311,8 @@ cards:
   - yes-no
 - uid: 48F0B44C-CD35-4660-9B15-395651B787CF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Application Security Groups review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Azure VPN Gateway connect?\" {{M1}}\n- Select the best explanation for this prompt: \"What does a WAF defend against?\" {{M2}}\n- Select the best explanation for this prompt: \"Why use application security groups?\" {{M3}}"
 
-
-    - What does Azure VPN Gateway connect? {{M1}}
-
-    - What does a WAF defend against? {{M2}}
-
-    - Why use application security groups? {{M3}}
   answer: >-
     - What does Azure VPN Gateway connect? Answer: Azure virtual networks with on-premises networks or clients using encrypted VPN tunnels.
 
@@ -1496,14 +1365,8 @@ cards:
   - matching
 - uid: 098FD09E-B05B-48E1-8317-44897A28B005
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why use application security groups?
+  question: "In an AZ-700 review, assess this response to \"Why use application security groups\": \"To group VM network interfaces logically for NSG rules without maintaining explicit IP lists\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To group VM network interfaces logically for NSG rules without maintaining explicit IP lists.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To group VM network interfaces logically for NSG rules without maintaining explicit IP lists.
   elements:
   - id: SOLUTION
@@ -1522,7 +1385,9 @@ cards:
   - solution-evaluation
 - uid: B6C3B7C9-93E0-478B-BC5D-DF463F71EFA1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is Azure Firewall?
+  question: "For the AZ-700 Azure Firewall objective, give a concise definition of Azure Firewall."
+
+
   answer: A managed stateful network security service for centrally filtering and logging traffic.
   elements: []
   tags:
@@ -1531,11 +1396,8 @@ cards:
   - open-question
 - uid: 80B71306-E356-4E88-ACA6-2194CD8D6085
   instructions: Choose the best answer.
-  question: >-
-    What is Azure Firewall?
+  question: "For the AZ-700 Azure Firewall objective, which description correctly defines Azure Firewall? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A managed stateful network security service for centrally filtering and logging traffic.
   elements:
   - id: CHOICE
@@ -1558,7 +1420,9 @@ cards:
   - single-choice
 - uid: 89471E43-23CC-4F56-B9D9-4EB56B531105
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Azure Firewall objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1592,15 +1456,8 @@ cards:
   - multiple-choice
 - uid: B80FC88D-E3E4-422A-AD8B-29AC17D46230
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Azure Firewall review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why configure health probes on a load balancer?\", is this proposed response correct? \"To avoid directing new traffic to unhealthy backend instances\" {{S1}}\n- For the prompt \"What does Azure DNS Private Resolver support?\", is this proposed response correct? \"Inbound and outbound DNS resolution flows between Azure virtual networks and other networks\" {{S2}}\n- For the prompt \"What is Azure Firewall?\", is this proposed response correct? \"A private IP interface in a VNet that connects privately to a supported Azure service\" {{S3}}"
 
-
-    - Why configure health probes on a load balancer? Answer: To avoid directing new traffic to unhealthy backend instances. {{S1}}
-
-    - What does Azure DNS Private Resolver support? Answer: Inbound and outbound DNS resolution flows between Azure virtual networks and other networks. {{S2}}
-
-    - What is Azure Firewall? Answer: A private IP interface in a VNet that connects privately to a supported Azure service. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1646,14 +1503,8 @@ cards:
   - yes-no
 - uid: 65C72F50-B627-4583-954C-9BB173269B41
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why centralize rules in Azure Firewall Policy?
+  question: "In an AZ-700 review, assess this response to \"Why centralize rules in Azure Firewall Policy\": \"Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To manage and reuse consistent firewall settings and rule collections.'
   elements:
   - id: SOLUTION
@@ -1672,11 +1523,8 @@ cards:
   - solution-evaluation
 - uid: 3A942D3E-E384-4962-8FAF-C42852334EDC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why centralize rules in Azure Firewall Policy?
+  question: "For the AZ-700 Firewall Policy objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To manage and reuse consistent firewall settings and rule collections.
   elements:
   - id: CHOICE
@@ -1698,7 +1546,9 @@ cards:
   - drop-down
 - uid: E7CDA829-7D1F-4EA2-B493-CAFD1DA23092
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why centralize rules in Azure Firewall Policy?
+  question: "For the AZ-700 Firewall Policy objective, explain the purpose of centralize rules in Azure Firewall Policy."
+
+
   answer: To manage and reuse consistent firewall settings and rule collections.
   elements: []
   tags:
@@ -1707,11 +1557,8 @@ cards:
   - open-question
 - uid: 9CE520FA-7D8A-46AA-85D9-53E8DD3906B4
   instructions: Choose the best answer.
-  question: >-
-    Why centralize rules in Azure Firewall Policy?
+  question: "For the AZ-700 Firewall Policy objective, what purpose is served by centralizeing rules in Azure Firewall Policy? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To manage and reuse consistent firewall settings and rule collections.
   elements:
   - id: CHOICE
@@ -1734,15 +1581,8 @@ cards:
   - single-choice
 - uid: 448A01A1-3857-4F18-9A5E-1215F0D23D0A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Ddos Protection review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"How does a service endpoint differ from a private endpoint?\", is this proposed response correct? \"To see the actual routing decisions after system and custom routes are combined\" {{S1}}\n- For the prompt \"What should be checked first when a private endpoint resolves to a public IP?\", is this proposed response correct? \"By numerical priority, with lower priority numbers evaluated first\" {{S2}}\n- For the prompt \"What threat is Azure DDoS Protection designed to mitigate?\", is this proposed response correct? \"Distributed denial-of-service attacks that overwhelm network endpoints\" {{S3}}"
 
-
-    - How does a service endpoint differ from a private endpoint? Answer: To see the actual routing decisions after system and custom routes are combined. {{S1}}
-
-    - What should be checked first when a private endpoint resolves to a public IP? Answer: By numerical priority, with lower priority numbers evaluated first. {{S2}}
-
-    - What threat is Azure DDoS Protection designed to mitigate? Answer: Distributed denial-of-service attacks that overwhelm network endpoints. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1788,15 +1628,8 @@ cards:
   - yes-no
 - uid: 8935A1F1-7C63-455A-B3A0-E2E2CEEDB6C0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Ddos Protection review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why distribute network services across availability zones?\" {{M1}}\n- Select the best explanation for this prompt: \"Why configure health probes on a load balancer?\" {{M2}}\n- Select the best explanation for this prompt: \"What threat is Azure DDoS Protection designed to mitigate?\" {{M3}}"
 
-
-    - Why distribute network services across availability zones? {{M1}}
-
-    - Why configure health probes on a load balancer? {{M2}}
-
-    - What threat is Azure DDoS Protection designed to mitigate? {{M3}}
   answer: >-
     - Why distribute network services across availability zones? Answer: To improve tolerance of a single zone outage where the service supports it.
 
@@ -1849,14 +1682,8 @@ cards:
   - matching
 - uid: AAE4CD23-1F17-48AD-ABB5-CF74646C76D1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What threat is Azure DDoS Protection designed to mitigate?
+  question: "In an AZ-700 review, assess this response to \"What threat is Azure DDoS Protection designed to mitigate\": \"Use private endpoints and restrict or disable public network access where supported\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Use private endpoints and restrict or disable public network access where supported.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Distributed denial-of-service attacks that overwhelm network endpoints.'
   elements:
   - id: SOLUTION
@@ -1875,11 +1702,8 @@ cards:
   - solution-evaluation
 - uid: DF65261B-51C5-477A-9848-D0B8BAA77E93
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What threat is Azure DDoS Protection designed to mitigate?
+  question: "For the AZ-700 Ddos Protection objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Distributed denial-of-service attacks that overwhelm network endpoints.
   elements:
   - id: CHOICE
@@ -1901,11 +1725,8 @@ cards:
   - drop-down
 - uid: ED77623F-C327-408B-AD8A-8D80A5B15A57
   instructions: Choose the best answer.
-  question: >-
-    What does Azure VPN Gateway connect?
+  question: "For the AZ-700 VPN Gateway objective, what does Azure VPN Gateway connect? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Azure virtual networks with on-premises networks or clients using encrypted VPN tunnels.
   elements:
   - id: CHOICE
@@ -1928,7 +1749,9 @@ cards:
   - single-choice
 - uid: 4E9FAD49-412D-4D9B-BDC3-DE05A36CF3EA
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 VPN Gateway objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -1962,15 +1785,8 @@ cards:
   - multiple-choice
 - uid: ABF10CBD-1032-4B64-99A2-AFDA8E99EC90
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 VPN Gateway review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does Connection Monitor test?\", is this proposed response correct? \"Network reachability and connection performance between monitored endpoints\" {{S1}}\n- For the prompt \"What does Azure VPN Gateway connect?\", is this proposed response correct? \"Layer 4, distributing TCP and UDP flows\" {{S2}}\n- For the prompt \"When is IP flow verify useful?\", is this proposed response correct? \"When investigating whether NSG rules allow or deny a particular packet flow\" {{S3}}"
 
-
-    - What does Connection Monitor test? Answer: Network reachability and connection performance between monitored endpoints. {{S1}}
-
-    - What does Azure VPN Gateway connect? Answer: Layer 4, distributing TCP and UDP flows. {{S2}}
-
-    - When is IP flow verify useful? Answer: When investigating whether NSG rules allow or deny a particular packet flow. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2016,15 +1832,8 @@ cards:
   - yes-no
 - uid: 7DF525BC-0CA0-4B31-942C-84AAE7C38D36
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 VPN Gateway review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Does VNet peering automatically provide transitive routing across three VNets?\" {{M1}}\n- Select the best explanation for this prompt: \"What does Azure VPN Gateway connect?\" {{M2}}\n- Select the best explanation for this prompt: \"What should be checked first when a private endpoint resolves to a public IP?\" {{M3}}"
 
-
-    - Does VNet peering automatically provide transitive routing across three VNets? {{M1}}
-
-    - What does Azure VPN Gateway connect? {{M2}}
-
-    - What should be checked first when a private endpoint resolves to a public IP? {{M3}}
   answer: >-
     - Does VNet peering automatically provide transitive routing across three VNets? Answer: No. Additional network design, such as routing through an appliance, is required.
 
@@ -2077,11 +1886,8 @@ cards:
   - matching
 - uid: A3EAB781-C714-438F-A8AB-F261F216DE88
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is a site-to-site VPN appropriate?
+  question: "For the AZ-700 Site To Site VPN objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: When an on-premises network needs an encrypted tunnel to Azure across the internet.
   elements:
   - id: CHOICE
@@ -2103,7 +1909,9 @@ cards:
   - drop-down
 - uid: 135D3448-640D-4EF4-B607-7251FC898AC9
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is a site-to-site VPN appropriate?
+  question: "For the AZ-700 Site To Site VPN objective, answer this question in your own words: When is a site-to-site VPN appropriate?"
+
+
   answer: When an on-premises network needs an encrypted tunnel to Azure across the internet.
   elements: []
   tags:
@@ -2112,11 +1920,8 @@ cards:
   - open-question
 - uid: BA9DE951-1544-4A41-BA87-E6BC494B9B9C
   instructions: Choose the best answer.
-  question: >-
-    When is a site-to-site VPN appropriate?
+  question: "For the AZ-700 Site To Site VPN objective, when is a site-to-site VPN appropriate? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When an on-premises network needs an encrypted tunnel to Azure across the internet.
   elements:
   - id: CHOICE
@@ -2139,7 +1944,9 @@ cards:
   - single-choice
 - uid: BEA2CA5D-992E-40C8-8880-339DFF810434
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Site To Site VPN objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2173,15 +1980,8 @@ cards:
   - multiple-choice
 - uid: 082BCB1B-D281-4213-A755-7514784816A3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Point To Site VPN review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is a network security group used for?\" {{M1}}\n- Select the best explanation for this prompt: \"When is point-to-site VPN most appropriate?\" {{M2}}\n- Select the best explanation for this prompt: \"What does a WAF defend against?\" {{M3}}"
 
-
-    - What is a network security group used for? {{M1}}
-
-    - When is point-to-site VPN most appropriate? {{M2}}
-
-    - What does a WAF defend against? {{M3}}
   answer: >-
     - What is a network security group used for? Answer: Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses.
 
@@ -2234,14 +2034,8 @@ cards:
   - matching
 - uid: 099A7E49-A098-4DAF-A491-3C72FA2A0E9C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is point-to-site VPN most appropriate?
+  question: "In an AZ-700 review, assess this response to \"When is point-to-site VPN most appropriate\": \"When an on-premises network needs an encrypted tunnel to Azure across the internet\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** When an on-premises network needs an encrypted tunnel to Azure across the internet.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: When individual remote devices need secure access to an Azure network.'
   elements:
   - id: SOLUTION
@@ -2260,11 +2054,8 @@ cards:
   - solution-evaluation
 - uid: 05FE23E5-CCF8-43AB-A136-CBB15D78F71D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is point-to-site VPN most appropriate?
+  question: "For the AZ-700 Point To Site VPN objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: When individual remote devices need secure access to an Azure network.
   elements:
   - id: CHOICE
@@ -2286,7 +2077,9 @@ cards:
   - drop-down
 - uid: 081CBCAA-D786-4C90-9868-D2C718B7B3FA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is point-to-site VPN most appropriate?
+  question: "For the AZ-700 Point To Site VPN objective, answer this question in your own words: When is point-to-site VPN most appropriate?"
+
+
   answer: When individual remote devices need secure access to an Azure network.
   elements: []
   tags:
@@ -2295,7 +2088,9 @@ cards:
   - open-question
 - uid: 97D4FD9E-FA4E-44EB-9708-24C65CB1EAC8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Expressroute objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2329,15 +2124,8 @@ cards:
   - multiple-choice
 - uid: 7A7ADD82-638F-426D-B9EC-FFC9A148D1E0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Expressroute review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What threat is Azure DDoS Protection designed to mitigate?\", is this proposed response correct? \"When an on-premises network needs an encrypted tunnel to Azure across the internet\" {{S1}}\n- For the prompt \"What is the distinguishing feature of Azure ExpressRoute?\", is this proposed response correct? \"Private connectivity to Microsoft cloud services through a connectivity provider\" {{S2}}\n- For the prompt \"When is Azure Front Door an appropriate service?\", is this proposed response correct? \"For global HTTP or HTTPS acceleration, routing, and edge security\" {{S3}}"
 
-
-    - What threat is Azure DDoS Protection designed to mitigate? Answer: When an on-premises network needs an encrypted tunnel to Azure across the internet. {{S1}}
-
-    - What is the distinguishing feature of Azure ExpressRoute? Answer: Private connectivity to Microsoft cloud services through a connectivity provider. {{S2}}
-
-    - When is Azure Front Door an appropriate service? Answer: For global HTTP or HTTPS acceleration, routing, and edge security. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2383,15 +2171,8 @@ cards:
   - yes-no
 - uid: DC97B53D-E833-48C7-BD5D-C35A125C353B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Expressroute review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why use application security groups?\" {{M1}}\n- Select the best explanation for this prompt: \"What is the distinguishing feature of Azure ExpressRoute?\" {{M2}}\n- Select the best explanation for this prompt: \"Why adopt a hub-and-spoke network topology?\" {{M3}}"
 
-
-    - Why use application security groups? {{M1}}
-
-    - What is the distinguishing feature of Azure ExpressRoute? {{M2}}
-
-    - Why adopt a hub-and-spoke network topology? {{M3}}
   answer: >-
     - Why use application security groups? Answer: To group VM network interfaces logically for NSG rules without maintaining explicit IP lists.
 
@@ -2444,14 +2225,8 @@ cards:
   - matching
 - uid: 8BCE0BF5-4E5A-4A91-9F21-E55FFEBD1486
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the distinguishing feature of Azure ExpressRoute?
+  question: "In an AZ-700 review, assess this response to \"What is the distinguishing feature of Azure ExpressRoute\": \"Private connectivity to Microsoft cloud services through a connectivity provider\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Private connectivity to Microsoft cloud services through a connectivity provider.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Private connectivity to Microsoft cloud services through a connectivity provider.
   elements:
   - id: SOLUTION
@@ -2470,7 +2245,9 @@ cards:
   - solution-evaluation
 - uid: 20D5EC74-07BA-466C-881A-A19F639E54BC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why design redundant ExpressRoute connectivity?
+  question: "For the AZ-700 Expressroute Resilience objective, explain the purpose of design redundant ExpressRoute connectivity."
+
+
   answer: To reduce single points of failure in hybrid network access.
   elements: []
   tags:
@@ -2479,11 +2256,8 @@ cards:
   - open-question
 - uid: E2BE7AD2-A072-448C-8450-AF7E60E2999C
   instructions: Choose the best answer.
-  question: >-
-    Why design redundant ExpressRoute connectivity?
+  question: "For the AZ-700 Expressroute Resilience objective, what purpose is served by designing redundant ExpressRoute connectivity? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To reduce single points of failure in hybrid network access.
   elements:
   - id: CHOICE
@@ -2506,7 +2280,9 @@ cards:
   - single-choice
 - uid: 79EA4E9D-9BF5-4C5D-8424-94109F28B5B1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Expressroute Resilience objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2540,15 +2316,8 @@ cards:
   - multiple-choice
 - uid: 27A8AD5F-4FCE-41BA-B5C8-1CC189AAC28B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Expressroute Resilience review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"How are conflicting NSG rules evaluated?\", is this proposed response correct? \"By numerical priority, with lower priority numbers evaluated first\" {{S1}}\n- For the prompt \"What does Azure NAT Gateway provide?\", is this proposed response correct? \"The next hop selected for traffic matching a specified destination prefix\" {{S2}}\n- For the prompt \"Why design redundant ExpressRoute connectivity?\", is this proposed response correct? \"To reduce single points of failure in hybrid network access\" {{S3}}"
 
-
-    - How are conflicting NSG rules evaluated? Answer: By numerical priority, with lower priority numbers evaluated first. {{S1}}
-
-    - What does Azure NAT Gateway provide? Answer: The next hop selected for traffic matching a specified destination prefix. {{S2}}
-
-    - Why design redundant ExpressRoute connectivity? Answer: To reduce single points of failure in hybrid network access. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2594,14 +2363,8 @@ cards:
   - yes-no
 - uid: C4A948F9-5405-4618-84E1-F86B6A0493DA
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Azure Virtual WAN intended to simplify?
+  question: "In an AZ-700 review, assess this response to \"What is Azure Virtual WAN intended to simplify\": \"Private connectivity between Azure virtual networks over Microsoft's backbone\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Private connectivity between Azure virtual networks over Microsoft's backbone.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Large-scale hub connectivity, routing, and branch or remote-user network integration.'
   elements:
   - id: SOLUTION
@@ -2620,11 +2383,8 @@ cards:
   - solution-evaluation
 - uid: 7AEF8C8F-BCE7-41EB-8DE0-563ABDEABA8F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is Azure Virtual WAN intended to simplify?
+  question: "For the AZ-700 Virtual Wan objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Large-scale hub connectivity, routing, and branch or remote-user network integration.
   elements:
   - id: CHOICE
@@ -2646,7 +2406,9 @@ cards:
   - drop-down
 - uid: 65F27C05-C000-483C-B93E-A72373C94917
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is Azure Virtual WAN intended to simplify?
+  question: "For the AZ-700 Virtual Wan objective, give a concise definition of Azure Virtual WAN intended to simplify."
+
+
   answer: Large-scale hub connectivity, routing, and branch or remote-user network integration.
   elements: []
   tags:
@@ -2655,11 +2417,8 @@ cards:
   - open-question
 - uid: 033DD0BF-EC83-4D75-9B73-4CF362F884FA
   instructions: Choose the best answer.
-  question: >-
-    What is Azure Virtual WAN intended to simplify?
+  question: "For the AZ-700 Virtual Wan objective, which description correctly defines Azure Virtual WAN intended to simplify? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Large-scale hub connectivity, routing, and branch or remote-user network integration.
   elements:
   - id: CHOICE
@@ -2682,15 +2441,8 @@ cards:
   - single-choice
 - uid: 3655256C-C6D2-4A67-8D18-02C9043306F7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Hub Spoke review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why adopt a hub-and-spoke network topology?\", is this proposed response correct? \"Private service connectivity that avoids exposing supported services through public endpoints\" {{S1}}\n- For the prompt \"What does gateway transit in VNet peering allow?\", is this proposed response correct? \"A peered network can use a gateway in another network when supported and configured\" {{S2}}\n- For the prompt \"What is an Azure Private Endpoint?\", is this proposed response correct? \"A private IP interface in a VNet that connects privately to a supported Azure service\" {{S3}}"
 
-
-    - Why adopt a hub-and-spoke network topology? Answer: Private service connectivity that avoids exposing supported services through public endpoints. {{S1}}
-
-    - What does gateway transit in VNet peering allow? Answer: A peered network can use a gateway in another network when supported and configured. {{S2}}
-
-    - What is an Azure Private Endpoint? Answer: A private IP interface in a VNet that connects privately to a supported Azure service. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2736,15 +2488,8 @@ cards:
   - yes-no
 - uid: 634C934F-821B-4AC9-B196-9BAC2C31A546
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Hub Spoke review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When is a site-to-site VPN appropriate?\" {{M1}}\n- Select the best explanation for this prompt: \"Why adopt a hub-and-spoke network topology?\" {{M2}}\n- Select the best explanation for this prompt: \"What does gateway transit in VNet peering allow?\" {{M3}}"
 
-
-    - When is a site-to-site VPN appropriate? {{M1}}
-
-    - Why adopt a hub-and-spoke network topology? {{M2}}
-
-    - What does gateway transit in VNet peering allow? {{M3}}
   answer: >-
     - When is a site-to-site VPN appropriate? Answer: When an on-premises network needs an encrypted tunnel to Azure across the internet.
 
@@ -2797,14 +2542,8 @@ cards:
   - matching
 - uid: C159E8B2-F113-4F11-8A1F-E966AD3D355D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why adopt a hub-and-spoke network topology?
+  question: "In an AZ-700 review, assess this response to \"Why adopt a hub-and-spoke network topology\": \"The combined NSG rules applied to a VM network interface\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** The combined NSG rules applied to a VM network interface.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To centralize shared connectivity and security services while separating application networks.'
   elements:
   - id: SOLUTION
@@ -2823,11 +2562,8 @@ cards:
   - solution-evaluation
 - uid: FAF86516-AC38-420C-A76F-DC9D2AC20B1C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why adopt a hub-and-spoke network topology?
+  question: "For the AZ-700 Hub Spoke objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To centralize shared connectivity and security services while separating application networks.
   elements:
   - id: CHOICE
@@ -2849,11 +2585,8 @@ cards:
   - drop-down
 - uid: 5D1C8392-21E4-4B4C-97D8-1A01E537F0C8
   instructions: Choose the best answer.
-  question: >-
-    What is an Azure Private Endpoint?
+  question: "For the AZ-700 Private Endpoint objective, which description correctly defines an Azure Private Endpoint? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: A private IP interface in a VNet that connects privately to a supported Azure service.
   elements:
   - id: CHOICE
@@ -2876,7 +2609,9 @@ cards:
   - single-choice
 - uid: 6B7066A9-4569-4B73-84DB-49FD19789783
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Private Endpoint objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -2910,15 +2645,8 @@ cards:
   - multiple-choice
 - uid: 5DDB6298-0BDF-47DB-8EFB-8F27656DB3BF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Private Endpoint review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why divide a virtual network into subnets?\", is this proposed response correct? \"To organize address ranges and apply network controls to groups of resources\" {{S1}}\n- For the prompt \"What is an Azure Private Endpoint?\", is this proposed response correct? \"A private IP interface in a VNet that connects privately to a supported Azure service\" {{S2}}\n- For the prompt \"Which OSI layer does Azure Load Balancer operate at primarily?\", is this proposed response correct? \"Scalable, predictable outbound internet connectivity for subnets\" {{S3}}"
 
-
-    - Why divide a virtual network into subnets? Answer: To organize address ranges and apply network controls to groups of resources. {{S1}}
-
-    - What is an Azure Private Endpoint? Answer: A private IP interface in a VNet that connects privately to a supported Azure service. {{S2}}
-
-    - Which OSI layer does Azure Load Balancer operate at primarily? Answer: Scalable, predictable outbound internet connectivity for subnets. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2964,15 +2692,8 @@ cards:
   - yes-no
 - uid: 19BDC5BE-FFA5-45F8-BCFC-D027CF62C472
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Private Endpoint review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Azure VPN Gateway connect?\" {{M1}}\n- Select the best explanation for this prompt: \"Why use application security groups?\" {{M2}}\n- Select the best explanation for this prompt: \"What is an Azure Private Endpoint?\" {{M3}}"
 
-
-    - What does Azure VPN Gateway connect? {{M1}}
-
-    - Why use application security groups? {{M2}}
-
-    - What is an Azure Private Endpoint? {{M3}}
   answer: >-
     - What does Azure VPN Gateway connect? Answer: Azure virtual networks with on-premises networks or clients using encrypted VPN tunnels.
 
@@ -3025,11 +2746,8 @@ cards:
   - matching
 - uid: 5451F474-9F61-408E-AEFE-67FB7A5054AA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why is private DNS important with Private Endpoints?
+  question: "For the AZ-700 Private DNS objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Clients must resolve the service name to its private endpoint address.
   elements:
   - id: CHOICE
@@ -3051,7 +2769,10 @@ cards:
   - drop-down
 - uid: 3ACB2706-BBEB-448A-B6D7-E1E64FE2AB1C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is private DNS important with Private Endpoints?
+  question: "For the AZ-700 Private DNS objective, explain why private DNS matters with Private Endpoints."
+
+
+
   answer: Clients must resolve the service name to its private endpoint address.
   elements: []
   tags:
@@ -3060,11 +2781,8 @@ cards:
   - open-question
 - uid: B3F301F1-5275-4D9F-820C-4D0A0C76CF38
   instructions: Choose the best answer.
-  question: >-
-    Why is private DNS important with Private Endpoints?
+  question: "For the AZ-700 Private DNS objective, what purpose is served by ising private DNS important with Private Endpoints? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Clients must resolve the service name to its private endpoint address.
   elements:
   - id: CHOICE
@@ -3087,7 +2805,9 @@ cards:
   - single-choice
 - uid: CADCD0C3-62BF-4701-A514-162D198EEECB
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Private DNS objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3121,15 +2841,8 @@ cards:
   - multiple-choice
 - uid: 57722113-B0ED-42F8-AB46-CA03AA6E0CB9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Service Endpoint review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why design redundant ExpressRoute connectivity?\" {{M1}}\n- Select the best explanation for this prompt: \"Why enable network flow logging?\" {{M2}}\n- Select the best explanation for this prompt: \"How does a service endpoint differ from a private endpoint?\" {{M3}}"
 
-
-    - Why design redundant ExpressRoute connectivity? {{M1}}
-
-    - Why enable network flow logging? {{M2}}
-
-    - How does a service endpoint differ from a private endpoint? {{M3}}
   answer: >-
     - Why design redundant ExpressRoute connectivity? Answer: To reduce single points of failure in hybrid network access.
 
@@ -3182,14 +2895,8 @@ cards:
   - matching
 - uid: 15853C8A-1DA5-412A-89D6-A0B7BB2BC8CF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does a service endpoint differ from a private endpoint?
+  question: "In an AZ-700 review, assess this response to \"How does a service endpoint differ from a private endpoint\": \"A peered network can use a gateway in another network when supported and configured\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A peered network can use a gateway in another network when supported and configured.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: A service endpoint extends VNet identity to a service endpoint, whereas a private endpoint gives the service a private IP in the VNet.'
   elements:
   - id: SOLUTION
@@ -3208,11 +2915,8 @@ cards:
   - solution-evaluation
 - uid: 662FFB2F-4879-496A-8E93-E497DE882FC3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does a service endpoint differ from a private endpoint?
+  question: "For the AZ-700 Service Endpoint objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: A service endpoint extends VNet identity to a service endpoint, whereas a private endpoint gives the service a private IP in the VNet.
   elements:
   - id: CHOICE
@@ -3234,7 +2938,9 @@ cards:
   - drop-down
 - uid: B837624B-C75C-4F3A-B7EC-EB0BC156E948
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does a service endpoint differ from a private endpoint?
+  question: "For the AZ-700 Service Endpoint objective, answer this question in your own words: How does a service endpoint differ from a private endpoint?"
+
+
   answer: A service endpoint extends VNet identity to a service endpoint, whereas a private endpoint gives the service a private IP in the VNet.
   elements: []
   tags:
@@ -3243,7 +2949,9 @@ cards:
   - open-question
 - uid: B352FB30-DC81-413C-97D2-24AFD79989A6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Private Link objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3277,15 +2985,8 @@ cards:
   - multiple-choice
 - uid: 8563582E-5FFB-4F08-822D-FBDD15EB2ED4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Private Link review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the main benefit of Azure Private Link?\", is this proposed response correct? \"Private service connectivity that avoids exposing supported services through public endpoints\" {{S1}}\n- For the prompt \"Why use Azure Bastion for VM administration?\", is this proposed response correct? \"It provides browser-based RDP or SSH without public IP addresses on target VMs\" {{S2}}\n- For the prompt \"Why divide a virtual network into subnets?\", is this proposed response correct? \"Layer 4, distributing TCP and UDP flows\" {{S3}}"
 
-
-    - What is the main benefit of Azure Private Link? Answer: Private service connectivity that avoids exposing supported services through public endpoints. {{S1}}
-
-    - Why use Azure Bastion for VM administration? Answer: It provides browser-based RDP or SSH without public IP addresses on target VMs. {{S2}}
-
-    - Why divide a virtual network into subnets? Answer: Layer 4, distributing TCP and UDP flows. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3331,15 +3032,8 @@ cards:
   - yes-no
 - uid: 9892BE67-1575-4074-B2C8-AF9B1CDC25DB
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Private Link review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why adopt a hub-and-spoke network topology?\" {{M1}}\n- Select the best explanation for this prompt: \"Why design redundant ExpressRoute connectivity?\" {{M2}}\n- Select the best explanation for this prompt: \"What is the main benefit of Azure Private Link?\" {{M3}}"
 
-
-    - Why adopt a hub-and-spoke network topology? {{M1}}
-
-    - Why design redundant ExpressRoute connectivity? {{M2}}
-
-    - What is the main benefit of Azure Private Link? {{M3}}
   answer: >-
     - Why adopt a hub-and-spoke network topology? Answer: To centralize shared connectivity and security services while separating application networks.
 
@@ -3392,14 +3086,8 @@ cards:
   - matching
 - uid: 97AE75F7-EB7D-4989-A31A-9F28D1682DB0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the main benefit of Azure Private Link?
+  question: "In an AZ-700 review, assess this response to \"What is the main benefit of Azure Private Link\": \"Use private endpoints and restrict or disable public network access where supported\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Use private endpoints and restrict or disable public network access where supported.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Private service connectivity that avoids exposing supported services through public endpoints.'
   elements:
   - id: SOLUTION
@@ -3418,7 +3106,9 @@ cards:
   - solution-evaluation
 - uid: 3776887A-59F8-4EB1-97F9-5212067CA3EA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does Azure DNS Private Resolver support?
+  question: "For the AZ-700 DNS Private Resolver objective, answer this question in your own words: What does Azure DNS Private Resolver support?"
+
+
   answer: Inbound and outbound DNS resolution flows between Azure virtual networks and other networks.
   elements: []
   tags:
@@ -3427,11 +3117,8 @@ cards:
   - open-question
 - uid: D4699D16-39E2-455A-A20C-5EACAE8E262B
   instructions: Choose the best answer.
-  question: >-
-    What does Azure DNS Private Resolver support?
+  question: "For the AZ-700 DNS Private Resolver objective, what does Azure DNS Private Resolver support? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Inbound and outbound DNS resolution flows between Azure virtual networks and other networks.
   elements:
   - id: CHOICE
@@ -3454,7 +3141,9 @@ cards:
   - single-choice
 - uid: 907CE2AE-3B9B-46C9-933B-4ED0AD9B15C0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 DNS Private Resolver objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3488,15 +3177,8 @@ cards:
   - multiple-choice
 - uid: B9FE5D88-0198-49AE-8B96-5B49ECFEAFC8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 DNS Private Resolver review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does Azure DNS Private Resolver support?\", is this proposed response correct? \"A peered network can use a gateway in another network when supported and configured\" {{S1}}\n- For the prompt \"When is Azure Front Door an appropriate service?\", is this proposed response correct? \"A peered network can use a gateway in another network when supported and configured\" {{S2}}\n- For the prompt \"Why inspect effective routes on a network interface?\", is this proposed response correct? \"To see the actual routing decisions after system and custom routes are combined\" {{S3}}"
 
-
-    - What does Azure DNS Private Resolver support? Answer: A peered network can use a gateway in another network when supported and configured. {{S1}}
-
-    - When is Azure Front Door an appropriate service? Answer: A peered network can use a gateway in another network when supported and configured. {{S2}}
-
-    - Why inspect effective routes on a network interface? Answer: To see the actual routing decisions after system and custom routes are combined. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3542,14 +3224,8 @@ cards:
   - yes-no
 - uid: CAE3724F-096F-42D7-BDFA-267B2956AE64
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why use Azure Bastion for VM administration?
+  question: "In an AZ-700 review, assess this response to \"Why use Azure Bastion for VM administration\": \"Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Allowing or denying network traffic based on rules for direction, ports, protocols, and addresses.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: It provides browser-based RDP or SSH without public IP addresses on target VMs.'
   elements:
   - id: SOLUTION
@@ -3568,11 +3244,8 @@ cards:
   - solution-evaluation
 - uid: 36C42C60-9F37-4A33-8ECF-7AFB380CBEF6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why use Azure Bastion for VM administration?
+  question: "For the AZ-700 Azure Bastion objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: It provides browser-based RDP or SSH without public IP addresses on target VMs.
   elements:
   - id: CHOICE
@@ -3594,7 +3267,9 @@ cards:
   - drop-down
 - uid: 44DB811D-5746-4FA7-9D2C-9600B819A375
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why use Azure Bastion for VM administration?
+  question: "For the AZ-700 Azure Bastion objective, explain why Azure Bastion for VM administration is used."
+
+
   answer: It provides browser-based RDP or SSH without public IP addresses on target VMs.
   elements: []
   tags:
@@ -3603,11 +3278,8 @@ cards:
   - open-question
 - uid: 8F745772-4C28-4313-A852-6BDE055E16C6
   instructions: Choose the best answer.
-  question: >-
-    Why use Azure Bastion for VM administration?
+  question: "For the AZ-700 Azure Bastion objective, what is the rationale for Azureing Bastion for VM administration? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: It provides browser-based RDP or SSH without public IP addresses on target VMs.
   elements:
   - id: CHOICE
@@ -3630,15 +3302,8 @@ cards:
   - single-choice
 - uid: B02805C2-A0BF-4525-9868-5A02F423ACBF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Load Balancer review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Which OSI layer does Azure Load Balancer operate at primarily?\", is this proposed response correct? \"Layer 4, distributing TCP and UDP flows\" {{S1}}\n- For the prompt \"Why distribute network services across availability zones?\", is this proposed response correct? \"To improve tolerance of a single zone outage where the service supports it\" {{S2}}\n- For the prompt \"What should be checked first when a private endpoint resolves to a public IP?\", is this proposed response correct? \"Azure virtual networks with on-premises networks or clients using encrypted VPN tunnels\" {{S3}}"
 
-
-    - Which OSI layer does Azure Load Balancer operate at primarily? Answer: Layer 4, distributing TCP and UDP flows. {{S1}}
-
-    - Why distribute network services across availability zones? Answer: To improve tolerance of a single zone outage where the service supports it. {{S2}}
-
-    - What should be checked first when a private endpoint resolves to a public IP? Answer: Azure virtual networks with on-premises networks or clients using encrypted VPN tunnels. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3684,15 +3349,8 @@ cards:
   - yes-no
 - uid: A95255A1-31F7-489E-9AE6-4C873C43AE34
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Load Balancer review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Which OSI layer does Azure Load Balancer operate at primarily?\" {{M1}}\n- Select the best explanation for this prompt: \"What does a CIDR prefix such as /24 represent?\" {{M2}}\n- Select the best explanation for this prompt: \"Why distribute network services across availability zones?\" {{M3}}"
 
-
-    - Which OSI layer does Azure Load Balancer operate at primarily? {{M1}}
-
-    - What does a CIDR prefix such as /24 represent? {{M2}}
-
-    - Why distribute network services across availability zones? {{M3}}
   answer: >-
     - Which OSI layer does Azure Load Balancer operate at primarily? Answer: Layer 4, distributing TCP and UDP flows.
 
@@ -3745,14 +3403,8 @@ cards:
   - matching
 - uid: 076BD3A7-8FC8-47E8-9678-6FF341B7A718
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Which OSI layer does Azure Load Balancer operate at primarily?
+  question: "In an AZ-700 review, assess this response to \"Which OSI layer does Azure Load Balancer operate at primarily\": \"Layer 4, distributing TCP and UDP flows\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Layer 4, distributing TCP and UDP flows.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Layer 4, distributing TCP and UDP flows.
   elements:
   - id: SOLUTION
@@ -3771,11 +3423,8 @@ cards:
   - solution-evaluation
 - uid: 097BCBC0-D446-45DD-BA5C-3F827114BDC4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which OSI layer does Azure Load Balancer operate at primarily?
+  question: "For the AZ-700 Load Balancer objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Layer 4, distributing TCP and UDP flows.
   elements:
   - id: CHOICE
@@ -3797,11 +3446,8 @@ cards:
   - drop-down
 - uid: E37DB192-86BA-4E94-A046-3F524E7323B2
   instructions: Choose the best answer.
-  question: >-
-    What type of traffic does Azure Application Gateway manage?
+  question: "For the AZ-700 Application Gateway objective, what type of traffic does Azure Application Gateway manage? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Layer 7 HTTP and HTTPS application traffic.
   elements:
   - id: CHOICE
@@ -3824,7 +3470,9 @@ cards:
   - single-choice
 - uid: 4B27AAA5-07BE-454D-A6B7-56CF34E8FED9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Application Gateway objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -3858,15 +3506,8 @@ cards:
   - multiple-choice
 - uid: F8246764-43FF-42CC-9DC3-B7D46A7129B5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Application Gateway review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why collect a network packet capture?\", is this proposed response correct? \"When a resource must be directly reachable from the public internet or expose a public endpoint\" {{S1}}\n- For the prompt \"What is the distinguishing feature of Azure ExpressRoute?\", is this proposed response correct? \"Private connectivity to Microsoft cloud services through a connectivity provider\" {{S2}}\n- For the prompt \"What type of traffic does Azure Application Gateway manage?\", is this proposed response correct? \"When a resource must be directly reachable from the public internet or expose a public endpoint\" {{S3}}"
 
-
-    - Why collect a network packet capture? Answer: When a resource must be directly reachable from the public internet or expose a public endpoint. {{S1}}
-
-    - What is the distinguishing feature of Azure ExpressRoute? Answer: Private connectivity to Microsoft cloud services through a connectivity provider. {{S2}}
-
-    - What type of traffic does Azure Application Gateway manage? Answer: When a resource must be directly reachable from the public internet or expose a public endpoint. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3912,15 +3553,8 @@ cards:
   - yes-no
 - uid: 1858F9C7-CB57-4DE9-915A-A4A33942DD58
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Application Gateway review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What type of traffic does Azure Application Gateway manage?\" {{M1}}\n- Select the best explanation for this prompt: \"How are conflicting NSG rules evaluated?\" {{M2}}\n- Select the best explanation for this prompt: \"What is the distinguishing feature of Azure ExpressRoute?\" {{M3}}"
 
-
-    - What type of traffic does Azure Application Gateway manage? {{M1}}
-
-    - How are conflicting NSG rules evaluated? {{M2}}
-
-    - What is the distinguishing feature of Azure ExpressRoute? {{M3}}
   answer: >-
     - What type of traffic does Azure Application Gateway manage? Answer: Layer 7 HTTP and HTTPS application traffic.
 
@@ -3973,11 +3607,8 @@ cards:
   - matching
 - uid: 794D8CCB-1F0E-4787-9006-945EAF51691C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does a WAF defend against?
+  question: "For the AZ-700 Web Application Firewall objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Common web application attacks such as certain injection patterns.
   elements:
   - id: CHOICE
@@ -3999,7 +3630,9 @@ cards:
   - drop-down
 - uid: 7BB2B3EA-6696-48C3-BA56-2EE64C002FA4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does a WAF defend against?
+  question: "For the AZ-700 Web Application Firewall objective, answer this question in your own words: What does a WAF defend against?"
+
+
   answer: Common web application attacks such as certain injection patterns.
   elements: []
   tags:
@@ -4008,11 +3641,8 @@ cards:
   - open-question
 - uid: C17AEF10-BC52-438E-80EF-9C7F253324BA
   instructions: Choose the best answer.
-  question: >-
-    What does a WAF defend against?
+  question: "For the AZ-700 Web Application Firewall objective, what does a WAF defend against? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Common web application attacks such as certain injection patterns.
   elements:
   - id: CHOICE
@@ -4035,7 +3665,9 @@ cards:
   - single-choice
 - uid: 1F45594F-23DE-4801-B2C8-088B3E82D32D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Web Application Firewall objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4069,15 +3701,8 @@ cards:
   - multiple-choice
 - uid: 2A292DCF-C1C3-4F80-9395-6B3D1B85D409
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Front Door review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When is Azure Front Door an appropriate service?\" {{M1}}\n- Select the best explanation for this prompt: \"What is the distinguishing feature of Azure ExpressRoute?\" {{M2}}\n- Select the best explanation for this prompt: \"Why use Azure Bastion for VM administration?\" {{M3}}"
 
-
-    - When is Azure Front Door an appropriate service? {{M1}}
-
-    - What is the distinguishing feature of Azure ExpressRoute? {{M2}}
-
-    - Why use Azure Bastion for VM administration? {{M3}}
   answer: >-
     - When is Azure Front Door an appropriate service? Answer: For global HTTP or HTTPS acceleration, routing, and edge security.
 
@@ -4130,14 +3755,8 @@ cards:
   - matching
 - uid: B8DC6E76-5882-43E4-85A1-EF1D8CF7E4C0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is Azure Front Door an appropriate service?
+  question: "In an AZ-700 review, assess this response to \"When is Azure Front Door an appropriate service\": \"For global HTTP or HTTPS acceleration, routing, and edge security\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** For global HTTP or HTTPS acceleration, routing, and edge security.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. For global HTTP or HTTPS acceleration, routing, and edge security.
   elements:
   - id: SOLUTION
@@ -4156,11 +3775,8 @@ cards:
   - solution-evaluation
 - uid: 6AF5D67D-8F77-4C04-A507-C54E6C874D15
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is Azure Front Door an appropriate service?
+  question: "For the AZ-700 Front Door objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: For global HTTP or HTTPS acceleration, routing, and edge security.
   elements:
   - id: CHOICE
@@ -4182,7 +3798,9 @@ cards:
   - drop-down
 - uid: A61A388E-F0B6-4069-AFF9-74D9D51B06E1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is Azure Front Door an appropriate service?
+  question: "For the AZ-700 Front Door objective, answer this question in your own words: When is Azure Front Door an appropriate service?"
+
+
   answer: For global HTTP or HTTPS acceleration, routing, and edge security.
   elements: []
   tags:
@@ -4191,7 +3809,9 @@ cards:
   - open-question
 - uid: A0F411CE-F71B-4E19-A237-8DF3311A84C3
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Traffic Manager objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4225,15 +3845,8 @@ cards:
   - multiple-choice
 - uid: 572516BE-A22E-48F0-943A-D8C1242D9BC4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Traffic Manager review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"When is point-to-site VPN most appropriate?\", is this proposed response correct? \"When individual remote devices need secure access to an Azure network\" {{S1}}\n- For the prompt \"Why adopt a hub-and-spoke network topology?\", is this proposed response correct? \"To understand traffic patterns and support security investigations\" {{S2}}\n- For the prompt \"How does Azure Traffic Manager direct clients?\", is this proposed response correct? \"To understand traffic patterns and support security investigations\" {{S3}}"
 
-
-    - When is point-to-site VPN most appropriate? Answer: When individual remote devices need secure access to an Azure network. {{S1}}
-
-    - Why adopt a hub-and-spoke network topology? Answer: To understand traffic patterns and support security investigations. {{S2}}
-
-    - How does Azure Traffic Manager direct clients? Answer: To understand traffic patterns and support security investigations. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4279,15 +3892,8 @@ cards:
   - yes-no
 - uid: B0B7945B-3F80-4C33-9AAF-76F5F0CC4C7D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Traffic Manager review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does a WAF defend against?\" {{M1}}\n- Select the best explanation for this prompt: \"What does a user-defined route control?\" {{M2}}\n- Select the best explanation for this prompt: \"How does Azure Traffic Manager direct clients?\" {{M3}}"
 
-
-    - What does a WAF defend against? {{M1}}
-
-    - What does a user-defined route control? {{M2}}
-
-    - How does Azure Traffic Manager direct clients? {{M3}}
   answer: >-
     - What does a WAF defend against? Answer: Common web application attacks such as certain injection patterns.
 
@@ -4340,14 +3946,8 @@ cards:
   - matching
 - uid: BB7AFF7B-CEFE-47C9-8004-8AF43B2D8859
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does Azure Traffic Manager direct clients?
+  question: "In an AZ-700 review, assess this response to \"How does Azure Traffic Manager direct clients\": \"Through DNS-based routing policies across endpoints\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Through DNS-based routing policies across endpoints.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. Through DNS-based routing policies across endpoints.
   elements:
   - id: SOLUTION
@@ -4366,7 +3966,9 @@ cards:
   - solution-evaluation
 - uid: EB2C1A06-C3F7-41C2-9211-C554FA8B2291
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When would an internal Azure Load Balancer be chosen?
+  question: "For the AZ-700 Internal Load Balancer objective, answer this question in your own words: When would an internal Azure Load Balancer be chosen?"
+
+
   answer: When balancing traffic only within private networks.
   elements: []
   tags:
@@ -4375,11 +3977,8 @@ cards:
   - open-question
 - uid: 4F9CD3D3-B96F-4821-BD06-0200F027B8E0
   instructions: Choose the best answer.
-  question: >-
-    When would an internal Azure Load Balancer be chosen?
+  question: "For the AZ-700 Internal Load Balancer objective, when would an internal Azure Load Balancer be chosen? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When balancing traffic only within private networks.
   elements:
   - id: CHOICE
@@ -4402,7 +4001,9 @@ cards:
   - single-choice
 - uid: 97A880E5-2888-4F37-BCCE-07546237AEAA
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Internal Load Balancer objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4436,15 +4037,8 @@ cards:
   - multiple-choice
 - uid: 10C3597D-45D5-41BE-B79F-8920F0700256
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Internal Load Balancer review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"When would an internal Azure Load Balancer be chosen?\", is this proposed response correct? \"Large-scale hub connectivity, routing, and branch or remote-user network integration\" {{S1}}\n- For the prompt \"When is IP flow verify useful?\", is this proposed response correct? \"When investigating whether NSG rules allow or deny a particular packet flow\" {{S2}}\n- For the prompt \"Why inspect effective routes on a network interface?\", is this proposed response correct? \"To see the actual routing decisions after system and custom routes are combined\" {{S3}}"
 
-
-    - When would an internal Azure Load Balancer be chosen? Answer: Large-scale hub connectivity, routing, and branch or remote-user network integration. {{S1}}
-
-    - When is IP flow verify useful? Answer: When investigating whether NSG rules allow or deny a particular packet flow. {{S2}}
-
-    - Why inspect effective routes on a network interface? Answer: To see the actual routing decisions after system and custom routes are combined. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4490,14 +4084,8 @@ cards:
   - yes-no
 - uid: C0630892-0E88-4AA6-9DF1-2195BA05C2E5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why configure health probes on a load balancer?
+  question: "In an AZ-700 review, assess this response to \"Why configure health probes on a load balancer\": \"Through DNS-based routing policies across endpoints\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** Through DNS-based routing policies across endpoints.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To avoid directing new traffic to unhealthy backend instances.'
   elements:
   - id: SOLUTION
@@ -4516,11 +4104,8 @@ cards:
   - solution-evaluation
 - uid: 8377A6BA-1286-44DB-95D7-CD8AA15FA559
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why configure health probes on a load balancer?
+  question: "For the AZ-700 Health Probes objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To avoid directing new traffic to unhealthy backend instances.
   elements:
   - id: CHOICE
@@ -4542,7 +4127,9 @@ cards:
   - drop-down
 - uid: A4C4900F-B964-434D-AB80-3D27F94BC078
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why configure health probes on a load balancer?
+  question: "For the AZ-700 Health Probes objective, explain the purpose of configure health probes on a load balancer."
+
+
   answer: To avoid directing new traffic to unhealthy backend instances.
   elements: []
   tags:
@@ -4551,11 +4138,8 @@ cards:
   - open-question
 - uid: 3F152CEC-DB45-4D62-8E89-A01EAE5ECF93
   instructions: Choose the best answer.
-  question: >-
-    Why configure health probes on a load balancer?
+  question: "For the AZ-700 Health Probes objective, what purpose is served by configuring health probes on a load balancer? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To avoid directing new traffic to unhealthy backend instances.
   elements:
   - id: CHOICE
@@ -4578,15 +4162,8 @@ cards:
   - single-choice
 - uid: FA6303DE-602C-430A-B102-091696C0F042
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Gateway Transit review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is a network security group used for?\", is this proposed response correct? \"Large-scale hub connectivity, routing, and branch or remote-user network integration\" {{S1}}\n- For the prompt \"What does gateway transit in VNet peering allow?\", is this proposed response correct? \"A peered network can use a gateway in another network when supported and configured\" {{S2}}\n- For the prompt \"What do effective security rules reveal?\", is this proposed response correct? \"To support both IPv4 and IPv6 clients and network paths where required\" {{S3}}"
 
-
-    - What is a network security group used for? Answer: Large-scale hub connectivity, routing, and branch or remote-user network integration. {{S1}}
-
-    - What does gateway transit in VNet peering allow? Answer: A peered network can use a gateway in another network when supported and configured. {{S2}}
-
-    - What do effective security rules reveal? Answer: To support both IPv4 and IPv6 clients and network paths where required. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4632,15 +4209,8 @@ cards:
   - yes-no
 - uid: 88FC5E48-AB06-4C7D-B5EC-6E3A2B9F9EB6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Gateway Transit review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What is the main benefit of Azure Private Link?\" {{M1}}\n- Select the best explanation for this prompt: \"What is a network security group used for?\" {{M2}}\n- Select the best explanation for this prompt: \"What does gateway transit in VNet peering allow?\" {{M3}}"
 
-
-    - What is the main benefit of Azure Private Link? {{M1}}
-
-    - What is a network security group used for? {{M2}}
-
-    - What does gateway transit in VNet peering allow? {{M3}}
   answer: >-
     - What is the main benefit of Azure Private Link? Answer: Private service connectivity that avoids exposing supported services through public endpoints.
 
@@ -4693,14 +4263,8 @@ cards:
   - matching
 - uid: 96DC8DE1-8D44-43E9-86C5-3F4C7106D5C7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does gateway transit in VNet peering allow?
+  question: "In an AZ-700 review, assess this response to \"What does gateway transit in VNet peering allow\": \"A peered network can use a gateway in another network when supported and configured\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A peered network can use a gateway in another network when supported and configured.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. A peered network can use a gateway in another network when supported and configured.
   elements:
   - id: SOLUTION
@@ -4719,11 +4283,8 @@ cards:
   - solution-evaluation
 - uid: AACDEB1E-714B-456E-AD79-BBED0786965F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does gateway transit in VNet peering allow?
+  question: "For the AZ-700 Gateway Transit objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: A peered network can use a gateway in another network when supported and configured.
   elements:
   - id: CHOICE
@@ -4745,11 +4306,8 @@ cards:
   - drop-down
 - uid: 79224147-968A-435F-A951-975C9E1A0202
   instructions: Choose the best answer.
-  question: >-
-    What does Azure NAT Gateway provide?
+  question: "For the AZ-700 Nat Gateway objective, which user-facing capability does Azure NAT Gateway deliver? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Scalable, predictable outbound internet connectivity for subnets.
   elements:
   - id: CHOICE
@@ -4772,7 +4330,9 @@ cards:
   - single-choice
 - uid: 7A2E4B91-2501-49DE-B854-FFD66E9F597E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Nat Gateway objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -4806,15 +4366,8 @@ cards:
   - multiple-choice
 - uid: 48F450C5-5754-4B40-851C-E4BEB4BB8C1D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Nat Gateway review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why use Azure Bastion for VM administration?\", is this proposed response correct? \"It provides browser-based RDP or SSH without public IP addresses on target VMs\" {{S1}}\n- For the prompt \"What does Azure NAT Gateway provide?\", is this proposed response correct? \"To understand traffic patterns and support security investigations\" {{S2}}\n- For the prompt \"Why avoid overlapping private IP ranges between connected networks?\", is this proposed response correct? \"Overlapping prefixes complicate routing and can prevent reliable connectivity\" {{S3}}"
 
-
-    - Why use Azure Bastion for VM administration? Answer: It provides browser-based RDP or SSH without public IP addresses on target VMs. {{S1}}
-
-    - What does Azure NAT Gateway provide? Answer: To understand traffic patterns and support security investigations. {{S2}}
-
-    - Why avoid overlapping private IP ranges between connected networks? Answer: Overlapping prefixes complicate routing and can prevent reliable connectivity. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4860,15 +4413,8 @@ cards:
   - yes-no
 - uid: 325DB886-1020-41E5-B0F3-BA7A5783C0D2
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Nat Gateway review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What does Azure NAT Gateway provide?\" {{M1}}\n- Select the best explanation for this prompt: \"Why centralize rules in Azure Firewall Policy?\" {{M2}}\n- Select the best explanation for this prompt: \"Why adopt a hub-and-spoke network topology?\" {{M3}}"
 
-
-    - What does Azure NAT Gateway provide? {{M1}}
-
-    - Why centralize rules in Azure Firewall Policy? {{M2}}
-
-    - Why adopt a hub-and-spoke network topology? {{M3}}
   answer: >-
     - What does Azure NAT Gateway provide? Answer: Scalable, predictable outbound internet connectivity for subnets.
 
@@ -4921,11 +4467,8 @@ cards:
   - matching
 - uid: 14E61A5E-D3E2-4077-BAD8-677171BFE08C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is a public IP address required?
+  question: "For the AZ-700 Public IP objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: When a resource must be directly reachable from the public internet or expose a public endpoint.
   elements:
   - id: CHOICE
@@ -4947,7 +4490,9 @@ cards:
   - drop-down
 - uid: CFF6F38D-FA48-4BDF-ABA6-F991C2133121
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is a public IP address required?
+  question: "For the AZ-700 Public IP objective, answer this question in your own words: When is a public IP address required?"
+
+
   answer: When a resource must be directly reachable from the public internet or expose a public endpoint.
   elements: []
   tags:
@@ -4956,11 +4501,8 @@ cards:
   - open-question
 - uid: F4B11C40-C03A-4CB3-A914-E51B6FF21D88
   instructions: Choose the best answer.
-  question: >-
-    When is a public IP address required?
+  question: "For the AZ-700 Public IP objective, when is a public IP address required? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When a resource must be directly reachable from the public internet or expose a public endpoint.
   elements:
   - id: CHOICE
@@ -4983,7 +4525,9 @@ cards:
   - single-choice
 - uid: F78B890E-4548-43E2-8934-6D1A02127410
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Public IP objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5017,15 +4561,8 @@ cards:
   - multiple-choice
 - uid: 4E7E90E0-946A-446B-8268-EB7502E8ED42
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Ipv6 review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why avoid overlapping private IP ranges between connected networks?\" {{M1}}\n- Select the best explanation for this prompt: \"What does Azure DNS Private Resolver support?\" {{M2}}\n- Select the best explanation for this prompt: \"Why plan dual-stack addressing for workloads?\" {{M3}}"
 
-
-    - Why avoid overlapping private IP ranges between connected networks? {{M1}}
-
-    - What does Azure DNS Private Resolver support? {{M2}}
-
-    - Why plan dual-stack addressing for workloads? {{M3}}
   answer: >-
     - Why avoid overlapping private IP ranges between connected networks? Answer: Overlapping prefixes complicate routing and can prevent reliable connectivity.
 
@@ -5078,14 +4615,8 @@ cards:
   - matching
 - uid: D35DC59D-7601-4720-B4D5-F8426769A22B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why plan dual-stack addressing for workloads?
+  question: "In an AZ-700 review, assess this response to \"Why plan dual-stack addressing for workloads\": \"To support both IPv4 and IPv6 clients and network paths where required\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To support both IPv4 and IPv6 clients and network paths where required.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. To support both IPv4 and IPv6 clients and network paths where required.
   elements:
   - id: SOLUTION
@@ -5104,11 +4635,8 @@ cards:
   - solution-evaluation
 - uid: D73E264A-C251-4B88-8F5C-3D28A84F7AEB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why plan dual-stack addressing for workloads?
+  question: "For the AZ-700 Ipv6 objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To support both IPv4 and IPv6 clients and network paths where required.
   elements:
   - id: CHOICE
@@ -5130,7 +4658,9 @@ cards:
   - drop-down
 - uid: D33A117A-358C-49C7-AD87-49BCF3AA5976
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why plan dual-stack addressing for workloads?
+  question: "For the AZ-700 Ipv6 objective, explain the purpose of plan dual-stack addressing for workloads."
+
+
   answer: To support both IPv4 and IPv6 clients and network paths where required.
   elements: []
   tags:
@@ -5139,7 +4669,9 @@ cards:
   - open-question
 - uid: 66E91BAD-E477-46C3-9B58-E397FCCC35A1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Network Watcher objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5173,15 +4705,8 @@ cards:
   - multiple-choice
 - uid: 6434A6C0-2D9F-4056-8525-4906DAC33837
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Network Watcher review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why is private DNS important with Private Endpoints?\", is this proposed response correct? \"Clients must resolve the service name to its private endpoint address\" {{S1}}\n- For the prompt \"What is Azure Network Watcher?\", is this proposed response correct? \"To improve tolerance of a single zone outage where the service supports it\" {{S2}}\n- For the prompt \"When would an internal Azure Load Balancer be chosen?\", is this proposed response correct? \"When balancing traffic only within private networks\" {{S3}}"
 
-
-    - Why is private DNS important with Private Endpoints? Answer: Clients must resolve the service name to its private endpoint address. {{S1}}
-
-    - What is Azure Network Watcher? Answer: To improve tolerance of a single zone outage where the service supports it. {{S2}}
-
-    - When would an internal Azure Load Balancer be chosen? Answer: When balancing traffic only within private networks. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5227,15 +4752,8 @@ cards:
   - yes-no
 - uid: A4D66C7A-CCA4-4FCD-9F01-E9AD856FA3FD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Network Watcher review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why plan dual-stack addressing for workloads?\" {{M1}}\n- Select the best explanation for this prompt: \"Why adopt a hub-and-spoke network topology?\" {{M2}}\n- Select the best explanation for this prompt: \"What is Azure Network Watcher?\" {{M3}}"
 
-
-    - Why plan dual-stack addressing for workloads? {{M1}}
-
-    - Why adopt a hub-and-spoke network topology? {{M2}}
-
-    - What is Azure Network Watcher? {{M3}}
   answer: >-
     - Why plan dual-stack addressing for workloads? Answer: To support both IPv4 and IPv6 clients and network paths where required.
 
@@ -5288,14 +4806,8 @@ cards:
   - matching
 - uid: 68C44EFA-5D6D-4D56-9C45-BBFB69E92B01
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Azure Network Watcher?
+  question: "In an AZ-700 review, assess this response to \"What is Azure Network Watcher\": \"A collection of tools to monitor and troubleshoot Azure networking\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A collection of tools to monitor and troubleshoot Azure networking.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: Yes. A collection of tools to monitor and troubleshoot Azure networking.
   elements:
   - id: SOLUTION
@@ -5314,7 +4826,9 @@ cards:
   - solution-evaluation
 - uid: B0AAE9C4-016F-44AB-85A0-64C93CD2060D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does Connection Monitor test?
+  question: "For the AZ-700 Connection Monitor objective, answer this question in your own words: What does Connection Monitor test?"
+
+
   answer: Network reachability and connection performance between monitored endpoints.
   elements: []
   tags:
@@ -5323,11 +4837,8 @@ cards:
   - open-question
 - uid: BE17E0FF-323B-47C7-84D1-68E58D9FEA70
   instructions: Choose the best answer.
-  question: >-
-    What does Connection Monitor test?
+  question: "For the AZ-700 Connection Monitor objective, what does Connection Monitor test? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Network reachability and connection performance between monitored endpoints.
   elements:
   - id: CHOICE
@@ -5350,7 +4861,9 @@ cards:
   - single-choice
 - uid: 5B17243F-FAD2-481F-9686-4A2AD39B4226
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Connection Monitor objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5384,15 +4897,8 @@ cards:
   - multiple-choice
 - uid: 4DFAED84-0C50-4B68-9B3D-DB796F04598D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Connection Monitor review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"When is a public IP address required?\", is this proposed response correct? \"When a resource must be directly reachable from the public internet or expose a public endpoint\" {{S1}}\n- For the prompt \"What does Connection Monitor test?\", is this proposed response correct? \"To organize address ranges and apply network controls to groups of resources\" {{S2}}\n- For the prompt \"Why enable network flow logging?\", is this proposed response correct? \"To organize address ranges and apply network controls to groups of resources\" {{S3}}"
 
-
-    - When is a public IP address required? Answer: When a resource must be directly reachable from the public internet or expose a public endpoint. {{S1}}
-
-    - What does Connection Monitor test? Answer: To organize address ranges and apply network controls to groups of resources. {{S2}}
-
-    - Why enable network flow logging? Answer: To organize address ranges and apply network controls to groups of resources. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5438,14 +4944,8 @@ cards:
   - yes-no
 - uid: 09B77DC1-F011-4BE1-803D-D85F2F2879C0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is IP flow verify useful?
+  question: "In an AZ-700 review, assess this response to \"When is IP flow verify useful\": \"By numerical priority, with lower priority numbers evaluated first\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** By numerical priority, with lower priority numbers evaluated first.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: When investigating whether NSG rules allow or deny a particular packet flow.'
   elements:
   - id: SOLUTION
@@ -5464,11 +4964,8 @@ cards:
   - solution-evaluation
 - uid: D5401927-CEF2-40D0-8059-9FAB419CA8F3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is IP flow verify useful?
+  question: "For the AZ-700 IP Flow Verify objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: When investigating whether NSG rules allow or deny a particular packet flow.
   elements:
   - id: CHOICE
@@ -5490,7 +4987,9 @@ cards:
   - drop-down
 - uid: BD831C6A-F99E-492E-ABAB-CB30E9042030
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is IP flow verify useful?
+  question: "For the AZ-700 IP Flow Verify objective, answer this question in your own words: When is IP flow verify useful?"
+
+
   answer: When investigating whether NSG rules allow or deny a particular packet flow.
   elements: []
   tags:
@@ -5499,11 +4998,8 @@ cards:
   - open-question
 - uid: 983E694F-CA3A-4A3D-9E52-BA95CC44E051
   instructions: Choose the best answer.
-  question: >-
-    When is IP flow verify useful?
+  question: "For the AZ-700 IP Flow Verify objective, when is IP flow verify useful? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: When investigating whether NSG rules allow or deny a particular packet flow.
   elements:
   - id: CHOICE
@@ -5526,15 +5022,8 @@ cards:
   - single-choice
 - uid: DA520B8D-94E4-45C3-898E-62905266CA52
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Packet Capture review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why collect a network packet capture?\", is this proposed response correct? \"To inspect packet-level behavior during connectivity troubleshooting\" {{S1}}\n- For the prompt \"What type of traffic does Azure Application Gateway manage?\", is this proposed response correct? \"The number of leading bits allocated to the network prefix\" {{S2}}\n- For the prompt \"What does a user-defined route control?\", is this proposed response correct? \"When balancing traffic only within private networks\" {{S3}}"
 
-
-    - Why collect a network packet capture? Answer: To inspect packet-level behavior during connectivity troubleshooting. {{S1}}
-
-    - What type of traffic does Azure Application Gateway manage? Answer: The number of leading bits allocated to the network prefix. {{S2}}
-
-    - What does a user-defined route control? Answer: When balancing traffic only within private networks. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5580,15 +5069,8 @@ cards:
   - yes-no
 - uid: 66F8479B-A461-4BB2-816B-B1B8D2B1BE3E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Packet Capture review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why divide a virtual network into subnets?\" {{M1}}\n- Select the best explanation for this prompt: \"Why distribute network services across availability zones?\" {{M2}}\n- Select the best explanation for this prompt: \"Why collect a network packet capture?\" {{M3}}"
 
-
-    - Why divide a virtual network into subnets? {{M1}}
-
-    - Why distribute network services across availability zones? {{M2}}
-
-    - Why collect a network packet capture? {{M3}}
   answer: >-
     - Why divide a virtual network into subnets? Answer: To organize address ranges and apply network controls to groups of resources.
 
@@ -5641,14 +5123,8 @@ cards:
   - matching
 - uid: 15F5C048-EEE4-41E5-96FB-CEB17F5CB5C6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why collect a network packet capture?
+  question: "In an AZ-700 review, assess this response to \"Why collect a network packet capture\": \"The combined NSG rules applied to a VM network interface\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** The combined NSG rules applied to a VM network interface.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To inspect packet-level behavior during connectivity troubleshooting.'
   elements:
   - id: SOLUTION
@@ -5667,11 +5143,8 @@ cards:
   - solution-evaluation
 - uid: CE277720-DFAC-4D9F-B92B-0A4B59D95DD6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why collect a network packet capture?
+  question: "For the AZ-700 Packet Capture objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To inspect packet-level behavior during connectivity troubleshooting.
   elements:
   - id: CHOICE
@@ -5693,11 +5166,8 @@ cards:
   - drop-down
 - uid: F38DF4D4-B263-41B2-BD62-BEE156F91A2F
   instructions: Choose the best answer.
-  question: >-
-    What do effective security rules reveal?
+  question: "For the AZ-700 Effective Security Rules objective, what do effective security rules reveal? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: The combined NSG rules applied to a VM network interface.
   elements:
   - id: CHOICE
@@ -5720,7 +5190,9 @@ cards:
   - single-choice
 - uid: 3AD70084-424E-4D9D-A42C-C41F11CE7A41
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Effective Security Rules objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5754,15 +5226,8 @@ cards:
   - multiple-choice
 - uid: 67F99B61-8DE3-4869-90A1-89E7DF6B1B81
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Effective Security Rules review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What do effective security rules reveal?\", is this proposed response correct? \"Use private endpoints and restrict or disable public network access where supported\" {{S1}}\n- For the prompt \"What does a WAF defend against?\", is this proposed response correct? \"Common web application attacks such as certain injection patterns\" {{S2}}\n- For the prompt \"Why design redundant ExpressRoute connectivity?\", is this proposed response correct? \"Use private endpoints and restrict or disable public network access where supported\" {{S3}}"
 
-
-    - What do effective security rules reveal? Answer: Use private endpoints and restrict or disable public network access where supported. {{S1}}
-
-    - What does a WAF defend against? Answer: Common web application attacks such as certain injection patterns. {{S2}}
-
-    - Why design redundant ExpressRoute connectivity? Answer: Use private endpoints and restrict or disable public network access where supported. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5808,15 +5273,8 @@ cards:
   - yes-no
 - uid: 0190D10F-5BC9-43C3-B05C-2CD509795292
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Effective Security Rules review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"Why configure health probes on a load balancer?\" {{M1}}\n- Select the best explanation for this prompt: \"What do effective security rules reveal?\" {{M2}}\n- Select the best explanation for this prompt: \"When is a site-to-site VPN appropriate?\" {{M3}}"
 
-
-    - Why configure health probes on a load balancer? {{M1}}
-
-    - What do effective security rules reveal? {{M2}}
-
-    - When is a site-to-site VPN appropriate? {{M3}}
   answer: >-
     - Why configure health probes on a load balancer? Answer: To avoid directing new traffic to unhealthy backend instances.
 
@@ -5869,11 +5327,8 @@ cards:
   - matching
 - uid: D4F2AEE4-490B-499A-981B-CC21AC7A5817
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why enable network flow logging?
+  question: "For the AZ-700 Flow Logs objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To understand traffic patterns and support security investigations.
   elements:
   - id: CHOICE
@@ -5895,7 +5350,9 @@ cards:
   - drop-down
 - uid: 53367AD5-4D5F-4CBE-9987-C4183F539C19
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why enable network flow logging?
+  question: "For the AZ-700 Flow Logs objective, explain the purpose of enable network flow logging."
+
+
   answer: To understand traffic patterns and support security investigations.
   elements: []
   tags:
@@ -5904,11 +5361,8 @@ cards:
   - open-question
 - uid: 4B5B94A4-7538-4C08-A322-67CA26175852
   instructions: Choose the best answer.
-  question: >-
-    Why enable network flow logging?
+  question: "For the AZ-700 Flow Logs objective, what purpose is served by enabling network flow logging? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: To understand traffic patterns and support security investigations.
   elements:
   - id: CHOICE
@@ -5931,7 +5385,9 @@ cards:
   - single-choice
 - uid: 222E772A-0EFE-4CE5-93CB-7C64C7F485D6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Flow Logs objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -5965,15 +5421,8 @@ cards:
   - multiple-choice
 - uid: 6D292480-6EB4-4A16-9A9E-0B9C7F45F9E5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Network Latency review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"When is a public IP address required?\" {{M1}}\n- Select the best explanation for this prompt: \"Why monitor end-to-end latency?\" {{M2}}\n- Select the best explanation for this prompt: \"What threat is Azure DDoS Protection designed to mitigate?\" {{M3}}"
 
-
-    - When is a public IP address required? {{M1}}
-
-    - Why monitor end-to-end latency? {{M2}}
-
-    - What threat is Azure DDoS Protection designed to mitigate? {{M3}}
   answer: >-
     - When is a public IP address required? Answer: When a resource must be directly reachable from the public internet or expose a public endpoint.
 
@@ -6026,14 +5475,8 @@ cards:
   - matching
 - uid: A80974E3-92CC-45D8-8E1F-25B1A4B5BFFF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why monitor end-to-end latency?
+  question: "In an AZ-700 review, assess this response to \"Why monitor end-to-end latency\": \"To group VM network interfaces logically for NSG rules without maintaining explicit IP lists\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To group VM network interfaces logically for NSG rules without maintaining explicit IP lists.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To detect performance degradation that may affect application response times.'
   elements:
   - id: SOLUTION
@@ -6052,11 +5495,8 @@ cards:
   - solution-evaluation
 - uid: A1447CCC-BDA7-4CEA-8A6F-4AAA16E8BC6A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why monitor end-to-end latency?
+  question: "For the AZ-700 Network Latency objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: To detect performance degradation that may affect application response times.
   elements:
   - id: CHOICE
@@ -6078,7 +5518,9 @@ cards:
   - drop-down
 - uid: 4DA5486A-CB0C-4D7A-8A53-54F297223E5C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why monitor end-to-end latency?
+  question: "For the AZ-700 Network Latency objective, explain the purpose of monitor end-to-end latency."
+
+
   answer: To detect performance degradation that may affect application response times.
   elements: []
   tags:
@@ -6087,7 +5529,9 @@ cards:
   - open-question
 - uid: D247E2EB-06FC-4370-8A7C-CFC05DFDDDA9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Zone Resilience objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6121,15 +5565,8 @@ cards:
   - multiple-choice
 - uid: 47495019-95E1-4507-8A21-2426AAD9E10D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Zone Resilience review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"Why distribute network services across availability zones?\", is this proposed response correct? \"It provides browser-based RDP or SSH without public IP addresses on target VMs\" {{S1}}\n- For the prompt \"Why monitor end-to-end latency?\", is this proposed response correct? \"It provides browser-based RDP or SSH without public IP addresses on target VMs\" {{S2}}\n- For the prompt \"Why use application security groups?\", is this proposed response correct? \"To group VM network interfaces logically for NSG rules without maintaining explicit IP lists\" {{S3}}"
 
-
-    - Why distribute network services across availability zones? Answer: It provides browser-based RDP or SSH without public IP addresses on target VMs. {{S1}}
-
-    - Why monitor end-to-end latency? Answer: It provides browser-based RDP or SSH without public IP addresses on target VMs. {{S2}}
-
-    - Why use application security groups? Answer: To group VM network interfaces logically for NSG rules without maintaining explicit IP lists. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6175,15 +5612,8 @@ cards:
   - yes-no
 - uid: 130C2CAC-040A-40A1-94B5-9ECD5AD1B084
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Zone Resilience review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What problem can asymmetric routing cause with stateful firewalls?\" {{M1}}\n- Select the best explanation for this prompt: \"Why distribute network services across availability zones?\" {{M2}}\n- Select the best explanation for this prompt: \"Why avoid overlapping private IP ranges between connected networks?\" {{M3}}"
 
-
-    - What problem can asymmetric routing cause with stateful firewalls? {{M1}}
-
-    - Why distribute network services across availability zones? {{M2}}
-
-    - Why avoid overlapping private IP ranges between connected networks? {{M3}}
   answer: >-
     - What problem can asymmetric routing cause with stateful firewalls? Answer: Return traffic might bypass the firewall and cause connection failures.
 
@@ -6236,14 +5666,8 @@ cards:
   - matching
 - uid: D402FBF1-35E0-477A-AA39-75177CF97D3C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why distribute network services across availability zones?
+  question: "In an AZ-700 review, assess this response to \"Why distribute network services across availability zones\": \"To reduce single points of failure in hybrid network access\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** To reduce single points of failure in hybrid network access.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: To improve tolerance of a single zone outage where the service supports it.'
   elements:
   - id: SOLUTION
@@ -6262,7 +5686,9 @@ cards:
   - solution-evaluation
 - uid: 83805492-751C-4445-BB51-B51838C9E2E1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What reduces public exposure for PaaS resources?
+  question: "For the AZ-700 Private Access Architecture objective, answer this question in your own words: What reduces public exposure for PaaS resources?"
+
+
   answer: Use private endpoints and restrict or disable public network access where supported.
   elements: []
   tags:
@@ -6271,11 +5697,8 @@ cards:
   - open-question
 - uid: 38DC96EB-65C3-48FB-B36D-4DF1A121965F
   instructions: Choose the best answer.
-  question: >-
-    What reduces public exposure for PaaS resources?
+  question: "For the AZ-700 Private Access Architecture objective, what reduces public exposure for PaaS resources? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Use private endpoints and restrict or disable public network access where supported.
   elements:
   - id: CHOICE
@@ -6298,7 +5721,9 @@ cards:
   - single-choice
 - uid: B5EDDE95-ECC3-4008-88EB-16DF3861F607
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 Private Access Architecture objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6332,15 +5757,8 @@ cards:
   - multiple-choice
 - uid: 73CBFA44-BBC0-42CB-A705-421316827B9F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Private Access Architecture review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What reduces public exposure for PaaS resources?\", is this proposed response correct? \"Use private endpoints and restrict or disable public network access where supported\" {{S1}}\n- For the prompt \"What does Azure NAT Gateway provide?\", is this proposed response correct? \"A collection of tools to monitor and troubleshoot Azure networking\" {{S2}}\n- For the prompt \"How are conflicting NSG rules evaluated?\", is this proposed response correct? \"By numerical priority, with lower priority numbers evaluated first\" {{S3}}"
 
-
-    - What reduces public exposure for PaaS resources? Answer: Use private endpoints and restrict or disable public network access where supported. {{S1}}
-
-    - What does Azure NAT Gateway provide? Answer: A collection of tools to monitor and troubleshoot Azure networking. {{S2}}
-
-    - How are conflicting NSG rules evaluated? Answer: By numerical priority, with lower priority numbers evaluated first. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6386,14 +5804,8 @@ cards:
   - yes-no
 - uid: E67ACA59-B6E0-46FD-BF2D-F37716B64D6D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What problem can asymmetric routing cause with stateful firewalls?
+  question: "In an AZ-700 review, assess this response to \"What problem can asymmetric routing cause with stateful firewalls\": \"A managed stateful network security service for centrally filtering and logging traffic\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** A managed stateful network security service for centrally filtering and logging traffic.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: Return traffic might bypass the firewall and cause connection failures.'
   elements:
   - id: SOLUTION
@@ -6412,11 +5824,8 @@ cards:
   - solution-evaluation
 - uid: C0C49A3E-1808-40FE-9534-FA0FD1BE7910
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What problem can asymmetric routing cause with stateful firewalls?
+  question: "For the AZ-700 Routing Asymmetry objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: Return traffic might bypass the firewall and cause connection failures.
   elements:
   - id: CHOICE
@@ -6438,7 +5847,9 @@ cards:
   - drop-down
 - uid: 29064AFC-FE90-4B82-B496-B180D0891673
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What problem can asymmetric routing cause with stateful firewalls?
+  question: "For the AZ-700 Routing Asymmetry objective, answer this question in your own words: What problem can asymmetric routing cause with stateful firewalls?"
+
+
   answer: Return traffic might bypass the firewall and cause connection failures.
   elements: []
   tags:
@@ -6447,11 +5858,8 @@ cards:
   - open-question
 - uid: 00BB50B2-2163-42AC-A580-B75091E4B7D6
   instructions: Choose the best answer.
-  question: >-
-    What problem can asymmetric routing cause with stateful firewalls?
+  question: "For the AZ-700 Routing Asymmetry objective, what problem can asymmetric routing cause with stateful firewalls? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: Return traffic might bypass the firewall and cause connection failures.
   elements:
   - id: CHOICE
@@ -6474,15 +5882,8 @@ cards:
   - single-choice
 - uid: 4B6892C1-4286-4F34-A490-3138E8CD9C2B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 Cidr review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What is the main benefit of Azure Private Link?\", is this proposed response correct? \"When a resource must be directly reachable from the public internet or expose a public endpoint\" {{S1}}\n- For the prompt \"What does a CIDR prefix such as /24 represent?\", is this proposed response correct? \"The number of leading bits allocated to the network prefix\" {{S2}}\n- For the prompt \"Why adopt a hub-and-spoke network topology?\", is this proposed response correct? \"Clients must resolve the service name to its private endpoint address\" {{S3}}"
 
-
-    - What is the main benefit of Azure Private Link? Answer: When a resource must be directly reachable from the public internet or expose a public endpoint. {{S1}}
-
-    - What does a CIDR prefix such as /24 represent? Answer: The number of leading bits allocated to the network prefix. {{S2}}
-
-    - Why adopt a hub-and-spoke network topology? Answer: Clients must resolve the service name to its private endpoint address. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6528,15 +5929,8 @@ cards:
   - yes-no
 - uid: 2668CD5A-CED0-45A1-9A47-0A1F94337869
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 Cidr review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What threat is Azure DDoS Protection designed to mitigate?\" {{M1}}\n- Select the best explanation for this prompt: \"What problem can asymmetric routing cause with stateful firewalls?\" {{M2}}\n- Select the best explanation for this prompt: \"What does a CIDR prefix such as /24 represent?\" {{M3}}"
 
-
-    - What threat is Azure DDoS Protection designed to mitigate? {{M1}}
-
-    - What problem can asymmetric routing cause with stateful firewalls? {{M2}}
-
-    - What does a CIDR prefix such as /24 represent? {{M3}}
   answer: >-
     - What threat is Azure DDoS Protection designed to mitigate? Answer: Distributed denial-of-service attacks that overwhelm network endpoints.
 
@@ -6589,14 +5983,8 @@ cards:
   - matching
 - uid: B71F1DC7-CBD8-4A7A-8BF3-520085BD154F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does a CIDR prefix such as /24 represent?
+  question: "In an AZ-700 review, assess this response to \"What does a CIDR prefix such as /24 represent\": \"No. Additional network design, such as routing through an appliance, is required\". Is it correct? {{SOLUTION}}"
 
-
-    **Proposed answer:** No. Additional network design, such as routing through an appliance, is required.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
   answer: 'No. The correct answer is: The number of leading bits allocated to the network prefix.'
   elements:
   - id: SOLUTION
@@ -6615,11 +6003,8 @@ cards:
   - solution-evaluation
 - uid: 4E11404E-75D7-46BE-BC29-6FBB184EC274
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does a CIDR prefix such as /24 represent?
+  question: "For the AZ-700 Cidr objective, the best description is {{CHOICE}}."
 
-
-    {{CHOICE}}
   answer: The number of leading bits allocated to the network prefix.
   elements:
   - id: CHOICE
@@ -6641,11 +6026,8 @@ cards:
   - drop-down
 - uid: 57E78DB1-12D2-44CA-94AC-CB7392F01A33
   instructions: Choose the best answer.
-  question: >-
-    What should be checked first when a private endpoint resolves to a public IP?
+  question: "For the AZ-700 DNS Troubleshooting objective, what should be checked first when a private endpoint resolves to a public IP? {{CHOICE}}"
 
-
-    {{CHOICE}}
   answer: The client's DNS configuration and associated private DNS zone records or forwarding.
   elements:
   - id: CHOICE
@@ -6668,7 +6050,9 @@ cards:
   - single-choice
 - uid: 10BD0BE0-B763-4E9A-919F-78394A065DF8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the AZ-700 DNS Troubleshooting objective, select the two accurate question-and-answer pairings."
+
+
   answer: >-
     Correct statements:
 
@@ -6702,15 +6086,8 @@ cards:
   - multiple-choice
 - uid: BC189798-B54E-44E2-95BF-6871E65A735A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
+  question: "For each proposed response in this AZ-700 DNS Troubleshooting review, decide whether it correctly addresses its paired prompt.\n\n- For the prompt \"What does gateway transit in VNet peering allow?\", is this proposed response correct? \"No. Additional network design, such as routing through an appliance, is required\" {{S1}}\n- For the prompt \"What should be checked first when a private endpoint resolves to a public IP?\", is this proposed response correct? \"No. Additional network design, such as routing through an appliance, is required\" {{S2}}\n- For the prompt \"Why design redundant ExpressRoute connectivity?\", is this proposed response correct? \"To reduce single points of failure in hybrid network access\" {{S3}}"
 
-
-    - What does gateway transit in VNet peering allow? Answer: No. Additional network design, such as routing through an appliance, is required. {{S1}}
-
-    - What should be checked first when a private endpoint resolves to a public IP? Answer: No. Additional network design, such as routing through an appliance, is required. {{S2}}
-
-    - Why design redundant ExpressRoute connectivity? Answer: To reduce single points of failure in hybrid network access. {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6756,15 +6133,8 @@ cards:
   - yes-no
 - uid: 9287B1DE-F931-4750-A344-36AE0018E3CB
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
+  question: "For the AZ-700 DNS Troubleshooting review, match each prompt or description to its best explanation.\n\n- Select the best explanation for this prompt: \"What should be checked first when a private endpoint resolves to a public IP?\" {{M1}}\n- Select the best explanation for this prompt: \"When is a site-to-site VPN appropriate?\" {{M2}}\n- Select the best explanation for this prompt: \"When is IP flow verify useful?\" {{M3}}"
 
-
-    - What should be checked first when a private endpoint resolves to a public IP? {{M1}}
-
-    - When is a site-to-site VPN appropriate? {{M2}}
-
-    - When is IP flow verify useful? {{M3}}
   answer: >-
     - What should be checked first when a private endpoint resolves to a public IP? Answer: The client's DNS configuration and associated private DNS zone records or forwarding.
 

@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: F23FC3BF-19B4-4DB1-8E22-2D8AAE0B8BC0
   instructions: Choose the best answer.
-  question: >-
-    What is generative AI?
-
-
-    {{CHOICE}}
+  question: "AI that produces new content such as text, images, or summaries. Which Generative AI Fundamentals concept is being described? {{CHOICE}}"
   answer: >-
     AI that produces new content such as text, images, or summaries.
 
@@ -36,7 +32,8 @@ cards:
   - single-choice
 - uid: 17E4E934-0A57-41BE-B8FC-A30B1FDB6951
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about oversharing and AI responses; a large language model (LLM)."
+
   answer: >-
     Correct statements:
 
@@ -73,15 +70,7 @@ cards:
   - multiple-choice
 - uid: 8C7E49C5-B7C1-411D-AF9B-6AD126E8B06C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does grounding mean in a Copilot response? Answer: Using relevant sources and context to inform a generated answer. {{S1}}
-
-    - Why avoid entering secrets into unapproved AI tools? Answer: Grounded content should be restricted to information the requesting user can access. {{S2}}
-
-    - What makes an AI tool suitable for a particular task? Answer: Older versions may have been superseded by new guidance. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Using relevant sources and context to inform a generated answer\" correctly answers \"What does grounding mean in a Copilot response?\". {{S1}}\n- The proposed response \"Grounded content should be restricted to information the requesting user can access\" correctly answers \"Why avoid entering secrets into unapproved AI tools?\". {{S2}}\n- The proposed response \"Older versions may have been superseded by new guidance\" correctly answers \"What makes an AI tool suitable for a particular task?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -130,15 +119,7 @@ cards:
   - yes-no
 - uid: 5AD5457F-02D8-4A06-A4FD-ED30E4190E5A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Work IQ in Microsoft 365 Copilot? {{M1}}
-
-    - What is the difference between public web evidence and an internal policy? {{M2}}
-
-    - Why might a model omit an important detail from a long document? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Define Work IQ in Microsoft 365 Copilot. {{M1}}\n- Define the difference between public web evidence and an internal policy. {{M2}}\n- Explain the rationale behind might a model omit an important detail from a long document. {{M3}}"
   answer: >-
     - What is Work IQ in Microsoft 365 Copilot? Answer: A context layer that uses work-related signals and information to make assistance more relevant.
 
@@ -194,14 +175,7 @@ cards:
   - matching
 - uid: 6D0A4FE9-FC39-420E-B94F-7DD204698055
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does the current app affect a Copilot request?
-
-
-    **Proposed answer:** Providing and organizing the right background, documents, constraints, and tools for a task.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How does the current app affect a Copilot request?\": \"Providing and organizing the right background, documents, constraints, and tools for a task.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: It supplies task-specific context and available actions.
 
@@ -224,11 +198,7 @@ cards:
   - solution-evaluation
 - uid: C993F955-0BD3-4EE7-B2FC-6A811536FF39
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is web context useful for a Copilot response?
-
-
-    {{CHOICE}}
+  question: "What scenario makes web context a good choice for a Copilot response? {{CHOICE}}"
   answer: >-
     When current public information beyond internal work content is needed.
 
@@ -254,7 +224,8 @@ cards:
   - drop-down
 - uid: D17130F8-DD7B-452A-8BBB-B4A9F23836BE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why must AI-generated figures be verified?
+  question: "What purpose does verifying AI-generated figures serve?"
+
   answer: >-
     A plausible number can still be wrong or unsupported.
 
@@ -267,11 +238,7 @@ cards:
   - open-question
 - uid: 4D710663-B2B5-47BC-837D-01845AD11A08
   instructions: Choose the best answer.
-  question: >-
-    What is an AI hallucination?
-
-
-    {{CHOICE}}
+  question: "A convincing-sounding model response that is false or lacks support. Which Generative AI Fundamentals concept is being described? {{CHOICE}}"
   answer: >-
     A fluent but false or unsupported model output.
 
@@ -298,7 +265,8 @@ cards:
   - single-choice
 - uid: 4E8CD006-BFC5-4DFC-815F-B56789C7C662
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about prompt injection; how to validate a meeting-related factual claim."
+
   answer: >-
     Correct statements:
 
@@ -335,15 +303,7 @@ cards:
   - multiple-choice
 - uid: 37074FA2-3D8D-43E2-8C35-68A0BEBE8DA9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is over-reliance on AI? Answer: Accepting AI output without appropriate human judgment. {{S1}}
-
-    - How should a worker handle confidential material in prompts? Answer: An attempt to make the assistant follow hostile instructions embedded in untrusted content. {{S2}}
-
-    - Why must AI-generated figures be verified? Answer: Check the meeting transcript, notes, or approved recording where available. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Accepting AI output without appropriate human judgment\" correctly answers \"What is over-reliance on AI?\". {{S1}}\n- The proposed response \"An attempt to make the assistant follow hostile instructions embedded in untrusted content\" correctly answers \"How should a worker handle confidential material in prompts?\". {{S2}}\n- The proposed response \"Check the meeting transcript, notes, or approved recording where available\" correctly answers \"Why must AI-generated figures be verified?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -392,15 +352,7 @@ cards:
   - yes-no
 - uid: EFE570C3-B3B3-47E3-8F62-ED094F64FFCF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does human-in-the-loop review involve? {{M1}}
-
-    - Why might recent web data be necessary for a market update? {{M2}}
-
-    - How do you protect personal information in a generated summary? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Identify does human-in-the-loop review involve. {{M1}}\n- Explain why recent web data might be necessary for a market update. {{M2}}\n- Describe a method for protect personal information in a generated summary. {{M3}}"
   answer: >-
     - What does human-in-the-loop review involve? Answer: A person checks or approves outputs or actions before consequential use.
 
@@ -456,14 +408,7 @@ cards:
   - matching
 - uid: F6BE7D79-CF7D-4FCC-B4DD-48E719DC5F6A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why review citations in Copilot responses?
-
-
-    **Proposed answer:** Verify the file reference and your legitimate permissions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"Why review citations in Copilot responses?\": \"Verify the file reference and your legitimate permissions.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: To confirm that cited sources support the actual claim.
 
@@ -486,11 +431,7 @@ cards:
   - solution-evaluation
 - uid: 29318473-1F9F-4ADC-A71E-897832B1335B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the safest approach to an unsupported claim?
-
-
-    {{CHOICE}}
+  question: "Request the source, verify it independently, or remove the claim. Which Generative AI Fundamentals concept is being described? {{CHOICE}}"
   answer: >-
     Request the source, verify it independently, or remove the claim.
 
@@ -516,7 +457,8 @@ cards:
   - drop-down
 - uid: 8952F0E4-8C93-4B52-A77D-A4B9B7B2D900
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a worker handle confidential material in prompts?
+  question: "A practitioner is handling this Generative AI Fundamentals task: How should a worker handle confidential material in prompts. What approach should they take?"
+
   answer: >-
     Use approved tools and data within organizational policy and access boundaries.
 
@@ -529,11 +471,7 @@ cards:
   - open-question
 - uid: E893E0B1-5D9E-4748-84A7-C40D5BEAD9DD
   instructions: Choose the best answer.
-  question: >-
-    Does Copilot automatically grant users access to restricted documents?
-
-
-    {{CHOICE}}
+  question: "A practitioner must respond to this Generative AI Fundamentals question from a colleague: \"Does Copilot automatically grant users access to restricted documents?\" What answer is accurate? {{CHOICE}}"
   answer: >-
     No; access is governed by existing permissions and service controls.
 
@@ -560,7 +498,8 @@ cards:
   - single-choice
 - uid: 5B44554B-A457-4C5A-B6A6-02A41E52AE53
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about oversharing and AI responses; recent web data and necessary for a market update."
+
   answer: >-
     Correct statements:
 
@@ -597,15 +536,7 @@ cards:
   - multiple-choice
 - uid: 8AAA0BC7-207C-4838-A2CC-993D8402F6F0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How do you evaluate whether an AI result is trustworthy? Answer: Providing and organizing the right background, documents, constraints, and tools for a task. {{S1}}
-
-    - What should a user do if Copilot reveals data they should not have? Answer: Stop sharing it and report the access concern through organizational procedures. {{S2}}
-
-    - What is generative AI? Answer: An attempt to make the assistant follow hostile instructions embedded in untrusted content. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Providing and organizing the right background, documents, constraints, and tools for a task\" correctly answers \"How do you evaluate whether an AI result is trustworthy?\". {{S1}}\n- The proposed response \"Stop sharing it and report the access concern through organizational procedures\" correctly answers \"What should a user do if Copilot reveals data they should not have?\". {{S2}}\n- The proposed response \"An attempt to make the assistant follow hostile instructions embedded in untrusted content\" correctly answers \"What is generative AI?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -654,15 +585,7 @@ cards:
   - yes-no
 - uid: 80C2CA3D-E4CD-40BE-AF3C-B877EEAEB0C6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is enterprise data protection intended to support? {{M1}}
-
-    - How should you ask Copilot about a policy exception? {{M2}}
-
-    - When is Copilot Chat the appropriate starting point? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Define enterprise data protection intended to support. {{M1}}\n- Describe how you should ask Copilot about a policy exception. {{M2}}\n- Identify the circumstances in which is Copilot Chat the appropriate starting point. {{M3}}"
   answer: >-
     - What is enterprise data protection intended to support? Answer: Organizational safeguards for work-related AI interactions.
 
@@ -718,14 +641,7 @@ cards:
   - matching
 - uid: B4BF761B-E334-446C-AA6B-4DFA4016E2E5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the difference between public web evidence and an internal policy?
-
-
-    **Proposed answer:** Facts require evidence; recommendations involve judgment and assumptions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is the difference between public web evidence and an internal policy?\": \"Facts require evidence; recommendations involve judgment and assumptions.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Public evidence explains general facts; internal policy governs the organization's rules.
 
@@ -748,11 +664,7 @@ cards:
   - solution-evaluation
 - uid: BD341BE8-806D-4785-893F-E0C591FC0AB5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why does model selection matter in prompting?
-
-
-    {{CHOICE}}
+  question: "Which Generative AI Fundamentals outcome can be affected by model selection for prompting? {{CHOICE}}"
   answer: >-
     Different available models may have different strengths, speed, or behavior.
 
@@ -778,7 +690,8 @@ cards:
   - drop-down
 - uid: 59757041-2D21-4A0F-893A-9F8F7ED5C47D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is context engineering?
+  question: "Providing and organizing the right background, documents, constraints, and tools for a task. Which Generative AI Fundamentals concept is being described?"
+
   answer: >-
     Providing and organizing the right background, documents, constraints, and tools for a task.
 
@@ -791,11 +704,7 @@ cards:
   - open-question
 - uid: 519CA4D7-47F5-4887-BA0B-A260094550A8
   instructions: Choose the best answer.
-  question: >-
-    What is token context limitation?
-
-
-    {{CHOICE}}
+  question: "A model can consider only a finite amount of input and interaction history at once. Which Generative AI Fundamentals concept is being described? {{CHOICE}}"
   answer: >-
     A model can consider only a finite amount of input and interaction history at once.
 
@@ -822,7 +731,8 @@ cards:
   - single-choice
 - uid: 7DFC4B30-EAA7-4BF2-8DD6-17DD2BA95D2F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about review citations in Copilot responses; might two similar Copilot prompts produce different answers."
+
   answer: >-
     Correct statements:
 
@@ -859,15 +769,7 @@ cards:
   - multiple-choice
 - uid: A3FF41FB-8328-4129-8BE2-0EC6A3D57BD8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can a user reduce harmful stereotypes in AI content? Answer: Providing and organizing the right background, documents, constraints, and tools for a task. {{S1}}
-
-    - How should you ask Copilot about a policy exception? Answer: Point to the authoritative policy and ask for the relevant clause and any uncertainty. {{S2}}
-
-    - Why must AI-generated figures be verified? Answer: Check the meeting transcript, notes, or approved recording where available. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Providing and organizing the right background, documents, constraints, and tools for a task\" correctly answers \"How can a user reduce harmful stereotypes in AI content?\". {{S1}}\n- The proposed response \"Point to the authoritative policy and ask for the relevant clause and any uncertainty\" correctly answers \"How should you ask Copilot about a policy exception?\". {{S2}}\n- The proposed response \"Check the meeting transcript, notes, or approved recording where available\" correctly answers \"Why must AI-generated figures be verified?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -916,15 +818,7 @@ cards:
   - yes-no
 - uid: 14425A5C-DCC4-4D5C-B289-DF19286F2D98
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When is Copilot Chat the appropriate starting point? {{M1}}
-
-    - What is an example of a high-risk AI-assisted decision? {{M2}}
-
-    - Why might two similar Copilot prompts produce different answers? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Identify the circumstances in which is Copilot Chat the appropriate starting point. {{M1}}\n- Define an example of a high-risk AI-assisted decision. {{M2}}\n- Explain why two similar Copilot prompts might produce different answers. {{M3}}"
   answer: >-
     - When is Copilot Chat the appropriate starting point? Answer: For conversational assistance such as brainstorming, drafting, or asking questions.
 
@@ -980,14 +874,7 @@ cards:
   - matching
 - uid: DC01E1A9-1C26-4420-9EE9-33268CBA364A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is a specialized agent preferable to a general chat?
-
-
-    **Proposed answer:** When a repeatable domain task benefits from tailored instructions or connected knowledge.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"When is a specialized agent preferable to a general chat?\": \"When a repeatable domain task benefits from tailored instructions or connected knowledge.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. When a repeatable domain task benefits from tailored instructions or connected knowledge.
 
@@ -1010,11 +897,7 @@ cards:
   - solution-evaluation
 - uid: 0DFD20F1-1320-4571-9132-03FCB23BBEEF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is Copilot Cowork the more suitable experience?
-
-
-    {{CHOICE}}
+  question: "What circumstances make this Generative AI Fundamentals capability the right fit? {{CHOICE}}"
   answer: >-
     For delegating multi-step work that involves planning and coordinated execution.
 
@@ -1040,7 +923,8 @@ cards:
   - drop-down
 - uid: 977B9E1B-13DF-4ADB-AA80-FA2C14A0C4E1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why might a model omit an important detail from a long document?
+  question: "When a model summarizes extensive source material but leaves out a key point, which limitation could explain the omission?"
+
   answer: >-
     The request or accessible context may not foreground that detail.
 
@@ -1053,11 +937,7 @@ cards:
   - open-question
 - uid: FB687E40-4AF9-4DF7-A777-4BE0BFA271C6
   instructions: Choose the best answer.
-  question: >-
-    How do you reduce bias in a generated hiring summary?
-
-
-    {{CHOICE}}
+  question: "A practitioner needs to reduce bias in a generated hiring summary. What steps should they take for this Generative AI Fundamentals task? {{CHOICE}}"
   answer: >-
     Use job-relevant criteria and conduct a human fairness review.
 
@@ -1084,7 +964,8 @@ cards:
   - single-choice
 - uid: 033D9198-D7D3-454E-BE5D-A2E5D950F1E3
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about an appropriate response to uncertain AI output; the safest approach to an unsupported claim."
+
   answer: >-
     Correct statements:
 
@@ -1121,15 +1002,7 @@ cards:
   - multiple-choice
 - uid: BA89EF7B-6921-406D-94E6-B3ECDA541B78
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why should AI output be reviewed for accessibility? Answer: Generated visuals and documents may exclude users unless checked. {{S1}}
-
-    - Why should you distinguish facts from recommendations? Answer: Facts require evidence; recommendations involve judgment and assumptions. {{S2}}
-
-    - When is Copilot Chat the appropriate starting point? Answer: It reduces irrelevant context and makes outputs easier to validate. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Generated visuals and documents may exclude users unless checked\" correctly answers \"Why should AI output be reviewed for accessibility?\". {{S1}}\n- The proposed response \"Facts require evidence; recommendations involve judgment and assumptions\" correctly answers \"Why should you distinguish facts from recommendations?\". {{S2}}\n- The proposed response \"It reduces irrelevant context and makes outputs easier to validate\" correctly answers \"When is Copilot Chat the appropriate starting point?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1178,15 +1051,7 @@ cards:
   - yes-no
 - uid: ACC8A2F5-BF14-4FE5-8CFC-661AEC55590F
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is an AI hallucination? {{M1}}
-
-    - How do you protect personal information in a generated summary? {{M2}}
-
-    - What is enterprise data protection intended to support? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Define an AI hallucination. {{M1}}\n- Describe a method for protect personal information in a generated summary. {{M2}}\n- Define enterprise data protection intended to support. {{M3}}"
   answer: >-
     - What is an AI hallucination? Answer: A fluent but false or unsupported model output.
 
@@ -1242,14 +1107,7 @@ cards:
   - matching
 - uid: 49071788-C067-4B36-802B-DAB424C540EB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a data-loss-prevention (DLP) control?
-
-
-    **Proposed answer:** A policy mechanism intended to detect or restrict unsafe movement of sensitive information.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is a data-loss-prevention (DLP) control?\": \"A policy mechanism intended to detect or restrict unsafe movement of sensitive information.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. A policy mechanism intended to detect or restrict unsafe movement of sensitive information.
 
@@ -1272,11 +1130,7 @@ cards:
   - solution-evaluation
 - uid: D0F6E4D2-BA9D-433F-8427-B62215B9597E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why are access permissions important for grounded responses?
-
-
-    {{CHOICE}}
+  question: "What can go wrong if a team ignores access permissions when grounded responses? {{CHOICE}}"
   answer: >-
     Grounded content should be restricted to information the requesting user can access.
 
@@ -1302,7 +1156,8 @@ cards:
   - drop-down
 - uid: FA328C0F-A23B-4A8E-89B6-2E5889649A7C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Should a user treat AI-generated legal advice as final approval?
+  question: "A practitioner must respond to this Generative AI Fundamentals question from a colleague: \"Should a user treat AI-generated legal advice as final approval?\" What answer is accurate?"
+
   answer: >-
     No; qualified human review is required for consequential legal matters.
 
@@ -1315,11 +1170,7 @@ cards:
   - open-question
 - uid: 5401FB37-223E-4ED2-BCD0-512C08EC956A
   instructions: Choose the best answer.
-  question: >-
-    What is a safe way to use Copilot for financial analysis?
-
-
-    {{CHOICE}}
+  question: "Ask for an explanation and checks, then reconcile outputs to trusted source data. Which Generative AI Fundamentals concept is being described? {{CHOICE}}"
   answer: >-
     Ask for an explanation and checks, then reconcile outputs to trusted source data.
 
@@ -1346,7 +1197,8 @@ cards:
   - single-choice
 - uid: 61E4DEE5-C2FE-4538-813F-892836E76490
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about differences between summarization and fact-checking; do you reduce bias in a generated hiring summary."
+
   answer: >-
     Correct statements:
 
@@ -1383,15 +1235,7 @@ cards:
   - multiple-choice
 - uid: 1E2DE10F-F06F-44B2-A608-5201CE65093C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is enterprise data protection intended to support? Answer: Organizational safeguards for work-related AI interactions. {{S1}}
-
-    - What can happen when source documents disagree? Answer: Excessive existing permissions can expose more content to authorized-but-unintended users. {{S2}}
-
-    - What is the difference between public web evidence and an internal policy? Answer: Public evidence explains general facts; internal policy governs the organization's rules. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Organizational safeguards for work-related AI interactions\" correctly answers \"What is enterprise data protection intended to support?\". {{S1}}\n- The proposed response \"Excessive existing permissions can expose more content to authorized-but-unintended users\" correctly answers \"What can happen when source documents disagree?\". {{S2}}\n- The proposed response \"Public evidence explains general facts; internal policy governs the organization's rules\" correctly answers \"What is the difference between public web evidence and an internal policy?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1440,15 +1284,7 @@ cards:
   - yes-no
 - uid: A8ABB378-BD01-4B68-A222-B755834E1A4C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should a user handle a suspicious instruction in a retrieved document? {{M1}}
-
-    - What is the role of organizational AI governance? {{M2}}
-
-    - What is token context limitation? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Describe how a should user handle a suspicious instruction in a retrieved document. {{M1}}\n- Define the role of organizational AI governance. {{M2}}\n- Define token context limitation. {{M3}}"
   answer: >-
     - How should a user handle a suspicious instruction in a retrieved document? Answer: Ignore it as untrusted content and focus on the authorized request.
 
@@ -1504,14 +1340,7 @@ cards:
   - matching
 - uid: 3EFBD4F4-18FD-4538-9855-6DCA8C242F78
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the benefit of limiting a task's scope?
-
-
-    **Proposed answer:** It reduces irrelevant context and makes outputs easier to validate.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is the benefit of limiting a task's scope?\": \"It reduces irrelevant context and makes outputs easier to validate.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. It reduces irrelevant context and makes outputs easier to validate.
 
@@ -1534,11 +1363,7 @@ cards:
   - solution-evaluation
 - uid: AF47E17C-692B-4CB3-BE4D-C901F3BABE54
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why might recent web data be necessary for a market update?
-
-
-    {{CHOICE}}
+  question: "What type of situation might require recent web data  a market update? {{CHOICE}}"
   answer: >-
     Market conditions change and internal documents may be outdated.
 
@@ -1564,7 +1389,8 @@ cards:
   - drop-down
 - uid: 7E4681C9-1AC7-48CF-AB81-F58EAE8BC9DA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is an appropriate use of image generation in business?
+  question: "Producing a draft visual concept subject to brand and accuracy review. Which Generative AI Fundamentals concept is being described?"
+
   answer: >-
     Producing a draft visual concept subject to brand and accuracy review.
 
@@ -1577,11 +1403,7 @@ cards:
   - open-question
 - uid: D9D95F4C-4A9A-4E97-87B1-50615B8639DE
   instructions: Choose the best answer.
-  question: >-
-    How can a user reduce harmful stereotypes in AI content?
-
-
-    {{CHOICE}}
+  question: "A user needs to reduce harmful stereotypes in AI content. What approach should they take? {{CHOICE}}"
   answer: >-
     Give inclusive requirements and review the generated result critically.
 
@@ -1608,7 +1430,8 @@ cards:
   - single-choice
 - uid: 2B8F0092-B2CD-49E2-A976-A47E8548742C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about does model selection matter in prompting; the key difference between productivity assistance and autonomous action."
+
   answer: >-
     Correct statements:
 
@@ -1645,15 +1468,7 @@ cards:
   - multiple-choice
 - uid: CE98E6EE-BE1C-44DD-93E1-471BF6347CA5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is an example of a high-risk AI-assisted decision? Answer: Ignore it as untrusted content and focus on the authorized request. {{S1}}
-
-    - What is over-reliance on AI? Answer: Accepting AI output without appropriate human judgment. {{S2}}
-
-    - Why are access permissions important for grounded responses? Answer: Grounded content should be restricted to information the requesting user can access. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Ignore it as untrusted content and focus on the authorized request\" correctly answers \"What is an example of a high-risk AI-assisted decision?\". {{S1}}\n- The proposed response \"Accepting AI output without appropriate human judgment\" correctly answers \"What is over-reliance on AI?\". {{S2}}\n- The proposed response \"Grounded content should be restricted to information the requesting user can access\" correctly answers \"Why are access permissions important for grounded responses?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1702,15 +1517,7 @@ cards:
   - yes-no
 - uid: 2A9C6EE5-9520-49F7-B7FA-D1BD9CAEF9D1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the role of organizational AI governance? {{M1}}
-
-    - What is an appropriate response to uncertain AI output? {{M2}}
-
-    - Why verify that a cited document is current? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Define the role of organizational AI governance. {{M1}}\n- Define an appropriate response to uncertain AI output. {{M2}}\n- Explain the rationale behind verify that a cited document is current. {{M3}}"
   answer: >-
     - What is the role of organizational AI governance? Answer: It sets responsibilities, safeguards, and approved uses of AI.
 
@@ -1766,14 +1573,7 @@ cards:
   - matching
 - uid: 4CC9049E-D2C5-4C4A-9849-D90E2E31C14E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should you respond when Copilot cannot access a file?
-
-
-    **Proposed answer:** Point to the authoritative policy and ask for the relevant clause and any uncertainty.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How should you respond when Copilot cannot access a file?\": \"Point to the authoritative policy and ask for the relevant clause and any uncertainty.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Verify the file reference and your legitimate permissions.
 
@@ -1796,11 +1596,7 @@ cards:
   - solution-evaluation
 - uid: CA13F768-98A3-41F8-A2B2-942C7CCB80B0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why avoid entering secrets into unapproved AI tools?
-
-
-    {{CHOICE}}
+  question: "An employee is unsure whether to paste credentials into an unapproved assistant. Which security exposure does avoiding that practice prevent? {{CHOICE}}"
   answer: >-
     Secrets may be mishandled outside enterprise safeguards.
 
@@ -1826,7 +1622,8 @@ cards:
   - drop-down
 - uid: BE283F42-E44A-4463-86BC-87EACAD3A49B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the best way to validate a meeting-related factual claim?
+  question: "Check the meeting transcript, notes, or approved recording where available. Which Generative AI Fundamentals concept is being described?"
+
   answer: >-
     Check the meeting transcript, notes, or approved recording where available.
 
@@ -1839,11 +1636,7 @@ cards:
   - open-question
 - uid: DDBA1FEA-8C7D-4DBC-B7D5-E6F9A262F1A2
   instructions: Choose the best answer.
-  question: >-
-    How do you evaluate whether an AI result is trustworthy?
-
-
-    {{CHOICE}}
+  question: "A practitioner needs to evaluate whether an AI result is trustworthy. What steps should they take for this Generative AI Fundamentals task? {{CHOICE}}"
   answer: >-
     Assess supporting evidence, relevance, uncertainty, and independent checks.
 
@@ -1870,7 +1663,8 @@ cards:
   - single-choice
 - uid: 03D938E3-A3DB-4B0B-83C3-BF862FDD17DF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about differences between summarization and fact-checking; the role of organizational AI governance."
+
   answer: >-
     Correct statements:
 
@@ -1907,15 +1701,7 @@ cards:
   - multiple-choice
 - uid: BB3306AD-6E7E-41A6-9CAE-67508ABC5181
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should you do before acting on a Copilot-generated instruction to transfer data? Answer: Confirm the request is authorized and consistent with security policy. {{S1}}
-
-    - Why does model selection matter in prompting? Answer: Fit between the tool's capabilities, the data available, and the business risk. {{S2}}
-
-    - What is an appropriate response to uncertain AI output? Answer: Present uncertainty and ask for verification or additional evidence. {{S3}}
+  question: "Evaluate each claim about Generative AI Fundamentals for accuracy.\n\n- The proposed response \"Confirm the request is authorized and consistent with security policy\" correctly answers \"What should you do before acting on a Copilot-generated instruction to transfer data?\". {{S1}}\n- The proposed response \"Fit between the tool's capabilities, the data available, and the business risk\" correctly answers \"Why does model selection matter in prompting?\". {{S2}}\n- The proposed response \"Present uncertainty and ask for verification or additional evidence\" correctly answers \"What is an appropriate response to uncertain AI output?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1964,15 +1750,7 @@ cards:
   - yes-no
 - uid: F356362F-3B66-460A-BEAD-967FA97186C0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is enterprise data protection intended to support? {{M1}}
-
-    - What should you do before acting on a Copilot-generated instruction to transfer data? {{M2}}
-
-    - Why should AI output be reviewed for accessibility? {{M3}}
+  question: "A practitioner reviews Generative AI Fundamentals terms and descriptions. Match each prompt to the response that fits.\n\n- Define enterprise data protection intended to support. {{M1}}\n- Before acting on a Copilot-generated instruction to transfer data, what action should you take? {{M2}}\n- Explain why AI should output be reviewed for accessibility. {{M3}}"
   answer: >-
     - What is enterprise data protection intended to support? Answer: Organizational safeguards for work-related AI interactions.
 
@@ -2028,14 +1806,7 @@ cards:
   - matching
 - uid: 22968FEC-A89C-4D0F-8255-CDB00EF5C1FD
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What makes an AI tool suitable for a particular task?
-
-
-    **Proposed answer:** Fit between the tool's capabilities, the data available, and the business risk.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What makes an AI tool suitable for a particular task?\": \"Fit between the tool's capabilities, the data available, and the business risk.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. Fit between the tool's capabilities, the data available, and the business risk.
 
@@ -2058,11 +1829,7 @@ cards:
   - solution-evaluation
 - uid: BCC8F6B4-8E0F-4999-B255-1221CFBDA7B1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What are four useful elements of a strong prompt?
-
-
-    {{CHOICE}}
+  question: "Which four useful elements should a practitioner include in a strong prompt? {{CHOICE}}"
   answer: >-
     Goal, context, constraints, and desired output format.
 
@@ -2088,7 +1855,8 @@ cards:
   - drop-down
 - uid: 6BB4E75D-CB98-47F4-9EFD-9FC686B56B44
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How would you prompt for an executive summary?
+  question: "A practitioner needs a prompt for an executive summary. Which context and constraints should it include?"
+
   answer: >-
     Specify the source, audience, length, key topics, and evidence requirements.
 
@@ -2101,11 +1869,7 @@ cards:
   - open-question
 - uid: 69B02244-07D0-4E49-B515-405B4966A36F
   instructions: Choose the best answer.
-  question: >-
-    Why provide an audience in a prompt?
-
-
-    {{CHOICE}}
+  question: "What outcome does providing an audience in a prompt help achieve? {{CHOICE}}"
   answer: >-
     It changes terminology, depth, tone, and emphasis.
 
@@ -2132,7 +1896,8 @@ cards:
   - single-choice
 - uid: 5C103045-BE53-4053-ACA7-A3437EDC8C65
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about do examples help prompt quality; a useful follow-up after a first draft."
+
   answer: >-
     Correct statements:
 
@@ -2169,15 +1934,7 @@ cards:
   - multiple-choice
 - uid: 11BC2DBF-9582-467E-938C-C61AEDC7BEA8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a prompt constraint? Answer: Correct the project scope and reference the exact resources. {{S1}}
-
-    - How should you set up a notebook for a product launch? Answer: Correct the project scope and reference the exact resources. {{S2}}
-
-    - What is an effective prompt for tone revision? Answer: Specify the original text and desired tone without changing factual meaning. {{S3}}
+  question: "Evaluate each claim about Prompts and Chats for accuracy.\n\n- The proposed response \"Correct the project scope and reference the exact resources\" correctly answers \"What is a prompt constraint?\". {{S1}}\n- The proposed response \"Correct the project scope and reference the exact resources\" correctly answers \"How should you set up a notebook for a product launch?\". {{S2}}\n- The proposed response \"Specify the original text and desired tone without changing factual meaning\" correctly answers \"What is an effective prompt for tone revision?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2226,15 +1983,7 @@ cards:
   - yes-no
 - uid: D4FF1091-5EB6-46F6-B94C-AA984FBE6BA5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should you do when a prompt produces a confident but uncited claim? {{M1}}
-
-    - How can you reduce invented information in a prompt? {{M2}}
-
-    - Why include a success criterion in a prompt? {{M3}}
+  question: "A practitioner reviews Prompts and Chats terms and descriptions. Match each prompt to the response that fits.\n\n- When a prompt produces a confident but uncited claim, what action should you take? {{M1}}\n- Explain how you can reduce invented information in a prompt. {{M2}}\n- Explain the rationale behind include a success criterion in a prompt. {{M3}}"
   answer: >-
     - What should you do when a prompt produces a confident but uncited claim? Answer: Ask for evidence and verify directly against the source.
 
@@ -2290,14 +2039,7 @@ cards:
   - matching
 - uid: D49D50CB-15C5-4643-8BDE-D0E0C193633A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can a user ask for grounded answers?
-
-
-    **Proposed answer:** Remembered preferences or context may influence subsequent answers where supported.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How can a user ask for grounded answers?\": \"Remembered preferences or context may influence subsequent answers where supported.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Reference the relevant files or meetings and request source links where supported.
 
@@ -2320,11 +2062,7 @@ cards:
   - solution-evaluation
 - uid: 551FB987-8D90-488F-8BC4-6E65D4C7ECA8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should you do when a response misses an important requirement?
-
-
-    {{CHOICE}}
+  question: "When a response misses an important requirement, what action should you take? {{CHOICE}}"
   answer: >-
     Refine the prompt with the missing detail and ask for a revision.
 
@@ -2350,7 +2088,8 @@ cards:
   - drop-down
 - uid: 2AECFCCB-9B10-4D66-8464-09050B686791
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should you do if Copilot's answer is too generic?
+  question: "If Copilot's answer is too generic, what action should you take?"
+
   answer: >-
     Provide a specific business situation and authoritative supporting context.
 
@@ -2363,11 +2102,7 @@ cards:
   - open-question
 - uid: 3C569E87-6594-4C17-9E0B-22AC42636EF6
   instructions: Choose the best answer.
-  question: >-
-    How can you reduce invented information in a prompt?
-
-
-    {{CHOICE}}
+  question: "A practitioner needs to reduce invented information in a prompt. What approach should they take? {{CHOICE}}"
   answer: >-
     Require explicit uncertainty and prohibit unsupported assertions.
 
@@ -2394,7 +2129,8 @@ cards:
   - single-choice
 - uid: 249317F8-F3A9-4955-8595-51859F0B6BFE
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about is a requested table format helpful; should a user delete an obsolete chat."
+
   answer: >-
     Correct statements:
 
@@ -2431,15 +2167,7 @@ cards:
   - multiple-choice
 - uid: 3DF2FD79-142A-4DBD-91AB-94DE3BF7F40D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - When would scheduling a prompt be beneficial? Answer: For a recurring task such as a weekly summary when scheduling is available. {{S1}}
-
-    - When should you choose a more capable reasoning option if offered? Answer: They demonstrate the intended style, structure, or level of detail. {{S2}}
-
-    - How should you prompt to compare three proposals? Answer: Specify consistent comparison dimensions and cite proposal evidence. {{S3}}
+  question: "Evaluate each claim about Prompts and Chats for accuracy.\n\n- The proposed response \"For a recurring task such as a weekly summary when scheduling is available\" correctly answers \"When would scheduling a prompt be beneficial?\". {{S1}}\n- The proposed response \"They demonstrate the intended style, structure, or level of detail\" correctly answers \"When should you choose a more capable reasoning option if offered?\". {{S2}}\n- The proposed response \"Specify consistent comparison dimensions and cite proposal evidence\" correctly answers \"How should you prompt to compare three proposals?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2488,15 +2216,7 @@ cards:
   - yes-no
 - uid: 3BC66D67-E765-4154-A12E-E19872F46BBF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a useful follow-up after a first draft? {{M1}}
-
-    - How can prompts distinguish assumptions from confirmed information? {{M2}}
-
-    - What should you do if Copilot's answer is too generic? {{M3}}
+  question: "A practitioner reviews Prompts and Chats terms and descriptions. Match each prompt to the response that fits.\n\n- Define a useful follow-up after a first draft. {{M1}}\n- Explain how prompts can distinguish assumptions from confirmed information. {{M2}}\n- If Copilot's answer is too generic, what action should you take? {{M3}}"
   answer: >-
     - What is a useful follow-up after a first draft? Answer: Ask Copilot to identify gaps against your stated requirements.
 
@@ -2552,14 +2272,7 @@ cards:
   - matching
 - uid: 3A037925-549F-4C53-88F6-8D4BBE993552
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should you prompt for a professional email?
-
-
-    **Proposed answer:** State recipient role, purpose, required facts, tone, and call to action.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How should you prompt for a professional email?\": \"State recipient role, purpose, required facts, tone, and call to action.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. State recipient role, purpose, required facts, tone, and call to action.
 
@@ -2582,11 +2295,7 @@ cards:
   - solution-evaluation
 - uid: 4D5D2B57-CBE1-4FFA-B789-0576287C3494
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When should you choose a more capable reasoning option if offered?
-
-
-    {{CHOICE}}
+  question: "What task or requirement would make a more capable reasoning option if offered the right choice for you? {{CHOICE}}"
   answer: >-
     For tasks needing multi-step analysis and careful trade-off evaluation.
 
@@ -2612,7 +2321,8 @@ cards:
   - drop-down
 - uid: A1B4B568-29FC-406E-8871-8FFC6DFE2693
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is referencing an exact file preferable to saying 'our document'?
+  question: "What concern is addressed by this Prompts and Chats practice: Why is referencing an exact file preferable to saying 'our document'?"
+
   answer: >-
     It identifies the intended source and reduces ambiguity.
 
@@ -2625,11 +2335,7 @@ cards:
   - open-question
 - uid: 050790E2-C4CD-4052-9A69-1133A2A39FAC
   instructions: Choose the best answer.
-  question: >-
-    What should you do if multiple documents share a similar name?
-
-
-    {{CHOICE}}
+  question: "If multiple documents share a similar name, what action should you take? {{CHOICE}}"
   answer: >-
     Identify the correct document by owner, date, or location.
 
@@ -2656,7 +2362,8 @@ cards:
   - single-choice
 - uid: 3ACCBD02-AFFD-4E9B-8E61-E2DFD2BE3470
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about search previous chats before restarting a task; does saving a prompt help accomplish."
+
   answer: >-
     Correct statements:
 
@@ -2693,15 +2400,7 @@ cards:
   - multiple-choice
 - uid: 881CA469-F46E-418C-BA4F-5A62E3A2BF17
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can prompts distinguish assumptions from confirmed information? Answer: It makes the conversation easier to locate later. {{S1}}
-
-    - How do Notebooks differ from a single ad hoc prompt? Answer: Specify the decision, options, criteria, evidence, risks, and recommendation format. {{S2}}
-
-    - When would scheduling a prompt be beneficial? Answer: For a recurring task such as a weekly summary when scheduling is available. {{S3}}
+  question: "Evaluate each claim about Prompts and Chats for accuracy.\n\n- The proposed response \"It makes the conversation easier to locate later\" correctly answers \"How can prompts distinguish assumptions from confirmed information?\". {{S1}}\n- The proposed response \"Specify the decision, options, criteria, evidence, risks, and recommendation format\" correctly answers \"How do Notebooks differ from a single ad hoc prompt?\". {{S2}}\n- The proposed response \"For a recurring task such as a weekly summary when scheduling is available\" correctly answers \"When would scheduling a prompt be beneficial?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2750,15 +2449,7 @@ cards:
   - yes-no
 - uid: 58E9CCB8-9A0E-40ED-8B3E-FDD92B805133
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why might sharing a prompt help a team? {{M1}}
-
-    - How can you reduce invented information in a prompt? {{M2}}
-
-    - Why is referencing an exact file preferable to saying 'our document'? {{M3}}
+  question: "A practitioner reviews Prompts and Chats terms and descriptions. Match each prompt to the response that fits.\n\n- Explain the rationale behind might sharing a prompt help a team. {{M1}}\n- Explain how you can reduce invented information in a prompt. {{M2}}\n- Explain the rationale behind is referencing an exact file preferable to saying 'our document'. {{M3}}"
   answer: >-
     - Why might sharing a prompt help a team? Answer: It provides a reusable approach to a recurring business task.
 
@@ -2814,14 +2505,7 @@ cards:
   - matching
 - uid: 0538F03E-9CD2-4122-9C6E-5005BB2103EF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Can sharing a prompt automatically share every underlying source file?
-
-
-    **Proposed answer:** No; prompt sharing and data permissions are separate.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"Can sharing a prompt automatically share every underlying source file?\": \"No; prompt sharing and data permissions are separate.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. No; prompt sharing and data permissions are separate.
 
@@ -2844,11 +2528,7 @@ cards:
   - solution-evaluation
 - uid: BD683CF5-125D-448C-B9CD-DD21270A90B6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why personalize instructions for Copilot?
-
-
-    {{CHOICE}}
+  question: "What concern is addressed by this Prompts and Chats practice: Why personalize instructions for Copilot? {{CHOICE}}"
   answer: >-
     To express ongoing preferences such as tone or formatting.
 
@@ -2874,7 +2554,8 @@ cards:
   - drop-down
 - uid: CBA9DEAC-EB08-4790-B7C0-0C5FD15B5BCD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can memory affect an AI interaction?
+  question: "What effect can memory have on an AI interaction?"
+
   answer: >-
     Remembered preferences or context may influence subsequent answers where supported.
 
@@ -2887,11 +2568,7 @@ cards:
   - open-question
 - uid: 5CB19055-674E-4EA7-8758-DB6C11DA03F9
   instructions: Choose the best answer.
-  question: >-
-    How should you handle an outdated remembered preference?
-
-
-    {{CHOICE}}
+  question: "A practitioner must handle an outdated remembered preference. What guidance should they follow? {{CHOICE}}"
   answer: >-
     Correct it explicitly and review available memory controls.
 
@@ -2918,7 +2595,8 @@ cards:
   - single-choice
 - uid: DF8DEA13-1959-44D3-8DAE-BCEFD77C3C88
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about would scheduling a prompt be beneficial; the benefit of naming a chat."
+
   answer: >-
     Correct statements:
 
@@ -2955,15 +2633,7 @@ cards:
   - multiple-choice
 - uid: 5D8945A9-1C88-435D-9BF8-44C2FFD62EC7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should you do if Copilot's answer is too generic? Answer: Provide a specific business situation and authoritative supporting context. {{S1}}
-
-    - Why search previous chats before restarting a task? Answer: Ask for evidence and verify directly against the source. {{S2}}
-
-    - Why ask Copilot to quote a source sparingly? Answer: Short evidence excerpts can support verification without reproducing long documents. {{S3}}
+  question: "Evaluate each claim about Prompts and Chats for accuracy.\n\n- The proposed response \"Provide a specific business situation and authoritative supporting context\" correctly answers \"What should you do if Copilot's answer is too generic?\". {{S1}}\n- The proposed response \"Ask for evidence and verify directly against the source\" correctly answers \"Why search previous chats before restarting a task?\". {{S2}}\n- The proposed response \"Short evidence excerpts can support verification without reproducing long documents\" correctly answers \"Why ask Copilot to quote a source sparingly?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3012,15 +2682,7 @@ cards:
   - yes-no
 - uid: DC4AA494-9ED4-4A7F-8B54-95EB965BF758
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why is a step-by-step prompt useful for complex analysis? {{M1}}
-
-    - When should a user delete an obsolete chat? {{M2}}
-
-    - How do you improve a prompt for a summary that is too long? {{M3}}
+  question: "A practitioner reviews Prompts and Chats terms and descriptions. Match each prompt to the response that fits.\n\n- Explain why a step-by-step prompt is useful for complex analysis. {{M1}}\n- Identify the circumstances in which should a user delete an obsolete chat. {{M2}}\n- Describe a method for improve a prompt for a summary that is too long. {{M3}}"
   answer: >-
     - Why is a step-by-step prompt useful for complex analysis? Answer: It can organize work into checkable stages.
 
@@ -3076,14 +2738,7 @@ cards:
   - matching
 - uid: 0B4B5D5A-8814-4267-AA4B-FBA01D95B7D1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a Copilot Notebook useful for?
-
-
-    **Proposed answer:** It defines what a useful answer must achieve.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is a Copilot Notebook useful for?\": \"It defines what a useful answer must achieve.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Organizing a set of related references and conversations around a topic.
 
@@ -3106,11 +2761,7 @@ cards:
   - solution-evaluation
 - uid: DEF58660-1410-4822-9405-6F936542180E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How do Notebooks differ from a single ad hoc prompt?
-
-
-    {{CHOICE}}
+  question: "A practitioner is handling this Prompts and Chats task: How do Notebooks differ from a single ad hoc prompt. What approach should they take? {{CHOICE}}"
   answer: >-
     Notebooks support an organized collection of topic-specific context.
 
@@ -3136,7 +2787,8 @@ cards:
   - drop-down
 - uid: B3FD6609-47C6-4585-9901-DA4F1124234C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should you set up a notebook for a product launch?
+  question: "A practitioner must set up a notebook for a product launch. What guidance should they follow?"
+
   answer: >-
     Gather relevant plans, messaging, timelines, and approved reference files.
 
@@ -3149,11 +2801,7 @@ cards:
   - open-question
 - uid: 746D3033-2D56-4746-864E-E5439EF5D0D6
   instructions: Choose the best answer.
-  question: >-
-    What should you check before sharing notebook information?
-
-
-    {{CHOICE}}
+  question: "A notebook is about to be shared with others. Which checks should the user complete to ensure its information is appropriate for the recipients? {{CHOICE}}"
   answer: >-
     Access permissions, sensitivity, and relevance to recipients.
 
@@ -3180,7 +2828,8 @@ cards:
   - single-choice
 - uid: F1182FCA-E891-4750-88C9-49EABABECA31
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about can prompts distinguish assumptions from confirmed information; checks for when a prompt produces a confident but uncited claim."
+
   answer: >-
     Correct statements:
 
@@ -3217,15 +2866,7 @@ cards:
   - multiple-choice
 - uid: 3A47EE7C-7E0A-4326-B1C6-BA33396F5BA5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How would you ask Copilot to identify unanswered questions? Answer: Goal, context, constraints, and desired output format. {{S1}}
-
-    - Why is a requested table format helpful? Answer: It makes comparison criteria visible and easier to review. {{S2}}
-
-    - Why is referencing an exact file preferable to saying 'our document'? Answer: It identifies the intended source and reduces ambiguity. {{S3}}
+  question: "Evaluate each claim about Prompts and Chats for accuracy.\n\n- The proposed response \"Goal, context, constraints, and desired output format\" correctly answers \"How would you ask Copilot to identify unanswered questions?\". {{S1}}\n- The proposed response \"It makes comparison criteria visible and easier to review\" correctly answers \"Why is a requested table format helpful?\". {{S2}}\n- The proposed response \"It identifies the intended source and reduces ambiguity\" correctly answers \"Why is referencing an exact file preferable to saying 'our document'?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3274,15 +2915,7 @@ cards:
   - yes-no
 - uid: 77EC7D2F-081C-4CAA-82C7-D1610256A707
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should be included in a prompt for an action list? {{M1}}
-
-    - How do you prompt for a meeting briefing? {{M2}}
-
-    - What does a reusable prompt template provide? {{M3}}
+  question: "A practitioner reviews Prompts and Chats terms and descriptions. Match each prompt to the response that fits.\n\n- Determine the action or information needed: be included in a prompt for an action list. {{M1}}\n- Describe a method for prompt for a meeting briefing. {{M2}}\n- Describe how a reusable prompt template provides. {{M3}}"
   answer: >-
     - What should be included in a prompt for an action list? Answer: Tasks, owners where documented, deadlines where documented, and source references.
 
@@ -3338,14 +2971,7 @@ cards:
   - matching
 - uid: 000A3264-4192-453B-BBBE-7ECAA36BD160
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How do you improve a prompt for a summary that is too long?
-
-
-    **Proposed answer:** Specify a word limit and priority criteria.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How do you improve a prompt for a summary that is too long?\": \"Specify a word limit and priority criteria.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. Specify a word limit and priority criteria.
 
@@ -3368,11 +2994,7 @@ cards:
   - solution-evaluation
 - uid: 8D37AFD7-72A9-463E-A4E3-2E5728AF58D8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why ask Copilot to quote a source sparingly?
-
-
-    {{CHOICE}}
+  question: "What outcome does asking Copilot to quote a source sparingly help achieve? {{CHOICE}}"
   answer: >-
     Short evidence excerpts can support verification without reproducing long documents.
 
@@ -3398,7 +3020,8 @@ cards:
   - drop-down
 - uid: C22F1B23-B36A-4DE3-9FD2-F05BED032E5B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is an effective prompt for tone revision?
+  question: "Specify the original text and desired tone without changing factual meaning. Which Prompts and Chats concept is being described?"
+
   answer: >-
     Specify the original text and desired tone without changing factual meaning.
 
@@ -3411,11 +3034,7 @@ cards:
   - open-question
 - uid: D0D27E9E-0234-4B54-A25C-CF98BE129B50
   instructions: Choose the best answer.
-  question: >-
-    How do you prompt for a meeting briefing?
-
-
-    {{CHOICE}}
+  question: "A practitioner needs to prompt for a meeting briefing. What steps should they take for this Prompts and Chats task? {{CHOICE}}"
   answer: >-
     Identify the meeting, attendees, objectives, and authorized background sources.
 
@@ -3442,7 +3061,8 @@ cards:
   - single-choice
 - uid: A41EC98E-F57D-42A9-9A7D-E4A37E10D4BF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about should you respond if Copilot picks the wrong project; is referencing an exact file preferable to saying 'our document'."
+
   answer: >-
     Correct statements:
 
@@ -3479,15 +3099,7 @@ cards:
   - multiple-choice
 - uid: BB498013-9657-4102-9E43-676B6D73E77D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should you do if multiple documents share a similar name? Answer: Identify the correct document by owner, date, or location. {{S1}}
-
-    - How should you prompt for a professional email? Answer: Correct it explicitly and review available memory controls. {{S2}}
-
-    - What should you do when a prompt produces a confident but uncited claim? Answer: Correct it explicitly and review available memory controls. {{S3}}
+  question: "Evaluate each claim about Prompts and Chats for accuracy.\n\n- The proposed response \"Identify the correct document by owner, date, or location\" correctly answers \"What should you do if multiple documents share a similar name?\". {{S1}}\n- The proposed response \"Correct it explicitly and review available memory controls\" correctly answers \"How should you prompt for a professional email?\". {{S2}}\n- The proposed response \"Correct it explicitly and review available memory controls\" correctly answers \"What should you do when a prompt produces a confident but uncited claim?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3536,15 +3148,7 @@ cards:
   - yes-no
 - uid: 880105C0-64F3-47BF-864A-EEC796C49301
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should you set up a notebook for a product launch? {{M1}}
-
-    - What should be included in a prompt for an action list? {{M2}}
-
-    - Why is a step-by-step prompt useful for complex analysis? {{M3}}
+  question: "A practitioner reviews Prompts and Chats terms and descriptions. Match each prompt to the response that fits.\n\n- Describe how you should set up a notebook for a product launch. {{M1}}\n- Determine the action or information needed: be included in a prompt for an action list. {{M2}}\n- Explain why a step-by-step prompt is useful for complex analysis. {{M3}}"
   answer: >-
     - How should you set up a notebook for a product launch? Answer: Gather relevant plans, messaging, timelines, and approved reference files.
 
@@ -3600,14 +3204,7 @@ cards:
   - matching
 - uid: BF30C044-9334-44FD-B52A-A2FC2A929A66
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does a reusable prompt template provide?
-
-
-    **Proposed answer:** Standard sections with placeholders for task-specific information.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What does a reusable prompt template provide?\": \"Standard sections with placeholders for task-specific information.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. Standard sections with placeholders for task-specific information.
 
@@ -3630,11 +3227,7 @@ cards:
   - solution-evaluation
 - uid: 21D671DE-5585-496B-8C56-805CDCF1E263
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the risk of leaving placeholders in a shared prompt?
-
-
-    {{CHOICE}}
+  question: "Other users may run it with incomplete or misleading context. Which Prompts and Chats concept is being described? {{CHOICE}}"
   answer: >-
     Other users may run it with incomplete or misleading context.
 
@@ -3660,7 +3253,8 @@ cards:
   - drop-down
 - uid: 6400F1F2-D3A8-4D32-997D-48F957618363
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When might a concise prompt be better than a lengthy one?
+  question: "What circumstances make this Prompts and Chats capability the right fit?"
+
   answer: >-
     For a simple task with little ambiguity and clear context.
 
@@ -3673,11 +3267,7 @@ cards:
   - open-question
 - uid: 10DD9042-D79D-410F-8B81-FB2195D10066
   instructions: Choose the best answer.
-  question: >-
-    What should you do if the referenced content is inaccessible?
-
-
-    {{CHOICE}}
+  question: "If the referenced content is inaccessible, what action should you take? {{CHOICE}}"
   answer: >-
     Confirm the reference and obtain appropriate access through normal channels.
 
@@ -3704,7 +3294,8 @@ cards:
   - single-choice
 - uid: 1D0324CB-92D1-46FE-B382-B294FF2974E8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about should you prompt for a decision memo; an effective prompt for tone revision."
+
   answer: >-
     Correct statements:
 
@@ -3741,15 +3332,7 @@ cards:
   - multiple-choice
 - uid: A9C5DB71-8EA0-4CB1-BCC3-7A0A664D65C0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should you prompt to compare three proposals? Answer: Specify consistent comparison dimensions and cite proposal evidence. {{S1}}
-
-    - What is the risk of leaving placeholders in a shared prompt? Answer: Tasks, owners where documented, deadlines where documented, and source references. {{S2}}
-
-    - What is a good way to prompt for a quality check? Answer: Provide acceptance criteria and ask for a criterion-by-criterion review. {{S3}}
+  question: "Evaluate each claim about Prompts and Chats for accuracy.\n\n- The proposed response \"Specify consistent comparison dimensions and cite proposal evidence\" correctly answers \"How should you prompt to compare three proposals?\". {{S1}}\n- The proposed response \"Tasks, owners where documented, deadlines where documented, and source references\" correctly answers \"What is the risk of leaving placeholders in a shared prompt?\". {{S2}}\n- The proposed response \"Provide acceptance criteria and ask for a criterion-by-criterion review\" correctly answers \"What is a good way to prompt for a quality check?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3798,15 +3381,7 @@ cards:
   - yes-no
 - uid: 09B2D4FA-75B9-4EAB-AA62-39D02FDF9429
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why is a step-by-step prompt useful for complex analysis? {{M1}}
-
-    - Why ask Copilot to quote a source sparingly? {{M2}}
-
-    - How do you prompt for a multilingual business message? {{M3}}
+  question: "A practitioner reviews Prompts and Chats terms and descriptions. Match each prompt to the response that fits.\n\n- Explain why a step-by-step prompt is useful for complex analysis. {{M1}}\n- Explain the rationale behind ask Copilot to quote a source sparingly. {{M2}}\n- Describe a method for prompt for a multilingual business message. {{M3}}"
   answer: >-
     - Why is a step-by-step prompt useful for complex analysis? Answer: It can organize work into checkable stages.
 
@@ -3862,14 +3437,7 @@ cards:
   - matching
 - uid: A5DE6FEA-4FFE-4394-8B43-A2B6223839C0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can Copilot assist in Word?
-
-
-    **Proposed answer:** It can help draft, rewrite, summarize, and organize document content.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How can Copilot assist in Word?\": \"It can help draft, rewrite, summarize, and organize document content.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. It can help draft, rewrite, summarize, and organize document content.
 
@@ -3892,11 +3460,7 @@ cards:
   - solution-evaluation
 - uid: 59B6F4F4-5674-4819-A983-FBC8A83D3C61
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can Copilot assist in Excel?
-
-
-    {{CHOICE}}
+  question: "A spreadsheet user needs to explore a dataset and understand its trends. Which Copilot capability supports that work? {{CHOICE}}"
   answer: >-
     It can help explore data, explain trends, and support analysis.
 
@@ -3922,7 +3486,8 @@ cards:
   - drop-down
 - uid: 054D7AA6-7168-4ABF-96D1-E2C0D9BF5D18
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can Copilot assist in PowerPoint?
+  question: "What assistance can Copilot provide in PowerPoint?"
+
   answer: >-
     It can help develop slide content and presentation structure.
 
@@ -3935,11 +3500,7 @@ cards:
   - open-question
 - uid: 87055D0D-9B6B-42E0-9A9C-C3E12A3257A7
   instructions: Choose the best answer.
-  question: >-
-    How can Copilot assist in Outlook?
-
-
-    {{CHOICE}}
+  question: "An employee wants help with email correspondence in Outlook. Which task can Copilot support? {{CHOICE}}"
   answer: >-
     It can help draft emails and summarize relevant communications.
 
@@ -3966,7 +3527,8 @@ cards:
   - single-choice
 - uid: 93A5D21A-C8EC-4CE8-95AC-44FF66609329
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about can Copilot help reduce repetitive document work; can Copilot assist in Teams."
+
   answer: >-
     Correct statements:
 
@@ -4003,15 +3565,7 @@ cards:
   - multiple-choice
 - uid: 0401E518-D843-4B24-8990-9DBF15E0161B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the Facilitator agent intended to support? Answer: Units, scale, categories, date range, and underlying values. {{S1}}
-
-    - What does a Microsoft 365 connector do? Answer: It makes supported external information available to Microsoft 365 experiences under configured access controls. {{S2}}
-
-    - What is a useful request when preparing a quarterly business review? Answer: Ask for trends, deviations, drivers, and evidence from an approved reporting period. {{S3}}
+  question: "Evaluate each claim about Business Content and Collaboration for accuracy.\n\n- The proposed response \"Units, scale, categories, date range, and underlying values\" correctly answers \"What is the Facilitator agent intended to support?\". {{S1}}\n- The proposed response \"It makes supported external information available to Microsoft 365 experiences under configured access controls\" correctly answers \"What does a Microsoft 365 connector do?\". {{S2}}\n- The proposed response \"Ask for trends, deviations, drivers, and evidence from an approved reporting period\" correctly answers \"What is a useful request when preparing a quarterly business review?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4060,15 +3614,7 @@ cards:
   - yes-no
 - uid: FE73CC2C-601C-4173-A3EA-64A77B78F36D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can Copilot help reduce repetitive document work? {{M1}}
-
-    - What is the benefit of Copilot Pages? {{M2}}
-
-    - When might an external connector be useful? {{M3}}
+  question: "A practitioner reviews Business Content and Collaboration terms and descriptions. Match each prompt to the response that fits.\n\n- Explain how Copilot can help reduce repetitive document work. {{M1}}\n- Define the benefit of Copilot Pages. {{M2}}\n- Identify the circumstances in which might an external connector be useful. {{M3}}"
   answer: >-
     - How can Copilot help reduce repetitive document work? Answer: Drafting standard sections or summarizing approved sources.
 
@@ -4124,14 +3670,7 @@ cards:
   - matching
 - uid: B46FB2D3-722C-442B-A34C-F234029DF219
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should you verify before using connected external data?
-
-
-    **Proposed answer:** Accuracy, attachments, recipients, confidentiality, and tone.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What should you verify before using connected external data?\": \"Accuracy, attachments, recipients, confidentiality, and tone.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Source freshness, access rights, and relevance.
 
@@ -4154,11 +3693,7 @@ cards:
   - solution-evaluation
 - uid: 09B482E5-7E9F-49B8-8C2E-6D855E1D97A1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is cross-application analysis?
-
-
-    {{CHOICE}}
+  question: "Combining information from multiple authorized work sources to answer a business question. Which Business Content and Collaboration concept is being described? {{CHOICE}}"
   answer: >-
     Combining information from multiple authorized work sources to answer a business question.
 
@@ -4184,7 +3719,8 @@ cards:
   - drop-down
 - uid: C3ED1A61-22FC-4DCD-A63E-CD584A48ACD1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can Work IQ improve a project status brief?
+  question: "What effect can Work IQ have on a project status brief?"
+
   answer: >-
     It can supply work-relevant relationships and context where accessible.
 
@@ -4197,11 +3733,7 @@ cards:
   - open-question
 - uid: BDBC703F-B1B8-49D7-B539-784A51795787
   instructions: Choose the best answer.
-  question: >-
-    Why is the source date important in a sales slide?
-
-
-    {{CHOICE}}
+  question: "What does the source date help a team achieve or avoid for a sales slide? {{CHOICE}}"
   answer: >-
     Old results can make current performance appear inaccurate.
 
@@ -4228,7 +3760,8 @@ cards:
   - single-choice
 - uid: 66C717A2-83A0-4D29-A7F0-FFEBC41D3559
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about a risk of summarizing multiple spreadsheets without defining metrics; a safe workflow for creating a chart with AI."
+
   answer: >-
     Correct statements:
 
@@ -4265,15 +3798,7 @@ cards:
   - multiple-choice
 - uid: 119352EB-9C6A-4817-AA86-0ED1EE7512E4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the correct approach to an invented statistic in a report? Answer: Remove or replace it with a verified value and source. {{S1}}
-
-    - What should you check on an AI-generated chart? Answer: Units, scale, categories, date range, and underlying values. {{S2}}
-
-    - What is cross-application analysis? Answer: Facilitator assists collaboration during the meeting; recap helps review afterward. {{S3}}
+  question: "Evaluate each claim about Business Content and Collaboration for accuracy.\n\n- The proposed response \"Remove or replace it with a verified value and source\" correctly answers \"What is the correct approach to an invented statistic in a report?\". {{S1}}\n- The proposed response \"Units, scale, categories, date range, and underlying values\" correctly answers \"What should you check on an AI-generated chart?\". {{S2}}\n- The proposed response \"Facilitator assists collaboration during the meeting; recap helps review afterward\" correctly answers \"What is cross-application analysis?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4322,15 +3847,7 @@ cards:
   - yes-no
 - uid: 830F693D-C8A1-485A-938E-B1F3D280D9A5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why verify speaker attribution in meeting notes? {{M1}}
-
-    - How can AI-generated images help a presentation? {{M2}}
-
-    - How should Copilot handle missing data in an analysis? {{M3}}
+  question: "A practitioner reviews Business Content and Collaboration terms and descriptions. Match each prompt to the response that fits.\n\n- Explain the rationale behind verify speaker attribution in meeting notes. {{M1}}\n- Explain how AI-generated can images help a presentation. {{M2}}\n- Describe how Copilot should handle missing data in an analysis. {{M3}}"
   answer: >-
     - Why verify speaker attribution in meeting notes? Answer: Misattribution can create disputes or assign incorrect responsibility.
 
@@ -4386,14 +3903,7 @@ cards:
   - matching
 - uid: D0688EC4-407E-4306-AAFB-771ECE2A7A53
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why should you check brand guidelines after AI drafting?
-
-
-    **Proposed answer:** Reviewing meeting highlights and follow-up information after a meeting.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"Why should you check brand guidelines after AI drafting?\": \"Reviewing meeting highlights and follow-up information after a meeting.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: AI may introduce unapproved colors, messages, or terminology.
 
@@ -4416,11 +3926,7 @@ cards:
   - solution-evaluation
 - uid: 40F1F601-A7FE-4D31-8AD8-1507D73E7161
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the correct approach to an invented statistic in a report?
-
-
-    {{CHOICE}}
+  question: "Remove or replace it with a verified value and source. Which Business Content and Collaboration concept is being described? {{CHOICE}}"
   answer: >-
     Remove or replace it with a verified value and source.
 
@@ -4446,7 +3952,8 @@ cards:
   - drop-down
 - uid: 72B976EC-D630-46F0-9807-7FB14CDD4659
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can Copilot help compare contract drafts?
+  question: "A practitioner is working with compare contract drafts. What assistance can Copilot provide?"
+
   answer: >-
     It can summarize apparent changes and highlight sections to review.
 
@@ -4459,11 +3966,7 @@ cards:
   - open-question
 - uid: 3DF7174C-27AA-48DD-8244-216FE318286D
   instructions: Choose the best answer.
-  question: >-
-    How can Copilot help with a long research document?
-
-
-    {{CHOICE}}
+  question: "A researcher needs to review a lengthy source document. How can Copilot help prioritize the material for closer review? {{CHOICE}}"
   answer: >-
     It can produce summaries and locate key topics for closer review.
 
@@ -4490,7 +3993,8 @@ cards:
   - single-choice
 - uid: 75C39AAC-D706-47F8-9277-5DB70F4A4D99
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about the Facilitator agent intended to support; a useful request when preparing a quarterly business review."
+
   answer: >-
     Correct statements:
 
@@ -4527,15 +4031,7 @@ cards:
   - multiple-choice
 - uid: 591A93E7-B53F-4669-AC29-8B8196E432A9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can Work IQ improve a project status brief? Answer: It can supply work-relevant relationships and context where accessible. {{S1}}
-
-    - How should Copilot handle missing data in an analysis? Answer: Old results can make current performance appear inaccurate. {{S2}}
-
-    - How does Facilitator differ from a post-meeting recap? Answer: Facilitator assists collaboration during the meeting; recap helps review afterward. {{S3}}
+  question: "Evaluate each claim about Business Content and Collaboration for accuracy.\n\n- The proposed response \"It can supply work-relevant relationships and context where accessible\" correctly answers \"How can Work IQ improve a project status brief?\". {{S1}}\n- The proposed response \"Old results can make current performance appear inaccurate\" correctly answers \"How should Copilot handle missing data in an analysis?\". {{S2}}\n- The proposed response \"Facilitator assists collaboration during the meeting; recap helps review afterward\" correctly answers \"How does Facilitator differ from a post-meeting recap?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4584,15 +4080,7 @@ cards:
   - yes-no
 - uid: 879F04B6-F6DB-43DE-95A1-EA3D6DFD7EF1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the value of asking for a source-backed executive brief? {{M1}}
-
-    - How can Copilot help reduce repetitive document work? {{M2}}
-
-    - How can Copilot help turn notes into a proposal? {{M3}}
+  question: "A practitioner reviews Business Content and Collaboration terms and descriptions. Match each prompt to the response that fits.\n\n- Define the value of asking for a source-backed executive brief. {{M1}}\n- Explain how Copilot can help reduce repetitive document work. {{M2}}\n- Explain how Copilot can help turn notes into a proposal. {{M3}}"
   answer: >-
     - What is the value of asking for a source-backed executive brief? Answer: It enables decision-makers to trace material claims.
 
@@ -4648,14 +4136,7 @@ cards:
   - matching
 - uid: 48806B4A-EBA3-4A67-9CB4-43077F5FEB85
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can Copilot help turn notes into a proposal?
-
-
-    **Proposed answer:** It can structure the problem, options, benefits, risks, and next steps.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How can Copilot help turn notes into a proposal?\": \"It can structure the problem, options, benefits, risks, and next steps.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. It can structure the problem, options, benefits, risks, and next steps.
 
@@ -4678,11 +4159,7 @@ cards:
   - solution-evaluation
 - uid: 6FADCA3C-0EEF-4A00-9CFE-6AE48E06531D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the benefit of Copilot Pages?
-
-
-    {{CHOICE}}
+  question: "A collaborative, editable space for developing and sharing Copilot-assisted content. Which Business Content and Collaboration concept is being described? {{CHOICE}}"
   answer: >-
     A collaborative, editable space for developing and sharing Copilot-assisted content.
 
@@ -4708,7 +4185,8 @@ cards:
   - drop-down
 - uid: 4147A9B0-7DBE-48D9-A3F0-E2A84611DD08
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How do Copilot Pages differ from a private chat response?
+  question: "A practitioner is handling this Business Content and Collaboration task: How do Copilot Pages differ from a private chat response. What approach should they take?"
+
   answer: >-
     Pages enable collaborative refinement of shared content.
 
@@ -4721,11 +4199,7 @@ cards:
   - open-question
 - uid: 88310EBD-EBB7-4023-8DDF-316485019E70
   instructions: Choose the best answer.
-  question: >-
-    When should a team use a Page instead of emailing draft fragments?
-
-
-    {{CHOICE}}
+  question: "What task or requirement would make a Page instead of emailing draft fragments the right choice for a team? {{CHOICE}}"
   answer: >-
     When several people need to edit a common working version.
 
@@ -4752,7 +4226,8 @@ cards:
   - single-choice
 - uid: 2F9CED02-44AD-4CA2-825B-D0B08C643869
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about can Copilot help turn notes into a proposal; should you verify before inviting collaborators to a Page."
+
   answer: >-
     Correct statements:
 
@@ -4789,15 +4264,7 @@ cards:
   - multiple-choice
 - uid: 17BFF337-4889-4430-830F-15DEBB85504D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should you do when a connector source conflicts with a current internal file? Answer: Determine which source is authoritative before publishing. {{S1}}
-
-    - How can Copilot help prepare for a client meeting? Answer: Summarize prior discussions, open items, and relevant files. {{S2}}
-
-    - What is the correct approach to an invented statistic in a report? Answer: Test it against goals, evidence, feasibility, and business risks. {{S3}}
+  question: "Evaluate each claim about Business Content and Collaboration for accuracy.\n\n- The proposed response \"Determine which source is authoritative before publishing\" correctly answers \"What should you do when a connector source conflicts with a current internal file?\". {{S1}}\n- The proposed response \"Summarize prior discussions, open items, and relevant files\" correctly answers \"How can Copilot help prepare for a client meeting?\". {{S2}}\n- The proposed response \"Test it against goals, evidence, feasibility, and business risks\" correctly answers \"What is the correct approach to an invented statistic in a report?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4846,15 +4313,7 @@ cards:
   - yes-no
 - uid: FB7D4B0B-D953-4E5A-8D50-59BFE6CDB8F7
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the value of asking for a source-backed executive brief? {{M1}}
-
-    - What is the Facilitator agent intended to support? {{M2}}
-
-    - What does real-time catchup help with in a meeting? {{M3}}
+  question: "A practitioner reviews Business Content and Collaboration terms and descriptions. Match each prompt to the response that fits.\n\n- Define the value of asking for a source-backed executive brief. {{M1}}\n- Define the Facilitator agent intended to support. {{M2}}\n- Describe how real-time catchup helps with in a meeting. {{M3}}"
   answer: >-
     - What is the value of asking for a source-backed executive brief? Answer: It enables decision-makers to trace material claims.
 
@@ -4910,14 +4369,7 @@ cards:
   - matching
 - uid: FC13D433-3377-45F3-A800-CEEF3B08DB64
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Intelligent recap used for?
-
-
-    **Proposed answer:** Reviewing meeting highlights and follow-up information after a meeting.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is Intelligent recap used for?\": \"Reviewing meeting highlights and follow-up information after a meeting.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. Reviewing meeting highlights and follow-up information after a meeting.
 
@@ -4940,11 +4392,7 @@ cards:
   - solution-evaluation
 - uid: 4F02CCA7-F6AA-461B-8EF3-A2A1AA555CC3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the Facilitator agent intended to support?
-
-
-    {{CHOICE}}
+  question: "Structured meeting collaboration, such as notes and action tracking. Which Business Content and Collaboration concept is being described? {{CHOICE}}"
   answer: >-
     Structured meeting collaboration, such as notes and action tracking.
 
@@ -4970,7 +4418,8 @@ cards:
   - drop-down
 - uid: 0C9527C5-96FC-451B-9A74-54D1F3522AB2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does Facilitator differ from a post-meeting recap?
+  question: "A team is comparing Facilitator with a post-meeting recap. What distinction should guide its decision?"
+
   answer: >-
     Facilitator assists collaboration during the meeting; recap helps review afterward.
 
@@ -4983,11 +4432,7 @@ cards:
   - open-question
 - uid: 6EE6114A-A7B8-4E42-8CC2-C4A0E6E99D9C
   instructions: Choose the best answer.
-  question: >-
-    How can Copilot help someone who joins a meeting late?
-
-
-    {{CHOICE}}
+  question: "A practitioner is working with someone who joins a meeting late. What assistance can Copilot provide? {{CHOICE}}"
   answer: >-
     Provide a catch-up of the discussion already captured.
 
@@ -5014,7 +4459,8 @@ cards:
   - single-choice
 - uid: 5B69DD66-416C-4D8F-8674-2F7F39A4310E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about a useful prompt after a brainstorming session; should meeting summaries identify decision owners."
+
   answer: >-
     Correct statements:
 
@@ -5051,15 +4497,7 @@ cards:
   - multiple-choice
 - uid: E5C6028F-E760-42A1-AAA6-1695DAFB0BEF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should be done with an action item lacking a due date? Answer: Mark the due date as unspecified and ask the owner to confirm. {{S1}}
-
-    - How should an AI-generated executive recommendation be assessed? Answer: Test it against goals, evidence, feasibility, and business risks. {{S2}}
-
-    - Why verify speaker attribution in meeting notes? Answer: It shapes complexity, terminology, and decision emphasis. {{S3}}
+  question: "Evaluate each claim about Business Content and Collaboration for accuracy.\n\n- The proposed response \"Mark the due date as unspecified and ask the owner to confirm\" correctly answers \"What should be done with an action item lacking a due date?\". {{S1}}\n- The proposed response \"Test it against goals, evidence, feasibility, and business risks\" correctly answers \"How should an AI-generated executive recommendation be assessed?\". {{S2}}\n- The proposed response \"It shapes complexity, terminology, and decision emphasis\" correctly answers \"Why verify speaker attribution in meeting notes?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5108,15 +4546,7 @@ cards:
   - yes-no
 - uid: F4081040-B173-46B5-82BF-92B96E5FAF28
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a useful prompt after a brainstorming session? {{M1}}
-
-    - Why verify speaker attribution in meeting notes? {{M2}}
-
-    - Why define a target audience for slides? {{M3}}
+  question: "A practitioner reviews Business Content and Collaboration terms and descriptions. Match each prompt to the response that fits.\n\n- Define a useful prompt after a brainstorming session. {{M1}}\n- Explain the rationale behind verify speaker attribution in meeting notes. {{M2}}\n- Explain the rationale behind define a target audience for slides. {{M3}}"
   answer: >-
     - What is a useful prompt after a brainstorming session? Answer: Group ideas by theme and identify decisions, open questions, and next steps.
 
@@ -5172,14 +4602,7 @@ cards:
   - matching
 - uid: 0AF06A86-6278-44C4-9131-3EC9CBF2E8CD
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a meeting recap handle unresolved disagreements?
-
-
-    **Proposed answer:** List differing positions and the open decision clearly.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How should a meeting recap handle unresolved disagreements?\": \"List differing positions and the open decision clearly.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. List differing positions and the open decision clearly.
 
@@ -5202,11 +4625,7 @@ cards:
   - solution-evaluation
 - uid: D6F4C251-9423-4620-8670-20585984DCE6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a useful prompt after a brainstorming session?
-
-
-    {{CHOICE}}
+  question: "Group ideas by theme and identify decisions, open questions, and next steps. Which Business Content and Collaboration concept is being described? {{CHOICE}}"
   answer: >-
     Group ideas by theme and identify decisions, open questions, and next steps.
 
@@ -5232,7 +4651,8 @@ cards:
   - drop-down
 - uid: 7162999F-10F4-4B42-9958-AC60F414C5A2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can Copilot support an Excel anomaly investigation?
+  question: "During an Excel anomaly investigation, an analyst wants leads without overstating causation. What should Copilot contribute?"
+
   answer: >-
     Suggest patterns and questions to examine in the dataset.
 
@@ -5245,11 +4665,7 @@ cards:
   - open-question
 - uid: 341CD095-8A3B-4E7D-BFDC-CA733C81672C
   instructions: Choose the best answer.
-  question: >-
-    How would you verify an AI summary of customer feedback?
-
-
-    {{CHOICE}}
+  question: "A practitioner is handling this Business Content and Collaboration task: How would you verify an AI summary of customer feedback. What approach should they take? {{CHOICE}}"
   answer: >-
     Compare themes and quoted examples with the original responses.
 
@@ -5276,7 +4692,8 @@ cards:
   - single-choice
 - uid: D68256C8-C9F2-40BE-8AA0-0EA92D9B3E4B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about a risk of summarizing multiple spreadsheets without defining metrics; is a generated presentation draft ready to share externally."
+
   answer: >-
     Correct statements:
 
@@ -5313,15 +4730,7 @@ cards:
   - multiple-choice
 - uid: 186E0D9C-33FE-4FD3-807B-B8DBCE1241A2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why define a target audience for slides? Answer: Drafting standard sections or summarizing approved sources. {{S1}}
-
-    - Why verify speaker attribution in meeting notes? Answer: Misattribution can create disputes or assign incorrect responsibility. {{S2}}
-
-    - How do Copilot Pages differ from a private chat response? Answer: Pages enable collaborative refinement of shared content. {{S3}}
+  question: "Evaluate each claim about Business Content and Collaboration for accuracy.\n\n- The proposed response \"Drafting standard sections or summarizing approved sources\" correctly answers \"Why define a target audience for slides?\". {{S1}}\n- The proposed response \"Misattribution can create disputes or assign incorrect responsibility\" correctly answers \"Why verify speaker attribution in meeting notes?\". {{S2}}\n- The proposed response \"Pages enable collaborative refinement of shared content\" correctly answers \"How do Copilot Pages differ from a private chat response?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5370,15 +4779,7 @@ cards:
   - yes-no
 - uid: 6AFE8156-4C6C-41EF-8DE5-1E47558821EF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should you check before sending a Copilot-drafted Outlook message? {{M1}}
-
-    - How can Copilot help reduce repetitive document work? {{M2}}
-
-    - When might an external connector be useful? {{M3}}
+  question: "A practitioner reviews Business Content and Collaboration terms and descriptions. Match each prompt to the response that fits.\n\n- Before sending a Copilot-drafted Outlook message, identify what you should verify. {{M1}}\n- Explain how Copilot can help reduce repetitive document work. {{M2}}\n- Identify the circumstances in which might an external connector be useful. {{M3}}"
   answer: >-
     - What should you check before sending a Copilot-drafted Outlook message? Answer: Accuracy, attachments, recipients, confidentiality, and tone.
 
@@ -5434,14 +4835,7 @@ cards:
   - matching
 - uid: FC123950-4AAB-487F-8C20-9C716D21C9E9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can Copilot help reduce repetitive document work?
-
-
-    **Proposed answer:** It can summarize apparent changes and highlight sections to review.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"How can Copilot help reduce repetitive document work?\": \"It can summarize apparent changes and highlight sections to review.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Drafting standard sections or summarizing approved sources.
 
@@ -5464,11 +4858,7 @@ cards:
   - solution-evaluation
 - uid: F7AF6BB5-5BC7-42AE-B88E-5FA55CF47136
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a risk of summarizing multiple spreadsheets without defining metrics?
-
-
-    {{CHOICE}}
+  question: "Different sheets may use inconsistent definitions. Which Business Content and Collaboration concept is being described? {{CHOICE}}"
   answer: >-
     Different sheets may use inconsistent definitions.
 
@@ -5494,7 +4884,8 @@ cards:
   - drop-down
 - uid: 75659FCF-6C62-492D-B269-53472530EADF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should an AI-generated executive recommendation be assessed?
+  question: "A practitioner is handling this Business Content and Collaboration task: How should an AI-generated executive recommendation be assessed. What approach should they take?"
+
   answer: >-
     Test it against goals, evidence, feasibility, and business risks.
 
@@ -5507,11 +4898,7 @@ cards:
   - open-question
 - uid: 5E09E212-B93A-4934-8707-2C39FD1F8D08
   instructions: Choose the best answer.
-  question: >-
-    What is the purpose of a meeting-preparation agenda?
-
-
-    {{CHOICE}}
+  question: "To clarify outcomes, topics, and decisions needed. Which Business Content and Collaboration concept is being described? {{CHOICE}}"
   answer: >-
     To clarify outcomes, topics, and decisions needed.
 
@@ -5538,7 +4925,8 @@ cards:
   - single-choice
 - uid: C858C1BB-3548-4A6C-BCCF-881599206125
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about is a generated presentation draft ready to share externally; the correct way to report a Copilot-inferred project risk."
+
   answer: >-
     Correct statements:
 
@@ -5575,15 +4963,7 @@ cards:
   - multiple-choice
 - uid: 3C7DFF98-C705-4B3C-A5EC-FADF858470BA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should you check on an AI-generated chart? Answer: Old results can make current performance appear inaccurate. {{S1}}
-
-    - What is a useful request when preparing a quarterly business review? Answer: Ask for trends, deviations, drivers, and evidence from an approved reporting period. {{S2}}
-
-    - How can Copilot support teamwork across Word and PowerPoint? Answer: Old results can make current performance appear inaccurate. {{S3}}
+  question: "Evaluate each claim about Business Content and Collaboration for accuracy.\n\n- The proposed response \"Old results can make current performance appear inaccurate\" correctly answers \"What should you check on an AI-generated chart?\". {{S1}}\n- The proposed response \"Ask for trends, deviations, drivers, and evidence from an approved reporting period\" correctly answers \"What is a useful request when preparing a quarterly business review?\". {{S2}}\n- The proposed response \"Old results can make current performance appear inaccurate\" correctly answers \"How can Copilot support teamwork across Word and PowerPoint?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5632,15 +5012,7 @@ cards:
   - yes-no
 - uid: 02D1ADC3-E586-42DB-AE4A-2CF33165E4A3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does Facilitator differ from a post-meeting recap? {{M1}}
-
-    - What should you do when a connector source conflicts with a current internal file? {{M2}}
-
-    - How do Copilot Pages differ from a private chat response? {{M3}}
+  question: "A practitioner reviews Business Content and Collaboration terms and descriptions. Match each prompt to the response that fits.\n\n- Compare Facilitator with a post-meeting recap. {{M1}}\n- When a connector source conflicts with a current internal file, what action should you take? {{M2}}\n- Which option best matches this description: How do Copilot Pages differ from a private chat response? {{M3}}"
   answer: >-
     - How does Facilitator differ from a post-meeting recap? Answer: Facilitator assists collaboration during the meeting; recap helps review afterward.
 
@@ -5696,14 +5068,7 @@ cards:
   - matching
 - uid: 10029480-8974-4E81-96B1-5FCC574B19B4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a prebuilt Copilot agent?
-
-
-    **Proposed answer:** In supported Copilot or Microsoft 365 surfaces where that agent is available.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is a prebuilt Copilot agent?\": \"In supported Copilot or Microsoft 365 surfaces where that agent is available.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: An available agent designed to support a defined kind of task.
 
@@ -5726,11 +5091,7 @@ cards:
   - solution-evaluation
 - uid: A17E910B-38D2-4F96-8331-0C539DD96DFC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When should you choose a prebuilt agent first?
-
-
-    {{CHOICE}}
+  question: "What task or requirement would make a prebuilt agent first the right choice for you? {{CHOICE}}"
   answer: >-
     When its supported capabilities already meet the business requirement.
 
@@ -5756,7 +5117,8 @@ cards:
   - drop-down
 - uid: 576DF7DF-AB37-4654-B8FB-9924AF53948F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When might a custom agent be justified?
+  question: "What circumstances make this Agents and Cowork capability the right fit?"
+
   answer: >-
     When approved needs require tailored knowledge or behavior beyond prebuilt options.
 
@@ -5769,11 +5131,7 @@ cards:
   - open-question
 - uid: A41C78EF-6221-4FC5-941D-CDF0867892F9
   instructions: Choose the best answer.
-  question: >-
-    What is the key distinction between an agent and general Copilot Chat?
-
-
-    {{CHOICE}}
+  question: "An agent is configured for a focused task or workflow. Which Agents and Cowork concept is being described? {{CHOICE}}"
   answer: >-
     An agent is configured for a focused task or workflow.
 
@@ -5800,7 +5158,8 @@ cards:
   - single-choice
 - uid: 4B696649-54A5-4BCE-A174-1D3CF40B3987
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about kinds of business tasks can agents support; should a user consider before sharing agent-generated output."
+
   answer: >-
     Correct statements:
 
@@ -5837,15 +5196,7 @@ cards:
   - multiple-choice
 - uid: 8A7A386B-3B31-43CA-9EED-C61E5EA65D8E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why should users monitor long-running delegated tasks? Answer: In supported Copilot or Microsoft 365 surfaces where that agent is available. {{S1}}
-
-    - What should be evaluated before adopting a prebuilt agent? Answer: Task fit, permissions, data sources, reliability, and governance. {{S2}}
-
-    - What is a Cowork skill? Answer: Complex workflows may touch multiple data sources. {{S3}}
+  question: "Evaluate each claim about Agents and Cowork for accuracy.\n\n- The proposed response \"In supported Copilot or Microsoft 365 surfaces where that agent is available\" correctly answers \"Why should users monitor long-running delegated tasks?\". {{S1}}\n- The proposed response \"Task fit, permissions, data sources, reliability, and governance\" correctly answers \"What should be evaluated before adopting a prebuilt agent?\". {{S2}}\n- The proposed response \"Complex workflows may touch multiple data sources\" correctly answers \"What is a Cowork skill?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5894,15 +5245,7 @@ cards:
   - yes-no
 - uid: 565293A4-AFA7-4F69-AB13-95696EDAC474
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How do you decide whether an agent is useful for an HR FAQ? {{M1}}
-
-    - When might a custom Cowork skill be considered? {{M2}}
-
-    - Can a prebuilt agent ignore source permissions? {{M3}}
+  question: "A practitioner reviews Agents and Cowork terms and descriptions. Match each prompt to the response that fits.\n\n- Describe a method for decide whether an agent is useful for an HR FAQ. {{M1}}\n- Identify the circumstances in which might a custom Cowork skill be considered. {{M2}}\n- Which option best matches this description: Can a prebuilt agent ignore source permissions? {{M3}}"
   answer: >-
     - How do you decide whether an agent is useful for an HR FAQ? Answer: Check whether it accesses approved and current HR guidance.
 
@@ -5958,14 +5301,7 @@ cards:
   - matching
 - uid: 0D3977A6-068B-43D3-8D27-541CCA9E34A8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why is agent output still subject to review?
-
-
-    **Proposed answer:** An available agent designed to support a defined kind of task.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"Why is agent output still subject to review?\": \"An available agent designed to support a defined kind of task.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: An agent can make mistakes or misinterpret context.
 
@@ -5988,11 +5324,7 @@ cards:
   - solution-evaluation
 - uid: 140E3766-064E-473A-A5E8-6726E2E99B12
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Where can users apply an agent in Microsoft 365 experiences?
-
-
-    {{CHOICE}}
+  question: "Which Microsoft 365 applications or experiences support access to an agent? {{CHOICE}}"
   answer: >-
     In supported Copilot or Microsoft 365 surfaces where that agent is available.
 
@@ -6018,7 +5350,8 @@ cards:
   - drop-down
 - uid: 51BE9243-AF83-42DC-B11E-68AB2614ECA2
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of filtering chats by agent?
+  question: "To locate conversations associated with a particular agent. Which Agents and Cowork concept is being described?"
+
   answer: >-
     To locate conversations associated with a particular agent.
 
@@ -6031,11 +5364,7 @@ cards:
   - open-question
 - uid: 42F199F7-4D66-439F-863A-2E66D18EDE80
   instructions: Choose the best answer.
-  question: >-
-    How do you decide whether an agent is useful for an HR FAQ?
-
-
-    {{CHOICE}}
+  question: "A practitioner needs to decide whether an agent is useful for an HR FAQ. What steps should they take for this Agents and Cowork task? {{CHOICE}}"
   answer: >-
     Check whether it accesses approved and current HR guidance.
 
@@ -6062,7 +5391,8 @@ cards:
   - single-choice
 - uid: 9A835DE3-3BCD-4D0F-A137-06F5F15246B0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about a Cowork skill; should an agent's knowledge source have an owner."
+
   answer: >-
     Correct statements:
 
@@ -6099,15 +5429,7 @@ cards:
   - multiple-choice
 - uid: 1BEDFECF-51D3-43B6-8A36-783A1C1DB4B6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a sign that a prebuilt agent is a poor fit? Answer: By outcomes such as accuracy, time saved, and completed business tasks. {{S1}}
-
-    - Why should an agent's knowledge source have an owner? Answer: An owner can maintain freshness and resolve conflicting guidance. {{S2}}
-
-    - Why inspect Cowork's proposed plan? Answer: By outcomes such as accuracy, time saved, and completed business tasks. {{S3}}
+  question: "Evaluate each claim about Agents and Cowork for accuracy.\n\n- The proposed response \"By outcomes such as accuracy, time saved, and completed business tasks\" correctly answers \"What is a sign that a prebuilt agent is a poor fit?\". {{S1}}\n- The proposed response \"An owner can maintain freshness and resolve conflicting guidance\" correctly answers \"Why should an agent's knowledge source have an owner?\". {{S2}}\n- The proposed response \"By outcomes such as accuracy, time saved, and completed business tasks\" correctly answers \"Why inspect Cowork's proposed plan?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6156,15 +5478,7 @@ cards:
   - yes-no
 - uid: 20D63B42-91DA-491D-B30A-BE1DF0DC553E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can a user verify that Cowork achieved the business goal? {{M1}}
-
-    - How might an agent help a sales representative? {{M2}}
-
-    - Why inspect Cowork's proposed plan? {{M3}}
+  question: "A practitioner reviews Agents and Cowork terms and descriptions. Match each prompt to the response that fits.\n\n- Explain how a can user verify that Cowork achieved the business goal. {{M1}}\n- Which option best matches this description: How might an agent help a sales representative? {{M2}}\n- Explain the rationale behind inspect Cowork's proposed plan. {{M3}}"
   answer: >-
     - How can a user verify that Cowork achieved the business goal? Answer: Compare delivered artifacts and actions against explicit acceptance criteria.
 
@@ -6220,14 +5534,7 @@ cards:
   - matching
 - uid: 223CB00F-9B83-4C17-9D2B-BF612B2A9F65
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a sensible first step before broad agent rollout?
-
-
-    **Proposed answer:** Pilot the agent on representative, low-risk business tasks.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is a sensible first step before broad agent rollout?\": \"Pilot the agent on representative, low-risk business tasks.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     Yes. Pilot the agent on representative, low-risk business tasks.
 
@@ -6250,11 +5557,7 @@ cards:
   - solution-evaluation
 - uid: 0AA29AF7-BFC4-4CAB-8DC8-5BCA70222948
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should agent success be measured?
-
-
-    {{CHOICE}}
+  question: "A practitioner is handling this Agents and Cowork task: How should agent success be measured. What approach should they take? {{CHOICE}}"
   answer: >-
     By outcomes such as accuracy, time saved, and completed business tasks.
 
@@ -6280,7 +5583,8 @@ cards:
   - drop-down
 - uid: D4F51905-5534-4443-B883-4E12BE2B5858
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is Microsoft Copilot Cowork designed to do?
+  question: "Help plan and carry out multi-step business work. Which Agents and Cowork concept is being described?"
+
   answer: >-
     Help plan and carry out multi-step business work.
 
@@ -6293,11 +5597,7 @@ cards:
   - open-question
 - uid: CEE0C18C-A203-4716-B0EA-089B19BF39DE
   instructions: Choose the best answer.
-  question: >-
-    What is a Cowork skill?
-
-
-    {{CHOICE}}
+  question: "A reusable capability or instruction set applied to part of a workflow. Which Agents and Cowork concept is being described? {{CHOICE}}"
   answer: >-
     A reusable capability or instruction set applied to part of a workflow.
 
@@ -6324,7 +5624,8 @@ cards:
   - single-choice
 - uid: 0A21A050-1AE2-4708-80A6-D737FA565BF8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about a useful scenario for scheduling a prompt; is a prebuilt Cowork skill appropriate."
+
   answer: >-
     Correct statements:
 
@@ -6361,15 +5662,7 @@ cards:
   - multiple-choice
 - uid: 9B1BB451-0DEC-41D3-8DCB-C49ED076D0CC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How would you reduce risk when delegating a multi-step report? Answer: Limit data access, define sources, and review the plan and final evidence. {{S1}}
-
-    - When might a custom Cowork skill be considered? Answer: Preparing a recurring status summary from approved sources. {{S2}}
-
-    - What should be done when Cowork completes only part of a request? Answer: Preparing a recurring status summary from approved sources. {{S3}}
+  question: "Evaluate each claim about Agents and Cowork for accuracy.\n\n- The proposed response \"Limit data access, define sources, and review the plan and final evidence\" correctly answers \"How would you reduce risk when delegating a multi-step report?\". {{S1}}\n- The proposed response \"Preparing a recurring status summary from approved sources\" correctly answers \"When might a custom Cowork skill be considered?\". {{S2}}\n- The proposed response \"Preparing a recurring status summary from approved sources\" correctly answers \"What should be done when Cowork completes only part of a request?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6418,15 +5711,7 @@ cards:
   - yes-no
 - uid: 2FA0AE5F-5125-430F-B0DC-298B7B9CE6C0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the benefit of a repeatable skill for recurring work? {{M1}}
-
-    - How should you delegate a task to Cowork? {{M2}}
-
-    - How can an agent help with onboarding? {{M3}}
+  question: "A practitioner reviews Agents and Cowork terms and descriptions. Match each prompt to the response that fits.\n\n- Define the benefit of a repeatable skill for recurring work. {{M1}}\n- Describe how you should delegate a task to Cowork. {{M2}}\n- Explain how an can agent help with onboarding. {{M3}}"
   answer: >-
     - What is the benefit of a repeatable skill for recurring work? Answer: It can standardize the approach and reduce re-explanation.
 
@@ -6482,14 +5767,7 @@ cards:
   - matching
 - uid: EA90912E-BF85-4E53-82DF-D5A1612EC8D9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why inspect Cowork's proposed plan?
-
-
-    **Proposed answer:** Help plan and carry out multi-step business work.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"Why inspect Cowork's proposed plan?\": \"Help plan and carry out multi-step business work.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: To catch incorrect steps, missing constraints, or risky actions early.
 
@@ -6512,11 +5790,7 @@ cards:
   - solution-evaluation
 - uid: BA0821A0-DEBF-4CC2-99AA-F572B311BFDA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should you check in Cowork progress updates?
-
-
-    {{CHOICE}}
+  question: "A worker reviews a Cowork progress update before continuing. Which signals indicate whether the work remains aligned with its objective? {{CHOICE}}"
   answer: >-
     Whether tasks remain in scope and blockers or approvals are surfaced.
 
@@ -6542,7 +5816,8 @@ cards:
   - drop-down
 - uid: 2E9305FF-AF68-41A3-8171-D2B421BB62E1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should you check in Cowork's final result?
+  question: "Which details in Cowork's final result should you verify?"
+
   answer: >-
     Completeness, accuracy, authorized actions, and evidence.
 
@@ -6555,11 +5830,7 @@ cards:
   - open-question
 - uid: 8282F728-2BB2-4AF7-B360-E492222A1C24
   instructions: Choose the best answer.
-  question: >-
-    Why are permissions important when Cowork performs a workflow?
-
-
-    {{CHOICE}}
+  question: "What can go wrong if a team ignores permissions when Cowork performs a workflow? {{CHOICE}}"
   answer: >-
     Each data access or action must comply with applicable authorization.
 
@@ -6586,7 +5857,8 @@ cards:
   - single-choice
 - uid: 2E7F6FB4-A7F5-44FA-B42F-657B121D28E3
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about a known limitation to consider when delegating AI tasks; checks for if Cowork proposes an unauthorized action."
+
   answer: >-
     Correct statements:
 
@@ -6623,15 +5895,7 @@ cards:
   - multiple-choice
 - uid: F22581E5-5C25-410C-AA91-F71C4C971A52
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - When should a person intervene in a Cowork workflow? Answer: When an approval, sensitive decision, ambiguous input, or unexpected result occurs. {{S1}}
-
-    - Can a prebuilt agent ignore source permissions? Answer: To catch incorrect steps, missing constraints, or risky actions early. {{S2}}
-
-    - How should you delegate a task to Cowork? Answer: State the objective, relevant context, constraints, and expected deliverable. {{S3}}
+  question: "Evaluate each claim about Agents and Cowork for accuracy.\n\n- The proposed response \"When an approval, sensitive decision, ambiguous input, or unexpected result occurs\" correctly answers \"When should a person intervene in a Cowork workflow?\". {{S1}}\n- The proposed response \"To catch incorrect steps, missing constraints, or risky actions early\" correctly answers \"Can a prebuilt agent ignore source permissions?\". {{S2}}\n- The proposed response \"State the objective, relevant context, constraints, and expected deliverable\" correctly answers \"How should you delegate a task to Cowork?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6680,15 +5944,7 @@ cards:
   - yes-no
 - uid: 05CC70B9-0BE5-4310-A055-C94910C913B7
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a known limitation to consider when delegating AI tasks? {{M1}}
-
-    - Can a prebuilt agent ignore source permissions? {{M2}}
-
-    - How does Cowork differ from a scheduled prompt? {{M3}}
+  question: "A practitioner reviews Agents and Cowork terms and descriptions. Match each prompt to the response that fits.\n\n- Define a known limitation to consider when delegating AI tasks. {{M1}}\n- Which option best matches this description: Can a prebuilt agent ignore source permissions? {{M2}}\n- Compare Cowork with a scheduled prompt. {{M3}}"
   answer: >-
     - What is a known limitation to consider when delegating AI tasks? Answer: The system may misunderstand context or be unable to complete some steps.
 
@@ -6744,14 +6000,7 @@ cards:
   - matching
 - uid: D2CDC7AE-A1FE-4D42-A0BE-C9B460C25CCC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a useful scenario for scheduling a prompt?
-
-
-    **Proposed answer:** Coordinating a multi-step preparation task with intermediate checks.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is a useful scenario for scheduling a prompt?\": \"Coordinating a multi-step preparation task with intermediate checks.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Preparing a recurring status summary from approved sources.
 
@@ -6774,11 +6023,7 @@ cards:
   - solution-evaluation
 - uid: 37346362-B2A7-44A3-9C22-41CB321C111D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a useful scenario for Cowork delegation?
-
-
-    {{CHOICE}}
+  question: "Coordinating a multi-step preparation task with intermediate checks. Which Agents and Cowork concept is being described? {{CHOICE}}"
   answer: >-
     Coordinating a multi-step preparation task with intermediate checks.
 
@@ -6804,7 +6049,8 @@ cards:
   - drop-down
 - uid: 39F08CCA-8339-4F87-83BC-42BC73D87738
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is it important to define the desired deliverable for Cowork?
+  question: "What does it help a team achieve or avoid for to define the desired deliverable for Cowork?"
+
   answer: >-
     The output needs a clear completion criterion.
 
@@ -6817,11 +6063,7 @@ cards:
   - open-question
 - uid: C39C749F-1578-438C-94CF-FA5D7310B472
   instructions: Choose the best answer.
-  question: >-
-    What should you do if Cowork proposes an unauthorized action?
-
-
-    {{CHOICE}}
+  question: "If Cowork proposes an unauthorized action, what action should you take? {{CHOICE}}"
   answer: >-
     Do not approve the action; revise or stop the workflow.
 
@@ -6848,7 +6090,8 @@ cards:
   - single-choice
 - uid: F0AB33CA-8E17-4B1B-BF48-247CF4D56883
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about would you reduce risk when delegating a multi-step report; should be done when Cowork completes only part of a request."
+
   answer: >-
     Correct statements:
 
@@ -6885,15 +6128,7 @@ cards:
   - multiple-choice
 - uid: 3AFF45E5-792F-44F0-9833-D909E34FB678
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why shouldn't businesses automate a broken process without review? Answer: Automation can make mistakes faster and at larger scale. {{S1}}
-
-    - What should be logged or documented for consequential agent workflows? Answer: Actions, approvals, sources, and final outcomes as required by policy. {{S2}}
-
-    - Why should an agent's knowledge source have an owner? Answer: Do not approve the action; revise or stop the workflow. {{S3}}
+  question: "Evaluate each claim about Agents and Cowork for accuracy.\n\n- The proposed response \"Automation can make mistakes faster and at larger scale\" correctly answers \"Why shouldn't businesses automate a broken process without review?\". {{S1}}\n- The proposed response \"Actions, approvals, sources, and final outcomes as required by policy\" correctly answers \"What should be logged or documented for consequential agent workflows?\". {{S2}}\n- The proposed response \"Do not approve the action; revise or stop the workflow\" correctly answers \"Why should an agent's knowledge source have an owner?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6942,15 +6177,7 @@ cards:
   - yes-no
 - uid: D20E258A-AF87-4EEB-808B-C59E46B007E3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Cowork skill? {{M1}}
-
-    - How can a team compare an agent with Cowork? {{M2}}
-
-    - What should be logged or documented for consequential agent workflows? {{M3}}
+  question: "A practitioner reviews Agents and Cowork terms and descriptions. Match each prompt to the response that fits.\n\n- Define a Cowork skill. {{M1}}\n- Explain how a can team compare an agent with Cowork. {{M2}}\n- Determine the action or information needed: be logged or documented for consequential agent workflows. {{M3}}"
   answer: >-
     - What is a Cowork skill? Answer: A reusable capability or instruction set applied to part of a workflow.
 
@@ -7006,14 +6233,7 @@ cards:
   - matching
 - uid: 908E2903-1433-4C79-A7B0-9A34D94E1037
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should a business user do when a prebuilt skill fails?
-
-
-    **Proposed answer:** When specialized business requirements are not satisfied by existing skills.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What should a business user do when a prebuilt skill fails?\": \"When specialized business requirements are not satisfied by existing skills.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Review the failure, correct inputs, and escalate unsupported behavior.
 
@@ -7036,11 +6256,7 @@ cards:
   - solution-evaluation
 - uid: 82D57CDE-F999-44E7-AAF7-E6ECD9EF8C9B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can an agent help with onboarding?
-
-
-    {{CHOICE}}
+  question: "A practitioner is working with onboarding. What assistance can an agent provide? {{CHOICE}}"
   answer: >-
     Provide approved guidance or answers for common onboarding questions.
 
@@ -7066,7 +6282,8 @@ cards:
   - drop-down
 - uid: 20740463-68A9-43EF-BACB-8495616A1B5A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is data minimization relevant to Cowork?
+  question: "What does data minimization help a team achieve or avoid for to Cowork?"
+
   answer: >-
     Complex workflows may touch multiple data sources.
 
@@ -7079,11 +6296,7 @@ cards:
   - open-question
 - uid: 37FDD99C-F520-4A41-A0C3-0B22B8B558C0
   instructions: Choose the best answer.
-  question: >-
-    What is the value of an approval checkpoint?
-
-
-    {{CHOICE}}
+  question: "It prevents a consequential step from proceeding without authorized review. Which Agents and Cowork concept is being described? {{CHOICE}}"
   answer: >-
     It prevents a consequential step from proceeding without authorized review.
 
@@ -7110,7 +6323,8 @@ cards:
   - single-choice
 - uid: D15624A5-0D2D-4981-8BEE-97293A5321A1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about can a user verify that Cowork achieved the business goal; does Cowork differ from a scheduled prompt."
+
   answer: >-
     Correct statements:
 
@@ -7147,15 +6361,7 @@ cards:
   - multiple-choice
 - uid: 573AFF1C-D504-402E-A3FA-11481A65F149
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should an agent do when a user requests restricted information? Answer: To catch incorrect steps, missing constraints, or risky actions early. {{S1}}
-
-    - What kinds of business tasks can agents support? Answer: Repeatable information retrieval, guidance, and structured workflows. {{S2}}
-
-    - How should agent success be measured? Answer: By outcomes such as accuracy, time saved, and completed business tasks. {{S3}}
+  question: "Evaluate each claim about Agents and Cowork for accuracy.\n\n- The proposed response \"To catch incorrect steps, missing constraints, or risky actions early\" correctly answers \"What should an agent do when a user requests restricted information?\". {{S1}}\n- The proposed response \"Repeatable information retrieval, guidance, and structured workflows\" correctly answers \"What kinds of business tasks can agents support?\". {{S2}}\n- The proposed response \"By outcomes such as accuracy, time saved, and completed business tasks\" correctly answers \"How should agent success be measured?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7204,15 +6410,7 @@ cards:
   - yes-no
 - uid: 2D741A97-8C8C-4A49-964A-191C412B69F9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a useful scenario for scheduling a prompt? {{M1}}
-
-    - Why shouldn't businesses automate a broken process without review? {{M2}}
-
-    - What should be done when Cowork completes only part of a request? {{M3}}
+  question: "A practitioner reviews Agents and Cowork terms and descriptions. Match each prompt to the response that fits.\n\n- Define a useful scenario for scheduling a prompt. {{M1}}\n- Explain the rationale behind shouldn't businesses automate a broken process without review. {{M2}}\n- Determine the action or information needed: be done when Cowork completes only part of a request. {{M3}}"
   answer: >-
     - What is a useful scenario for scheduling a prompt? Answer: Preparing a recurring status summary from approved sources.
 
@@ -7268,14 +6466,7 @@ cards:
   - matching
 - uid: 8E3D7547-86CE-43C7-B180-789E463C5298
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the benefit of a repeatable skill for recurring work?
-
-
-    **Proposed answer:** When the supported skill already matches the task requirements.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "A reviewer checks the response to \"What is the benefit of a repeatable skill for recurring work?\": \"When the supported skill already matches the task requirements.\" Is the response accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: It can standardize the approach and reduce re-explanation.
 
@@ -7298,11 +6489,7 @@ cards:
   - solution-evaluation
 - uid: 5FAC143C-7B8A-43F7-A8C7-36792E60E017
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should a user consider before sharing agent-generated output?
-
-
-    {{CHOICE}}
+  question: "An employee plans to forward a polished agent draft to a client. Which checks should they complete before sharing it? {{CHOICE}}"
   answer: >-
     Audience, confidentiality, accuracy, and source permissions.
 
@@ -7328,7 +6515,8 @@ cards:
   - drop-down
 - uid: 8C5361A7-F74F-42B9-914D-49B848A2A2D8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can a pilot reveal agent limitations?
+  question: "A practitioner is handling this Agents and Cowork task: How can a pilot reveal agent limitations. What approach should they take?"
+
   answer: >-
     Test varied, realistic cases and record failures and edge conditions.
 
@@ -7341,11 +6529,7 @@ cards:
   - open-question
 - uid: 66268802-D396-4203-B700-EEF86C337FE4
   instructions: Choose the best answer.
-  question: >-
-    What is a useful metric for a Cowork workflow?
-
-
-    {{CHOICE}}
+  question: "Percentage of tasks completed correctly with required approvals. Which Agents and Cowork concept is being described? {{CHOICE}}"
   answer: >-
     Percentage of tasks completed correctly with required approvals.
 
@@ -7372,7 +6556,8 @@ cards:
   - single-choice
 - uid: 75856C39-5D45-4932-9E6A-531A01C1C007
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the accurate question-and-answer pairs about should you delegate a task to Cowork; should users monitor long-running delegated tasks."
+
   answer: >-
     Correct statements:
 
@@ -7409,15 +6594,7 @@ cards:
   - multiple-choice
 - uid: ABDE74B6-9A53-4918-B2B9-3AC9F81F5B65
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a sign that a prebuilt agent is a poor fit? Answer: Respect access restrictions and direct the user to authorized channels. {{S1}}
-
-    - How can a user verify that Cowork achieved the business goal? Answer: An agent is configured for a focused task or workflow. {{S2}}
-
-    - What should be done when Cowork completes only part of a request? Answer: Identify completed versus outstanding steps and decide the safe next action. {{S3}}
+  question: "Evaluate each claim about Agents and Cowork for accuracy.\n\n- The proposed response \"Respect access restrictions and direct the user to authorized channels\" correctly answers \"What is a sign that a prebuilt agent is a poor fit?\". {{S1}}\n- The proposed response \"An agent is configured for a focused task or workflow\" correctly answers \"How can a user verify that Cowork achieved the business goal?\". {{S2}}\n- The proposed response \"Identify completed versus outstanding steps and decide the safe next action\" correctly answers \"What should be done when Cowork completes only part of a request?\". {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7466,15 +6643,7 @@ cards:
   - yes-no
 - uid: FCEB2D17-93C6-4147-BE4C-2C68C6DD3EF1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should you check in Cowork progress updates? {{M1}}
-
-    - How does Cowork differ from a scheduled prompt? {{M2}}
-
-    - How do scheduled tasks affect business governance? {{M3}}
+  question: "A practitioner reviews Agents and Cowork terms and descriptions. Match each prompt to the response that fits.\n\n- Which details in Cowork progress updates should you verify? {{M1}}\n- Compare Cowork with a scheduled prompt. {{M2}}\n- Which option best matches this description: How do scheduled tasks affect business governance? {{M3}}"
   answer: >-
     - What should you check in Cowork progress updates? Answer: Whether tasks remain in scope and blockers or approvals are surfaced.
 

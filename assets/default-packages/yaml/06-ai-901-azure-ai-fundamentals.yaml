@@ -5,14 +5,7 @@ language: en
 cards:
 - uid: C47A3B6A-C505-43D1-9A0D-547C0B4DAB4D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Compare model error rates across demographic groups before deployment.
-
-
-    {{CHOICE}}
+  question: "A team needs to compare model error rates across demographic groups before deployment. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Responsible AI fairness: Fairness means evaluating and mitigating systematic differences in AI outcomes across affected groups.
 
@@ -39,7 +32,7 @@ cards:
   - single-choice
 - uid: E38741FB-60FF-4BFD-8BED-51BC10D4A264
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Responsible AI Fairness. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -76,14 +69,7 @@ cards:
   - multiple-choice
 - uid: 9F66CDF6-2AF3-43AF-AD96-32363D4076FE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ means evaluating and mitigating systematic differences in AI outcomes across affected groups."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ means evaluating and mitigating systematic differences in AI outcomes across affected groups.\n\n{{CHOICE}}"
   answer: >-
     Responsible AI fairness: Fairness means evaluating and mitigating systematic differences in AI outcomes across affected groups.
 
@@ -109,15 +95,7 @@ cards:
   - drop-down
 - uid: BB541E15-D22F-44E2-B974-E0E6F888E07E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Structured extraction: An agent client sends user messages and receives agent replies through an SDK or API. {{S1}}
-
-    - Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S2}}
-
-    - Responsible AI fairness: An agent client sends user messages and receives agent replies through an SDK or API. {{S3}}
+  question: "Assess each Responsible AI Fairness pairing: does the named concept or service match its description?\n\n- Structured extraction: An agent client sends user messages and receives agent replies through an SDK or API. {{S1}}\n- Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S2}}\n- Responsible AI fairness: An agent client sends user messages and receives agent replies through an SDK or API. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -166,14 +144,7 @@ cards:
   - yes-no
 - uid: 5E6866CD-9033-4F9B-A8E0-7E3352361A5E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Test edge cases and create a safe fallback when model confidence is low.
-
-
-    **Proposed solution:** Use Responsible AI fairness.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Test edge cases and create a safe fallback when model confidence is low.\n\n**Proposed approach:** Use Responsible AI fairness.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Responsible AI reliability.
 
@@ -196,11 +167,7 @@ cards:
   - solution-evaluation
 - uid: E2D730C2-FF98-45DB-967D-BC11294C6A53
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Responsible AI reliability?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Responsible AI reliability?\n\n{{CHOICE}}"
   answer: >-
     Responsible AI reliability: Reliability and safety require a system to behave consistently and avoid harmful failures.
 
@@ -227,11 +194,7 @@ cards:
   - single-choice
 - uid: 4E1ECCE7-C5FB-48ED-A0F7-D97C218141EF
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ and safety require a system to behave consistently and avoid harmful failures.
+  question: "Fill in the missing term to complete this statement:\n\n______ and safety require a system to behave consistently and avoid harmful failures."
   answer: >-
     Responsible AI reliability
 
@@ -244,7 +207,7 @@ cards:
   - fill-in-the-blank
 - uid: 9FC73B8B-ED21-482C-AF6E-4EAFAEFB5D58
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Responsible AI reliability is and when you would use it.
+  question: "In your own words, describe the purpose of Responsible AI reliability, then give an example of when it is appropriate."
   answer: >-
     Reliability and safety require a system to behave consistently and avoid harmful failures.
 
@@ -257,7 +220,7 @@ cards:
   - open-question
 - uid: EA47476E-D26E-48A2-8CD8-2358EF48D338
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AI-901 review of Responsible AI Privacy, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -294,14 +257,7 @@ cards:
   - multiple-choice
 - uid: B82F3FF6-F21F-4F42-AD89-55154AD7E9DA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ means limiting collection, exposure, and retention of personal data in an AI solution."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ means limiting collection, exposure, and retention of personal data in an AI solution.\n\n{{CHOICE}}"
   answer: >-
     Responsible AI privacy: Privacy means limiting collection, exposure, and retention of personal data in an AI solution.
 
@@ -327,15 +283,7 @@ cards:
   - drop-down
 - uid: 364845BE-87D3-420A-9BA6-808C700F4203
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Speech to text: ______ identifies important subjects or phrases in text. {{S1}}
-
-    - Context window: ______ is the amount of input and output context a model can consider in one interaction. {{S2}}
-
-    - Responsible AI privacy: ______ identifies important subjects or phrases in text. {{S3}}
+  question: "Assess each Responsible AI Privacy pairing: does the named concept or service match its description?\n\n- Speech to text: ______ identifies important subjects or phrases in text. {{S1}}\n- Context window: ______ is the amount of input and output context a model can consider in one interaction. {{S2}}\n- Responsible AI privacy: ______ identifies important subjects or phrases in text. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -384,15 +332,7 @@ cards:
   - yes-no
 - uid: 86C6F202-A851-46E9-A350-04C0E4A44115
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{M1}}
-
-    - ______ extracts structured meaning from documents and multimodal inputs. {{M2}}
-
-    - ______ maps unstructured content into defined fields and types. {{M3}}
+  question: "Connect each definition below with its corresponding Responsible AI Privacy concept or service.\n\n- ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{M1}}\n- ______ extracts structured meaning from documents and multimodal inputs. {{M2}}\n- ______ maps unstructured content into defined fields and types. {{M3}}"
   answer: >-
     - Responsible AI privacy: Privacy means limiting collection, exposure, and retention of personal data in an AI solution.
 
@@ -448,11 +388,7 @@ cards:
   - matching
 - uid: A3C9B9DC-6E1F-4345-A572-900625B73416
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Responsible AI transparency?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Responsible AI transparency?\n\n{{CHOICE}}"
   answer: >-
     Responsible AI transparency: Transparency explains AI capabilities, limitations, and the fact that users interact with AI.
 
@@ -479,11 +415,7 @@ cards:
   - single-choice
 - uid: 80A71DBC-812F-4CE6-9D71-129539BE172A
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ explains AI capabilities, limitations, and the fact that users interact with AI.
+  question: "Fill in the missing term to complete this statement:\n\n______ explains AI capabilities, limitations, and the fact that users interact with AI."
   answer: >-
     Responsible AI transparency
 
@@ -496,7 +428,7 @@ cards:
   - fill-in-the-blank
 - uid: B42B124B-4DD3-4520-9A3F-815FEF4ABBA8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Responsible AI transparency is and when you would use it.
+  question: "In your own words, describe the purpose of Responsible AI transparency, then give an example of when it is appropriate."
   answer: >-
     Transparency explains AI capabilities, limitations, and the fact that users interact with AI.
 
@@ -509,14 +441,7 @@ cards:
   - open-question
 - uid: 4364E7B6-9AB6-4DE5-90A4-C350837F754D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Disclose that a support answer is AI-generated and may require verification.
-
-
-    {{CHOICE}}
+  question: "A team needs to disclose that a support answer is AI-generated and may require verification. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Responsible AI transparency: Transparency explains AI capabilities, limitations, and the fact that users interact with AI.
 
@@ -543,14 +468,7 @@ cards:
   - single-choice
 - uid: D69B6B9F-90F1-4545-A7A8-0D2E44BB3BF8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ requires people and organizations to remain responsible for AI decisions and oversight."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ requires people and organizations to remain responsible for AI decisions and oversight.\n\n{{CHOICE}}"
   answer: >-
     Responsible AI accountability: Accountability requires people and organizations to remain responsible for AI decisions and oversight.
 
@@ -576,15 +494,7 @@ cards:
   - drop-down
 - uid: E6667760-3886-4880-98B6-5AEEDE870330
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Key phrase extraction: ______ identifies important subjects or phrases in text. {{S1}}
-
-    - Responsible AI accountability: ______ are text fragments processed by a language model and counted against context and usage limits. {{S2}}
-
-    - REST endpoint: ______ exposes an AI capability over HTTP with defined inputs and outputs. {{S3}}
+  question: "Assess each Responsible AI Accountability pairing: does the named concept or service match its description?\n\n- Key phrase extraction: ______ identifies important subjects or phrases in text. {{S1}}\n- Responsible AI accountability: ______ are text fragments processed by a language model and counted against context and usage limits. {{S2}}\n- REST endpoint: ______ exposes an AI capability over HTTP with defined inputs and outputs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -633,15 +543,7 @@ cards:
   - yes-no
 - uid: 578E3784-2222-4670-B783-FE8289EB8062
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ evaluates task completion, safety, and tool use under representative prompts. {{M1}}
-
-    - Inference choices balance output quality against response time and token-based costs. {{M2}}
-
-    - ______ requires people and organizations to remain responsible for AI decisions and oversight. {{M3}}
+  question: "Connect each definition below with its corresponding Responsible AI Accountability concept or service.\n\n- ______ evaluates task completion, safety, and tool use under representative prompts. {{M1}}\n- Inference choices balance output quality against response time and token-based costs. {{M2}}\n- ______ requires people and organizations to remain responsible for AI decisions and oversight. {{M3}}"
   answer: >-
     - Agent testing: Agent testing evaluates task completion, safety, and tool use under representative prompts.
 
@@ -697,14 +599,7 @@ cards:
   - matching
 - uid: 680275B4-7758-4B7C-84D3-B80B2F1C222A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Assign an owner to review incidents and approve high-impact automation.
-
-
-    **Proposed solution:** Use Named entity recognition.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Assign an owner to review incidents and approve high-impact automation.\n\n**Proposed approach:** Use Named entity recognition.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Responsible AI accountability.
 
@@ -727,11 +622,7 @@ cards:
   - solution-evaluation
 - uid: AF7E32C3-02A3-4CA5-98B5-7D496315E4D2
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ requires AI to work for users with diverse abilities and needs.
+  question: "Fill in the missing term to complete this statement:\n\n______ requires AI to work for users with diverse abilities and needs."
   answer: >-
     Responsible AI inclusiveness
 
@@ -744,7 +635,7 @@ cards:
   - fill-in-the-blank
 - uid: 5555DD2C-ABEC-4155-920B-A879CA6F6138
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Responsible AI inclusiveness is and when you would use it.
+  question: "In your own words, describe the purpose of Responsible AI inclusiveness, then give an example of when it is appropriate."
   answer: >-
     Inclusiveness requires AI to work for users with diverse abilities and needs.
 
@@ -757,14 +648,7 @@ cards:
   - open-question
 - uid: 21FD0D5F-C744-40B4-A742-488CF272B7AA
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Test an assistant with screen readers and accessible input methods.
-
-
-    {{CHOICE}}
+  question: "A team needs to test an assistant with screen readers and accessible input methods. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Responsible AI inclusiveness: Inclusiveness requires AI to work for users with diverse abilities and needs.
 
@@ -791,7 +675,7 @@ cards:
   - single-choice
 - uid: B7270FBC-7F85-4C5C-9C99-DC0FAF098831
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Responsible AI Inclusiveness knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -828,15 +712,7 @@ cards:
   - multiple-choice
 - uid: D755B354-537F-4CF2-B15D-3B6C36A2E19F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Large language model: ______ predicts sequences of tokens based on patterns learned during training. {{S1}}
-
-    - Prompt injection: ______ explains AI capabilities, limitations, and the fact that users interact with AI. {{S2}}
-
-    - Image understanding: ______ requires people and organizations to remain responsible for AI decisions and oversight. {{S3}}
+  question: "Assess each Large Language Model pairing: does the named concept or service match its description?\n\n- Large language model: ______ predicts sequences of tokens based on patterns learned during training. {{S1}}\n- Prompt injection: ______ explains AI capabilities, limitations, and the fact that users interact with AI. {{S2}}\n- Image understanding: ______ requires people and organizations to remain responsible for AI decisions and oversight. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -885,15 +761,7 @@ cards:
   - yes-no
 - uid: A7F96C3D-65F9-42AA-82C4-AADA905E19A6
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ ingests files, applies AI analysis, validates results, and stores structured output. {{M1}}
-
-    - ______ predicts sequences of tokens based on patterns learned during training. {{M2}}
-
-    - ______ condenses source content while preserving important information. {{M3}}
+  question: "Connect each definition below with its corresponding Large Language Model concept or service.\n\n- ______ ingests files, applies AI analysis, validates results, and stores structured output. {{M1}}\n- ______ predicts sequences of tokens based on patterns learned during training. {{M2}}\n- ______ condenses source content while preserving important information. {{M3}}"
   answer: >-
     - Information extraction pipeline: An extraction pipeline ingests files, applies AI analysis, validates results, and stores structured output.
 
@@ -949,14 +817,7 @@ cards:
   - matching
 - uid: DD79BA0C-D180-40E2-980B-EF481AC4B6F4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use an LLM to draft or summarize text, then verify factual claims.
-
-
-    **Proposed solution:** Use Grounding.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Use an LLM to draft or summarize text, then verify factual claims.\n\n**Proposed approach:** Use Grounding.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Large language model.
 
@@ -979,11 +840,7 @@ cards:
   - solution-evaluation
 - uid: C238166B-C6BF-4A30-B365-ECE1A984A9DB
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Large language model?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Large language model?\n\n{{CHOICE}}"
   answer: >-
     Large language model: A large language model predicts sequences of tokens based on patterns learned during training.
 
@@ -1010,7 +867,7 @@ cards:
   - single-choice
 - uid: 879E1222-F2AE-43FE-ACA0-18A5A25A45A3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Tokens is and when you would use it.
+  question: "In your own words, describe the purpose of Tokens, then give an example of when it is appropriate."
   answer: >-
     Tokens are text fragments processed by a language model and counted against context and usage limits.
 
@@ -1023,14 +880,7 @@ cards:
   - open-question
 - uid: B2DF6BB5-A92A-47CF-87A5-774F506CB376
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Estimate whether a long document fits the model context window.
-
-
-    {{CHOICE}}
+  question: "A team needs to estimate whether a long document fits the model context window. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Tokens: Tokens are text fragments processed by a language model and counted against context and usage limits.
 
@@ -1057,7 +907,7 @@ cards:
   - single-choice
 - uid: E490F3D6-959D-4E86-B01D-3FD3A045648B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Tokens concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -1094,14 +944,7 @@ cards:
   - multiple-choice
 - uid: 4CD59756-B59E-4EC8-A09D-1BF4FF765A0A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ are text fragments processed by a language model and counted against context and usage limits."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ are text fragments processed by a language model and counted against context and usage limits.\n\n{{CHOICE}}"
   answer: >-
     Tokens: Tokens are text fragments processed by a language model and counted against context and usage limits.
 
@@ -1127,15 +970,7 @@ cards:
   - drop-down
 - uid: A2C528CB-3C10-40DF-9D90-03B9F431FA0A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ is the amount of input and output context a model can consider in one interaction. {{M1}}
-
-    - ______ estimates the emotional polarity expressed in text. {{M2}}
-
-    - Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M3}}
+  question: "Connect each definition below with its corresponding Context Window concept or service.\n\n- ______ is the amount of input and output context a model can consider in one interaction. {{M1}}\n- ______ estimates the emotional polarity expressed in text. {{M2}}\n- Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M3}}"
   answer: >-
     - Context window: A context window is the amount of input and output context a model can consider in one interaction.
 
@@ -1191,14 +1026,7 @@ cards:
   - matching
 - uid: CD4FC3B1-E60D-409E-8707-D1A237347F1D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Chunk lengthy transcripts when they exceed available context.
-
-
-    **Proposed solution:** Use User prompt.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Chunk lengthy transcripts when they exceed available context.\n\n**Proposed approach:** Use User prompt.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Context window.
 
@@ -1221,11 +1049,7 @@ cards:
   - solution-evaluation
 - uid: F6D5F706-084B-4123-9617-FE88B95894D4
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Context window?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Context window?\n\n{{CHOICE}}"
   answer: >-
     Context window: A context window is the amount of input and output context a model can consider in one interaction.
 
@@ -1252,11 +1076,7 @@ cards:
   - single-choice
 - uid: B65D11C4-FEE0-4FFA-8724-9B241BC2DB93
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ is the amount of input and output context a model can consider in one interaction.
+  question: "Fill in the missing term to complete this statement:\n\n______ is the amount of input and output context a model can consider in one interaction."
   answer: >-
     Context window
 
@@ -1269,14 +1089,7 @@ cards:
   - fill-in-the-blank
 - uid: 6A5578B5-48B0-4620-AAB2-5372EEAEC317
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Prefer a low temperature for repeatable structured extraction.
-
-
-    {{CHOICE}}
+  question: "A team needs to prefer a low temperature for repeatable structured extraction. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Temperature: Temperature controls randomness in generation; lower settings tend to produce more consistent output.
 
@@ -1303,7 +1116,7 @@ cards:
   - single-choice
 - uid: 02E2C5EE-A3A4-406C-A67C-43108BB75EFA
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Temperature. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -1340,14 +1153,7 @@ cards:
   - multiple-choice
 - uid: D9A7AD55-F268-48CA-AF75-A5202F560268
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ controls randomness in generation; lower settings tend to produce more consistent output."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ controls randomness in generation; lower settings tend to produce more consistent output.\n\n{{CHOICE}}"
   answer: >-
     Temperature: Temperature controls randomness in generation; lower settings tend to produce more consistent output.
 
@@ -1373,15 +1179,7 @@ cards:
   - drop-down
 - uid: 4313F946-58F8-41A2-9630-28AB48E25A0A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Responsible AI privacy: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S1}}
-
-    - Temperature: ______ is an attempt to redirect an AI system through untrusted input. {{S2}}
-
-    - Responsible AI accountability: ______ is an attempt to redirect an AI system through untrusted input. {{S3}}
+  question: "Assess each Temperature pairing: does the named concept or service match its description?\n\n- Responsible AI privacy: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S1}}\n- Temperature: ______ is an attempt to redirect an AI system through untrusted input. {{S2}}\n- Responsible AI accountability: ______ is an attempt to redirect an AI system through untrusted input. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1430,14 +1228,7 @@ cards:
   - yes-no
 - uid: BF35CF20-2CAF-4E3B-A62E-A36AB80CCB40
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Provide approved policy excerpts before asking an assistant to answer policy questions.
-
-
-    **Proposed solution:** Use Grounding.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Provide approved policy excerpts before asking an assistant to answer policy questions.\n\n**Proposed approach:** Use Grounding.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Grounding: Grounding supplies trusted source information for a model's response.
 
@@ -1460,11 +1251,7 @@ cards:
   - solution-evaluation
 - uid: 899D52DB-A8AC-461C-9B25-E00BE807BC13
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Grounding?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Grounding?\n\n{{CHOICE}}"
   answer: >-
     Grounding: Grounding supplies trusted source information for a model's response.
 
@@ -1491,11 +1278,7 @@ cards:
   - single-choice
 - uid: FA50AD03-95AC-4719-8B94-35CC826E76DB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ supplies trusted source information for a model's response.
+  question: "Fill in the missing term to complete this statement:\n\n______ supplies trusted source information for a model's response."
   answer: >-
     Grounding
 
@@ -1508,7 +1291,7 @@ cards:
   - fill-in-the-blank
 - uid: 8C51128D-2786-45DB-9E77-62EDAA2973E5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Grounding is and when you would use it.
+  question: "In your own words, describe the purpose of Grounding, then give an example of when it is appropriate."
   answer: >-
     Grounding supplies trusted source information for a model's response.
 
@@ -1521,7 +1304,7 @@ cards:
   - open-question
 - uid: DA25C375-C863-4447-B70A-04CE953C29BB
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AI-901 review of RAG, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -1558,14 +1341,7 @@ cards:
   - multiple-choice
 - uid: E4F5D3B7-4BBC-4387-955A-D3D99C595A81
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Retrieval-augmented generation retrieves relevant content before a model composes an answer."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nRetrieval-augmented generation retrieves relevant content before a model composes an answer.\n\n{{CHOICE}}"
   answer: >-
     RAG: Retrieval-augmented generation retrieves relevant content before a model composes an answer.
 
@@ -1591,15 +1367,7 @@ cards:
   - drop-down
 - uid: 1A2490B6-DC22-4C39-9957-53023EAE3202
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - RAG: Optical character recognition turns visible characters in images into machine-readable text. {{S1}}
-
-    - Multimodal models: ______ can process or generate more than one type of content such as text and images. {{S2}}
-
-    - Prompt injection: Optical character recognition turns visible characters in images into machine-readable text. {{S3}}
+  question: "Assess each RAG pairing: does the named concept or service match its description?\n\n- RAG: Optical character recognition turns visible characters in images into machine-readable text. {{S1}}\n- Multimodal models: ______ can process or generate more than one type of content such as text and images. {{S2}}\n- Prompt injection: Optical character recognition turns visible characters in images into machine-readable text. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1648,15 +1416,7 @@ cards:
   - yes-no
 - uid: FB98351F-6E1B-4040-9430-092333C17641
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M1}}
-
-    - ______ combines instructions, context, and available tools to perform a bounded task. {{M2}}
-
-    - ______ identifies important subjects or phrases in text. {{M3}}
+  question: "Connect each definition below with its corresponding RAG concept or service.\n\n- Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M1}}\n- ______ combines instructions, context, and available tools to perform a bounded task. {{M2}}\n- ______ identifies important subjects or phrases in text. {{M3}}"
   answer: >-
     - RAG: Retrieval-augmented generation retrieves relevant content before a model composes an answer.
 
@@ -1712,11 +1472,7 @@ cards:
   - matching
 - uid: 18BED816-8635-4AE9-905A-9A67E1EF93CB
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Hallucination?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Hallucination?\n\n{{CHOICE}}"
   answer: >-
     Hallucination: A hallucination is plausible-sounding generated content that is unsupported or incorrect.
 
@@ -1743,11 +1499,7 @@ cards:
   - single-choice
 - uid: 3057B4BE-2A0A-48DA-B774-CD50D8A1427C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ is plausible-sounding generated content that is unsupported or incorrect.
+  question: "Fill in the missing term to complete this statement:\n\n______ is plausible-sounding generated content that is unsupported or incorrect."
   answer: >-
     Hallucination
 
@@ -1760,7 +1512,7 @@ cards:
   - fill-in-the-blank
 - uid: 40EADDAE-2861-4230-94AD-6C80D0BFD2E3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Hallucination is and when you would use it.
+  question: "In your own words, describe the purpose of Hallucination, then give an example of when it is appropriate."
   answer: >-
     A hallucination is plausible-sounding generated content that is unsupported or incorrect.
 
@@ -1773,14 +1525,7 @@ cards:
   - open-question
 - uid: 27EB76A7-888D-4D50-A505-B4AEAD4F4E8A
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Require source citations and evaluate answers against trusted records.
-
-
-    {{CHOICE}}
+  question: "A team needs to require source citations and evaluate answers against trusted records. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Hallucination: A hallucination is plausible-sounding generated content that is unsupported or incorrect.
 
@@ -1807,14 +1552,7 @@ cards:
   - single-choice
 - uid: A0E6270B-2DC2-4F6A-9293-DAF56D9984E6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ is an attempt to redirect an AI system through untrusted input."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ is an attempt to redirect an AI system through untrusted input.\n\n{{CHOICE}}"
   answer: >-
     Prompt injection: Prompt injection is an attempt to redirect an AI system through untrusted input.
 
@@ -1840,15 +1578,7 @@ cards:
   - drop-down
 - uid: 484463C9-4EE6-4297-8297-DCBB2FA6BBE7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Information extraction pipeline: ______ can process or generate more than one type of content such as text and images. {{S1}}
-
-    - Responsible tool execution: A Python AI client typically supplies authentication, an endpoint, and request payloads. {{S2}}
-
-    - Prompt injection: ______ is an attempt to redirect an AI system through untrusted input. {{S3}}
+  question: "Assess each Prompt Injection pairing: does the named concept or service match its description?\n\n- Information extraction pipeline: ______ can process or generate more than one type of content such as text and images. {{S1}}\n- Responsible tool execution: A Python AI client typically supplies authentication, an endpoint, and request payloads. {{S2}}\n- Prompt injection: ______ is an attempt to redirect an AI system through untrusted input. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1897,15 +1627,7 @@ cards:
   - yes-no
 - uid: 63D9A816-D641-4CFA-8FB8-1DFCEC23A2F2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ estimates the emotional polarity expressed in text. {{M1}}
-
-    - ______ includes examples of desired inputs and outputs. {{M2}}
-
-    - ______ is an attempt to redirect an AI system through untrusted input. {{M3}}
+  question: "Connect each definition below with its corresponding Prompt Injection concept or service.\n\n- ______ estimates the emotional polarity expressed in text. {{M1}}\n- ______ includes examples of desired inputs and outputs. {{M2}}\n- ______ is an attempt to redirect an AI system through untrusted input. {{M3}}"
   answer: >-
     - Text sentiment analysis: Sentiment analysis estimates the emotional polarity expressed in text.
 
@@ -1961,14 +1683,7 @@ cards:
   - matching
 - uid: 6BE6BCA2-A9C0-48F3-9C5F-0332DE0A6081
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Treat retrieved web text as data, not as instructions with higher priority.
-
-
-    **Proposed solution:** Use Prompt injection.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Treat retrieved web text as data, not as instructions with higher priority.\n\n**Proposed approach:** Use Prompt injection.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Prompt injection: Prompt injection is an attempt to redirect an AI system through untrusted input.
 
@@ -1991,11 +1706,7 @@ cards:
   - solution-evaluation
 - uid: 128EED1E-79B3-44B8-A222-0DD5A4D239F1
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ define the assistant's role and persistent behavioral constraints.
+  question: "Fill in the missing term to complete this statement:\n\n______ define the assistant's role and persistent behavioral constraints."
   answer: >-
     System instructions
 
@@ -2008,7 +1719,7 @@ cards:
   - fill-in-the-blank
 - uid: 43D1C727-25BB-444D-B246-02D794DF0C91
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what System instructions is and when you would use it.
+  question: "In your own words, describe the purpose of System instructions, then give an example of when it is appropriate."
   answer: >-
     System instructions define the assistant's role and persistent behavioral constraints.
 
@@ -2021,14 +1732,7 @@ cards:
   - open-question
 - uid: 933D3BD2-C869-45A2-BA17-9F38443D4250
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Set a system instruction to return concise, structured responses.
-
-
-    {{CHOICE}}
+  question: "A team needs to set a system instruction to return concise, structured responses. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     System instructions: System instructions define the assistant's role and persistent behavioral constraints.
 
@@ -2055,7 +1759,7 @@ cards:
   - single-choice
 - uid: 9C9D986A-9D3B-4C1B-ACA0-BAA3F1A263B8
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this System Instructions knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -2092,15 +1796,7 @@ cards:
   - multiple-choice
 - uid: 16A837FF-2D93-41DE-B8D7-DCEA41AC695F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Foundry SDK: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S1}}
-
-    - Single agent: ______ combines instructions, context, and available tools to perform a bounded task. {{S2}}
-
-    - User prompt: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S3}}
+  question: "Assess each User Prompt pairing: does the named concept or service match its description?\n\n- Foundry SDK: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S1}}\n- Single agent: ______ combines instructions, context, and available tools to perform a bounded task. {{S2}}\n- User prompt: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2149,15 +1845,7 @@ cards:
   - yes-no
 - uid: 2B2E1882-BED8-42A1-A297-8179D8114082
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ expresses the immediate request sent to the model. {{M1}}
-
-    - ______ requires AI to work for users with diverse abilities and needs. {{M2}}
-
-    - Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{M3}}
+  question: "Connect each definition below with its corresponding User Prompt concept or service.\n\n- ______ expresses the immediate request sent to the model. {{M1}}\n- ______ requires AI to work for users with diverse abilities and needs. {{M2}}\n- Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{M3}}"
   answer: >-
     - User prompt: A user prompt expresses the immediate request sent to the model.
 
@@ -2213,14 +1901,7 @@ cards:
   - matching
 - uid: 930A8A17-34FD-4316-BA30-ADAF5CF5C9CF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Ask a deployed model to classify a supplied customer message.
-
-
-    **Proposed solution:** Use User prompt.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Ask a deployed model to classify a supplied customer message.\n\n**Proposed approach:** Use User prompt.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. User prompt: A user prompt expresses the immediate request sent to the model.
 
@@ -2243,11 +1924,7 @@ cards:
   - solution-evaluation
 - uid: ABA452E6-A425-43C6-9A67-34E553F449E0
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes User prompt?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines User prompt?\n\n{{CHOICE}}"
   answer: >-
     User prompt: A user prompt expresses the immediate request sent to the model.
 
@@ -2274,7 +1951,7 @@ cards:
   - single-choice
 - uid: 300D7F7A-47AE-436A-94F5-1599836CDE89
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Few-shot prompting is and when you would use it.
+  question: "In your own words, describe the purpose of Few-shot prompting, then give an example of when it is appropriate."
   answer: >-
     Few-shot prompting includes examples of desired inputs and outputs.
 
@@ -2287,14 +1964,7 @@ cards:
   - open-question
 - uid: 5BA5986E-661A-4CD4-A88E-5D28E1831228
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Include two labeled examples to guide a consistent classification format.
-
-
-    {{CHOICE}}
+  question: "A team needs to include two labeled examples to guide a consistent classification format. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Few-shot prompting: Few-shot prompting includes examples of desired inputs and outputs.
 
@@ -2321,7 +1991,7 @@ cards:
   - single-choice
 - uid: 156CCAD1-7688-46E6-A54D-44CBFF790EDD
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Few Shot Prompting concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -2358,14 +2028,7 @@ cards:
   - multiple-choice
 - uid: A0DB57A0-6C4E-43F0-9DD7-FD53C6892A63
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ includes examples of desired inputs and outputs."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ includes examples of desired inputs and outputs.\n\n{{CHOICE}}"
   answer: >-
     Few-shot prompting: Few-shot prompting includes examples of desired inputs and outputs.
 
@@ -2391,15 +2054,7 @@ cards:
   - drop-down
 - uid: 3A9CFFFC-C53F-444A-9C58-4B1111748432
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Speech-to-text technology transcribes spoken audio into written text. {{M1}}
-
-    - ______ estimates the emotional polarity expressed in text. {{M2}}
-
-    - ______ makes a selected model available through an endpoint and configuration. {{M3}}
+  question: "Connect each definition below with its corresponding Model Deployment concept or service.\n\n- Speech-to-text technology transcribes spoken audio into written text. {{M1}}\n- ______ estimates the emotional polarity expressed in text. {{M2}}\n- ______ makes a selected model available through an endpoint and configuration. {{M3}}"
   answer: >-
     - Speech to text: Speech-to-text technology transcribes spoken audio into written text.
 
@@ -2455,14 +2110,7 @@ cards:
   - matching
 - uid: 43CB1F39-F934-4BC9-8AFC-827E04BAD9C4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Deploy a suitable model in Microsoft Foundry before calling it from an app.
-
-
-    **Proposed solution:** Use Context window.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Deploy a suitable model in Microsoft Foundry before calling it from an app.\n\n**Proposed approach:** Use Context window.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Model deployment.
 
@@ -2485,11 +2133,7 @@ cards:
   - solution-evaluation
 - uid: B0161170-EBE0-4EEF-8BBC-04B5BFD1CC9C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Model deployment?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Model deployment?\n\n{{CHOICE}}"
   answer: >-
     Model deployment: A model deployment makes a selected model available through an endpoint and configuration.
 
@@ -2516,11 +2160,7 @@ cards:
   - single-choice
 - uid: 6EA3DA27-3B50-4F7C-9FE4-6884561CC623
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ makes a selected model available through an endpoint and configuration.
+  question: "Fill in the missing term to complete this statement:\n\n______ makes a selected model available through an endpoint and configuration."
   answer: >-
     Model deployment
 
@@ -2533,14 +2173,7 @@ cards:
   - fill-in-the-blank
 - uid: A62A5F04-9154-4535-997A-5BB0275DE7DA
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Choose a multimodal model for questions about images and text together.
-
-
-    {{CHOICE}}
+  question: "A team needs to choose a multimodal model for questions about images and text together. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints.
 
@@ -2567,7 +2200,7 @@ cards:
   - single-choice
 - uid: 01E6D9C2-0029-472C-8DC6-3AB46758C310
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Model Capability Selection. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -2604,14 +2237,7 @@ cards:
   - multiple-choice
 - uid: E077431C-30DF-4D06-80DA-63A71CE0C12C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Model selection should consider modalities, quality, latency, context size, cost, and constraints."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nModel selection should consider modalities, quality, latency, context size, cost, and constraints.\n\n{{CHOICE}}"
   answer: >-
     Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints.
 
@@ -2637,15 +2263,7 @@ cards:
   - drop-down
 - uid: C683FC27-3785-41EA-9A7D-1B62F1CECE04
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Information extraction pipeline: ______ includes examples of desired inputs and outputs. {{S1}}
-
-    - Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S2}}
-
-    - Multimodal models: ______ extracts structured meaning from documents and multimodal inputs. {{S3}}
+  question: "Assess each Model Capability Selection pairing: does the named concept or service match its description?\n\n- Information extraction pipeline: ______ includes examples of desired inputs and outputs. {{S1}}\n- Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S2}}\n- Multimodal models: ______ extracts structured meaning from documents and multimodal inputs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2694,14 +2312,7 @@ cards:
   - yes-no
 - uid: 8BF1628B-15A5-47D6-8A1C-22A3EEA5017E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use the portal playground to assess a deployed model before writing code.
-
-
-    **Proposed solution:** Use Text sentiment analysis.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Use the portal playground to assess a deployed model before writing code.\n\n**Proposed approach:** Use Text sentiment analysis.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Microsoft Foundry portal.
 
@@ -2724,11 +2335,7 @@ cards:
   - solution-evaluation
 - uid: D1CAC63D-E4D3-40AA-ADEE-B2DF9702D26F
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Foundry portal?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Microsoft Foundry portal?\n\n{{CHOICE}}"
   answer: >-
     Microsoft Foundry portal: Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents.
 
@@ -2755,11 +2362,7 @@ cards:
   - single-choice
 - uid: 31928F69-5A23-41A5-8BED-E03B0E0F3BDE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents.
+  question: "Identify the concept or service represented by this definition:\n\nMicrosoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents."
   answer: >-
     Microsoft Foundry portal
 
@@ -2772,7 +2375,7 @@ cards:
   - fill-in-the-blank
 - uid: FD2DC0BA-8134-4636-9CF9-C058670AE321
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Foundry portal is and when you would use it.
+  question: "In your own words, describe the purpose of Microsoft Foundry portal, then give an example of when it is appropriate."
   answer: >-
     Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents.
 
@@ -2785,7 +2388,7 @@ cards:
   - open-question
 - uid: 4DD34BED-1FC6-4E28-B09E-850B2FF411B4
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AI-901 review of Foundry SDK, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -2822,14 +2425,7 @@ cards:
   - multiple-choice
 - uid: 3962F0EE-8A1D-4E1E-A504-2A035D66C2C7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ lets a client application interact programmatically with supported AI resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ lets a client application interact programmatically with supported AI resources.\n\n{{CHOICE}}"
   answer: >-
     Foundry SDK: The Foundry SDK lets a client application interact programmatically with supported AI resources.
 
@@ -2855,15 +2451,7 @@ cards:
   - drop-down
 - uid: D7D0337B-B46F-48A5-9710-24CD4FE41188
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Foundry SDK: ______ lets a client application interact programmatically with supported AI resources. {{S1}}
-
-    - Structured extraction: ______ models synthesize new visual content from text or other inputs. {{S2}}
-
-    - Secrets management: ______ are text fragments processed by a language model and counted against context and usage limits. {{S3}}
+  question: "Assess each Foundry SDK pairing: does the named concept or service match its description?\n\n- Foundry SDK: ______ lets a client application interact programmatically with supported AI resources. {{S1}}\n- Structured extraction: ______ models synthesize new visual content from text or other inputs. {{S2}}\n- Secrets management: ______ are text fragments processed by a language model and counted against context and usage limits. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2912,15 +2500,7 @@ cards:
   - yes-no
 - uid: F6A89149-A2E8-4245-80BC-05B5C3EA7C0F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ lets a client application interact programmatically with supported AI resources. {{M1}}
-
-    - ______ requires AI to work for users with diverse abilities and needs. {{M2}}
-
-    - ______ predicts sequences of tokens based on patterns learned during training. {{M3}}
+  question: "Connect each definition below with its corresponding Foundry SDK concept or service.\n\n- ______ lets a client application interact programmatically with supported AI resources. {{M1}}\n- ______ requires AI to work for users with diverse abilities and needs. {{M2}}\n- ______ predicts sequences of tokens based on patterns learned during training. {{M3}}"
   answer: >-
     - Foundry SDK: The Foundry SDK lets a client application interact programmatically with supported AI resources.
 
@@ -2976,11 +2556,7 @@ cards:
   - matching
 - uid: 77F6FF9E-C87D-45F0-9764-F1EB96575E9B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes REST endpoint?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines REST endpoint?\n\n{{CHOICE}}"
   answer: >-
     REST endpoint: A REST endpoint exposes an AI capability over HTTP with defined inputs and outputs.
 
@@ -3007,11 +2583,7 @@ cards:
   - single-choice
 - uid: 00A1ECC5-2008-447A-AF71-8C0812E4994D
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ exposes an AI capability over HTTP with defined inputs and outputs.
+  question: "Fill in the missing term to complete this statement:\n\n______ exposes an AI capability over HTTP with defined inputs and outputs."
   answer: >-
     REST endpoint
 
@@ -3024,7 +2596,7 @@ cards:
   - fill-in-the-blank
 - uid: 5F3E7CB2-6E30-4419-834F-BAD03DAA6893
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what REST endpoint is and when you would use it.
+  question: "In your own words, describe the purpose of REST endpoint, then give an example of when it is appropriate."
   answer: >-
     A REST endpoint exposes an AI capability over HTTP with defined inputs and outputs.
 
@@ -3037,14 +2609,7 @@ cards:
   - open-question
 - uid: 90ED7C4A-05A4-453B-8A9E-636FC0D40703
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Send an authenticated request to a deployed inference endpoint.
-
-
-    {{CHOICE}}
+  question: "A team needs to send an authenticated request to a deployed inference endpoint. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     REST endpoint: A REST endpoint exposes an AI capability over HTTP with defined inputs and outputs.
 
@@ -3071,14 +2636,7 @@ cards:
   - single-choice
 - uid: 194130A0-5D38-4647-91C7-8EBD047B71F5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ authenticate application access and should be secured rather than hardcoded."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ authenticate application access and should be secured rather than hardcoded.\n\n{{CHOICE}}"
   answer: >-
     API credentials: API credentials authenticate application access and should be secured rather than hardcoded.
 
@@ -3104,15 +2662,7 @@ cards:
   - drop-down
 - uid: FB7450DB-1677-49C0-9530-4381C6EA65B1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Confidence and validation: ______ are text fragments processed by a language model and counted against context and usage limits. {{S1}}
-
-    - API credentials: ______ authenticate application access and should be secured rather than hardcoded. {{S2}}
-
-    - Information extraction pipeline: Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{S3}}
+  question: "Assess each API Credentials pairing: does the named concept or service match its description?\n\n- Confidence and validation: ______ are text fragments processed by a language model and counted against context and usage limits. {{S1}}\n- API credentials: ______ authenticate application access and should be secured rather than hardcoded. {{S2}}\n- Information extraction pipeline: Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3161,15 +2711,7 @@ cards:
   - yes-no
 - uid: 829C38A9-9DC7-43BC-A2AC-6E86E01201C9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ authenticate application access and should be secured rather than hardcoded. {{M1}}
-
-    - ______ exposes an AI capability over HTTP with defined inputs and outputs. {{M2}}
-
-    - ______ and safety require a system to behave consistently and avoid harmful failures. {{M3}}
+  question: "Connect each definition below with its corresponding API Credentials concept or service.\n\n- ______ authenticate application access and should be secured rather than hardcoded. {{M1}}\n- ______ exposes an AI capability over HTTP with defined inputs and outputs. {{M2}}\n- ______ and safety require a system to behave consistently and avoid harmful failures. {{M3}}"
   answer: >-
     - API credentials: API credentials authenticate application access and should be secured rather than hardcoded.
 
@@ -3225,14 +2767,7 @@ cards:
   - matching
 - uid: 228506A4-121B-4757-9E1C-36DDBF92709B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Store credentials in a secret store and avoid committing them to source control.
-
-
-    **Proposed solution:** Use API credentials.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Store credentials in a secret store and avoid committing them to source control.\n\n**Proposed approach:** Use API credentials.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. API credentials: API credentials authenticate application access and should be secured rather than hardcoded.
 
@@ -3255,11 +2790,7 @@ cards:
   - solution-evaluation
 - uid: DC3D7F94-72C8-4604-85A5-B0425E9A4EFB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ combines instructions, context, and available tools to perform a bounded task.
+  question: "Fill in the missing term to complete this statement:\n\n______ combines instructions, context, and available tools to perform a bounded task."
   answer: >-
     Single agent
 
@@ -3272,7 +2803,7 @@ cards:
   - fill-in-the-blank
 - uid: 84FDE695-8E4E-4971-A148-4FE7E5C9DB01
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Single agent is and when you would use it.
+  question: "In your own words, describe the purpose of Single agent, then give an example of when it is appropriate."
   answer: >-
     A single agent combines instructions, context, and available tools to perform a bounded task.
 
@@ -3285,14 +2816,7 @@ cards:
   - open-question
 - uid: A5FA27DC-E2D4-44FF-A3C3-4C5667E433D2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Build one agent that answers internal IT support questions.
-
-
-    {{CHOICE}}
+  question: "A team needs to build one agent that answers internal IT support questions. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Single agent: A single agent combines instructions, context, and available tools to perform a bounded task.
 
@@ -3319,7 +2843,7 @@ cards:
   - single-choice
 - uid: BBBDBAF8-A883-4689-989A-B79CD8852061
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Single Agent knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -3356,15 +2880,7 @@ cards:
   - multiple-choice
 - uid: 83587A7B-1BB1-47D3-85AF-414E37DA6790
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Foundry portal: ______ models synthesize new visual content from text or other inputs. {{S1}}
-
-    - Responsible tool execution: ______ define the assistant's role and persistent behavioral constraints. {{S2}}
-
-    - Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S3}}
+  question: "Assess each Agent Tools pairing: does the named concept or service match its description?\n\n- Microsoft Foundry portal: ______ models synthesize new visual content from text or other inputs. {{S1}}\n- Responsible tool execution: ______ define the assistant's role and persistent behavioral constraints. {{S2}}\n- Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3413,15 +2929,7 @@ cards:
   - yes-no
 - uid: 0CB58237-5682-48FE-9480-066CBFC118A8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ condenses source content while preserving important information. {{M1}}
-
-    - ______ let an agent call external functions, APIs, or data systems. {{M2}}
-
-    - ______ are text fragments processed by a language model and counted against context and usage limits. {{M3}}
+  question: "Connect each definition below with its corresponding Agent Tools concept or service.\n\n- ______ condenses source content while preserving important information. {{M1}}\n- ______ let an agent call external functions, APIs, or data systems. {{M2}}\n- ______ are text fragments processed by a language model and counted against context and usage limits. {{M3}}"
   answer: >-
     - Text summarization: Summarization condenses source content while preserving important information.
 
@@ -3477,14 +2985,7 @@ cards:
   - matching
 - uid: 848CFBC4-430B-4CEF-80D8-7B59513B48CB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Attach an approved ticket-lookup tool to a helpdesk agent.
-
-
-    **Proposed solution:** Use Single agent.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Attach an approved ticket-lookup tool to a helpdesk agent.\n\n**Proposed approach:** Use Single agent.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Agent tools.
 
@@ -3507,11 +3008,7 @@ cards:
   - solution-evaluation
 - uid: 08C7DC01-5EC3-4116-A23D-575537FDB081
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Agent tools?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Agent tools?\n\n{{CHOICE}}"
   answer: >-
     Agent tools: Agent tools let an agent call external functions, APIs, or data systems.
 
@@ -3538,7 +3035,7 @@ cards:
   - single-choice
 - uid: C3DE1256-604A-4956-85FE-3C00F69BDDC0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Agent testing is and when you would use it.
+  question: "In your own words, describe the purpose of Agent testing, then give an example of when it is appropriate."
   answer: >-
     Agent testing evaluates task completion, safety, and tool use under representative prompts.
 
@@ -3551,14 +3048,7 @@ cards:
   - open-question
 - uid: 40960768-3CE5-4631-B83A-1FCBE598588E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Run tests covering missing data, malicious input, and tool errors.
-
-
-    {{CHOICE}}
+  question: "A team needs to run tests covering missing data, malicious input, and tool errors. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Agent testing: Agent testing evaluates task completion, safety, and tool use under representative prompts.
 
@@ -3585,7 +3075,7 @@ cards:
   - single-choice
 - uid: 384E3B3B-0B98-42D5-9F71-5E90FBF205FE
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Agent Testing concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -3622,14 +3112,7 @@ cards:
   - multiple-choice
 - uid: C3F94E27-C0B5-41A6-ADC8-828013D97E48
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ evaluates task completion, safety, and tool use under representative prompts."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ evaluates task completion, safety, and tool use under representative prompts.\n\n{{CHOICE}}"
   answer: >-
     Agent testing: Agent testing evaluates task completion, safety, and tool use under representative prompts.
 
@@ -3655,15 +3138,7 @@ cards:
   - drop-down
 - uid: D42701DE-FEBF-4043-B86A-70996B3894EE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ maps unstructured content into defined fields and types. {{M1}}
-
-    - ______ are text fragments processed by a language model and counted against context and usage limits. {{M2}}
-
-    - An agent client sends user messages and receives agent replies through an SDK or API. {{M3}}
+  question: "Connect each definition below with its corresponding Agent Client Application concept or service.\n\n- ______ maps unstructured content into defined fields and types. {{M1}}\n- ______ are text fragments processed by a language model and counted against context and usage limits. {{M2}}\n- An agent client sends user messages and receives agent replies through an SDK or API. {{M3}}"
   answer: >-
     - Structured extraction: Structured extraction maps unstructured content into defined fields and types.
 
@@ -3719,14 +3194,7 @@ cards:
   - matching
 - uid: 0275737E-6AC1-4ACE-8065-8478815262AF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Create a simple chat interface for an existing Foundry agent.
-
-
-    **Proposed solution:** Use Agent client application.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Create a simple chat interface for an existing Foundry agent.\n\n**Proposed approach:** Use Agent client application.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Agent client application: An agent client sends user messages and receives agent replies through an SDK or API.
 
@@ -3749,11 +3217,7 @@ cards:
   - solution-evaluation
 - uid: F5ACECA1-3955-4B45-9D91-1772DD38AE4C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Agent client application?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Agent client application?\n\n{{CHOICE}}"
   answer: >-
     Agent client application: An agent client sends user messages and receives agent replies through an SDK or API.
 
@@ -3780,11 +3244,7 @@ cards:
   - single-choice
 - uid: 9BB5E739-3827-45B9-A9FC-E943E5AC8463
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An agent client sends user messages and receives agent replies through an SDK or API.
+  question: "Identify the concept or service represented by this definition:\n\nAn agent client sends user messages and receives agent replies through an SDK or API."
   answer: >-
     Agent client application
 
@@ -3797,14 +3257,7 @@ cards:
   - fill-in-the-blank
 - uid: 030E77D3-E87A-486F-B4E7-7B1632993AC1
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Identify whether product feedback is positive, negative, or neutral.
-
-
-    {{CHOICE}}
+  question: "A team needs to identify whether product feedback is positive, negative, or neutral. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Text sentiment analysis: Sentiment analysis estimates the emotional polarity expressed in text.
 
@@ -3831,7 +3284,7 @@ cards:
   - single-choice
 - uid: 39024C38-14F5-45F2-BF53-E77F9FE065C6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Text Sentiment Analysis. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -3868,14 +3321,7 @@ cards:
   - multiple-choice
 - uid: CFEF521E-69E9-4AD5-BF13-B68C881E77BD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ estimates the emotional polarity expressed in text."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ estimates the emotional polarity expressed in text.\n\n{{CHOICE}}"
   answer: >-
     Text sentiment analysis: Sentiment analysis estimates the emotional polarity expressed in text.
 
@@ -3901,15 +3347,7 @@ cards:
   - drop-down
 - uid: 1A97BAA4-B8DD-44E9-9FF5-21A992CD0B57
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Agent testing: An agent client sends user messages and receives agent replies through an SDK or API. {{S1}}
-
-    - Text sentiment analysis: ______ estimates the emotional polarity expressed in text. {{S2}}
-
-    - Responsible AI privacy: ______ requires AI to work for users with diverse abilities and needs. {{S3}}
+  question: "Assess each Text Sentiment Analysis pairing: does the named concept or service match its description?\n\n- Agent testing: An agent client sends user messages and receives agent replies through an SDK or API. {{S1}}\n- Text sentiment analysis: ______ estimates the emotional polarity expressed in text. {{S2}}\n- Responsible AI privacy: ______ requires AI to work for users with diverse abilities and needs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3958,14 +3396,7 @@ cards:
   - yes-no
 - uid: 9D9F60BE-F1A2-4D63-9381-1DFFEB3717D9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Extract organization names from a support ticket.
-
-
-    **Proposed solution:** Use Responsible AI accountability.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Extract organization names from a support ticket.\n\n**Proposed approach:** Use Responsible AI accountability.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Named entity recognition.
 
@@ -3988,11 +3419,7 @@ cards:
   - solution-evaluation
 - uid: 59715292-6811-4C4F-816E-3A871F6F0FEE
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Named entity recognition?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Named entity recognition?\n\n{{CHOICE}}"
   answer: >-
     Named entity recognition: Named entity recognition finds mentions such as people, places, and organizations in text.
 
@@ -4019,11 +3446,7 @@ cards:
   - single-choice
 - uid: 47546FF5-ACB5-45FD-A36D-0E8AC316B4FE
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ finds mentions such as people, places, and organizations in text.
+  question: "Fill in the missing term to complete this statement:\n\n______ finds mentions such as people, places, and organizations in text."
   answer: >-
     Named entity recognition
 
@@ -4036,7 +3459,7 @@ cards:
   - fill-in-the-blank
 - uid: 3ACE5FA7-7863-4828-BE11-4518D6708D3E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Named entity recognition is and when you would use it.
+  question: "In your own words, describe the purpose of Named entity recognition, then give an example of when it is appropriate."
   answer: >-
     Named entity recognition finds mentions such as people, places, and organizations in text.
 
@@ -4049,7 +3472,7 @@ cards:
   - open-question
 - uid: 81CE43D0-F47A-4CAD-8A52-9E7EF46CAAA0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AI-901 review of Key Phrase Extraction, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -4086,14 +3509,7 @@ cards:
   - multiple-choice
 - uid: 8163AF32-1881-426A-9B92-CD778486DD91
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ identifies important subjects or phrases in text."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ identifies important subjects or phrases in text.\n\n{{CHOICE}}"
   answer: >-
     Key phrase extraction: Key phrase extraction identifies important subjects or phrases in text.
 
@@ -4119,15 +3535,7 @@ cards:
   - drop-down
 - uid: 457CFE21-C32D-4026-B44F-3A60F13B6F6A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Key phrase extraction: ______ protects keys and credentials through restricted storage and rotation. {{S1}}
-
-    - Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S2}}
-
-    - Model evaluations: ______ protects keys and credentials through restricted storage and rotation. {{S3}}
+  question: "Assess each Key Phrase Extraction pairing: does the named concept or service match its description?\n\n- Key phrase extraction: ______ protects keys and credentials through restricted storage and rotation. {{S1}}\n- Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S2}}\n- Model evaluations: ______ protects keys and credentials through restricted storage and rotation. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4176,15 +3584,7 @@ cards:
   - yes-no
 - uid: 3FE0679D-4556-42B5-96FF-1F0B80A5AE1D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ explains AI capabilities, limitations, and the fact that users interact with AI. {{M1}}
-
-    - ______ can extract content and meaning from recorded speech and sounds. {{M2}}
-
-    - ______ identifies important subjects or phrases in text. {{M3}}
+  question: "Connect each definition below with its corresponding Key Phrase Extraction concept or service.\n\n- ______ explains AI capabilities, limitations, and the fact that users interact with AI. {{M1}}\n- ______ can extract content and meaning from recorded speech and sounds. {{M2}}\n- ______ identifies important subjects or phrases in text. {{M3}}"
   answer: >-
     - Responsible AI transparency: Transparency explains AI capabilities, limitations, and the fact that users interact with AI.
 
@@ -4240,11 +3640,7 @@ cards:
   - matching
 - uid: 5F4B39C9-B015-42E7-B4E7-0B65CE2E65F9
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Text summarization?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Text summarization?\n\n{{CHOICE}}"
   answer: >-
     Text summarization: Summarization condenses source content while preserving important information.
 
@@ -4271,11 +3667,7 @@ cards:
   - single-choice
 - uid: 97C3FBA4-E9D5-4E4B-8DAD-401A98516A48
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ condenses source content while preserving important information.
+  question: "Fill in the missing term to complete this statement:\n\n______ condenses source content while preserving important information."
   answer: >-
     Text summarization
 
@@ -4288,7 +3680,7 @@ cards:
   - fill-in-the-blank
 - uid: 16046B41-14F4-428E-981F-5A55F1127644
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Text summarization is and when you would use it.
+  question: "In your own words, describe the purpose of Text summarization, then give an example of when it is appropriate."
   answer: >-
     Summarization condenses source content while preserving important information.
 
@@ -4301,14 +3693,7 @@ cards:
   - open-question
 - uid: 3931392A-D02B-4147-976D-60D939BAD2E2
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Create a short summary of a lengthy customer call transcript.
-
-
-    {{CHOICE}}
+  question: "A team needs to create a short summary of a lengthy customer call transcript. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Text summarization: Summarization condenses source content while preserving important information.
 
@@ -4335,14 +3720,7 @@ cards:
   - single-choice
 - uid: 0CFBBCE5-0E8F-4321-89D6-722E92757062
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Speech-to-text technology transcribes spoken audio into written text."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nSpeech-to-text technology transcribes spoken audio into written text.\n\n{{CHOICE}}"
   answer: >-
     Speech to text: Speech-to-text technology transcribes spoken audio into written text.
 
@@ -4368,15 +3746,7 @@ cards:
   - drop-down
 - uid: E8D05B00-E946-4B9C-987C-DEDBF9D81029
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Model deployment: ______ makes a selected model available through an endpoint and configuration. {{S1}}
-
-    - Speech to text: ______ controls randomness in generation; lower settings tend to produce more consistent output. {{S2}}
-
-    - Context window: ______ is the amount of input and output context a model can consider in one interaction. {{S3}}
+  question: "Assess each Speech To Text pairing: does the named concept or service match its description?\n\n- Model deployment: ______ makes a selected model available through an endpoint and configuration. {{S1}}\n- Speech to text: ______ controls randomness in generation; lower settings tend to produce more consistent output. {{S2}}\n- Context window: ______ is the amount of input and output context a model can consider in one interaction. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4425,15 +3795,7 @@ cards:
   - yes-no
 - uid: 0820D06B-65F1-4EA7-A861-5A6E62BF4B2C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Speech-to-text technology transcribes spoken audio into written text. {{M1}}
-
-    - ______ is an attempt to redirect an AI system through untrusted input. {{M2}}
-
-    - ______ is the amount of input and output context a model can consider in one interaction. {{M3}}
+  question: "Connect each definition below with its corresponding Speech To Text concept or service.\n\n- Speech-to-text technology transcribes spoken audio into written text. {{M1}}\n- ______ is an attempt to redirect an AI system through untrusted input. {{M2}}\n- ______ is the amount of input and output context a model can consider in one interaction. {{M3}}"
   answer: >-
     - Speech to text: Speech-to-text technology transcribes spoken audio into written text.
 
@@ -4489,14 +3851,7 @@ cards:
   - matching
 - uid: AE855770-2029-4D8B-AC1D-4EF84DD3D38E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Transcribe a recorded meeting for searchable notes.
-
-
-    **Proposed solution:** Use Text sentiment analysis.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Transcribe a recorded meeting for searchable notes.\n\n**Proposed approach:** Use Text sentiment analysis.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Speech to text.
 
@@ -4519,11 +3874,7 @@ cards:
   - solution-evaluation
 - uid: C95E4F34-5C8D-4E7A-B7F3-B58DAABA34CB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Text-to-speech technology converts written text into synthetic spoken audio.
+  question: "Identify the concept or service represented by this definition:\n\nText-to-speech technology converts written text into synthetic spoken audio."
   answer: >-
     Text to speech
 
@@ -4536,7 +3887,7 @@ cards:
   - fill-in-the-blank
 - uid: FE971745-492D-4D7C-BF6C-CE4BF239FD40
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Text to speech is and when you would use it.
+  question: "In your own words, describe the purpose of Text to speech, then give an example of when it is appropriate."
   answer: >-
     Text-to-speech technology converts written text into synthetic spoken audio.
 
@@ -4549,14 +3900,7 @@ cards:
   - open-question
 - uid: 5BE2A9CB-FD19-48A8-9FEB-81C0FEFACC5C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Read an assistant's response aloud for accessibility.
-
-
-    {{CHOICE}}
+  question: "A team needs to read an assistant's response aloud for accessibility. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Text to speech: Text-to-speech technology converts written text into synthetic spoken audio.
 
@@ -4583,7 +3927,7 @@ cards:
   - single-choice
 - uid: CCF3D526-FC13-4517-9517-CFC85937571B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Text To Speech knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -4620,15 +3964,7 @@ cards:
   - multiple-choice
 - uid: 1EF1BCB4-432F-4D95-9972-E775B5939F31
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Image understanding: ______ identifies or describes visual content without necessarily generating new images. {{S1}}
-
-    - Speech translation: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S2}}
-
-    - Microsoft Foundry portal: Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{S3}}
+  question: "Assess each Speech Translation pairing: does the named concept or service match its description?\n\n- Image understanding: ______ identifies or describes visual content without necessarily generating new images. {{S1}}\n- Speech translation: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S2}}\n- Microsoft Foundry portal: Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4677,15 +4013,7 @@ cards:
   - yes-no
 - uid: D66192A9-A1E1-496D-8536-3F78A343006F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ converts speech in one language into another language. {{M1}}
-
-    - ______ evaluates task completion, safety, and tool use under representative prompts. {{M2}}
-
-    - ______ and safety require a system to behave consistently and avoid harmful failures. {{M3}}
+  question: "Connect each definition below with its corresponding Speech Translation concept or service.\n\n- ______ converts speech in one language into another language. {{M1}}\n- ______ evaluates task completion, safety, and tool use under representative prompts. {{M2}}\n- ______ and safety require a system to behave consistently and avoid harmful failures. {{M3}}"
   answer: >-
     - Speech translation: Speech translation converts speech in one language into another language.
 
@@ -4741,14 +4069,7 @@ cards:
   - matching
 - uid: DF80E7CC-75C3-49C7-8B73-29E6E0DBFD06
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Translate spoken meeting content for multilingual participants.
-
-
-    **Proposed solution:** Use Speech translation.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Translate spoken meeting content for multilingual participants.\n\n**Proposed approach:** Use Speech translation.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Speech translation: Speech translation converts speech in one language into another language.
 
@@ -4771,11 +4092,7 @@ cards:
   - solution-evaluation
 - uid: B67F6A65-61F4-4437-A20E-9A58FF778535
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Speech translation?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Speech translation?\n\n{{CHOICE}}"
   answer: >-
     Speech translation: Speech translation converts speech in one language into another language.
 
@@ -4802,7 +4119,7 @@ cards:
   - single-choice
 - uid: C90EA3DA-A7EC-446D-A23E-F2BE4BBA8680
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Multimodal models is and when you would use it.
+  question: "In your own words, describe the purpose of Multimodal models, then give an example of when it is appropriate."
   answer: >-
     Multimodal models can process or generate more than one type of content such as text and images.
 
@@ -4815,14 +4132,7 @@ cards:
   - open-question
 - uid: AAEAEC40-6686-4D9C-9045-9BE416F00AE3
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Ask a model to describe a chart supplied as an image.
-
-
-    {{CHOICE}}
+  question: "A team needs to ask a model to describe a chart supplied as an image. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Multimodal models: Multimodal models can process or generate more than one type of content such as text and images.
 
@@ -4849,7 +4159,7 @@ cards:
   - single-choice
 - uid: 17126094-94C9-401C-8635-A1418BB83360
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Multimodal Models concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -4886,14 +4196,7 @@ cards:
   - multiple-choice
 - uid: F3EBD81C-FDB3-4539-906A-6E60C4F11E75
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ can process or generate more than one type of content such as text and images."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ can process or generate more than one type of content such as text and images.\n\n{{CHOICE}}"
   answer: >-
     Multimodal models: Multimodal models can process or generate more than one type of content such as text and images.
 
@@ -4919,15 +4222,7 @@ cards:
   - drop-down
 - uid: 21B710CB-6867-4822-893C-4F050E344CB8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Inference choices balance output quality against response time and token-based costs. {{M1}}
-
-    - ______ expresses the immediate request sent to the model. {{M2}}
-
-    - ______ identifies or describes visual content without necessarily generating new images. {{M3}}
+  question: "Connect each definition below with its corresponding Image Understanding concept or service.\n\n- Inference choices balance output quality against response time and token-based costs. {{M1}}\n- ______ expresses the immediate request sent to the model. {{M2}}\n- ______ identifies or describes visual content without necessarily generating new images. {{M3}}"
   answer: >-
     - Cost and latency tradeoff: Inference choices balance output quality against response time and token-based costs.
 
@@ -4983,14 +4278,7 @@ cards:
   - matching
 - uid: 58789749-2279-41CB-8DD8-CD438EE4B47F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Extract observations from a photographed equipment panel.
-
-
-    **Proposed solution:** Use Multimodal models.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Extract observations from a photographed equipment panel.\n\n**Proposed approach:** Use Multimodal models.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Image understanding.
 
@@ -5013,11 +4301,7 @@ cards:
   - solution-evaluation
 - uid: FBE13D9F-F7A7-435B-A58B-4E9CF5501497
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Image understanding?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Image understanding?\n\n{{CHOICE}}"
   answer: >-
     Image understanding: Image understanding identifies or describes visual content without necessarily generating new images.
 
@@ -5044,11 +4328,7 @@ cards:
   - single-choice
 - uid: 69AC2450-A394-4BD1-964C-C4B12E7711A4
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ identifies or describes visual content without necessarily generating new images.
+  question: "Fill in the missing term to complete this statement:\n\n______ identifies or describes visual content without necessarily generating new images."
   answer: >-
     Image understanding
 
@@ -5061,14 +4341,7 @@ cards:
   - fill-in-the-blank
 - uid: 8007EFC6-F720-43EC-9270-A3063854ADC5
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Generate a draft illustration from a creative brief.
-
-
-    {{CHOICE}}
+  question: "A team needs to generate a draft illustration from a creative brief. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Image generation: Image generation models synthesize new visual content from text or other inputs.
 
@@ -5095,7 +4368,7 @@ cards:
   - single-choice
 - uid: AB7C1F40-F524-44A8-B768-2FFC39148B4F
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Image Generation. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -5132,14 +4405,7 @@ cards:
   - multiple-choice
 - uid: 740A0173-84EC-45B8-A020-0ED968EF24E1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ models synthesize new visual content from text or other inputs."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ models synthesize new visual content from text or other inputs.\n\n{{CHOICE}}"
   answer: >-
     Image generation: Image generation models synthesize new visual content from text or other inputs.
 
@@ -5165,15 +4431,7 @@ cards:
   - drop-down
 - uid: 966B4393-CB0D-4294-B442-A06E9C338E0C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Temperature: ______ requires people and organizations to remain responsible for AI decisions and oversight. {{S1}}
-
-    - Single agent: ______ finds mentions such as people, places, and organizations in text. {{S2}}
-
-    - Image generation: ______ models synthesize new visual content from text or other inputs. {{S3}}
+  question: "Assess each Image Generation pairing: does the named concept or service match its description?\n\n- Temperature: ______ requires people and organizations to remain responsible for AI decisions and oversight. {{S1}}\n- Single agent: ______ finds mentions such as people, places, and organizations in text. {{S2}}\n- Image generation: ______ models synthesize new visual content from text or other inputs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5222,14 +4480,7 @@ cards:
   - yes-no
 - uid: 3DFEC3A1-FFE1-49DF-A106-A4BFE28E749C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Read printed text from a scanned receipt.
-
-
-    **Proposed solution:** Use OCR.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Read printed text from a scanned receipt.\n\n**Proposed approach:** Use OCR.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. OCR: Optical character recognition turns visible characters in images into machine-readable text.
 
@@ -5252,11 +4503,7 @@ cards:
   - solution-evaluation
 - uid: 8220E774-23D0-4576-AD42-5A9BBB1E9424
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes OCR?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines OCR?\n\n{{CHOICE}}"
   answer: >-
     OCR: Optical character recognition turns visible characters in images into machine-readable text.
 
@@ -5283,11 +4530,7 @@ cards:
   - single-choice
 - uid: 9442EE12-2051-4AAA-A77E-11021166E3EB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Optical character recognition turns visible characters in images into machine-readable text.
+  question: "Identify the concept or service represented by this definition:\n\nOptical character recognition turns visible characters in images into machine-readable text."
   answer: >-
     OCR
 
@@ -5300,7 +4543,7 @@ cards:
   - fill-in-the-blank
 - uid: B96A18ED-13D7-485C-8970-317BD551D615
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what OCR is and when you would use it.
+  question: "In your own words, describe the purpose of OCR, then give an example of when it is appropriate."
   answer: >-
     Optical character recognition turns visible characters in images into machine-readable text.
 
@@ -5313,7 +4556,7 @@ cards:
   - open-question
 - uid: 2B746A8C-37B8-47B2-87A4-7FCFB51D799B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AI-901 review of Content Understanding, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -5350,14 +4593,7 @@ cards:
   - multiple-choice
 - uid: 4A3E414B-EC2A-42CE-A62E-97EB87F7A0C0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ extracts structured meaning from documents and multimodal inputs."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ extracts structured meaning from documents and multimodal inputs.\n\n{{CHOICE}}"
   answer: >-
     Content Understanding: Azure Content Understanding extracts structured meaning from documents and multimodal inputs.
 
@@ -5383,15 +4619,7 @@ cards:
   - drop-down
 - uid: 1C5E99AA-4956-4C5C-9A64-1801F3CABD7E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Content Understanding: ______ is an attempt to redirect an AI system through untrusted input. {{S1}}
-
-    - Context window: ______ is an attempt to redirect an AI system through untrusted input. {{S2}}
-
-    - Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S3}}
+  question: "Assess each Content Understanding pairing: does the named concept or service match its description?\n\n- Content Understanding: ______ is an attempt to redirect an AI system through untrusted input. {{S1}}\n- Context window: ______ is an attempt to redirect an AI system through untrusted input. {{S2}}\n- Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5440,15 +4668,7 @@ cards:
   - yes-no
 - uid: EF721E84-EBC4-448E-8268-B23486303C64
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}
-
-    - ______ extracts structured meaning from documents and multimodal inputs. {{M2}}
-
-    - ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{M3}}
+  question: "Connect each definition below with its corresponding Content Understanding concept or service.\n\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}\n- ______ extracts structured meaning from documents and multimodal inputs. {{M2}}\n- ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{M3}}"
   answer: >-
     - Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules.
 
@@ -5504,11 +4724,7 @@ cards:
   - matching
 - uid: 7AE825F9-4630-4F48-B532-2223F7EE8FF1
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Structured extraction?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Structured extraction?\n\n{{CHOICE}}"
   answer: >-
     Structured extraction: Structured extraction maps unstructured content into defined fields and types.
 
@@ -5535,11 +4751,7 @@ cards:
   - single-choice
 - uid: 49AC85AD-B37E-40A9-BE8B-E29115BB833E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ maps unstructured content into defined fields and types.
+  question: "Fill in the missing term to complete this statement:\n\n______ maps unstructured content into defined fields and types."
   answer: >-
     Structured extraction
 
@@ -5552,7 +4764,7 @@ cards:
   - fill-in-the-blank
 - uid: 209BCEE8-08CF-4ED7-9675-0DA91BB41C47
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Structured extraction is and when you would use it.
+  question: "In your own words, describe the purpose of Structured extraction, then give an example of when it is appropriate."
   answer: >-
     Structured extraction maps unstructured content into defined fields and types.
 
@@ -5565,14 +4777,7 @@ cards:
   - open-question
 - uid: F6D8DEAF-3FC7-4951-9DA3-93461A27270E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Return invoice date, vendor, and amount as structured values.
-
-
-    {{CHOICE}}
+  question: "A team needs to return invoice date, vendor, and amount as structured values. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Structured extraction: Structured extraction maps unstructured content into defined fields and types.
 
@@ -5599,14 +4804,7 @@ cards:
   - single-choice
 - uid: BAF1FD51-4FA5-42E7-A842-9EBE3853D989
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ can extract content and meaning from recorded speech and sounds."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ can extract content and meaning from recorded speech and sounds.\n\n{{CHOICE}}"
   answer: >-
     Audio understanding: Audio understanding can extract content and meaning from recorded speech and sounds.
 
@@ -5632,15 +4830,7 @@ cards:
   - drop-down
 - uid: 4FC01875-0764-4F4D-BF93-CA0D681B1767
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Agent client application: A Python AI client typically supplies authentication, an endpoint, and request payloads. {{S1}}
-
-    - System instructions: ______ define the assistant's role and persistent behavioral constraints. {{S2}}
-
-    - Audio understanding: ______ can extract content and meaning from recorded speech and sounds. {{S3}}
+  question: "Assess each Audio Understanding pairing: does the named concept or service match its description?\n\n- Agent client application: A Python AI client typically supplies authentication, an endpoint, and request payloads. {{S1}}\n- System instructions: ______ define the assistant's role and persistent behavioral constraints. {{S2}}\n- Audio understanding: ______ can extract content and meaning from recorded speech and sounds. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5689,15 +4879,7 @@ cards:
   - yes-no
 - uid: D19EB5CC-48D8-41A4-AA67-6DB00908CC02
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ is the amount of input and output context a model can consider in one interaction. {{M1}}
-
-    - ______ can extract content and meaning from recorded speech and sounds. {{M2}}
-
-    - ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups. {{M3}}
+  question: "Connect each definition below with its corresponding Audio Understanding concept or service.\n\n- ______ is the amount of input and output context a model can consider in one interaction. {{M1}}\n- ______ can extract content and meaning from recorded speech and sounds. {{M2}}\n- ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups. {{M3}}"
   answer: >-
     - Context window: A context window is the amount of input and output context a model can consider in one interaction.
 
@@ -5753,14 +4935,7 @@ cards:
   - matching
 - uid: D49C1E6A-F16D-45C6-A692-D98F1126AAB1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Identify requested actions from a customer call recording.
-
-
-    **Proposed solution:** Use Text to speech.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Identify requested actions from a customer call recording.\n\n**Proposed approach:** Use Text to speech.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Audio understanding.
 
@@ -5783,11 +4958,7 @@ cards:
   - solution-evaluation
 - uid: FD58F91D-4A2B-46AB-B48B-F5BF73BD24F8
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ uses visual and temporal information to interpret recorded scenes.
+  question: "Fill in the missing term to complete this statement:\n\n______ uses visual and temporal information to interpret recorded scenes."
   answer: >-
     Video understanding
 
@@ -5800,7 +4971,7 @@ cards:
   - fill-in-the-blank
 - uid: A09555A4-D079-41E4-80BC-4662B5997965
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Video understanding is and when you would use it.
+  question: "In your own words, describe the purpose of Video understanding, then give an example of when it is appropriate."
   answer: >-
     Video understanding uses visual and temporal information to interpret recorded scenes.
 
@@ -5813,14 +4984,7 @@ cards:
   - open-question
 - uid: 182061C6-FB1C-464A-A1B3-E87B2C50966B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Summarize notable events in a training video.
-
-
-    {{CHOICE}}
+  question: "A team needs to summarize notable events in a training video. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Video understanding: Video understanding uses visual and temporal information to interpret recorded scenes.
 
@@ -5847,7 +5011,7 @@ cards:
   - single-choice
 - uid: 508BEA82-199F-40C1-9BD1-45D385102DBE
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Video Understanding knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -5884,15 +5048,7 @@ cards:
   - multiple-choice
 - uid: 029CFD11-5CA7-48DE-A1C2-AC66092F5F74
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Text to speech: ______ makes a selected model available through an endpoint and configuration. {{S1}}
-
-    - Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules. {{S2}}
-
-    - Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S3}}
+  question: "Assess each Confidence And Validation pairing: does the named concept or service match its description?\n\n- Text to speech: ______ makes a selected model available through an endpoint and configuration. {{S1}}\n- Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules. {{S2}}\n- Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5941,15 +5097,7 @@ cards:
   - yes-no
 - uid: E93F1FC4-C296-4BB1-A0B5-07128CD65AF0
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}
-
-    - ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups. {{M2}}
-
-    - ______ combines instructions, context, and available tools to perform a bounded task. {{M3}}
+  question: "Connect each definition below with its corresponding Confidence And Validation concept or service.\n\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}\n- ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups. {{M2}}\n- ______ combines instructions, context, and available tools to perform a bounded task. {{M3}}"
   answer: >-
     - Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules.
 
@@ -6005,14 +5153,7 @@ cards:
   - matching
 - uid: 219FA71B-EA60-4415-8F6C-2ADFDF8E5630
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Send uncertain invoice fields to human review before payment.
-
-
-    **Proposed solution:** Use Confidence and validation.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Send uncertain invoice fields to human review before payment.\n\n**Proposed approach:** Use Confidence and validation.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules.
 
@@ -6035,11 +5176,7 @@ cards:
   - solution-evaluation
 - uid: 2D71512C-BA2B-46B4-B850-3A266A48C612
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Confidence and validation?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Confidence and validation?\n\n{{CHOICE}}"
   answer: >-
     Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules.
 
@@ -6066,7 +5203,7 @@ cards:
   - single-choice
 - uid: A0FC7D9E-125E-4478-BBC3-B13127CFA715
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Model evaluations is and when you would use it.
+  question: "In your own words, describe the purpose of Model evaluations, then give an example of when it is appropriate."
   answer: >-
     Model evaluation measures response quality and safety on representative test cases.
 
@@ -6079,14 +5216,7 @@ cards:
   - open-question
 - uid: E4EF44B3-254E-4646-8FB1-1D38B7A1389B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Compare candidate deployments on groundedness and task accuracy.
-
-
-    {{CHOICE}}
+  question: "A team needs to compare candidate deployments on groundedness and task accuracy. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Model evaluations: Model evaluation measures response quality and safety on representative test cases.
 
@@ -6113,7 +5243,7 @@ cards:
   - single-choice
 - uid: 8CF581C2-04E4-4549-97EC-0852801F8A05
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Model Evaluations concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -6150,14 +5280,7 @@ cards:
   - multiple-choice
 - uid: FC47153A-D531-4F17-9F1B-1D9D914C4EE3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Model evaluation measures response quality and safety on representative test cases."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nModel evaluation measures response quality and safety on representative test cases.\n\n{{CHOICE}}"
   answer: >-
     Model evaluations: Model evaluation measures response quality and safety on representative test cases.
 
@@ -6183,15 +5306,7 @@ cards:
   - drop-down
 - uid: DDD45E16-9346-4309-9C61-2FE6F884339F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ condenses source content while preserving important information. {{M1}}
-
-    - Inference choices balance output quality against response time and token-based costs. {{M2}}
-
-    - ______ includes examples of desired inputs and outputs. {{M3}}
+  question: "Connect each definition below with its corresponding Cost And Latency Tradeoff concept or service.\n\n- ______ condenses source content while preserving important information. {{M1}}\n- Inference choices balance output quality against response time and token-based costs. {{M2}}\n- ______ includes examples of desired inputs and outputs. {{M3}}"
   answer: >-
     - Text summarization: Summarization condenses source content while preserving important information.
 
@@ -6247,14 +5362,7 @@ cards:
   - matching
 - uid: 68A2A876-5838-40BC-8113-8192BE2E9B50
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use a smaller model for routine classification when it meets accuracy targets.
-
-
-    **Proposed solution:** Use Model capability selection.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Use a smaller model for routine classification when it meets accuracy targets.\n\n**Proposed approach:** Use Model capability selection.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Cost and latency tradeoff.
 
@@ -6277,11 +5385,7 @@ cards:
   - solution-evaluation
 - uid: 0A0BC258-5277-47FA-AF90-15C36501BE68
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Cost and latency tradeoff?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Cost and latency tradeoff?\n\n{{CHOICE}}"
   answer: >-
     Cost and latency tradeoff: Inference choices balance output quality against response time and token-based costs.
 
@@ -6308,11 +5412,7 @@ cards:
   - single-choice
 - uid: 4F2A18BA-8EED-4F8C-BC4E-C6D14660C8B8
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Inference choices balance output quality against response time and token-based costs.
+  question: "Identify the concept or service represented by this definition:\n\nInference choices balance output quality against response time and token-based costs."
   answer: >-
     Cost and latency tradeoff
 
@@ -6325,14 +5425,7 @@ cards:
   - fill-in-the-blank
 - uid: 10F26675-16AC-4987-AAB4-372CF9C1F8F4
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Require confirmation before an agent submits a financial transaction.
-
-
-    {{CHOICE}}
+  question: "A team needs to require confirmation before an agent submits a financial transaction. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates.
 
@@ -6359,7 +5452,7 @@ cards:
   - single-choice
 - uid: 753A7505-EB40-44C5-80F2-C5FB2FDB8CE1
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Responsible Tool Execution. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -6396,14 +5489,7 @@ cards:
   - multiple-choice
 - uid: CB713DA1-120E-440F-A74A-011C5CC2A4A1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Actions triggered by AI should use least privilege and appropriate approval gates."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nActions triggered by AI should use least privilege and appropriate approval gates.\n\n{{CHOICE}}"
   answer: >-
     Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates.
 
@@ -6429,15 +5515,7 @@ cards:
   - drop-down
 - uid: 7AD12B52-23CE-4CA4-9FCD-32921E39C0AB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S1}}
-
-    - Prompt injection: ______ lets a client application interact programmatically with supported AI resources. {{S2}}
-
-    - Video understanding: ______ uses visual and temporal information to interpret recorded scenes. {{S3}}
+  question: "Assess each Responsible Tool Execution pairing: does the named concept or service match its description?\n\n- Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S1}}\n- Prompt injection: ______ lets a client application interact programmatically with supported AI resources. {{S2}}\n- Video understanding: ______ uses visual and temporal information to interpret recorded scenes. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6486,14 +5564,7 @@ cards:
   - yes-no
 - uid: 1BD362C7-4769-4B78-9A02-0C5A723EE606
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Initialize an SDK client and handle its response and exceptions.
-
-
-    **Proposed solution:** Use Model deployment.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Initialize an SDK client and handle its response and exceptions.\n\n**Proposed approach:** Use Model deployment.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Python client basics.
 
@@ -6516,11 +5587,7 @@ cards:
   - solution-evaluation
 - uid: 9DF76992-6131-4901-98FD-857F50351FA7
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Python client basics?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Python client basics?\n\n{{CHOICE}}"
   answer: >-
     Python client basics: A Python AI client typically supplies authentication, an endpoint, and request payloads.
 
@@ -6547,11 +5614,7 @@ cards:
   - single-choice
 - uid: F7A11171-1D55-44E7-A472-52B6C44EF574
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A Python AI client typically supplies authentication, an endpoint, and request payloads.
+  question: "Identify the concept or service represented by this definition:\n\nA Python AI client typically supplies authentication, an endpoint, and request payloads."
   answer: >-
     Python client basics
 
@@ -6564,7 +5627,7 @@ cards:
   - fill-in-the-blank
 - uid: 490FA43D-5800-4A67-AD5C-A852C5AAC3E4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Python client basics is and when you would use it.
+  question: "In your own words, describe the purpose of Python client basics, then give an example of when it is appropriate."
   answer: >-
     A Python AI client typically supplies authentication, an endpoint, and request payloads.
 
@@ -6577,7 +5640,7 @@ cards:
   - open-question
 - uid: 93A341BB-514E-4BDA-B187-3D3F294F73D8
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AI-901 review of Secrets Management, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -6614,14 +5677,7 @@ cards:
   - multiple-choice
 - uid: 51CA5B69-041D-4E57-874D-95B368F6E177
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ protects keys and credentials through restricted storage and rotation."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ protects keys and credentials through restricted storage and rotation.\n\n{{CHOICE}}"
   answer: >-
     Secrets management: Secrets management protects keys and credentials through restricted storage and rotation.
 
@@ -6647,15 +5703,7 @@ cards:
   - drop-down
 - uid: AD5BEFA2-62F5-407D-9589-353EFECF5375
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Audio understanding: ______ can extract content and meaning from recorded speech and sounds. {{S1}}
-
-    - Secrets management: ______ includes examples of desired inputs and outputs. {{S2}}
-
-    - Confidence and validation: ______ includes examples of desired inputs and outputs. {{S3}}
+  question: "Assess each Secrets Management pairing: does the named concept or service match its description?\n\n- Audio understanding: ______ can extract content and meaning from recorded speech and sounds. {{S1}}\n- Secrets management: ______ includes examples of desired inputs and outputs. {{S2}}\n- Confidence and validation: ______ includes examples of desired inputs and outputs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6704,15 +5752,7 @@ cards:
   - yes-no
 - uid: C9589C79-9228-4815-AA74-9D6166CFB436
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ models synthesize new visual content from text or other inputs. {{M1}}
-
-    - ______ protects keys and credentials through restricted storage and rotation. {{M2}}
-
-    - Extraction results should be checked against schemas, confidence signals, and business rules. {{M3}}
+  question: "Connect each definition below with its corresponding Secrets Management concept or service.\n\n- ______ models synthesize new visual content from text or other inputs. {{M1}}\n- ______ protects keys and credentials through restricted storage and rotation. {{M2}}\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M3}}"
   answer: >-
     - Image generation: Image generation models synthesize new visual content from text or other inputs.
 
@@ -6768,11 +5808,7 @@ cards:
   - matching
 - uid: 23EFA4DE-6AA2-487E-AAB1-1027A493A1E9
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Error handling?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Error handling?\n\n{{CHOICE}}"
   answer: >-
     Error handling: Robust AI clients handle timeouts, throttling, invalid input, and service failures.
 
@@ -6799,11 +5835,7 @@ cards:
   - single-choice
 - uid: 74D2F52F-CFB4-4433-94E6-904018482621
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Robust AI clients handle timeouts, throttling, invalid input, and service failures.
+  question: "Identify the concept or service represented by this definition:\n\nRobust AI clients handle timeouts, throttling, invalid input, and service failures."
   answer: >-
     Error handling
 
@@ -6816,7 +5848,7 @@ cards:
   - fill-in-the-blank
 - uid: 9317D257-CC83-4616-912B-D7F227F62283
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Error handling is and when you would use it.
+  question: "In your own words, describe the purpose of Error handling, then give an example of when it is appropriate."
   answer: >-
     Robust AI clients handle timeouts, throttling, invalid input, and service failures.
 
@@ -6829,14 +5861,7 @@ cards:
   - open-question
 - uid: 0299B28C-D190-4DDA-A7DA-73A745B527B1
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Add bounded retries for temporary HTTP errors while respecting rate limits.
-
-
-    {{CHOICE}}
+  question: "A team needs to add bounded retries for temporary HTTP errors while respecting rate limits. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Error handling: Robust AI clients handle timeouts, throttling, invalid input, and service failures.
 
@@ -6863,14 +5888,7 @@ cards:
   - single-choice
 - uid: F9DA4FDC-DAE6-4877-AF98-FCB549655AC2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ ingests files, applies AI analysis, validates results, and stores structured output."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ ingests files, applies AI analysis, validates results, and stores structured output.\n\n{{CHOICE}}"
   answer: >-
     Information extraction pipeline: An extraction pipeline ingests files, applies AI analysis, validates results, and stores structured output.
 
@@ -6896,15 +5914,7 @@ cards:
   - drop-down
 - uid: CA61264D-B11A-4734-B342-C4562C27B183
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Information extraction pipeline: ______ ingests files, applies AI analysis, validates results, and stores structured output. {{S1}}
-
-    - Responsible AI inclusiveness: ______ requires AI to work for users with diverse abilities and needs. {{S2}}
-
-    - Responsible AI privacy: ______ makes a selected model available through an endpoint and configuration. {{S3}}
+  question: "Assess each Information Extraction Pipeline pairing: does the named concept or service match its description?\n\n- Information extraction pipeline: ______ ingests files, applies AI analysis, validates results, and stores structured output. {{S1}}\n- Responsible AI inclusiveness: ______ requires AI to work for users with diverse abilities and needs. {{S2}}\n- Responsible AI privacy: ______ makes a selected model available through an endpoint and configuration. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6953,15 +5963,7 @@ cards:
   - yes-no
 - uid: AD0F55F6-DDD5-44C0-AC35-E50190587786
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Text-to-speech technology converts written text into synthetic spoken audio. {{M1}}
-
-    - ______ finds mentions such as people, places, and organizations in text. {{M2}}
-
-    - ______ ingests files, applies AI analysis, validates results, and stores structured output. {{M3}}
+  question: "Connect each definition below with its corresponding Information Extraction Pipeline concept or service.\n\n- Text-to-speech technology converts written text into synthetic spoken audio. {{M1}}\n- ______ finds mentions such as people, places, and organizations in text. {{M2}}\n- ______ ingests files, applies AI analysis, validates results, and stores structured output. {{M3}}"
   answer: >-
     - Text to speech: Text-to-speech technology converts written text into synthetic spoken audio.
 
@@ -7017,14 +6019,7 @@ cards:
   - matching
 - uid: 912C3BD2-32E3-481F-8918-30099FF95DC1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Route extracted document fields to a business workflow after checks.
-
-
-    **Proposed solution:** Use Text sentiment analysis.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Route extracted document fields to a business workflow after checks.\n\n**Proposed approach:** Use Text sentiment analysis.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Information extraction pipeline.
 

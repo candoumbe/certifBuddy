@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: 7F8A7A79-D0C5-4884-9A9A-B448C9CB877B
   instructions: Choose the best answer.
-  question: >-
-    An organization wants to provision computing capacity without buying its own servers. Which computing model fits?
-
-
-    {{CHOICE}}
+  question: "To provision computing capacity without buying its own servers, which computing model fits?\n\n{{CHOICE}}"
   answer: >-
     Cloud computing: Delivery of computing services over a network with on-demand access to resources.
 
@@ -36,7 +32,7 @@ cards:
   - single-choice
 - uid: A64157F5-3FB7-400A-B1C2-BCF1A9D43608
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Cloud Computing. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -73,14 +69,7 @@ cards:
   - multiple-choice
 - uid: 84845449-8F65-4F4D-AE39-C8CE4C37F279
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A team asks whether the provider handles every security task after migrating. Which model clarifies the duties?
-
-
-    **Proposed answer:** IaaS customer responsibility
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A team asks whether the provider handles every security task after migrating. Which model clarifies the duties?\n\n**Suggested answer:** IaaS customer responsibility\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Shared responsibility model.
 
@@ -103,11 +92,7 @@ cards:
   - solution-evaluation
 - uid: 791FC8BE-3153-4C65-987E-6FEC46A2F86C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Shared responsibility model?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Shared responsibility model?\n\n{{CHOICE}}"
   answer: >-
     Shared responsibility model: A division of security and operational duties between the cloud provider and customer.
 
@@ -134,7 +119,7 @@ cards:
   - single-choice
 - uid: E0CFC03C-5506-4F83-977D-FE9CBC23D7A7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-900 review of Public Cloud, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -171,14 +156,7 @@ cards:
   - multiple-choice
 - uid: F86DA3FF-D25B-4F33-B89F-49D474CF9392
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ infrastructure owned and operated by a provider and made available to multiple customers."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ infrastructure owned and operated by a provider and made available to multiple customers.\n\n{{CHOICE}}"
   answer: >-
     Public cloud: Cloud infrastructure owned and operated by a provider and made available to multiple customers.
 
@@ -204,11 +182,7 @@ cards:
   - drop-down
 - uid: DE9C461B-F0AC-4BD1-A25B-5298095F1921
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Private cloud?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Private cloud?\n\n{{CHOICE}}"
   answer: >-
     Private cloud: Cloud infrastructure dedicated to a single organization.
 
@@ -235,11 +209,7 @@ cards:
   - single-choice
 - uid: 7D9A217C-C996-4069-A1D2-918634EE76F6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ infrastructure dedicated to a single organization.
+  question: "Fill in the missing term to complete this statement:\n\n______ infrastructure dedicated to a single organization."
   answer: >-
     Private cloud
 
@@ -252,14 +222,7 @@ cards:
   - fill-in-the-blank
 - uid: 35D23560-2B63-4A16-8EBE-D83DB47AC4A7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An environment that combines private or on-premises systems with public cloud resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nAn environment that combines private or on-premises systems with public cloud resources.\n\n{{CHOICE}}"
   answer: >-
     Hybrid cloud: An environment that combines private or on-premises systems with public cloud resources.
 
@@ -285,15 +248,7 @@ cards:
   - drop-down
 - uid: 7C7AF834-1189-491F-88B5-6806C70BD4BC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Service-level agreement (SLA): A provider commitment describing an agreed service level, often including availability. {{S1}}
-
-    - Cloud security benefits: Provider capabilities and controls that help protect cloud workloads and data. {{S2}}
-
-    - Hybrid cloud: A model that provides managed application hosting platforms so customers focus on apps and data. {{S3}}
+  question: "Assess each Hybrid Cloud pairing: does the named concept or service match its description?\n\n- Service-level agreement (SLA): A provider commitment describing an agreed service level, often including availability. {{S1}}\n- Cloud security benefits: Provider capabilities and controls that help protect cloud workloads and data. {{S2}}\n- Hybrid cloud: A model that provides managed application hosting platforms so customers focus on apps and data. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -342,11 +297,7 @@ cards:
   - yes-no
 - uid: 80555DC3-ED53-4298-BCF3-7542370382DA
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ approach in which charges generally reflect actual resource consumption.
+  question: "Fill in the missing term to complete this statement:\n\n______ approach in which charges generally reflect actual resource consumption."
   answer: >-
     Consumption-based pricing
 
@@ -359,7 +310,7 @@ cards:
   - fill-in-the-blank
 - uid: DD6DA475-A5C0-4D5C-8D1C-9137BD4D459B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Consumption-based pricing is and when you would use it.
+  question: "In your own words, describe the purpose of Consumption-based pricing, then give an example of when it is appropriate."
   answer: >-
     A pricing approach in which charges generally reflect actual resource consumption.
 
@@ -372,15 +323,7 @@ cards:
   - open-question
 - uid: C95761DB-4FD5-4E0B-8777-E6707557ADD8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Infrastructure as a service (IaaS): A cloud service model that provides virtualized compute, storage, and networking while customers manage operating systems and applications. {{S1}}
-
-    - Capital expenditure (CapEx): Upfront spending to purchase or improve long-term assets such as physical servers. {{S2}}
-
-    - Software as a service (SaaS): Designing systems to remain operational despite individual component failures. {{S3}}
+  question: "Assess each Capital Expenditure (CapEx) pairing: does the named concept or service match its description?\n\n- Infrastructure as a service (IaaS): A cloud service model that provides virtualized compute, storage, and networking while customers manage operating systems and applications. {{S1}}\n- Capital expenditure (CapEx): Upfront spending to purchase or improve long-term assets such as physical servers. {{S2}}\n- Software as a service (SaaS): Designing systems to remain operational despite individual component failures. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -429,15 +372,7 @@ cards:
   - yes-no
 - uid: 26AF1D9E-4662-4E4E-AA36-DE127604562D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Increasing the CPU, memory, or other capacity of an individual resource. {{M1}}
-
-    - Upfront spending to purchase or improve long-term assets such as physical servers. {{M2}}
-
-    - Processes and technology used to restore services after a major disruption. {{M3}}
+  question: "Connect each definition below with its corresponding Capital Expenditure (CapEx) concept or service.\n\n- Increasing the CPU, memory, or other capacity of an individual resource. {{M1}}\n- Upfront spending to purchase or improve long-term assets such as physical servers. {{M2}}\n- Processes and technology used to restore services after a major disruption. {{M3}}"
   answer: >-
     - Vertical scaling: Increasing the CPU, memory, or other capacity of an individual resource.
 
@@ -493,7 +428,7 @@ cards:
   - matching
 - uid: 303DAE80-4F71-442C-B3CF-34B4870CBABE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Operating expenditure (OpEx) is and when you would use it.
+  question: "In your own words, describe the purpose of Operating expenditure (OpEx), then give an example of when it is appropriate."
   answer: >-
     Ongoing spending for services or operations, such as cloud resource usage.
 
@@ -506,11 +441,7 @@ cards:
   - open-question
 - uid: 1354E857-63C6-4888-8D89-101B834465F6
   instructions: Choose the best answer.
-  question: >-
-    A business pays monthly for consumed Azure compute resources. Which expenditure category applies?
-
-
-    {{CHOICE}}
+  question: "A business pays monthly for consumed Azure compute resources. Given this requirement, which expenditure category applies?\n\n{{CHOICE}}"
   answer: >-
     Operating expenditure (OpEx): Ongoing spending for services or operations, such as cloud resource usage.
 
@@ -537,15 +468,7 @@ cards:
   - single-choice
 - uid: F5D2292B-7756-4B97-9C91-21C344BC15D8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - The ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics. {{M1}}
-
-    - Ongoing spending for services or operations, such as cloud resource usage. {{M2}}
-
-    - A cloud model in which the provider manages underlying servers and resources can scale with events or demand. {{M3}}
+  question: "Connect each definition below with its corresponding Serverless Computing concept or service.\n\n- The ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics. {{M1}}\n- Ongoing spending for services or operations, such as cloud resource usage. {{M2}}\n- A cloud model in which the provider manages underlying servers and resources can scale with events or demand. {{M3}}"
   answer: >-
     - Predictability: The ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics.
 
@@ -601,14 +524,7 @@ cards:
   - matching
 - uid: F2C9C035-CED6-414B-9A9D-5AD2164E70AA
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Developers want code triggered by incoming events without administering VMs. Which computing approach fits?
-
-
-    **Proposed answer:** Serverless computing
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Developers want code triggered by incoming events without administering VMs. Which computing approach fits?\n\n**Suggested answer:** Serverless computing\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Serverless computing: A cloud model in which the provider manages underlying servers and resources can scale with events or demand.
 
@@ -631,11 +547,7 @@ cards:
   - solution-evaluation
 - uid: 08DDE1BF-76F9-401C-85D6-7B441C594112
   instructions: Choose the best answer.
-  question: >-
-    A service must continue operating if one instance fails. Which quality is the team improving?
-
-
-    {{CHOICE}}
+  question: "To continue operating if one instance fails, which quality is the team improving?\n\n{{CHOICE}}"
   answer: >-
     High availability: Designing systems to remain operational despite individual component failures.
 
@@ -662,7 +574,7 @@ cards:
   - single-choice
 - uid: 2165BBC8-84B2-469E-A619-A71885EC52CB
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this High Availability knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -699,14 +611,7 @@ cards:
   - multiple-choice
 - uid: 590B8164-650E-4306-BC2A-246E7CF1E5D0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** An online store needs additional compute capacity for a seasonal traffic spike. Which capability matters?
-
-
-    **Proposed answer:** Cloud computing
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** An online store needs additional compute capacity for a seasonal traffic spike. Which capability matters?\n\n**Suggested answer:** Cloud computing\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Scalability.
 
@@ -729,11 +634,7 @@ cards:
   - solution-evaluation
 - uid: 6AF5339B-4FFA-4CE0-AE51-5E375FE1F14F
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Scalability?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Scalability?\n\n{{CHOICE}}"
   answer: >-
     Scalability: The ability to increase or decrease resources to meet workload needs.
 
@@ -760,7 +661,7 @@ cards:
   - single-choice
 - uid: 951225B9-3E77-4415-BF03-3BEAFD9C3E4E
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Elasticity concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -797,14 +698,7 @@ cards:
   - multiple-choice
 - uid: F4089AF0-8080-439B-BFAA-0348F481661F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "The capability to adjust capacity rapidly, often automatically, as demand changes."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nThe capability to adjust capacity rapidly, often automatically, as demand changes.\n\n{{CHOICE}}"
   answer: >-
     Elasticity: The capability to adjust capacity rapidly, often automatically, as demand changes.
 
@@ -830,11 +724,7 @@ cards:
   - drop-down
 - uid: 939CFF10-2C46-4269-9623-FF4FEEA3DF0E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Reliability?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Reliability?\n\n{{CHOICE}}"
   answer: >-
     Reliability: The ability of a system to recover from failures and continue functioning as intended.
 
@@ -861,11 +751,7 @@ cards:
   - single-choice
 - uid: 0BBB039F-B1C6-484D-8E8E-E953F464703E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    The ability of a system to recover from failures and continue functioning as intended.
+  question: "Identify the concept or service represented by this definition:\n\nThe ability of a system to recover from failures and continue functioning as intended."
   answer: >-
     Reliability
 
@@ -878,14 +764,7 @@ cards:
   - fill-in-the-blank
 - uid: 48C4EF8F-005D-40ED-B4E8-CDE208E65909
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "The ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nThe ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics.\n\n{{CHOICE}}"
   answer: >-
     Predictability: The ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics.
 
@@ -911,15 +790,7 @@ cards:
   - drop-down
 - uid: 37DFDFB0-8501-49FE-BB22-12A6813B79E3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Infrastructure as a service (IaaS): Managing guest operating systems, installed software, applications, data, and relevant configurations. {{S1}}
-
-    - Predictability: The ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics. {{S2}}
-
-    - Serverless computing: A model in which customers use provider-hosted applications without managing the application infrastructure. {{S3}}
+  question: "Assess each Predictability pairing: does the named concept or service match its description?\n\n- Infrastructure as a service (IaaS): Managing guest operating systems, installed software, applications, data, and relevant configurations. {{S1}}\n- Predictability: The ability to anticipate service performance and costs through planning, monitoring, and stable service characteristics. {{S2}}\n- Serverless computing: A model in which customers use provider-hosted applications without managing the application infrastructure. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -968,11 +839,7 @@ cards:
   - yes-no
 - uid: 370158DE-0262-4A05-A1A6-25985F39CAB2
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Provider capabilities and controls that help protect cloud workloads and data.
+  question: "Identify the concept or service represented by this definition:\n\nProvider capabilities and controls that help protect cloud workloads and data."
   answer: >-
     Cloud security benefits
 
@@ -985,7 +852,7 @@ cards:
   - fill-in-the-blank
 - uid: A542E77B-B4BA-465E-A358-8016A74882EB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Cloud security benefits is and when you would use it.
+  question: "In your own words, describe the purpose of Cloud security benefits, then give an example of when it is appropriate."
   answer: >-
     Provider capabilities and controls that help protect cloud workloads and data.
 
@@ -998,15 +865,7 @@ cards:
   - open-question
 - uid: A838D6AB-FD8D-4E98-9AD3-2A93A3264551
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Vertical scaling: A division of security and operational duties between the cloud provider and customer. {{S1}}
-
-    - Disaster recovery: The capability to adjust capacity rapidly, often automatically, as demand changes. {{S2}}
-
-    - Cloud governance: Policies, standards, and controls that guide how cloud resources are deployed and used. {{S3}}
+  question: "Assess each Cloud Governance pairing: does the named concept or service match its description?\n\n- Vertical scaling: A division of security and operational duties between the cloud provider and customer. {{S1}}\n- Disaster recovery: The capability to adjust capacity rapidly, often automatically, as demand changes. {{S2}}\n- Cloud governance: Policies, standards, and controls that guide how cloud resources are deployed and used. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1055,15 +914,7 @@ cards:
   - yes-no
 - uid: 99D16BEE-2D6F-4D35-A1D8-23E5E48A9F80
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Managing application code, application settings, data, and access while the provider manages the underlying platform. {{M1}}
-
-    - A division of security and operational duties between the cloud provider and customer. {{M2}}
-
-    - Policies, standards, and controls that guide how cloud resources are deployed and used. {{M3}}
+  question: "Connect each definition below with its corresponding Cloud Governance concept or service.\n\n- Managing application code, application settings, data, and access while the provider manages the underlying platform. {{M1}}\n- A division of security and operational duties between the cloud provider and customer. {{M2}}\n- Policies, standards, and controls that guide how cloud resources are deployed and used. {{M3}}"
   answer: >-
     - PaaS customer responsibility: Managing application code, application settings, data, and access while the provider manages the underlying platform.
 
@@ -1119,7 +970,7 @@ cards:
   - matching
 - uid: 098A2FBF-2979-4D60-9C01-DC570238A490
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Cloud manageability is and when you would use it.
+  question: "In your own words, describe the purpose of Cloud manageability, then give an example of when it is appropriate."
   answer: >-
     The ability to administer, automate, and monitor resources using cloud management tools.
 
@@ -1132,11 +983,7 @@ cards:
   - open-question
 - uid: 46EAB2F5-47D9-4B1C-9A8C-BF45C05B37AB
   instructions: Choose the best answer.
-  question: >-
-    Operations wants centralized dashboards and repeatable deployment scripts. Which cloud benefit supports this?
-
-
-    {{CHOICE}}
+  question: "Operations wants centralized dashboards and repeatable deployment scripts. Given this requirement, which cloud benefit supports this?\n\n{{CHOICE}}"
   answer: >-
     Cloud manageability: The ability to administer, automate, and monitor resources using cloud management tools.
 
@@ -1163,15 +1010,7 @@ cards:
   - single-choice
 - uid: F5EAE63A-577B-43CF-8655-4F1006944D62
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Provider capabilities and controls that help protect cloud workloads and data. {{M1}}
-
-    - A cloud service model that provides virtualized compute, storage, and networking while customers manage operating systems and applications. {{M2}}
-
-    - Ongoing spending for services or operations, such as cloud resource usage. {{M3}}
+  question: "Connect each definition below with its corresponding Infrastructure As A Service (IaaS) concept or service.\n\n- Provider capabilities and controls that help protect cloud workloads and data. {{M1}}\n- A cloud service model that provides virtualized compute, storage, and networking while customers manage operating systems and applications. {{M2}}\n- Ongoing spending for services or operations, such as cloud resource usage. {{M3}}"
   answer: >-
     - Cloud security benefits: Provider capabilities and controls that help protect cloud workloads and data.
 
@@ -1227,14 +1066,7 @@ cards:
   - matching
 - uid: 305AE8FC-E933-400E-9CB2-62580AF08B69
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A team needs control of a VM operating system without maintaining physical hardware. Which service model fits?
-
-
-    **Proposed answer:** Infrastructure as a service (IaaS)
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A team needs control of a VM operating system without maintaining physical hardware. Which service model fits?\n\n**Suggested answer:** Infrastructure as a service (IaaS)\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Infrastructure as a service (IaaS): A cloud service model that provides virtualized compute, storage, and networking while customers manage operating systems and applications.
 
@@ -1257,11 +1089,7 @@ cards:
   - solution-evaluation
 - uid: 4C69BDC0-3C63-4080-99D8-642FB106C409
   instructions: Choose the best answer.
-  question: >-
-    Developers want to deploy code while the provider handles OS patching and the runtime platform. Which model fits?
-
-
-    {{CHOICE}}
+  question: "To deploy code while the provider handles OS patching and the runtime platform, which model fits?\n\n{{CHOICE}}"
   answer: >-
     Platform as a service (PaaS): A model that provides managed application hosting platforms so customers focus on apps and data.
 
@@ -1288,7 +1116,7 @@ cards:
   - single-choice
 - uid: 1E9C4CB1-94F8-4FB0-8030-3C8C77B681F2
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Platform As A Service (PaaS). Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -1325,14 +1153,7 @@ cards:
   - multiple-choice
 - uid: 465EB61A-7DF4-4D40-91D0-3ADD4A7221AB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Employees need a complete cloud-hosted productivity application. Which service model fits?
-
-
-    **Proposed answer:** Software as a service (SaaS)
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Employees need a complete cloud-hosted productivity application. Which service model fits?\n\n**Suggested answer:** Software as a service (SaaS)\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Software as a service (SaaS): A model in which customers use provider-hosted applications without managing the application infrastructure.
 
@@ -1355,11 +1176,7 @@ cards:
   - solution-evaluation
 - uid: E86447E9-D1BC-40F8-B2A4-CA8C1908A10D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Software as a service (SaaS)?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Software as a service (SaaS)?\n\n{{CHOICE}}"
   answer: >-
     Software as a service (SaaS): A model in which customers use provider-hosted applications without managing the application infrastructure.
 
@@ -1386,7 +1203,7 @@ cards:
   - single-choice
 - uid: 8B37BC92-56B1-4A9D-AB45-B5A6E6996435
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-900 review of IaaS Customer Responsibility, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -1423,14 +1240,7 @@ cards:
   - multiple-choice
 - uid: A2B06D6B-18F2-4B8A-A14E-33A16C2B42F6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Managing guest operating systems, installed software, applications, data, and relevant configurations."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nManaging guest operating systems, installed software, applications, data, and relevant configurations.\n\n{{CHOICE}}"
   answer: >-
     IaaS customer responsibility: Managing guest operating systems, installed software, applications, data, and relevant configurations.
 
@@ -1456,11 +1266,7 @@ cards:
   - drop-down
 - uid: BEE41611-0AA2-42B0-AC7E-9148CE69084B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes PaaS customer responsibility?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines PaaS customer responsibility?\n\n{{CHOICE}}"
   answer: >-
     PaaS customer responsibility: Managing application code, application settings, data, and access while the provider manages the underlying platform.
 
@@ -1487,11 +1293,7 @@ cards:
   - single-choice
 - uid: EC5375C4-B9B9-451D-9DEB-69309D059163
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Managing application code, application settings, data, and access while the provider manages the underlying platform.
+  question: "Identify the concept or service represented by this definition:\n\nManaging application code, application settings, data, and access while the provider manages the underlying platform."
   answer: >-
     PaaS customer responsibility
 
@@ -1504,14 +1306,7 @@ cards:
   - fill-in-the-blank
 - uid: A6087C3E-A9CB-4510-A1A7-FB4C6306A534
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Managing identities, access, data, and tenant configuration according to the service."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nManaging identities, access, data, and tenant configuration according to the service.\n\n{{CHOICE}}"
   answer: >-
     SaaS customer responsibility: Managing identities, access, data, and tenant configuration according to the service.
 
@@ -1537,15 +1332,7 @@ cards:
   - drop-down
 - uid: 0AD39C46-0FC5-4AC9-9DF1-4478B6A62CF5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - SaaS customer responsibility: Managing identities, access, data, and tenant configuration according to the service. {{S1}}
-
-    - Vertical scaling: Ongoing spending for services or operations, such as cloud resource usage. {{S2}}
-
-    - Cloud manageability: A cloud model in which the provider manages underlying servers and resources can scale with events or demand. {{S3}}
+  question: "Assess each SaaS Customer Responsibility pairing: does the named concept or service match its description?\n\n- SaaS customer responsibility: Managing identities, access, data, and tenant configuration according to the service. {{S1}}\n- Vertical scaling: Ongoing spending for services or operations, such as cloud resource usage. {{S2}}\n- Cloud manageability: A cloud model in which the provider manages underlying servers and resources can scale with events or demand. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1594,11 +1381,7 @@ cards:
   - yes-no
 - uid: C976335B-01A8-4122-83A9-F8B0C634F3BB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Increasing the CPU, memory, or other capacity of an individual resource.
+  question: "Identify the concept or service represented by this definition:\n\nIncreasing the CPU, memory, or other capacity of an individual resource."
   answer: >-
     Vertical scaling
 
@@ -1611,7 +1394,7 @@ cards:
   - fill-in-the-blank
 - uid: 79FED4E3-3D59-4358-A454-5CEE67C9DC92
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Vertical scaling is and when you would use it.
+  question: "In your own words, describe the purpose of Vertical scaling, then give an example of when it is appropriate."
   answer: >-
     Increasing the CPU, memory, or other capacity of an individual resource.
 
@@ -1624,15 +1407,7 @@ cards:
   - open-question
 - uid: 0DC2FF6D-6E2A-449C-8E7C-B87003920EE7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Software as a service (SaaS): Managing application code, application settings, data, and access while the provider manages the underlying platform. {{S1}}
-
-    - Cloud security benefits: Provider capabilities and controls that help protect cloud workloads and data. {{S2}}
-
-    - Horizontal scaling: Adding more instances to distribute a workload. {{S3}}
+  question: "Assess each Horizontal Scaling pairing: does the named concept or service match its description?\n\n- Software as a service (SaaS): Managing application code, application settings, data, and access while the provider manages the underlying platform. {{S1}}\n- Cloud security benefits: Provider capabilities and controls that help protect cloud workloads and data. {{S2}}\n- Horizontal scaling: Adding more instances to distribute a workload. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1681,15 +1456,7 @@ cards:
   - yes-no
 - uid: C0838110-F281-466B-8ECE-0CC384031FEE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Designing systems to remain operational despite individual component failures. {{M1}}
-
-    - A division of security and operational duties between the cloud provider and customer. {{M2}}
-
-    - Adding more instances to distribute a workload. {{M3}}
+  question: "Connect each definition below with its corresponding Horizontal Scaling concept or service.\n\n- Designing systems to remain operational despite individual component failures. {{M1}}\n- A division of security and operational duties between the cloud provider and customer. {{M2}}\n- Adding more instances to distribute a workload. {{M3}}"
   answer: >-
     - High availability: Designing systems to remain operational despite individual component failures.
 
@@ -1745,7 +1512,7 @@ cards:
   - matching
 - uid: 3AC125FD-A3B9-4D61-9BAE-9CF273AFBB3F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Fault tolerance is and when you would use it.
+  question: "In your own words, describe the purpose of Fault tolerance, then give an example of when it is appropriate."
   answer: >-
     The ability of a design to continue functioning when some components fail.
 
@@ -1758,11 +1525,7 @@ cards:
   - open-question
 - uid: CDD76904-A11D-42AE-AEF4-ABB096A551E5
   instructions: Choose the best answer.
-  question: >-
-    One server crashes but remaining nodes keep the application available. Which concept is illustrated?
-
-
-    {{CHOICE}}
+  question: "One server crashes but remaining nodes keep the application available. Given this requirement, which concept is illustrated?\n\n{{CHOICE}}"
   answer: >-
     Fault tolerance: The ability of a design to continue functioning when some components fail.
 
@@ -1789,15 +1552,7 @@ cards:
   - single-choice
 - uid: DC281989-10B2-4F8A-9748-70A75D94AC57
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Processes and technology used to restore services after a major disruption. {{M1}}
-
-    - ______ infrastructure owned and operated by a provider and made available to multiple customers. {{M2}}
-
-    - Managing guest operating systems, installed software, applications, data, and relevant configurations. {{M3}}
+  question: "Connect each definition below with its corresponding Disaster Recovery concept or service.\n\n- Processes and technology used to restore services after a major disruption. {{M1}}\n- ______ infrastructure owned and operated by a provider and made available to multiple customers. {{M2}}\n- Managing guest operating systems, installed software, applications, data, and relevant configurations. {{M3}}"
   answer: >-
     - Disaster recovery: Processes and technology used to restore services after a major disruption.
 
@@ -1853,14 +1608,7 @@ cards:
   - matching
 - uid: 7C004A89-C29D-412D-B1E8-CABFFFFF52AC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A company needs a plan to restore an application following a regional outage. What capability does it need?
-
-
-    **Proposed answer:** Disaster recovery
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A company needs a plan to restore an application following a regional outage. What capability does it need?\n\n**Suggested answer:** Disaster recovery\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Disaster recovery: Processes and technology used to restore services after a major disruption.
 
@@ -1883,11 +1631,7 @@ cards:
   - solution-evaluation
 - uid: B4EA5C4D-29B1-47F7-A289-44CFBFDDAD36
   instructions: Choose the best answer.
-  question: >-
-    A customer wants to understand the availability commitment for a cloud service. Which document should they check?
-
-
-    {{CHOICE}}
+  question: "To understand the availability commitment for a cloud service, which document should they check?\n\n{{CHOICE}}"
   answer: >-
     Service-level agreement (SLA): A provider commitment describing an agreed service level, often including availability.
 
@@ -1914,7 +1658,7 @@ cards:
   - single-choice
 - uid: 555143EE-5297-4231-8A3E-B126E3CE8392
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Service Level Agreement (Sla) knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -1951,14 +1695,7 @@ cards:
   - multiple-choice
 - uid: 03F2F052-621B-41B2-9695-17F12A76EC9D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A team must choose where Azure resources will be deployed geographically. Which Azure concept applies?
-
-
-    **Proposed answer:** Azure region
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A team must choose where Azure resources will be deployed geographically. Which Azure concept applies?\n\n**Suggested answer:** Azure region\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Azure region: A geographic area containing one or more nearby datacenters connected by low-latency networking.
 
@@ -1981,11 +1718,7 @@ cards:
   - solution-evaluation
 - uid: 15C29E17-5EC2-4AAE-AF51-63A56D07A7CC
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure region?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure region?\n\n{{CHOICE}}"
   answer: >-
     Azure region: A geographic area containing one or more nearby datacenters connected by low-latency networking.
 
@@ -2012,7 +1745,7 @@ cards:
   - single-choice
 - uid: 276486ED-9DDA-487D-9223-BF4358CD2FD1
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Azure Region Pair concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -2049,14 +1782,7 @@ cards:
   - multiple-choice
 - uid: 7B4B3F1E-1328-4CAE-AD96-CD9CF26B11E2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An Azure regional pairing used for certain platform recovery and maintenance considerations."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nAn Azure regional pairing used for certain platform recovery and maintenance considerations.\n\n{{CHOICE}}"
   answer: >-
     Azure region pair: An Azure regional pairing used for certain platform recovery and maintenance considerations.
 
@@ -2082,11 +1808,7 @@ cards:
   - drop-down
 - uid: 61505273-E3FA-42DF-B76B-FB05E7525A6C
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Sovereign Azure region?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Sovereign Azure region?\n\n{{CHOICE}}"
   answer: >-
     Sovereign Azure region: A region operated to meet specific government or regulatory requirements.
 
@@ -2113,11 +1835,7 @@ cards:
   - single-choice
 - uid: 70C90F09-01BF-40B6-9F6E-7205692F0371
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ operated to meet specific government or regulatory requirements.
+  question: "Fill in the missing term to complete this statement:\n\n______ operated to meet specific government or regulatory requirements."
   answer: >-
     Sovereign Azure region
 
@@ -2130,14 +1848,7 @@ cards:
   - fill-in-the-blank
 - uid: 61FA1E33-B6F9-4655-977B-3ABDFD71E1E4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A physically separate datacenter grouping within an Azure region with independent power, cooling, and networking."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nA physically separate datacenter grouping within an Azure region with independent power, cooling, and networking.\n\n{{CHOICE}}"
   answer: >-
     Availability zone: A physically separate datacenter grouping within an Azure region with independent power, cooling, and networking.
 
@@ -2163,15 +1874,7 @@ cards:
   - drop-down
 - uid: 70BEAE94-2230-4F87-9AE8-CE5835E5E801
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Blob Storage: Object storage for unstructured data such as images, videos, backups, and documents. {{S1}}
-
-    - Availability zone: An isolated application package that includes software and dependencies while sharing a host kernel. {{S2}}
-
-    - Azure App Service: A managed platform for hosting web applications and APIs. {{S3}}
+  question: "Assess each Availability Zone pairing: does the named concept or service match its description?\n\n- Azure Blob Storage: Object storage for unstructured data such as images, videos, backups, and documents. {{S1}}\n- Availability zone: An isolated application package that includes software and dependencies while sharing a host kernel. {{S2}}\n- Azure App Service: A managed platform for hosting web applications and APIs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2220,11 +1923,7 @@ cards:
   - yes-no
 - uid: 8E3C12EA-20F1-4195-B016-84800B835340
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A physical facility that houses Azure computing, networking, and storage infrastructure.
+  question: "Identify the concept or service represented by this definition:\n\nA physical facility that houses Azure computing, networking, and storage infrastructure."
   answer: >-
     Azure datacenter
 
@@ -2237,7 +1936,7 @@ cards:
   - fill-in-the-blank
 - uid: F2A4E430-BE3C-4210-BEA8-0D0543ECA333
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure datacenter is and when you would use it.
+  question: "In your own words, describe the purpose of Azure datacenter, then give an example of when it is appropriate."
   answer: >-
     A physical facility that houses Azure computing, networking, and storage infrastructure.
 
@@ -2250,15 +1949,7 @@ cards:
   - open-question
 - uid: 5A06AEFA-4F95-4745-84FA-9930C2BCEB6F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure resource: GRS with read access to the secondary region under supported conditions. {{S1}}
-
-    - Zone-redundant storage (ZRS): Storage replication across availability zones in the primary region. {{S2}}
-
-    - Azure Functions: GRS with read access to the secondary region under supported conditions. {{S3}}
+  question: "Assess each Azure Resource pairing: does the named concept or service match its description?\n\n- Azure resource: GRS with read access to the secondary region under supported conditions. {{S1}}\n- Zone-redundant storage (ZRS): Storage replication across availability zones in the primary region. {{S2}}\n- Azure Functions: GRS with read access to the secondary region under supported conditions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2307,15 +1998,7 @@ cards:
   - yes-no
 - uid: FEEDDCC1-170A-46E4-B902-ED5885595A0E
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Using multiple security layers so one failed control does not expose an entire system. {{M1}}
-
-    - A service for discovering, assessing, and migrating on-premises workloads to Azure. {{M2}}
-
-    - A manageable Azure service instance such as a VM, virtual network, or storage account. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Resource concept or service.\n\n- Using multiple security layers so one failed control does not expose an entire system. {{M1}}\n- A service for discovering, assessing, and migrating on-premises workloads to Azure. {{M2}}\n- A manageable Azure service instance such as a VM, virtual network, or storage account. {{M3}}"
   answer: >-
     - Defense in depth: Using multiple security layers so one failed control does not expose an entire system.
 
@@ -2371,7 +2054,7 @@ cards:
   - matching
 - uid: 3732A077-3393-48C7-B3F8-5802366C36AD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Resource group is and when you would use it.
+  question: "In your own words, describe the purpose of Resource group, then give an example of when it is appropriate."
   answer: >-
     A logical container that holds related Azure resources for management.
 
@@ -2384,11 +2067,7 @@ cards:
   - open-question
 - uid: 78C45E0E-04D4-4761-9EF9-48493866CEE0
   instructions: Choose the best answer.
-  question: >-
-    A team wants to manage several application resources as one logical unit. What should it use?
-
-
-    {{CHOICE}}
+  question: "To manage several application resources as one logical unit, which Azure construct should team use?\n\n{{CHOICE}}"
   answer: >-
     Resource group: A logical container that holds related Azure resources for management.
 
@@ -2415,15 +2094,7 @@ cards:
   - single-choice
 - uid: 264F861B-A33F-4D75-843B-3D71EBE1A819
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - An event-driven serverless compute service for running code. {{M1}}
-
-    - Microsoft Entra capabilities for secure collaboration with users outside an organization. {{M2}}
-
-    - A billing and access-management boundary for Azure resources. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Subscription concept or service.\n\n- An event-driven serverless compute service for running code. {{M1}}\n- Microsoft Entra capabilities for secure collaboration with users outside an organization. {{M2}}\n- A billing and access-management boundary for Azure resources. {{M3}}"
   answer: >-
     - Azure Functions: An event-driven serverless compute service for running code.
 
@@ -2479,14 +2150,7 @@ cards:
   - matching
 - uid: 7A0F25E2-E449-4857-9136-616EA85D91F9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A company wants a separate billing boundary for a business unit. Which Azure object is suitable?
-
-
-    **Proposed answer:** Microsoft Defender for Cloud
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A company wants a separate billing boundary for a business unit. Which Azure object is suitable?\n\n**Suggested answer:** Microsoft Defender for Cloud\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure subscription.
 
@@ -2509,11 +2173,7 @@ cards:
   - solution-evaluation
 - uid: 9D13FCFC-8312-499B-BCC8-0204879C425F
   instructions: Choose the best answer.
-  question: >-
-    An enterprise needs to apply governance consistently to dozens of subscriptions. What should it use?
-
-
-    {{CHOICE}}
+  question: "To apply governance consistently to dozens of subscriptions, which Azure construct should enterprise use?\n\n{{CHOICE}}"
   answer: >-
     Management group: A scope above subscriptions used to organize and apply governance across multiple subscriptions.
 
@@ -2540,7 +2200,7 @@ cards:
   - single-choice
 - uid: 11C585BF-CD0B-4377-AB93-EA65F48506E7
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Management Group. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -2577,14 +2237,7 @@ cards:
   - multiple-choice
 - uid: CF38B0B0-6FEA-49E3-AEB2-50702F7D0771
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** An administrator needs the correct ordering of Azure management scopes. What is it?
-
-
-    **Proposed answer:** Azure hierarchy
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** An administrator needs the correct ordering of Azure management scopes. What is it?\n\n**Suggested answer:** Azure hierarchy\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Azure hierarchy: Management groups contain subscriptions; subscriptions contain resource groups; resource groups contain resources.
 
@@ -2607,11 +2260,7 @@ cards:
   - solution-evaluation
 - uid: 8B16C922-1C1B-4442-8A25-E3613C7EFE5A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure hierarchy?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure hierarchy?\n\n{{CHOICE}}"
   answer: >-
     Azure hierarchy: Management groups contain subscriptions; subscriptions contain resource groups; resource groups contain resources.
 
@@ -2638,7 +2287,7 @@ cards:
   - single-choice
 - uid: A064BD8A-27AC-4777-BC09-A05F38389829
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-900 review of Azure Virtual Machines, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -2675,14 +2324,7 @@ cards:
   - multiple-choice
 - uid: 04A95153-F5E9-47EB-A8AB-1C4A53116E87
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Azure IaaS compute instances that run a chosen guest operating system."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nAzure IaaS compute instances that run a chosen guest operating system.\n\n{{CHOICE}}"
   answer: >-
     Azure Virtual Machines: Azure IaaS compute instances that run a chosen guest operating system.
 
@@ -2708,11 +2350,7 @@ cards:
   - drop-down
 - uid: DAA6AABB-F768-44CC-8413-00C1F90F89E7
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Virtual Machine Scale Sets?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Virtual Machine Scale Sets?\n\n{{CHOICE}}"
   answer: >-
     Virtual Machine Scale Sets: A service that manages and scales a group of virtual machine instances.
 
@@ -2739,11 +2377,7 @@ cards:
   - single-choice
 - uid: 2157FF2C-F062-4408-B6A7-51622B052A7F
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A service that manages and scales a group of virtual machine instances.
+  question: "Identify the concept or service represented by this definition:\n\nA service that manages and scales a group of virtual machine instances."
   answer: >-
     Virtual Machine Scale Sets
 
@@ -2756,14 +2390,7 @@ cards:
   - fill-in-the-blank
 - uid: 5C73E161-1B9E-4356-80F9-4D1C282FFEA3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Logical groupings that distribute VMs across fault and update domains."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nLogical groupings that distribute VMs across fault and update domains.\n\n{{CHOICE}}"
   answer: >-
     Availability sets: Logical groupings that distribute VMs across fault and update domains.
 
@@ -2789,15 +2416,7 @@ cards:
   - drop-down
 - uid: DDA457E1-7A04-4C38-9647-0ED90A57E3AD
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Blob access tiers: A security approach based on verifying explicitly, using least privilege, and assuming breach. {{S1}}
-
-    - Azure resource: A cloud identity and access management service for users, applications, and authentication. {{S2}}
-
-    - Availability sets: Logical groupings that distribute VMs across fault and update domains. {{S3}}
+  question: "Assess each Availability Sets pairing: does the named concept or service match its description?\n\n- Blob access tiers: A security approach based on verifying explicitly, using least privilege, and assuming breach. {{S1}}\n- Azure resource: A cloud identity and access management service for users, applications, and authentication. {{S2}}\n- Availability sets: Logical groupings that distribute VMs across fault and update domains. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2846,11 +2465,7 @@ cards:
   - yes-no
 - uid: 53EBD239-1942-418B-AF27-1DC504A946C7
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A managed desktop and app virtualization service hosted in Azure.
+  question: "Identify the concept or service represented by this definition:\n\nA managed desktop and app virtualization service hosted in Azure."
   answer: >-
     Azure Virtual Desktop
 
@@ -2863,7 +2478,7 @@ cards:
   - fill-in-the-blank
 - uid: 43F1AE6B-1D84-4513-8CFE-C989E960E93D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Virtual Desktop is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Virtual Desktop, then give an example of when it is appropriate."
   answer: >-
     A managed desktop and app virtualization service hosted in Azure.
 
@@ -2876,15 +2491,7 @@ cards:
   - open-question
 - uid: 4CEF9786-A93C-4011-8924-533C2B7CD2A6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - VM disk: An isolated application package that includes software and dependencies while sharing a host kernel. {{S1}}
-
-    - Azure File Sync: A service that synchronizes Windows Server file shares with Azure Files. {{S2}}
-
-    - Resource group: A logical container that holds related Azure resources for management. {{S3}}
+  question: "Assess each VM Disk pairing: does the named concept or service match its description?\n\n- VM disk: An isolated application package that includes software and dependencies while sharing a host kernel. {{S1}}\n- Azure File Sync: A service that synchronizes Windows Server file shares with Azure Files. {{S2}}\n- Resource group: A logical container that holds related Azure resources for management. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2933,15 +2540,7 @@ cards:
   - yes-no
 - uid: DA40DCA6-83D7-4A1B-B89F-9D5156DD813D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Managed storage used to hold a virtual machine operating system or application data. {{M1}}
-
-    - Storage replication across availability zones in the primary region. {{M2}}
-
-    - Hot, cool, cold, and archive tier options with differing storage and retrieval trade-offs. {{M3}}
+  question: "Connect each definition below with its corresponding VM Disk concept or service.\n\n- Managed storage used to hold a virtual machine operating system or application data. {{M1}}\n- Storage replication across availability zones in the primary region. {{M2}}\n- Hot, cool, cold, and archive tier options with differing storage and retrieval trade-offs. {{M3}}"
   answer: >-
     - VM disk: Managed storage used to hold a virtual machine operating system or application data.
 
@@ -2997,7 +2596,7 @@ cards:
   - matching
 - uid: A083B0F6-0026-4796-BB5C-B48B414880AB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Container is and when you would use it.
+  question: "In your own words, describe the purpose of Container, then give an example of when it is appropriate."
   answer: >-
     An isolated application package that includes software and dependencies while sharing a host kernel.
 
@@ -3010,11 +2609,7 @@ cards:
   - open-question
 - uid: 3914A267-0D2F-4F70-847F-7749315A9901
   instructions: Choose the best answer.
-  question: >-
-    A team wants portable app deployment without packaging a complete guest OS for every instance. What should it use?
-
-
-    {{CHOICE}}
+  question: "Which Azure capability should be used to meet this need: a team wants portable app deployment without packaging a complete guest OS for every instance?\n\n{{CHOICE}}"
   answer: >-
     Container: An isolated application package that includes software and dependencies while sharing a host kernel.
 
@@ -3041,15 +2636,7 @@ cards:
   - single-choice
 - uid: 4D0EFB31-00DE-4C94-917F-7668A509D1E1
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A physical facility that houses Azure computing, networking, and storage infrastructure. {{M1}}
-
-    - Object storage for unstructured data such as images, videos, backups, and documents. {{M2}}
-
-    - A managed Kubernetes service for orchestrating containerized applications. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Kubernetes Service (Aks) concept or service.\n\n- A physical facility that houses Azure computing, networking, and storage infrastructure. {{M1}}\n- Object storage for unstructured data such as images, videos, backups, and documents. {{M2}}\n- A managed Kubernetes service for orchestrating containerized applications. {{M3}}"
   answer: >-
     - Azure datacenter: A physical facility that houses Azure computing, networking, and storage infrastructure.
 
@@ -3105,14 +2692,7 @@ cards:
   - matching
 - uid: 38456E3A-D886-448E-95D2-D2505CF357C2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A company needs Kubernetes-based deployment and orchestration of containers in Azure. Which service fits?
-
-
-    **Proposed answer:** Azure Kubernetes Service (AKS)
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A company needs Kubernetes-based deployment and orchestration of containers in Azure. Which service fits?\n\n**Suggested answer:** Azure Kubernetes Service (AKS)\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Azure Kubernetes Service (AKS): A managed Kubernetes service for orchestrating containerized applications.
 
@@ -3135,11 +2715,7 @@ cards:
   - solution-evaluation
 - uid: AD459312-AB99-4600-A87D-2C84175D8E16
   instructions: Choose the best answer.
-  question: >-
-    A small function should execute when an event occurs and scale with demand. Which Azure service fits?
-
-
-    {{CHOICE}}
+  question: "To execute when an event occurs and scale with demand, which azure service fits?\n\n{{CHOICE}}"
   answer: >-
     Azure Functions: An event-driven serverless compute service for running code.
 
@@ -3166,7 +2742,7 @@ cards:
   - single-choice
 - uid: 206A7DA9-3E09-4BD0-939A-27CB1866BA58
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Azure Functions knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -3203,14 +2779,7 @@ cards:
   - multiple-choice
 - uid: B08006E7-B65F-4903-8F14-0F48B13D3868
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Developers want to host a web app without administering a VM operating system. Which Azure service fits?
-
-
-    **Proposed answer:** Azure region pair
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Developers want to host a web app without administering a VM operating system. Which Azure service fits?\n\n**Suggested answer:** Azure region pair\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure App Service.
 
@@ -3233,11 +2802,7 @@ cards:
   - solution-evaluation
 - uid: 2B98F3F3-9316-4FC2-B818-47F53A8565A3
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure App Service?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure App Service?\n\n{{CHOICE}}"
   answer: >-
     Azure App Service: A managed platform for hosting web applications and APIs.
 
@@ -3264,7 +2829,7 @@ cards:
   - single-choice
 - uid: 3FC91431-5E0E-4EC8-8FAE-86E2B0204E1D
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Azure Virtual Network (VNet) concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -3301,14 +2866,7 @@ cards:
   - multiple-choice
 - uid: 2029D663-6AA2-4823-B097-586C42656334
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A private logical network in Azure used to connect and isolate resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nA private logical network in Azure used to connect and isolate resources.\n\n{{CHOICE}}"
   answer: >-
     Azure Virtual Network (VNet): A private logical network in Azure used to connect and isolate resources.
 
@@ -3334,11 +2892,7 @@ cards:
   - drop-down
 - uid: 10F6D084-35CC-4006-8D0A-0E42A01B289E
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Subnet?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Subnet?\n\n{{CHOICE}}"
   answer: >-
     Subnet: A segment of an Azure virtual network IP address space.
 
@@ -3365,11 +2919,7 @@ cards:
   - single-choice
 - uid: 9A5B6483-5A9F-4FB7-9106-167355C946F2
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A segment of an Azure virtual network IP address space.
+  question: "Identify the concept or service represented by this definition:\n\nA segment of an Azure virtual network IP address space."
   answer: >-
     Subnet
 
@@ -3382,14 +2932,7 @@ cards:
   - fill-in-the-blank
 - uid: F9D0DB15-45FE-4C05-9EEE-050EAEFD72E5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A connection that lets Azure virtual networks communicate over the Microsoft backbone."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nA connection that lets Azure virtual networks communicate over the Microsoft backbone.\n\n{{CHOICE}}"
   answer: >-
     Virtual network peering: A connection that lets Azure virtual networks communicate over the Microsoft backbone.
 
@@ -3415,15 +2958,7 @@ cards:
   - drop-down
 - uid: 491E9E8D-88D4-45D2-A66D-7A08D442EE43
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure role-based access control (RBAC): An event-driven serverless compute service for running code. {{S1}}
-
-    - Virtual network peering: A connection that lets Azure virtual networks communicate over the Microsoft backbone. {{S2}}
-
-    - Azure Table Storage: A NoSQL key-value store for large amounts of structured, nonrelational data. {{S3}}
+  question: "Assess each Virtual Network Peering pairing: does the named concept or service match its description?\n\n- Azure role-based access control (RBAC): An event-driven serverless compute service for running code. {{S1}}\n- Virtual network peering: A connection that lets Azure virtual networks communicate over the Microsoft backbone. {{S2}}\n- Azure Table Storage: A NoSQL key-value store for large amounts of structured, nonrelational data. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3472,11 +3007,7 @@ cards:
   - yes-no
 - uid: 5B6CD950-D81E-4ED0-9AE5-201FE8A7D83E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A service for hosting and resolving DNS zones and records.
+  question: "Identify the concept or service represented by this definition:\n\nA service for hosting and resolving DNS zones and records."
   answer: >-
     Azure DNS
 
@@ -3489,7 +3020,7 @@ cards:
   - fill-in-the-blank
 - uid: 071A7DEA-49F6-497E-9653-C67B06D8C104
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure DNS is and when you would use it.
+  question: "In your own words, describe the purpose of Azure DNS, then give an example of when it is appropriate."
   answer: >-
     A service for hosting and resolving DNS zones and records.
 
@@ -3502,15 +3033,7 @@ cards:
   - open-question
 - uid: BDC70FB4-6DDD-4A89-8086-20034CE25110
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure VPN Gateway: Microsoft Entra policies that evaluate conditions and enforce access controls. {{S1}}
-
-    - External identities: Microsoft Entra capabilities for secure collaboration with users outside an organization. {{S2}}
-
-    - Sovereign Azure region: Microsoft Entra policies that evaluate conditions and enforce access controls. {{S3}}
+  question: "Assess each Azure Vpn Gateway pairing: does the named concept or service match its description?\n\n- Azure VPN Gateway: Microsoft Entra policies that evaluate conditions and enforce access controls. {{S1}}\n- External identities: Microsoft Entra capabilities for secure collaboration with users outside an organization. {{S2}}\n- Sovereign Azure region: Microsoft Entra policies that evaluate conditions and enforce access controls. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3559,7 +3082,7 @@ cards:
   - yes-no
 - uid: C9415544-6E33-4197-8D44-B19E41AEE10C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure ExpressRoute is and when you would use it.
+  question: "In your own words, describe the purpose of Azure ExpressRoute, then give an example of when it is appropriate."
   answer: >-
     A service providing private connectivity from on-premises networks to Microsoft cloud services through a connectivity provider.
 
@@ -3572,15 +3095,7 @@ cards:
   - open-question
 - uid: 2ACF7684-B000-4EC9-977A-C7EBF77DACD2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A service access point reachable using a public IP address or public network path, subject to controls. {{M1}}
-
-    - A command-line tool for transferring data to, from, or between Azure Storage locations. {{M2}}
-
-    - Sign-in approaches that avoid traditional passwords, such as passkeys or Windows Hello for Business. {{M3}}
+  question: "Connect each definition below with its corresponding Public Endpoint concept or service.\n\n- A service access point reachable using a public IP address or public network path, subject to controls. {{M1}}\n- A command-line tool for transferring data to, from, or between Azure Storage locations. {{M2}}\n- Sign-in approaches that avoid traditional passwords, such as passkeys or Windows Hello for Business. {{M3}}"
   answer: >-
     - Public endpoint: A service access point reachable using a public IP address or public network path, subject to controls.
 
@@ -3636,14 +3151,7 @@ cards:
   - matching
 - uid: D6F34159-0344-47AE-A08D-345F1951CAEB
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A private IP-based network interface that connects privately to a supported Azure service using Private Link."
-
-
-    {{CHOICE}}
+  question: "Which concept or service is defined by the statement below?\n\nA private IP-based network interface that connects privately to a supported Azure service using Private Link.\n\n{{CHOICE}}"
   answer: >-
     Private endpoint: A private IP-based network interface that connects privately to a supported Azure service using Private Link.
 
@@ -3670,14 +3178,7 @@ cards:
   - single-choice
 - uid: A0B26537-C686-46C7-82A9-B82C7068B06E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Object storage for unstructured data such as images, videos, backups, and documents."
-
-
-    **Proposed solution:** Use Azure Blob Storage.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** The design requires the capability: \"Object storage for unstructured data such as images, videos, backups, and documents.\"\n\n**Proposed approach:** Use Azure Blob Storage.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Azure Blob Storage: Object storage for unstructured data such as images, videos, backups, and documents.
 
@@ -3700,7 +3201,7 @@ cards:
   - solution-evaluation
 - uid: 44E64578-F8EF-4E67-ABCA-E391948E5C0D
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Azure Files knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -3737,11 +3238,7 @@ cards:
   - multiple-choice
 - uid: 01CA9F5B-193A-4E93-BAA7-88EE019B2E93
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Queue Storage?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure Queue Storage?\n\n{{CHOICE}}"
   answer: >-
     Azure Queue Storage: A service for storing messages to decouple application components.
 
@@ -3768,14 +3265,7 @@ cards:
   - single-choice
 - uid: 9BE858F4-D7F0-4C91-927E-D7C0DF37C7D4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A NoSQL key-value store for large amounts of structured, nonrelational data."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nA NoSQL key-value store for large amounts of structured, nonrelational data.\n\n{{CHOICE}}"
   answer: >-
     Azure Table Storage: A NoSQL key-value store for large amounts of structured, nonrelational data.
 
@@ -3801,11 +3291,7 @@ cards:
   - drop-down
 - uid: CCA52165-E6D7-42CC-AA34-06820966ACB2
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Hot, cool, cold, and archive tier options with differing storage and retrieval trade-offs.
+  question: "Identify the concept or service represented by this definition:\n\nHot, cool, cold, and archive tier options with differing storage and retrieval trade-offs."
   answer: >-
     Blob access tiers
 
@@ -3818,15 +3304,7 @@ cards:
   - fill-in-the-blank
 - uid: FF8AC33B-0C3F-4CDC-8B8D-D7D5424D1257
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure VPN Gateway: A managed Kubernetes service for orchestrating containerized applications. {{S1}}
-
-    - Azure Table Storage: A NoSQL key-value store for large amounts of structured, nonrelational data. {{S2}}
-
-    - Locally redundant storage (LRS): Storage replication that keeps multiple copies within a single datacenter in the primary region. {{S3}}
+  question: "Assess each Locally Redundant Storage (Lrs) pairing: does the named concept or service match its description?\n\n- Azure VPN Gateway: A managed Kubernetes service for orchestrating containerized applications. {{S1}}\n- Azure Table Storage: A NoSQL key-value store for large amounts of structured, nonrelational data. {{S2}}\n- Locally redundant storage (LRS): Storage replication that keeps multiple copies within a single datacenter in the primary region. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3875,7 +3353,7 @@ cards:
   - yes-no
 - uid: 15443C33-5C6F-4A2A-9A26-C4C29460429C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Zone-redundant storage (ZRS) is and when you would use it.
+  question: "In your own words, describe the purpose of Zone-redundant storage (ZRS), then give an example of when it is appropriate."
   answer: >-
     Storage replication across availability zones in the primary region.
 
@@ -3888,15 +3366,7 @@ cards:
   - open-question
 - uid: D41A047E-C680-4B54-9700-7A8853867AB0
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Microsoft Entra policies that evaluate conditions and enforce access controls. {{M1}}
-
-    - Managed ______ such as domain join, LDAP, Kerberos, and NTLM without customer-managed domain controllers. {{M2}}
-
-    - Storage replication to a secondary geographic region in addition to local redundancy. {{M3}}
+  question: "Connect each definition below with its corresponding Geo Redundant Storage (Grs) concept or service.\n\n- Microsoft Entra policies that evaluate conditions and enforce access controls. {{M1}}\n- Managed ______ such as domain join, LDAP, Kerberos, and NTLM without customer-managed domain controllers. {{M2}}\n- Storage replication to a secondary geographic region in addition to local redundancy. {{M3}}"
   answer: >-
     - Conditional Access: Microsoft Entra policies that evaluate conditions and enforce access controls.
 
@@ -3952,14 +3422,7 @@ cards:
   - matching
 - uid: E35EEEA7-6ADB-4A85-9A5A-D14441F7326E
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "GRS with read access to the secondary region under supported conditions."
-
-
-    {{CHOICE}}
+  question: "Which concept or service is defined by the statement below?\n\nGRS with read access to the secondary region under supported conditions.\n\n{{CHOICE}}"
   answer: >-
     Read-access geo-redundant storage (RA-GRS): GRS with read access to the secondary region under supported conditions.
 
@@ -3986,14 +3449,7 @@ cards:
   - single-choice
 - uid: CF100BDA-7BB1-4110-83AE-3CB7C753911E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "A command-line tool for transferring data to, from, or between Azure Storage locations."
-
-
-    **Proposed solution:** Use Azure datacenter.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** The design requires the capability: \"A command-line tool for transferring data to, from, or between Azure Storage locations.\"\n\n**Proposed approach:** Use Azure datacenter.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: AzCopy.
 
@@ -4016,7 +3472,7 @@ cards:
   - solution-evaluation
 - uid: 2F966D7F-C842-4B02-9E8A-13878E5D8705
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-900 review of Azure Storage Explorer, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -4053,11 +3509,7 @@ cards:
   - multiple-choice
 - uid: 0E514E04-2FA1-49EE-8EF8-6212D71527E5
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure File Sync?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure File Sync?\n\n{{CHOICE}}"
   answer: >-
     Azure File Sync: A service that synchronizes Windows Server file shares with Azure Files.
 
@@ -4084,14 +3536,7 @@ cards:
   - single-choice
 - uid: F06662FF-829B-4FE3-BB75-CBE97BBF827D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A cloud identity and access management service for users, applications, and authentication."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nA cloud identity and access management service for users, applications, and authentication.\n\n{{CHOICE}}"
   answer: >-
     Microsoft Entra ID: A cloud identity and access management service for users, applications, and authentication.
 
@@ -4117,11 +3562,7 @@ cards:
   - drop-down
 - uid: 880CF833-985A-4B9D-A279-B6ABCA020372
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    Managed ______ such as domain join, LDAP, Kerberos, and NTLM without customer-managed domain controllers.
+  question: "Fill in the missing term to complete this statement:\n\nManaged ______ such as domain join, LDAP, Kerberos, and NTLM without customer-managed domain controllers."
   answer: >-
     Microsoft Entra Domain Services
 
@@ -4134,15 +3575,7 @@ cards:
   - fill-in-the-blank
 - uid: 714A9053-1BFA-42F8-AE79-83048FB40EB2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure hierarchy: Management groups contain subscriptions; subscriptions contain resource groups; resource groups contain resources. {{S1}}
-
-    - Single sign-on (SSO): A manageable Azure service instance such as a VM, virtual network, or storage account. {{S2}}
-
-    - Zero Trust: A security approach based on verifying explicitly, using least privilege, and assuming breach. {{S3}}
+  question: "Assess each Single Sign On (Sso) pairing: does the named concept or service match its description?\n\n- Azure hierarchy: Management groups contain subscriptions; subscriptions contain resource groups; resource groups contain resources. {{S1}}\n- Single sign-on (SSO): A manageable Azure service instance such as a VM, virtual network, or storage account. {{S2}}\n- Zero Trust: A security approach based on verifying explicitly, using least privilege, and assuming breach. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4191,7 +3624,7 @@ cards:
   - yes-no
 - uid: 799E26AD-9498-4AC0-BCFF-B386B8D2B903
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Multifactor authentication (MFA) is and when you would use it.
+  question: "In your own words, describe the purpose of Multifactor authentication (MFA), then give an example of when it is appropriate."
   answer: >-
     Authentication that requires two or more distinct factors or verification methods.
 
@@ -4204,15 +3637,7 @@ cards:
   - open-question
 - uid: FB8A3C90-2D92-42A9-AEBE-AE51A4D01EA9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Using multiple security layers so one failed control does not expose an entire system. {{M1}}
-
-    - Storage replication to a secondary geographic region in addition to local redundancy. {{M2}}
-
-    - Sign-in approaches that avoid traditional passwords, such as passkeys or Windows Hello for Business. {{M3}}
+  question: "Connect each definition below with its corresponding Passwordless Authentication concept or service.\n\n- Using multiple security layers so one failed control does not expose an entire system. {{M1}}\n- Storage replication to a secondary geographic region in addition to local redundancy. {{M2}}\n- Sign-in approaches that avoid traditional passwords, such as passkeys or Windows Hello for Business. {{M3}}"
   answer: >-
     - Defense in depth: Using multiple security layers so one failed control does not expose an entire system.
 
@@ -4268,14 +3693,7 @@ cards:
   - matching
 - uid: 6080BE87-AD64-43FB-82F6-EC447C6520D1
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Microsoft Entra capabilities for secure collaboration with users outside an organization."
-
-
-    {{CHOICE}}
+  question: "Which concept or service is defined by the statement below?\n\nMicrosoft Entra capabilities for secure collaboration with users outside an organization.\n\n{{CHOICE}}"
   answer: >-
     External identities: Microsoft Entra capabilities for secure collaboration with users outside an organization.
 
@@ -4302,14 +3720,7 @@ cards:
   - single-choice
 - uid: 3487D53C-0A4D-4846-BC4B-931F8B333A50
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** You need the capability described as follows: "Microsoft Entra policies that evaluate conditions and enforce access controls."
-
-
-    **Proposed solution:** Use Conditional Access.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** The design requires the capability: \"Microsoft Entra policies that evaluate conditions and enforce access controls.\"\n\n**Proposed approach:** Use Conditional Access.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Conditional Access: Microsoft Entra policies that evaluate conditions and enforce access controls.
 
@@ -4332,7 +3743,7 @@ cards:
   - solution-evaluation
 - uid: 28D61C05-695B-4E4B-A058-E4361CF272A6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Azure Role Based Access Control (RBAC). Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -4369,11 +3780,7 @@ cards:
   - multiple-choice
 - uid: EEF36DFC-2052-4B46-AB38-1D25AD19C98D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Least privilege?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Least privilege?\n\n{{CHOICE}}"
   answer: >-
     Least privilege: Granting identities only the permissions required to perform their tasks.
 
@@ -4400,14 +3807,7 @@ cards:
   - single-choice
 - uid: BB3419DF-B492-4EED-BF62-3CEE5554E8CA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A security approach based on verifying explicitly, using least privilege, and assuming breach."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nA security approach based on verifying explicitly, using least privilege, and assuming breach.\n\n{{CHOICE}}"
   answer: >-
     Zero Trust: A security approach based on verifying explicitly, using least privilege, and assuming breach.
 
@@ -4433,11 +3833,7 @@ cards:
   - drop-down
 - uid: 9A5AAF49-8985-4F91-9601-6D8F9899D834
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Using multiple security layers so one failed control does not expose an entire system.
+  question: "Identify the concept or service represented by this definition:\n\nUsing multiple security layers so one failed control does not expose an entire system."
   answer: >-
     Defense in depth
 
@@ -4450,15 +3846,7 @@ cards:
   - fill-in-the-blank
 - uid: 3292556E-DB2F-4BD2-AAFA-86920C3CE0A5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Microsoft Defender for Cloud: Azure IaaS compute instances that run a chosen guest operating system. {{S1}}
-
-    - Multifactor authentication (MFA): Authentication that requires two or more distinct factors or verification methods. {{S2}}
-
-    - Container: An isolated application package that includes software and dependencies while sharing a host kernel. {{S3}}
+  question: "Assess each Microsoft Defender For Cloud pairing: does the named concept or service match its description?\n\n- Microsoft Defender for Cloud: Azure IaaS compute instances that run a chosen guest operating system. {{S1}}\n- Multifactor authentication (MFA): Authentication that requires two or more distinct factors or verification methods. {{S2}}\n- Container: An isolated application package that includes software and dependencies while sharing a host kernel. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4507,7 +3895,7 @@ cards:
   - yes-no
 - uid: 8550A18A-2B13-436B-8B1B-4F913B532C96
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Migrate is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Migrate, then give an example of when it is appropriate."
   answer: >-
     A service for discovering, assessing, and migrating on-premises workloads to Azure.
 
@@ -4520,15 +3908,7 @@ cards:
   - open-question
 - uid: 791A1CA1-2D93-412F-985C-1F17B10B7B0E
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Authorization that grants Azure resource permissions through role assignments at defined scopes. {{M1}}
-
-    - A geographic area containing one or more nearby datacenters connected by low-latency networking. {{M2}}
-
-    - A Microsoft-managed physical appliance service for transferring large datasets to Azure. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Data Box concept or service.\n\n- Authorization that grants Azure resource permissions through role assignments at defined scopes. {{M1}}\n- A geographic area containing one or more nearby datacenters connected by low-latency networking. {{M2}}\n- A Microsoft-managed physical appliance service for transferring large datasets to Azure. {{M3}}"
   answer: >-
     - Azure role-based access control (RBAC): Authorization that grants Azure resource permissions through role assignments at defined scopes.
 
@@ -4584,11 +3964,7 @@ cards:
   - matching
 - uid: A55270AA-E742-4DD0-8576-FD8DBD2CF7DC
   instructions: Choose the best answer.
-  question: >-
-    A team wants to estimate the monthly cost of a future Azure architecture. Which tool should it use?
-
-
-    {{CHOICE}}
+  question: "To estimate the monthly cost of a future Azure architecture, which tool should it use?\n\n{{CHOICE}}"
   answer: >-
     Azure pricing calculator: An estimator for anticipated Azure service charges based on planned configurations and usage.
 
@@ -4615,7 +3991,7 @@ cards:
   - single-choice
 - uid: E2D81B80-9A59-44D5-8718-B58ACA4C8CB5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Azure Pricing Calculator. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -4652,7 +4028,7 @@ cards:
   - multiple-choice
 - uid: 7C154670-845B-4BD1-98D0-07378656CB0A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Azure Pricing Calculator review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -4689,14 +4065,7 @@ cards:
   - multiple-choice
 - uid: 7BF1D826-7D97-4B36-A868-E7BABCA17B11
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A finance lead wants dashboards for actual Azure expenditure and budgets. Which capability fits?
-
-
-    **Proposed answer:** Cost Management + Billing
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A finance lead wants dashboards for actual Azure expenditure and budgets. Which capability fits?\n\n**Suggested answer:** Cost Management + Billing\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Cost Management + Billing: Azure tools to inspect, allocate, budget, and analyze cloud spending.
 
@@ -4719,11 +4088,7 @@ cards:
   - solution-evaluation
 - uid: AF808132-C5A2-4C39-8966-FC357E211A9D
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Cost Management + Billing?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Cost Management + Billing?\n\n{{CHOICE}}"
   answer: >-
     Cost Management + Billing: Azure tools to inspect, allocate, budget, and analyze cloud spending.
 
@@ -4750,14 +4115,7 @@ cards:
   - single-choice
 - uid: A1C6FADB-91E4-4D4F-86F6-8412C737672C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why might an organization choose Cost Management + Billing when operating on Azure?
-
-
-    **Proposed answer:** Cost analysis and budgets help control spend; a budget does not automatically stop all resources.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why might an organization choose Cost Management + Billing when operating on Azure?\n\n**Suggested answer:** Cost analysis and budgets help control spend; a budget does not automatically stop all resources.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Cost analysis and budgets help control spend; a budget does not automatically stop all resources.
 
@@ -4780,7 +4138,7 @@ cards:
   - solution-evaluation
 - uid: 11CEE73F-692A-4102-B0D2-3BA30E556ED1
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Azure Tags concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -4817,14 +4175,7 @@ cards:
   - multiple-choice
 - uid: 324AA4AB-09AA-4DA1-9D23-193BDB61C7B5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Key-value metadata attached to resources for organization and cost reporting."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nKey-value metadata attached to resources for organization and cost reporting.\n\n{{CHOICE}}"
   answer: >-
     Azure tags: Key-value metadata attached to resources for organization and cost reporting.
 
@@ -4850,11 +4201,7 @@ cards:
   - drop-down
 - uid: 784D88D6-74A5-4EC4-A81F-896F449F7897
   instructions: Choose the best answer.
-  question: >-
-    Why might an organization choose Azure tags when operating on Azure?
-
-
-    {{CHOICE}}
+  question: "What Azure need could make Azure tags suitable for an organization?\n\n{{CHOICE}}"
   answer: >-
     Tags support organization and reporting but are not an access-control boundary.
 
@@ -4881,11 +4228,7 @@ cards:
   - single-choice
 - uid: C8C5958C-15ED-44BB-8019-0039B0D52980
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Policy?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure Policy?\n\n{{CHOICE}}"
   answer: >-
     Azure Policy: A governance service for evaluating and enforcing rules on resource configurations.
 
@@ -4912,11 +4255,7 @@ cards:
   - single-choice
 - uid: 11EFC0F3-DB46-49F9-800D-08D5D9308E8A
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A governance service for evaluating and enforcing rules on resource configurations.
+  question: "Identify the concept or service represented by this definition:\n\nA governance service for evaluating and enforcing rules on resource configurations."
   answer: >-
     Azure Policy
 
@@ -4929,15 +4268,7 @@ cards:
   - fill-in-the-blank
 - uid: E4DE8A2D-3C76-44F6-9503-B431D32647A4
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why might an organization choose Azure Policy when operating on Azure? {{M1}}
-
-    - Why might an organization choose Cost Management + Billing when operating on Azure? {{M2}}
-
-    - Why might an organization choose Azure Resource Manager (ARM) when operating on Azure? {{M3}}
+  question: "Pair each Azure Policy prompt with the response that correctly answers it.\n\n- Why might an organization choose Azure Policy when operating on Azure? {{M1}}\n- Why might an organization choose Cost Management + Billing when operating on Azure? {{M2}}\n- Why might an organization choose Azure Resource Manager (ARM) when operating on Azure? {{M3}}"
   answer: >-
     - Why might an organization choose Azure Policy when operating on Azure? Answer: Azure Policy evaluates compliance and can audit, deny, or remediate depending on policy effects.
 
@@ -4993,14 +4324,7 @@ cards:
   - matching
 - uid: 193E57FE-8897-489F-B00B-D591C9E69D88
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "An Azure management protection that restricts deletion or modification of resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nAn Azure management protection that restricts deletion or modification of resources.\n\n{{CHOICE}}"
   answer: >-
     Resource lock: An Azure management protection that restricts deletion or modification of resources.
 
@@ -5026,15 +4350,7 @@ cards:
   - drop-down
 - uid: E55ADC30-D096-4CD2-81C5-EB59CF76EB83
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Monitor alerts: Rules that notify or trigger actions when monitored conditions occur. {{S1}}
-
-    - Azure CLI: A monitoring platform for collecting and analyzing telemetry across Azure and hybrid resources. {{S2}}
-
-    - Resource lock: A monitoring platform for collecting and analyzing telemetry across Azure and hybrid resources. {{S3}}
+  question: "Assess each Resource Lock pairing: does the named concept or service match its description?\n\n- Azure Monitor alerts: Rules that notify or trigger actions when monitored conditions occur. {{S1}}\n- Azure CLI: A monitoring platform for collecting and analyzing telemetry across Azure and hybrid resources. {{S2}}\n- Resource lock: A monitoring platform for collecting and analyzing telemetry across Azure and hybrid resources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5083,7 +4399,7 @@ cards:
   - yes-no
 - uid: AA5112AE-C62A-45E2-A946-2D27F8187E67
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why might an organization choose Resource lock when operating on Azure?
+  question: "What Azure need could make Resource lock suitable for an organization?"
   answer: >-
     CanNotDelete and ReadOnly locks affect management-plane operations.
 
@@ -5096,11 +4412,7 @@ cards:
   - open-question
 - uid: E424B9E5-CF1C-434E-9CD0-82E9CF1DEF3D
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A family of data governance, security, and compliance solutions for discovering and managing data risks.
+  question: "Identify the concept or service represented by this definition:\n\nA family of data governance, security, and compliance solutions for discovering and managing data risks."
   answer: >-
     Microsoft Purview
 
@@ -5113,7 +4425,7 @@ cards:
   - fill-in-the-blank
 - uid: 6EEABFBE-861E-46D0-9FC4-4D444F78B9C1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Purview is and when you would use it.
+  question: "In your own words, describe the purpose of Microsoft Purview, then give an example of when it is appropriate."
   answer: >-
     A family of data governance, security, and compliance solutions for discovering and managing data risks.
 
@@ -5126,15 +4438,7 @@ cards:
   - open-question
 - uid: 5E23C442-DBC5-463C-A341-D7F10AA8737E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Azure portal: A browser-based graphical interface for creating and managing Azure resources. {{S1}}
-
-    - Why might an organization choose Cost Management + Billing when operating on Azure? Answer: A family of data governance, security, and compliance solutions for discovering and managing data risks. {{S2}}
-
-    - Why might an organization choose Microsoft Purview when operating on Azure? Answer: A family of data governance, security, and compliance solutions for discovering and managing data risks. {{S3}}
+  question: "For each Microsoft Purview question-and-answer pair, decide whether the response is accurate.\n\n- Azure portal: A browser-based graphical interface for creating and managing Azure resources. {{S1}}\n- Why might an organization choose Cost Management + Billing when operating on Azure? Answer: A family of data governance, security, and compliance solutions for discovering and managing data risks. {{S2}}\n- Why might an organization choose Microsoft Purview when operating on Azure? Answer: A family of data governance, security, and compliance solutions for discovering and managing data risks. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5183,15 +4487,7 @@ cards:
   - yes-no
 - uid: 7D3730E7-AA87-4F20-963B-3AA8D049ED3B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure portal: A browser-based graphical interface for creating and managing Azure resources. {{S1}}
-
-    - Azure Service Health: Defining and deploying infrastructure through version-controlled declarative or scripted files. {{S2}}
-
-    - Azure CLI: An estimator for anticipated Azure service charges based on planned configurations and usage. {{S3}}
+  question: "Assess each Azure Portal pairing: does the named concept or service match its description?\n\n- Azure portal: A browser-based graphical interface for creating and managing Azure resources. {{S1}}\n- Azure Service Health: Defining and deploying infrastructure through version-controlled declarative or scripted files. {{S2}}\n- Azure CLI: An estimator for anticipated Azure service charges based on planned configurations and usage. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5240,15 +4536,7 @@ cards:
   - yes-no
 - uid: 3177F869-8542-4487-9351-4C876A19FF54
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A family of data governance, security, and compliance solutions for discovering and managing data risks. {{M1}}
-
-    - A cross-platform command-line tool using az commands to manage Azure. {{M2}}
-
-    - A browser-based graphical interface for creating and managing Azure resources. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Portal concept or service.\n\n- A family of data governance, security, and compliance solutions for discovering and managing data risks. {{M1}}\n- A cross-platform command-line tool using az commands to manage Azure. {{M2}}\n- A browser-based graphical interface for creating and managing Azure resources. {{M3}}"
   answer: >-
     - Microsoft Purview: A family of data governance, security, and compliance solutions for discovering and managing data risks.
 
@@ -5304,11 +4592,7 @@ cards:
   - matching
 - uid: 86A821B4-6E23-4943-B47D-0F82079B7C03
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why might an organization choose Azure portal when operating on Azure?
-
-
-    {{CHOICE}}
+  question: "What Azure need could make Azure portal suitable for an organization?\n\n{{CHOICE}}"
   answer: >-
     The portal offers resource management, monitoring, and configuration views.
 
@@ -5334,7 +4618,7 @@ cards:
   - drop-down
 - uid: E09F3C22-45F9-4B8E-BDAD-1D7E9B7B5921
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Cloud Shell is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Cloud Shell, then give an example of when it is appropriate."
   answer: >-
     A browser-accessible shell with Azure CLI and Azure PowerShell available.
 
@@ -5347,11 +4631,7 @@ cards:
   - open-question
 - uid: DFB5ABF4-5400-4762-9ACF-10390E468942
   instructions: Choose the best answer.
-  question: >-
-    An engineer wants a shell from the Azure portal without installing local tooling. Which service fits?
-
-
-    {{CHOICE}}
+  question: "An engineer wants a shell from the Azure portal without installing local tooling. Given this requirement, which service fits?\n\n{{CHOICE}}"
   answer: >-
     Azure Cloud Shell: A browser-accessible shell with Azure CLI and Azure PowerShell available.
 
@@ -5378,7 +4658,7 @@ cards:
   - single-choice
 - uid: 9A192516-8829-43DD-88C5-A1883588613E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Azure Cloud Shell review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -5415,15 +4695,7 @@ cards:
   - multiple-choice
 - uid: 172648F3-1D80-4CB8-90B3-D7A67D980E48
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A service showing Azure issues, planned maintenance, and advisories relevant to subscriptions. {{M1}}
-
-    - Defining and deploying infrastructure through version-controlled declarative or scripted files. {{M2}}
-
-    - A cross-platform command-line tool using az commands to manage Azure. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Cli concept or service.\n\n- A service showing Azure issues, planned maintenance, and advisories relevant to subscriptions. {{M1}}\n- Defining and deploying infrastructure through version-controlled declarative or scripted files. {{M2}}\n- A cross-platform command-line tool using az commands to manage Azure. {{M3}}"
   answer: >-
     - Azure Service Health: A service showing Azure issues, planned maintenance, and advisories relevant to subscriptions.
 
@@ -5479,14 +4751,7 @@ cards:
   - matching
 - uid: 43AB0D28-D3D8-4E6E-8771-1C791A7F2984
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A developer wants to automate Azure deployments with az commands. Which tool fits?
-
-
-    **Proposed answer:** Azure CLI
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A developer wants to automate Azure deployments with az commands. Which tool fits?\n\n**Suggested answer:** Azure CLI\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Azure CLI: A cross-platform command-line tool using az commands to manage Azure.
 
@@ -5509,14 +4774,7 @@ cards:
   - solution-evaluation
 - uid: 9DE473C0-8191-4CF6-A373-E3E2976876E8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why might an organization choose Azure CLI when operating on Azure?
-
-
-    **Proposed answer:** Service Health helps distinguish platform incidents from application-specific problems.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why might an organization choose Azure CLI when operating on Azure?\n\n**Suggested answer:** Service Health helps distinguish platform incidents from application-specific problems.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure CLI can be used in scripts, terminals, and CI/CD pipelines.
 
@@ -5539,11 +4797,7 @@ cards:
   - solution-evaluation
 - uid: AD9E7999-8A6C-4016-8627-9E668F4437D7
   instructions: Choose the best answer.
-  question: >-
-    A Windows-oriented operations team wants to manage Azure with PowerShell cmdlets. Which tool fits?
-
-
-    {{CHOICE}}
+  question: "To manage Azure with PowerShell cmdlets, which tool fits?\n\n{{CHOICE}}"
   answer: >-
     Azure PowerShell: PowerShell modules and cmdlets for administering Azure resources.
 
@@ -5570,7 +4824,7 @@ cards:
   - single-choice
 - uid: A59F910F-C434-4BEC-8DFE-D7A9E4DC03EF
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-900 review of Azure Powershell, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -5607,11 +4861,7 @@ cards:
   - multiple-choice
 - uid: 89125B2E-5074-4EE8-B24B-BED9D858389F
   instructions: Choose the best answer.
-  question: >-
-    Why might an organization choose Azure PowerShell when operating on Azure?
-
-
-    {{CHOICE}}
+  question: "What Azure need could make Azure PowerShell suitable for an organization?\n\n{{CHOICE}}"
   answer: >-
     Azure PowerShell uses the Az module for resource management.
 
@@ -5638,14 +4888,7 @@ cards:
   - single-choice
 - uid: 2752A513-9397-4FC4-A327-3C53651E2588
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** A company wants to apply Azure management to servers running on-premises and in other clouds. Which service fits?
-
-
-    **Proposed answer:** Azure Resource Manager (ARM)
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** A company wants to apply Azure management to servers running on-premises and in other clouds. Which service fits?\n\n**Suggested answer:** Azure Resource Manager (ARM)\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure Arc.
 
@@ -5668,11 +4911,7 @@ cards:
   - solution-evaluation
 - uid: 9B8DC213-C923-4959-816C-87CB797F6AC1
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Arc?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure Arc?\n\n{{CHOICE}}"
   answer: >-
     Azure Arc: A service for extending Azure management and governance to resources outside Azure.
 
@@ -5699,15 +4938,7 @@ cards:
   - single-choice
 - uid: 5FD18E68-D442-4CAA-B23A-FC146DDF09F5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the difference between Azure CLI and Azure PowerShell? {{M1}}
-
-    - In Microsoft Azure Fundamentals, what does Azure Cloud Shell mean? {{M2}}
-
-    - Why might an organization choose Azure Arc when operating on Azure? {{M3}}
+  question: "Pair each Azure Arc prompt with the response that correctly answers it.\n\n- What is the difference between Azure CLI and Azure PowerShell? {{M1}}\n- In Microsoft Azure Fundamentals, what does Azure Cloud Shell mean? {{M2}}\n- Why might an organization choose Azure Arc when operating on Azure? {{M3}}"
   answer: >-
     - What is the difference between Azure CLI and Azure PowerShell? Answer: Azure CLI uses az commands in a cross-platform shell; Azure PowerShell uses PowerShell cmdlets from the Az module.
 
@@ -5763,7 +4994,7 @@ cards:
   - matching
 - uid: 50DD7F9F-EF4E-4132-BA35-5BE7779560EA
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Infrastructure As Code (Iac). Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -5800,14 +5031,7 @@ cards:
   - multiple-choice
 - uid: D0986A7E-7C7F-4485-BB69-CEBBB15B04A1
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Defining and deploying infrastructure through version-controlled declarative or scripted files."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nDefining and deploying infrastructure through version-controlled declarative or scripted files.\n\n{{CHOICE}}"
   answer: >-
     Infrastructure as code (IaC): Defining and deploying infrastructure through version-controlled declarative or scripted files.
 
@@ -5833,7 +5057,7 @@ cards:
   - drop-down
 - uid: 8AC00FE0-8B4F-4C4E-B154-265460DE6C1E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why might an organization choose Infrastructure as code (IaC) when operating on Azure?
+  question: "What Azure need could make Infrastructure as code (IaC) suitable for an organization?"
   answer: >-
     IaC improves repeatability, auditability, and automation.
 
@@ -5846,11 +5070,7 @@ cards:
   - open-question
 - uid: 452C33C6-7816-48A3-82BB-A08C542A5238
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Resource Manager (ARM)?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure Resource Manager (ARM)?\n\n{{CHOICE}}"
   answer: >-
     Azure Resource Manager (ARM): The Azure deployment and management service used to create and manage resources consistently.
 
@@ -5877,11 +5097,7 @@ cards:
   - single-choice
 - uid: B538C044-E644-4D9A-90D7-2ED6C678437F
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    The Azure deployment and management service used to create and manage resources consistently.
+  question: "Identify the concept or service represented by this definition:\n\nThe Azure deployment and management service used to create and manage resources consistently."
   answer: >-
     Azure Resource Manager (ARM)
 
@@ -5894,15 +5110,7 @@ cards:
   - fill-in-the-blank
 - uid: E3BB5C71-E63C-4F8A-88EF-1D27E29B7ED8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Infrastructure as code (IaC): A service showing Azure issues, planned maintenance, and advisories relevant to subscriptions. {{S1}}
-
-    - Why might an organization choose Azure Resource Manager (ARM) when operating on Azure? Answer: ARM provides a consistent management layer for portal, API, and template operations. {{S2}}
-
-    - Why might an organization choose Azure status page when operating on Azure? Answer: Azure Advisor recommends resource optimizations; Azure Service Health reports Azure platform incidents and maintenance relevant to you. {{S3}}
+  question: "For each Azure Resource Manager (ARM) question-and-answer pair, decide whether the response is accurate.\n\n- Infrastructure as code (IaC): A service showing Azure issues, planned maintenance, and advisories relevant to subscriptions. {{S1}}\n- Why might an organization choose Azure Resource Manager (ARM) when operating on Azure? Answer: ARM provides a consistent management layer for portal, API, and template operations. {{S2}}\n- Why might an organization choose Azure status page when operating on Azure? Answer: Azure Advisor recommends resource optimizations; Azure Service Health reports Azure platform incidents and maintenance relevant to you. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5951,14 +5159,7 @@ cards:
   - yes-no
 - uid: 3615D85A-C598-4863-AE2E-BF8A23C5ECD3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "A JSON declarative file defining Azure resources and configurations to deploy."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nA JSON declarative file defining Azure resources and configurations to deploy.\n\n{{CHOICE}}"
   answer: >-
     ARM template: A JSON declarative file defining Azure resources and configurations to deploy.
 
@@ -5984,15 +5185,7 @@ cards:
   - drop-down
 - uid: 046A2BEB-406F-49B2-B7C0-E9DF612601A8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Cost Management + Billing: Azure tools to inspect, allocate, budget, and analyze cloud spending. {{S1}}
-
-    - ARM template: A JSON declarative file defining Azure resources and configurations to deploy. {{S2}}
-
-    - Microsoft Purview: A governance service for evaluating and enforcing rules on resource configurations. {{S3}}
+  question: "Assess each ARM Template pairing: does the named concept or service match its description?\n\n- Cost Management + Billing: Azure tools to inspect, allocate, budget, and analyze cloud spending. {{S1}}\n- ARM template: A JSON declarative file defining Azure resources and configurations to deploy. {{S2}}\n- Microsoft Purview: A governance service for evaluating and enforcing rules on resource configurations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6041,11 +5234,7 @@ cards:
   - yes-no
 - uid: AAE7AE47-C514-499E-B356-25CE36837CE7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why might an organization choose ARM template when operating on Azure?
-
-
-    {{CHOICE}}
+  question: "What Azure need could make ARM template suitable for an organization?\n\n{{CHOICE}}"
   answer: >-
     ARM templates declare desired resource state and dependencies.
 
@@ -6071,11 +5260,7 @@ cards:
   - drop-down
 - uid: 87945B85-DB84-4102-81D2-4EC301C74246
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A concise declarative language for deploying Azure resources through ARM.
+  question: "Identify the concept or service represented by this definition:\n\nA concise declarative language for deploying Azure resources through ARM."
   answer: >-
     Azure Bicep
 
@@ -6088,7 +5273,7 @@ cards:
   - fill-in-the-blank
 - uid: FF5A3B60-57DF-4F5F-BB21-333BC8697DE7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Bicep is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Bicep, then give an example of when it is appropriate."
   answer: >-
     A concise declarative language for deploying Azure resources through ARM.
 
@@ -6101,7 +5286,7 @@ cards:
   - open-question
 - uid: 8A88EDA6-C7F0-48ED-AA1B-C304992B2B4A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Azure Bicep review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -6138,15 +5323,7 @@ cards:
   - multiple-choice
 - uid: 28952251-F70B-4959-AD11-7A5BD08B57FB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure tags: A governance service for evaluating and enforcing rules on resource configurations. {{S1}}
-
-    - Azure CLI: A cross-platform command-line tool using az commands to manage Azure. {{S2}}
-
-    - Azure Advisor: A service that provides personalized recommendations for Azure resources. {{S3}}
+  question: "Assess each Azure Advisor pairing: does the named concept or service match its description?\n\n- Azure tags: A governance service for evaluating and enforcing rules on resource configurations. {{S1}}\n- Azure CLI: A cross-platform command-line tool using az commands to manage Azure. {{S2}}\n- Azure Advisor: A service that provides personalized recommendations for Azure resources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6195,15 +5372,7 @@ cards:
   - yes-no
 - uid: D8339CEB-0578-4303-AB15-7A53F119AC8A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Defining and deploying infrastructure through version-controlled declarative or scripted files. {{M1}}
-
-    - The Azure deployment and management service used to create and manage resources consistently. {{M2}}
-
-    - A service that provides personalized recommendations for Azure resources. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Advisor concept or service.\n\n- Defining and deploying infrastructure through version-controlled declarative or scripted files. {{M1}}\n- The Azure deployment and management service used to create and manage resources consistently. {{M2}}\n- A service that provides personalized recommendations for Azure resources. {{M3}}"
   answer: >-
     - Infrastructure as code (IaC): Defining and deploying infrastructure through version-controlled declarative or scripted files.
 
@@ -6259,14 +5428,7 @@ cards:
   - matching
 - uid: 1747CB41-F094-4553-96C6-7845D66F9325
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why might an organization choose Azure Advisor when operating on Azure?
-
-
-    **Proposed answer:** Advisor analyzes resource configuration and usage to suggest improvements.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Why might an organization choose Azure Advisor when operating on Azure?\n\n**Suggested answer:** Advisor analyzes resource configuration and usage to suggest improvements.\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Advisor analyzes resource configuration and usage to suggest improvements.
 
@@ -6289,7 +5451,7 @@ cards:
   - solution-evaluation
 - uid: 117812F6-D32F-4703-A7A7-7572D21A0159
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Service Health is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Service Health, then give an example of when it is appropriate."
   answer: >-
     A service showing Azure issues, planned maintenance, and advisories relevant to subscriptions.
 
@@ -6302,11 +5464,7 @@ cards:
   - open-question
 - uid: 28E1D33E-2809-418D-BC1E-A8119F6B6A96
   instructions: Choose the best answer.
-  question: >-
-    A region experiences an Azure platform incident and a team needs personalized status updates. Which tool fits?
-
-
-    {{CHOICE}}
+  question: "A region experiences an Azure platform incident and a team needs personalized status updates. Given this requirement, which tool fits?\n\n{{CHOICE}}"
   answer: >-
     Azure Service Health: A service showing Azure issues, planned maintenance, and advisories relevant to subscriptions.
 
@@ -6333,11 +5491,7 @@ cards:
   - single-choice
 - uid: A4A271C2-E7B2-4887-B982-B1D59B548850
   instructions: Choose the best answer.
-  question: >-
-    Why might an organization choose Azure Service Health when operating on Azure?
-
-
-    {{CHOICE}}
+  question: "What Azure need could make Azure Service Health suitable for an organization?\n\n{{CHOICE}}"
   answer: >-
     Service Health helps distinguish platform incidents from application-specific problems.
 
@@ -6364,15 +5518,7 @@ cards:
   - single-choice
 - uid: 1E166EF0-7294-4FFB-987D-486BE0B4FA80
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - A concise declarative language for deploying Azure resources through ARM. {{M1}}
-
-    - A public high-level view of Azure service health across regions. {{M2}}
-
-    - The Azure deployment and management service used to create and manage resources consistently. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Status Page concept or service.\n\n- A concise declarative language for deploying Azure resources through ARM. {{M1}}\n- A public high-level view of Azure service health across regions. {{M2}}\n- The Azure deployment and management service used to create and manage resources consistently. {{M3}}"
   answer: >-
     - Azure Bicep: A concise declarative language for deploying Azure resources through ARM.
 
@@ -6428,14 +5574,7 @@ cards:
   - matching
 - uid: 4BBC4E01-7787-4A91-B1B5-3B362DF08ECF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Before accessing a subscription, a user wants a broad public view of Azure outages. Which page helps?
-
-
-    **Proposed answer:** Azure status page
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** Before accessing a subscription, a user wants a broad public view of Azure outages. Which page helps?\n\n**Suggested answer:** Azure status page\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Azure status page: A public high-level view of Azure service health across regions.
 
@@ -6458,15 +5597,7 @@ cards:
   - solution-evaluation
 - uid: D238BAD7-2530-4CF9-BB6F-8CB608FD386D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - In Microsoft Azure Fundamentals, what does Cost Management + Billing mean? {{M1}}
-
-    - Why might an organization choose Azure Arc when operating on Azure? {{M2}}
-
-    - Why might an organization choose Azure status page when operating on Azure? {{M3}}
+  question: "Pair each Azure Status Page prompt with the response that correctly answers it.\n\n- In Microsoft Azure Fundamentals, what does Cost Management + Billing mean? {{M1}}\n- Why might an organization choose Azure Arc when operating on Azure? {{M2}}\n- Why might an organization choose Azure status page when operating on Azure? {{M3}}"
   answer: >-
     - Cost Management + Billing: Azure tools to inspect, allocate, budget, and analyze cloud spending.
 
@@ -6522,11 +5653,7 @@ cards:
   - matching
 - uid: 4402ADD3-AE2B-4863-AD7A-C52E0F0B2CED
   instructions: Choose the best answer.
-  question: >-
-    A team wants to track metrics and logs for its cloud workloads. Which platform fits?
-
-
-    {{CHOICE}}
+  question: "To track metrics and logs for its cloud workloads, which platform fits?\n\n{{CHOICE}}"
   answer: >-
     Azure Monitor: A monitoring platform for collecting and analyzing telemetry across Azure and hybrid resources.
 
@@ -6553,7 +5680,7 @@ cards:
   - single-choice
 - uid: 4EB661C9-949A-44B8-B703-09D6B3A470DB
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Azure Monitor knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -6590,7 +5717,7 @@ cards:
   - multiple-choice
 - uid: 2565E1B6-186D-47FC-979F-36F1E012CFDC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why might an organization choose Azure Monitor when operating on Azure?
+  question: "What Azure need could make Azure Monitor suitable for an organization?"
   answer: >-
     Azure Monitor combines metrics, logs, alerts, and observability experiences.
 
@@ -6603,14 +5730,7 @@ cards:
   - open-question
 - uid: C99A0551-2C44-4F4E-827B-F57B75072E19
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** An analyst wants to run Kusto Query Language queries against collected telemetry. What should they use?
-
-
-    **Proposed answer:** Log Analytics workspace
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Situation:** An analyst wants to run Kusto Query Language queries against collected telemetry. What should they use?\n\n**Suggested answer:** Log Analytics workspace\n\nIs this answer appropriate? {{SOLUTION}}"
   answer: >-
     Yes. Log Analytics workspace: An Azure Monitor data store and query environment for log data.
 
@@ -6633,11 +5753,7 @@ cards:
   - solution-evaluation
 - uid: 7FD8F307-ECC4-48A1-938D-F39BF75DFEF7
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Log Analytics workspace?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Log Analytics workspace?\n\n{{CHOICE}}"
   answer: >-
     Log Analytics workspace: An Azure Monitor data store and query environment for log data.
 
@@ -6664,15 +5780,7 @@ cards:
   - single-choice
 - uid: 5C1A2833-6E11-4932-8834-14E5F8A2B918
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Azure Policy: A service for extending Azure management and governance to resources outside Azure. {{S1}}
-
-    - Why might an organization choose Log Analytics workspace when operating on Azure? Answer: Log Analytics workspaces hold supported log data for analysis. {{S2}}
-
-    - Azure Advisor: A service that provides personalized recommendations for Azure resources. {{S3}}
+  question: "For each Log Analytics Workspace question-and-answer pair, decide whether the response is accurate.\n\n- Azure Policy: A service for extending Azure management and governance to resources outside Azure. {{S1}}\n- Why might an organization choose Log Analytics workspace when operating on Azure? Answer: Log Analytics workspaces hold supported log data for analysis. {{S2}}\n- Azure Advisor: A service that provides personalized recommendations for Azure resources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6721,7 +5829,7 @@ cards:
   - yes-no
 - uid: D9C29EB3-4996-4F71-A2FE-63F5ABF08716
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-900 review of Azure Monitor Alerts, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -6758,14 +5866,7 @@ cards:
   - multiple-choice
 - uid: 531AE6CC-F291-4A2C-858D-4481D0577DEE
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Rules that notify or trigger actions when monitored conditions occur."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nRules that notify or trigger actions when monitored conditions occur.\n\n{{CHOICE}}"
   answer: >-
     Azure Monitor alerts: Rules that notify or trigger actions when monitored conditions occur.
 
@@ -6791,11 +5892,7 @@ cards:
   - drop-down
 - uid: 7C2C5BC4-F2A4-463E-B9D0-7C487C4C0823
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Application Insights?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Application Insights?\n\n{{CHOICE}}"
   answer: >-
     Application Insights: An Azure Monitor application performance monitoring feature for telemetry and distributed tracing.
 
@@ -6822,11 +5919,7 @@ cards:
   - single-choice
 - uid: C6CB5D6B-8382-49AD-AC54-CDA52F220C37
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    An Azure Monitor application performance monitoring feature for telemetry and distributed tracing.
+  question: "Identify the concept or service represented by this definition:\n\nAn Azure Monitor application performance monitoring feature for telemetry and distributed tracing."
   answer: >-
     Application Insights
 
@@ -6839,11 +5932,7 @@ cards:
   - fill-in-the-blank
 - uid: 84130BCB-F4C1-4D2A-8B5E-B43012C4244A
   instructions: Choose the best answer.
-  question: >-
-    How is Azure Policy different from a resource lock?
-
-
-    {{CHOICE}}
+  question: "Compare Azure Policy with a resource lock: what distinguishes their purposes?\n\n{{CHOICE}}"
   answer: >-
     Azure Policy evaluates or enforces configuration rules; a resource lock prevents specified management operations such as deletion or modification.
 
@@ -6869,7 +5958,7 @@ cards:
   - single-choice
 - uid: 1A37BB10-9F75-4547-90D9-46E30D830741
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For the Multiple Choice review, which question-and-answer pairs below are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -6905,15 +5994,7 @@ cards:
   - multiple-choice
 - uid: 30202F70-B0AF-4AF8-971E-3883989DCCB0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why might an organization choose Infrastructure as code (IaC) when operating on Azure? Answer: IaC improves repeatability, auditability, and automation. {{S1}}
-
-    - How does Azure Advisor differ from Azure Service Health? Answer: Purview addresses data governance, protection, and compliance scenarios. {{S2}}
-
-    - Why might an organization choose Resource lock when operating on Azure? Answer: CanNotDelete and ReadOnly locks affect management-plane operations. {{S3}}
+  question: "For each Yes No question-and-answer pair, decide whether the response is accurate.\n\n- Why might an organization choose Infrastructure as code (IaC) when operating on Azure? Answer: IaC improves repeatability, auditability, and automation. {{S1}}\n- How does Azure Advisor differ from Azure Service Health? Answer: Purview addresses data governance, protection, and compliance scenarios. {{S2}}\n- Why might an organization choose Resource lock when operating on Azure? Answer: CanNotDelete and ReadOnly locks affect management-plane operations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6961,15 +6042,7 @@ cards:
   - yes-no
 - uid: 8BB7012E-7D64-4F72-A78A-249CD9CC8B1E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the difference between Azure CLI and Azure PowerShell? {{M1}}
-
-    - Why might an organization choose Microsoft Purview when operating on Azure? {{M2}}
-
-    - In Microsoft Azure Fundamentals, what does Azure Bicep mean? {{M3}}
+  question: "Pair each Matching prompt with the response that correctly answers it.\n\n- What is the difference between Azure CLI and Azure PowerShell? {{M1}}\n- Why might an organization choose Microsoft Purview when operating on Azure? {{M2}}\n- In Microsoft Azure Fundamentals, what does Azure Bicep mean? {{M3}}"
   answer: >-
     - What is the difference between Azure CLI and Azure PowerShell? Answer: Azure CLI uses az commands in a cross-platform shell; Azure PowerShell uses PowerShell cmdlets from the Az module.
 

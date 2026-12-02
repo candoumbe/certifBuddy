@@ -5,14 +5,7 @@ language: en
 cards:
 - uid: 84A6FDEF-DC56-46E2-ACD4-23C2EEAF175D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Separate production and development subscriptions.
-
-
-    {{CHOICE}}
+  question: "A team needs to separate production and development subscriptions. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
 
@@ -39,7 +32,7 @@ cards:
   - single-choice
 - uid: 11E07545-B908-4790-B8A3-7B9038D58414
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Azure Subscriptions. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -76,14 +69,7 @@ cards:
   - multiple-choice
 - uid: 07351BD9-D201-4FA1-ABCC-CDA4F2CA108D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provide billing and access boundaries for Azure resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ provide billing and access boundaries for Azure resources.\n\n{{CHOICE}}"
   answer: >-
     Azure subscriptions: Subscriptions provide billing and access boundaries for Azure resources.
 
@@ -109,15 +95,7 @@ cards:
   - drop-down
 - uid: 60921210-70B3-42F4-A311-96FB0C8D4689
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Metrics: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S1}}
-
-    - Blob access tiers: ______ balance storage price against retrieval patterns and costs. {{S2}}
-
-    - Azure subscriptions: A public IP address enables supported Azure resources to communicate over the internet. {{S3}}
+  question: "Assess each Azure Subscriptions pairing: does the named concept or service match its description?\n\n- Metrics: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S1}}\n- Blob access tiers: ______ balance storage price against retrieval patterns and costs. {{S2}}\n- Azure subscriptions: A public IP address enables supported Azure resources to communicate over the internet. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -166,14 +144,7 @@ cards:
   - yes-no
 - uid: 227DF63F-2B48-481F-AB01-AE87C352AA67
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Apply shared governance across several subscriptions.
-
-
-    **Proposed solution:** Use Role assignment scope.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Apply shared governance across several subscriptions.\n\n**Proposed approach:** Use Role assignment scope.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Management groups.
 
@@ -196,11 +167,7 @@ cards:
   - solution-evaluation
 - uid: 415DE85A-F045-408C-8FC7-162B1445A2D4
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Management groups?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Management groups?\n\n{{CHOICE}}"
   answer: >-
     Management groups: Management groups organize subscriptions for inherited governance and policy assignment.
 
@@ -227,11 +194,7 @@ cards:
   - single-choice
 - uid: 51DECBAA-8278-4042-9D18-FD2FA7AAC1D8
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ organize subscriptions for inherited governance and policy assignment.
+  question: "Fill in the missing term to complete this statement:\n\n______ organize subscriptions for inherited governance and policy assignment."
   answer: >-
     Management groups
 
@@ -244,7 +207,7 @@ cards:
   - fill-in-the-blank
 - uid: AC218ACE-848B-4A81-8793-60B51A49F661
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Management groups is and when you would use it.
+  question: "In your own words, describe the purpose of Management groups, then give an example of when it is appropriate."
   answer: >-
     Management groups organize subscriptions for inherited governance and policy assignment.
 
@@ -257,7 +220,7 @@ cards:
   - open-question
 - uid: D9903FB8-55EC-414B-93C6-F42620D28BAE
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-104 review of Resource Groups, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -294,14 +257,7 @@ cards:
   - multiple-choice
 - uid: BD9921D6-12FD-452F-A541-30EC2E4087AF
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provide logical containers for managing resources with a common lifecycle."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ provide logical containers for managing resources with a common lifecycle.\n\n{{CHOICE}}"
   answer: >-
     Resource groups: Resource groups provide logical containers for managing resources with a common lifecycle.
 
@@ -327,15 +283,7 @@ cards:
   - drop-down
 - uid: 64784958-B52F-4AB0-9432-AD7106595E24
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Resource groups: ______ provide logical containers for managing resources with a common lifecycle. {{S1}}
-
-    - Application Gateway: ______ controls resource access through role assignments at specific scopes. {{S2}}
-
-    - User-defined routes: ______ override default routing for selected traffic. {{S3}}
+  question: "Assess each Resource Groups pairing: does the named concept or service match its description?\n\n- Resource groups: ______ provide logical containers for managing resources with a common lifecycle. {{S1}}\n- Application Gateway: ______ controls resource access through role assignments at specific scopes. {{S2}}\n- User-defined routes: ______ override default routing for selected traffic. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -384,15 +332,7 @@ cards:
   - yes-no
 - uid: 69D96BB8-E39B-4665-8339-B2BF441DD197
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ override default routing for selected traffic. {{M1}}
-
-    - ______ provide logical containers for managing resources with a common lifecycle. {{M2}}
-
-    - Lifecycle rules automatically transition or delete blobs based on policy. {{M3}}
+  question: "Connect each definition below with its corresponding Resource Groups concept or service.\n\n- ______ override default routing for selected traffic. {{M1}}\n- ______ provide logical containers for managing resources with a common lifecycle. {{M2}}\n- Lifecycle rules automatically transition or delete blobs based on policy. {{M3}}"
   answer: >-
     - User-defined routes: User-defined routes override default routing for selected traffic.
 
@@ -448,11 +388,7 @@ cards:
   - matching
 - uid: F6E1C274-3969-4779-B058-5DDEE957AF94
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure RBAC?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure RBAC?\n\n{{CHOICE}}"
   answer: >-
     Azure RBAC: Azure RBAC controls resource access through role assignments at specific scopes.
 
@@ -479,11 +415,7 @@ cards:
   - single-choice
 - uid: A3A94E65-7418-4F1B-8A6F-B660AEF75403
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ controls resource access through role assignments at specific scopes.
+  question: "Fill in the missing term to complete this statement:\n\n______ controls resource access through role assignments at specific scopes."
   answer: >-
     Azure RBAC
 
@@ -496,7 +428,7 @@ cards:
   - fill-in-the-blank
 - uid: 94BACE20-2608-4D41-95B8-FEB2C3DBBC13
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure RBAC is and when you would use it.
+  question: "In your own words, describe the purpose of Azure RBAC, then give an example of when it is appropriate."
   answer: >-
     Azure RBAC controls resource access through role assignments at specific scopes.
 
@@ -509,14 +441,7 @@ cards:
   - open-question
 - uid: 83FACD70-BB58-4E4F-9838-47C84F3B493A
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Assign Reader on a resource group to an auditor.
-
-
-    {{CHOICE}}
+  question: "A team needs to assign Reader on a resource group to an auditor. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure RBAC: Azure RBAC controls resource access through role assignments at specific scopes.
 
@@ -543,14 +468,7 @@ cards:
   - single-choice
 - uid: 3FFD7532-3DC5-45EB-A0AB-42A12ECE7C50
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "RBAC scope can be management group, subscription, resource group, or resource."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nRBAC scope can be management group, subscription, resource group, or resource.\n\n{{CHOICE}}"
   answer: >-
     Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
 
@@ -576,15 +494,7 @@ cards:
   - drop-down
 - uid: 5D5F082E-E0E2-4C19-BFA2-FFCA22D64DE8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Container Instances: ______ runs containers without managing an orchestrator. {{S1}}
-
-    - Role assignment scope: ______ attach metadata to resources for organization and cost analysis. {{S2}}
-
-    - Storage redundancy: ______ choices determine how storage data is replicated across facilities or regions. {{S3}}
+  question: "Assess each Role Assignment Scope pairing: does the named concept or service match its description?\n\n- Azure Container Instances: ______ runs containers without managing an orchestrator. {{S1}}\n- Role assignment scope: ______ attach metadata to resources for organization and cost analysis. {{S2}}\n- Storage redundancy: ______ choices determine how storage data is replicated across facilities or regions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -633,15 +543,7 @@ cards:
   - yes-no
 - uid: 9F2F8877-04A9-41A4-9663-F9F0226BF489
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - RBAC scope can be management group, subscription, resource group, or resource. {{M1}}
-
-    - ______ override default routing for selected traffic. {{M2}}
-
-    - ______ resolve names inside associated virtual networks. {{M3}}
+  question: "Connect each definition below with its corresponding Role Assignment Scope concept or service.\n\n- RBAC scope can be management group, subscription, resource group, or resource. {{M1}}\n- ______ override default routing for selected traffic. {{M2}}\n- ______ resolve names inside associated virtual networks. {{M3}}"
   answer: >-
     - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
 
@@ -697,14 +599,7 @@ cards:
   - matching
 - uid: D7E8A39B-1F04-4EF1-8F1E-02DF422489E8
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Grant minimum required permissions at the narrowest appropriate scope.
-
-
-    **Proposed solution:** Use Role assignment scope.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Grant minimum required permissions at the narrowest appropriate scope.\n\n**Proposed approach:** Use Role assignment scope.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
 
@@ -727,11 +622,7 @@ cards:
   - solution-evaluation
 - uid: 2A005655-3DD2-4E61-82FF-0B0E5B8E06F6
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Microsoft Entra ID manages cloud users and their directory identities.
+  question: "Identify the concept or service represented by this definition:\n\nMicrosoft Entra ID manages cloud users and their directory identities."
   answer: >-
     Microsoft Entra users
 
@@ -744,7 +635,7 @@ cards:
   - fill-in-the-blank
 - uid: F71752E6-00BA-40A7-A619-02DB6D47A4A8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Microsoft Entra users is and when you would use it.
+  question: "In your own words, describe the purpose of Microsoft Entra users, then give an example of when it is appropriate."
   answer: >-
     Microsoft Entra ID manages cloud users and their directory identities.
 
@@ -757,14 +648,7 @@ cards:
   - open-question
 - uid: 34C85DBD-40D3-441F-9229-B1F612F92058
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Create a workforce account and assign group membership.
-
-
-    {{CHOICE}}
+  question: "A team needs to create a workforce account and assign group membership. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.
 
@@ -791,7 +675,7 @@ cards:
   - single-choice
 - uid: E72C3142-EE44-45DB-A5CF-14E27D1B747A
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Microsoft Entra Users knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -828,15 +712,7 @@ cards:
   - multiple-choice
 - uid: 955828BA-DF6E-4C0A-A5EF-A07FA2FDDC81
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities. {{S1}}
-
-    - Microsoft Entra groups: ______ simplify bulk access administration. {{S2}}
-
-    - ARM and Bicep: ______ provide private networking and segmentation for Azure workloads. {{S3}}
+  question: "Assess each Microsoft Entra Groups pairing: does the named concept or service match its description?\n\n- VM size selection: VM sizes determine CPU, memory, networking, and other capabilities. {{S1}}\n- Microsoft Entra groups: ______ simplify bulk access administration. {{S2}}\n- ARM and Bicep: ______ provide private networking and segmentation for Azure workloads. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -885,15 +761,7 @@ cards:
   - yes-no
 - uid: D79D9152-E4EE-4906-8FFD-7EFBF770A28C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Azure Monitor ______ store numeric time-series measurements for monitoring. {{M1}}
-
-    - ______ choices determine how storage data is replicated across facilities or regions. {{M2}}
-
-    - ______ simplify bulk access administration. {{M3}}
+  question: "Connect each definition below with its corresponding Microsoft Entra Groups concept or service.\n\n- Azure Monitor ______ store numeric time-series measurements for monitoring. {{M1}}\n- ______ choices determine how storage data is replicated across facilities or regions. {{M2}}\n- ______ simplify bulk access administration. {{M3}}"
   answer: >-
     - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
 
@@ -949,14 +817,7 @@ cards:
   - matching
 - uid: 15FF542C-4B62-400E-8296-23462090D441
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Assign a role to a group rather than individually to each user.
-
-
-    **Proposed solution:** Use Availability zones.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Assign a role to a group rather than individually to each user.\n\n**Proposed approach:** Use Availability zones.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Microsoft Entra groups.
 
@@ -979,11 +840,7 @@ cards:
   - solution-evaluation
 - uid: 4914DA88-6849-49D9-A954-06B6C7E829A4
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Microsoft Entra groups?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Microsoft Entra groups?\n\n{{CHOICE}}"
   answer: >-
     Microsoft Entra groups: Groups simplify bulk access administration.
 
@@ -1010,7 +867,7 @@ cards:
   - single-choice
 - uid: 3D5EF183-A05D-4D57-839C-C317AFA09771
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Managed identities is and when you would use it.
+  question: "In your own words, describe the purpose of Managed identities, then give an example of when it is appropriate."
   answer: >-
     Managed identities let Azure resources authenticate to supported services without application-managed secrets.
 
@@ -1023,14 +880,7 @@ cards:
   - open-question
 - uid: 6D3E6D26-D842-4B57-8166-450F6E86BC2B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Allow a VM to retrieve a secret from Key Vault securely.
-
-
-    {{CHOICE}}
+  question: "A team needs to allow a VM to retrieve a secret from Key Vault securely. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Managed identities: Managed identities let Azure resources authenticate to supported services without application-managed secrets.
 
@@ -1057,7 +907,7 @@ cards:
   - single-choice
 - uid: D12EB7B2-0F04-463F-9043-7BB48B8E72A8
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Managed Identities concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -1094,14 +944,7 @@ cards:
   - multiple-choice
 - uid: ABD9EEE8-5848-44EA-A6A3-BC2CBFBD583F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ let Azure resources authenticate to supported services without application-managed secrets."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ let Azure resources authenticate to supported services without application-managed secrets.\n\n{{CHOICE}}"
   answer: >-
     Managed identities: Managed identities let Azure resources authenticate to supported services without application-managed secrets.
 
@@ -1127,15 +970,7 @@ cards:
   - drop-down
 - uid: 0FC2011F-54BE-432B-83A2-B5BF8081DCE2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ distributes TCP and UDP traffic at layer 4. {{M1}}
-
-    - ______ applies access policies using risk and context signals. {{M2}}
-
-    - VM ______ manage scalable groups of VMs with common configuration. {{M3}}
+  question: "Connect each definition below with its corresponding Conditional Access concept or service.\n\n- ______ distributes TCP and UDP traffic at layer 4. {{M1}}\n- ______ applies access policies using risk and context signals. {{M2}}\n- VM ______ manage scalable groups of VMs with common configuration. {{M3}}"
   answer: >-
     - Azure Load Balancer: Azure Load Balancer distributes TCP and UDP traffic at layer 4.
 
@@ -1191,14 +1026,7 @@ cards:
   - matching
 - uid: 5A977CC3-19CB-46DF-BFFF-9E64F004250E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Require MFA before portal access from untrusted devices.
-
-
-    **Proposed solution:** Use Conditional Access.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Require MFA before portal access from untrusted devices.\n\n**Proposed approach:** Use Conditional Access.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Conditional Access: Conditional Access applies access policies using risk and context signals.
 
@@ -1221,11 +1049,7 @@ cards:
   - solution-evaluation
 - uid: 4F4281BC-775A-415A-AB11-7D0CF81F4999
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Conditional Access?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Conditional Access?\n\n{{CHOICE}}"
   answer: >-
     Conditional Access: Conditional Access applies access policies using risk and context signals.
 
@@ -1252,11 +1076,7 @@ cards:
   - single-choice
 - uid: 4C6576AD-CC72-4429-815A-4D1CF7B38D1E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ applies access policies using risk and context signals.
+  question: "Fill in the missing term to complete this statement:\n\n______ applies access policies using risk and context signals."
   answer: >-
     Conditional Access
 
@@ -1269,14 +1089,7 @@ cards:
   - fill-in-the-blank
 - uid: 499DF897-9186-42A9-842C-09FFABEE7A25
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Deny resource creation in disallowed locations.
-
-
-    {{CHOICE}}
+  question: "A team needs to deny resource creation in disallowed locations. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure Policy: Azure Policy evaluates resource configuration against organizational rules.
 
@@ -1303,7 +1116,7 @@ cards:
   - single-choice
 - uid: DEB0DDCC-F7B0-40E1-A8BB-8B06F5E28117
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Azure Policy. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -1340,14 +1153,7 @@ cards:
   - multiple-choice
 - uid: 03B06505-69F5-4885-A554-4562D4EA16E6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ evaluates resource configuration against organizational rules."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ evaluates resource configuration against organizational rules.\n\n{{CHOICE}}"
   answer: >-
     Azure Policy: Azure Policy evaluates resource configuration against organizational rules.
 
@@ -1373,15 +1179,7 @@ cards:
   - drop-down
 - uid: 2B834F6D-3A8B-4F11-8D70-AE9A33B3B8F4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Kubernetes Service: ______ connects Azure virtual networks through Microsoft's backbone. {{S1}}
-
-    - Azure Policy: ______ evaluates resource configuration against organizational rules. {{S2}}
-
-    - Metrics: ______ attach metadata to resources for organization and cost analysis. {{S3}}
+  question: "Assess each Azure Policy pairing: does the named concept or service match its description?\n\n- Azure Kubernetes Service: ______ connects Azure virtual networks through Microsoft's backbone. {{S1}}\n- Azure Policy: ______ evaluates resource configuration against organizational rules. {{S2}}\n- Metrics: ______ attach metadata to resources for organization and cost analysis. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1430,14 +1228,7 @@ cards:
   - yes-no
 - uid: 54989814-4AEC-4265-ACE9-00CD15986C7F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Apply a CanNotDelete lock to a critical resource.
-
-
-    **Proposed solution:** Use Tags.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Apply a CanNotDelete lock to a critical resource.\n\n**Proposed approach:** Use Tags.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Resource locks.
 
@@ -1460,11 +1251,7 @@ cards:
   - solution-evaluation
 - uid: 87EAF7E8-E1B9-4D96-890B-E771D51E5C38
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Resource locks?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Resource locks?\n\n{{CHOICE}}"
   answer: >-
     Resource locks: Resource locks help prevent accidental deletion or modification of Azure resources.
 
@@ -1491,11 +1278,7 @@ cards:
   - single-choice
 - uid: 9F38B224-B828-4314-8439-DB82014B12DD
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ help prevent accidental deletion or modification of Azure resources.
+  question: "Fill in the missing term to complete this statement:\n\n______ help prevent accidental deletion or modification of Azure resources."
   answer: >-
     Resource locks
 
@@ -1508,7 +1291,7 @@ cards:
   - fill-in-the-blank
 - uid: 4E0906BD-D3FD-4085-BD54-CA49B5EFA5A4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Resource locks is and when you would use it.
+  question: "In your own words, describe the purpose of Resource locks, then give an example of when it is appropriate."
   answer: >-
     Resource locks help prevent accidental deletion or modification of Azure resources.
 
@@ -1521,7 +1304,7 @@ cards:
   - open-question
 - uid: E090AD0F-F633-49B3-985A-74AFC3B66A14
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-104 review of Tags, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -1558,14 +1341,7 @@ cards:
   - multiple-choice
 - uid: 865717E8-7EDE-4935-AEB2-229D3C9F78E9
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ attach metadata to resources for organization and cost analysis."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ attach metadata to resources for organization and cost analysis.\n\n{{CHOICE}}"
   answer: >-
     Tags: Tags attach metadata to resources for organization and cost analysis.
 
@@ -1591,15 +1367,7 @@ cards:
   - drop-down
 - uid: A802A891-1ECB-42D2-BECA-8A8C588CCB99
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility. {{S1}}
-
-    - Tags: ______ provide private networking and segmentation for Azure workloads. {{S2}}
-
-    - Application Gateway: ______ provide private networking and segmentation for Azure workloads. {{S3}}
+  question: "Assess each Tags pairing: does the named concept or service match its description?\n\n- Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility. {{S1}}\n- Tags: ______ provide private networking and segmentation for Azure workloads. {{S2}}\n- Application Gateway: ______ provide private networking and segmentation for Azure workloads. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1648,15 +1416,7 @@ cards:
   - yes-no
 - uid: D3C2A759-883F-4F71-A71A-8A14468408F1
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - RBAC scope can be management group, subscription, resource group, or resource. {{M1}}
-
-    - VM ______ manage scalable groups of VMs with common configuration. {{M2}}
-
-    - ______ attach metadata to resources for organization and cost analysis. {{M3}}
+  question: "Connect each definition below with its corresponding Tags concept or service.\n\n- RBAC scope can be management group, subscription, resource group, or resource. {{M1}}\n- VM ______ manage scalable groups of VMs with common configuration. {{M2}}\n- ______ attach metadata to resources for organization and cost analysis. {{M3}}"
   answer: >-
     - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
 
@@ -1712,11 +1472,7 @@ cards:
   - matching
 - uid: 6F0BA605-FF19-42C4-A75D-03B3581BE243
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Cost Management?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Cost Management?\n\n{{CHOICE}}"
   answer: >-
     Cost Management: Azure Cost Management provides cost analysis and budget capabilities.
 
@@ -1743,11 +1499,7 @@ cards:
   - single-choice
 - uid: 2B4F51E2-4154-433E-A8A9-8077C17A8E6A
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ provides cost analysis and budget capabilities.
+  question: "Fill in the missing term to complete this statement:\n\n______ provides cost analysis and budget capabilities."
   answer: >-
     Cost Management
 
@@ -1760,7 +1512,7 @@ cards:
   - fill-in-the-blank
 - uid: FA045D38-913E-4699-88FB-B866AFC80D4A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Cost Management is and when you would use it.
+  question: "In your own words, describe the purpose of Cost Management, then give an example of when it is appropriate."
   answer: >-
     Azure Cost Management provides cost analysis and budget capabilities.
 
@@ -1773,14 +1525,7 @@ cards:
   - open-question
 - uid: 3BC9B5EB-72D4-4923-BBB9-5A9BBFD99DEA
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Configure a budget alert for a subscription.
-
-
-    {{CHOICE}}
+  question: "A team needs to configure a budget alert for a subscription. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Cost Management: Azure Cost Management provides cost analysis and budget capabilities.
 
@@ -1807,14 +1552,7 @@ cards:
   - single-choice
 - uid: 372BA8EA-321B-4BE0-8F71-D99FF4445F41
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ collects and analyzes telemetry from Azure resources and applications."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ collects and analyzes telemetry from Azure resources and applications.\n\n{{CHOICE}}"
   answer: >-
     Azure Monitor: Azure Monitor collects and analyzes telemetry from Azure resources and applications.
 
@@ -1840,15 +1578,7 @@ cards:
   - drop-down
 - uid: 9ED4060E-7C45-401D-9883-EEA12982DEC6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy. {{S1}}
-
-    - Azure Monitor: ______ collects and analyzes telemetry from Azure resources and applications. {{S2}}
-
-    - Azure Bastion: ______ hosts web apps and APIs as a managed platform. {{S3}}
+  question: "Assess each Azure Monitor pairing: does the named concept or service match its description?\n\n- Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy. {{S1}}\n- Azure Monitor: ______ collects and analyzes telemetry from Azure resources and applications. {{S2}}\n- Azure Bastion: ______ hosts web apps and APIs as a managed platform. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1897,15 +1627,7 @@ cards:
   - yes-no
 - uid: 0A4BB944-4DC7-47AB-8B7A-DE4FB911FAE4
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ protects supported workloads using backup policies and recovery points. {{M1}}
-
-    - VM ______ manage scalable groups of VMs with common configuration. {{M2}}
-
-    - ______ collects and analyzes telemetry from Azure resources and applications. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Monitor concept or service.\n\n- ______ protects supported workloads using backup policies and recovery points. {{M1}}\n- VM ______ manage scalable groups of VMs with common configuration. {{M2}}\n- ______ collects and analyzes telemetry from Azure resources and applications. {{M3}}"
   answer: >-
     - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
 
@@ -1961,14 +1683,7 @@ cards:
   - matching
 - uid: BC12CE88-0EC3-41F7-ABE0-FCACBF0FD487
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Track VM health and configure alert rules.
-
-
-    **Proposed solution:** Use Metrics.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Track VM health and configure alert rules.\n\n**Proposed approach:** Use Metrics.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure Monitor.
 
@@ -1991,11 +1706,7 @@ cards:
   - solution-evaluation
 - uid: AA77E324-4A30-4549-8517-430FCFFB7E15
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ queries collected log data in a workspace using KQL.
+  question: "Fill in the missing term to complete this statement:\n\n______ queries collected log data in a workspace using KQL."
   answer: >-
     Log Analytics
 
@@ -2008,7 +1719,7 @@ cards:
   - fill-in-the-blank
 - uid: FB7E698A-DD26-45BB-8015-CF528942AACE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Log Analytics is and when you would use it.
+  question: "In your own words, describe the purpose of Log Analytics, then give an example of when it is appropriate."
   answer: >-
     Log Analytics queries collected log data in a workspace using KQL.
 
@@ -2021,14 +1732,7 @@ cards:
   - open-question
 - uid: A4CF0F92-7A7E-4F9B-A2A5-2E23C2663F2D
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Search application failure patterns across collected logs.
-
-
-    {{CHOICE}}
+  question: "A team needs to search application failure patterns across collected logs. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Log Analytics: Log Analytics queries collected log data in a workspace using KQL.
 
@@ -2055,7 +1759,7 @@ cards:
   - single-choice
 - uid: DCCD2B44-CCA2-4904-93F3-0E2A1E07A6BB
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Log Analytics knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -2092,15 +1796,7 @@ cards:
   - multiple-choice
 - uid: CD5A1C33-1C62-407F-844D-7D439052CAC8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Network security groups: ______ runs containers without managing an orchestrator. {{S1}}
-
-    - Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility. {{S2}}
-
-    - Metrics: ______ runs containers without managing an orchestrator. {{S3}}
+  question: "Assess each Metrics pairing: does the named concept or service match its description?\n\n- Network security groups: ______ runs containers without managing an orchestrator. {{S1}}\n- Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility. {{S2}}\n- Metrics: ______ runs containers without managing an orchestrator. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2149,15 +1845,7 @@ cards:
   - yes-no
 - uid: B4336C29-D5CD-46A9-99B0-9857CF46106E
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - AKS provides managed Kubernetes control-plane functionality for container orchestration. {{M1}}
-
-    - ______ enables secure remote administration of virtual machines without their public IPs. {{M2}}
-
-    - Azure Monitor ______ store numeric time-series measurements for monitoring. {{M3}}
+  question: "Connect each definition below with its corresponding Metrics concept or service.\n\n- AKS provides managed Kubernetes control-plane functionality for container orchestration. {{M1}}\n- ______ enables secure remote administration of virtual machines without their public IPs. {{M2}}\n- Azure Monitor ______ store numeric time-series measurements for monitoring. {{M3}}"
   answer: >-
     - Azure Kubernetes Service: AKS provides managed Kubernetes control-plane functionality for container orchestration.
 
@@ -2213,14 +1901,7 @@ cards:
   - matching
 - uid: 9302611B-F191-4E15-B507-121469340834
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Alert when VM CPU remains high.
-
-
-    **Proposed solution:** Use Metrics.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Alert when VM CPU remains high.\n\n**Proposed approach:** Use Metrics.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
 
@@ -2243,11 +1924,7 @@ cards:
   - solution-evaluation
 - uid: 02E59C6A-5D40-4935-AFDD-6A7067B2515B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Metrics?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Metrics?\n\n{{CHOICE}}"
   answer: >-
     Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
 
@@ -2274,7 +1951,7 @@ cards:
   - single-choice
 - uid: 5D23F1BC-9790-4C7D-A8E9-F9E3B10DB144
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Alerts is and when you would use it.
+  question: "In your own words, describe the purpose of Alerts, then give an example of when it is appropriate."
   answer: >-
     Azure Monitor alerts notify or trigger actions when defined conditions are met.
 
@@ -2287,14 +1964,7 @@ cards:
   - open-question
 - uid: 989A7377-7C37-44C8-A7BA-3C5ACC4850ED
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Notify operators when error rates cross a threshold.
-
-
-    {{CHOICE}}
+  question: "A team needs to notify operators when error rates cross a threshold. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Alerts: Azure Monitor alerts notify or trigger actions when defined conditions are met.
 
@@ -2321,7 +1991,7 @@ cards:
   - single-choice
 - uid: 919C667F-ABD0-4ECD-B97D-589528982EC0
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Alerts concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -2358,14 +2028,7 @@ cards:
   - multiple-choice
 - uid: 27FE1DC4-66C8-4F7B-BC29-99D726780C4B
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Azure Monitor ______ notify or trigger actions when defined conditions are met."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nAzure Monitor ______ notify or trigger actions when defined conditions are met.\n\n{{CHOICE}}"
   answer: >-
     Alerts: Azure Monitor alerts notify or trigger actions when defined conditions are met.
 
@@ -2391,15 +2054,7 @@ cards:
   - drop-down
 - uid: FFF475E6-9C57-452D-A59E-656E00B3F461
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - NSGs filter inbound and outbound network traffic with rules. {{M1}}
-
-    - AKS provides managed Kubernetes control-plane functionality for container orchestration. {{M2}}
-
-    - ______ provide private networking and segmentation for Azure workloads. {{M3}}
+  question: "Connect each definition below with its corresponding Virtual Networks concept or service.\n\n- NSGs filter inbound and outbound network traffic with rules. {{M1}}\n- AKS provides managed Kubernetes control-plane functionality for container orchestration. {{M2}}\n- ______ provide private networking and segmentation for Azure workloads. {{M3}}"
   answer: >-
     - Network security groups: NSGs filter inbound and outbound network traffic with rules.
 
@@ -2455,14 +2110,7 @@ cards:
   - matching
 - uid: 51264461-1D69-4DFC-BEA8-A53521E23868
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Put application servers in a dedicated VNet.
-
-
-    **Proposed solution:** Use Virtual networks.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Put application servers in a dedicated VNet.\n\n**Proposed approach:** Use Virtual networks.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Virtual networks: Azure virtual networks provide private networking and segmentation for Azure workloads.
 
@@ -2485,11 +2133,7 @@ cards:
   - solution-evaluation
 - uid: 4888FFCB-BA96-49B3-8A97-321F8284ED16
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Virtual networks?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Virtual networks?\n\n{{CHOICE}}"
   answer: >-
     Virtual networks: Azure virtual networks provide private networking and segmentation for Azure workloads.
 
@@ -2516,11 +2160,7 @@ cards:
   - single-choice
 - uid: C3799910-28D5-4703-ADBC-4749DCF343BB
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ provide private networking and segmentation for Azure workloads.
+  question: "Fill in the missing term to complete this statement:\n\n______ provide private networking and segmentation for Azure workloads."
   answer: >-
     Virtual networks
 
@@ -2533,14 +2173,7 @@ cards:
   - fill-in-the-blank
 - uid: 1C953F9C-C6AA-4987-B9DF-E3E3AD6312D7
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Separate front-end and back-end workloads into subnets.
-
-
-    {{CHOICE}}
+  question: "A team needs to separate front-end and back-end workloads into subnets. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Subnets: Subnets partition a virtual network's address space.
 
@@ -2567,7 +2200,7 @@ cards:
   - single-choice
 - uid: CA5BD7F1-AFC3-401E-AD8F-F262D9F3B74B
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Subnets. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -2604,14 +2237,7 @@ cards:
   - multiple-choice
 - uid: 84E599F6-EE83-450E-8920-13ACF989761F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ partition a virtual network's address space."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ partition a virtual network's address space.\n\n{{CHOICE}}"
   answer: >-
     Subnets: Subnets partition a virtual network's address space.
 
@@ -2637,15 +2263,7 @@ cards:
   - drop-down
 - uid: 5EDAD752-DDC8-426D-92DB-F9CD9882D3F4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Site Recovery: ______ orchestrates replication and disaster recovery for supported workloads. {{S1}}
-
-    - Subnets: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S2}}
-
-    - Microsoft Entra groups: ______ simplify bulk access administration. {{S3}}
+  question: "Assess each Subnets pairing: does the named concept or service match its description?\n\n- Azure Site Recovery: ______ orchestrates replication and disaster recovery for supported workloads. {{S1}}\n- Subnets: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S2}}\n- Microsoft Entra groups: ______ simplify bulk access administration. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2694,14 +2312,7 @@ cards:
   - yes-no
 - uid: 1DABD873-519A-4E38-825D-4E3F46022602
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Allow inbound HTTPS only to the web tier.
-
-
-    **Proposed solution:** Use Network security groups.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Allow inbound HTTPS only to the web tier.\n\n**Proposed approach:** Use Network security groups.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Network security groups: NSGs filter inbound and outbound network traffic with rules.
 
@@ -2724,11 +2335,7 @@ cards:
   - solution-evaluation
 - uid: AB2300D7-F43B-407E-94AB-A677EC224085
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Network security groups?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Network security groups?\n\n{{CHOICE}}"
   answer: >-
     Network security groups: NSGs filter inbound and outbound network traffic with rules.
 
@@ -2755,11 +2362,7 @@ cards:
   - single-choice
 - uid: 32631704-70F6-4F21-83BB-F79C3887159E
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    NSGs filter inbound and outbound network traffic with rules.
+  question: "Identify the concept or service represented by this definition:\n\nNSGs filter inbound and outbound network traffic with rules."
   answer: >-
     Network security groups
 
@@ -2772,7 +2375,7 @@ cards:
   - fill-in-the-blank
 - uid: 7CDBFDE8-1994-4CA7-93B9-18EBE9407CAD
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Network security groups is and when you would use it.
+  question: "In your own words, describe the purpose of Network security groups, then give an example of when it is appropriate."
   answer: >-
     NSGs filter inbound and outbound network traffic with rules.
 
@@ -2785,7 +2388,7 @@ cards:
   - open-question
 - uid: A02617F4-1357-4749-B6CC-A03A10445F44
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-104 review of Application Security Groups, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -2822,14 +2425,7 @@ cards:
   - multiple-choice
 - uid: E2B8F920-7A72-43EA-9A33-035F3B4C9F3E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ simplify NSG rules by grouping VM network interfaces."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ simplify NSG rules by grouping VM network interfaces.\n\n{{CHOICE}}"
   answer: >-
     Application security groups: Application security groups simplify NSG rules by grouping VM network interfaces.
 
@@ -2855,15 +2451,7 @@ cards:
   - drop-down
 - uid: 1558D15A-41E2-4947-880D-4120206A49DE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Application security groups: Azure Monitor ______ notify or trigger actions when defined conditions are met. {{S1}}
-
-    - VM size selection: VM sizes determine CPU, memory, networking, and other capabilities. {{S2}}
-
-    - VNet peering: Azure Monitor ______ notify or trigger actions when defined conditions are met. {{S3}}
+  question: "Assess each Application Security Groups pairing: does the named concept or service match its description?\n\n- Application security groups: Azure Monitor ______ notify or trigger actions when defined conditions are met. {{S1}}\n- VM size selection: VM sizes determine CPU, memory, networking, and other capabilities. {{S2}}\n- VNet peering: Azure Monitor ______ notify or trigger actions when defined conditions are met. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2912,15 +2500,7 @@ cards:
   - yes-no
 - uid: 9C1EEBCA-D9AC-420E-973C-01995DCE57EC
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ choices determine how storage data is replicated across facilities or regions. {{M1}}
-
-    - ______ support staging and controlled swaps for web apps on eligible plans. {{M2}}
-
-    - ______ simplify NSG rules by grouping VM network interfaces. {{M3}}
+  question: "Connect each definition below with its corresponding Application Security Groups concept or service.\n\n- ______ choices determine how storage data is replicated across facilities or regions. {{M1}}\n- ______ support staging and controlled swaps for web apps on eligible plans. {{M2}}\n- ______ simplify NSG rules by grouping VM network interfaces. {{M3}}"
   answer: >-
     - Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
 
@@ -2976,11 +2556,7 @@ cards:
   - matching
 - uid: AEE6CCD5-7C33-4286-8728-BE687AA017F3
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes VNet peering?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines VNet peering?\n\n{{CHOICE}}"
   answer: >-
     VNet peering: VNet peering connects Azure virtual networks through Microsoft's backbone.
 
@@ -3007,11 +2583,7 @@ cards:
   - single-choice
 - uid: 9AA341AC-5CC3-4001-85E2-8277CF127F33
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ connects Azure virtual networks through Microsoft's backbone.
+  question: "Fill in the missing term to complete this statement:\n\n______ connects Azure virtual networks through Microsoft's backbone."
   answer: >-
     VNet peering
 
@@ -3024,7 +2596,7 @@ cards:
   - fill-in-the-blank
 - uid: 4F02092A-5B92-4939-ABC1-B5833D6FF91F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what VNet peering is and when you would use it.
+  question: "In your own words, describe the purpose of VNet peering, then give an example of when it is appropriate."
   answer: >-
     VNet peering connects Azure virtual networks through Microsoft's backbone.
 
@@ -3037,14 +2609,7 @@ cards:
   - open-question
 - uid: B0E36E68-E666-435C-88A2-0953A9F05A30
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Connect two application VNets without traversing the public internet.
-
-
-    {{CHOICE}}
+  question: "A team needs to connect two application VNets without traversing the public internet. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     VNet peering: VNet peering connects Azure virtual networks through Microsoft's backbone.
 
@@ -3071,14 +2636,7 @@ cards:
   - single-choice
 - uid: 2E7CA8F9-808E-492C-BEF2-A1F8146213C5
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ override default routing for selected traffic."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ override default routing for selected traffic.\n\n{{CHOICE}}"
   answer: >-
     User-defined routes: User-defined routes override default routing for selected traffic.
 
@@ -3104,15 +2662,7 @@ cards:
   - drop-down
 - uid: CC18E43A-96EA-40F7-AB04-210AC1E45CE7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Files: ______ provides managed cloud file shares using supported protocols. {{S1}}
-
-    - User-defined routes: A public IP address enables supported Azure resources to communicate over the internet. {{S2}}
-
-    - Private endpoints: ______ expose supported PaaS services through private IP addresses in a VNet. {{S3}}
+  question: "Assess each User Defined Routes pairing: does the named concept or service match its description?\n\n- Azure Files: ______ provides managed cloud file shares using supported protocols. {{S1}}\n- User-defined routes: A public IP address enables supported Azure resources to communicate over the internet. {{S2}}\n- Private endpoints: ______ expose supported PaaS services through private IP addresses in a VNet. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3161,15 +2711,7 @@ cards:
   - yes-no
 - uid: 7E0436A2-6F00-4CC5-AF34-A5A9206EF13C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ override default routing for selected traffic. {{M1}}
-
-    - ______ help prevent accidental deletion or modification of Azure resources. {{M2}}
-
-    - ______ connects Azure virtual networks through Microsoft's backbone. {{M3}}
+  question: "Connect each definition below with its corresponding User Defined Routes concept or service.\n\n- ______ override default routing for selected traffic. {{M1}}\n- ______ help prevent accidental deletion or modification of Azure resources. {{M2}}\n- ______ connects Azure virtual networks through Microsoft's backbone. {{M3}}"
   answer: >-
     - User-defined routes: User-defined routes override default routing for selected traffic.
 
@@ -3225,14 +2767,7 @@ cards:
   - matching
 - uid: CD64995B-EB36-47EF-8A11-0B0499B551D2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Send outbound subnet traffic through a network virtual appliance.
-
-
-    **Proposed solution:** Use User-defined routes.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Send outbound subnet traffic through a network virtual appliance.\n\n**Proposed approach:** Use User-defined routes.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. User-defined routes: User-defined routes override default routing for selected traffic.
 
@@ -3255,11 +2790,7 @@ cards:
   - solution-evaluation
 - uid: 93A9A2DB-5615-45BD-BA65-2F97E8D56BA3
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ hosts and resolves DNS zones and records.
+  question: "Fill in the missing term to complete this statement:\n\n______ hosts and resolves DNS zones and records."
   answer: >-
     Azure DNS
 
@@ -3272,7 +2803,7 @@ cards:
   - fill-in-the-blank
 - uid: E1C73BBB-E669-4FB6-9585-5846C3B1BC6F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure DNS is and when you would use it.
+  question: "In your own words, describe the purpose of Azure DNS, then give an example of when it is appropriate."
   answer: >-
     Azure DNS hosts and resolves DNS zones and records.
 
@@ -3285,14 +2816,7 @@ cards:
   - open-question
 - uid: 717A2239-E019-4AB0-BA90-97BF27FCDD24
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Maintain public DNS records for an application domain.
-
-
-    {{CHOICE}}
+  question: "A team needs to maintain public DNS records for an application domain. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure DNS: Azure DNS hosts and resolves DNS zones and records.
 
@@ -3319,7 +2843,7 @@ cards:
   - single-choice
 - uid: 9E8A6D23-569F-4BF3-A465-999DC53E22C9
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Azure DNS knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -3356,15 +2880,7 @@ cards:
   - multiple-choice
 - uid: C94D1455-47C9-45CB-BE54-E6F2513D7FD8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure subscriptions: ______ override default routing for selected traffic. {{S1}}
-
-    - Conditional Access: ______ applies access policies using risk and context signals. {{S2}}
-
-    - Private DNS zones: ______ resolve names inside associated virtual networks. {{S3}}
+  question: "Assess each Private DNS Zones pairing: does the named concept or service match its description?\n\n- Azure subscriptions: ______ override default routing for selected traffic. {{S1}}\n- Conditional Access: ______ applies access policies using risk and context signals. {{S2}}\n- Private DNS zones: ______ resolve names inside associated virtual networks. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3413,15 +2929,7 @@ cards:
   - yes-no
 - uid: 6E692EF7-0A07-4738-89B6-F92D5F880219
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ applies access policies using risk and context signals. {{M1}}
-
-    - ______ resolve names inside associated virtual networks. {{M2}}
-
-    - ______ provide billing and access boundaries for Azure resources. {{M3}}
+  question: "Connect each definition below with its corresponding Private DNS Zones concept or service.\n\n- ______ applies access policies using risk and context signals. {{M1}}\n- ______ resolve names inside associated virtual networks. {{M2}}\n- ______ provide billing and access boundaries for Azure resources. {{M3}}"
   answer: >-
     - Conditional Access: Conditional Access applies access policies using risk and context signals.
 
@@ -3477,14 +2985,7 @@ cards:
   - matching
 - uid: 3E107D96-22E7-4983-8DF3-B5FFD27545F6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Resolve a private service endpoint hostname inside a VNet.
-
-
-    **Proposed solution:** Use Private DNS zones.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Resolve a private service endpoint hostname inside a VNet.\n\n**Proposed approach:** Use Private DNS zones.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
 
@@ -3507,11 +3008,7 @@ cards:
   - solution-evaluation
 - uid: 5E7EE6A6-0069-496F-B6C9-FA139DB97EF9
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Private DNS zones?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Private DNS zones?\n\n{{CHOICE}}"
   answer: >-
     Private DNS zones: Private DNS zones resolve names inside associated virtual networks.
 
@@ -3538,7 +3035,7 @@ cards:
   - single-choice
 - uid: 0DFFA25E-EF91-4DA9-80A2-C0EB3D4512A0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what VPN Gateway is and when you would use it.
+  question: "In your own words, describe the purpose of VPN Gateway, then give an example of when it is appropriate."
   answer: >-
     VPN Gateway supports encrypted network connections between Azure and external networks.
 
@@ -3551,14 +3048,7 @@ cards:
   - open-question
 - uid: 6F892CDA-CAF8-404E-962B-D567FBE907F5
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Connect a branch office to an Azure VNet over IPsec.
-
-
-    {{CHOICE}}
+  question: "A team needs to connect a branch office to an Azure VNet over IPsec. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     VPN Gateway: VPN Gateway supports encrypted network connections between Azure and external networks.
 
@@ -3585,7 +3075,7 @@ cards:
   - single-choice
 - uid: FC837E4B-2B09-4ED8-913A-37724A93A8AF
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Vpn Gateway concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -3622,14 +3112,7 @@ cards:
   - multiple-choice
 - uid: 58B07C94-CBCC-46DD-8758-214220C25193
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ supports encrypted network connections between Azure and external networks."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ supports encrypted network connections between Azure and external networks.\n\n{{CHOICE}}"
   answer: >-
     VPN Gateway: VPN Gateway supports encrypted network connections between Azure and external networks.
 
@@ -3655,15 +3138,7 @@ cards:
   - drop-down
 - uid: 3F2B6ED9-A075-41DA-861D-0E53FBFD22AD
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ provides private connectivity between on-premises environments and Microsoft cloud services. {{M1}}
-
-    - NSGs filter inbound and outbound network traffic with rules. {{M2}}
-
-    - RBAC scope can be management group, subscription, resource group, or resource. {{M3}}
+  question: "Connect each definition below with its corresponding Expressroute concept or service.\n\n- ______ provides private connectivity between on-premises environments and Microsoft cloud services. {{M1}}\n- NSGs filter inbound and outbound network traffic with rules. {{M2}}\n- RBAC scope can be management group, subscription, resource group, or resource. {{M3}}"
   answer: >-
     - ExpressRoute: ExpressRoute provides private connectivity between on-premises environments and Microsoft cloud services.
 
@@ -3719,14 +3194,7 @@ cards:
   - matching
 - uid: 94C05DFE-BCB5-4067-8024-13CC605BA912
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use a private circuit for predictable enterprise connectivity.
-
-
-    **Proposed solution:** Use Azure Files.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Use a private circuit for predictable enterprise connectivity.\n\n**Proposed approach:** Use Azure Files.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: ExpressRoute.
 
@@ -3749,11 +3217,7 @@ cards:
   - solution-evaluation
 - uid: BD07CBB1-C6B4-4C49-AB96-F5F324793A82
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes ExpressRoute?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines ExpressRoute?\n\n{{CHOICE}}"
   answer: >-
     ExpressRoute: ExpressRoute provides private connectivity between on-premises environments and Microsoft cloud services.
 
@@ -3780,11 +3244,7 @@ cards:
   - single-choice
 - uid: F29263D4-98FF-49D8-B236-E0937BC0F662
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ provides private connectivity between on-premises environments and Microsoft cloud services.
+  question: "Fill in the missing term to complete this statement:\n\n______ provides private connectivity between on-premises environments and Microsoft cloud services."
   answer: >-
     ExpressRoute
 
@@ -3797,14 +3257,7 @@ cards:
   - fill-in-the-blank
 - uid: 46DDA108-3F10-4E99-8243-03722E8D02F7
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Connect to an Azure VM over RDP or SSH without public inbound ports.
-
-
-    {{CHOICE}}
+  question: "A team needs to connect to an Azure VM over RDP or SSH without public inbound ports. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
 
@@ -3831,7 +3284,7 @@ cards:
   - single-choice
 - uid: 3E48AAD4-5240-437B-8A61-03E6C6A837EA
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Azure Bastion. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -3868,14 +3321,7 @@ cards:
   - multiple-choice
 - uid: 3D912357-75CE-42E5-B9D6-94531F214B17
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ enables secure remote administration of virtual machines without their public IPs."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ enables secure remote administration of virtual machines without their public IPs.\n\n{{CHOICE}}"
   answer: >-
     Azure Bastion: Azure Bastion enables secure remote administration of virtual machines without their public IPs.
 
@@ -3901,15 +3347,7 @@ cards:
   - drop-down
 - uid: 76BD385C-FF46-45AD-82CC-4B3298728FA5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Availability zones: NSGs filter inbound and outbound network traffic with rules. {{S1}}
-
-    - Azure Bastion: ______ enables secure remote administration of virtual machines without their public IPs. {{S2}}
-
-    - Tags: ______ provides cost analysis and budget capabilities. {{S3}}
+  question: "Assess each Azure Bastion pairing: does the named concept or service match its description?\n\n- Availability zones: NSGs filter inbound and outbound network traffic with rules. {{S1}}\n- Azure Bastion: ______ enables secure remote administration of virtual machines without their public IPs. {{S2}}\n- Tags: ______ provides cost analysis and budget capabilities. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3958,14 +3396,7 @@ cards:
   - yes-no
 - uid: 9A04ED55-E525-490A-9B95-96108157BFCF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Balance internal traffic between application VMs.
-
-
-    **Proposed solution:** Use User-defined routes.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Balance internal traffic between application VMs.\n\n**Proposed approach:** Use User-defined routes.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure Load Balancer.
 
@@ -3988,11 +3419,7 @@ cards:
   - solution-evaluation
 - uid: B2C6AD90-489D-4B40-875C-DED78E252B9A
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Load Balancer?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure Load Balancer?\n\n{{CHOICE}}"
   answer: >-
     Azure Load Balancer: Azure Load Balancer distributes TCP and UDP traffic at layer 4.
 
@@ -4019,11 +3446,7 @@ cards:
   - single-choice
 - uid: 4B6F8A5B-0BA8-48C5-AAA0-1FA0E9BF8A1C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ distributes TCP and UDP traffic at layer 4.
+  question: "Fill in the missing term to complete this statement:\n\n______ distributes TCP and UDP traffic at layer 4."
   answer: >-
     Azure Load Balancer
 
@@ -4036,7 +3459,7 @@ cards:
   - fill-in-the-blank
 - uid: 1937DC95-D64F-45C1-B7FE-292E25A3730D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Load Balancer is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Load Balancer, then give an example of when it is appropriate."
   answer: >-
     Azure Load Balancer distributes TCP and UDP traffic at layer 4.
 
@@ -4049,7 +3472,7 @@ cards:
   - open-question
 - uid: C9EC7D84-9E81-4BFE-8A06-9999DFEFEBE4
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-104 review of Application Gateway, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -4086,14 +3509,7 @@ cards:
   - multiple-choice
 - uid: 52578D26-4C52-42A6-998E-CE3824B39E56
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ is a layer 7 web traffic load balancer with optional WAF functionality."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ is a layer 7 web traffic load balancer with optional WAF functionality.\n\n{{CHOICE}}"
   answer: >-
     Application Gateway: Application Gateway is a layer 7 web traffic load balancer with optional WAF functionality.
 
@@ -4119,15 +3535,7 @@ cards:
   - drop-down
 - uid: DB8CFE3D-CC82-41FD-9E12-37A6B92F8DAA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource. {{S1}}
-
-    - Application Gateway: A public IP address enables supported Azure resources to communicate over the internet. {{S2}}
-
-    - Conditional Access: ______ applies access policies using risk and context signals. {{S3}}
+  question: "Assess each Application Gateway pairing: does the named concept or service match its description?\n\n- Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource. {{S1}}\n- Application Gateway: A public IP address enables supported Azure resources to communicate over the internet. {{S2}}\n- Conditional Access: ______ applies access policies using risk and context signals. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4176,15 +3584,7 @@ cards:
   - yes-no
 - uid: A1051E1D-80AA-4387-B8C6-213F5C8277E0
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Microsoft Entra ID manages cloud users and their directory identities. {{M1}}
-
-    - SAS tokens grant scoped, time-limited access to storage resources. {{M2}}
-
-    - ______ is a layer 7 web traffic load balancer with optional WAF functionality. {{M3}}
+  question: "Connect each definition below with its corresponding Application Gateway concept or service.\n\n- Microsoft Entra ID manages cloud users and their directory identities. {{M1}}\n- SAS tokens grant scoped, time-limited access to storage resources. {{M2}}\n- ______ is a layer 7 web traffic load balancer with optional WAF functionality. {{M3}}"
   answer: >-
     - Microsoft Entra users: Microsoft Entra ID manages cloud users and their directory identities.
 
@@ -4240,11 +3640,7 @@ cards:
   - matching
 - uid: EB7270F1-7E7F-4B89-AA8C-2AD85B8B43E5
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Public IP addresses?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Public IP addresses?\n\n{{CHOICE}}"
   answer: >-
     Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.
 
@@ -4271,11 +3667,7 @@ cards:
   - single-choice
 - uid: 6375AD69-88F3-470D-966E-8374341913E5
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    A public IP address enables supported Azure resources to communicate over the internet.
+  question: "Identify the concept or service represented by this definition:\n\nA public IP address enables supported Azure resources to communicate over the internet."
   answer: >-
     Public IP addresses
 
@@ -4288,7 +3680,7 @@ cards:
   - fill-in-the-blank
 - uid: D91C1A8D-1942-4ACF-B72F-1A38538A254A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Public IP addresses is and when you would use it.
+  question: "In your own words, describe the purpose of Public IP addresses, then give an example of when it is appropriate."
   answer: >-
     A public IP address enables supported Azure resources to communicate over the internet.
 
@@ -4301,14 +3693,7 @@ cards:
   - open-question
 - uid: B1364251-6BBC-451B-ADB9-4D5AA60DDB7C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Give an internet-facing load balancer a public endpoint.
-
-
-    {{CHOICE}}
+  question: "A team needs to give an internet-facing load balancer a public endpoint. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Public IP addresses: A public IP address enables supported Azure resources to communicate over the internet.
 
@@ -4335,14 +3720,7 @@ cards:
   - single-choice
 - uid: B44D4402-2281-409B-B689-BB34979EBCEA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ expose supported PaaS services through private IP addresses in a VNet."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ expose supported PaaS services through private IP addresses in a VNet.\n\n{{CHOICE}}"
   answer: >-
     Private endpoints: Private endpoints expose supported PaaS services through private IP addresses in a VNet.
 
@@ -4368,15 +3746,7 @@ cards:
   - drop-down
 - uid: B6C54BBD-DE98-4C42-98C3-EAF11263BC4F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Application Gateway: ______ evaluates resource configuration against organizational rules. {{S1}}
-
-    - Subnets: ______ partition a virtual network's address space. {{S2}}
-
-    - Private endpoints: ______ expose supported PaaS services through private IP addresses in a VNet. {{S3}}
+  question: "Assess each Private Endpoints pairing: does the named concept or service match its description?\n\n- Application Gateway: ______ evaluates resource configuration against organizational rules. {{S1}}\n- Subnets: ______ partition a virtual network's address space. {{S2}}\n- Private endpoints: ______ expose supported PaaS services through private IP addresses in a VNet. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4425,15 +3795,7 @@ cards:
   - yes-no
 - uid: 3A93C71E-9A62-46C4-BC47-B65075EC88FE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{M1}}
-
-    - ______ expose supported PaaS services through private IP addresses in a VNet. {{M2}}
-
-    - RBAC scope can be management group, subscription, resource group, or resource. {{M3}}
+  question: "Connect each definition below with its corresponding Private Endpoints concept or service.\n\n- Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{M1}}\n- ______ expose supported PaaS services through private IP addresses in a VNet. {{M2}}\n- RBAC scope can be management group, subscription, resource group, or resource. {{M3}}"
   answer: >-
     - ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
 
@@ -4489,14 +3851,7 @@ cards:
   - matching
 - uid: C9014BE7-8B51-4181-B2FC-2180364D272F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Access an Azure Storage account privately from a subnet.
-
-
-    **Proposed solution:** Use Azure Files.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Access an Azure Storage account privately from a subnet.\n\n**Proposed approach:** Use Azure Files.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Private endpoints.
 
@@ -4519,11 +3874,7 @@ cards:
   - solution-evaluation
 - uid: 8CC245AD-2428-4A92-A47D-70017B21C0BA
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ provide namespaces and settings for Azure storage services.
+  question: "Fill in the missing term to complete this statement:\n\n______ provide namespaces and settings for Azure storage services."
   answer: >-
     Azure Storage accounts
 
@@ -4536,7 +3887,7 @@ cards:
   - fill-in-the-blank
 - uid: AAA2ADF2-2B62-4D10-B6FA-1104F5019565
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Storage accounts is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Storage accounts, then give an example of when it is appropriate."
   answer: >-
     Storage accounts provide namespaces and settings for Azure storage services.
 
@@ -4549,14 +3900,7 @@ cards:
   - open-question
 - uid: 78A7FF4F-8A5B-4D51-8A92-9E0EE084008B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Create a storage account for blobs and file shares.
-
-
-    {{CHOICE}}
+  question: "A team needs to create a storage account for blobs and file shares. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure Storage accounts: Storage accounts provide namespaces and settings for Azure storage services.
 
@@ -4583,7 +3927,7 @@ cards:
   - single-choice
 - uid: 0ABF96D2-C71E-4961-A927-E493D1BC6239
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Azure Storage Accounts knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -4620,15 +3964,7 @@ cards:
   - multiple-choice
 - uid: E5212D43-E1E4-4208-8962-E1A21341E18A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Network security groups: NSGs filter inbound and outbound network traffic with rules. {{S1}}
-
-    - Blob access tiers: ______ balance storage price against retrieval patterns and costs. {{S2}}
-
-    - Azure Kubernetes Service: A public IP address enables supported Azure resources to communicate over the internet. {{S3}}
+  question: "Assess each Blob Access Tiers pairing: does the named concept or service match its description?\n\n- Network security groups: NSGs filter inbound and outbound network traffic with rules. {{S1}}\n- Blob access tiers: ______ balance storage price against retrieval patterns and costs. {{S2}}\n- Azure Kubernetes Service: A public IP address enables supported Azure resources to communicate over the internet. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4677,15 +4013,7 @@ cards:
   - yes-no
 - uid: 7183461B-5C22-43BB-A277-77BF771B961B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Azure Monitor ______ store numeric time-series measurements for monitoring. {{M1}}
-
-    - ______ enables secure remote administration of virtual machines without their public IPs. {{M2}}
-
-    - ______ balance storage price against retrieval patterns and costs. {{M3}}
+  question: "Connect each definition below with its corresponding Blob Access Tiers concept or service.\n\n- Azure Monitor ______ store numeric time-series measurements for monitoring. {{M1}}\n- ______ enables secure remote administration of virtual machines without their public IPs. {{M2}}\n- ______ balance storage price against retrieval patterns and costs. {{M3}}"
   answer: >-
     - Metrics: Azure Monitor metrics store numeric time-series measurements for monitoring.
 
@@ -4741,14 +4069,7 @@ cards:
   - matching
 - uid: 91E3D2EE-50DB-4FAE-A7EF-C3DD93D9AC74
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Use cool or archive tier for infrequently accessed data when appropriate.
-
-
-    **Proposed solution:** Use Blob access tiers.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Use cool or archive tier for infrequently accessed data when appropriate.\n\n**Proposed approach:** Use Blob access tiers.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
 
@@ -4771,11 +4092,7 @@ cards:
   - solution-evaluation
 - uid: BCF4703C-E61C-4ED5-8440-5C9EF414679B
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Blob access tiers?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Blob access tiers?\n\n{{CHOICE}}"
   answer: >-
     Blob access tiers: Blob access tiers balance storage price against retrieval patterns and costs.
 
@@ -4802,7 +4119,7 @@ cards:
   - single-choice
 - uid: 1B8BE3D4-97D5-453D-9EA8-BA1CC3B7DFE5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Blob lifecycle management is and when you would use it.
+  question: "In your own words, describe the purpose of Blob lifecycle management, then give an example of when it is appropriate."
   answer: >-
     Lifecycle rules automatically transition or delete blobs based on policy.
 
@@ -4815,14 +4132,7 @@ cards:
   - open-question
 - uid: ED6DB9D6-6FD9-4A89-A9E9-779276E26765
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Move old logs to cooler storage after a defined age.
-
-
-    {{CHOICE}}
+  question: "A team needs to move old logs to cooler storage after a defined age. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
 
@@ -4849,7 +4159,7 @@ cards:
   - single-choice
 - uid: 365FB1CD-7C70-47B4-9EB3-600762E718B5
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Blob Lifecycle Management concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -4886,14 +4196,7 @@ cards:
   - multiple-choice
 - uid: 806C9035-0673-4CCE-8579-B4A3D3E4763D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Lifecycle rules automatically transition or delete blobs based on policy."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nLifecycle rules automatically transition or delete blobs based on policy.\n\n{{CHOICE}}"
   answer: >-
     Blob lifecycle management: Lifecycle rules automatically transition or delete blobs based on policy.
 
@@ -4919,15 +4222,7 @@ cards:
   - drop-down
 - uid: B643A510-E0C2-477B-B545-60EF5707A8DD
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ protects supported workloads using backup policies and recovery points. {{M1}}
-
-    - NSGs filter inbound and outbound network traffic with rules. {{M2}}
-
-    - ______ choices determine how storage data is replicated across facilities or regions. {{M3}}
+  question: "Connect each definition below with its corresponding Storage Redundancy concept or service.\n\n- ______ protects supported workloads using backup policies and recovery points. {{M1}}\n- NSGs filter inbound and outbound network traffic with rules. {{M2}}\n- ______ choices determine how storage data is replicated across facilities or regions. {{M3}}"
   answer: >-
     - Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
 
@@ -4983,14 +4278,7 @@ cards:
   - matching
 - uid: 193A1F41-205E-4352-9DBF-56A4929A7061
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Choose zone or geo redundancy according to recovery objectives.
-
-
-    **Proposed solution:** Use Storage redundancy.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Choose zone or geo redundancy according to recovery objectives.\n\n**Proposed approach:** Use Storage redundancy.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
 
@@ -5013,11 +4301,7 @@ cards:
   - solution-evaluation
 - uid: 2D2E898D-A672-4DF9-9878-0CD7AA8A36B3
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Storage redundancy?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Storage redundancy?\n\n{{CHOICE}}"
   answer: >-
     Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
 
@@ -5044,11 +4328,7 @@ cards:
   - single-choice
 - uid: 6961F09E-95EA-4AF6-A686-B6E851FA367C
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ choices determine how storage data is replicated across facilities or regions.
+  question: "Fill in the missing term to complete this statement:\n\n______ choices determine how storage data is replicated across facilities or regions."
   answer: >-
     Storage redundancy
 
@@ -5061,14 +4341,7 @@ cards:
   - fill-in-the-blank
 - uid: 7F4C0D4F-2473-495B-9795-229C1E59905C
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Allow temporary read access to a specific blob.
-
-
-    {{CHOICE}}
+  question: "A team needs to allow temporary read access to a specific blob. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
 
@@ -5095,7 +4368,7 @@ cards:
   - single-choice
 - uid: A4C0B75D-3911-439E-B6A1-19D173A529FB
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Shared Access Signatures. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -5132,14 +4405,7 @@ cards:
   - multiple-choice
 - uid: D1D079FF-7CA1-4BB8-B0E3-7D68F581AF58
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "SAS tokens grant scoped, time-limited access to storage resources."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nSAS tokens grant scoped, time-limited access to storage resources.\n\n{{CHOICE}}"
   answer: >-
     Shared access signatures: SAS tokens grant scoped, time-limited access to storage resources.
 
@@ -5165,15 +4431,7 @@ cards:
   - drop-down
 - uid: A3115C06-C6E2-4A90-943B-1D5DADD0CB7D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Container Instances: ______ runs containers without managing an orchestrator. {{S1}}
-
-    - Application Gateway: ______ is a layer 7 web traffic load balancer with optional WAF functionality. {{S2}}
-
-    - Shared access signatures: Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{S3}}
+  question: "Assess each Shared Access Signatures pairing: does the named concept or service match its description?\n\n- Azure Container Instances: ______ runs containers without managing an orchestrator. {{S1}}\n- Application Gateway: ______ is a layer 7 web traffic load balancer with optional WAF functionality. {{S2}}\n- Shared access signatures: Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5222,14 +4480,7 @@ cards:
   - yes-no
 - uid: AF79687A-E02A-4663-8B49-D3D19EC740DF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Limit storage account traffic to approved networks.
-
-
-    **Proposed solution:** Use Application security groups.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Limit storage account traffic to approved networks.\n\n**Proposed approach:** Use Application security groups.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Storage firewalls.
 
@@ -5252,11 +4503,7 @@ cards:
   - solution-evaluation
 - uid: 3472ABC4-CEA4-4480-B9C4-AF75BE09DC42
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Storage firewalls?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Storage firewalls?\n\n{{CHOICE}}"
   answer: >-
     Storage firewalls: Storage network rules restrict access from public networks and allowed sources.
 
@@ -5283,11 +4530,7 @@ cards:
   - single-choice
 - uid: 60014C51-DCA6-45CB-AA8D-11DE2088AABF
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Storage network rules restrict access from public networks and allowed sources.
+  question: "Identify the concept or service represented by this definition:\n\nStorage network rules restrict access from public networks and allowed sources."
   answer: >-
     Storage firewalls
 
@@ -5300,7 +4543,7 @@ cards:
   - fill-in-the-blank
 - uid: 25A89063-45C1-432C-933E-AD8F23DA9A46
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Storage firewalls is and when you would use it.
+  question: "In your own words, describe the purpose of Storage firewalls, then give an example of when it is appropriate."
   answer: >-
     Storage network rules restrict access from public networks and allowed sources.
 
@@ -5313,7 +4556,7 @@ cards:
   - open-question
 - uid: D6190106-3FF3-4DEE-8284-C1229AFFDC4F
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-104 review of Azure Files, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -5350,14 +4593,7 @@ cards:
   - multiple-choice
 - uid: 7592949D-8642-4316-B26C-4C88B45A012F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ provides managed cloud file shares using supported protocols."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ provides managed cloud file shares using supported protocols.\n\n{{CHOICE}}"
   answer: >-
     Azure Files: Azure Files provides managed cloud file shares using supported protocols.
 
@@ -5383,15 +4619,7 @@ cards:
   - drop-down
 - uid: FEAEE677-1D3F-45F3-8D0F-19DA44B5DDAE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Log Analytics: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S1}}
-
-    - Blob access tiers: ______ choices determine how storage data is replicated across facilities or regions. {{S2}}
-
-    - Azure Files: ______ provides managed cloud file shares using supported protocols. {{S3}}
+  question: "Assess each Azure Files pairing: does the named concept or service match its description?\n\n- Log Analytics: Azure Monitor ______ store numeric time-series measurements for monitoring. {{S1}}\n- Blob access tiers: ______ choices determine how storage data is replicated across facilities or regions. {{S2}}\n- Azure Files: ______ provides managed cloud file shares using supported protocols. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5440,15 +4668,7 @@ cards:
   - yes-no
 - uid: 168CD03C-FA75-479C-A8C8-394F0EF4246B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ provides managed cloud file shares using supported protocols. {{M1}}
-
-    - ______ simplify bulk access administration. {{M2}}
-
-    - SAS tokens grant scoped, time-limited access to storage resources. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Files concept or service.\n\n- ______ provides managed cloud file shares using supported protocols. {{M1}}\n- ______ simplify bulk access administration. {{M2}}\n- SAS tokens grant scoped, time-limited access to storage resources. {{M3}}"
   answer: >-
     - Azure Files: Azure Files provides managed cloud file shares using supported protocols.
 
@@ -5504,11 +4724,7 @@ cards:
   - matching
 - uid: D6AE1F1E-3508-487C-BC58-59E328136F40
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure virtual machines?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure virtual machines?\n\n{{CHOICE}}"
   answer: >-
     Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility.
 
@@ -5535,11 +4751,7 @@ cards:
   - single-choice
 - uid: 2786C9E8-228E-4C1E-8F10-4D6F9319A4C4
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    Azure VMs provide infrastructure compute with guest OS management responsibility.
+  question: "Identify the concept or service represented by this definition:\n\nAzure VMs provide infrastructure compute with guest OS management responsibility."
   answer: >-
     Azure virtual machines
 
@@ -5552,7 +4764,7 @@ cards:
   - fill-in-the-blank
 - uid: 70820294-25FE-4450-9F2C-970E18C1B0EC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure virtual machines is and when you would use it.
+  question: "In your own words, describe the purpose of Azure virtual machines, then give an example of when it is appropriate."
   answer: >-
     Azure VMs provide infrastructure compute with guest OS management responsibility.
 
@@ -5565,14 +4777,7 @@ cards:
   - open-question
 - uid: DD5321B5-372C-4FC5-BFD2-4737A86A2589
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Deploy a Linux VM requiring custom OS packages.
-
-
-    {{CHOICE}}
+  question: "A team needs to deploy a Linux VM requiring custom OS packages. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure virtual machines: Azure VMs provide infrastructure compute with guest OS management responsibility.
 
@@ -5599,14 +4804,7 @@ cards:
   - single-choice
 - uid: 300DA5D4-3791-40FE-B763-1D50BEA037FD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "VM sizes determine CPU, memory, networking, and other capabilities."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nVM sizes determine CPU, memory, networking, and other capabilities.\n\n{{CHOICE}}"
   answer: >-
     VM size selection: VM sizes determine CPU, memory, networking, and other capabilities.
 
@@ -5632,15 +4830,7 @@ cards:
   - drop-down
 - uid: D88AB434-87A9-4652-8B9C-2D73605EDE87
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure App Service: ______ hosts web apps and APIs as a managed platform. {{S1}}
-
-    - Private DNS zones: ______ resolve names inside associated virtual networks. {{S2}}
-
-    - VM size selection: ______ evaluates resource configuration against organizational rules. {{S3}}
+  question: "Assess each VM Size Selection pairing: does the named concept or service match its description?\n\n- Azure App Service: ______ hosts web apps and APIs as a managed platform. {{S1}}\n- Private DNS zones: ______ resolve names inside associated virtual networks. {{S2}}\n- VM size selection: ______ evaluates resource configuration against organizational rules. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5689,15 +4879,7 @@ cards:
   - yes-no
 - uid: 7C71999F-BB35-4F00-9D51-414F0CB768E3
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - RBAC scope can be management group, subscription, resource group, or resource. {{M1}}
-
-    - ______ evaluates resource configuration against organizational rules. {{M2}}
-
-    - VM sizes determine CPU, memory, networking, and other capabilities. {{M3}}
+  question: "Connect each definition below with its corresponding VM Size Selection concept or service.\n\n- RBAC scope can be management group, subscription, resource group, or resource. {{M1}}\n- ______ evaluates resource configuration against organizational rules. {{M2}}\n- VM sizes determine CPU, memory, networking, and other capabilities. {{M3}}"
   answer: >-
     - Role assignment scope: RBAC scope can be management group, subscription, resource group, or resource.
 
@@ -5753,14 +4935,7 @@ cards:
   - matching
 - uid: B116966E-ABC7-4C4C-B38F-F2CEB2B0A580
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Choose a memory-optimized VM for a memory-heavy database.
-
-
-    **Proposed solution:** Use Azure Backup.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Choose a memory-optimized VM for a memory-heavy database.\n\n**Proposed approach:** Use Azure Backup.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: VM size selection.
 
@@ -5783,11 +4958,7 @@ cards:
   - solution-evaluation
 - uid: 44671921-7BCB-4FC9-9535-4FC7E5972235
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ are separate datacenter groups in an Azure region designed for isolation.
+  question: "Fill in the missing term to complete this statement:\n\n______ are separate datacenter groups in an Azure region designed for isolation."
   answer: >-
     Availability zones
 
@@ -5800,7 +4971,7 @@ cards:
   - fill-in-the-blank
 - uid: B3A323D5-4E6E-4207-8F90-9B2AA28A3DE5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Availability zones is and when you would use it.
+  question: "In your own words, describe the purpose of Availability zones, then give an example of when it is appropriate."
   answer: >-
     Availability zones are separate datacenter groups in an Azure region designed for isolation.
 
@@ -5813,14 +4984,7 @@ cards:
   - open-question
 - uid: D94B2788-0071-4426-BB92-979FEF3BCE3B
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Deploy redundant VMs across zones to reduce datacenter outage risk.
-
-
-    {{CHOICE}}
+  question: "A team needs to deploy redundant VMs across zones to reduce datacenter outage risk. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Availability zones: Availability zones are separate datacenter groups in an Azure region designed for isolation.
 
@@ -5847,7 +5011,7 @@ cards:
   - single-choice
 - uid: 7F7BB1EF-EFE4-4F67-994B-ABBA5022239E
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "In this Availability Zones knowledge check, identify the two statements supported by the information presented."
   answer: >-
     Correct statements:
 
@@ -5884,15 +5048,7 @@ cards:
   - multiple-choice
 - uid: 93A08E93-248A-402B-8E95-4FB249C245F9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - App Service deployment slots: A public IP address enables supported Azure resources to communicate over the internet. {{S1}}
-
-    - Virtual machine scale sets: VM ______ manage scalable groups of VMs with common configuration. {{S2}}
-
-    - Alerts: ______ attach metadata to resources for organization and cost analysis. {{S3}}
+  question: "Assess each Virtual Machine Scale Sets pairing: does the named concept or service match its description?\n\n- App Service deployment slots: A public IP address enables supported Azure resources to communicate over the internet. {{S1}}\n- Virtual machine scale sets: VM ______ manage scalable groups of VMs with common configuration. {{S2}}\n- Alerts: ______ attach metadata to resources for organization and cost analysis. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5941,15 +5097,7 @@ cards:
   - yes-no
 - uid: 9890872E-0D3A-4E3A-A159-D679E5ADA398
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ attach metadata to resources for organization and cost analysis. {{M1}}
-
-    - VM ______ manage scalable groups of VMs with common configuration. {{M2}}
-
-    - A public IP address enables supported Azure resources to communicate over the internet. {{M3}}
+  question: "Connect each definition below with its corresponding Virtual Machine Scale Sets concept or service.\n\n- ______ attach metadata to resources for organization and cost analysis. {{M1}}\n- VM ______ manage scalable groups of VMs with common configuration. {{M2}}\n- A public IP address enables supported Azure resources to communicate over the internet. {{M3}}"
   answer: >-
     - Tags: Tags attach metadata to resources for organization and cost analysis.
 
@@ -6005,14 +5153,7 @@ cards:
   - matching
 - uid: 5D613110-09DB-4F1E-AFFC-398356A0E103
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Automatically scale stateless worker instances with load.
-
-
-    **Proposed solution:** Use Virtual networks.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Automatically scale stateless worker instances with load.\n\n**Proposed approach:** Use Virtual networks.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Virtual machine scale sets.
 
@@ -6035,11 +5176,7 @@ cards:
   - solution-evaluation
 - uid: F41C3D15-606E-4AC8-A3B7-5F951F1EFC61
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Virtual machine scale sets?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Virtual machine scale sets?\n\n{{CHOICE}}"
   answer: >-
     Virtual machine scale sets: VM scale sets manage scalable groups of VMs with common configuration.
 
@@ -6066,7 +5203,7 @@ cards:
   - single-choice
 - uid: 7255A65A-2984-4CEC-892E-2E2044A8D9F8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure App Service is and when you would use it.
+  question: "In your own words, describe the purpose of Azure App Service, then give an example of when it is appropriate."
   answer: >-
     Azure App Service hosts web apps and APIs as a managed platform.
 
@@ -6079,14 +5216,7 @@ cards:
   - open-question
 - uid: FC73B8A0-96C9-47E0-BFE3-D2C4B6DF95FB
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Deploy a web application without managing server patching.
-
-
-    {{CHOICE}}
+  question: "A team needs to deploy a web application without managing server patching. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure App Service: Azure App Service hosts web apps and APIs as a managed platform.
 
@@ -6113,7 +5243,7 @@ cards:
   - single-choice
 - uid: 73BD628B-E9D5-412A-BBBC-09F37BFB0EE8
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "Which two statements correctly describe the Azure App Service concepts or services shown below?"
   answer: >-
     Correct statements:
 
@@ -6150,14 +5280,7 @@ cards:
   - multiple-choice
 - uid: CD0025A4-721C-4689-A149-48BA460E7733
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ hosts web apps and APIs as a managed platform."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ hosts web apps and APIs as a managed platform.\n\n{{CHOICE}}"
   answer: >-
     Azure App Service: Azure App Service hosts web apps and APIs as a managed platform.
 
@@ -6183,15 +5306,7 @@ cards:
   - drop-down
 - uid: 1F98D82A-811F-4561-9682-922C397CCF69
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - ______ choices determine how storage data is replicated across facilities or regions. {{M1}}
-
-    - SAS tokens grant scoped, time-limited access to storage resources. {{M2}}
-
-    - ______ support staging and controlled swaps for web apps on eligible plans. {{M3}}
+  question: "Connect each definition below with its corresponding App Service Deployment Slots concept or service.\n\n- ______ choices determine how storage data is replicated across facilities or regions. {{M1}}\n- SAS tokens grant scoped, time-limited access to storage resources. {{M2}}\n- ______ support staging and controlled swaps for web apps on eligible plans. {{M3}}"
   answer: >-
     - Storage redundancy: Redundancy choices determine how storage data is replicated across facilities or regions.
 
@@ -6247,14 +5362,7 @@ cards:
   - matching
 - uid: 3CD457E3-1F6D-4DFA-8B0B-918D1C117C79
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Validate a new release in staging before swapping into production.
-
-
-    **Proposed solution:** Use App Service deployment slots.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Validate a new release in staging before swapping into production.\n\n**Proposed approach:** Use App Service deployment slots.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     Yes. App Service deployment slots: Deployment slots support staging and controlled swaps for web apps on eligible plans.
 
@@ -6277,11 +5385,7 @@ cards:
   - solution-evaluation
 - uid: AF9DB70C-ADE8-4384-B7E8-BA4309AAD9EC
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes App Service deployment slots?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines App Service deployment slots?\n\n{{CHOICE}}"
   answer: >-
     App Service deployment slots: Deployment slots support staging and controlled swaps for web apps on eligible plans.
 
@@ -6308,11 +5412,7 @@ cards:
   - single-choice
 - uid: AA74F932-C652-4431-8010-FA32E9CEDAAC
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ support staging and controlled swaps for web apps on eligible plans.
+  question: "Fill in the missing term to complete this statement:\n\n______ support staging and controlled swaps for web apps on eligible plans."
   answer: >-
     App Service deployment slots
 
@@ -6325,14 +5425,7 @@ cards:
   - fill-in-the-blank
 - uid: 75F05D5B-593D-4C4A-921B-AAB3B54603A8
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Run a short-lived containerized batch task.
-
-
-    {{CHOICE}}
+  question: "A team needs to run a short-lived containerized batch task. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
 
@@ -6359,7 +5452,7 @@ cards:
   - single-choice
 - uid: A6035B72-C080-4074-847B-2DA8E48B71D6
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "The claims below relate to Azure Container Instances. Select the two statements that are accurate."
   answer: >-
     Correct statements:
 
@@ -6396,14 +5489,7 @@ cards:
   - multiple-choice
 - uid: 5A8AFFA4-1AB8-477D-80A2-7F52D2267829
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ runs containers without managing an orchestrator."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ runs containers without managing an orchestrator.\n\n{{CHOICE}}"
   answer: >-
     Azure Container Instances: Azure Container Instances runs containers without managing an orchestrator.
 
@@ -6429,15 +5515,7 @@ cards:
   - drop-down
 - uid: BECC76B9-EAD0-4C1F-B355-3BD24FFED04E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Container Instances: ______ are separate datacenter groups in an Azure region designed for isolation. {{S1}}
-
-    - VPN Gateway: ______ supports encrypted network connections between Azure and external networks. {{S2}}
-
-    - Tags: ______ attach metadata to resources for organization and cost analysis. {{S3}}
+  question: "Assess each Azure Container Instances pairing: does the named concept or service match its description?\n\n- Azure Container Instances: ______ are separate datacenter groups in an Azure region designed for isolation. {{S1}}\n- VPN Gateway: ______ supports encrypted network connections between Azure and external networks. {{S2}}\n- Tags: ______ attach metadata to resources for organization and cost analysis. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6486,14 +5564,7 @@ cards:
   - yes-no
 - uid: E8EF03ED-542D-4382-8946-DCB3E2CB9A3D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Run a multi-service container platform requiring Kubernetes scheduling.
-
-
-    **Proposed solution:** Use Managed identities.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Run a multi-service container platform requiring Kubernetes scheduling.\n\n**Proposed approach:** Use Managed identities.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Azure Kubernetes Service.
 
@@ -6516,11 +5587,7 @@ cards:
   - solution-evaluation
 - uid: 89D193EC-A21C-44E7-9C18-AB14C7DBC7F5
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Kubernetes Service?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure Kubernetes Service?\n\n{{CHOICE}}"
   answer: >-
     Azure Kubernetes Service: AKS provides managed Kubernetes control-plane functionality for container orchestration.
 
@@ -6547,11 +5614,7 @@ cards:
   - single-choice
 - uid: AE34FABD-3082-4485-9B82-4D16201EE6B7
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Name the concept or service described below.
-
-
-    AKS provides managed Kubernetes control-plane functionality for container orchestration.
+  question: "Identify the concept or service represented by this definition:\n\nAKS provides managed Kubernetes control-plane functionality for container orchestration."
   answer: >-
     Azure Kubernetes Service
 
@@ -6564,7 +5627,7 @@ cards:
   - fill-in-the-blank
 - uid: 0E935C3B-26BE-4787-917B-74A6FF65F4CE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Kubernetes Service is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Kubernetes Service, then give an example of when it is appropriate."
   answer: >-
     AKS provides managed Kubernetes control-plane functionality for container orchestration.
 
@@ -6577,7 +5640,7 @@ cards:
   - open-question
 - uid: 0220E9C5-3728-4180-893C-BC18D763BEF8
   instructions: Choose 2 answers.
-  question: Which statements correctly match a concept or service to its description?
+  question: "For this AZ-104 review of Azure Backup, which two statements accurately describe the concepts or services presented?"
   answer: >-
     Correct statements:
 
@@ -6614,14 +5677,7 @@ cards:
   - multiple-choice
 - uid: 20FF8DFD-920B-49A9-92C3-FD07FA2F835D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "______ protects supported workloads using backup policies and recovery points."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\n______ protects supported workloads using backup policies and recovery points.\n\n{{CHOICE}}"
   answer: >-
     Azure Backup: Azure Backup protects supported workloads using backup policies and recovery points.
 
@@ -6647,15 +5703,7 @@ cards:
   - drop-down
 - uid: 7ABA64DB-D7DC-40C1-908B-5840EA6320AA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - Azure Backup: ______ protects supported workloads using backup policies and recovery points. {{S1}}
-
-    - VM size selection: ______ enables secure remote administration of virtual machines without their public IPs. {{S2}}
-
-    - Azure Load Balancer: ______ distributes TCP and UDP traffic at layer 4. {{S3}}
+  question: "Assess each Azure Backup pairing: does the named concept or service match its description?\n\n- Azure Backup: ______ protects supported workloads using backup policies and recovery points. {{S1}}\n- VM size selection: ______ enables secure remote administration of virtual machines without their public IPs. {{S2}}\n- Azure Load Balancer: ______ distributes TCP and UDP traffic at layer 4. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6704,15 +5752,7 @@ cards:
   - yes-no
 - uid: 20AAD128-B8F0-4F20-B9BD-E55D5A0F5D67
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - NSGs filter inbound and outbound network traffic with rules. {{M1}}
-
-    - ______ protects supported workloads using backup policies and recovery points. {{M2}}
-
-    - VM ______ manage scalable groups of VMs with common configuration. {{M3}}
+  question: "Connect each definition below with its corresponding Azure Backup concept or service.\n\n- NSGs filter inbound and outbound network traffic with rules. {{M1}}\n- ______ protects supported workloads using backup policies and recovery points. {{M2}}\n- VM ______ manage scalable groups of VMs with common configuration. {{M3}}"
   answer: >-
     - Network security groups: NSGs filter inbound and outbound network traffic with rules.
 
@@ -6768,11 +5808,7 @@ cards:
   - matching
 - uid: F06742C9-BAAA-4336-8BB0-3648B4D64A73
   instructions: Choose the best answer.
-  question: >-
-    Which statement best describes Azure Site Recovery?
-
-
-    {{CHOICE}}
+  question: "Which option most accurately defines Azure Site Recovery?\n\n{{CHOICE}}"
   answer: >-
     Azure Site Recovery: Azure Site Recovery orchestrates replication and disaster recovery for supported workloads.
 
@@ -6799,11 +5835,7 @@ cards:
   - single-choice
 - uid: A7D12D94-3C76-46A9-B716-1F94591A63B4
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: >-
-    Complete the sentence.
-
-
-    ______ orchestrates replication and disaster recovery for supported workloads.
+  question: "Fill in the missing term to complete this statement:\n\n______ orchestrates replication and disaster recovery for supported workloads."
   answer: >-
     Azure Site Recovery
 
@@ -6816,7 +5848,7 @@ cards:
   - fill-in-the-blank
 - uid: 07AEC37B-D79B-4248-B251-7ADE14BBFEF5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Explain what Azure Site Recovery is and when you would use it.
+  question: "In your own words, describe the purpose of Azure Site Recovery, then give an example of when it is appropriate."
   answer: >-
     Azure Site Recovery orchestrates replication and disaster recovery for supported workloads.
 
@@ -6829,14 +5861,7 @@ cards:
   - open-question
 - uid: 6B4AE382-87FA-455E-ADFC-427623F91D8A
   instructions: Choose the best answer.
-  question: >-
-    Which concept or service best fits this scenario?
-
-
-    Fail over replicated VMs to a recovery location after an outage.
-
-
-    {{CHOICE}}
+  question: "A team needs to fail over replicated VMs to a recovery location after an outage. Which concept or service is most relevant?\n\n{{CHOICE}}"
   answer: >-
     Azure Site Recovery: Azure Site Recovery orchestrates replication and disaster recovery for supported workloads.
 
@@ -6863,14 +5888,7 @@ cards:
   - single-choice
 - uid: D3B92FA2-1F02-4D58-B15E-F6F4BD09DF2E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which concept or service matches this description?
-
-
-    "Azure Resource Manager templates ______ declaratively describe Azure infrastructure."
-
-
-    {{CHOICE}}
+  question: "Choose the term that completes this description:\n\nAzure Resource Manager templates ______ declaratively describe Azure infrastructure.\n\n{{CHOICE}}"
   answer: >-
     ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
 
@@ -6896,15 +5914,7 @@ cards:
   - drop-down
 - uid: CFAEB423-C092-473F-8D13-A64CEB1181F4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a concept or service with a description. Is the pairing correct?
-
-
-    - ExpressRoute: ______ queries collected log data in a workspace using KQL. {{S1}}
-
-    - ARM and Bicep: Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{S2}}
-
-    - Virtual machine scale sets: ______ support staging and controlled swaps for web apps on eligible plans. {{S3}}
+  question: "Assess each ARM And Bicep pairing: does the named concept or service match its description?\n\n- ExpressRoute: ______ queries collected log data in a workspace using KQL. {{S1}}\n- ARM and Bicep: Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{S2}}\n- Virtual machine scale sets: ______ support staging and controlled swaps for web apps on eligible plans. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6953,15 +5963,7 @@ cards:
   - yes-no
 - uid: 5AA75ED8-0AC4-4A6D-A47A-78B07E5E9BFF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: >-
-    Match each description to the correct concept or service.
-
-
-    - Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{M1}}
-
-    - ______ let Azure resources authenticate to supported services without application-managed secrets. {{M2}}
-
-    - ______ provide private networking and segmentation for Azure workloads. {{M3}}
+  question: "Connect each definition below with its corresponding ARM And Bicep concept or service.\n\n- Azure Resource Manager templates ______ declaratively describe Azure infrastructure. {{M1}}\n- ______ let Azure resources authenticate to supported services without application-managed secrets. {{M2}}\n- ______ provide private networking and segmentation for Azure workloads. {{M3}}"
   answer: >-
     - ARM and Bicep: Azure Resource Manager templates and Bicep declaratively describe Azure infrastructure.
 
@@ -7017,14 +6019,7 @@ cards:
   - matching
 - uid: 685383A9-1E6B-4939-8D4F-F3DCFDC221CB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Requirement:** Repeatably deploy a network and VMs through infrastructure as code.
-
-
-    **Proposed solution:** Use Resource groups.
-
-
-    Does the proposed solution meet the requirement? {{SOLUTION}}
+  question: "**Design need:** Repeatably deploy a network and VMs through infrastructure as code.\n\n**Proposed approach:** Use Resource groups.\n\nWould this approach satisfy the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: ARM and Bicep.
 

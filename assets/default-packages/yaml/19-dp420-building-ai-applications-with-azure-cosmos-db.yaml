@@ -5,11 +5,8 @@ language: en
 cards:
 - uid: 1AA8F07E-B8F9-40AA-9165-54922ADA89BF
   instructions: Choose the best answer.
-  question: >-
-    What type of database is Azure Cosmos DB for NoSQL?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: How should Azure Cosmos DB for NoSQL be classified in Azure Cosmos DB? {{CHOICE}}
   answer: A globally distributed, scalable NoSQL database service suitable for low-latency applications.
   elements:
   - id: CHOICE
@@ -32,7 +29,8 @@ cards:
   - single-choice
 - uid: B6655160-45E7-476A-90A6-BA74CD20CE58
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is the scope of a Cosmos DB transactional batch"; "Why can point reads be cheaper than general queries"; "What type of database is Azure Cosmos DB for NoSQL". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -66,15 +64,12 @@ cards:
   - multiple-choice
 - uid: EE2F4F39-F326-411F-97A5-5B87CEA1141D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What type of database is Azure Cosmos DB for NoSQL? Answer: Automatic expiration and deletion of eligible items after a specified period. {{S1}}
-
-    - Why use a change feed processor? Answer: To distribute and checkpoint processing of change events. {{S2}}
-
-    - What is the value of combining keyword and vector retrieval? Answer: Automatic expiration and deletion of eligible items after a specified period. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What type of database is Azure Cosmos DB for NoSQL?" is "Automatic expiration and deletion of eligible items after a specified period.". {{S1}}
+    - The proposed response to "Why use a change feed processor?" is "To distribute and checkpoint processing of change events.". {{S2}}
+    - The proposed response to "What is the value of combining keyword and vector retrieval?" is "Automatic expiration and deletion of eligible items after a specified period.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -120,15 +115,12 @@ cards:
   - yes-no
 - uid: 54DE4968-CA47-4BA6-8B8F-3C89289EF422
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What type of database is Azure Cosmos DB for NoSQL? {{M1}}
-
-    - Why customize an indexing policy? {{M2}}
-
-    - When is autoscale throughput useful? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Type of Azure Cosmos DB for NoSQL: {{M1}}
+    - Reason for customizing an indexing policy: {{M2}}
+    - Conditions for autoscale throughput useful: {{M3}}
   answer: >-
     - What type of database is Azure Cosmos DB for NoSQL? Answer: A globally distributed, scalable NoSQL database service suitable for low-latency applications.
 
@@ -181,11 +173,8 @@ cards:
   - matching
 - uid: AA25B480-23DE-4611-B6B3-CA3AD75CCB03
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is an item in an Azure Cosmos DB for NoSQL container?
-
-
-    {{CHOICE}}
+  question: |-
+    Which description best defines an item in an Azure Cosmos DB for NoSQL container in Azure Cosmos DB. Select the best answer from the list. {{CHOICE}}
   answer: A JSON document stored within a logical partition.
   elements:
   - id: CHOICE
@@ -207,7 +196,8 @@ cards:
   - drop-down
 - uid: 89F7F376-CB88-48A5-95ED-5BEF38876645
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is an item in an Azure Cosmos DB for NoSQL container?
+  question: |-
+    Which description best defines an item in an Azure Cosmos DB for NoSQL container in Azure Cosmos DB?
   answer: A JSON document stored within a logical partition.
   elements: []
   tags:
@@ -216,11 +206,8 @@ cards:
   - open-question
 - uid: 18176376-C1DB-436F-95FE-8C45CAF76921
   instructions: Choose the best answer.
-  question: >-
-    What is an item in an Azure Cosmos DB for NoSQL container?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which description best defines an item in an Azure Cosmos DB for NoSQL container in Azure Cosmos DB? {{CHOICE}}
   answer: A JSON document stored within a logical partition.
   elements:
   - id: CHOICE
@@ -243,7 +230,8 @@ cards:
   - single-choice
 - uid: B3AFA236-3DDF-4FFC-A1B3-2E00F6A53F3C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is an item in an Azure Cosmos DB for NoSQL container"; "Why estimate Request Unit consumption"; "What do Cosmos DB query metrics help reveal". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -277,15 +265,12 @@ cards:
   - multiple-choice
 - uid: 6D850D3F-4B52-4CAD-AC89-742E4B1D5714
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does a Cosmos DB container hold? {{M1}}
-
-    - What is the scope of a Cosmos DB transactional batch? {{M2}}
-
-    - Why use a change feed processor? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Cosmos db container hold of a: {{M1}}
+    - Definition of the scope of a Cosmos DB transactional batch: {{M2}}
+    - Reason for using a change feed processor: {{M3}}
   answer: >-
     - What does a Cosmos DB container hold? Answer: Items grouped under a partitioning and throughput configuration.
 
@@ -338,14 +323,8 @@ cards:
   - matching
 - uid: 55A925DA-1947-415F-B44C-94EF75A6F899
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does a Cosmos DB container hold?
-
-
-    **Proposed answer:** Items grouped under a partitioning and throughput configuration.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does a Cosmos DB container hold? **Proposed answer:** Items grouped under a partitioning and throughput configuration. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Items grouped under a partitioning and throughput configuration.
   elements:
   - id: SOLUTION
@@ -364,11 +343,8 @@ cards:
   - solution-evaluation
 - uid: EB39358A-D498-4ABE-A558-38EC352ABDDC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does a Cosmos DB container hold?
-
-
-    {{CHOICE}}
+  question: |-
+    What content does a Cosmos DB container contain. Select the best answer from the list. {{CHOICE}}
   answer: Items grouped under a partitioning and throughput configuration.
   elements:
   - id: CHOICE
@@ -390,7 +366,8 @@ cards:
   - drop-down
 - uid: 64082506-95E6-4C60-966B-FE0CDC511D58
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does a Cosmos DB container hold?
+  question: |-
+    What content does a Cosmos DB container contain?
   answer: Items grouped under a partitioning and throughput configuration.
   elements: []
   tags:
@@ -399,7 +376,8 @@ cards:
   - open-question
 - uid: 7DECADA4-AA34-48AE-AC98-938CE432C983
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why replicate Cosmos DB data across regions"; "Why is the partition key important in Cosmos DB"; "Why define backup and restore requirements for Cosmos DB". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -433,15 +411,12 @@ cards:
   - multiple-choice
 - uid: 086C5E91-89E6-4C2E-AF55-F2091888E887
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why replicate Cosmos DB data across regions? Answer: To improve locality, resilience, and availability for distributed users. {{S1}}
-
-    - Why is the partition key important in Cosmos DB? Answer: To distribute and checkpoint processing of change events. {{S2}}
-
-    - Why integrate operational Cosmos DB data with Microsoft Fabric? Answer: To support analytical queries and insights without redesigning the transactional application. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why replicate Cosmos DB data across regions?" is "To improve locality, resilience, and availability for distributed users.". {{S1}}
+    - The proposed response to "Why is the partition key important in Cosmos DB?" is "To distribute and checkpoint processing of change events.". {{S2}}
+    - The proposed response to "Why integrate operational Cosmos DB data with Microsoft Fabric?" is "To support analytical queries and insights without redesigning the transactional application.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -487,15 +462,12 @@ cards:
   - yes-no
 - uid: D4871A2E-E757-42A6-80E7-933D0EFF4277
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why can point reads be cheaper than general queries? {{M1}}
-
-    - Why is the partition key important in Cosmos DB? {{M2}}
-
-    - What is a common benefit of session consistency? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for caning point reads be cheaper than general queries: {{M1}}
+    - Reason for ising the partition key important in Cosmos DB: {{M2}}
+    - Definition of a common benefit of session consistency: {{M3}}
   answer: >-
     - Why can point reads be cheaper than general queries? Answer: They avoid query execution by directly locating a specific item.
 
@@ -548,14 +520,8 @@ cards:
   - matching
 - uid: D4B6D2B9-70A4-447E-9647-95F95A24277C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why is the partition key important in Cosmos DB?
-
-
-    **Proposed answer:** It determines data distribution and affects scalability and query efficiency.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** Why is the partition key important in Cosmos DB? **Proposed answer:** It determines data distribution and affects scalability and query efficiency. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. It determines data distribution and affects scalability and query efficiency.
   elements:
   - id: SOLUTION
@@ -574,7 +540,8 @@ cards:
   - solution-evaluation
 - uid: 2B6A79F5-B7A0-4871-A3EA-B8DA7EB8EDDE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a hot partition?
+  question: |-
+    Which description best defines a hot partition in Azure Cosmos DB?
   answer: A partition receiving disproportionate traffic that can limit performance.
   elements: []
   tags:
@@ -583,11 +550,8 @@ cards:
   - open-question
 - uid: 6AC9B2E8-DCAB-4753-BDC9-7254D421E9C7
   instructions: Choose the best answer.
-  question: >-
-    What is a hot partition?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which description best defines a hot partition in Azure Cosmos DB? {{CHOICE}}
   answer: A partition receiving disproportionate traffic that can limit performance.
   elements:
   - id: CHOICE
@@ -610,7 +574,8 @@ cards:
   - single-choice
 - uid: EE45F8D0-D6A9-43F9-8765-63B6291D3527
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is a hot partition"; "What does eventual consistency allow"; "How can Cosmos DB support an AI agent's memory". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -644,15 +609,12 @@ cards:
   - multiple-choice
 - uid: 10B2E887-878B-4120-9028-1DAF9C9ED0AF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a hot partition? Answer: A partition receiving disproportionate traffic that can limit performance. {{S1}}
-
-    - What does a Cosmos DB container hold? Answer: It reduces secret management and supports identity-based access control. {{S2}}
-
-    - Why parameterize Cosmos DB SQL queries? Answer: Processing records of changes to items for downstream applications. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is a hot partition?" is "A partition receiving disproportionate traffic that can limit performance.". {{S1}}
+    - The proposed response to "What does a Cosmos DB container hold?" is "It reduces secret management and supports identity-based access control.". {{S2}}
+    - The proposed response to "Why parameterize Cosmos DB SQL queries?" is "Processing records of changes to items for downstream applications.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -698,14 +660,8 @@ cards:
   - yes-no
 - uid: FFAF13AD-3057-4C62-A453-CB4301209BAF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What defines a logical partition?
-
-
-    **Proposed answer:** All items sharing the same partition key value.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What defines a logical partition? **Proposed answer:** All items sharing the same partition key value. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. All items sharing the same partition key value.
   elements:
   - id: SOLUTION
@@ -724,11 +680,8 @@ cards:
   - solution-evaluation
 - uid: 85B60121-F319-497A-B27A-28962DFC51BD
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What defines a logical partition?
-
-
-    {{CHOICE}}
+  question: |-
+    Which items share one logical partition in Azure Cosmos DB? Select the best answer from the list. {{CHOICE}}
   answer: All items sharing the same partition key value.
   elements:
   - id: CHOICE
@@ -750,7 +703,8 @@ cards:
   - drop-down
 - uid: 7A18D3B1-4D7F-4F41-A9CC-9D89E388FD56
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What defines a logical partition?
+  question: |-
+    Which items share one logical partition in Azure Cosmos DB?
   answer: All items sharing the same partition key value.
   elements: []
   tags:
@@ -759,11 +713,8 @@ cards:
   - open-question
 - uid: F7213432-E812-40DD-B9C2-4B94B237E680
   instructions: Choose the best answer.
-  question: >-
-    What defines a logical partition?
-
-
-    {{CHOICE}}
+  question: |-
+    Which items share one logical partition in Azure Cosmos DB? Choose the best answer. {{CHOICE}}
   answer: All items sharing the same partition key value.
   elements:
   - id: CHOICE
@@ -786,15 +737,12 @@ cards:
   - single-choice
 - uid: 1145E692-4119-49D4-B7A1-12AC95A49572
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why integrate operational Cosmos DB data with Microsoft Fabric? Answer: Respect retry-after guidance and implement bounded retries with backoff. {{S1}}
-
-    - What is the value of combining keyword and vector retrieval? Answer: It balances freshness and ordering guarantees against availability and latency. {{S2}}
-
-    - What is a benefit of hierarchical partition keys where supported? Answer: They support more flexible large-scale distribution based on multiple partition levels. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why integrate operational Cosmos DB data with Microsoft Fabric?" is "Respect retry-after guidance and implement bounded retries with backoff.". {{S1}}
+    - The proposed response to "What is the value of combining keyword and vector retrieval?" is "It balances freshness and ordering guarantees against availability and latency.". {{S2}}
+    - The proposed response to "What is a benefit of hierarchical partition keys where supported?" is "They support more flexible large-scale distribution based on multiple partition levels.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -840,15 +788,12 @@ cards:
   - yes-no
 - uid: 1ADEC788-A5CD-49FC-94E5-103947B90955
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does a Cosmos DB container hold? {{M1}}
-
-    - What is a benefit of hierarchical partition keys where supported? {{M2}}
-
-    - Why define backup and restore requirements for Cosmos DB? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Cosmos db container hold of a: {{M1}}
+    - Definition of a benefit of hierarchical partition keys where supported: {{M2}}
+    - Reason for defining backup and restore requirements for Cosmos DB: {{M3}}
   answer: >-
     - What does a Cosmos DB container hold? Answer: Items grouped under a partitioning and throughput configuration.
 
@@ -901,14 +846,8 @@ cards:
   - matching
 - uid: 9EAEA878-E6ED-4203-BC5B-054F74B14DA3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a benefit of hierarchical partition keys where supported?
-
-
-    **Proposed answer:** They support conditional updates that detect conflicting item modifications.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What is a benefit of hierarchical partition keys where supported? **Proposed answer:** They support conditional updates that detect conflicting item modifications. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: They support more flexible large-scale distribution based on multiple partition levels.'
   elements:
   - id: SOLUTION
@@ -927,11 +866,8 @@ cards:
   - solution-evaluation
 - uid: 7D63FA0F-9C70-4FBD-A1F6-CAEACAC39933
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a benefit of hierarchical partition keys where supported?
-
-
-    {{CHOICE}}
+  question: |-
+    Which description best defines a benefit of hierarchical partition keys where supported in Azure Cosmos DB. Select the best answer from the list. {{CHOICE}}
   answer: They support more flexible large-scale distribution based on multiple partition levels.
   elements:
   - id: CHOICE
@@ -953,11 +889,8 @@ cards:
   - drop-down
 - uid: D29D9C5A-FA18-4868-9AA3-6785E9EE7948
   instructions: Choose the best answer.
-  question: >-
-    What is a Request Unit in Azure Cosmos DB?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which description best defines a Request Unit in Azure Cosmos DB in Azure Cosmos DB? {{CHOICE}}
   answer: An abstract measure of the resources consumed to perform a database operation.
   elements:
   - id: CHOICE
@@ -980,7 +913,8 @@ cards:
   - single-choice
 - uid: F45D63CD-CCD8-4915-8A32-D04418C3AED6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is a Request Unit in Azure Cosmos DB"; "What defines a logical partition"; "Why use a change feed processor". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -1014,15 +948,12 @@ cards:
   - multiple-choice
 - uid: EFFB7976-0B5A-46E6-A946-0CBC496C596C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a Request Unit in Azure Cosmos DB? Answer: An apparently reasonable key may create hotspots or expensive cross-partition queries. {{S1}}
-
-    - What makes a Cosmos DB client resilient? Answer: Regional awareness, retry logic, timeouts, and graceful handling of transient faults. {{S2}}
-
-    - What is the scope of a Cosmos DB transactional batch? Answer: Multiple operations within the same logical partition that succeed or fail atomically. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is a Request Unit in Azure Cosmos DB?" is "An apparently reasonable key may create hotspots or expensive cross-partition queries.". {{S1}}
+    - The proposed response to "What makes a Cosmos DB client resilient?" is "Regional awareness, retry logic, timeouts, and graceful handling of transient faults.". {{S2}}
+    - The proposed response to "What is the scope of a Cosmos DB transactional batch?" is "Multiple operations within the same logical partition that succeed or fail atomically.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1068,15 +999,12 @@ cards:
   - yes-no
 - uid: 55FA2BB0-20B3-42BE-BE9A-3DC42E93BB99
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should conversation-state design consider? {{M1}}
-
-    - What is a Request Unit in Azure Cosmos DB? {{M2}}
-
-    - What do Cosmos DB query metrics help reveal? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Response to "What should conversation-state design consider?": {{M1}}
+    - Definition of a Request Unit in Azure Cosmos DB: {{M2}}
+    - Response to "What do Cosmos DB query metrics help reveal?": {{M3}}
   answer: >-
     - What should conversation-state design consider? Answer: Partitioning, privacy, retention, and efficient retrieval by conversation or user.
 
@@ -1129,11 +1057,8 @@ cards:
   - matching
 - uid: 854242CA-B578-482B-AB18-C2665B87A87E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why estimate Request Unit consumption?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for estimating Request Unit consumption. Select the best answer from the list. {{CHOICE}}
   answer: To plan throughput capacity and manage database costs.
   elements:
   - id: CHOICE
@@ -1155,7 +1080,8 @@ cards:
   - drop-down
 - uid: 1CC4D5BB-2AFA-481B-A623-E55253EBF931
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why estimate Request Unit consumption?
+  question: |-
+    What is the rationale for estimating Request Unit consumption?
   answer: To plan throughput capacity and manage database costs.
   elements: []
   tags:
@@ -1164,11 +1090,8 @@ cards:
   - open-question
 - uid: 54C66427-D948-47EE-9D9A-94A351B6C613
   instructions: Choose the best answer.
-  question: >-
-    Why estimate Request Unit consumption?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for estimating Request Unit consumption? {{CHOICE}}
   answer: To plan throughput capacity and manage database costs.
   elements:
   - id: CHOICE
@@ -1191,7 +1114,8 @@ cards:
   - single-choice
 - uid: F8E74FF0-C674-4B68-9A0E-A7D6BB7736F3
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What does a patch operation do"; "Why estimate Request Unit consumption"; "Why test real traffic patterns before finalizing a partition key". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -1225,15 +1149,12 @@ cards:
   - multiple-choice
 - uid: 5AACC407-379B-41A5-8F29-792A27221CE5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does provisioned throughput configure? {{M1}}
-
-    - Why integrate operational Cosmos DB data with Microsoft Fabric? {{M2}}
-
-    - What makes a Cosmos DB client resilient? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Throughput configure of provisioned: {{M1}}
+    - Reason for integrateing operational Cosmos DB data with Microsoft Fabric: {{M2}}
+    - Response to "What makes a Cosmos DB client resilient?": {{M3}}
   answer: >-
     - What does provisioned throughput configure? Answer: A selected number of Request Units per second available to a resource.
 
@@ -1286,14 +1207,8 @@ cards:
   - matching
 - uid: 38A42D6C-4542-4071-9127-74BC04580A19
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does provisioned throughput configure?
-
-
-    **Proposed answer:** To plan throughput capacity and manage database costs.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does provisioned throughput configure? **Proposed answer:** To plan throughput capacity and manage database costs. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: A selected number of Request Units per second available to a resource.'
   elements:
   - id: SOLUTION
@@ -1312,11 +1227,8 @@ cards:
   - solution-evaluation
 - uid: 71010D77-C9C1-48DB-A536-14B8BB7AA24C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does provisioned throughput configure?
-
-
-    {{CHOICE}}
+  question: |-
+    What setting does provisioned throughput establish. Select the best answer from the list. {{CHOICE}}
   answer: A selected number of Request Units per second available to a resource.
   elements:
   - id: CHOICE
@@ -1338,7 +1250,8 @@ cards:
   - drop-down
 - uid: 59D6CCFE-F114-49A0-A4DA-282D23A6CC2C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does provisioned throughput configure?
+  question: |-
+    What setting does provisioned throughput establish?
   answer: A selected number of Request Units per second available to a resource.
   elements: []
   tags:
@@ -1347,7 +1260,8 @@ cards:
   - open-question
 - uid: 371D7FD4-993D-4262-8EEA-26211BB895C9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "When is autoscale throughput useful"; "What does time to live control"; "What does eventual consistency allow". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -1381,15 +1295,12 @@ cards:
   - multiple-choice
 - uid: 6372405F-44CE-47DF-A100-E7AD8816C984
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why encrypt application data at rest and in transit? Answer: Numerical representations of semantic meaning used for similarity comparisons. {{S1}}
-
-    - What is a benefit of hierarchical partition keys where supported? Answer: RU usage, throttling, latency, availability, storage, and query performance. {{S2}}
-
-    - When is autoscale throughput useful? Answer: When traffic varies and the system should adjust throughput within a configured range. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why encrypt application data at rest and in transit?" is "Numerical representations of semantic meaning used for similarity comparisons.". {{S1}}
+    - The proposed response to "What is a benefit of hierarchical partition keys where supported?" is "RU usage, throttling, latency, availability, storage, and query performance.". {{S2}}
+    - The proposed response to "When is autoscale throughput useful?" is "When traffic varies and the system should adjust throughput within a configured range.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1435,15 +1346,12 @@ cards:
   - yes-no
 - uid: 904B1E53-3026-429B-8235-9CDD2F882D08
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why integrate operational Cosmos DB data with Microsoft Fabric? {{M1}}
-
-    - What defines a logical partition? {{M2}}
-
-    - When is autoscale throughput useful? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for integrateing operational Cosmos DB data with Microsoft Fabric: {{M1}}
+    - Response to "What defines a logical partition?": {{M2}}
+    - Conditions for autoscale throughput useful: {{M3}}
   answer: >-
     - Why integrate operational Cosmos DB data with Microsoft Fabric? Answer: To support analytical queries and insights without redesigning the transactional application.
 
@@ -1496,14 +1404,8 @@ cards:
   - matching
 - uid: 967D51DC-B5C9-4E03-8C2F-217CE1BE6D18
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is autoscale throughput useful?
-
-
-    **Proposed answer:** When traffic varies and the system should adjust throughput within a configured range.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** When is autoscale throughput useful? **Proposed answer:** When traffic varies and the system should adjust throughput within a configured range. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. When traffic varies and the system should adjust throughput within a configured range.
   elements:
   - id: SOLUTION
@@ -1522,7 +1424,8 @@ cards:
   - solution-evaluation
 - uid: 7863C324-D7B3-414C-BEFC-DAA19C0E5557
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When consider serverless Cosmos DB throughput?
+  question: |-
+    Under what conditions should an administrator consider serverless Cosmos DB throughput?
   answer: For eligible intermittent workloads with low sustained traffic and pay-per-operation preferences.
   elements: []
   tags:
@@ -1531,11 +1434,8 @@ cards:
   - open-question
 - uid: 58E69956-2F70-4C20-9D70-D9EC52E66F38
   instructions: Choose the best answer.
-  question: >-
-    When consider serverless Cosmos DB throughput?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Under what conditions should an administrator consider serverless Cosmos DB throughput? {{CHOICE}}
   answer: For eligible intermittent workloads with low sustained traffic and pay-per-operation preferences.
   elements:
   - id: CHOICE
@@ -1558,7 +1458,8 @@ cards:
   - single-choice
 - uid: A9ED2D96-8314-4FFA-AAD0-0BDEDAD6E7DD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why test real traffic patterns before finalizing a partition key"; "How can Cosmos DB support an AI agent's memory"; "When consider serverless Cosmos DB throughput". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -1592,15 +1493,12 @@ cards:
   - multiple-choice
 - uid: 6E938FEC-1E93-42D7-B717-D713B8DDB7A7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a common benefit of session consistency? Answer: To balance query performance against write overhead and storage cost. {{S1}}
-
-    - When consider serverless Cosmos DB throughput? Answer: To balance query performance against write overhead and storage cost. {{S2}}
-
-    - How should applications react to HTTP 429 responses? Answer: Respect retry-after guidance and implement bounded retries with backoff. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is a common benefit of session consistency?" is "To balance query performance against write overhead and storage cost.". {{S1}}
+    - The proposed response to "When consider serverless Cosmos DB throughput?" is "To balance query performance against write overhead and storage cost.". {{S2}}
+    - The proposed response to "How should applications react to HTTP 429 responses?" is "Respect retry-after guidance and implement bounded retries with backoff.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1646,14 +1544,8 @@ cards:
   - yes-no
 - uid: B487F397-DBB4-41D7-B27F-C0B970624A63
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a point read in Cosmos DB?
-
-
-    **Proposed answer:** A JSON document stored within a logical partition.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What is a point read in Cosmos DB? **Proposed answer:** A JSON document stored within a logical partition. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Reading an item directly using its item ID and partition key.'
   elements:
   - id: SOLUTION
@@ -1672,11 +1564,8 @@ cards:
   - solution-evaluation
 - uid: 841EC2B5-DC97-4D4F-A698-C8BD926164D7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a point read in Cosmos DB?
-
-
-    {{CHOICE}}
+  question: |-
+    Which description best defines a point read in Cosmos DB in Azure Cosmos DB. Select the best answer from the list. {{CHOICE}}
   answer: Reading an item directly using its item ID and partition key.
   elements:
   - id: CHOICE
@@ -1698,7 +1587,8 @@ cards:
   - drop-down
 - uid: 760EB951-E43A-4CA2-89B4-F3451756FCE3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a point read in Cosmos DB?
+  question: |-
+    Which description best defines a point read in Cosmos DB in Azure Cosmos DB?
   answer: Reading an item directly using its item ID and partition key.
   elements: []
   tags:
@@ -1707,11 +1597,8 @@ cards:
   - open-question
 - uid: 413FBD76-A2B9-488F-9DF9-9CA296D1BE1C
   instructions: Choose the best answer.
-  question: >-
-    What is a point read in Cosmos DB?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which description best defines a point read in Cosmos DB in Azure Cosmos DB? {{CHOICE}}
   answer: Reading an item directly using its item ID and partition key.
   elements:
   - id: CHOICE
@@ -1734,15 +1621,12 @@ cards:
   - single-choice
 - uid: FC73317F-CECE-458C-A054-6B3913DF7452
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does the Cosmos DB change feed support? Answer: Automatic expiration and deletion of eligible items after a specified period. {{S1}}
-
-    - Why can point reads be cheaper than general queries? Answer: They avoid query execution by directly locating a specific item. {{S2}}
-
-    - Why replicate Cosmos DB data across regions? Answer: To access the database through private network connectivity. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does the Cosmos DB change feed support?" is "Automatic expiration and deletion of eligible items after a specified period.". {{S1}}
+    - The proposed response to "Why can point reads be cheaper than general queries?" is "They avoid query execution by directly locating a specific item.". {{S2}}
+    - The proposed response to "Why replicate Cosmos DB data across regions?" is "To access the database through private network connectivity.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1788,15 +1672,12 @@ cards:
   - yes-no
 - uid: 7C36CC04-B113-47D4-AF3D-99714AC9CCC5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why can point reads be cheaper than general queries? {{M1}}
-
-    - Why prefer managed identity to embedded Cosmos DB keys when supported? {{M2}}
-
-    - What does a Cosmos DB container hold? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for caning point reads be cheaper than general queries: {{M1}}
+    - Reason for preferring managed identity to embedded Cosmos DB keys when supported: {{M2}}
+    - Cosmos db container hold of a: {{M3}}
   answer: >-
     - Why can point reads be cheaper than general queries? Answer: They avoid query execution by directly locating a specific item.
 
@@ -1849,14 +1730,8 @@ cards:
   - matching
 - uid: 2A88C105-FE00-4121-9B7F-2A27E6C41582
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why can point reads be cheaper than general queries?
-
-
-    **Proposed answer:** They avoid query execution by directly locating a specific item.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** Why can point reads be cheaper than general queries? **Proposed answer:** They avoid query execution by directly locating a specific item. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. They avoid query execution by directly locating a specific item.
   elements:
   - id: SOLUTION
@@ -1875,11 +1750,8 @@ cards:
   - solution-evaluation
 - uid: 84E47AC3-F407-4503-A640-6BD03229F3DB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why can point reads be cheaper than general queries?
-
-
-    {{CHOICE}}
+  question: |-
+    What characteristic allows point reads be cheaper than general queries. Select the best answer from the list. {{CHOICE}}
   answer: They avoid query execution by directly locating a specific item.
   elements:
   - id: CHOICE
@@ -1901,11 +1773,8 @@ cards:
   - drop-down
 - uid: 043559B4-8303-4377-BA8A-FFFAB91C3656
   instructions: Choose the best answer.
-  question: >-
-    Why parameterize Cosmos DB SQL queries?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for parameterizeing Cosmos DB SQL queries? {{CHOICE}}
   answer: To separate supplied values from query logic and avoid manual string concatenation.
   elements:
   - id: CHOICE
@@ -1928,7 +1797,8 @@ cards:
   - single-choice
 - uid: F348B0F2-2607-4DAA-A061-71C8EEDEE735
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why parameterize Cosmos DB SQL queries"; "Why reuse Cosmos DB SDK client instances"; "When may a composite index help". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -1962,15 +1832,12 @@ cards:
   - multiple-choice
 - uid: C1C3191A-3186-4CB0-9D83-A572CC3F3264
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why parameterize Cosmos DB SQL queries? Answer: Modifies selected properties of an item without replacing the whole document. {{S1}}
-
-    - What is a common benefit of session consistency? Answer: Read-your-writes behavior within the same client session. {{S2}}
-
-    - What is the value of combining keyword and vector retrieval? Answer: It can match both explicit terms and semantic similarity. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why parameterize Cosmos DB SQL queries?" is "Modifies selected properties of an item without replacing the whole document.". {{S1}}
+    - The proposed response to "What is a common benefit of session consistency?" is "Read-your-writes behavior within the same client session.". {{S2}}
+    - The proposed response to "What is the value of combining keyword and vector retrieval?" is "It can match both explicit terms and semantic similarity.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2016,15 +1883,12 @@ cards:
   - yes-no
 - uid: 82446241-ADDD-418D-A8DB-57FD0ED7118E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What do vector embeddings represent in AI applications? {{M1}}
-
-    - Why parameterize Cosmos DB SQL queries? {{M2}}
-
-    - What should conversation-state design consider? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Response to "What do vector embeddings represent in AI applications?": {{M1}}
+    - Reason for parameterizeing Cosmos DB SQL queries: {{M2}}
+    - Response to "What should conversation-state design consider?": {{M3}}
   answer: >-
     - What do vector embeddings represent in AI applications? Answer: Numerical representations of semantic meaning used for similarity comparisons.
 
@@ -2077,11 +1941,8 @@ cards:
   - matching
 - uid: 5A031B1F-515F-4103-93C6-5A254521D2F4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a query continuation token?
-
-
-    {{CHOICE}}
+  question: |-
+    Which description best defines a query continuation token in Azure Cosmos DB. Select the best answer from the list. {{CHOICE}}
   answer: A marker used to resume retrieval of additional query result pages.
   elements:
   - id: CHOICE
@@ -2103,7 +1964,8 @@ cards:
   - drop-down
 - uid: 66A9B060-2A5C-4E9D-8CA6-3D4AEF1D96A8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a query continuation token?
+  question: |-
+    Which description best defines a query continuation token in Azure Cosmos DB?
   answer: A marker used to resume retrieval of additional query result pages.
   elements: []
   tags:
@@ -2112,11 +1974,8 @@ cards:
   - open-question
 - uid: D1E8F166-D87B-49F9-8890-E93DE24B1D46
   instructions: Choose the best answer.
-  question: >-
-    What is a query continuation token?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which description best defines a query continuation token in Azure Cosmos DB? {{CHOICE}}
   answer: A marker used to resume retrieval of additional query result pages.
   elements:
   - id: CHOICE
@@ -2139,7 +1998,8 @@ cards:
   - single-choice
 - uid: 73851B1B-C8D2-49FB-B84D-84AD39BE26D1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is a query continuation token"; "Why encrypt application data at rest and in transit"; "What makes a Cosmos DB client resilient". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -2173,15 +2033,12 @@ cards:
   - multiple-choice
 - uid: A53EE926-CA32-442C-AF63-17CAA467CBE6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why define backup and restore requirements for Cosmos DB? {{M1}}
-
-    - What does a patch operation do? {{M2}}
-
-    - What does retrieval-augmented generation add to an AI application? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for defining backup and restore requirements for Cosmos DB: {{M1}}
+    - Function of a patch operation: {{M2}}
+    - Generation add to an ai application of retrieval-augmented: {{M3}}
   answer: >-
     - Why define backup and restore requirements for Cosmos DB? Answer: To recover from supported accidental deletion or data-loss scenarios.
 
@@ -2234,14 +2091,8 @@ cards:
   - matching
 - uid: 11528E7C-233F-4833-A71B-1D1A83C5896F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does a patch operation do?
-
-
-    **Proposed answer:** Modifies selected properties of an item without replacing the whole document.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does a patch operation do? **Proposed answer:** Modifies selected properties of an item without replacing the whole document. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Modifies selected properties of an item without replacing the whole document.
   elements:
   - id: SOLUTION
@@ -2260,11 +2111,8 @@ cards:
   - solution-evaluation
 - uid: 6209E3E7-D165-45E8-9996-AFC46634A291
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does a patch operation do?
-
-
-    {{CHOICE}}
+  question: |-
+    Which function does a patch operation perform. Select the best answer from the list. {{CHOICE}}
   answer: Modifies selected properties of an item without replacing the whole document.
   elements:
   - id: CHOICE
@@ -2286,7 +2134,8 @@ cards:
   - drop-down
 - uid: 4434D248-2661-4904-A16C-604C8BA30B68
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does a patch operation do?
+  question: |-
+    Which function does a patch operation perform?
   answer: Modifies selected properties of an item without replacing the whole document.
   elements: []
   tags:
@@ -2295,7 +2144,8 @@ cards:
   - open-question
 - uid: E859B65E-7071-4096-82EA-FA3522B68430
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "How can Cosmos DB support an AI agent's memory"; "What should be considered when optimizing Cosmos DB cost"; "What is the scope of a Cosmos DB transactional batch". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -2329,15 +2179,12 @@ cards:
   - multiple-choice
 - uid: ABB6005F-0F68-4714-B626-8498E16DEA7C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What do Cosmos DB query metrics help reveal? Answer: It balances freshness and ordering guarantees against availability and latency. {{S1}}
-
-    - What is the scope of a Cosmos DB transactional batch? Answer: It balances freshness and ordering guarantees against availability and latency. {{S2}}
-
-    - Why test real traffic patterns before finalizing a partition key? Answer: An apparently reasonable key may create hotspots or expensive cross-partition queries. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What do Cosmos DB query metrics help reveal?" is "It balances freshness and ordering guarantees against availability and latency.". {{S1}}
+    - The proposed response to "What is the scope of a Cosmos DB transactional batch?" is "It balances freshness and ordering guarantees against availability and latency.". {{S2}}
+    - The proposed response to "Why test real traffic patterns before finalizing a partition key?" is "An apparently reasonable key may create hotspots or expensive cross-partition queries.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2383,15 +2230,12 @@ cards:
   - yes-no
 - uid: 018FE98B-3D3B-485A-97CE-7680F647D258
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should be considered when optimizing Cosmos DB cost? {{M1}}
-
-    - Why configure a private endpoint for a Cosmos DB account? {{M2}}
-
-    - What is the scope of a Cosmos DB transactional batch? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Response to "What should be considered when optimizing Cosmos DB cost?": {{M1}}
+    - Reason for configuring a private endpoint for a Cosmos DB account: {{M2}}
+    - Definition of the scope of a Cosmos DB transactional batch: {{M3}}
   answer: >-
     - What should be considered when optimizing Cosmos DB cost? Answer: Throughput mode, indexing, partitioning, data volume, and query efficiency.
 
@@ -2444,14 +2288,8 @@ cards:
   - matching
 - uid: F6DA9450-7AD7-4FB5-87DD-BD62E5BB5F01
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the scope of a Cosmos DB transactional batch?
-
-
-    **Proposed answer:** Who can perform eligible data operations on Cosmos DB resources.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What is the scope of a Cosmos DB transactional batch? **Proposed answer:** Who can perform eligible data operations on Cosmos DB resources. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Multiple operations within the same logical partition that succeed or fail atomically.'
   elements:
   - id: SOLUTION
@@ -2470,7 +2308,8 @@ cards:
   - solution-evaluation
 - uid: 2E4823C8-187A-47C3-9AF1-1C222E373B70
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How are ETags useful?
+  question: |-
+    What role do ETags play in Azure Cosmos DB?
   answer: They support conditional updates that detect conflicting item modifications.
   elements: []
   tags:
@@ -2479,11 +2318,8 @@ cards:
   - open-question
 - uid: BBC8D7C0-CE64-43F5-B942-6C1ED2000B5B
   instructions: Choose the best answer.
-  question: >-
-    How are ETags useful?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What role do ETags play in Azure Cosmos DB? {{CHOICE}}
   answer: They support conditional updates that detect conflicting item modifications.
   elements:
   - id: CHOICE
@@ -2506,7 +2342,8 @@ cards:
   - single-choice
 - uid: 0ED70F0B-A6C1-401D-9A1B-90A4070B888E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is a query continuation token"; "How are ETags useful"; "Why use a change feed processor". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -2540,15 +2377,12 @@ cards:
   - multiple-choice
 - uid: 78E7CB29-2857-4CF3-98DC-0E2FA7C35499
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How are ETags useful? Answer: All items sharing the same partition key value. {{S1}}
-
-    - Why reuse Cosmos DB SDK client instances? Answer: It improves connection reuse and avoids unnecessary resource overhead. {{S2}}
-
-    - Why encrypt application data at rest and in transit? Answer: All items sharing the same partition key value. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "How are ETags useful?" is "All items sharing the same partition key value.". {{S1}}
+    - The proposed response to "Why reuse Cosmos DB SDK client instances?" is "It improves connection reuse and avoids unnecessary resource overhead.". {{S2}}
+    - The proposed response to "Why encrypt application data at rest and in transit?" is "All items sharing the same partition key value.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2594,14 +2428,8 @@ cards:
   - yes-no
 - uid: 435C1BEC-0ACF-41CB-AC32-52F4DCEF8825
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does time to live control?
-
-
-    **Proposed answer:** All items sharing the same partition key value.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does time to live control? **Proposed answer:** All items sharing the same partition key value. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Automatic expiration and deletion of eligible items after a specified period.'
   elements:
   - id: SOLUTION
@@ -2620,11 +2448,8 @@ cards:
   - solution-evaluation
 - uid: 122084E9-BA8B-4DB2-962E-A41A7977F601
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does time to live control?
-
-
-    {{CHOICE}}
+  question: |-
+    Which behavior is governed by time to live. Select the best answer from the list. {{CHOICE}}
   answer: Automatic expiration and deletion of eligible items after a specified period.
   elements:
   - id: CHOICE
@@ -2646,7 +2471,8 @@ cards:
   - drop-down
 - uid: 45C8F43B-C64D-4912-9997-00C323FC5C87
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does time to live control?
+  question: |-
+    Which behavior is governed by time to live?
   answer: Automatic expiration and deletion of eligible items after a specified period.
   elements: []
   tags:
@@ -2655,11 +2481,8 @@ cards:
   - open-question
 - uid: 530E0908-85D3-4C7A-A270-572A90638D45
   instructions: Choose the best answer.
-  question: >-
-    What does time to live control?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which behavior is governed by time to live? {{CHOICE}}
   answer: Automatic expiration and deletion of eligible items after a specified period.
   elements:
   - id: CHOICE
@@ -2682,15 +2505,12 @@ cards:
   - single-choice
 - uid: 1D44A3F4-F717-440B-AD33-524502E8B3CA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does the Cosmos DB change feed support? Answer: Processing records of changes to items for downstream applications. {{S1}}
-
-    - What does retrieval-augmented generation add to an AI application? Answer: It retrieves relevant data and supplies it as grounding context for model generation. {{S2}}
-
-    - What do Cosmos DB query metrics help reveal? Answer: Numerical representations of semantic meaning used for similarity comparisons. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does the Cosmos DB change feed support?" is "Processing records of changes to items for downstream applications.". {{S1}}
+    - The proposed response to "What does retrieval-augmented generation add to an AI application?" is "It retrieves relevant data and supplies it as grounding context for model generation.". {{S2}}
+    - The proposed response to "What do Cosmos DB query metrics help reveal?" is "Numerical representations of semantic meaning used for similarity comparisons.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2736,15 +2556,12 @@ cards:
   - yes-no
 - uid: 2826864D-94D5-4F62-8837-B0AFF399C853
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does the Cosmos DB change feed support? {{M1}}
-
-    - How should applications react to HTTP 429 responses? {{M2}}
-
-    - Why test real traffic patterns before finalizing a partition key? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Cosmos db change feed support of the: {{M1}}
+    - Approach to shoulding applications react to HTTP 429 responses: {{M2}}
+    - Reason for testing real traffic patterns before finalizing a partition key: {{M3}}
   answer: >-
     - What does the Cosmos DB change feed support? Answer: Processing records of changes to items for downstream applications.
 
@@ -2797,14 +2614,8 @@ cards:
   - matching
 - uid: 4C82F643-5D08-4B8F-B80E-A5BC063EF2D0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does the Cosmos DB change feed support?
-
-
-    **Proposed answer:** Items grouped under a partitioning and throughput configuration.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does the Cosmos DB change feed support? **Proposed answer:** Items grouped under a partitioning and throughput configuration. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Processing records of changes to items for downstream applications.'
   elements:
   - id: SOLUTION
@@ -2823,11 +2634,8 @@ cards:
   - solution-evaluation
 - uid: 6A53C00F-CA95-4524-8455-82BFC36D6530
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does the Cosmos DB change feed support?
-
-
-    {{CHOICE}}
+  question: |-
+    Which operation does the Cosmos DB change feed support. Select the best answer from the list. {{CHOICE}}
   answer: Processing records of changes to items for downstream applications.
   elements:
   - id: CHOICE
@@ -2849,11 +2657,8 @@ cards:
   - drop-down
 - uid: E26D64E1-FF5E-4669-B8D5-86E42F5B2F14
   instructions: Choose the best answer.
-  question: >-
-    Why use a change feed processor?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for using a change feed processor? {{CHOICE}}
   answer: To distribute and checkpoint processing of change events.
   elements:
   - id: CHOICE
@@ -2876,7 +2681,8 @@ cards:
   - single-choice
 - uid: A154AA19-38BB-46EB-94D1-7DC7757A5A06
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why prefer managed identity to embedded Cosmos DB keys when supported"; "Why parameterize Cosmos DB SQL queries"; "Why use a change feed processor". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -2910,15 +2716,12 @@ cards:
   - multiple-choice
 - uid: B3E5809F-DB9B-409E-8347-BA118796C4DC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why use a change feed processor? Answer: RU usage, throttling, latency, availability, storage, and query performance. {{S1}}
-
-    - Why test real traffic patterns before finalizing a partition key? Answer: RU usage, throttling, latency, availability, storage, and query performance. {{S2}}
-
-    - What should Cosmos DB regional failover planning cover? Answer: Preferred regions, read/write behavior, consistency, and application retry logic. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why use a change feed processor?" is "RU usage, throttling, latency, availability, storage, and query performance.". {{S1}}
+    - The proposed response to "Why test real traffic patterns before finalizing a partition key?" is "RU usage, throttling, latency, availability, storage, and query performance.". {{S2}}
+    - The proposed response to "What should Cosmos DB regional failover planning cover?" is "Preferred regions, read/write behavior, consistency, and application retry logic.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2964,15 +2767,12 @@ cards:
   - yes-no
 - uid: 5B02730A-84F6-4601-A318-280B633F4713
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why keep retrieval data trustworthy and current? {{M1}}
-
-    - What is a common benefit of session consistency? {{M2}}
-
-    - Why use a change feed processor? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for keeping retrieval data trustworthy and current: {{M1}}
+    - Definition of a common benefit of session consistency: {{M2}}
+    - Reason for using a change feed processor: {{M3}}
   answer: >-
     - Why keep retrieval data trustworthy and current? Answer: Outdated or irrelevant context can reduce answer accuracy.
 
@@ -3025,11 +2825,8 @@ cards:
   - matching
 - uid: 53F3CEF6-7B43-4B5F-AFD2-5F6948F89F32
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why customize an indexing policy?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for customizing an indexing policy. Select the best answer from the list. {{CHOICE}}
   answer: To balance query performance against write overhead and storage cost.
   elements:
   - id: CHOICE
@@ -3051,7 +2848,8 @@ cards:
   - drop-down
 - uid: B089DE07-CAD1-4820-B4F7-0CC7B438F96B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why customize an indexing policy?
+  question: |-
+    What is the rationale for customizing an indexing policy?
   answer: To balance query performance against write overhead and storage cost.
   elements: []
   tags:
@@ -3060,11 +2858,8 @@ cards:
   - open-question
 - uid: E39C9C18-A221-4D90-9BA3-7FC04AD512D1
   instructions: Choose the best answer.
-  question: >-
-    Why customize an indexing policy?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for customizing an indexing policy? {{CHOICE}}
   answer: To balance query performance against write overhead and storage cost.
   elements:
   - id: CHOICE
@@ -3087,7 +2882,8 @@ cards:
   - single-choice
 - uid: FF3EAB78-5553-449A-90D2-68F477A30F14
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why prefer managed identity to embedded Cosmos DB keys when supported"; "Why customize an indexing policy"; "How should applications react to HTTP 429 responses". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -3121,15 +2917,12 @@ cards:
   - multiple-choice
 - uid: EC0E06EB-0FB7-4BF0-86B7-B05F84A5265B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does data-plane RBAC control in Cosmos DB? {{M1}}
-
-    - Why reuse Cosmos DB SDK client instances? {{M2}}
-
-    - When may a composite index help? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Rbac control in cosmos db of data-plane: {{M1}}
+    - Reason for reusing Cosmos DB SDK client instances: {{M2}}
+    - Response to "When may a composite index help?": {{M3}}
   answer: >-
     - What does data-plane RBAC control in Cosmos DB? Answer: Who can perform eligible data operations on Cosmos DB resources.
 
@@ -3182,14 +2975,8 @@ cards:
   - matching
 - uid: 44300B6D-A735-4937-B16B-A18A5FEF4700
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When may a composite index help?
-
-
-    **Proposed answer:** They support more flexible large-scale distribution based on multiple partition levels.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** When may a composite index help? **Proposed answer:** They support more flexible large-scale distribution based on multiple partition levels. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: For supported queries filtering or ordering by multiple properties.'
   elements:
   - id: SOLUTION
@@ -3208,11 +2995,8 @@ cards:
   - solution-evaluation
 - uid: 3E1B1D89-8E38-4A34-9959-1486ED29FE6C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When may a composite index help?
-
-
-    {{CHOICE}}
+  question: |-
+    In what situation may a composite index be useful. Select the best answer from the list. {{CHOICE}}
   answer: For supported queries filtering or ordering by multiple properties.
   elements:
   - id: CHOICE
@@ -3234,7 +3018,8 @@ cards:
   - drop-down
 - uid: F52E0CCE-6BE3-4E67-9D8F-7DC75AE84067
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When may a composite index help?
+  question: |-
+    In what situation may a composite index be useful?
   answer: For supported queries filtering or ordering by multiple properties.
   elements: []
   tags:
@@ -3243,7 +3028,8 @@ cards:
   - open-question
 - uid: 664BA4EF-AB92-4D3B-910E-76065843A3E6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "When consider serverless Cosmos DB throughput"; "What do Cosmos DB query metrics help reveal"; "How are ETags useful". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -3277,15 +3063,12 @@ cards:
   - multiple-choice
 - uid: 20BF700D-39AC-45FA-B617-0F8BBCC71A67
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a benefit of hierarchical partition keys where supported? Answer: They support more flexible large-scale distribution based on multiple partition levels. {{S1}}
-
-    - Why replicate Cosmos DB data across regions? Answer: To improve locality, resilience, and availability for distributed users. {{S2}}
-
-    - What do Cosmos DB query metrics help reveal? Answer: An apparently reasonable key may create hotspots or expensive cross-partition queries. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is a benefit of hierarchical partition keys where supported?" is "They support more flexible large-scale distribution based on multiple partition levels.". {{S1}}
+    - The proposed response to "Why replicate Cosmos DB data across regions?" is "To improve locality, resilience, and availability for distributed users.". {{S2}}
+    - The proposed response to "What do Cosmos DB query metrics help reveal?" is "An apparently reasonable key may create hotspots or expensive cross-partition queries.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3331,15 +3114,12 @@ cards:
   - yes-no
 - uid: AD44E60B-D7A3-4190-B6CE-3C0F0A28932C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is an item in an Azure Cosmos DB for NoSQL container? {{M1}}
-
-    - Why encrypt application data at rest and in transit? {{M2}}
-
-    - What do Cosmos DB query metrics help reveal? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Definition of an item in an Azure Cosmos DB for NoSQL container: {{M1}}
+    - Reason for encrypting application data at rest and in transit: {{M2}}
+    - Response to "What do Cosmos DB query metrics help reveal?": {{M3}}
   answer: >-
     - What is an item in an Azure Cosmos DB for NoSQL container? Answer: A JSON document stored within a logical partition.
 
@@ -3392,14 +3172,8 @@ cards:
   - matching
 - uid: 4F7DD351-713C-4EEB-A7DB-6FA52A3F2A68
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What do Cosmos DB query metrics help reveal?
-
-
-    **Proposed answer:** They avoid query execution by directly locating a specific item.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What do Cosmos DB query metrics help reveal? **Proposed answer:** They avoid query execution by directly locating a specific item. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Execution cost, indexing behavior, and areas for query optimization.'
   elements:
   - id: SOLUTION
@@ -3418,7 +3192,8 @@ cards:
   - solution-evaluation
 - uid: 67D79109-26EE-4943-A9A4-A3544B546D97
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why choose a consistency level carefully?
+  question: |-
+    What is the rationale for choosing a consistency level carefully?
   answer: It balances freshness and ordering guarantees against availability and latency.
   elements: []
   tags:
@@ -3427,11 +3202,8 @@ cards:
   - open-question
 - uid: A1446042-892F-4C21-AEBE-B3442E18ED19
   instructions: Choose the best answer.
-  question: >-
-    Why choose a consistency level carefully?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for choosing a consistency level carefully? {{CHOICE}}
   answer: It balances freshness and ordering guarantees against availability and latency.
   elements:
   - id: CHOICE
@@ -3454,7 +3226,8 @@ cards:
   - single-choice
 - uid: FA5AFFFF-C9F8-4359-8216-5898F8C739F0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why define backup and restore requirements for Cosmos DB"; "Why choose a consistency level carefully"; "What should conversation-state design consider". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -3488,15 +3261,12 @@ cards:
   - multiple-choice
 - uid: DF104358-2A8E-4BE0-9C98-6DCF93AC6DE6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does a patch operation do? Answer: Modifies selected properties of an item without replacing the whole document. {{S1}}
-
-    - Why choose a consistency level carefully? Answer: It balances freshness and ordering guarantees against availability and latency. {{S2}}
-
-    - What does retrieval-augmented generation add to an AI application? Answer: It can match both explicit terms and semantic similarity. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does a patch operation do?" is "Modifies selected properties of an item without replacing the whole document.". {{S1}}
+    - The proposed response to "Why choose a consistency level carefully?" is "It balances freshness and ordering guarantees against availability and latency.". {{S2}}
+    - The proposed response to "What does retrieval-augmented generation add to an AI application?" is "It can match both explicit terms and semantic similarity.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3542,14 +3312,8 @@ cards:
   - yes-no
 - uid: 80B42104-469A-46B9-897A-2F7833C0E85D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does strong consistency guarantee in supported configurations?
-
-
-    **Proposed answer:** Replicas may temporarily return older data but converge when updates stop.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does strong consistency guarantee in supported configurations? **Proposed answer:** Replicas may temporarily return older data but converge when updates stop. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Reads observe the most recently committed write.'
   elements:
   - id: SOLUTION
@@ -3568,11 +3332,8 @@ cards:
   - solution-evaluation
 - uid: E4FE7A14-BE73-4AEA-8EAC-F63A01FFCDDC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does strong consistency guarantee in supported configurations?
-
-
-    {{CHOICE}}
+  question: |-
+    What should reads observe under strong consistency in a supported configuration? Select the best answer from the list. {{CHOICE}}
   answer: Reads observe the most recently committed write.
   elements:
   - id: CHOICE
@@ -3594,7 +3355,8 @@ cards:
   - drop-down
 - uid: F5397489-4F57-4F7A-971C-000D2F1C03E4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does strong consistency guarantee in supported configurations?
+  question: |-
+    What should reads observe under strong consistency in a supported configuration?
   answer: Reads observe the most recently committed write.
   elements: []
   tags:
@@ -3603,11 +3365,8 @@ cards:
   - open-question
 - uid: 84353C42-F642-4A36-940C-D9375B28FC7C
   instructions: Choose the best answer.
-  question: >-
-    What does strong consistency guarantee in supported configurations?
-
-
-    {{CHOICE}}
+  question: |-
+    What should reads observe under strong consistency in a supported configuration? Choose the best answer. {{CHOICE}}
   answer: Reads observe the most recently committed write.
   elements:
   - id: CHOICE
@@ -3630,15 +3389,12 @@ cards:
   - single-choice
 - uid: 6B38BB20-D67C-42DC-9DAE-3DCB8E6FD1D9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why parameterize Cosmos DB SQL queries? Answer: RU usage, throttling, latency, availability, storage, and query performance. {{S1}}
-
-    - What does eventual consistency allow? Answer: Replicas may temporarily return older data but converge when updates stop. {{S2}}
-
-    - What makes a Cosmos DB client resilient? Answer: To recover from supported accidental deletion or data-loss scenarios. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why parameterize Cosmos DB SQL queries?" is "RU usage, throttling, latency, availability, storage, and query performance.". {{S1}}
+    - The proposed response to "What does eventual consistency allow?" is "Replicas may temporarily return older data but converge when updates stop.". {{S2}}
+    - The proposed response to "What makes a Cosmos DB client resilient?" is "To recover from supported accidental deletion or data-loss scenarios.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3684,15 +3440,12 @@ cards:
   - yes-no
 - uid: 569268A3-6835-4238-BAC3-F4607311365E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does eventual consistency allow? {{M1}}
-
-    - What is the value of combining keyword and vector retrieval? {{M2}}
-
-    - What do vector embeddings represent in AI applications? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Consistency allow of eventual: {{M1}}
+    - Definition of the value of combining keyword and vector retrieval: {{M2}}
+    - Response to "What do vector embeddings represent in AI applications?": {{M3}}
   answer: >-
     - What does eventual consistency allow? Answer: Replicas may temporarily return older data but converge when updates stop.
 
@@ -3745,14 +3498,8 @@ cards:
   - matching
 - uid: BFFB52D9-89DC-4F90-A697-2DC01FD22A42
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does eventual consistency allow?
-
-
-    **Proposed answer:** They support conditional updates that detect conflicting item modifications.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does eventual consistency allow? **Proposed answer:** They support conditional updates that detect conflicting item modifications. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Replicas may temporarily return older data but converge when updates stop.'
   elements:
   - id: SOLUTION
@@ -3771,11 +3518,8 @@ cards:
   - solution-evaluation
 - uid: 14214D57-C082-48CC-9C54-AB69F3415D4D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does eventual consistency allow?
-
-
-    {{CHOICE}}
+  question: |-
+    What may reads return temporarily under eventual consistency, and what happens when updates stop? Select the best answer from the list. {{CHOICE}}
   answer: Replicas may temporarily return older data but converge when updates stop.
   elements:
   - id: CHOICE
@@ -3797,11 +3541,8 @@ cards:
   - drop-down
 - uid: 4061DDD3-D297-45A7-A309-701D9E5E5648
   instructions: Choose the best answer.
-  question: >-
-    What is a common benefit of session consistency?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which description best defines a common benefit of session consistency in Azure Cosmos DB? {{CHOICE}}
   answer: Read-your-writes behavior within the same client session.
   elements:
   - id: CHOICE
@@ -3824,7 +3565,8 @@ cards:
   - single-choice
 - uid: F39F19E7-F0E8-4185-9A15-AE4B9F0D7E9C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "When may a composite index help"; "Why configure a private endpoint for a Cosmos DB account"; "What is a common benefit of session consistency". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -3858,15 +3600,12 @@ cards:
   - multiple-choice
 - uid: ADD86531-A2B2-4D92-AEF3-0050F512E97B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a common benefit of session consistency? Answer: Read-your-writes behavior within the same client session. {{S1}}
-
-    - What does a patch operation do? Answer: A marker used to resume retrieval of additional query result pages. {{S2}}
-
-    - What should conversation-state design consider? Answer: To improve locality, resilience, and availability for distributed users. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is a common benefit of session consistency?" is "Read-your-writes behavior within the same client session.". {{S1}}
+    - The proposed response to "What does a patch operation do?" is "A marker used to resume retrieval of additional query result pages.". {{S2}}
+    - The proposed response to "What should conversation-state design consider?" is "To improve locality, resilience, and availability for distributed users.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3912,15 +3651,12 @@ cards:
   - yes-no
 - uid: 21073A58-5CF2-49FD-A6D0-BE5E5CE0D55D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does the Cosmos DB change feed support? {{M1}}
-
-    - What is a common benefit of session consistency? {{M2}}
-
-    - How are ETags useful? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Cosmos db change feed support of the: {{M1}}
+    - Definition of a common benefit of session consistency: {{M2}}
+    - Approach to areing ETags useful: {{M3}}
   answer: >-
     - What does the Cosmos DB change feed support? Answer: Processing records of changes to items for downstream applications.
 
@@ -3973,11 +3709,8 @@ cards:
   - matching
 - uid: 595460D2-91B6-4426-A0A5-3D9FDD3F8F7A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why replicate Cosmos DB data across regions?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for replicating Cosmos DB data across regions. Select the best answer from the list. {{CHOICE}}
   answer: To improve locality, resilience, and availability for distributed users.
   elements:
   - id: CHOICE
@@ -3999,7 +3732,8 @@ cards:
   - drop-down
 - uid: D4A6765B-59DF-46D6-AC03-E6AE9E24AE25
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why replicate Cosmos DB data across regions?
+  question: |-
+    What is the rationale for replicating Cosmos DB data across regions?
   answer: To improve locality, resilience, and availability for distributed users.
   elements: []
   tags:
@@ -4008,11 +3742,8 @@ cards:
   - open-question
 - uid: EFEFB354-214F-4D37-8987-3822D2AE1284
   instructions: Choose the best answer.
-  question: >-
-    Why replicate Cosmos DB data across regions?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for replicating Cosmos DB data across regions? {{CHOICE}}
   answer: To improve locality, resilience, and availability for distributed users.
   elements:
   - id: CHOICE
@@ -4035,7 +3766,8 @@ cards:
   - single-choice
 - uid: AEB7D907-7C1D-4C61-8A13-ECDF783C9D4E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is a query continuation token"; "Why replicate Cosmos DB data across regions"; "Why encrypt application data at rest and in transit". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -4069,15 +3801,12 @@ cards:
   - multiple-choice
 - uid: 8B732DFF-E11A-4903-96BF-5D398D2133CD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should Cosmos DB regional failover planning cover? {{M1}}
-
-    - What should be considered when optimizing Cosmos DB cost? {{M2}}
-
-    - What does time to live control? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Response to "What should Cosmos DB regional failover planning cover?": {{M1}}
+    - Response to "What should be considered when optimizing Cosmos DB cost?": {{M2}}
+    - To live control of time: {{M3}}
   answer: >-
     - What should Cosmos DB regional failover planning cover? Answer: Preferred regions, read/write behavior, consistency, and application retry logic.
 
@@ -4130,14 +3859,8 @@ cards:
   - matching
 - uid: D71FBE6E-FD05-4DDD-9D05-06361948FB71
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should Cosmos DB regional failover planning cover?
-
-
-    **Proposed answer:** Preferred regions, read/write behavior, consistency, and application retry logic.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What should Cosmos DB regional failover planning cover? **Proposed answer:** Preferred regions, read/write behavior, consistency, and application retry logic. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Preferred regions, read/write behavior, consistency, and application retry logic.
   elements:
   - id: SOLUTION
@@ -4156,11 +3879,8 @@ cards:
   - solution-evaluation
 - uid: F04183FC-29CA-47FC-A2D5-A0EF22992E94
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should Cosmos DB regional failover planning cover?
-
-
-    {{CHOICE}}
+  question: |-
+    Which items should Cosmos DB regional failover planning cover. Select the best answer from the list. {{CHOICE}}
   answer: Preferred regions, read/write behavior, consistency, and application retry logic.
   elements:
   - id: CHOICE
@@ -4182,7 +3902,8 @@ cards:
   - drop-down
 - uid: D45DEE87-D839-4945-846C-8C20B64E7F12
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should Cosmos DB regional failover planning cover?
+  question: |-
+    Which items should Cosmos DB regional failover planning cover?
   answer: Preferred regions, read/write behavior, consistency, and application retry logic.
   elements: []
   tags:
@@ -4191,7 +3912,8 @@ cards:
   - open-question
 - uid: 3B5B16C7-A9BA-482A-8F7D-0B395338477A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why test real traffic patterns before finalizing a partition key"; "How should applications react to HTTP 429 responses"; "What does a patch operation do". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -4225,15 +3947,12 @@ cards:
   - multiple-choice
 - uid: A3A3AB29-E9F4-441C-AA07-2FF771BA749E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should applications react to HTTP 429 responses? Answer: Respect retry-after guidance and implement bounded retries with backoff. {{S1}}
-
-    - Why test real traffic patterns before finalizing a partition key? Answer: It balances freshness and ordering guarantees against availability and latency. {{S2}}
-
-    - What is a common benefit of session consistency? Answer: Who can perform eligible data operations on Cosmos DB resources. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "How should applications react to HTTP 429 responses?" is "Respect retry-after guidance and implement bounded retries with backoff.". {{S1}}
+    - The proposed response to "Why test real traffic patterns before finalizing a partition key?" is "It balances freshness and ordering guarantees against availability and latency.". {{S2}}
+    - The proposed response to "What is a common benefit of session consistency?" is "Who can perform eligible data operations on Cosmos DB resources.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4279,15 +3998,12 @@ cards:
   - yes-no
 - uid: 6FF4282C-8399-42E0-AEB6-01D09B9918CD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why customize an indexing policy? {{M1}}
-
-    - What is a common benefit of session consistency? {{M2}}
-
-    - How should applications react to HTTP 429 responses? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for customizing an indexing policy: {{M1}}
+    - Definition of a common benefit of session consistency: {{M2}}
+    - Approach to shoulding applications react to HTTP 429 responses: {{M3}}
   answer: >-
     - Why customize an indexing policy? Answer: To balance query performance against write overhead and storage cost.
 
@@ -4340,14 +4056,8 @@ cards:
   - matching
 - uid: 8E0C0642-64B6-4899-A6B9-B28C2F77E836
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should applications react to HTTP 429 responses?
-
-
-    **Proposed answer:** Respect retry-after guidance and implement bounded retries with backoff.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** How should applications react to HTTP 429 responses? **Proposed answer:** Respect retry-after guidance and implement bounded retries with backoff. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Respect retry-after guidance and implement bounded retries with backoff.
   elements:
   - id: SOLUTION
@@ -4366,7 +4076,8 @@ cards:
   - solution-evaluation
 - uid: 06666990-18DD-425B-8359-9F31DE54B7DA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why reuse Cosmos DB SDK client instances?
+  question: |-
+    What is the rationale for reusing Cosmos DB SDK client instances?
   answer: It improves connection reuse and avoids unnecessary resource overhead.
   elements: []
   tags:
@@ -4375,11 +4086,8 @@ cards:
   - open-question
 - uid: C866FC46-1CB5-41A5-A364-302B6FB01FDE
   instructions: Choose the best answer.
-  question: >-
-    Why reuse Cosmos DB SDK client instances?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for reusing Cosmos DB SDK client instances? {{CHOICE}}
   answer: It improves connection reuse and avoids unnecessary resource overhead.
   elements:
   - id: CHOICE
@@ -4402,7 +4110,8 @@ cards:
   - single-choice
 - uid: E4139674-9654-4C59-A938-57909CDB071E
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why reuse Cosmos DB SDK client instances"; "How should applications react to HTTP 429 responses"; "What should be considered when optimizing Cosmos DB cost". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -4436,15 +4145,12 @@ cards:
   - multiple-choice
 - uid: 936AAE24-38C6-4B9D-AB5A-01876DA18C63
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can Cosmos DB support an AI agent's memory? Answer: A selected number of Request Units per second available to a resource. {{S1}}
-
-    - Why reuse Cosmos DB SDK client instances? Answer: It improves connection reuse and avoids unnecessary resource overhead. {{S2}}
-
-    - What defines a logical partition? Answer: All items sharing the same partition key value. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "How can Cosmos DB support an AI agent's memory?" is "A selected number of Request Units per second available to a resource.". {{S1}}
+    - The proposed response to "Why reuse Cosmos DB SDK client instances?" is "It improves connection reuse and avoids unnecessary resource overhead.". {{S2}}
+    - The proposed response to "What defines a logical partition?" is "All items sharing the same partition key value.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4490,14 +4196,8 @@ cards:
   - yes-no
 - uid: 62E7243B-3044-49FC-8378-DF4BE1E3AB82
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why prefer managed identity to embedded Cosmos DB keys when supported?
-
-
-    **Proposed answer:** Who can perform eligible data operations on Cosmos DB resources.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** Why prefer managed identity to embedded Cosmos DB keys when supported? **Proposed answer:** Who can perform eligible data operations on Cosmos DB resources. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: It reduces secret management and supports identity-based access control.'
   elements:
   - id: SOLUTION
@@ -4516,11 +4216,8 @@ cards:
   - solution-evaluation
 - uid: 5EEAC2AC-6EE3-4559-A013-561AF1FD37D8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why prefer managed identity to embedded Cosmos DB keys when supported?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for preferring managed identity to embedded Cosmos DB keys when supported. Select the best answer from the list. {{CHOICE}}
   answer: It reduces secret management and supports identity-based access control.
   elements:
   - id: CHOICE
@@ -4542,7 +4239,8 @@ cards:
   - drop-down
 - uid: F079F68C-A9FC-4BE8-BD71-5C5070C17FF9
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why prefer managed identity to embedded Cosmos DB keys when supported?
+  question: |-
+    What is the rationale for preferring managed identity to embedded Cosmos DB keys when supported?
   answer: It reduces secret management and supports identity-based access control.
   elements: []
   tags:
@@ -4551,11 +4249,8 @@ cards:
   - open-question
 - uid: A52A12C1-4D30-4775-A383-E03B3AF3D7B2
   instructions: Choose the best answer.
-  question: >-
-    Why prefer managed identity to embedded Cosmos DB keys when supported?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for preferring managed identity to embedded Cosmos DB keys when supported? {{CHOICE}}
   answer: It reduces secret management and supports identity-based access control.
   elements:
   - id: CHOICE
@@ -4578,15 +4273,12 @@ cards:
   - single-choice
 - uid: 3FA70AEB-7AD7-4D35-AD8A-D7F7665AA778
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How are ETags useful? Answer: Modifies selected properties of an item without replacing the whole document. {{S1}}
-
-    - What does data-plane RBAC control in Cosmos DB? Answer: Who can perform eligible data operations on Cosmos DB resources. {{S2}}
-
-    - Why define backup and restore requirements for Cosmos DB? Answer: To recover from supported accidental deletion or data-loss scenarios. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "How are ETags useful?" is "Modifies selected properties of an item without replacing the whole document.". {{S1}}
+    - The proposed response to "What does data-plane RBAC control in Cosmos DB?" is "Who can perform eligible data operations on Cosmos DB resources.". {{S2}}
+    - The proposed response to "Why define backup and restore requirements for Cosmos DB?" is "To recover from supported accidental deletion or data-loss scenarios.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4632,15 +4324,12 @@ cards:
   - yes-no
 - uid: DC30C3DF-E4FB-481D-98F8-14BB1979C751
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does data-plane RBAC control in Cosmos DB? {{M1}}
-
-    - What is a benefit of hierarchical partition keys where supported? {{M2}}
-
-    - What should Cosmos DB regional failover planning cover? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Rbac control in cosmos db of data-plane: {{M1}}
+    - Definition of a benefit of hierarchical partition keys where supported: {{M2}}
+    - Response to "What should Cosmos DB regional failover planning cover?": {{M3}}
   answer: >-
     - What does data-plane RBAC control in Cosmos DB? Answer: Who can perform eligible data operations on Cosmos DB resources.
 
@@ -4693,14 +4382,8 @@ cards:
   - matching
 - uid: C0B41548-D5AB-4CB1-AA04-BECC90AFDC06
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does data-plane RBAC control in Cosmos DB?
-
-
-    **Proposed answer:** Automatic expiration and deletion of eligible items after a specified period.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does data-plane RBAC control in Cosmos DB? **Proposed answer:** Automatic expiration and deletion of eligible items after a specified period. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Who can perform eligible data operations on Cosmos DB resources.'
   elements:
   - id: SOLUTION
@@ -4719,11 +4402,8 @@ cards:
   - solution-evaluation
 - uid: B0A5DED9-9854-4794-B3C2-2D101557F444
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does data-plane RBAC control in Cosmos DB?
-
-
-    {{CHOICE}}
+  question: |-
+    Whose ability to perform eligible data operations is governed by data-plane RBAC in Cosmos DB? Select the best answer from the list. {{CHOICE}}
   answer: Who can perform eligible data operations on Cosmos DB resources.
   elements:
   - id: CHOICE
@@ -4745,11 +4425,8 @@ cards:
   - drop-down
 - uid: 85FD5A7B-7C8C-4BE2-BE9B-4AA9DF549089
   instructions: Choose the best answer.
-  question: >-
-    Why configure a private endpoint for a Cosmos DB account?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for configuring a private endpoint for a Cosmos DB account? {{CHOICE}}
   answer: To access the database through private network connectivity.
   elements:
   - id: CHOICE
@@ -4772,7 +4449,8 @@ cards:
   - single-choice
 - uid: 9B16E5A5-C0A2-4D8F-B6E2-A83FDDD6B979
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why can point reads be cheaper than general queries"; "What is a hot partition"; "Why configure a private endpoint for a Cosmos DB account". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -4806,15 +4484,12 @@ cards:
   - multiple-choice
 - uid: 11C09F00-EB90-400F-8363-4DE43E4E42F8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why configure a private endpoint for a Cosmos DB account? Answer: To recover from supported accidental deletion or data-loss scenarios. {{S1}}
-
-    - What does provisioned throughput configure? Answer: To recover from supported accidental deletion or data-loss scenarios. {{S2}}
-
-    - Why reuse Cosmos DB SDK client instances? Answer: It improves connection reuse and avoids unnecessary resource overhead. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why configure a private endpoint for a Cosmos DB account?" is "To recover from supported accidental deletion or data-loss scenarios.". {{S1}}
+    - The proposed response to "What does provisioned throughput configure?" is "To recover from supported accidental deletion or data-loss scenarios.". {{S2}}
+    - The proposed response to "Why reuse Cosmos DB SDK client instances?" is "It improves connection reuse and avoids unnecessary resource overhead.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4860,15 +4535,12 @@ cards:
   - yes-no
 - uid: 2B4E0C85-E314-4040-9FF6-AADCE5F06318
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a common benefit of session consistency? {{M1}}
-
-    - Why configure a private endpoint for a Cosmos DB account? {{M2}}
-
-    - Why test real traffic patterns before finalizing a partition key? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Definition of a common benefit of session consistency: {{M1}}
+    - Reason for configuring a private endpoint for a Cosmos DB account: {{M2}}
+    - Reason for testing real traffic patterns before finalizing a partition key: {{M3}}
   answer: >-
     - What is a common benefit of session consistency? Answer: Read-your-writes behavior within the same client session.
 
@@ -4921,11 +4593,8 @@ cards:
   - matching
 - uid: A452B94E-C9A8-446D-9E01-F9C4D59E1312
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why encrypt application data at rest and in transit?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for encrypting application data at rest and in transit. Select the best answer from the list. {{CHOICE}}
   answer: To protect confidentiality of stored and transmitted information.
   elements:
   - id: CHOICE
@@ -4947,7 +4616,8 @@ cards:
   - drop-down
 - uid: 86151CCE-B0DF-42D5-BF82-2B02BA532959
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why encrypt application data at rest and in transit?
+  question: |-
+    What is the rationale for encrypting application data at rest and in transit?
   answer: To protect confidentiality of stored and transmitted information.
   elements: []
   tags:
@@ -4956,11 +4626,8 @@ cards:
   - open-question
 - uid: 9A834D63-9C10-4AF9-8A84-C64B03FF6478
   instructions: Choose the best answer.
-  question: >-
-    Why encrypt application data at rest and in transit?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for encrypting application data at rest and in transit? {{CHOICE}}
   answer: To protect confidentiality of stored and transmitted information.
   elements:
   - id: CHOICE
@@ -4983,7 +4650,8 @@ cards:
   - single-choice
 - uid: A4E6542D-3F2A-4590-8165-C335866E5D96
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why encrypt application data at rest and in transit"; "What is the scope of a Cosmos DB transactional batch"; "Why choose a consistency level carefully". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -5017,15 +4685,12 @@ cards:
   - multiple-choice
 - uid: 6673F9A6-0A4A-4A09-B6B6-3AE1C23FAD23
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can Cosmos DB support an AI agent's memory? {{M1}}
-
-    - Why define backup and restore requirements for Cosmos DB? {{M2}}
-
-    - How should applications react to HTTP 429 responses? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Approach to caning Cosmos DB support an AI agent's memory: {{M1}}
+    - Reason for defining backup and restore requirements for Cosmos DB: {{M2}}
+    - Approach to shoulding applications react to HTTP 429 responses: {{M3}}
   answer: >-
     - How can Cosmos DB support an AI agent's memory? Answer: Store conversation state, task context, and durable application records.
 
@@ -5078,14 +4743,8 @@ cards:
   - matching
 - uid: 1005557B-CBFB-481D-B5CC-13E9D736843E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why define backup and restore requirements for Cosmos DB?
-
-
-    **Proposed answer:** RU usage, throttling, latency, availability, storage, and query performance.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    A data project must satisfy this scenario: **Proposed answer:** RU usage, throttling, latency, availability, storage, and query performance. Is the proposed answer correct?. Which Azure Cosmos DB concept or service best fits? {{SOLUTION}}
   answer: 'No. The correct answer is: To recover from supported accidental deletion or data-loss scenarios.'
   elements:
   - id: SOLUTION
@@ -5104,11 +4763,8 @@ cards:
   - solution-evaluation
 - uid: E28EDE68-CA98-478F-A5B7-D814A50373B2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why define backup and restore requirements for Cosmos DB?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for defining backup and restore requirements for Cosmos DB. Select the best answer from the list. {{CHOICE}}
   answer: To recover from supported accidental deletion or data-loss scenarios.
   elements:
   - id: CHOICE
@@ -5130,7 +4786,8 @@ cards:
   - drop-down
 - uid: BF6152E4-5E90-4EF6-9181-F04C63394F30
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why define backup and restore requirements for Cosmos DB?
+  question: |-
+    What is the rationale for defining backup and restore requirements for Cosmos DB?
   answer: To recover from supported accidental deletion or data-loss scenarios.
   elements: []
   tags:
@@ -5139,7 +4796,8 @@ cards:
   - open-question
 - uid: 5E780F47-50E9-412C-82B5-786C20DA81BD
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "How can Cosmos DB support an AI agent's memory"; "What does provisioned throughput configure"; "What do vector embeddings represent in AI applications". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -5173,15 +4831,12 @@ cards:
   - multiple-choice
 - uid: 6464B0CB-2CF4-4DFC-A13F-BD9ED7B20B27
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What do vector embeddings represent in AI applications? Answer: Numerical representations of semantic meaning used for similarity comparisons. {{S1}}
-
-    - Why customize an indexing policy? Answer: Regional awareness, retry logic, timeouts, and graceful handling of transient faults. {{S2}}
-
-    - What is the scope of a Cosmos DB transactional batch? Answer: To access the database through private network connectivity. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What do vector embeddings represent in AI applications?" is "Numerical representations of semantic meaning used for similarity comparisons.". {{S1}}
+    - The proposed response to "Why customize an indexing policy?" is "Regional awareness, retry logic, timeouts, and graceful handling of transient faults.". {{S2}}
+    - The proposed response to "What is the scope of a Cosmos DB transactional batch?" is "To access the database through private network connectivity.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5227,15 +4882,12 @@ cards:
   - yes-no
 - uid: 74F11FE8-B0C3-463D-9155-4C68B9E22F07
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why test real traffic patterns before finalizing a partition key? {{M1}}
-
-    - Why integrate operational Cosmos DB data with Microsoft Fabric? {{M2}}
-
-    - What do vector embeddings represent in AI applications? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for testing real traffic patterns before finalizing a partition key: {{M1}}
+    - Reason for integrateing operational Cosmos DB data with Microsoft Fabric: {{M2}}
+    - Response to "What do vector embeddings represent in AI applications?": {{M3}}
   answer: >-
     - Why test real traffic patterns before finalizing a partition key? Answer: An apparently reasonable key may create hotspots or expensive cross-partition queries.
 
@@ -5288,14 +4940,8 @@ cards:
   - matching
 - uid: 8E766946-3984-44E7-AB03-1771436BCC68
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What do vector embeddings represent in AI applications?
-
-
-    **Proposed answer:** Processing records of changes to items for downstream applications.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What do vector embeddings represent in AI applications? **Proposed answer:** Processing records of changes to items for downstream applications. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Numerical representations of semantic meaning used for similarity comparisons.'
   elements:
   - id: SOLUTION
@@ -5314,7 +4960,8 @@ cards:
   - solution-evaluation
 - uid: 3B25931B-BD35-4FF6-9F19-E84C653B6FCA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is vector search used for?
+  question: |-
+    What purpose does vector search serve in Azure Cosmos DB?
   answer: Retrieving items with embeddings similar to a query vector.
   elements: []
   tags:
@@ -5323,11 +4970,8 @@ cards:
   - open-question
 - uid: 3FB0970E-71C2-4430-890F-3B318E4F0A9C
   instructions: Choose the best answer.
-  question: >-
-    What is vector search used for?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What purpose does vector search serve in Azure Cosmos DB? {{CHOICE}}
   answer: Retrieving items with embeddings similar to a query vector.
   elements:
   - id: CHOICE
@@ -5350,7 +4994,8 @@ cards:
   - single-choice
 - uid: D0A39B4E-EE2E-402B-BC83-70A90060C1F7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is vector search used for"; "When may a composite index help"; "Why prefer managed identity to embedded Cosmos DB keys when supported". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -5384,15 +5029,12 @@ cards:
   - multiple-choice
 - uid: 4737D159-A90D-4A49-8BE4-5C1ACFACDE9C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why parameterize Cosmos DB SQL queries? Answer: To access the database through private network connectivity. {{S1}}
-
-    - What is vector search used for? Answer: Retrieving items with embeddings similar to a query vector. {{S2}}
-
-    - Why choose a consistency level carefully? Answer: Replicas may temporarily return older data but converge when updates stop. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why parameterize Cosmos DB SQL queries?" is "To access the database through private network connectivity.". {{S1}}
+    - The proposed response to "What is vector search used for?" is "Retrieving items with embeddings similar to a query vector.". {{S2}}
+    - The proposed response to "Why choose a consistency level carefully?" is "Replicas may temporarily return older data but converge when updates stop.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5438,14 +5080,8 @@ cards:
   - yes-no
 - uid: 82A46F1B-912E-4F94-911A-03F84A82138B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does retrieval-augmented generation add to an AI application?
-
-
-    **Proposed answer:** It retrieves relevant data and supplies it as grounding context for model generation.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What does retrieval-augmented generation add to an AI application? **Proposed answer:** It retrieves relevant data and supplies it as grounding context for model generation. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. It retrieves relevant data and supplies it as grounding context for model generation.
   elements:
   - id: SOLUTION
@@ -5464,11 +5100,8 @@ cards:
   - solution-evaluation
 - uid: 82A2D65A-AF4E-485D-A364-C295D7DB390C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does retrieval-augmented generation add to an AI application?
-
-
-    {{CHOICE}}
+  question: |-
+    How does retrieval-augmented generation ground model output in relevant data? Select the best answer from the list. {{CHOICE}}
   answer: It retrieves relevant data and supplies it as grounding context for model generation.
   elements:
   - id: CHOICE
@@ -5490,7 +5123,8 @@ cards:
   - drop-down
 - uid: 353D8071-13D5-479D-8E79-8ACCD9FBB735
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does retrieval-augmented generation add to an AI application?
+  question: |-
+    How does retrieval-augmented generation ground model output in relevant data?
   answer: It retrieves relevant data and supplies it as grounding context for model generation.
   elements: []
   tags:
@@ -5499,11 +5133,8 @@ cards:
   - open-question
 - uid: B283311E-8962-49B4-A618-F3853E41A852
   instructions: Choose the best answer.
-  question: >-
-    What does retrieval-augmented generation add to an AI application?
-
-
-    {{CHOICE}}
+  question: |-
+    How does retrieval-augmented generation ground model output in relevant data? Choose the best answer. {{CHOICE}}
   answer: It retrieves relevant data and supplies it as grounding context for model generation.
   elements:
   - id: CHOICE
@@ -5526,15 +5157,12 @@ cards:
   - single-choice
 - uid: 2FE8F217-5653-4496-8A2D-34B3569108CC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What do vector embeddings represent in AI applications? Answer: To improve locality, resilience, and availability for distributed users. {{S1}}
-
-    - Why keep retrieval data trustworthy and current? Answer: Outdated or irrelevant context can reduce answer accuracy. {{S2}}
-
-    - What is the scope of a Cosmos DB transactional batch? Answer: To support analytical queries and insights without redesigning the transactional application. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What do vector embeddings represent in AI applications?" is "To improve locality, resilience, and availability for distributed users.". {{S1}}
+    - The proposed response to "Why keep retrieval data trustworthy and current?" is "Outdated or irrelevant context can reduce answer accuracy.". {{S2}}
+    - The proposed response to "What is the scope of a Cosmos DB transactional batch?" is "To support analytical queries and insights without redesigning the transactional application.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5580,15 +5208,12 @@ cards:
   - yes-no
 - uid: A24A0F20-A723-4815-868D-4AD5A36B63AD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why keep retrieval data trustworthy and current? {{M1}}
-
-    - What does the Cosmos DB change feed support? {{M2}}
-
-    - What does time to live control? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for keeping retrieval data trustworthy and current: {{M1}}
+    - Cosmos db change feed support of the: {{M2}}
+    - To live control of time: {{M3}}
   answer: >-
     - Why keep retrieval data trustworthy and current? Answer: Outdated or irrelevant context can reduce answer accuracy.
 
@@ -5641,14 +5266,8 @@ cards:
   - matching
 - uid: 7913A56E-71F2-4DE4-8E77-F1F62839CA11
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why keep retrieval data trustworthy and current?
-
-
-    **Proposed answer:** Partitioning, privacy, retention, and efficient retrieval by conversation or user.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** Why keep retrieval data trustworthy and current? **Proposed answer:** Partitioning, privacy, retention, and efficient retrieval by conversation or user. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Outdated or irrelevant context can reduce answer accuracy.'
   elements:
   - id: SOLUTION
@@ -5667,11 +5286,8 @@ cards:
   - solution-evaluation
 - uid: 7AA75708-B7D1-4532-8EB9-B573491DF1C4
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why keep retrieval data trustworthy and current?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for keeping retrieval data trustworthy and current. Select the best answer from the list. {{CHOICE}}
   answer: Outdated or irrelevant context can reduce answer accuracy.
   elements:
   - id: CHOICE
@@ -5693,11 +5309,8 @@ cards:
   - drop-down
 - uid: C2497284-D254-4E82-BF1C-A65A31283484
   instructions: Choose the best answer.
-  question: >-
-    How can Cosmos DB support an AI agent's memory?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which approach can help Cosmos DB support an AI agent's memory? {{CHOICE}}
   answer: Store conversation state, task context, and durable application records.
   elements:
   - id: CHOICE
@@ -5720,7 +5333,8 @@ cards:
   - single-choice
 - uid: F6ACAA6F-BBCB-4778-840F-D3879010CAFF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "How can Cosmos DB support an AI agent's memory"; "Why reuse Cosmos DB SDK client instances"; "Why can point reads be cheaper than general queries". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -5754,15 +5368,12 @@ cards:
   - multiple-choice
 - uid: 26667E32-1736-4161-A553-E3B0870969CE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can Cosmos DB support an AI agent's memory? Answer: Outdated or irrelevant context can reduce answer accuracy. {{S1}}
-
-    - Why prefer managed identity to embedded Cosmos DB keys when supported? Answer: It reduces secret management and supports identity-based access control. {{S2}}
-
-    - What is a Request Unit in Azure Cosmos DB? Answer: Outdated or irrelevant context can reduce answer accuracy. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "How can Cosmos DB support an AI agent's memory?" is "Outdated or irrelevant context can reduce answer accuracy.". {{S1}}
+    - The proposed response to "Why prefer managed identity to embedded Cosmos DB keys when supported?" is "It reduces secret management and supports identity-based access control.". {{S2}}
+    - The proposed response to "What is a Request Unit in Azure Cosmos DB?" is "Outdated or irrelevant context can reduce answer accuracy.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5808,15 +5419,12 @@ cards:
   - yes-no
 - uid: D3F937D5-9B61-4EBA-9D79-FB69330168EF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When consider serverless Cosmos DB throughput? {{M1}}
-
-    - How can Cosmos DB support an AI agent's memory? {{M2}}
-
-    - Why can point reads be cheaper than general queries? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Response to "When consider serverless Cosmos DB throughput?": {{M1}}
+    - Approach to caning Cosmos DB support an AI agent's memory: {{M2}}
+    - Reason for caning point reads be cheaper than general queries: {{M3}}
   answer: >-
     - When consider serverless Cosmos DB throughput? Answer: For eligible intermittent workloads with low sustained traffic and pay-per-operation preferences.
 
@@ -5869,11 +5477,8 @@ cards:
   - matching
 - uid: B9813EC0-E8C8-4099-8C40-EB738E6CAC36
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should conversation-state design consider?
-
-
-    {{CHOICE}}
+  question: |-
+    Which items should conversation-state design consider. Select the best answer from the list. {{CHOICE}}
   answer: Partitioning, privacy, retention, and efficient retrieval by conversation or user.
   elements:
   - id: CHOICE
@@ -5895,7 +5500,8 @@ cards:
   - drop-down
 - uid: 3C9D5931-079A-4AC8-97A8-53E6A18F3FA7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should conversation-state design consider?
+  question: |-
+    Which items should conversation-state design consider?
   answer: Partitioning, privacy, retention, and efficient retrieval by conversation or user.
   elements: []
   tags:
@@ -5904,11 +5510,8 @@ cards:
   - open-question
 - uid: 80C4C7E2-0349-495D-B32D-100963C3F7DE
   instructions: Choose the best answer.
-  question: >-
-    What should conversation-state design consider?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which items should conversation-state design consider? {{CHOICE}}
   answer: Partitioning, privacy, retention, and efficient retrieval by conversation or user.
   elements:
   - id: CHOICE
@@ -5931,7 +5534,8 @@ cards:
   - single-choice
 - uid: 25800F67-9497-4B3A-8A41-843BAE38052C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why configure a private endpoint for a Cosmos DB account"; "What should conversation-state design consider"; "What is a common benefit of session consistency". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -5965,15 +5569,12 @@ cards:
   - multiple-choice
 - uid: 7411D6AA-B689-4FA7-98BE-7113DE5360C7
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the value of combining keyword and vector retrieval? {{M1}}
-
-    - What should Cosmos DB regional failover planning cover? {{M2}}
-
-    - Why can point reads be cheaper than general queries? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Definition of the value of combining keyword and vector retrieval: {{M1}}
+    - Response to "What should Cosmos DB regional failover planning cover?": {{M2}}
+    - Reason for caning point reads be cheaper than general queries: {{M3}}
   answer: >-
     - What is the value of combining keyword and vector retrieval? Answer: It can match both explicit terms and semantic similarity.
 
@@ -6026,14 +5627,8 @@ cards:
   - matching
 - uid: 5499B8E9-B690-4CF3-8AAD-A34DB874871C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the value of combining keyword and vector retrieval?
-
-
-    **Proposed answer:** It can match both explicit terms and semantic similarity.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What is the value of combining keyword and vector retrieval? **Proposed answer:** It can match both explicit terms and semantic similarity. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. It can match both explicit terms and semantic similarity.
   elements:
   - id: SOLUTION
@@ -6052,11 +5647,8 @@ cards:
   - solution-evaluation
 - uid: 25113479-20A0-4FF2-87B7-E1201B0A9B68
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the value of combining keyword and vector retrieval?
-
-
-    {{CHOICE}}
+  question: |-
+    What benefit can a team gain from combininging keyword and vector retrieval. Select the best answer from the list. {{CHOICE}}
   answer: It can match both explicit terms and semantic similarity.
   elements:
   - id: CHOICE
@@ -6078,7 +5670,8 @@ cards:
   - drop-down
 - uid: 8E1360C4-A37B-4E59-B681-7BDCC47FA00C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the value of combining keyword and vector retrieval?
+  question: |-
+    What benefit can a team gain from combininging keyword and vector retrieval?
   answer: It can match both explicit terms and semantic similarity.
   elements: []
   tags:
@@ -6087,7 +5680,8 @@ cards:
   - open-question
 - uid: 73D37740-6921-4D6A-80D8-CEC17A884BDC
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why integrate operational Cosmos DB data with Microsoft Fabric"; "What do Cosmos DB query metrics help reveal"; "What makes a Cosmos DB client resilient". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -6121,15 +5715,12 @@ cards:
   - multiple-choice
 - uid: 1BDA8BC1-F2ED-4855-93A3-79D77B8B6B10
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why integrate operational Cosmos DB data with Microsoft Fabric? Answer: Replicas may temporarily return older data but converge when updates stop. {{S1}}
-
-    - What should conversation-state design consider? Answer: Partitioning, privacy, retention, and efficient retrieval by conversation or user. {{S2}}
-
-    - When consider serverless Cosmos DB throughput? Answer: For eligible intermittent workloads with low sustained traffic and pay-per-operation preferences. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why integrate operational Cosmos DB data with Microsoft Fabric?" is "Replicas may temporarily return older data but converge when updates stop.". {{S1}}
+    - The proposed response to "What should conversation-state design consider?" is "Partitioning, privacy, retention, and efficient retrieval by conversation or user.". {{S2}}
+    - The proposed response to "When consider serverless Cosmos DB throughput?" is "For eligible intermittent workloads with low sustained traffic and pay-per-operation preferences.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6175,15 +5766,12 @@ cards:
   - yes-no
 - uid: EBD44A53-7B74-46AE-A4C0-D58DB13E677D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does strong consistency guarantee in supported configurations? {{M1}}
-
-    - Why keep retrieval data trustworthy and current? {{M2}}
-
-    - Why integrate operational Cosmos DB data with Microsoft Fabric? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Consistency guarantee in supported configurations of strong: {{M1}}
+    - Reason for keeping retrieval data trustworthy and current: {{M2}}
+    - Reason for integrateing operational Cosmos DB data with Microsoft Fabric: {{M3}}
   answer: >-
     - What does strong consistency guarantee in supported configurations? Answer: Reads observe the most recently committed write.
 
@@ -6236,14 +5824,8 @@ cards:
   - matching
 - uid: F2C4AE80-407A-44E3-97E2-AEA2B07FDCA3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why integrate operational Cosmos DB data with Microsoft Fabric?
-
-
-    **Proposed answer:** To support analytical queries and insights without redesigning the transactional application.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** Why integrate operational Cosmos DB data with Microsoft Fabric? **Proposed answer:** To support analytical queries and insights without redesigning the transactional application. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. To support analytical queries and insights without redesigning the transactional application.
   elements:
   - id: SOLUTION
@@ -6262,7 +5844,8 @@ cards:
   - solution-evaluation
 - uid: 32668B9C-A54F-425A-8A79-13CCC09EBC00
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should be monitored in Cosmos DB workloads?
+  question: |-
+    Which items should be monitored in Cosmos DB workloads?
   answer: RU usage, throttling, latency, availability, storage, and query performance.
   elements: []
   tags:
@@ -6271,11 +5854,8 @@ cards:
   - open-question
 - uid: 452B8814-094C-45BE-A3EE-FA17738F4F85
   instructions: Choose the best answer.
-  question: >-
-    What should be monitored in Cosmos DB workloads?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which items should be monitored in Cosmos DB workloads? {{CHOICE}}
   answer: RU usage, throttling, latency, availability, storage, and query performance.
   elements:
   - id: CHOICE
@@ -6298,7 +5878,8 @@ cards:
   - single-choice
 - uid: 00947B71-1F00-442B-8C08-3A9FBCCEF720
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is the value of combining keyword and vector retrieval"; "What should be monitored in Cosmos DB workloads"; "Why prefer managed identity to embedded Cosmos DB keys when supported". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -6332,15 +5913,12 @@ cards:
   - multiple-choice
 - uid: 4D017CFE-D301-4952-9FFF-752895F118F5
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a benefit of hierarchical partition keys where supported? Answer: They support more flexible large-scale distribution based on multiple partition levels. {{S1}}
-
-    - What should be monitored in Cosmos DB workloads? Answer: Preferred regions, read/write behavior, consistency, and application retry logic. {{S2}}
-
-    - What does eventual consistency allow? Answer: Replicas may temporarily return older data but converge when updates stop. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is a benefit of hierarchical partition keys where supported?" is "They support more flexible large-scale distribution based on multiple partition levels.". {{S1}}
+    - The proposed response to "What should be monitored in Cosmos DB workloads?" is "Preferred regions, read/write behavior, consistency, and application retry logic.". {{S2}}
+    - The proposed response to "What does eventual consistency allow?" is "Replicas may temporarily return older data but converge when updates stop.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6386,14 +5964,8 @@ cards:
   - yes-no
 - uid: FC13BAA1-E462-4A21-9779-FC520F482BC6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why test real traffic patterns before finalizing a partition key?
-
-
-    **Proposed answer:** All items sharing the same partition key value.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** Why test real traffic patterns before finalizing a partition key? **Proposed answer:** All items sharing the same partition key value. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: An apparently reasonable key may create hotspots or expensive cross-partition queries.'
   elements:
   - id: SOLUTION
@@ -6412,11 +5984,8 @@ cards:
   - solution-evaluation
 - uid: 1168F992-DB67-4897-8200-2245248D3308
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why test real traffic patterns before finalizing a partition key?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for testing real traffic patterns before finalizing a partition key. Select the best answer from the list. {{CHOICE}}
   answer: An apparently reasonable key may create hotspots or expensive cross-partition queries.
   elements:
   - id: CHOICE
@@ -6438,7 +6007,8 @@ cards:
   - drop-down
 - uid: 73E4DA90-072C-4A86-9CD2-6C9686213307
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why test real traffic patterns before finalizing a partition key?
+  question: |-
+    What is the rationale for testing real traffic patterns before finalizing a partition key?
   answer: An apparently reasonable key may create hotspots or expensive cross-partition queries.
   elements: []
   tags:
@@ -6447,11 +6017,8 @@ cards:
   - open-question
 - uid: 5EE631EB-AA39-460B-8533-0750C55EE538
   instructions: Choose the best answer.
-  question: >-
-    Why test real traffic patterns before finalizing a partition key?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: What is the rationale for testing real traffic patterns before finalizing a partition key? {{CHOICE}}
   answer: An apparently reasonable key may create hotspots or expensive cross-partition queries.
   elements:
   - id: CHOICE
@@ -6474,15 +6041,12 @@ cards:
   - single-choice
 - uid: BD0F5950-EA86-44A8-9ED0-3EE5C00080AB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why estimate Request Unit consumption? Answer: For supported queries filtering or ordering by multiple properties. {{S1}}
-
-    - What should be considered when optimizing Cosmos DB cost? Answer: Throughput mode, indexing, partitioning, data volume, and query efficiency. {{S2}}
-
-    - What is the value of combining keyword and vector retrieval? Answer: It can match both explicit terms and semantic similarity. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why estimate Request Unit consumption?" is "For supported queries filtering or ordering by multiple properties.". {{S1}}
+    - The proposed response to "What should be considered when optimizing Cosmos DB cost?" is "Throughput mode, indexing, partitioning, data volume, and query efficiency.". {{S2}}
+    - The proposed response to "What is the value of combining keyword and vector retrieval?" is "It can match both explicit terms and semantic similarity.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6528,15 +6092,12 @@ cards:
   - yes-no
 - uid: FA282016-AF65-447E-9B85-1628CEF73F77
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should conversation-state design consider? {{M1}}
-
-    - Why configure a private endpoint for a Cosmos DB account? {{M2}}
-
-    - What should be considered when optimizing Cosmos DB cost? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Response to "What should conversation-state design consider?": {{M1}}
+    - Reason for configuring a private endpoint for a Cosmos DB account: {{M2}}
+    - Response to "What should be considered when optimizing Cosmos DB cost?": {{M3}}
   answer: >-
     - What should conversation-state design consider? Answer: Partitioning, privacy, retention, and efficient retrieval by conversation or user.
 
@@ -6589,14 +6150,8 @@ cards:
   - matching
 - uid: B03F4495-216D-452A-9895-8AD82DE69104
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should be considered when optimizing Cosmos DB cost?
-
-
-    **Proposed answer:** Throughput mode, indexing, partitioning, data volume, and query efficiency.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: For Azure Cosmos DB, explain the purpose and appropriate use of this capability: **Question:** What should be considered when optimizing Cosmos DB cost? **Proposed answer:** Throughput mode, indexing, partitioning, data volume, and query efficiency. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Throughput mode, indexing, partitioning, data volume, and query efficiency.
   elements:
   - id: SOLUTION
@@ -6615,11 +6170,8 @@ cards:
   - solution-evaluation
 - uid: 542C6FD1-3751-4F85-A933-EB61DCDECE69
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should be considered when optimizing Cosmos DB cost?
-
-
-    {{CHOICE}}
+  question: |-
+    Which items should be considered when optimizing Cosmos DB cost. Select the best answer from the list. {{CHOICE}}
   answer: Throughput mode, indexing, partitioning, data volume, and query efficiency.
   elements:
   - id: CHOICE
@@ -6641,11 +6193,8 @@ cards:
   - drop-down
 - uid: F9ABBE4D-DF94-49AB-B889-D8DE279E8829
   instructions: Choose the best answer.
-  question: >-
-    What makes a Cosmos DB client resilient?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure Cosmos DB question: Which characteristics make a Cosmos DB client resilient? {{CHOICE}}
   answer: Regional awareness, retry logic, timeouts, and graceful handling of transient faults.
   elements:
   - id: CHOICE
@@ -6668,7 +6217,8 @@ cards:
   - single-choice
 - uid: 9230882C-0627-41E8-8AFC-6CB729D0B1A7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is a query continuation token"; "What makes a Cosmos DB client resilient"; "Why test real traffic patterns before finalizing a partition key". Select every question-and-answer pairing that is accurate for Azure Cosmos DB.
   answer: >-
     Correct statements:
 
@@ -6702,15 +6252,12 @@ cards:
   - multiple-choice
 - uid: 932F756A-79F3-46D4-8B54-5E51077B163A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why encrypt application data at rest and in transit? Answer: RU usage, throttling, latency, availability, storage, and query performance. {{S1}}
-
-    - Why define backup and restore requirements for Cosmos DB? Answer: To plan throughput capacity and manage database costs. {{S2}}
-
-    - What makes a Cosmos DB client resilient? Answer: Regional awareness, retry logic, timeouts, and graceful handling of transient faults. {{S3}}
+  question: |-
+    For each proposed Azure Cosmos DB claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why encrypt application data at rest and in transit?" is "RU usage, throttling, latency, availability, storage, and query performance.". {{S1}}
+    - The proposed response to "Why define backup and restore requirements for Cosmos DB?" is "To plan throughput capacity and manage database costs.". {{S2}}
+    - The proposed response to "What makes a Cosmos DB client resilient?" is "Regional awareness, retry logic, timeouts, and graceful handling of transient faults.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6756,15 +6303,12 @@ cards:
   - yes-no
 - uid: C87B316A-C3B1-4576-818F-77B594045E1C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why estimate Request Unit consumption? {{M1}}
-
-    - What makes a Cosmos DB client resilient? {{M2}}
-
-    - How are ETags useful? {{M3}}
+  question: |-
+    For each Azure Cosmos DB prompt, select the explanation or response that fits it.
+    
+    - Reason for estimating Request Unit consumption: {{M1}}
+    - Response to "What makes a Cosmos DB client resilient?": {{M2}}
+    - Approach to areing ETags useful: {{M3}}
   answer: >-
     - Why estimate Request Unit consumption? Answer: To plan throughput capacity and manage database costs.
 

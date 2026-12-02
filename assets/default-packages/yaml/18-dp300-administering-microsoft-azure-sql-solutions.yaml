@@ -5,11 +5,8 @@ language: en
 cards:
 - uid: 1CEB96ED-9CB5-4B05-B4C7-3FD961C339B4
   instructions: Choose the best answer.
-  question: >-
-    What is Azure SQL Database?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which description best defines Azure SQL Database in Azure SQL? {{CHOICE}}
   answer: A managed relational database service that removes much of the database-server administration burden.
   elements:
   - id: CHOICE
@@ -32,7 +29,8 @@ cards:
   - single-choice
 - uid: E58B773B-A430-4197-BD8C-30F7F0EE51EB
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "When does Azure SQL Database serverless help"; "How can SQL platform costs be reduced responsibly"; "What is Azure SQL Database". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -66,15 +64,12 @@ cards:
   - multiple-choice
 - uid: F8C44B51-5EA9-4A20-AB4A-306DC67D26BE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is Azure SQL Database? Answer: To improve repeatability, reduce manual error, and standardize operations. {{S1}}
-
-    - What is Microsoft Defender for SQL intended to improve? Answer: Security posture and threat detection for eligible SQL deployments. {{S2}}
-
-    - How should application database permissions be granted? Answer: To improve repeatability, reduce manual error, and standardize operations. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is Azure SQL Database?" is "To improve repeatability, reduce manual error, and standardize operations.". {{S1}}
+    - The proposed response to "What is Microsoft Defender for SQL intended to improve?" is "Security posture and threat detection for eligible SQL deployments.". {{S2}}
+    - The proposed response to "How should application database permissions be granted?" is "To improve repeatability, reduce manual error, and standardize operations.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -120,15 +115,12 @@ cards:
   - yes-no
 - uid: 8D46A23E-5A55-4680-9062-AEA141ED1E67
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does dynamic data masking do? {{M1}}
-
-    - Why monitor database I/O latency? {{M2}}
-
-    - What is Azure SQL Database? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Function of dynamic data masking: {{M1}}
+    - Reason for monitoring database I/O latency: {{M2}}
+    - Definition of Azure SQL Database: {{M3}}
   answer: >-
     - What does dynamic data masking do? Answer: Obscures selected query output for nonprivileged users; it is not a substitute for access control.
 
@@ -181,11 +173,8 @@ cards:
   - matching
 - uid: D78C36E3-EE4D-4D30-B852-6AEEA15CC813
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is Azure SQL Managed Instance appropriate?
-
-
-    {{CHOICE}}
+  question: |-
+    Under what workload conditions should an administrator choose Azure SQL Managed Instance. Select the best answer from the list. {{CHOICE}}
   answer: When applications need broad SQL Server compatibility with managed platform operations.
   elements:
   - id: CHOICE
@@ -207,7 +196,8 @@ cards:
   - drop-down
 - uid: 608BD7EF-38B9-4BCF-9C18-666752BC365E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is Azure SQL Managed Instance appropriate?
+  question: |-
+    Under what workload conditions should an administrator choose Azure SQL Managed Instance?
   answer: When applications need broad SQL Server compatibility with managed platform operations.
   elements: []
   tags:
@@ -216,11 +206,8 @@ cards:
   - open-question
 - uid: BEDC7CD9-DCAC-49DB-9774-DFB670CB2969
   instructions: Choose the best answer.
-  question: >-
-    When is Azure SQL Managed Instance appropriate?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Under what workload conditions should an administrator choose Azure SQL Managed Instance? {{CHOICE}}
   answer: When applications need broad SQL Server compatibility with managed platform operations.
   elements:
   - id: CHOICE
@@ -243,7 +230,8 @@ cards:
   - single-choice
 - uid: F3ED8D90-3A21-48A1-852B-30038D5949B0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "When is Always Encrypted helpful"; "When consider Azure SQL Database Hyperscale"; "When is Azure SQL Managed Instance appropriate". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -277,15 +265,12 @@ cards:
   - multiple-choice
 - uid: 379277B0-875B-4ABD-B8D6-7249B13801B1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can wait statistics help troubleshoot performance? {{M1}}
-
-    - Why run appropriate database integrity checks? {{M2}}
-
-    - When is SQL Server on an Azure virtual machine useful? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Approach to caning wait statistics help troubleshoot performance: {{M1}}
+    - Reason for running appropriate database integrity checks: {{M2}}
+    - Conditions for SQL Server on an Azure virtual machine useful: {{M3}}
   answer: >-
     - How can wait statistics help troubleshoot performance? Answer: They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks.
 
@@ -338,14 +323,8 @@ cards:
   - matching
 - uid: 05877FA0-D452-454A-B3BA-08A499193E6E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is SQL Server on an Azure virtual machine useful?
-
-
-    **Proposed answer:** Unsupported features and behavioral differences can affect the target deployment.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** When is SQL Server on an Azure virtual machine useful? **Proposed answer:** Unsupported features and behavioral differences can affect the target deployment. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: When the workload requires operating-system and SQL Server instance-level control.'
   elements:
   - id: SOLUTION
@@ -364,11 +343,8 @@ cards:
   - solution-evaluation
 - uid: 5BB0CB82-5C70-4092-A275-8910BCC2E007
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is SQL Server on an Azure virtual machine useful?
-
-
-    {{CHOICE}}
+  question: |-
+    In what circumstances would SQL Server on an Azure virtual machine be useful. Select the best answer from the list. {{CHOICE}}
   answer: When the workload requires operating-system and SQL Server instance-level control.
   elements:
   - id: CHOICE
@@ -390,7 +366,8 @@ cards:
   - drop-down
 - uid: 5268AB25-073C-431E-8F99-64BAA1E58EBC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is SQL Server on an Azure virtual machine useful?
+  question: |-
+    In what circumstances would SQL Server on an Azure virtual machine be useful?
   answer: When the workload requires operating-system and SQL Server instance-level control.
   elements: []
   tags:
@@ -399,7 +376,8 @@ cards:
   - open-question
 - uid: 472A29AA-2EE3-4767-941F-CFA49F9638AC
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "How can SQL platform costs be reduced responsibly"; "What determines the Azure SQL deployment model"; "What does a failover group simplify". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -433,15 +411,12 @@ cards:
   - multiple-choice
 - uid: 5F381356-4460-495D-AD86-CCF645CF518E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What determines the Azure SQL deployment model? Answer: Scheduling supported database maintenance and operational jobs in compatible SQL deployments. {{S1}}
-
-    - Why examine a SQL execution plan? Answer: To understand how the optimizer executes a query and identify expensive operations. {{S2}}
-
-    - Why define a maintenance window for database changes? Answer: To reduce disruption and coordinate operational impact with stakeholders. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What determines the Azure SQL deployment model?" is "Scheduling supported database maintenance and operational jobs in compatible SQL deployments.". {{S1}}
+    - The proposed response to "Why examine a SQL execution plan?" is "To understand how the optimizer executes a query and identify expensive operations.". {{S2}}
+    - The proposed response to "Why define a maintenance window for database changes?" is "To reduce disruption and coordinate operational impact with stakeholders.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -487,15 +462,12 @@ cards:
   - yes-no
 - uid: 421976FA-BAA6-426C-BBB3-50BE0D3B3C2A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why examine a SQL execution plan? {{M1}}
-
-    - What makes a useful database alert? {{M2}}
-
-    - What determines the Azure SQL deployment model? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for examineing a SQL execution plan: {{M1}}
+    - Response to "What makes a useful database alert?": {{M2}}
+    - Response to "What determines the Azure SQL deployment model?": {{M3}}
   answer: >-
     - Why examine a SQL execution plan? Answer: To understand how the optimizer executes a query and identify expensive operations.
 
@@ -548,14 +520,8 @@ cards:
   - matching
 - uid: EDA0DAD1-B184-4ED3-B72A-75E889FD1922
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What determines the Azure SQL deployment model?
-
-
-    **Proposed answer:** Required compatibility, administrative control, availability, features, and budget.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What determines the Azure SQL deployment model? **Proposed answer:** Required compatibility, administrative control, availability, features, and budget. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Required compatibility, administrative control, availability, features, and budget.
   elements:
   - id: SOLUTION
@@ -574,7 +540,8 @@ cards:
   - solution-evaluation
 - uid: A527B1A9-A9E5-41A9-AAA9-F6608609123E
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why evaluate Azure SQL service tiers?
+  question: |-
+    What is the rationale for evaluating Azure SQL service tiers?
   answer: They provide different performance, cost, scale, and availability characteristics.
   elements: []
   tags:
@@ -583,11 +550,8 @@ cards:
   - open-question
 - uid: 8A4A2251-A68A-4D60-AE28-3E719A57B044
   instructions: Choose the best answer.
-  question: >-
-    Why evaluate Azure SQL service tiers?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for evaluating Azure SQL service tiers? {{CHOICE}}
   answer: They provide different performance, cost, scale, and availability characteristics.
   elements:
   - id: CHOICE
@@ -610,7 +574,8 @@ cards:
   - single-choice
 - uid: A0F02D27-2304-4B09-ACBB-FB0F272F5FFE
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "When is Azure SQL Managed Instance appropriate"; "Why evaluate Azure SQL service tiers"; "What does RTO represent for databases". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -644,15 +609,12 @@ cards:
   - multiple-choice
 - uid: 56110CC1-66D8-47F2-BA85-8AFEBE3201BD
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What may sustained high database CPU utilization indicate? Answer: Managing failover and stable connection endpoints across supported SQL resources. {{S1}}
-
-    - Why evaluate Azure SQL service tiers? Answer: Managing failover and stable connection endpoints across supported SQL resources. {{S2}}
-
-    - How can Azure Monitor support Azure SQL administration? Answer: Collect platform metrics, diagnostics, and alerts for SQL resources. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What may sustained high database CPU utilization indicate?" is "Managing failover and stable connection endpoints across supported SQL resources.". {{S1}}
+    - The proposed response to "Why evaluate Azure SQL service tiers?" is "Managing failover and stable connection endpoints across supported SQL resources.". {{S2}}
+    - The proposed response to "How can Azure Monitor support Azure SQL administration?" is "Collect platform metrics, diagnostics, and alerts for SQL resources.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -698,14 +660,8 @@ cards:
   - yes-no
 - uid: 497DDDC6-6F76-4806-8F9D-F8DF3F6058F0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When does Azure SQL Database serverless help?
-
-
-    **Proposed answer:** For intermittent workloads that benefit from automatic compute scaling and pause behavior where supported.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** When does Azure SQL Database serverless help? **Proposed answer:** For intermittent workloads that benefit from automatic compute scaling and pause behavior where supported. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. For intermittent workloads that benefit from automatic compute scaling and pause behavior where supported.
   elements:
   - id: SOLUTION
@@ -724,11 +680,8 @@ cards:
   - solution-evaluation
 - uid: F9F9AA8B-5D01-4D77-9EE3-696276995A5D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When does Azure SQL Database serverless help?
-
-
-    {{CHOICE}}
+  question: |-
+    Which usage pattern makes Azure SQL Database serverless useful. Select the best answer from the list. {{CHOICE}}
   answer: For intermittent workloads that benefit from automatic compute scaling and pause behavior where supported.
   elements:
   - id: CHOICE
@@ -750,7 +703,8 @@ cards:
   - drop-down
 - uid: 192EA850-D29F-4C43-A389-993EF41195BE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When does Azure SQL Database serverless help?
+  question: |-
+    Which usage pattern makes Azure SQL Database serverless useful?
   answer: For intermittent workloads that benefit from automatic compute scaling and pause behavior where supported.
   elements: []
   tags:
@@ -759,11 +713,8 @@ cards:
   - open-question
 - uid: 6CC6CCAA-F316-4CF9-B99B-EB92EA91D4A9
   instructions: Choose the best answer.
-  question: >-
-    When does Azure SQL Database serverless help?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which usage pattern makes Azure SQL Database serverless useful? {{CHOICE}}
   answer: For intermittent workloads that benefit from automatic compute scaling and pause behavior where supported.
   elements:
   - id: CHOICE
@@ -786,15 +737,12 @@ cards:
   - single-choice
 - uid: 9EC239A3-165B-4BFB-9FF0-80E238C9A5F3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why configure long-term backup retention? Answer: To retain recovery points for extended compliance or business requirements. {{S1}}
-
-    - What does point-in-time restore achieve? Answer: Restores a database to an eligible earlier moment within the configured retention window. {{S2}}
-
-    - What does an Azure SQL elastic pool optimize? Answer: To avoid embedding long-lived database passwords in application configuration. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why configure long-term backup retention?" is "To retain recovery points for extended compliance or business requirements.". {{S1}}
+    - The proposed response to "What does point-in-time restore achieve?" is "Restores a database to an eligible earlier moment within the configured retention window.". {{S2}}
+    - The proposed response to "What does an Azure SQL elastic pool optimize?" is "To avoid embedding long-lived database passwords in application configuration.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -840,15 +788,12 @@ cards:
   - yes-no
 - uid: F8BC4CC3-EB97-477A-A884-6279B89B3092
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When is Azure SQL Managed Instance appropriate? {{M1}}
-
-    - What does an Azure SQL elastic pool optimize? {{M2}}
-
-    - How can wait statistics help troubleshoot performance? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Suitable circumstances for Azure SQL Managed Instance: {{M1}}
+    - Azure sql elastic pool optimize of an: {{M2}}
+    - Approach to caning wait statistics help troubleshoot performance: {{M3}}
   answer: >-
     - When is Azure SQL Managed Instance appropriate? Answer: When applications need broad SQL Server compatibility with managed platform operations.
 
@@ -901,14 +846,8 @@ cards:
   - matching
 - uid: B7C58232-72A2-4984-902F-94C1F967E972
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does an Azure SQL elastic pool optimize?
-
-
-    **Proposed answer:** Cost sharing across multiple databases with variable usage patterns.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What does an Azure SQL elastic pool optimize? **Proposed answer:** Cost sharing across multiple databases with variable usage patterns. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Cost sharing across multiple databases with variable usage patterns.
   elements:
   - id: SOLUTION
@@ -927,11 +866,8 @@ cards:
   - solution-evaluation
 - uid: E5CAD1B6-C443-4EF4-AB75-C8E3A7C53C91
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does an Azure SQL elastic pool optimize?
-
-
-    {{CHOICE}}
+  question: |-
+    Which shared capacity concern can an Azure SQL elastic pool help address? Select the best answer from the list. {{CHOICE}}
   answer: Cost sharing across multiple databases with variable usage patterns.
   elements:
   - id: CHOICE
@@ -953,11 +889,8 @@ cards:
   - drop-down
 - uid: BB72CBB9-242E-478C-8B63-980D8A15ACBC
   instructions: Choose the best answer.
-  question: >-
-    What is the purpose of automated backups in Azure SQL?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which description best defines the purpose of automated backups in Azure SQL in Azure SQL? {{CHOICE}}
   answer: Enable supported point-in-time restoration and other recovery scenarios.
   elements:
   - id: CHOICE
@@ -980,7 +913,8 @@ cards:
   - single-choice
 - uid: 9079A3F7-20B2-4335-8681-65313287A5E8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is the purpose of automated backups in Azure SQL"; "What does dynamic data masking do"; "Why conduct database failover and restore exercises". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -1014,15 +948,12 @@ cards:
   - multiple-choice
 - uid: 9B8DA10C-C120-4780-A94D-4305920E6B84
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What data supports SQL capacity planning? Answer: Historical CPU, I/O, storage, memory, and workload growth trends. {{S1}}
-
-    - What is the purpose of automated backups in Azure SQL? Answer: To reduce disruption and coordinate operational impact with stakeholders. {{S2}}
-
-    - Why use read-only replicas where supported? Answer: To offload appropriate read workloads from the primary database. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What data supports SQL capacity planning?" is "Historical CPU, I/O, storage, memory, and workload growth trends.". {{S1}}
+    - The proposed response to "What is the purpose of automated backups in Azure SQL?" is "To reduce disruption and coordinate operational impact with stakeholders.". {{S2}}
+    - The proposed response to "Why use read-only replicas where supported?" is "To offload appropriate read workloads from the primary database.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1068,15 +999,12 @@ cards:
   - yes-no
 - uid: 7F4BF83A-2B0A-4929-A8DB-8C80CF3B5828
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the purpose of automated backups in Azure SQL? {{M1}}
-
-    - Why conduct database failover and restore exercises? {{M2}}
-
-    - How can wait statistics help troubleshoot performance? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Definition of the purpose of automated backups in Azure SQL: {{M1}}
+    - Reason for conducting database failover and restore exercises: {{M2}}
+    - Approach to caning wait statistics help troubleshoot performance: {{M3}}
   answer: >-
     - What is the purpose of automated backups in Azure SQL? Answer: Enable supported point-in-time restoration and other recovery scenarios.
 
@@ -1129,11 +1057,8 @@ cards:
   - matching
 - uid: 590D6AA8-D2BA-4FAD-B094-72B7EC95C1E7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does point-in-time restore achieve?
-
-
-    {{CHOICE}}
+  question: |-
+    Which outcome does point-in-time restore provide. Select the best answer from the list. {{CHOICE}}
   answer: Restores a database to an eligible earlier moment within the configured retention window.
   elements:
   - id: CHOICE
@@ -1155,7 +1080,8 @@ cards:
   - drop-down
 - uid: 0EBFF9FE-2C5F-443E-B158-07FCFBA2B085
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does point-in-time restore achieve?
+  question: |-
+    Which outcome does point-in-time restore provide?
   answer: Restores a database to an eligible earlier moment within the configured retention window.
   elements: []
   tags:
@@ -1164,11 +1090,8 @@ cards:
   - open-question
 - uid: 9B937E37-469C-4FA1-B073-A3086D182039
   instructions: Choose the best answer.
-  question: >-
-    What does point-in-time restore achieve?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which outcome does point-in-time restore provide? {{CHOICE}}
   answer: Restores a database to an eligible earlier moment within the configured retention window.
   elements:
   - id: CHOICE
@@ -1191,7 +1114,8 @@ cards:
   - single-choice
 - uid: FF17C746-C8B4-4B5A-80CB-E150B1563E52
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What does dynamic data masking do"; "What does point-in-time restore achieve"; "What does an Azure SQL elastic pool optimize". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -1225,15 +1149,12 @@ cards:
   - multiple-choice
 - uid: 8665DF4C-3006-4AED-9C31-65AA9447F49A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why configure long-term backup retention? {{M1}}
-
-    - What is Microsoft Defender for SQL intended to improve? {{M2}}
-
-    - What should be verified after modifying an expensive query? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for configuring long-term backup retention: {{M1}}
+    - Definition of Microsoft Defender for SQL intended to improve: {{M2}}
+    - Response to "What should be verified after modifying an expensive query?": {{M3}}
   answer: >-
     - Why configure long-term backup retention? Answer: To retain recovery points for extended compliance or business requirements.
 
@@ -1286,14 +1207,8 @@ cards:
   - matching
 - uid: 8354B6E6-224F-4B4D-BA86-F8A7EFB93FBB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why configure long-term backup retention?
-
-
-    **Proposed answer:** Recording configured database events for investigation and compliance.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Why configure long-term backup retention? **Proposed answer:** Recording configured database events for investigation and compliance. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: To retain recovery points for extended compliance or business requirements.'
   elements:
   - id: SOLUTION
@@ -1312,11 +1227,8 @@ cards:
   - solution-evaluation
 - uid: 18451089-2953-4BF8-A908-1B267276AC6A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why configure long-term backup retention?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for configuring long-term backup retention. Select the best answer from the list. {{CHOICE}}
   answer: To retain recovery points for extended compliance or business requirements.
   elements:
   - id: CHOICE
@@ -1338,7 +1250,8 @@ cards:
   - drop-down
 - uid: 7E424163-0C4C-4DCF-ACE6-6F406EF47B95
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why configure long-term backup retention?
+  question: |-
+    What is the rationale for configuring long-term backup retention?
   answer: To retain recovery points for extended compliance or business requirements.
   elements: []
   tags:
@@ -1347,7 +1260,8 @@ cards:
   - open-question
 - uid: 33DAF8C0-6BC4-4E43-8BA1-A857A7808155
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Where is SQL Server Agent relevant"; "What does active geo-replication provide for Azure SQL Database"; "When does Azure SQL Database serverless help". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -1381,15 +1295,12 @@ cards:
   - multiple-choice
 - uid: B4696A21-AC62-4596-8425-C4F1A6183288
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should be validated after a database migration? Answer: Data completeness, schema, permissions, application connectivity, and performance. {{S1}}
-
-    - What is the purpose of automated backups in Azure SQL? Answer: Grant only the permissions required for the application's actual operations. {{S2}}
-
-    - What does active geo-replication provide for Azure SQL Database? Answer: Asynchronous replication to readable secondary databases in another region. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What should be validated after a database migration?" is "Data completeness, schema, permissions, application connectivity, and performance.". {{S1}}
+    - The proposed response to "What is the purpose of automated backups in Azure SQL?" is "Grant only the permissions required for the application's actual operations.". {{S2}}
+    - The proposed response to "What does active geo-replication provide for Azure SQL Database?" is "Asynchronous replication to readable secondary databases in another region.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1435,15 +1346,12 @@ cards:
   - yes-no
 - uid: 469FE43C-B407-45ED-954D-B5AB282C9819
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why conduct database failover and restore exercises? {{M1}}
-
-    - What does active geo-replication provide for Azure SQL Database? {{M2}}
-
-    - When is Always Encrypted helpful? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for conducting database failover and restore exercises: {{M1}}
+    - Geo-replication provide for azure sql database of active: {{M2}}
+    - Conditions for Always Encrypted helpful: {{M3}}
   answer: >-
     - Why conduct database failover and restore exercises? Answer: To verify procedures and real recovery behavior before incidents occur.
 
@@ -1496,14 +1404,8 @@ cards:
   - matching
 - uid: 681CE562-1AE9-4481-818D-1EBEFD11167F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does active geo-replication provide for Azure SQL Database?
-
-
-    **Proposed answer:** Asynchronous replication to readable secondary databases in another region.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What does active geo-replication provide for Azure SQL Database? **Proposed answer:** Asynchronous replication to readable secondary databases in another region. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Asynchronous replication to readable secondary databases in another region.
   elements:
   - id: SOLUTION
@@ -1522,7 +1424,8 @@ cards:
   - solution-evaluation
 - uid: 50684976-82B1-4C4F-B5A8-47E10642D93A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does a failover group simplify?
+  question: |-
+    Which task does a failover group make easier?
   answer: Managing failover and stable connection endpoints across supported SQL resources.
   elements: []
   tags:
@@ -1531,11 +1434,8 @@ cards:
   - open-question
 - uid: 5CCB7290-BD46-4AE0-A249-965E988E8315
   instructions: Choose the best answer.
-  question: >-
-    What does a failover group simplify?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which task does a failover group make easier? {{CHOICE}}
   answer: Managing failover and stable connection endpoints across supported SQL resources.
   elements:
   - id: CHOICE
@@ -1558,7 +1458,8 @@ cards:
   - single-choice
 - uid: E2E5FBF4-3E83-46FA-9A4D-CD53F2E14881
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What does dynamic data masking do"; "What does a failover group simplify"; "How can wait statistics help troubleshoot performance". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -1592,15 +1493,12 @@ cards:
   - multiple-choice
 - uid: CC16A146-E240-45D5-A1B0-246FBDBD3840
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - When is Azure SQL Managed Instance appropriate? Answer: When applications need broad SQL Server compatibility with managed platform operations. {{S1}}
-
-    - What problem does row-level security solve? Answer: Restricts which table rows users can access based on predicates and security policy. {{S2}}
-
-    - What does a failover group simplify? Answer: Slow storage can increase query and transaction times. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "When is Azure SQL Managed Instance appropriate?" is "When applications need broad SQL Server compatibility with managed platform operations.". {{S1}}
+    - The proposed response to "What problem does row-level security solve?" is "Restricts which table rows users can access based on predicates and security policy.". {{S2}}
+    - The proposed response to "What does a failover group simplify?" is "Slow storage can increase query and transaction times.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1646,14 +1544,8 @@ cards:
   - yes-no
 - uid: 69BFE3C7-4682-44E2-8833-95E23F17FA13
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does RPO represent for databases?
-
-
-    **Proposed answer:** The maximum tolerated time-based data loss after failure.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What does RPO represent for databases? **Proposed answer:** The maximum tolerated time-based data loss after failure. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. The maximum tolerated time-based data loss after failure.
   elements:
   - id: SOLUTION
@@ -1672,11 +1564,8 @@ cards:
   - solution-evaluation
 - uid: 8620079F-6BC5-47E3-8244-76FF8B11F64D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does RPO represent for databases?
-
-
-    {{CHOICE}}
+  question: |-
+    Which data-loss limit does RPO define for a database? Select the best answer from the list. {{CHOICE}}
   answer: The maximum tolerated time-based data loss after failure.
   elements:
   - id: CHOICE
@@ -1698,7 +1587,8 @@ cards:
   - drop-down
 - uid: B87FDA20-7BFC-47BB-BE63-56C3EDCDE159
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does RPO represent for databases?
+  question: |-
+    Which data-loss limit does RPO define for a database?
   answer: The maximum tolerated time-based data loss after failure.
   elements: []
   tags:
@@ -1707,11 +1597,8 @@ cards:
   - open-question
 - uid: E5F0C10B-B798-41EE-BCED-5310DBEC4181
   instructions: Choose the best answer.
-  question: >-
-    What does RPO represent for databases?
-
-
-    {{CHOICE}}
+  question: |-
+    Which data-loss limit does RPO define for a database? Choose the best answer. {{CHOICE}}
   answer: The maximum tolerated time-based data loss after failure.
   elements:
   - id: CHOICE
@@ -1734,15 +1621,12 @@ cards:
   - single-choice
 - uid: C60EB6D0-06F8-4C74-9AF2-052A0CFD8E81
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does RTO represent for databases? Answer: The target time needed to resume service after an outage. {{S1}}
-
-    - Why should index maintenance be workload-aware? Answer: Database files and backups at rest using encryption. {{S2}}
-
-    - Why conduct database failover and restore exercises? Answer: Query plans and runtime performance history, including regressions. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does RTO represent for databases?" is "The target time needed to resume service after an outage.". {{S1}}
+    - The proposed response to "Why should index maintenance be workload-aware?" is "Database files and backups at rest using encryption.". {{S2}}
+    - The proposed response to "Why conduct database failover and restore exercises?" is "Query plans and runtime performance history, including regressions.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -1788,15 +1672,12 @@ cards:
   - yes-no
 - uid: 92E19573-87F8-4F9C-AF15-03DB168E1FE1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does Query Store help administrators investigate? {{M1}}
-
-    - What does RTO represent for databases? {{M2}}
-
-    - What does transparent data encryption protect? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Store help administrators investigate of Query: {{M1}}
+    - Represent for databases of RTO: {{M2}}
+    - Data encryption protect of transparent: {{M3}}
   answer: >-
     - What does Query Store help administrators investigate? Answer: Query plans and runtime performance history, including regressions.
 
@@ -1849,14 +1730,8 @@ cards:
   - matching
 - uid: 6F81FE32-C387-40F7-854A-87247F6408F7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does RTO represent for databases?
-
-
-    **Proposed answer:** The target time needed to resume service after an outage.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What does RTO represent for databases? **Proposed answer:** The target time needed to resume service after an outage. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. The target time needed to resume service after an outage.
   elements:
   - id: SOLUTION
@@ -1875,11 +1750,8 @@ cards:
   - solution-evaluation
 - uid: D81AAC58-E9D4-466B-9131-39C0DF5856A6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does RTO represent for databases?
-
-
-    {{CHOICE}}
+  question: |-
+    Which service-restoration time target does RTO express? Select the best answer from the list. {{CHOICE}}
   answer: The target time needed to resume service after an outage.
   elements:
   - id: CHOICE
@@ -1901,11 +1773,8 @@ cards:
   - drop-down
 - uid: F0C0508D-128C-4B27-AEAB-685BE4B0818E
   instructions: Choose the best answer.
-  question: >-
-    What does transparent data encryption protect?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which information does transparent data encryption protect? {{CHOICE}}
   answer: Database files and backups at rest using encryption.
   elements:
   - id: CHOICE
@@ -1928,7 +1797,8 @@ cards:
   - single-choice
 - uid: 79F7B0E5-7B0C-446F-BAB2-A38DD310C16D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What does transparent data encryption protect"; "Why use a private endpoint for Azure SQL"; "What does RTO represent for databases". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -1962,15 +1832,12 @@ cards:
   - multiple-choice
 - uid: 6FCFF54F-81CF-42C1-A903-EDBECCD41E84
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What may sustained high database CPU utilization indicate? Answer: Demand, inefficient queries, or insufficient compute capacity. {{S1}}
-
-    - What does RPO represent for databases? Answer: Cost sharing across multiple databases with variable usage patterns. {{S2}}
-
-    - What does transparent data encryption protect? Answer: Cost sharing across multiple databases with variable usage patterns. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What may sustained high database CPU utilization indicate?" is "Demand, inefficient queries, or insufficient compute capacity.". {{S1}}
+    - The proposed response to "What does RPO represent for databases?" is "Cost sharing across multiple databases with variable usage patterns.". {{S2}}
+    - The proposed response to "What does transparent data encryption protect?" is "Cost sharing across multiple databases with variable usage patterns.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2016,15 +1883,12 @@ cards:
   - yes-no
 - uid: 33D63AAE-6D0E-4884-9AEF-B877F04176CF
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does transparent data encryption protect? {{M1}}
-
-    - What does RPO represent for databases? {{M2}}
-
-    - What does SQL blocking indicate? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Data encryption protect of transparent: {{M1}}
+    - Represent for databases of RPO: {{M2}}
+    - Blocking indicate of SQL: {{M3}}
   answer: >-
     - What does transparent data encryption protect? Answer: Database files and backups at rest using encryption.
 
@@ -2077,11 +1941,8 @@ cards:
   - matching
 - uid: 0221D214-3A5E-4389-BF05-576D1C14F760
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why require encrypted connections to Azure SQL?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for requiring encrypted connections to Azure SQL. Select the best answer from the list. {{CHOICE}}
   answer: To protect data in transit between applications and database services.
   elements:
   - id: CHOICE
@@ -2103,7 +1964,8 @@ cards:
   - drop-down
 - uid: B0C182DD-2639-4114-B750-1745F7F3C726
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why require encrypted connections to Azure SQL?
+  question: |-
+    What is the rationale for requiring encrypted connections to Azure SQL?
   answer: To protect data in transit between applications and database services.
   elements: []
   tags:
@@ -2112,11 +1974,8 @@ cards:
   - open-question
 - uid: 8D0C489D-F43E-4138-ADFD-CD6C52315C18
   instructions: Choose the best answer.
-  question: >-
-    Why require encrypted connections to Azure SQL?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for requiring encrypted connections to Azure SQL? {{CHOICE}}
   answer: To protect data in transit between applications and database services.
   elements:
   - id: CHOICE
@@ -2139,7 +1998,8 @@ cards:
   - single-choice
 - uid: B03676E6-5D33-4A13-AA60-24E5805083EF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why require encrypted connections to Azure SQL"; "Why use a private endpoint for Azure SQL"; "What does a failover group simplify". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -2173,15 +2033,12 @@ cards:
   - multiple-choice
 - uid: F810F0F5-30FD-4130-B705-02A2F3F50A44
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does Microsoft Entra authentication enable for Azure SQL? {{M1}}
-
-    - Why define a maintenance window for database changes? {{M2}}
-
-    - When is Always Encrypted helpful? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Entra authentication enable for azure sql of Microsoft: {{M1}}
+    - Reason for defining a maintenance window for database changes: {{M2}}
+    - Conditions for Always Encrypted helpful: {{M3}}
   answer: >-
     - What does Microsoft Entra authentication enable for Azure SQL? Answer: Identity-based database authentication using managed enterprise identities.
 
@@ -2234,14 +2091,8 @@ cards:
   - matching
 - uid: 3E94C668-956F-4D5A-8314-A3F3A05F78B7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does Microsoft Entra authentication enable for Azure SQL?
-
-
-    **Proposed answer:** A managed relational database service that removes much of the database-server administration burden.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What does Microsoft Entra authentication enable for Azure SQL? **Proposed answer:** A managed relational database service that removes much of the database-server administration burden. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Identity-based database authentication using managed enterprise identities.'
   elements:
   - id: SOLUTION
@@ -2260,11 +2111,8 @@ cards:
   - solution-evaluation
 - uid: A2E929A3-F6FC-4D01-97CC-2E91E29D01A6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does Microsoft Entra authentication enable for Azure SQL?
-
-
-    {{CHOICE}}
+  question: |-
+    Which identity-based database sign-in capability can Microsoft Entra authentication provide for Azure SQL? Select the best answer from the list. {{CHOICE}}
   answer: Identity-based database authentication using managed enterprise identities.
   elements:
   - id: CHOICE
@@ -2286,7 +2134,8 @@ cards:
   - drop-down
 - uid: 2106BA77-8272-43D1-B773-0E5196A476A1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does Microsoft Entra authentication enable for Azure SQL?
+  question: |-
+    Which identity-based database sign-in capability can Microsoft Entra authentication provide for Azure SQL?
   answer: Identity-based database authentication using managed enterprise identities.
   elements: []
   tags:
@@ -2295,7 +2144,8 @@ cards:
   - open-question
 - uid: B6FCD2F3-0F8F-4AF1-9BF3-456CA8747348
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What is a SQL deadlock"; "Why use a managed identity for an application connecting to Azure SQL"; "What may sustained high database CPU utilization indicate". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -2329,15 +2179,12 @@ cards:
   - multiple-choice
 - uid: E34D701A-33D5-421C-9CB3-3A1E895DC24B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why use a managed identity for an application connecting to Azure SQL? Answer: When the workload requires operating-system and SQL Server instance-level control. {{S1}}
-
-    - What does SQL blocking indicate? Answer: One transaction is waiting for locks held by another transaction. {{S2}}
-
-    - Why should index maintenance be workload-aware? Answer: When the workload requires operating-system and SQL Server instance-level control. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why use a managed identity for an application connecting to Azure SQL?" is "When the workload requires operating-system and SQL Server instance-level control.". {{S1}}
+    - The proposed response to "What does SQL blocking indicate?" is "One transaction is waiting for locks held by another transaction.". {{S2}}
+    - The proposed response to "Why should index maintenance be workload-aware?" is "When the workload requires operating-system and SQL Server instance-level control.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2383,15 +2230,12 @@ cards:
   - yes-no
 - uid: 4C3AEF18-AEE9-4EDA-A5E5-B6ED2B276054
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why use a managed identity for an application connecting to Azure SQL? {{M1}}
-
-    - What data supports SQL capacity planning? {{M2}}
-
-    - What does transparent data encryption protect? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for using a managed identity for an application connecting to Azure SQL: {{M1}}
+    - Response to "What data supports SQL capacity planning?": {{M2}}
+    - Data encryption protect of transparent: {{M3}}
   answer: >-
     - Why use a managed identity for an application connecting to Azure SQL? Answer: To avoid embedding long-lived database passwords in application configuration.
 
@@ -2444,14 +2288,8 @@ cards:
   - matching
 - uid: 820F28E6-B978-4045-8871-F91C1771A092
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why use a managed identity for an application connecting to Azure SQL?
-
-
-    **Proposed answer:** Asynchronous replication to readable secondary databases in another region.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Why use a managed identity for an application connecting to Azure SQL? **Proposed answer:** Asynchronous replication to readable secondary databases in another region. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: To avoid embedding long-lived database passwords in application configuration.'
   elements:
   - id: SOLUTION
@@ -2470,7 +2308,8 @@ cards:
   - solution-evaluation
 - uid: 51AC4EFE-9947-4867-85C5-1B7441CD60C3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should application database permissions be granted?
+  question: |-
+    What is the recommended way to granteding application database permissions?
   answer: Grant only the permissions required for the application's actual operations.
   elements: []
   tags:
@@ -2479,11 +2318,8 @@ cards:
   - open-question
 - uid: BEB3F0C2-4176-48A0-BA86-3422C7F9207A
   instructions: Choose the best answer.
-  question: >-
-    How should application database permissions be granted?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the recommended way to granteding application database permissions? {{CHOICE}}
   answer: Grant only the permissions required for the application's actual operations.
   elements:
   - id: CHOICE
@@ -2506,7 +2342,8 @@ cards:
   - single-choice
 - uid: 8F62AAF4-E7E8-44D2-A130-4E7563B253C7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "How should application database permissions be granted"; "What does RTO represent for databases"; "Where is SQL Server Agent relevant". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -2540,15 +2377,12 @@ cards:
   - multiple-choice
 - uid: D09681D3-3D60-49DE-B8B8-C9DC1199D239
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can Azure Monitor support Azure SQL administration? Answer: Demand, inefficient queries, or insufficient compute capacity. {{S1}}
-
-    - Why assess SQL Server compatibility before migration? Answer: Historical CPU, I/O, storage, memory, and workload growth trends. {{S2}}
-
-    - How should application database permissions be granted? Answer: Grant only the permissions required for the application's actual operations. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "How can Azure Monitor support Azure SQL administration?" is "Demand, inefficient queries, or insufficient compute capacity.". {{S1}}
+    - The proposed response to "Why assess SQL Server compatibility before migration?" is "Historical CPU, I/O, storage, memory, and workload growth trends.". {{S2}}
+    - The proposed response to "How should application database permissions be granted?" is "Grant only the permissions required for the application's actual operations.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2594,14 +2428,8 @@ cards:
   - yes-no
 - uid: 34EEDA64-9E34-43BD-9345-44D757ABBA32
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is SQL auditing used for?
-
-
-    **Proposed answer:** Recording configured database events for investigation and compliance.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What is SQL auditing used for? **Proposed answer:** Recording configured database events for investigation and compliance. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Recording configured database events for investigation and compliance.
   elements:
   - id: SOLUTION
@@ -2620,11 +2448,8 @@ cards:
   - solution-evaluation
 - uid: 750123E4-A4FD-4CF0-88C1-2AB4220FE72E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is SQL auditing used for?
-
-
-    {{CHOICE}}
+  question: |-
+    What purpose does SQL auditing serve in Azure SQL. Select the best answer from the list. {{CHOICE}}
   answer: Recording configured database events for investigation and compliance.
   elements:
   - id: CHOICE
@@ -2646,7 +2471,8 @@ cards:
   - drop-down
 - uid: CD555418-9243-40C5-B143-7C69B3C3E3B8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is SQL auditing used for?
+  question: |-
+    What purpose does SQL auditing serve in Azure SQL?
   answer: Recording configured database events for investigation and compliance.
   elements: []
   tags:
@@ -2655,11 +2481,8 @@ cards:
   - open-question
 - uid: 440DC940-D133-4001-9437-04EDBE4AC4AA
   instructions: Choose the best answer.
-  question: >-
-    What is SQL auditing used for?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What purpose does SQL auditing serve in Azure SQL? {{CHOICE}}
   answer: Recording configured database events for investigation and compliance.
   elements:
   - id: CHOICE
@@ -2682,15 +2505,12 @@ cards:
   - single-choice
 - uid: 30E988EF-AFA0-44CD-8820-3B04722ADC57
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why conduct database failover and restore exercises? Answer: Correctness and measurable performance improvement under representative conditions. {{S1}}
-
-    - Why run appropriate database integrity checks? Answer: Managing failover and stable connection endpoints across supported SQL resources. {{S2}}
-
-    - What is Microsoft Defender for SQL intended to improve? Answer: Security posture and threat detection for eligible SQL deployments. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why conduct database failover and restore exercises?" is "Correctness and measurable performance improvement under representative conditions.". {{S1}}
+    - The proposed response to "Why run appropriate database integrity checks?" is "Managing failover and stable connection endpoints across supported SQL resources.". {{S2}}
+    - The proposed response to "What is Microsoft Defender for SQL intended to improve?" is "Security posture and threat detection for eligible SQL deployments.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2736,15 +2556,12 @@ cards:
   - yes-no
 - uid: 37164DA1-943E-4BDC-9983-D8AA9C29ACD6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Microsoft Defender for SQL intended to improve? {{M1}}
-
-    - What does Query Store help administrators investigate? {{M2}}
-
-    - What is an index trade-off? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Definition of Microsoft Defender for SQL intended to improve: {{M1}}
+    - Store help administrators investigate of Query: {{M2}}
+    - Definition of an index trade-off: {{M3}}
   answer: >-
     - What is Microsoft Defender for SQL intended to improve? Answer: Security posture and threat detection for eligible SQL deployments.
 
@@ -2797,14 +2614,8 @@ cards:
   - matching
 - uid: 88025A45-27EA-4854-B333-2155530FA9AA
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Microsoft Defender for SQL intended to improve?
-
-
-    **Proposed answer:** Security posture and threat detection for eligible SQL deployments.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What is Microsoft Defender for SQL intended to improve? **Proposed answer:** Security posture and threat detection for eligible SQL deployments. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Security posture and threat detection for eligible SQL deployments.
   elements:
   - id: SOLUTION
@@ -2823,11 +2634,8 @@ cards:
   - solution-evaluation
 - uid: 6989C4E9-49CB-47E2-B4D8-FA583958DE15
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is Microsoft Defender for SQL intended to improve?
-
-
-    {{CHOICE}}
+  question: |-
+    Which description best defines Microsoft Defender for SQL intended to improve in Azure SQL. Select the best answer from the list. {{CHOICE}}
   answer: Security posture and threat detection for eligible SQL deployments.
   elements:
   - id: CHOICE
@@ -2849,11 +2657,8 @@ cards:
   - drop-down
 - uid: 5902478E-06EE-4FFC-BCE2-DC8546DAA046
   instructions: Choose the best answer.
-  question: >-
-    What does dynamic data masking do?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which function does dynamic data masking perform? {{CHOICE}}
   answer: Obscures selected query output for nonprivileged users; it is not a substitute for access control.
   elements:
   - id: CHOICE
@@ -2876,7 +2681,8 @@ cards:
   - single-choice
 - uid: 38D6ED35-2BAD-425D-BDCA-057488BCC1FE
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why use a managed identity for an application connecting to Azure SQL"; "What does dynamic data masking do"; "What is Microsoft Defender for SQL intended to improve". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -2910,15 +2716,12 @@ cards:
   - multiple-choice
 - uid: 551E35B6-8009-4FCC-BBEF-67034C0D4A6C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does dynamic data masking do? Answer: Obscures selected query output for nonprivileged users; it is not a substitute for access control. {{S1}}
-
-    - What does SQL blocking indicate? Answer: They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks. {{S2}}
-
-    - Why require encrypted connections to Azure SQL? Answer: Indexes can improve reads but consume storage and add write maintenance overhead. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does dynamic data masking do?" is "Obscures selected query output for nonprivileged users; it is not a substitute for access control.". {{S1}}
+    - The proposed response to "What does SQL blocking indicate?" is "They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks.". {{S2}}
+    - The proposed response to "Why require encrypted connections to Azure SQL?" is "Indexes can improve reads but consume storage and add write maintenance overhead.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -2964,15 +2767,12 @@ cards:
   - yes-no
 - uid: 1F58B0A8-79C4-4065-9826-4F1A77BC1A3A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Microsoft Defender for SQL intended to improve? {{M1}}
-
-    - What makes a useful database alert? {{M2}}
-
-    - What does dynamic data masking do? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Definition of Microsoft Defender for SQL intended to improve: {{M1}}
+    - Response to "What makes a useful database alert?": {{M2}}
+    - Function of dynamic data masking: {{M3}}
   answer: >-
     - What is Microsoft Defender for SQL intended to improve? Answer: Security posture and threat detection for eligible SQL deployments.
 
@@ -3025,11 +2825,8 @@ cards:
   - matching
 - uid: 37E2D200-0C4B-43D9-844D-8401B56A8BF7
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What problem does row-level security solve?
-
-
-    {{CHOICE}}
+  question: |-
+    Which access or data requirement can row-level security address. Select the best answer from the list. {{CHOICE}}
   answer: Restricts which table rows users can access based on predicates and security policy.
   elements:
   - id: CHOICE
@@ -3051,7 +2848,8 @@ cards:
   - drop-down
 - uid: 6E6BDC29-7BA6-44B6-8CDB-27C052B638F8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What problem does row-level security solve?
+  question: |-
+    Which access or data requirement can row-level security address?
   answer: Restricts which table rows users can access based on predicates and security policy.
   elements: []
   tags:
@@ -3060,11 +2858,8 @@ cards:
   - open-question
 - uid: 7A9DD507-FFE4-491F-B936-BB40D6ACA7A8
   instructions: Choose the best answer.
-  question: >-
-    What problem does row-level security solve?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which access or data requirement can row-level security address? {{CHOICE}}
   answer: Restricts which table rows users can access based on predicates and security policy.
   elements:
   - id: CHOICE
@@ -3087,7 +2882,8 @@ cards:
   - single-choice
 - uid: 941E9151-C379-47E1-9DCC-5DA7FE498169
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What problem does row-level security solve"; "What makes a useful database alert"; "What is the purpose of automated backups in Azure SQL". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -3121,15 +2917,12 @@ cards:
   - multiple-choice
 - uid: 0A385CC2-F2B9-4CBF-A45F-31F9C41CD225
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can Azure Monitor support Azure SQL administration? {{M1}}
-
-    - When is Always Encrypted helpful? {{M2}}
-
-    - What is Microsoft Defender for SQL intended to improve? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Approach to caning Azure Monitor support Azure SQL administration: {{M1}}
+    - Conditions for Always Encrypted helpful: {{M2}}
+    - Definition of Microsoft Defender for SQL intended to improve: {{M3}}
   answer: >-
     - How can Azure Monitor support Azure SQL administration? Answer: Collect platform metrics, diagnostics, and alerts for SQL resources.
 
@@ -3182,14 +2975,8 @@ cards:
   - matching
 - uid: 6A4C1EF6-5051-4D72-971C-499E8E35AD41
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is Always Encrypted helpful?
-
-
-    **Proposed answer:** To offload appropriate read workloads from the primary database.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** When is Always Encrypted helpful? **Proposed answer:** To offload appropriate read workloads from the primary database. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: When sensitive column data should stay encrypted from the database engine in supported scenarios.'
   elements:
   - id: SOLUTION
@@ -3208,11 +2995,8 @@ cards:
   - solution-evaluation
 - uid: B487AA17-1504-4221-8F97-32CF9A4088B2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is Always Encrypted helpful?
-
-
-    {{CHOICE}}
+  question: |-
+    In what circumstances would Always Encrypted be useful. Select the best answer from the list. {{CHOICE}}
   answer: When sensitive column data should stay encrypted from the database engine in supported scenarios.
   elements:
   - id: CHOICE
@@ -3234,7 +3018,8 @@ cards:
   - drop-down
 - uid: 8ED91261-AACA-476A-8461-26F2DCBCF1AC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: When is Always Encrypted helpful?
+  question: |-
+    In what circumstances would Always Encrypted be useful?
   answer: When sensitive column data should stay encrypted from the database engine in supported scenarios.
   elements: []
   tags:
@@ -3243,7 +3028,8 @@ cards:
   - open-question
 - uid: E1AF039B-9916-4F43-A84E-81CFFE0F6BD8
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What do Azure SQL firewall rules control"; "Why conduct database failover and restore exercises"; "What makes a useful database alert". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -3277,15 +3063,12 @@ cards:
   - multiple-choice
 - uid: E92D8642-F194-43FB-A9B7-0444E98DA709
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does SQL blocking indicate? Answer: Database files and backups at rest using encryption. {{S1}}
-
-    - How can wait statistics help troubleshoot performance? Answer: They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks. {{S2}}
-
-    - What do Azure SQL firewall rules control? Answer: Database files and backups at rest using encryption. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does SQL blocking indicate?" is "Database files and backups at rest using encryption.". {{S1}}
+    - The proposed response to "How can wait statistics help troubleshoot performance?" is "They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks.". {{S2}}
+    - The proposed response to "What do Azure SQL firewall rules control?" is "Database files and backups at rest using encryption.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3331,15 +3114,12 @@ cards:
   - yes-no
 - uid: 587D08AA-963D-44CA-A39C-13EF00A721DD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What do Azure SQL firewall rules control? {{M1}}
-
-    - Why evaluate Azure SQL service tiers? {{M2}}
-
-    - What does a failover group simplify? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Response to "What do Azure SQL firewall rules control?": {{M1}}
+    - Reason for evaluating Azure SQL service tiers: {{M2}}
+    - Failover group simplify of a: {{M3}}
   answer: >-
     - What do Azure SQL firewall rules control? Answer: Which network sources can connect to the database's public endpoint when enabled.
 
@@ -3392,14 +3172,8 @@ cards:
   - matching
 - uid: 3DEAAF18-4F00-4F86-B369-43FCB0D6AD2E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What do Azure SQL firewall rules control?
-
-
-    **Proposed answer:** Which network sources can connect to the database's public endpoint when enabled.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What do Azure SQL firewall rules control? **Proposed answer:** Which network sources can connect to the database's public endpoint when enabled. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Which network sources can connect to the database's public endpoint when enabled.
   elements:
   - id: SOLUTION
@@ -3418,7 +3192,8 @@ cards:
   - solution-evaluation
 - uid: 26C195D6-E2C6-46A2-9DE1-D49C3F2E8BBC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why use a private endpoint for Azure SQL?
+  question: |-
+    What is the rationale for using a private endpoint for Azure SQL?
   answer: To provide private network access to the service and reduce public exposure.
   elements: []
   tags:
@@ -3427,11 +3202,8 @@ cards:
   - open-question
 - uid: 0F044BBA-A61F-4D5C-8FE2-FF41F1306949
   instructions: Choose the best answer.
-  question: >-
-    Why use a private endpoint for Azure SQL?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for using a private endpoint for Azure SQL? {{CHOICE}}
   answer: To provide private network access to the service and reduce public exposure.
   elements:
   - id: CHOICE
@@ -3454,7 +3226,8 @@ cards:
   - single-choice
 - uid: DEC10416-AD6C-471E-9AE9-17E33F04E8CB
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why use a managed identity for an application connecting to Azure SQL"; "Why use a private endpoint for Azure SQL"; "What does transparent data encryption protect". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -3488,15 +3261,12 @@ cards:
   - multiple-choice
 - uid: DA816284-0781-4CD0-8698-E3DC018ED2C3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why do database statistics matter to query performance? Answer: To avoid embedding long-lived database passwords in application configuration. {{S1}}
-
-    - Why use a private endpoint for Azure SQL? Answer: To avoid embedding long-lived database passwords in application configuration. {{S2}}
-
-    - What problem does row-level security solve? Answer: Restricts which table rows users can access based on predicates and security policy. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why do database statistics matter to query performance?" is "To avoid embedding long-lived database passwords in application configuration.". {{S1}}
+    - The proposed response to "Why use a private endpoint for Azure SQL?" is "To avoid embedding long-lived database passwords in application configuration.". {{S2}}
+    - The proposed response to "What problem does row-level security solve?" is "Restricts which table rows users can access based on predicates and security policy.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3542,14 +3312,8 @@ cards:
   - yes-no
 - uid: 67906092-5674-4039-93C6-579C735573C5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does Query Store help administrators investigate?
-
-
-    **Proposed answer:** Query plans and runtime performance history, including regressions.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What does Query Store help administrators investigate? **Proposed answer:** Query plans and runtime performance history, including regressions. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Query plans and runtime performance history, including regressions.
   elements:
   - id: SOLUTION
@@ -3568,11 +3332,8 @@ cards:
   - solution-evaluation
 - uid: 0B4B32FC-7AFE-48FF-BEB0-4761E25EB172
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does Query Store help administrators investigate?
-
-
-    {{CHOICE}}
+  question: |-
+    Which query plans and runtime performance history can administrators review in Query Store? Select the best answer from the list. {{CHOICE}}
   answer: Query plans and runtime performance history, including regressions.
   elements:
   - id: CHOICE
@@ -3594,7 +3355,8 @@ cards:
   - drop-down
 - uid: 5FF0E668-B764-49D0-A42B-0676D08C54DB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does Query Store help administrators investigate?
+  question: |-
+    Which query plans and runtime performance history can administrators review in Query Store?
   answer: Query plans and runtime performance history, including regressions.
   elements: []
   tags:
@@ -3603,11 +3365,8 @@ cards:
   - open-question
 - uid: 90B5C9E0-5BDC-4F36-BC69-966FA82A1E09
   instructions: Choose the best answer.
-  question: >-
-    What does Query Store help administrators investigate?
-
-
-    {{CHOICE}}
+  question: |-
+    Which query plans and runtime performance history can administrators review in Query Store? Choose the best answer. {{CHOICE}}
   answer: Query plans and runtime performance history, including regressions.
   elements:
   - id: CHOICE
@@ -3630,15 +3389,12 @@ cards:
   - single-choice
 - uid: 99910F2A-385C-48F7-8249-813FA467CEBC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why examine a SQL execution plan? Answer: To understand how the optimizer executes a query and identify expensive operations. {{S1}}
-
-    - Why assess SQL Server compatibility before migration? Answer: Security posture and threat detection for eligible SQL deployments. {{S2}}
-
-    - How can wait statistics help troubleshoot performance? Answer: To detect potential logical or physical database corruption in supported deployments. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why examine a SQL execution plan?" is "To understand how the optimizer executes a query and identify expensive operations.". {{S1}}
+    - The proposed response to "Why assess SQL Server compatibility before migration?" is "Security posture and threat detection for eligible SQL deployments.". {{S2}}
+    - The proposed response to "How can wait statistics help troubleshoot performance?" is "To detect potential logical or physical database corruption in supported deployments.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3684,15 +3440,12 @@ cards:
   - yes-no
 - uid: 1586D796-476E-43A1-A461-4DD9BAD3F7A8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When is Always Encrypted helpful? {{M1}}
-
-    - Why examine a SQL execution plan? {{M2}}
-
-    - Why use a managed identity for an application connecting to Azure SQL? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Conditions for Always Encrypted helpful: {{M1}}
+    - Reason for examineing a SQL execution plan: {{M2}}
+    - Reason for using a managed identity for an application connecting to Azure SQL: {{M3}}
   answer: >-
     - When is Always Encrypted helpful? Answer: When sensitive column data should stay encrypted from the database engine in supported scenarios.
 
@@ -3745,14 +3498,8 @@ cards:
   - matching
 - uid: 691D6793-440C-4049-A9D7-C8A6DEEC48E1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why examine a SQL execution plan?
-
-
-    **Proposed answer:** To understand how the optimizer executes a query and identify expensive operations.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Why examine a SQL execution plan? **Proposed answer:** To understand how the optimizer executes a query and identify expensive operations. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. To understand how the optimizer executes a query and identify expensive operations.
   elements:
   - id: SOLUTION
@@ -3771,11 +3518,8 @@ cards:
   - solution-evaluation
 - uid: 195D97C0-8081-4078-822B-CC6871C65D67
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why examine a SQL execution plan?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for examineing a SQL execution plan. Select the best answer from the list. {{CHOICE}}
   answer: To understand how the optimizer executes a query and identify expensive operations.
   elements:
   - id: CHOICE
@@ -3797,11 +3541,8 @@ cards:
   - drop-down
 - uid: A03F3C6B-1B22-4043-B118-154CE9A70A02
   instructions: Choose the best answer.
-  question: >-
-    What is an index trade-off?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which description best defines an index trade-off in Azure SQL? {{CHOICE}}
   answer: Indexes can improve reads but consume storage and add write maintenance overhead.
   elements:
   - id: CHOICE
@@ -3824,7 +3565,8 @@ cards:
   - single-choice
 - uid: 93009261-2A62-400B-B7C7-11D39249D425
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What does active geo-replication provide for Azure SQL Database"; "What is an index trade-off"; "What makes a useful database alert". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -3858,15 +3600,12 @@ cards:
   - multiple-choice
 - uid: A0854EDE-6F68-41D0-A246-7C516FDFFF5E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is an index trade-off? Answer: Indexes can improve reads but consume storage and add write maintenance overhead. {{S1}}
-
-    - What does point-in-time restore achieve? Answer: Query plans and runtime performance history, including regressions. {{S2}}
-
-    - What does SQL blocking indicate? Answer: One transaction is waiting for locks held by another transaction. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is an index trade-off?" is "Indexes can improve reads but consume storage and add write maintenance overhead.". {{S1}}
+    - The proposed response to "What does point-in-time restore achieve?" is "Query plans and runtime performance history, including regressions.". {{S2}}
+    - The proposed response to "What does SQL blocking indicate?" is "One transaction is waiting for locks held by another transaction.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -3912,15 +3651,12 @@ cards:
   - yes-no
 - uid: D6D56785-BE3D-4D04-B323-3E87F49B1405
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When is Always Encrypted helpful? {{M1}}
-
-    - What is an index trade-off? {{M2}}
-
-    - How can Azure Monitor support Azure SQL administration? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Conditions for Always Encrypted helpful: {{M1}}
+    - Definition of an index trade-off: {{M2}}
+    - Approach to caning Azure Monitor support Azure SQL administration: {{M3}}
   answer: >-
     - When is Always Encrypted helpful? Answer: When sensitive column data should stay encrypted from the database engine in supported scenarios.
 
@@ -3973,11 +3709,8 @@ cards:
   - matching
 - uid: BBE7E7A3-BE4D-485C-A9D1-4909F95ABF0C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why do database statistics matter to query performance?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for doing database statistics matter to query performance. Select the best answer from the list. {{CHOICE}}
   answer: The optimizer uses them to estimate data distribution and choose execution plans.
   elements:
   - id: CHOICE
@@ -3999,7 +3732,8 @@ cards:
   - drop-down
 - uid: 1CCB28AF-0D9B-46AB-8C71-0CD7340624ED
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why do database statistics matter to query performance?
+  question: |-
+    What is the rationale for doing database statistics matter to query performance?
   answer: The optimizer uses them to estimate data distribution and choose execution plans.
   elements: []
   tags:
@@ -4008,11 +3742,8 @@ cards:
   - open-question
 - uid: D79C8B74-177D-4FCB-8B7E-496C161505CD
   instructions: Choose the best answer.
-  question: >-
-    Why do database statistics matter to query performance?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for doing database statistics matter to query performance? {{CHOICE}}
   answer: The optimizer uses them to estimate data distribution and choose execution plans.
   elements:
   - id: CHOICE
@@ -4035,7 +3766,8 @@ cards:
   - single-choice
 - uid: 482DBE5A-039B-472C-B8B9-184B2F068564
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why assess SQL Server compatibility before migration"; "Why do database statistics matter to query performance"; "What data supports SQL capacity planning". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -4069,15 +3801,12 @@ cards:
   - multiple-choice
 - uid: 9314E842-4B3C-4648-9409-7D4B2168ACFD
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does SQL blocking indicate? {{M1}}
-
-    - Why assess SQL Server compatibility before migration? {{M2}}
-
-    - What do Azure SQL firewall rules control? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Blocking indicate of SQL: {{M1}}
+    - Reason for assessing SQL Server compatibility before migration: {{M2}}
+    - Response to "What do Azure SQL firewall rules control?": {{M3}}
   answer: >-
     - What does SQL blocking indicate? Answer: One transaction is waiting for locks held by another transaction.
 
@@ -4130,14 +3859,8 @@ cards:
   - matching
 - uid: D3C42EC2-F43E-43D1-903C-458EC7C36540
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What does SQL blocking indicate?
-
-
-    **Proposed answer:** One transaction is waiting for locks held by another transaction.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What does SQL blocking indicate? **Proposed answer:** One transaction is waiting for locks held by another transaction. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. One transaction is waiting for locks held by another transaction.
   elements:
   - id: SOLUTION
@@ -4156,11 +3879,8 @@ cards:
   - solution-evaluation
 - uid: 34A52A57-A727-4CD2-91A4-70802B41C5CB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does SQL blocking indicate?
-
-
-    {{CHOICE}}
+  question: |-
+    What does SQL blocking signal to an administrator. Select the best answer from the list. {{CHOICE}}
   answer: One transaction is waiting for locks held by another transaction.
   elements:
   - id: CHOICE
@@ -4182,7 +3902,8 @@ cards:
   - drop-down
 - uid: C3EBF4DD-0E2E-46EA-B694-721899713F6D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does SQL blocking indicate?
+  question: |-
+    What does SQL blocking signal to an administrator?
   answer: One transaction is waiting for locks held by another transaction.
   elements: []
   tags:
@@ -4191,7 +3912,8 @@ cards:
   - open-question
 - uid: 8B109899-2429-489E-ADBE-B1C1A90F843C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why use read-only replicas where supported"; "What is an index trade-off"; "What is a SQL deadlock". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -4225,15 +3947,12 @@ cards:
   - multiple-choice
 - uid: 9D53054F-DC91-443C-B2D7-11FA8827A49D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is a SQL deadlock? Answer: To avoid embedding long-lived database passwords in application configuration. {{S1}}
-
-    - What do Azure SQL firewall rules control? Answer: Which network sources can connect to the database's public endpoint when enabled. {{S2}}
-
-    - What is an index trade-off? Answer: To avoid embedding long-lived database passwords in application configuration. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is a SQL deadlock?" is "To avoid embedding long-lived database passwords in application configuration.". {{S1}}
+    - The proposed response to "What do Azure SQL firewall rules control?" is "Which network sources can connect to the database's public endpoint when enabled.". {{S2}}
+    - The proposed response to "What is an index trade-off?" is "To avoid embedding long-lived database passwords in application configuration.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4279,15 +3998,12 @@ cards:
   - yes-no
 - uid: EA960358-E5A5-45F1-92DB-CFC3B2830F6B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a SQL deadlock? {{M1}}
-
-    - When consider Azure SQL Database Hyperscale? {{M2}}
-
-    - Why use read-only replicas where supported? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Definition of a SQL deadlock: {{M1}}
+    - Response to "When consider Azure SQL Database Hyperscale?": {{M2}}
+    - Reason for using read-only replicas where supported: {{M3}}
   answer: >-
     - What is a SQL deadlock? Answer: Two or more sessions wait in a cycle for resources held by one another.
 
@@ -4340,14 +4056,8 @@ cards:
   - matching
 - uid: D90ECF8B-02E5-4AB2-A45C-91268F41C97E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a SQL deadlock?
-
-
-    **Proposed answer:** Managing failover and stable connection endpoints across supported SQL resources.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What is a SQL deadlock? **Proposed answer:** Managing failover and stable connection endpoints across supported SQL resources. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Two or more sessions wait in a cycle for resources held by one another.'
   elements:
   - id: SOLUTION
@@ -4366,7 +4076,8 @@ cards:
   - solution-evaluation
 - uid: C4B76916-6B4B-45DD-955A-24C36AD0D845
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can wait statistics help troubleshoot performance?
+  question: |-
+    How does wait statistics help troubleshoot performance?
   answer: They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks.
   elements: []
   tags:
@@ -4375,11 +4086,8 @@ cards:
   - open-question
 - uid: 9772F6E6-19A6-4383-B05A-9FF7B86BE351
   instructions: Choose the best answer.
-  question: >-
-    How can wait statistics help troubleshoot performance?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: How does wait statistics help troubleshoot performance? {{CHOICE}}
   answer: They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks.
   elements:
   - id: CHOICE
@@ -4402,7 +4110,8 @@ cards:
   - single-choice
 - uid: A8884BB8-DCAC-4624-89CE-9225911DE014
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why examine a SQL execution plan"; "How can wait statistics help troubleshoot performance"; "How can Azure Monitor support Azure SQL administration". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -4436,15 +4145,12 @@ cards:
   - multiple-choice
 - uid: E354818B-1A15-4449-990B-BCBD2D80AC0C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How can wait statistics help troubleshoot performance? Answer: Unsupported features and behavioral differences can affect the target deployment. {{S1}}
-
-    - What does active geo-replication provide for Azure SQL Database? Answer: Asynchronous replication to readable secondary databases in another region. {{S2}}
-
-    - What is an index trade-off? Answer: Indexes can improve reads but consume storage and add write maintenance overhead. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "How can wait statistics help troubleshoot performance?" is "Unsupported features and behavioral differences can affect the target deployment.". {{S1}}
+    - The proposed response to "What does active geo-replication provide for Azure SQL Database?" is "Asynchronous replication to readable secondary databases in another region.". {{S2}}
+    - The proposed response to "What is an index trade-off?" is "Indexes can improve reads but consume storage and add write maintenance overhead.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4490,14 +4196,8 @@ cards:
   - yes-no
 - uid: EF9121DC-AF3E-4CC9-94E8-277E9A40CB11
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What may sustained high database CPU utilization indicate?
-
-
-    **Proposed answer:** For supported workloads needing large-scale storage and scalable database architecture.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What may sustained high database CPU utilization indicate? **Proposed answer:** For supported workloads needing large-scale storage and scalable database architecture. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Demand, inefficient queries, or insufficient compute capacity.'
   elements:
   - id: SOLUTION
@@ -4516,11 +4216,8 @@ cards:
   - solution-evaluation
 - uid: 9F69E111-2B70-4E30-8FBB-D1EB7E9DB232
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What may sustained high database CPU utilization indicate?
-
-
-    {{CHOICE}}
+  question: |-
+    Which workload or capacity conditions might sustained high database CPU utilization signal? Select the best answer from the list. {{CHOICE}}
   answer: Demand, inefficient queries, or insufficient compute capacity.
   elements:
   - id: CHOICE
@@ -4542,7 +4239,8 @@ cards:
   - drop-down
 - uid: 6DA52F63-8B28-42F7-92C1-03C5BB22DC80
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What may sustained high database CPU utilization indicate?
+  question: |-
+    Which workload or capacity conditions might sustained high database CPU utilization signal?
   answer: Demand, inefficient queries, or insufficient compute capacity.
   elements: []
   tags:
@@ -4551,11 +4249,8 @@ cards:
   - open-question
 - uid: 77F460B2-D05C-437A-891C-CBD471D099A2
   instructions: Choose the best answer.
-  question: >-
-    What may sustained high database CPU utilization indicate?
-
-
-    {{CHOICE}}
+  question: |-
+    Which workload or capacity conditions might sustained high database CPU utilization signal? Choose the best answer. {{CHOICE}}
   answer: Demand, inefficient queries, or insufficient compute capacity.
   elements:
   - id: CHOICE
@@ -4578,15 +4273,12 @@ cards:
   - single-choice
 - uid: 18E616B1-1805-4723-A0E7-A08B4B559BA2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What may sustained high database CPU utilization indicate? Answer: Demand, inefficient queries, or insufficient compute capacity. {{S1}}
-
-    - Why monitor database I/O latency? Answer: They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks. {{S2}}
-
-    - What is the purpose of automated backups in Azure SQL? Answer: They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What may sustained high database CPU utilization indicate?" is "Demand, inefficient queries, or insufficient compute capacity.". {{S1}}
+    - The proposed response to "Why monitor database I/O latency?" is "They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks.". {{S2}}
+    - The proposed response to "What is the purpose of automated backups in Azure SQL?" is "They show classes of delay that may indicate CPU, I/O, or concurrency bottlenecks.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4632,15 +4324,12 @@ cards:
   - yes-no
 - uid: 90856BB7-3086-4919-8208-BB8DCB624600
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why monitor database I/O latency? {{M1}}
-
-    - What determines the Azure SQL deployment model? {{M2}}
-
-    - What do Azure SQL firewall rules control? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for monitoring database I/O latency: {{M1}}
+    - Response to "What determines the Azure SQL deployment model?": {{M2}}
+    - Response to "What do Azure SQL firewall rules control?": {{M3}}
   answer: >-
     - Why monitor database I/O latency? Answer: Slow storage can increase query and transaction times.
 
@@ -4693,14 +4382,8 @@ cards:
   - matching
 - uid: 539EAD3A-6D46-43BB-9EE7-C8DA06DF1020
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why monitor database I/O latency?
-
-
-    **Proposed answer:** For supported workloads needing large-scale storage and scalable database architecture.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Why monitor database I/O latency? **Proposed answer:** For supported workloads needing large-scale storage and scalable database architecture. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: Slow storage can increase query and transaction times.'
   elements:
   - id: SOLUTION
@@ -4719,11 +4402,8 @@ cards:
   - solution-evaluation
 - uid: 1B4983ED-A64F-4169-A887-9006AF7CF895
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why monitor database I/O latency?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for monitoring database I/O latency. Select the best answer from the list. {{CHOICE}}
   answer: Slow storage can increase query and transaction times.
   elements:
   - id: CHOICE
@@ -4745,11 +4425,8 @@ cards:
   - drop-down
 - uid: E4049DD5-6BDE-4504-8D59-31BC14C1335C
   instructions: Choose the best answer.
-  question: >-
-    Why should index maintenance be workload-aware?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for shoulding index maintenance be workload-aware? {{CHOICE}}
   answer: Unnecessary rebuilds consume resources and may not improve performance.
   elements:
   - id: CHOICE
@@ -4772,7 +4449,8 @@ cards:
   - single-choice
 - uid: 44B10D8E-F699-426A-A4D8-F52ED72A33B9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why use a managed identity for an application connecting to Azure SQL"; "Why should index maintenance be workload-aware"; "Why use a private endpoint for Azure SQL". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -4806,15 +4484,12 @@ cards:
   - multiple-choice
 - uid: A7A03BEE-36A4-468D-8721-5BCEAC2E54CE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why examine a SQL execution plan? Answer: To understand how the optimizer executes a query and identify expensive operations. {{S1}}
-
-    - What does transparent data encryption protect? Answer: Database files and backups at rest using encryption. {{S2}}
-
-    - Why should index maintenance be workload-aware? Answer: To protect data in transit between applications and database services. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why examine a SQL execution plan?" is "To understand how the optimizer executes a query and identify expensive operations.". {{S1}}
+    - The proposed response to "What does transparent data encryption protect?" is "Database files and backups at rest using encryption.". {{S2}}
+    - The proposed response to "Why should index maintenance be workload-aware?" is "To protect data in transit between applications and database services.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -4860,15 +4535,12 @@ cards:
   - yes-no
 - uid: 85575D37-C91E-4D12-BB3B-254845992B68
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Azure SQL Database? {{M1}}
-
-    - What does Microsoft Entra authentication enable for Azure SQL? {{M2}}
-
-    - Why should index maintenance be workload-aware? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Definition of Azure SQL Database: {{M1}}
+    - Entra authentication enable for azure sql of Microsoft: {{M2}}
+    - Reason for shoulding index maintenance be workload-aware: {{M3}}
   answer: >-
     - What is Azure SQL Database? Answer: A managed relational database service that removes much of the database-server administration burden.
 
@@ -4921,11 +4593,8 @@ cards:
   - matching
 - uid: E8F4C0DB-5F68-4CF4-8539-A49F03E53648
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What data supports SQL capacity planning?
-
-
-    {{CHOICE}}
+  question: |-
+    Which evidence should inform SQL capacity planning. Select the best answer from the list. {{CHOICE}}
   answer: Historical CPU, I/O, storage, memory, and workload growth trends.
   elements:
   - id: CHOICE
@@ -4947,7 +4616,8 @@ cards:
   - drop-down
 - uid: DD8FF10B-7C39-4B3F-901F-4DA76294C8B5
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What data supports SQL capacity planning?
+  question: |-
+    Which evidence should inform SQL capacity planning?
   answer: Historical CPU, I/O, storage, memory, and workload growth trends.
   elements: []
   tags:
@@ -4956,11 +4626,8 @@ cards:
   - open-question
 - uid: 44F29955-8DC7-426C-AC3C-8F5FB373D691
   instructions: Choose the best answer.
-  question: >-
-    What data supports SQL capacity planning?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which evidence should inform SQL capacity planning? {{CHOICE}}
   answer: Historical CPU, I/O, storage, memory, and workload growth trends.
   elements:
   - id: CHOICE
@@ -4983,7 +4650,8 @@ cards:
   - single-choice
 - uid: 7852271D-2B27-46ED-9AD2-A48683CF8462
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What data supports SQL capacity planning"; "Why should index maintenance be workload-aware"; "What does RTO represent for databases". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -5017,15 +4685,12 @@ cards:
   - multiple-choice
 - uid: 004F0962-749A-4306-A4B7-02832A5FE7D7
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Microsoft Defender for SQL intended to improve? {{M1}}
-
-    - What does RTO represent for databases? {{M2}}
-
-    - Why automate recurring database maintenance tasks? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Definition of Microsoft Defender for SQL intended to improve: {{M1}}
+    - Represent for databases of RTO: {{M2}}
+    - Reason for automating recurring database maintenance tasks: {{M3}}
   answer: >-
     - What is Microsoft Defender for SQL intended to improve? Answer: Security posture and threat detection for eligible SQL deployments.
 
@@ -5078,14 +4743,8 @@ cards:
   - matching
 - uid: 33743C82-FDCD-4B90-9F64-6ABF7279ADA5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why automate recurring database maintenance tasks?
-
-
-    **Proposed answer:** Unnecessary rebuilds consume resources and may not improve performance.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Why automate recurring database maintenance tasks? **Proposed answer:** Unnecessary rebuilds consume resources and may not improve performance. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: To improve repeatability, reduce manual error, and standardize operations.'
   elements:
   - id: SOLUTION
@@ -5104,11 +4763,8 @@ cards:
   - solution-evaluation
 - uid: 6FD729F1-A145-43DB-9E1B-704429BA5596
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why automate recurring database maintenance tasks?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for automating recurring database maintenance tasks. Select the best answer from the list. {{CHOICE}}
   answer: To improve repeatability, reduce manual error, and standardize operations.
   elements:
   - id: CHOICE
@@ -5130,7 +4786,8 @@ cards:
   - drop-down
 - uid: CDA7EF62-8CA3-45D6-98FE-1AD23D47D6D3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why automate recurring database maintenance tasks?
+  question: |-
+    What is the rationale for automating recurring database maintenance tasks?
   answer: To improve repeatability, reduce manual error, and standardize operations.
   elements: []
   tags:
@@ -5139,7 +4796,8 @@ cards:
   - open-question
 - uid: 97BF1FE9-8672-4FBE-BDF4-EBD836BA33F5
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What do Azure SQL firewall rules control"; "Where is SQL Server Agent relevant"; "Why use a managed identity for an application connecting to Azure SQL". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -5173,15 +4831,12 @@ cards:
   - multiple-choice
 - uid: B6779629-3C3A-4CAC-9D39-A3206DAE6EB4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does dynamic data masking do? Answer: Obscures selected query output for nonprivileged users; it is not a substitute for access control. {{S1}}
-
-    - What may sustained high database CPU utilization indicate? Answer: Demand, inefficient queries, or insufficient compute capacity. {{S2}}
-
-    - Where is SQL Server Agent relevant? Answer: To provide private network access to the service and reduce public exposure. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does dynamic data masking do?" is "Obscures selected query output for nonprivileged users; it is not a substitute for access control.". {{S1}}
+    - The proposed response to "What may sustained high database CPU utilization indicate?" is "Demand, inefficient queries, or insufficient compute capacity.". {{S2}}
+    - The proposed response to "Where is SQL Server Agent relevant?" is "To provide private network access to the service and reduce public exposure.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5227,15 +4882,12 @@ cards:
   - yes-no
 - uid: A6BCE266-9A17-4E88-AC33-99154C9D4819
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why do database statistics matter to query performance? {{M1}}
-
-    - Where is SQL Server Agent relevant? {{M2}}
-
-    - What does an Azure SQL elastic pool optimize? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for doing database statistics matter to query performance: {{M1}}
+    - Response to "Where is SQL Server Agent relevant?": {{M2}}
+    - Azure sql elastic pool optimize of an: {{M3}}
   answer: >-
     - Why do database statistics matter to query performance? Answer: The optimizer uses them to estimate data distribution and choose execution plans.
 
@@ -5288,14 +4940,8 @@ cards:
   - matching
 - uid: 9B98D586-843B-42D7-B600-6481FBE60FF9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Where is SQL Server Agent relevant?
-
-
-    **Proposed answer:** Scheduling supported database maintenance and operational jobs in compatible SQL deployments.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Where is SQL Server Agent relevant? **Proposed answer:** Scheduling supported database maintenance and operational jobs in compatible SQL deployments. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Scheduling supported database maintenance and operational jobs in compatible SQL deployments.
   elements:
   - id: SOLUTION
@@ -5314,7 +4960,8 @@ cards:
   - solution-evaluation
 - uid: 35F1E207-D46C-42B9-B62E-196300CEB842
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why assess SQL Server compatibility before migration?
+  question: |-
+    What is the rationale for assessing SQL Server compatibility before migration?
   answer: Unsupported features and behavioral differences can affect the target deployment.
   elements: []
   tags:
@@ -5323,11 +4970,8 @@ cards:
   - open-question
 - uid: E4F10FFE-ADF4-4C48-A81B-00E868F8A37A
   instructions: Choose the best answer.
-  question: >-
-    Why assess SQL Server compatibility before migration?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for assessing SQL Server compatibility before migration? {{CHOICE}}
   answer: Unsupported features and behavioral differences can affect the target deployment.
   elements:
   - id: CHOICE
@@ -5350,7 +4994,8 @@ cards:
   - single-choice
 - uid: A1287BC2-2C25-4DEF-B394-7D00D5404C12
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why assess SQL Server compatibility before migration"; "What data supports SQL capacity planning"; "What is Microsoft Defender for SQL intended to improve". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -5384,15 +5029,12 @@ cards:
   - multiple-choice
 - uid: 724AA962-5039-4603-98DE-CF815D2DFC68
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why assess SQL Server compatibility before migration? Answer: To reduce disruption and coordinate operational impact with stakeholders. {{S1}}
-
-    - When consider Azure SQL Database Hyperscale? Answer: For supported workloads needing large-scale storage and scalable database architecture. {{S2}}
-
-    - What does active geo-replication provide for Azure SQL Database? Answer: Asynchronous replication to readable secondary databases in another region. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why assess SQL Server compatibility before migration?" is "To reduce disruption and coordinate operational impact with stakeholders.". {{S1}}
+    - The proposed response to "When consider Azure SQL Database Hyperscale?" is "For supported workloads needing large-scale storage and scalable database architecture.". {{S2}}
+    - The proposed response to "What does active geo-replication provide for Azure SQL Database?" is "Asynchronous replication to readable secondary databases in another region.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5438,14 +5080,8 @@ cards:
   - yes-no
 - uid: 09CF8435-AC33-4C81-9B9D-3185819AFD24
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should be validated after a database migration?
-
-
-    **Proposed answer:** Data completeness, schema, permissions, application connectivity, and performance.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** What should be validated after a database migration? **Proposed answer:** Data completeness, schema, permissions, application connectivity, and performance. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Data completeness, schema, permissions, application connectivity, and performance.
   elements:
   - id: SOLUTION
@@ -5464,11 +5100,8 @@ cards:
   - solution-evaluation
 - uid: 5FB7108C-B00A-415F-9C24-36C29B601959
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should be validated after a database migration?
-
-
-    {{CHOICE}}
+  question: |-
+    Which items should be validated after a database migration. Select the best answer from the list. {{CHOICE}}
   answer: Data completeness, schema, permissions, application connectivity, and performance.
   elements:
   - id: CHOICE
@@ -5490,7 +5123,8 @@ cards:
   - drop-down
 - uid: 443337A4-E174-42D8-BA55-11B3227ADC85
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should be validated after a database migration?
+  question: |-
+    Which items should be validated after a database migration?
   answer: Data completeness, schema, permissions, application connectivity, and performance.
   elements: []
   tags:
@@ -5499,11 +5133,8 @@ cards:
   - open-question
 - uid: D61394F7-1FA0-4CA3-8FD3-AA2ABF5B568B
   instructions: Choose the best answer.
-  question: >-
-    What should be validated after a database migration?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which items should be validated after a database migration? {{CHOICE}}
   answer: Data completeness, schema, permissions, application connectivity, and performance.
   elements:
   - id: CHOICE
@@ -5526,15 +5157,12 @@ cards:
   - single-choice
 - uid: 1C932F82-5376-43F9-AEBE-2DC8A33990A6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is Microsoft Defender for SQL intended to improve? Answer: Security posture and threat detection for eligible SQL deployments. {{S1}}
-
-    - What does RPO represent for databases? Answer: One transaction is waiting for locks held by another transaction. {{S2}}
-
-    - When consider Azure SQL Database Hyperscale? Answer: One transaction is waiting for locks held by another transaction. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What is Microsoft Defender for SQL intended to improve?" is "Security posture and threat detection for eligible SQL deployments.". {{S1}}
+    - The proposed response to "What does RPO represent for databases?" is "One transaction is waiting for locks held by another transaction.". {{S2}}
+    - The proposed response to "When consider Azure SQL Database Hyperscale?" is "One transaction is waiting for locks held by another transaction.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5580,15 +5208,12 @@ cards:
   - yes-no
 - uid: 933658BE-D5D0-4B76-8FC0-C62222188A70
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why define a maintenance window for database changes? {{M1}}
-
-    - Why automate recurring database maintenance tasks? {{M2}}
-
-    - When consider Azure SQL Database Hyperscale? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for defining a maintenance window for database changes: {{M1}}
+    - Reason for automating recurring database maintenance tasks: {{M2}}
+    - Response to "When consider Azure SQL Database Hyperscale?": {{M3}}
   answer: >-
     - Why define a maintenance window for database changes? Answer: To reduce disruption and coordinate operational impact with stakeholders.
 
@@ -5641,14 +5266,8 @@ cards:
   - matching
 - uid: ED27D511-4DC2-4BF5-B019-04E0FF13FCA2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When consider Azure SQL Database Hyperscale?
-
-
-    **Proposed answer:** For supported workloads needing large-scale storage and scalable database architecture.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** When consider Azure SQL Database Hyperscale? **Proposed answer:** For supported workloads needing large-scale storage and scalable database architecture. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. For supported workloads needing large-scale storage and scalable database architecture.
   elements:
   - id: SOLUTION
@@ -5667,11 +5286,8 @@ cards:
   - solution-evaluation
 - uid: F7DDCA73-D3F1-4C63-A13B-4F4695DB2DCB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When consider Azure SQL Database Hyperscale?
-
-
-    {{CHOICE}}
+  question: |-
+    Under what conditions should an administrator consider Azure SQL Database Hyperscale. Select the best answer from the list. {{CHOICE}}
   answer: For supported workloads needing large-scale storage and scalable database architecture.
   elements:
   - id: CHOICE
@@ -5693,11 +5309,8 @@ cards:
   - drop-down
 - uid: AF33C4ED-4973-48C0-8338-EF8D79D7B711
   instructions: Choose the best answer.
-  question: >-
-    Why use read-only replicas where supported?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for using read-only replicas where supported? {{CHOICE}}
   answer: To offload appropriate read workloads from the primary database.
   elements:
   - id: CHOICE
@@ -5720,7 +5333,8 @@ cards:
   - single-choice
 - uid: EF7A02B5-BD59-40FF-BCBF-FCCA415EA63A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What do Azure SQL firewall rules control"; "When is SQL Server on an Azure virtual machine useful"; "Why use read-only replicas where supported". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -5754,15 +5368,12 @@ cards:
   - multiple-choice
 - uid: 10E7E255-2978-4CE7-A377-D6B8C467B070
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does RTO represent for databases? Answer: When applications need broad SQL Server compatibility with managed platform operations. {{S1}}
-
-    - Why use read-only replicas where supported? Answer: To offload appropriate read workloads from the primary database. {{S2}}
-
-    - What does dynamic data masking do? Answer: Unsupported features and behavioral differences can affect the target deployment. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does RTO represent for databases?" is "When applications need broad SQL Server compatibility with managed platform operations.". {{S1}}
+    - The proposed response to "Why use read-only replicas where supported?" is "To offload appropriate read workloads from the primary database.". {{S2}}
+    - The proposed response to "What does dynamic data masking do?" is "Unsupported features and behavioral differences can affect the target deployment.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -5808,15 +5419,12 @@ cards:
   - yes-no
 - uid: 84BA6AB5-A42D-406A-AA9B-BE4C3C59D673
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does active geo-replication provide for Azure SQL Database? {{M1}}
-
-    - What data supports SQL capacity planning? {{M2}}
-
-    - Why use read-only replicas where supported? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Geo-replication provide for azure sql database of active: {{M1}}
+    - Response to "What data supports SQL capacity planning?": {{M2}}
+    - Reason for using read-only replicas where supported: {{M3}}
   answer: >-
     - What does active geo-replication provide for Azure SQL Database? Answer: Asynchronous replication to readable secondary databases in another region.
 
@@ -5869,11 +5477,8 @@ cards:
   - matching
 - uid: 74867032-F366-46D3-8EF0-88CA3BCFB028
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What makes a useful database alert?
-
-
-    {{CHOICE}}
+  question: |-
+    Which characteristics make a useful database alert. Select the best answer from the list. {{CHOICE}}
   answer: Clear thresholds or signals tied to an actionable response.
   elements:
   - id: CHOICE
@@ -5895,7 +5500,8 @@ cards:
   - drop-down
 - uid: C06195D8-0B79-46BA-9463-03883DAC6C51
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What makes a useful database alert?
+  question: |-
+    Which characteristics make a useful database alert?
   answer: Clear thresholds or signals tied to an actionable response.
   elements: []
   tags:
@@ -5904,11 +5510,8 @@ cards:
   - open-question
 - uid: A28B26EE-8096-48BC-B969-6FF5E6AE164A
   instructions: Choose the best answer.
-  question: >-
-    What makes a useful database alert?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which characteristics make a useful database alert? {{CHOICE}}
   answer: Clear thresholds or signals tied to an actionable response.
   elements:
   - id: CHOICE
@@ -5931,7 +5534,8 @@ cards:
   - single-choice
 - uid: 2BE9EE6F-134C-4E9C-A1FA-4A8C767C633F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What makes a useful database alert"; "Why assess SQL Server compatibility before migration"; "What does SQL blocking indicate". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -5965,15 +5569,12 @@ cards:
   - multiple-choice
 - uid: 5CBCC5EC-9E8B-4A45-93F6-08586A14B24D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can Azure Monitor support Azure SQL administration? {{M1}}
-
-    - When does Azure SQL Database serverless help? {{M2}}
-
-    - How can wait statistics help troubleshoot performance? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Approach to caning Azure Monitor support Azure SQL administration: {{M1}}
+    - Response to "When does Azure SQL Database serverless help?": {{M2}}
+    - Approach to caning wait statistics help troubleshoot performance: {{M3}}
   answer: >-
     - How can Azure Monitor support Azure SQL administration? Answer: Collect platform metrics, diagnostics, and alerts for SQL resources.
 
@@ -6026,14 +5627,8 @@ cards:
   - matching
 - uid: 48CD6957-5A58-4DE8-BE86-A09B38343BA2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can Azure Monitor support Azure SQL administration?
-
-
-    **Proposed answer:** Collect platform metrics, diagnostics, and alerts for SQL resources.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** How can Azure Monitor support Azure SQL administration? **Proposed answer:** Collect platform metrics, diagnostics, and alerts for SQL resources. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Collect platform metrics, diagnostics, and alerts for SQL resources.
   elements:
   - id: SOLUTION
@@ -6052,11 +5647,8 @@ cards:
   - solution-evaluation
 - uid: AAE2CA91-3BD8-4F6B-83E3-2CB2BEC5CE24
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can Azure Monitor support Azure SQL administration?
-
-
-    {{CHOICE}}
+  question: |-
+    Which approach can help Azure Monitor support Azure SQL administration. Select the best answer from the list. {{CHOICE}}
   answer: Collect platform metrics, diagnostics, and alerts for SQL resources.
   elements:
   - id: CHOICE
@@ -6078,7 +5670,8 @@ cards:
   - drop-down
 - uid: C5A693AD-DDCA-44D0-A19B-E2FB77DDC116
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can Azure Monitor support Azure SQL administration?
+  question: |-
+    Which approach can help Azure Monitor support Azure SQL administration?
   answer: Collect platform metrics, diagnostics, and alerts for SQL resources.
   elements: []
   tags:
@@ -6087,7 +5680,8 @@ cards:
   - open-question
 - uid: A6B35ADF-E4ED-4F4A-9A54-9BA42DFE2675
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why run appropriate database integrity checks"; "What makes a useful database alert"; "What does Query Store help administrators investigate". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -6121,15 +5715,12 @@ cards:
   - multiple-choice
 - uid: 828B1134-752B-4FEE-A223-ACC4CEC03B0C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why run appropriate database integrity checks? Answer: Demand, inefficient queries, or insufficient compute capacity. {{S1}}
-
-    - How can wait statistics help troubleshoot performance? Answer: Demand, inefficient queries, or insufficient compute capacity. {{S2}}
-
-    - What determines the Azure SQL deployment model? Answer: Required compatibility, administrative control, availability, features, and budget. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why run appropriate database integrity checks?" is "Demand, inefficient queries, or insufficient compute capacity.". {{S1}}
+    - The proposed response to "How can wait statistics help troubleshoot performance?" is "Demand, inefficient queries, or insufficient compute capacity.". {{S2}}
+    - The proposed response to "What determines the Azure SQL deployment model?" is "Required compatibility, administrative control, availability, features, and budget.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6175,15 +5766,12 @@ cards:
   - yes-no
 - uid: 7A0B6433-368E-41F8-BF7E-D17FC3FB8A3C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why evaluate Azure SQL service tiers? {{M1}}
-
-    - How can Azure Monitor support Azure SQL administration? {{M2}}
-
-    - Why run appropriate database integrity checks? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for evaluating Azure SQL service tiers: {{M1}}
+    - Approach to caning Azure Monitor support Azure SQL administration: {{M2}}
+    - Reason for running appropriate database integrity checks: {{M3}}
   answer: >-
     - Why evaluate Azure SQL service tiers? Answer: They provide different performance, cost, scale, and availability characteristics.
 
@@ -6236,14 +5824,8 @@ cards:
   - matching
 - uid: 421A36D6-10E5-4661-BF3E-581D8394A8B3
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why run appropriate database integrity checks?
-
-
-    **Proposed answer:** When sensitive column data should stay encrypted from the database engine in supported scenarios.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Why run appropriate database integrity checks? **Proposed answer:** When sensitive column data should stay encrypted from the database engine in supported scenarios. Is the proposed answer correct. {{SOLUTION}}
   answer: 'No. The correct answer is: To detect potential logical or physical database corruption in supported deployments.'
   elements:
   - id: SOLUTION
@@ -6262,7 +5844,8 @@ cards:
   - solution-evaluation
 - uid: 820566C4-BA6C-4DED-ACF5-1CDEC8EE6F16
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why conduct database failover and restore exercises?
+  question: |-
+    What is the rationale for conducting database failover and restore exercises?
   answer: To verify procedures and real recovery behavior before incidents occur.
   elements: []
   tags:
@@ -6271,11 +5854,8 @@ cards:
   - open-question
 - uid: D540A2A4-02AB-4409-A5A5-BE4F6E968E6C
   instructions: Choose the best answer.
-  question: >-
-    Why conduct database failover and restore exercises?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: What is the rationale for conducting database failover and restore exercises? {{CHOICE}}
   answer: To verify procedures and real recovery behavior before incidents occur.
   elements:
   - id: CHOICE
@@ -6298,7 +5878,8 @@ cards:
   - single-choice
 - uid: EE9593AE-8560-492A-BCCE-DCA5E9C13982
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "Why use a managed identity for an application connecting to Azure SQL"; "What does RPO represent for databases"; "Why conduct database failover and restore exercises". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -6332,15 +5913,12 @@ cards:
   - multiple-choice
 - uid: 41862829-4788-4D97-BEEB-7F0233DAC9E7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why conduct database failover and restore exercises? Answer: To verify procedures and real recovery behavior before incidents occur. {{S1}}
-
-    - What does active geo-replication provide for Azure SQL Database? Answer: Managing failover and stable connection endpoints across supported SQL resources. {{S2}}
-
-    - What is Microsoft Defender for SQL intended to improve? Answer: Historical CPU, I/O, storage, memory, and workload growth trends. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "Why conduct database failover and restore exercises?" is "To verify procedures and real recovery behavior before incidents occur.". {{S1}}
+    - The proposed response to "What does active geo-replication provide for Azure SQL Database?" is "Managing failover and stable connection endpoints across supported SQL resources.". {{S2}}
+    - The proposed response to "What is Microsoft Defender for SQL intended to improve?" is "Historical CPU, I/O, storage, memory, and workload growth trends.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6386,14 +5964,8 @@ cards:
   - yes-no
 - uid: 35485E06-C735-4A7F-AAAE-557A88BA9FFE
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can SQL platform costs be reduced responsibly?
-
-
-    **Proposed answer:** Right-size compute, review service tiers, consolidate suitable workloads, and monitor consumption.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** How can SQL platform costs be reduced responsibly? **Proposed answer:** Right-size compute, review service tiers, consolidate suitable workloads, and monitor consumption. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. Right-size compute, review service tiers, consolidate suitable workloads, and monitor consumption.
   elements:
   - id: SOLUTION
@@ -6412,11 +5984,8 @@ cards:
   - solution-evaluation
 - uid: 7BE8DBFD-0064-495D-8D9C-ECB5D85D3130
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can SQL platform costs be reduced responsibly?
-
-
-    {{CHOICE}}
+  question: |-
+    Which approach can help SQL platform costs be reduced responsibly. Select the best answer from the list. {{CHOICE}}
   answer: Right-size compute, review service tiers, consolidate suitable workloads, and monitor consumption.
   elements:
   - id: CHOICE
@@ -6438,7 +6007,8 @@ cards:
   - drop-down
 - uid: B515FAC9-2E90-4725-AAFB-48D78C9A8D6B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can SQL platform costs be reduced responsibly?
+  question: |-
+    Which approach can help SQL platform costs be reduced responsibly?
   answer: Right-size compute, review service tiers, consolidate suitable workloads, and monitor consumption.
   elements: []
   tags:
@@ -6447,11 +6017,8 @@ cards:
   - open-question
 - uid: AA358BD4-1167-4D1A-8DB5-8091D30BB977
   instructions: Choose the best answer.
-  question: >-
-    How can SQL platform costs be reduced responsibly?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which approach can help SQL platform costs be reduced responsibly? {{CHOICE}}
   answer: Right-size compute, review service tiers, consolidate suitable workloads, and monitor consumption.
   elements:
   - id: CHOICE
@@ -6474,15 +6041,12 @@ cards:
   - single-choice
 - uid: 2C58219A-44AE-4FFA-8A50-60B12FCB1945
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does an Azure SQL elastic pool optimize? Answer: Cost sharing across multiple databases with variable usage patterns. {{S1}}
-
-    - Why use read-only replicas where supported? Answer: To offload appropriate read workloads from the primary database. {{S2}}
-
-    - Why define a maintenance window for database changes? Answer: Query plans and runtime performance history, including regressions. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does an Azure SQL elastic pool optimize?" is "Cost sharing across multiple databases with variable usage patterns.". {{S1}}
+    - The proposed response to "Why use read-only replicas where supported?" is "To offload appropriate read workloads from the primary database.". {{S2}}
+    - The proposed response to "Why define a maintenance window for database changes?" is "Query plans and runtime performance history, including regressions.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6528,15 +6092,12 @@ cards:
   - yes-no
 - uid: 335D1C47-BA67-40D9-B85D-C1A3C5218DA0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why define a maintenance window for database changes? {{M1}}
-
-    - Why conduct database failover and restore exercises? {{M2}}
-
-    - Why configure long-term backup retention? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Reason for defining a maintenance window for database changes: {{M1}}
+    - Reason for conducting database failover and restore exercises: {{M2}}
+    - Reason for configuring long-term backup retention: {{M3}}
   answer: >-
     - Why define a maintenance window for database changes? Answer: To reduce disruption and coordinate operational impact with stakeholders.
 
@@ -6589,14 +6150,8 @@ cards:
   - matching
 - uid: 5AEB903C-BAA7-4FCE-AA20-4FF1C8DE33FC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why define a maintenance window for database changes?
-
-
-    **Proposed answer:** To reduce disruption and coordinate operational impact with stakeholders.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: |-
+    Choose the best answer to this Azure SQL question: For Azure SQL, explain the purpose and appropriate use of this capability: **Question:** Why define a maintenance window for database changes? **Proposed answer:** To reduce disruption and coordinate operational impact with stakeholders. Is the proposed answer correct. {{SOLUTION}}
   answer: Yes. To reduce disruption and coordinate operational impact with stakeholders.
   elements:
   - id: SOLUTION
@@ -6615,11 +6170,8 @@ cards:
   - solution-evaluation
 - uid: 968665C4-ADD2-45F8-A586-676639B3BEE0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why define a maintenance window for database changes?
-
-
-    {{CHOICE}}
+  question: |-
+    What is the rationale for defining a maintenance window for database changes. Select the best answer from the list. {{CHOICE}}
   answer: To reduce disruption and coordinate operational impact with stakeholders.
   elements:
   - id: CHOICE
@@ -6641,11 +6193,8 @@ cards:
   - drop-down
 - uid: 86E9F3BF-D35B-4E47-B76C-8AD014252C01
   instructions: Choose the best answer.
-  question: >-
-    What should be verified after modifying an expensive query?
-
-
-    {{CHOICE}}
+  question: |-
+    Choose the best answer to this Azure SQL question: Which items should be verified after modifying an expensive query? {{CHOICE}}
   answer: Correctness and measurable performance improvement under representative conditions.
   elements:
   - id: CHOICE
@@ -6668,7 +6217,8 @@ cards:
   - single-choice
 - uid: 8B316957-67AD-4A0E-8BBE-FF2C96DFE464
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: |-
+    Review the proposed responses to "What should be verified after modifying an expensive query"; "When is Azure SQL Managed Instance appropriate"; "What is an index trade-off". Select every question-and-answer pairing that is accurate for Azure SQL.
   answer: >-
     Correct statements:
 
@@ -6702,15 +6252,12 @@ cards:
   - multiple-choice
 - uid: 4F3AD1BE-59D1-4D24-9C92-5227DB942DE7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does point-in-time restore achieve? Answer: Asynchronous replication to readable secondary databases in another region. {{S1}}
-
-    - How can SQL platform costs be reduced responsibly? Answer: When the workload requires operating-system and SQL Server instance-level control. {{S2}}
-
-    - What should be verified after modifying an expensive query? Answer: Correctness and measurable performance improvement under representative conditions. {{S3}}
+  question: |-
+    For each proposed Azure SQL claim, judge whether the definition or suggested response is accurate.
+    
+    - The proposed response to "What does point-in-time restore achieve?" is "Asynchronous replication to readable secondary databases in another region.". {{S1}}
+    - The proposed response to "How can SQL platform costs be reduced responsibly?" is "When the workload requires operating-system and SQL Server instance-level control.". {{S2}}
+    - The proposed response to "What should be verified after modifying an expensive query?" is "Correctness and measurable performance improvement under representative conditions.". {{S3}}
   answer: >-
     Correct pairings:
 
@@ -6756,15 +6303,12 @@ cards:
   - yes-no
 - uid: C14626F3-7166-47E9-869B-E1E4D687AFD6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should be verified after modifying an expensive query? {{M1}}
-
-    - Why automate recurring database maintenance tasks? {{M2}}
-
-    - What do Azure SQL firewall rules control? {{M3}}
+  question: |-
+    For each Azure SQL prompt, select the explanation or response that fits it.
+    
+    - Response to "What should be verified after modifying an expensive query?": {{M1}}
+    - Reason for automating recurring database maintenance tasks: {{M2}}
+    - Response to "What do Azure SQL firewall rules control?": {{M3}}
   answer: >-
     - What should be verified after modifying an expensive query? Answer: Correctness and measurable performance improvement under representative conditions.
 

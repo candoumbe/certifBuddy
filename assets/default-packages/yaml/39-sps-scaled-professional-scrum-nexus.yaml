@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: B3CD8E99-5B0E-4105-9A12-F89890E27A60
   instructions: Choose the best answer.
-  question: >-
-    What are Scrum's three empirical pillars?
-
-
-    {{CHOICE}}
+  question: "Which three pillars make Scrum empirical?\n\n{{CHOICE}}"
   answer: >-
     Transparency, inspection, and adaptation.
 
@@ -36,7 +32,7 @@ cards:
   - single-choice
 - uid: C9C9BB06-611E-41FB-B0EB-587FBE94667B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Choose two correctly matched Scrum and Nexus question/answer statements."
   answer: >-
     Correct statements:
 
@@ -73,15 +69,7 @@ cards:
   - multiple-choice
 - uid: C3BC43B0-5AFC-4EC4-AA2A-6537B7516B38
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S1}}
-
-    - What must the Nexus produce at least once each Sprint? Answer: One integrated Increment meeting the Definition of Done. {{S2}}
-
-    - Why coordinate retrospectives in Nexus? Answer: One Product Backlog. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S1}}\n- What must the Nexus produce at least once each Sprint? Answer: One integrated Increment meeting the Definition of Done. {{S2}}\n- Why coordinate retrospectives in Nexus? Answer: One Product Backlog. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -130,15 +118,7 @@ cards:
   - yes-no
 - uid: 7819A294-9D1D-456E-A0AA-C10E42472976
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should Product Backlog refinement help teams working in Nexus? {{M1}}
-
-    - What are Scrum's three empirical pillars? {{M2}}
-
-    - How many Product Backlogs exist for one product in Nexus? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- How should Product Backlog refinement help teams working in Nexus? {{M1}}\n- What are Scrum's three empirical pillars? {{M2}}\n- How many Product Backlogs exist for one product in Nexus? {{M3}}"
   answer: >-
     - How should Product Backlog refinement help teams working in Nexus? Answer: Expose and minimize dependencies while improving the shared understanding of items.
 
@@ -194,14 +174,7 @@ cards:
   - matching
 - uid: 9D135970-8A43-4F98-B970-F1FF87B9DCEF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three empirical pillars?
-
-
-    **Proposed answer:** Approximately three to nine Scrum Teams.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Which three pillars make Scrum empirical?\n\n**Proposed answer:** Approximately three to nine Scrum Teams.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Transparency, inspection, and adaptation.
 
@@ -224,11 +197,7 @@ cards:
   - solution-evaluation
 - uid: C2E42E6E-48D5-4256-9ECD-A1A1A70120CA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: How does empiricism help teams make decisions when product work is complex?\n\n{{CHOICE}}"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -254,7 +223,7 @@ cards:
   - drop-down
 - uid: 8FE9322F-483E-46D2-9E6B-DCB2EB86170D
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is an empirical approach appropriate for complex product work?
+  question: "How does empiricism help teams make decisions when product work is complex?"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -267,11 +236,7 @@ cards:
   - open-question
 - uid: 0B1B147D-1EF5-497F-AEB8-3A9E825037E9
   instructions: Choose the best answer.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "How does empiricism help teams make decisions when product work is complex?\n\n{{CHOICE}}"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -298,7 +263,7 @@ cards:
   - single-choice
 - uid: 310E5BB7-2845-4136-9873-86961D48FF32
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two answers correctly address the questions they follow?"
   answer: >-
     Correct statements:
 
@@ -335,15 +300,7 @@ cards:
   - multiple-choice
 - uid: 83585D5E-4F4C-4136-BDA1-5A4DC92B79DC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S1}}
-
-    - How should recurrent integration impediments be addressed? Answer: Inspect root causes and adapt architecture, team design, tooling, or collaboration. {{S2}}
-
-    - Why is an empirical approach appropriate for complex product work? Answer: The Developers. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S1}}\n- How should recurrent integration impediments be addressed? Answer: Inspect root causes and adapt architecture, team design, tooling, or collaboration. {{S2}}\n- Why is an empirical approach appropriate for complex product work? Answer: The Developers. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -392,15 +349,7 @@ cards:
   - yes-no
 - uid: 7728BF39-98AE-46B6-B3A7-035EC9F6C93A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How many Product Backlogs exist for one product in Nexus? {{M1}}
-
-    - Why is frequent technical integration essential in Nexus? {{M2}}
-
-    - Which five values underpin Scrum? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- How many Product Backlogs exist for one product in Nexus? {{M1}}\n- Why is frequent technical integration essential in Nexus? {{M2}}\n- Which five values underpin Scrum? {{M3}}"
   answer: >-
     - How many Product Backlogs exist for one product in Nexus? Answer: One Product Backlog.
 
@@ -456,14 +405,7 @@ cards:
   - matching
 - uid: 07D2F2B2-9837-4D6C-B984-E1469735ED9C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Which five values underpin Scrum?
-
-
-    **Proposed answer:** Commitment, Focus, Openness, Respect, and Courage.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What five values are central to Scrum?\n\n**Proposed answer:** Commitment, Focus, Openness, Respect, and Courage.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. Commitment, Focus, Openness, Respect, and Courage.
 
@@ -486,11 +428,7 @@ cards:
   - solution-evaluation
 - uid: 092C8A9C-42C2-446C-B683-DB67B5DF9BC3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What five values are central to Scrum?\n\n{{CHOICE}}"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -516,7 +454,7 @@ cards:
   - drop-down
 - uid: 5ACD283D-2612-44F4-A182-F6C54198CBE4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Which five values underpin Scrum?
+  question: "What five values are central to Scrum?"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -529,11 +467,7 @@ cards:
   - open-question
 - uid: FFC7C7E9-EB84-4920-9EF4-90891B801D40
   instructions: Choose the best answer.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "What five values are central to Scrum?\n\n{{CHOICE}}"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -560,7 +494,7 @@ cards:
   - single-choice
 - uid: AFDFAA0D-8703-48F9-9A80-654387A7DE87
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two statements give accurate answers to their Scrum or Nexus questions?"
   answer: >-
     Correct statements:
 
@@ -597,15 +531,7 @@ cards:
   - multiple-choice
 - uid: 65356FA7-0DBB-438C-95A1-475F4F5E7D3B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers. {{S1}}
-
-    - What is the Nexus Integration Team accountable for? Answer: Ensuring that a Done integrated Increment is produced each Sprint. {{S2}}
-
-    - What is inspected during the Sprint Review? Answer: An Increment is usable only when it meets the agreed Definition of Done. {{S3}}
+  question: "For each Scrum/Nexus pair, decide whether the proposed answer matches the question.\n\n- What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers. {{S1}}\n- What is the Nexus Integration Team accountable for? Answer: Ensuring that a Done integrated Increment is produced each Sprint. {{S2}}\n- What is inspected during the Sprint Review? Answer: An Increment is usable only when it meets the agreed Definition of Done. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -654,15 +580,7 @@ cards:
   - yes-no
 - uid: 3358BC4B-8FC7-4A9E-BC20-70973349881D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What are Scrum's three accountabilities? {{M1}}
-
-    - What happens in Nexus Sprint Planning? {{M2}}
-
-    - What can reduce persistent cross-team dependencies in Nexus? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- What are Scrum's three accountabilities? {{M1}}\n- What happens in Nexus Sprint Planning? {{M2}}\n- What can reduce persistent cross-team dependencies in Nexus? {{M3}}"
   answer: >-
     - What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers.
 
@@ -718,14 +636,7 @@ cards:
   - matching
 - uid: F8E4148D-F2B1-42C6-9B96-C28C47CAA18D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three accountabilities?
-
-
-    **Proposed answer:** The Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Which three accountabilities belong to a Scrum Team?\n\n**Proposed answer:** The Developers.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Product Owner, Scrum Master, and Developers.
 
@@ -748,11 +659,7 @@ cards:
   - solution-evaluation
 - uid: E75C574C-43D7-4F01-9D98-9B86DAA6DA2F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What are Scrum's three accountabilities?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Which three accountabilities belong to a Scrum Team?\n\n{{CHOICE}}"
   answer: >-
     Product Owner, Scrum Master, and Developers.
 
@@ -778,7 +685,7 @@ cards:
   - drop-down
 - uid: BF6EF43C-F18B-4CA2-9AD8-068E8C11F8A1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who determines how selected Product Backlog items are turned into an Increment?
+  question: "Which people decide how selected Product Backlog items become an Increment?"
   answer: >-
     The Developers.
 
@@ -791,11 +698,7 @@ cards:
   - open-question
 - uid: F96B358F-59AA-497D-8F72-6F70A2320174
   instructions: Choose the best answer.
-  question: >-
-    Who determines how selected Product Backlog items are turned into an Increment?
-
-
-    {{CHOICE}}
+  question: "Which people decide how selected Product Backlog items become an Increment?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -822,7 +725,7 @@ cards:
   - single-choice
 - uid: F22B198B-81E6-427B-A14F-34A7941E9B59
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Choose two correctly answered questions about Scrum and Nexus."
   answer: >-
     Correct statements:
 
@@ -859,15 +762,7 @@ cards:
   - multiple-choice
 - uid: A88ADB1D-5F7A-412B-84A5-0E6852521F5C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers. {{S1}}
-
-    - Which five values underpin Scrum? Answer: Collaborate transparently and validate decisions through integrated working software. {{S2}}
-
-    - What are Scrum's three empirical pillars? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers. {{S1}}\n- Which five values underpin Scrum? Answer: Collaborate transparently and validate decisions through integrated working software. {{S2}}\n- What are Scrum's three empirical pillars? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -916,15 +811,7 @@ cards:
   - yes-no
 - uid: 6B4D35E7-321F-4E37-A317-1CD68B873583
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What must the Nexus produce at least once each Sprint? {{M1}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M2}}
-
-    - What three topics are addressed in Sprint Planning? {{M3}}
+  question: "Select an answer for each question using the available choices.\n\n- What must the Nexus produce at least once each Sprint? {{M1}}\n- Who determines how selected Product Backlog items are turned into an Increment? {{M2}}\n- What three topics are addressed in Sprint Planning? {{M3}}"
   answer: >-
     - What must the Nexus produce at least once each Sprint? Answer: One integrated Increment meeting the Definition of Done.
 
@@ -980,14 +867,7 @@ cards:
   - matching
 - uid: 3483768A-4D25-4AB6-B3B2-90E81477F039
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who is accountable for maximizing the value of the product?
-
-
-    **Proposed answer:** The ongoing act of breaking down and further defining Product Backlog items.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Which Scrum role owns the accountability for maximizing product value?\n\n**Proposed answer:** The ongoing act of breaking down and further defining Product Backlog items.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The Product Owner.
 
@@ -1010,11 +890,7 @@ cards:
   - solution-evaluation
 - uid: A81E4996-4501-40FB-AE84-AE95054A8EDA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Which Scrum role owns the accountability for maximizing product value?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -1040,7 +916,7 @@ cards:
   - drop-down
 - uid: 921C0282-3D59-4C8C-A477-DBCE09358364
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for maximizing the value of the product?
+  question: "Which Scrum role owns the accountability for maximizing product value?"
   answer: >-
     The Product Owner.
 
@@ -1053,11 +929,7 @@ cards:
   - open-question
 - uid: 45EEBDC7-5896-43F6-9CBB-C6E24E976BC1
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "Which Scrum role owns the accountability for maximizing product value?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -1084,7 +956,7 @@ cards:
   - single-choice
 - uid: C40416C0-38CA-418F-AE4B-C336D3516CC9
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two proposed Scrum/Nexus responses are accurate?"
   answer: >-
     Correct statements:
 
@@ -1121,15 +993,7 @@ cards:
   - multiple-choice
 - uid: 7A78A29E-64C0-4BC3-83C6-52BDDF3885C7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is a dedicated final integration/testing phase a weak Nexus pattern? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S1}}
-
-    - What is a Scrum Master's core accountability? Answer: The Product Owner. {{S2}}
-
-    - How should recurrent integration impediments be addressed? Answer: Inspect root causes and adapt architecture, team design, tooling, or collaboration. {{S3}}
+  question: "For each Scrum/Nexus pair, decide whether the proposed answer matches the question.\n\n- Why is a dedicated final integration/testing phase a weak Nexus pattern? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S1}}\n- What is a Scrum Master's core accountability? Answer: The Product Owner. {{S2}}\n- How should recurrent integration impediments be addressed? Answer: Inspect root causes and adapt architecture, team design, tooling, or collaboration. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1178,15 +1042,7 @@ cards:
   - yes-no
 - uid: 6A1A7174-4025-4A9A-9410-CE00BDADADB0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - How should the Definition of Done work across Nexus teams? {{M2}}
-
-    - How many Product Backlogs exist for one product in Nexus? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- What is a Scrum Master's core accountability? {{M1}}\n- How should the Definition of Done work across Nexus teams? {{M2}}\n- How many Product Backlogs exist for one product in Nexus? {{M3}}"
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1242,14 +1098,7 @@ cards:
   - matching
 - uid: 3ED52713-EDFF-420E-A17C-D00329A417D0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a Scrum Master's core accountability?
-
-
-    **Proposed answer:** Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What central responsibility does the Scrum Master hold?\n\n**Proposed answer:** Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1272,11 +1121,7 @@ cards:
   - solution-evaluation
 - uid: 04DA027F-8689-4B76-8929-6F4600C6205C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a Scrum Master's core accountability?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What central responsibility does the Scrum Master hold?\n\n{{CHOICE}}"
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1302,7 +1147,7 @@ cards:
   - drop-down
 - uid: CFED5EF9-195F-4404-8DE7-19207BD3D7FB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a Scrum Master's core accountability?
+  question: "What central responsibility does the Scrum Master hold?"
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1315,11 +1160,7 @@ cards:
   - open-question
 - uid: 931725AC-7B14-4E2F-95D9-C836413D991B
   instructions: Choose the best answer.
-  question: >-
-    What purpose does a Product Goal serve?
-
-
-    {{CHOICE}}
+  question: "How does the Product Goal guide the product’s future development?\n\n{{CHOICE}}"
   answer: >-
     It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1346,7 +1187,7 @@ cards:
   - single-choice
 - uid: 7E40C3F2-92AE-47C5-8215-089E9ED182E1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select two statements in which the Scrum or Nexus answer is accurate."
   answer: >-
     Correct statements:
 
@@ -1383,15 +1224,7 @@ cards:
   - multiple-choice
 - uid: 63E23D7D-4530-45E3-B8FE-47D47351E375
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should the Definition of Done work across Nexus teams? Answer: All teams use a Definition of Done that assures the integrated Increment is usable. {{S1}}
-
-    - What purpose does a Product Goal serve? Answer: The Developers. {{S2}}
-
-    - What problem does the Nexus framework primarily address? Answer: Dependencies and integration challenges when multiple Scrum Teams build one product. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- How should the Definition of Done work across Nexus teams? Answer: All teams use a Definition of Done that assures the integrated Increment is usable. {{S1}}\n- What purpose does a Product Goal serve? Answer: The Developers. {{S2}}\n- What problem does the Nexus framework primarily address? Answer: Dependencies and integration challenges when multiple Scrum Teams build one product. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1440,15 +1273,7 @@ cards:
   - yes-no
 - uid: 1E8B4156-97EE-49CA-9F70-1AF6822E3FD5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is the Daily Scrum primarily for? {{M1}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M2}}
-
-    - What purpose does a Product Goal serve? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- Who is the Daily Scrum primarily for? {{M1}}\n- Who determines how selected Product Backlog items are turned into an Increment? {{M2}}\n- What purpose does a Product Goal serve? {{M3}}"
   answer: >-
     - Who is the Daily Scrum primarily for? Answer: The Developers.
 
@@ -1504,14 +1329,7 @@ cards:
   - matching
 - uid: 33E3FC0F-D16F-46CD-BA40-EC8973AFC6C7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What purpose does a Product Goal serve?
-
-
-    **Proposed answer:** It describes a future state of the product and provides a long-term target for the Scrum Team.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** How does the Product Goal guide the product’s future development?\n\n**Proposed answer:** It describes a future state of the product and provides a long-term target for the Scrum Team.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1534,11 +1352,7 @@ cards:
   - solution-evaluation
 - uid: 466F2DE8-7FFD-4109-9475-DB7328D14C55
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What shared outcome does a Sprint Goal give the team?\n\n{{CHOICE}}"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1564,7 +1378,7 @@ cards:
   - drop-down
 - uid: C2EDB198-44CD-4CAD-BA8F-20EA85601507
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of a Sprint Goal?
+  question: "What shared outcome does a Sprint Goal give the team?"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1577,11 +1391,7 @@ cards:
   - open-question
 - uid: 7BFB2130-57BC-4621-8A46-90D9A4901167
   instructions: Choose the best answer.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "What shared outcome does a Sprint Goal give the team?\n\n{{CHOICE}}"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1608,7 +1418,7 @@ cards:
   - single-choice
 - uid: 5FC5B0C6-B0B3-47AB-99E8-A73D657A3EE5
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two of the following responses correctly answer the associated question?"
   answer: >-
     Correct statements:
 
@@ -1645,15 +1455,7 @@ cards:
   - multiple-choice
 - uid: 858F1CE2-5F06-40DC-8C7E-B67E7C19890F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the Nexus Integration Team accountable for? Answer: Ensuring that a Done integrated Increment is produced each Sprint. {{S1}}
-
-    - How does the Definition of Done affect an Increment? Answer: An Increment is usable only when it meets the agreed Definition of Done. {{S2}}
-
-    - What is the purpose of a Sprint Goal? Answer: Collaborate transparently and validate decisions through integrated working software. {{S3}}
+  question: "For each Scrum/Nexus pair, decide whether the proposed answer matches the question.\n\n- What is the Nexus Integration Team accountable for? Answer: Ensuring that a Done integrated Increment is produced each Sprint. {{S1}}\n- How does the Definition of Done affect an Increment? Answer: An Increment is usable only when it meets the agreed Definition of Done. {{S2}}\n- What is the purpose of a Sprint Goal? Answer: Collaborate transparently and validate decisions through integrated working software. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1702,15 +1504,7 @@ cards:
   - yes-no
 - uid: 73F1045E-841D-49A6-888B-3104CD19636A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should recurrent integration impediments be addressed? {{M1}}
-
-    - How does the Definition of Done affect an Increment? {{M2}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- How should recurrent integration impediments be addressed? {{M1}}\n- How does the Definition of Done affect an Increment? {{M2}}\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}"
   answer: >-
     - How should recurrent integration impediments be addressed? Answer: Inspect root causes and adapt architecture, team design, tooling, or collaboration.
 
@@ -1766,14 +1560,7 @@ cards:
   - matching
 - uid: 571B4DAE-A17C-4A83-9EC8-745ADE59FCC7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does the Definition of Done affect an Increment?
-
-
-    **Proposed answer:** An Increment is usable only when it meets the agreed Definition of Done.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What condition does the Definition of Done set for an Increment?\n\n**Proposed answer:** An Increment is usable only when it meets the agreed Definition of Done.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1796,11 +1583,7 @@ cards:
   - solution-evaluation
 - uid: F3D712AB-1F2F-4160-B87A-032769C0F930
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What condition does the Definition of Done set for an Increment?\n\n{{CHOICE}}"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1826,7 +1609,7 @@ cards:
   - drop-down
 - uid: 52DAA855-8174-417B-A403-839FDE1E544B
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does the Definition of Done affect an Increment?
+  question: "What condition does the Definition of Done set for an Increment?"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1839,11 +1622,7 @@ cards:
   - open-question
 - uid: 1E845711-7061-4039-820B-091C10B023E2
   instructions: Choose the best answer.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "What condition does the Definition of Done set for an Increment?\n\n{{CHOICE}}"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1870,7 +1649,7 @@ cards:
   - single-choice
 - uid: 0DD06A90-2CDB-43B4-B454-EC55129CD18C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Choose two pairs where the response accurately answers the stated question."
   answer: >-
     Correct statements:
 
@@ -1907,15 +1686,7 @@ cards:
   - multiple-choice
 - uid: EE35E2DC-95F6-4BAC-A364-F6941D3C058C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is an empirical approach appropriate for complex product work? Answer: One Product Backlog. {{S1}}
-
-    - What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product. {{S2}}
-
-    - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- Why is an empirical approach appropriate for complex product work? Answer: One Product Backlog. {{S1}}\n- What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product. {{S2}}\n- What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1964,15 +1735,7 @@ cards:
   - yes-no
 - uid: E75E9307-3C64-4A0B-9D65-565570DA40EC
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What three topics are addressed in Sprint Planning? {{M1}}
-
-    - Which five values underpin Scrum? {{M2}}
-
-    - What is inspected during the Sprint Review? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- What three topics are addressed in Sprint Planning? {{M1}}\n- Which five values underpin Scrum? {{M2}}\n- What is inspected during the Sprint Review? {{M3}}"
   answer: >-
     - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2028,14 +1791,7 @@ cards:
   - matching
 - uid: CC4B53B3-004C-431F-ADD2-94371A1995CC
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What three topics are addressed in Sprint Planning?
-
-
-    **Proposed answer:** Why the Sprint is valuable, what can be done, and how the selected work will get done.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Which three questions shape Sprint Planning?\n\n**Proposed answer:** Why the Sprint is valuable, what can be done, and how the selected work will get done.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2058,11 +1814,7 @@ cards:
   - solution-evaluation
 - uid: A94B701E-8DD0-4F42-B5C6-636B9DFFD89C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What three topics are addressed in Sprint Planning?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Which three questions shape Sprint Planning?\n\n{{CHOICE}}"
   answer: >-
     Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2088,7 +1840,7 @@ cards:
   - drop-down
 - uid: DE55CF2D-5DB9-4447-927D-81D9754C284C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is the Daily Scrum primarily for?
+  question: "Which Scrum practitioners is the Daily Scrum primarily intended to serve?"
   answer: >-
     The Developers.
 
@@ -2101,11 +1853,7 @@ cards:
   - open-question
 - uid: D2CA4E56-E91E-490B-B303-58E31794FC3D
   instructions: Choose the best answer.
-  question: >-
-    Who is the Daily Scrum primarily for?
-
-
-    {{CHOICE}}
+  question: "Which Scrum practitioners is the Daily Scrum primarily intended to serve?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -2132,7 +1880,7 @@ cards:
   - single-choice
 - uid: 01BF9FA7-E8AB-4AD4-96D9-4C0396126D55
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the two Q&A pairs that correctly represent Scrum or Nexus practices."
   answer: >-
     Correct statements:
 
@@ -2169,15 +1917,7 @@ cards:
   - multiple-choice
 - uid: C005ACF2-FD58-4EB5-BCC7-34A42FCD9351
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should the Definition of Done work across Nexus teams? Answer: An emergent, ordered list of what is needed to improve the product. {{S1}}
-
-    - What is the purpose of a Sprint Goal? Answer: One Product Owner. {{S2}}
-
-    - Who is the Daily Scrum primarily for? Answer: The Developers. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- How should the Definition of Done work across Nexus teams? Answer: An emergent, ordered list of what is needed to improve the product. {{S1}}\n- What is the purpose of a Sprint Goal? Answer: One Product Owner. {{S2}}\n- Who is the Daily Scrum primarily for? Answer: The Developers. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2226,15 +1966,7 @@ cards:
   - yes-no
 - uid: B58F50D9-DD20-473B-88AD-8C752CAAED48
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should architecture decisions affecting several Nexus teams be handled? {{M1}}
-
-    - How should Product Backlog refinement help teams working in Nexus? {{M2}}
-
-    - Who is the Daily Scrum primarily for? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- How should architecture decisions affecting several Nexus teams be handled? {{M1}}\n- How should Product Backlog refinement help teams working in Nexus? {{M2}}\n- Who is the Daily Scrum primarily for? {{M3}}"
   answer: >-
     - How should architecture decisions affecting several Nexus teams be handled? Answer: Collaborate transparently and validate decisions through integrated working software.
 
@@ -2290,14 +2022,7 @@ cards:
   - matching
 - uid: A530AC6B-EAAD-4204-A967-B885C9D3DECF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is inspected during the Sprint Review?
-
-
-    **Proposed answer:** The Product Owner.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What product results and progress are examined at the Sprint Review?\n\n**Proposed answer:** The Product Owner.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2320,11 +2045,7 @@ cards:
   - solution-evaluation
 - uid: 7411B8C3-8CC2-4E47-A175-B5242E22C7E3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What product results and progress are examined at the Sprint Review?\n\n{{CHOICE}}"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2350,7 +2071,7 @@ cards:
   - drop-down
 - uid: E10D186B-0EE0-4A8A-B1D9-768FE5038A2F
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is inspected during the Sprint Review?
+  question: "What product results and progress are examined at the Sprint Review?"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2363,11 +2084,7 @@ cards:
   - open-question
 - uid: 1EFE86E5-04DB-4590-BAE0-E9319CC76EDE
   instructions: Choose the best answer.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "What product results and progress are examined at the Sprint Review?\n\n{{CHOICE}}"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2394,7 +2111,7 @@ cards:
   - single-choice
 - uid: B56F7171-F015-4DCD-BAD3-945BF48F9579
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the two question-and-answer statements that are factually accurate."
   answer: >-
     Correct statements:
 
@@ -2431,15 +2148,7 @@ cards:
   - multiple-choice
 - uid: 2F60A5B8-0B81-46BC-BD05-677C6B9B66E8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How many Product Owners are accountable for the single Nexus product? Answer: The Product Owner. {{S1}}
-
-    - Why is frequent technical integration essential in Nexus? Answer: It exposes incompatibilities early and supports a Done integrated Increment. {{S2}}
-
-    - What is the purpose of the Sprint Retrospective? Answer: Plan ways to increase quality and effectiveness. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- How many Product Owners are accountable for the single Nexus product? Answer: The Product Owner. {{S1}}\n- Why is frequent technical integration essential in Nexus? Answer: It exposes incompatibilities early and supports a Done integrated Increment. {{S2}}\n- What is the purpose of the Sprint Retrospective? Answer: Plan ways to increase quality and effectiveness. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2488,15 +2197,7 @@ cards:
   - yes-no
 - uid: CD358636-A500-4BC9-8779-A411A9740C8E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should architecture decisions affecting several Nexus teams be handled? {{M1}}
-
-    - What is the purpose of the Sprint Retrospective? {{M2}}
-
-    - How many Scrum Teams does Nexus typically coordinate? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- How should architecture decisions affecting several Nexus teams be handled? {{M1}}\n- What is the purpose of the Sprint Retrospective? {{M2}}\n- How many Scrum Teams does Nexus typically coordinate? {{M3}}"
   answer: >-
     - How should architecture decisions affecting several Nexus teams be handled? Answer: Collaborate transparently and validate decisions through integrated working software.
 
@@ -2552,14 +2253,7 @@ cards:
   - matching
 - uid: 36D25702-EBAE-4665-B6DC-7A37B815CF9D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the purpose of the Sprint Retrospective?
-
-
-    **Proposed answer:** Plan ways to increase quality and effectiveness.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What improvement-focused work does the team carry out in the Sprint Retrospective?\n\n**Proposed answer:** Plan ways to increase quality and effectiveness.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. Plan ways to increase quality and effectiveness.
 
@@ -2582,11 +2276,7 @@ cards:
   - solution-evaluation
 - uid: E615E973-A0B2-4EC8-BB48-8349382E860E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of the Sprint Retrospective?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What improvement-focused work does the team carry out in the Sprint Retrospective?\n\n{{CHOICE}}"
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2612,7 +2302,7 @@ cards:
   - drop-down
 - uid: D4A93706-39D2-47AE-A998-AE1284FA4A63
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of the Sprint Retrospective?
+  question: "What improvement-focused work does the team carry out in the Sprint Retrospective?"
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2625,11 +2315,7 @@ cards:
   - open-question
 - uid: C8652283-82DF-40CB-9C49-A1C291992853
   instructions: Choose the best answer.
-  question: >-
-    Can multiple Increments be created during one Sprint?
-
-
-    {{CHOICE}}
+  question: "May a Scrum Team create several Increments within a single Sprint?\n\n{{CHOICE}}"
   answer: >-
     Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2656,7 +2342,7 @@ cards:
   - single-choice
 - uid: 83B0BD4E-C4CE-4E1B-A85A-94673AEA3525
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Choose the two valid question-and-answer pairings from the list."
   answer: >-
     Correct statements:
 
@@ -2693,15 +2379,7 @@ cards:
   - multiple-choice
 - uid: 6F42BED3-D21F-4D47-94D7-7D9DCE16E2C1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why coordinate retrospectives in Nexus? Answer: No; Nexus adds coordination while Scrum Teams retain their Scrum events. {{S1}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - Why is frequent technical integration essential in Nexus? Answer: One Product Owner. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- Why coordinate retrospectives in Nexus? Answer: No; Nexus adds coordination while Scrum Teams retain their Scrum events. {{S1}}\n- Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}\n- Why is frequent technical integration essential in Nexus? Answer: One Product Owner. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2750,15 +2428,7 @@ cards:
   - yes-no
 - uid: 80878AC9-A01D-4085-89D0-E799F0F13892
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Can multiple Increments be created during one Sprint? {{M1}}
-
-    - How many Scrum Teams does Nexus typically coordinate? {{M2}}
-
-    - How does the Definition of Done affect an Increment? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- Can multiple Increments be created during one Sprint? {{M1}}\n- How many Scrum Teams does Nexus typically coordinate? {{M2}}\n- How does the Definition of Done affect an Increment? {{M3}}"
   answer: >-
     - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2814,14 +2484,7 @@ cards:
   - matching
 - uid: 98D8FE53-D7AE-46AD-9A26-265F735FD75A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Can multiple Increments be created during one Sprint?
-
-
-    **Proposed answer:** One integrated Increment meeting the Definition of Done.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** May a Scrum Team create several Increments within a single Sprint?\n\n**Proposed answer:** One integrated Increment meeting the Definition of Done.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2844,11 +2507,7 @@ cards:
   - solution-evaluation
 - uid: 2600EBE7-0507-4DA0-8134-B9FE92D884C2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What is the longest duration allowed for a Sprint?\n\n{{CHOICE}}"
   answer: >-
     One month or less.
 
@@ -2874,7 +2533,7 @@ cards:
   - drop-down
 - uid: 382DE436-C98C-40BF-81B5-612E9A67A3B4
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the maximum length of a Sprint under the Scrum Guide?
+  question: "What is the longest duration allowed for a Sprint?"
   answer: >-
     One month or less.
 
@@ -2887,11 +2546,7 @@ cards:
   - open-question
 - uid: 68F20DC6-9F84-42B2-A870-4F61F2206A52
   instructions: Choose the best answer.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "What is the longest duration allowed for a Sprint?\n\n{{CHOICE}}"
   answer: >-
     One month or less.
 
@@ -2918,7 +2573,7 @@ cards:
   - single-choice
 - uid: E2287145-BB94-4F68-9E74-7BE55B6EE9C1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Identify the two question-answer pairs that correctly describe Scrum or Nexus."
   answer: >-
     Correct statements:
 
@@ -2955,15 +2610,7 @@ cards:
   - multiple-choice
 - uid: A1029909-D764-40D3-9FA7-BD65EA4EBD00
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Approximately three to nine Scrum Teams. {{S1}}
-
-    - Do Nexus events replace all Scrum events within the teams? Answer: Transparency, inspection, and adaptation. {{S2}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: One month or less. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- Why is an empirical approach appropriate for complex product work? Answer: Approximately three to nine Scrum Teams. {{S1}}\n- Do Nexus events replace all Scrum events within the teams? Answer: Transparency, inspection, and adaptation. {{S2}}\n- What is the maximum length of a Sprint under the Scrum Guide? Answer: One month or less. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3012,15 +2659,7 @@ cards:
   - yes-no
 - uid: BCEB25F1-757B-4045-BE49-10702C0D845A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the Product Backlog? {{M1}}
-
-    - What is the Nexus Daily Scrum used to inspect? {{M2}}
-
-    - What is a Scrum Master's core accountability? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- What is the Product Backlog? {{M1}}\n- What is the Nexus Daily Scrum used to inspect? {{M2}}\n- What is a Scrum Master's core accountability? {{M3}}"
   answer: >-
     - What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product.
 
@@ -3076,14 +2715,7 @@ cards:
   - matching
 - uid: 3797F91B-5BE0-4436-8A3C-5EC53EEC9086
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the Product Backlog?
-
-
-    **Proposed answer:** An emergent, ordered list of what is needed to improve the product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** How is the Product Backlog defined in Scrum?\n\n**Proposed answer:** An emergent, ordered list of what is needed to improve the product.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. An emergent, ordered list of what is needed to improve the product.
 
@@ -3106,11 +2738,7 @@ cards:
   - solution-evaluation
 - uid: 7173C520-86A8-439B-B6DF-09AC11F68035
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: How is the Product Backlog defined in Scrum?\n\n{{CHOICE}}"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3136,7 +2764,7 @@ cards:
   - drop-down
 - uid: D8092291-8A1E-4B16-8E5D-65ACEF3AAFD9
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the Product Backlog?
+  question: "How is the Product Backlog defined in Scrum?"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3149,11 +2777,7 @@ cards:
   - open-question
 - uid: C884A5BD-C023-4884-A318-AE345EB8D747
   instructions: Choose the best answer.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "How is the Product Backlog defined in Scrum?\n\n{{CHOICE}}"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3180,7 +2804,7 @@ cards:
   - single-choice
 - uid: 4451133D-9920-4C96-9844-0191AFF14642
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Choose the two pairs in which the answer correctly addresses the Scrum or Nexus question."
   answer: >-
     Correct statements:
 
@@ -3217,15 +2841,7 @@ cards:
   - multiple-choice
 - uid: 1C2961B4-0377-4B36-8F21-18BA16E10C11
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should recurrent integration impediments be addressed? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S1}}
-
-    - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S2}}
-
-    - How many Scrum Teams does Nexus typically coordinate? Answer: Approximately three to nine Scrum Teams. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- How should recurrent integration impediments be addressed? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S1}}\n- What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S2}}\n- How many Scrum Teams does Nexus typically coordinate? Answer: Approximately three to nine Scrum Teams. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3274,15 +2890,7 @@ cards:
   - yes-no
 - uid: 2CDCFC2E-20DA-4C22-B4E4-E6F47C276A3A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is Product Backlog refinement? {{M1}}
-
-    - Do Nexus events replace all Scrum events within the teams? {{M2}}
-
-    - Can multiple Increments be created during one Sprint? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- What is Product Backlog refinement? {{M1}}\n- Do Nexus events replace all Scrum events within the teams? {{M2}}\n- Can multiple Increments be created during one Sprint? {{M3}}"
   answer: >-
     - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3338,14 +2946,7 @@ cards:
   - matching
 - uid: CD4C13F5-32B6-4683-B3FC-C7750327A472
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Product Backlog refinement?
-
-
-    **Proposed answer:** The integrated product Increment and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What ongoing activity is meant by Product Backlog refinement?\n\n**Proposed answer:** The integrated product Increment and progress toward the Product Goal.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3368,11 +2969,7 @@ cards:
   - solution-evaluation
 - uid: EBA78E79-AE6E-4BF9-86FF-B46C7671C659
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is Product Backlog refinement?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What ongoing activity is meant by Product Backlog refinement?\n\n{{CHOICE}}"
   answer: >-
     The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3398,7 +2995,7 @@ cards:
   - drop-down
 - uid: 5BFF5135-722E-4B25-86DD-D00A813BCD85
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for the Sprint Backlog and updates it during the Sprint?
+  question: "Which role owns the Sprint Backlog and keeps it current throughout the Sprint?"
   answer: >-
     The Developers.
 
@@ -3411,11 +3008,7 @@ cards:
   - open-question
 - uid: 5D63756B-3356-4EF4-85BE-7A4A8EC90AC4
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for the Sprint Backlog and updates it during the Sprint?
-
-
-    {{CHOICE}}
+  question: "Which role owns the Sprint Backlog and keeps it current throughout the Sprint?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -3442,7 +3035,7 @@ cards:
   - single-choice
 - uid: C8D5694F-CE17-4099-8FC3-F14B249D255C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Identify the two accurate pairings of a Scrum/Nexus question and its answer."
   answer: >-
     Correct statements:
 
@@ -3479,15 +3072,7 @@ cards:
   - multiple-choice
 - uid: 08C48D18-1A27-4297-A3DB-ACB9D9A1C04F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should architecture decisions affecting several Nexus teams be handled? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S1}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: One month or less. {{S2}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}
+  question: "For each Scrum/Nexus pair, decide whether the proposed answer matches the question.\n\n- How should architecture decisions affecting several Nexus teams be handled? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S1}}\n- What is the maximum length of a Sprint under the Scrum Guide? Answer: One month or less. {{S2}}\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3536,15 +3121,7 @@ cards:
   - yes-no
 - uid: 727E7136-CF80-4C1B-A236-1DCD5C56F5C6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What happens in Nexus Sprint Planning? {{M1}}
-
-    - Why is a dedicated final integration/testing phase a weak Nexus pattern? {{M2}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- What happens in Nexus Sprint Planning? {{M1}}\n- Why is a dedicated final integration/testing phase a weak Nexus pattern? {{M2}}\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}"
   answer: >-
     - What happens in Nexus Sprint Planning? Answer: Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work.
 
@@ -3600,14 +3177,7 @@ cards:
   - matching
 - uid: BA65F72B-4FBE-4012-8874-1FBE05B495C7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    **Proposed answer:** The integrated product Increment and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Who may cancel a Sprint if its Sprint Goal becomes obsolete?\n\n**Proposed answer:** The integrated product Increment and progress toward the Product Goal.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The Product Owner.
 
@@ -3630,11 +3200,7 @@ cards:
   - solution-evaluation
 - uid: 0370BD4D-2D09-4BB6-BF47-704EDF904466
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Who may cancel a Sprint if its Sprint Goal becomes obsolete?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -3660,7 +3226,7 @@ cards:
   - drop-down
 - uid: DB706FA5-8489-4CE4-81B3-D6E93B650DA3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who has authority to cancel a Sprint when its goal becomes obsolete?
+  question: "Who may cancel a Sprint if its Sprint Goal becomes obsolete?"
   answer: >-
     The Product Owner.
 
@@ -3673,11 +3239,7 @@ cards:
   - open-question
 - uid: 6BF80E4B-6059-402F-8AA0-EABD7ECF08C4
   instructions: Choose the best answer.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Who may cancel a Sprint if its Sprint Goal becomes obsolete?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -3704,7 +3266,7 @@ cards:
   - single-choice
 - uid: 3E34E74A-F200-4D6B-9207-68C131108515
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two question-and-answer combinations state correct Scrum or Nexus guidance?"
   answer: >-
     Correct statements:
 
@@ -3741,15 +3303,7 @@ cards:
   - multiple-choice
 - uid: BF018E67-6319-40A6-A77E-9CF7486F2734
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Do Nexus events replace all Scrum events within the teams? Answer: The Product Owner. {{S1}}
-
-    - How should the Definition of Done work across Nexus teams? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S2}}
-
-    - What problem does the Nexus framework primarily address? Answer: Dependencies and integration challenges when multiple Scrum Teams build one product. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- Do Nexus events replace all Scrum events within the teams? Answer: The Product Owner. {{S1}}\n- How should the Definition of Done work across Nexus teams? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S2}}\n- What problem does the Nexus framework primarily address? Answer: Dependencies and integration challenges when multiple Scrum Teams build one product. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3798,15 +3352,7 @@ cards:
   - yes-no
 - uid: B776A6D2-2B09-49F6-8CDF-1C65448D440B
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What problem does the Nexus framework primarily address? {{M1}}
-
-    - What is the Product Backlog? {{M2}}
-
-    - Why is frequent technical integration essential in Nexus? {{M3}}
+  question: "Select an answer for each question using the available choices.\n\n- What problem does the Nexus framework primarily address? {{M1}}\n- What is the Product Backlog? {{M2}}\n- Why is frequent technical integration essential in Nexus? {{M3}}"
   answer: >-
     - What problem does the Nexus framework primarily address? Answer: Dependencies and integration challenges when multiple Scrum Teams build one product.
 
@@ -3862,14 +3408,7 @@ cards:
   - matching
 - uid: 5255DC9A-09BF-4F94-B30B-D6B6E6C040C4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What problem does the Nexus framework primarily address?
-
-
-    **Proposed answer:** Dependencies and integration challenges when multiple Scrum Teams build one product.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Which scaling challenge is Nexus designed to address?\n\n**Proposed answer:** Dependencies and integration challenges when multiple Scrum Teams build one product.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. Dependencies and integration challenges when multiple Scrum Teams build one product.
 
@@ -3892,11 +3431,7 @@ cards:
   - solution-evaluation
 - uid: 4948635F-29ED-4425-B0D8-662C1EC1310E
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What problem does the Nexus framework primarily address?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Which scaling challenge is Nexus designed to address?\n\n{{CHOICE}}"
   answer: >-
     Dependencies and integration challenges when multiple Scrum Teams build one product.
 
@@ -3922,7 +3457,7 @@ cards:
   - drop-down
 - uid: 7239257A-5077-44C6-A0FD-C69DFF2407B1
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What problem does the Nexus framework primarily address?
+  question: "Which scaling challenge is Nexus designed to address?"
   answer: >-
     Dependencies and integration challenges when multiple Scrum Teams build one product.
 
@@ -3935,11 +3470,7 @@ cards:
   - open-question
 - uid: E65E1754-F03F-4B7F-8506-C79949EBC132
   instructions: Choose the best answer.
-  question: >-
-    How many Scrum Teams does Nexus typically coordinate?
-
-
-    {{CHOICE}}
+  question: "What range of Scrum Teams does Nexus typically coordinate?\n\n{{CHOICE}}"
   answer: >-
     Approximately three to nine Scrum Teams.
 
@@ -3966,7 +3497,7 @@ cards:
   - single-choice
 - uid: C1636243-4303-4783-94BF-858EADCF74C0
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two Scrum or Nexus questions have been answered correctly?"
   answer: >-
     Correct statements:
 
@@ -4003,15 +3534,7 @@ cards:
   - multiple-choice
 - uid: 5FEC240F-50AB-473C-9589-67E7E36714C9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should the Definition of Done work across Nexus teams? Answer: Restructure work and capabilities to increase cross-functional autonomy. {{S1}}
-
-    - What should stakeholders inspect during the Nexus Sprint Review? Answer: The integrated product Increment and progress toward the Product Goal. {{S2}}
-
-    - How many Scrum Teams does Nexus typically coordinate? Answer: Approximately three to nine Scrum Teams. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- How should the Definition of Done work across Nexus teams? Answer: Restructure work and capabilities to increase cross-functional autonomy. {{S1}}\n- What should stakeholders inspect during the Nexus Sprint Review? Answer: The integrated product Increment and progress toward the Product Goal. {{S2}}\n- How many Scrum Teams does Nexus typically coordinate? Answer: Approximately three to nine Scrum Teams. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4060,15 +3583,7 @@ cards:
   - yes-no
 - uid: 5B6D6FA8-BE8B-42FE-9C8C-216CE158E441
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What can reduce persistent cross-team dependencies in Nexus? {{M1}}
-
-    - How many Scrum Teams does Nexus typically coordinate? {{M2}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- What can reduce persistent cross-team dependencies in Nexus? {{M1}}\n- How many Scrum Teams does Nexus typically coordinate? {{M2}}\n- What is the maximum length of a Sprint under the Scrum Guide? {{M3}}"
   answer: >-
     - What can reduce persistent cross-team dependencies in Nexus? Answer: Restructure work and capabilities to increase cross-functional autonomy.
 
@@ -4124,14 +3639,7 @@ cards:
   - matching
 - uid: 6E252657-1713-4509-B219-C0A663726C27
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How many Scrum Teams does Nexus typically coordinate?
-
-
-    **Proposed answer:** To inspect and improve systemic issues affecting the Nexus as well as individual teams.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What range of Scrum Teams does Nexus typically coordinate?\n\n**Proposed answer:** To inspect and improve systemic issues affecting the Nexus as well as individual teams.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Approximately three to nine Scrum Teams.
 
@@ -4154,11 +3662,7 @@ cards:
   - solution-evaluation
 - uid: B1792208-5BE2-4C69-B4D2-52344C75A045
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What must the Nexus produce at least once each Sprint?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What integrated outcome is required from Nexus at least once per Sprint?\n\n{{CHOICE}}"
   answer: >-
     One integrated Increment meeting the Definition of Done.
 
@@ -4184,7 +3688,7 @@ cards:
   - drop-down
 - uid: E5A6C496-6D3B-43DA-AFE6-1CF88F5D9351
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What must the Nexus produce at least once each Sprint?
+  question: "What integrated outcome is required from Nexus at least once per Sprint?"
   answer: >-
     One integrated Increment meeting the Definition of Done.
 
@@ -4197,11 +3701,7 @@ cards:
   - open-question
 - uid: 94558A47-58FA-49DE-B339-9E604A0776D6
   instructions: Choose the best answer.
-  question: >-
-    What must the Nexus produce at least once each Sprint?
-
-
-    {{CHOICE}}
+  question: "What integrated outcome is required from Nexus at least once per Sprint?\n\n{{CHOICE}}"
   answer: >-
     One integrated Increment meeting the Definition of Done.
 
@@ -4228,7 +3728,7 @@ cards:
   - single-choice
 - uid: FCB50657-30D8-48AE-90CF-435C24A79A33
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two of these question/answer pairs are correctly matched?"
   answer: >-
     Correct statements:
 
@@ -4265,15 +3765,7 @@ cards:
   - multiple-choice
 - uid: 10DCA75B-9565-42DC-B151-585BFE1DD640
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should recurrent integration impediments be addressed? Answer: Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work. {{S1}}
-
-    - What must the Nexus produce at least once each Sprint? Answer: One integrated Increment meeting the Definition of Done. {{S2}}
-
-    - Do Nexus events replace all Scrum events within the teams? Answer: No; Nexus adds coordination while Scrum Teams retain their Scrum events. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- How should recurrent integration impediments be addressed? Answer: Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work. {{S1}}\n- What must the Nexus produce at least once each Sprint? Answer: One integrated Increment meeting the Definition of Done. {{S2}}\n- Do Nexus events replace all Scrum events within the teams? Answer: No; Nexus adds coordination while Scrum Teams retain their Scrum events. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4322,15 +3814,7 @@ cards:
   - yes-no
 - uid: 9642E9E9-98C8-4CD2-894D-E6FF111FB260
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What can reduce persistent cross-team dependencies in Nexus? {{M1}}
-
-    - How should Product Backlog refinement help teams working in Nexus? {{M2}}
-
-    - What is the Nexus Integration Team accountable for? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- What can reduce persistent cross-team dependencies in Nexus? {{M1}}\n- How should Product Backlog refinement help teams working in Nexus? {{M2}}\n- What is the Nexus Integration Team accountable for? {{M3}}"
   answer: >-
     - What can reduce persistent cross-team dependencies in Nexus? Answer: Restructure work and capabilities to increase cross-functional autonomy.
 
@@ -4386,14 +3870,7 @@ cards:
   - matching
 - uid: 455CE2D4-D5A9-4C08-9AF2-E3E61844BCCB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the Nexus Integration Team accountable for?
-
-
-    **Proposed answer:** It delays discovery of defects and makes Sprint-level Done increments uncertain.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Which result is the Nexus Integration Team responsible for ensuring?\n\n**Proposed answer:** It delays discovery of defects and makes Sprint-level Done increments uncertain.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Ensuring that a Done integrated Increment is produced each Sprint.
 
@@ -4416,11 +3893,7 @@ cards:
   - solution-evaluation
 - uid: 7C8D8B80-37AB-4866-BD6A-C61E435E0680
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the Nexus Integration Team accountable for?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Which result is the Nexus Integration Team responsible for ensuring?\n\n{{CHOICE}}"
   answer: >-
     Ensuring that a Done integrated Increment is produced each Sprint.
 
@@ -4446,7 +3919,7 @@ cards:
   - drop-down
 - uid: BF35D5F1-C91C-4692-BE3C-E42F1E598BC7
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the Nexus Integration Team accountable for?
+  question: "Which result is the Nexus Integration Team responsible for ensuring?"
   answer: >-
     Ensuring that a Done integrated Increment is produced each Sprint.
 
@@ -4459,11 +3932,7 @@ cards:
   - open-question
 - uid: 5A200FE1-A743-4074-863F-064B92FCF69D
   instructions: Choose the best answer.
-  question: >-
-    What is the Nexus Integration Team accountable for?
-
-
-    {{CHOICE}}
+  question: "Which result is the Nexus Integration Team responsible for ensuring?\n\n{{CHOICE}}"
   answer: >-
     Ensuring that a Done integrated Increment is produced each Sprint.
 
@@ -4490,7 +3959,7 @@ cards:
   - single-choice
 - uid: A4C2F276-D0DF-4A4E-88DA-68FE4C49A645
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select two correct Q&A matches from the statements below."
   answer: >-
     Correct statements:
 
@@ -4527,15 +3996,7 @@ cards:
   - multiple-choice
 - uid: F9F49DF7-EE48-46B8-B151-6FB85523C3A1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How many Product Backlogs exist for one product in Nexus? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S1}}
-
-    - What must the Nexus produce at least once each Sprint? Answer: One integrated Increment meeting the Definition of Done. {{S2}}
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- How many Product Backlogs exist for one product in Nexus? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S1}}\n- What must the Nexus produce at least once each Sprint? Answer: One integrated Increment meeting the Definition of Done. {{S2}}\n- Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4584,15 +4045,7 @@ cards:
   - yes-no
 - uid: 9CCEF685-59EA-4389-9AC1-DC2C89E7C335
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How many Product Backlogs exist for one product in Nexus? {{M1}}
-
-    - Who is accountable for maximizing the value of the product? {{M2}}
-
-    - How should recurrent integration impediments be addressed? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- How many Product Backlogs exist for one product in Nexus? {{M1}}\n- Who is accountable for maximizing the value of the product? {{M2}}\n- How should recurrent integration impediments be addressed? {{M3}}"
   answer: >-
     - How many Product Backlogs exist for one product in Nexus? Answer: One Product Backlog.
 
@@ -4648,14 +4101,7 @@ cards:
   - matching
 - uid: DA301725-924D-4867-80FE-3737E68A1F55
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How many Product Backlogs exist for one product in Nexus?
-
-
-    **Proposed answer:** Expose and minimize dependencies while improving the shared understanding of items.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** For a single Nexus product, how many Product Backlogs are maintained?\n\n**Proposed answer:** Expose and minimize dependencies while improving the shared understanding of items.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: One Product Backlog.
 
@@ -4678,11 +4124,7 @@ cards:
   - solution-evaluation
 - uid: 3BFE132F-CCDD-4439-8775-DDAAB0FB50D0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How many Product Backlogs exist for one product in Nexus?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: For a single Nexus product, how many Product Backlogs are maintained?\n\n{{CHOICE}}"
   answer: >-
     One Product Backlog.
 
@@ -4708,7 +4150,7 @@ cards:
   - drop-down
 - uid: 04C7249B-2694-4A5A-A1EB-170DAC759537
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How many Product Owners are accountable for the single Nexus product?
+  question: "How many Product Owners hold accountability for the one product in a Nexus?"
   answer: >-
     One Product Owner.
 
@@ -4721,11 +4163,7 @@ cards:
   - open-question
 - uid: 9DECF930-CFCB-4D4C-9324-D4565A96843D
   instructions: Choose the best answer.
-  question: >-
-    How many Product Owners are accountable for the single Nexus product?
-
-
-    {{CHOICE}}
+  question: "How many Product Owners hold accountability for the one product in a Nexus?\n\n{{CHOICE}}"
   answer: >-
     One Product Owner.
 
@@ -4752,7 +4190,7 @@ cards:
   - single-choice
 - uid: 414D4AA9-4F2A-4C3C-9F48-A35D82D3E947
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Identify two accurate Scrum and Nexus question/response pairs."
   answer: >-
     Correct statements:
 
@@ -4789,15 +4227,7 @@ cards:
   - multiple-choice
 - uid: B72E10C4-C6AA-4F45-A793-8C1C3CBBD5AF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S1}}
-
-    - What is inspected during the Sprint Review? Answer: The selected work and dependencies needed to achieve the Nexus Sprint Goal. {{S2}}
-
-    - How many Product Owners are accountable for the single Nexus product? Answer: One Product Owner. {{S3}}
+  question: "For each Scrum/Nexus pair, decide whether the proposed answer matches the question.\n\n- What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S1}}\n- What is inspected during the Sprint Review? Answer: The selected work and dependencies needed to achieve the Nexus Sprint Goal. {{S2}}\n- How many Product Owners are accountable for the single Nexus product? Answer: One Product Owner. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4846,15 +4276,7 @@ cards:
   - yes-no
 - uid: 87F57C47-B798-4CF9-AC1E-1F86E3A9D0E8
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How many Product Owners are accountable for the single Nexus product? {{M1}}
-
-    - What does the Nexus Sprint Backlog make transparent? {{M2}}
-
-    - Who is the Daily Scrum primarily for? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- How many Product Owners are accountable for the single Nexus product? {{M1}}\n- What does the Nexus Sprint Backlog make transparent? {{M2}}\n- Who is the Daily Scrum primarily for? {{M3}}"
   answer: >-
     - How many Product Owners are accountable for the single Nexus product? Answer: One Product Owner.
 
@@ -4910,14 +4332,7 @@ cards:
   - matching
 - uid: 33F3CAC4-C0DE-4D3C-A098-C5A7342B0B83
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What happens in Nexus Sprint Planning?
-
-
-    **Proposed answer:** Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** How do the Nexus and its teams plan work together during Nexus Sprint Planning?\n\n**Proposed answer:** Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work.
 
@@ -4940,11 +4355,7 @@ cards:
   - solution-evaluation
 - uid: 447D9BDE-F64D-4805-AAC0-3D20C06254D6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What happens in Nexus Sprint Planning?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: How do the Nexus and its teams plan work together during Nexus Sprint Planning?\n\n{{CHOICE}}"
   answer: >-
     Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work.
 
@@ -4970,7 +4381,7 @@ cards:
   - drop-down
 - uid: 2A10510B-88C2-4038-A524-D8ACD6AF3192
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What happens in Nexus Sprint Planning?
+  question: "How do the Nexus and its teams plan work together during Nexus Sprint Planning?"
   answer: >-
     Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work.
 
@@ -4983,11 +4394,7 @@ cards:
   - open-question
 - uid: F43B8AFF-6E8D-42CA-BD64-E50B584CC732
   instructions: Choose the best answer.
-  question: >-
-    What happens in Nexus Sprint Planning?
-
-
-    {{CHOICE}}
+  question: "How do the Nexus and its teams plan work together during Nexus Sprint Planning?\n\n{{CHOICE}}"
   answer: >-
     Representatives coordinate dependencies and establish a Nexus Sprint Goal, while teams plan their own work.
 
@@ -5014,7 +4421,7 @@ cards:
   - single-choice
 - uid: DD2EA176-1127-4C3E-BBB0-6BFCE58FA2FF
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Review the proposed Scrum and Nexus answers; select the two that are correct."
   answer: >-
     Correct statements:
 
@@ -5051,15 +4458,7 @@ cards:
   - multiple-choice
 - uid: BB55AD92-1BF5-4242-BFB7-7389D5670B2D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S1}}
-
-    - How many Product Backlogs exist for one product in Nexus? Answer: One Product Backlog. {{S2}}
-
-    - Why establish a Nexus Sprint Goal? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S1}}\n- How many Product Backlogs exist for one product in Nexus? Answer: One Product Backlog. {{S2}}\n- Why establish a Nexus Sprint Goal? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5108,15 +4507,7 @@ cards:
   - yes-no
 - uid: C5F5C8EB-114F-44E4-AEB4-15A5A3B50BE0
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why establish a Nexus Sprint Goal? {{M1}}
-
-    - What are Scrum's three empirical pillars? {{M2}}
-
-    - Why coordinate retrospectives in Nexus? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- Why establish a Nexus Sprint Goal? {{M1}}\n- What are Scrum's three empirical pillars? {{M2}}\n- Why coordinate retrospectives in Nexus? {{M3}}"
   answer: >-
     - Why establish a Nexus Sprint Goal? Answer: To describe the shared objective that integrates multiple teams' work.
 
@@ -5172,14 +4563,7 @@ cards:
   - matching
 - uid: FE378794-0910-413E-9863-2DD8498FAF15
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why establish a Nexus Sprint Goal?
-
-
-    **Proposed answer:** To describe the shared objective that integrates multiple teams' work.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What purpose does a shared Nexus Sprint Goal serve?\n\n**Proposed answer:** To describe the shared objective that integrates multiple teams' work.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. To describe the shared objective that integrates multiple teams' work.
 
@@ -5202,11 +4586,7 @@ cards:
   - solution-evaluation
 - uid: EF8672F8-90CA-4221-9B2E-AED581E3F2AB
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why establish a Nexus Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What purpose does a shared Nexus Sprint Goal serve?\n\n{{CHOICE}}"
   answer: >-
     To describe the shared objective that integrates multiple teams' work.
 
@@ -5232,7 +4612,7 @@ cards:
   - drop-down
 - uid: 3977EA2B-79E4-468D-B317-865220DD42DA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why establish a Nexus Sprint Goal?
+  question: "What purpose does a shared Nexus Sprint Goal serve?"
   answer: >-
     To describe the shared objective that integrates multiple teams' work.
 
@@ -5245,11 +4625,7 @@ cards:
   - open-question
 - uid: 77F8E379-122A-42F2-9259-F1792D3EFD75
   instructions: Choose the best answer.
-  question: >-
-    What is the Nexus Daily Scrum used to inspect?
-
-
-    {{CHOICE}}
+  question: "What does the Nexus Daily Scrum inspect at the cross-team level?\n\n{{CHOICE}}"
   answer: >-
     Cross-team integration issues and progress toward the Nexus Sprint Goal.
 
@@ -5276,7 +4652,7 @@ cards:
   - single-choice
 - uid: 7149C3B6-B2BF-436C-84B1-9DDDC86888D1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Identify two correct responses among the proposed Scrum/Nexus pairs."
   answer: >-
     Correct statements:
 
@@ -5313,15 +4689,7 @@ cards:
   - multiple-choice
 - uid: 27BA8741-E1E9-4708-BF9A-B3A04F9F0B00
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of the Sprint Retrospective? Answer: All teams use a Definition of Done that assures the integrated Increment is usable. {{S1}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: The Developers. {{S2}}
-
-    - What is the Nexus Daily Scrum used to inspect? Answer: All teams use a Definition of Done that assures the integrated Increment is usable. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- What is the purpose of the Sprint Retrospective? Answer: All teams use a Definition of Done that assures the integrated Increment is usable. {{S1}}\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: The Developers. {{S2}}\n- What is the Nexus Daily Scrum used to inspect? Answer: All teams use a Definition of Done that assures the integrated Increment is usable. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5370,15 +4738,7 @@ cards:
   - yes-no
 - uid: FE3F2E3C-8F3E-4684-8A2B-9F74A0DF8F61
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M1}}
-
-    - What is the Nexus Daily Scrum used to inspect? {{M2}}
-
-    - How should the Definition of Done work across Nexus teams? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- Who determines how selected Product Backlog items are turned into an Increment? {{M1}}\n- What is the Nexus Daily Scrum used to inspect? {{M2}}\n- How should the Definition of Done work across Nexus teams? {{M3}}"
   answer: >-
     - Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers.
 
@@ -5434,14 +4794,7 @@ cards:
   - matching
 - uid: EF967180-AE42-4290-A6C9-FD8E9620EEEB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the Nexus Daily Scrum used to inspect?
-
-
-    **Proposed answer:** To describe the shared objective that integrates multiple teams' work.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What does the Nexus Daily Scrum inspect at the cross-team level?\n\n**Proposed answer:** To describe the shared objective that integrates multiple teams' work.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Cross-team integration issues and progress toward the Nexus Sprint Goal.
 
@@ -5464,11 +4817,7 @@ cards:
   - solution-evaluation
 - uid: CB66A019-F090-4639-BAC6-61D21F67162F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should stakeholders inspect during the Nexus Sprint Review?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What integrated product evidence should stakeholders examine at the Nexus Sprint Review?\n\n{{CHOICE}}"
   answer: >-
     The integrated product Increment and progress toward the Product Goal.
 
@@ -5494,7 +4843,7 @@ cards:
   - drop-down
 - uid: 2F2AA1FF-3E40-4F73-8FCE-0605B3614EF3
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should stakeholders inspect during the Nexus Sprint Review?
+  question: "What integrated product evidence should stakeholders examine at the Nexus Sprint Review?"
   answer: >-
     The integrated product Increment and progress toward the Product Goal.
 
@@ -5507,11 +4856,7 @@ cards:
   - open-question
 - uid: 96CA2CD2-E80A-4D98-8175-7373DB06F08F
   instructions: Choose the best answer.
-  question: >-
-    What should stakeholders inspect during the Nexus Sprint Review?
-
-
-    {{CHOICE}}
+  question: "What integrated product evidence should stakeholders examine at the Nexus Sprint Review?\n\n{{CHOICE}}"
   answer: >-
     The integrated product Increment and progress toward the Product Goal.
 
@@ -5538,7 +4883,7 @@ cards:
   - single-choice
 - uid: B151E25E-BF60-4365-A485-60CD5395D394
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two of the listed Scrum/Nexus Q&A pairs are accurate?"
   answer: >-
     Correct statements:
 
@@ -5575,15 +4920,7 @@ cards:
   - multiple-choice
 - uid: 823D6AD8-0D8F-4BA0-B417-EB17CB1D4555
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why coordinate retrospectives in Nexus? Answer: To inspect and improve systemic issues affecting the Nexus as well as individual teams. {{S1}}
-
-    - What should stakeholders inspect during the Nexus Sprint Review? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S2}}
-
-    - Why is a dedicated final integration/testing phase a weak Nexus pattern? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- Why coordinate retrospectives in Nexus? Answer: To inspect and improve systemic issues affecting the Nexus as well as individual teams. {{S1}}\n- What should stakeholders inspect during the Nexus Sprint Review? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S2}}\n- Why is a dedicated final integration/testing phase a weak Nexus pattern? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5632,15 +4969,7 @@ cards:
   - yes-no
 - uid: C8C02CCA-1449-40C9-9EB7-80770CB7E7E6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What does the Nexus Sprint Backlog make transparent? {{M1}}
-
-    - How should recurrent integration impediments be addressed? {{M2}}
-
-    - Why coordinate retrospectives in Nexus? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- What does the Nexus Sprint Backlog make transparent? {{M1}}\n- How should recurrent integration impediments be addressed? {{M2}}\n- Why coordinate retrospectives in Nexus? {{M3}}"
   answer: >-
     - What does the Nexus Sprint Backlog make transparent? Answer: The selected work and dependencies needed to achieve the Nexus Sprint Goal.
 
@@ -5696,14 +5025,7 @@ cards:
   - matching
 - uid: 29193D03-55D5-4FCF-935D-A538099DF8B4
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why coordinate retrospectives in Nexus?
-
-
-    **Proposed answer:** To inspect and improve systemic issues affecting the Nexus as well as individual teams.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What benefit comes from coordinating retrospectives across a Nexus?\n\n**Proposed answer:** To inspect and improve systemic issues affecting the Nexus as well as individual teams.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. To inspect and improve systemic issues affecting the Nexus as well as individual teams.
 
@@ -5726,11 +5048,7 @@ cards:
   - solution-evaluation
 - uid: A5D6EEB7-6D26-4E1B-AF2D-2A57DFF56B47
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why coordinate retrospectives in Nexus?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What benefit comes from coordinating retrospectives across a Nexus?\n\n{{CHOICE}}"
   answer: >-
     To inspect and improve systemic issues affecting the Nexus as well as individual teams.
 
@@ -5756,7 +5074,7 @@ cards:
   - drop-down
 - uid: 94E4D726-C590-49A7-9092-0B6464BEB8CA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why coordinate retrospectives in Nexus?
+  question: "What benefit comes from coordinating retrospectives across a Nexus?"
   answer: >-
     To inspect and improve systemic issues affecting the Nexus as well as individual teams.
 
@@ -5769,11 +5087,7 @@ cards:
   - open-question
 - uid: 848BEE44-17AF-4027-A950-C4B7F7086580
   instructions: Choose the best answer.
-  question: >-
-    Why coordinate retrospectives in Nexus?
-
-
-    {{CHOICE}}
+  question: "What benefit comes from coordinating retrospectives across a Nexus?\n\n{{CHOICE}}"
   answer: >-
     To inspect and improve systemic issues affecting the Nexus as well as individual teams.
 
@@ -5800,7 +5114,7 @@ cards:
   - single-choice
 - uid: FE88069A-5E91-42A0-9FA0-5CB3749BA5F1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Choose two valid answers to the listed Scrum and Nexus questions."
   answer: >-
     Correct statements:
 
@@ -5837,15 +5151,7 @@ cards:
   - multiple-choice
 - uid: 01B71C25-BA78-49E6-80B0-C4DAB4AE73A2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How many Scrum Teams does Nexus typically coordinate? Answer: Approximately three to nine Scrum Teams. {{S1}}
-
-    - What are Scrum's three accountabilities? Answer: The Product Owner. {{S2}}
-
-    - How should Product Backlog refinement help teams working in Nexus? Answer: The Product Owner. {{S3}}
+  question: "Evaluate every question-and-answer pairing and mark whether the response is correct.\n\n- How many Scrum Teams does Nexus typically coordinate? Answer: Approximately three to nine Scrum Teams. {{S1}}\n- What are Scrum's three accountabilities? Answer: The Product Owner. {{S2}}\n- How should Product Backlog refinement help teams working in Nexus? Answer: The Product Owner. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5894,15 +5200,7 @@ cards:
   - yes-no
 - uid: D8924CD9-A3B5-4F6A-AFCF-2037EBE36D20
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should Product Backlog refinement help teams working in Nexus? {{M1}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M2}}
-
-    - What purpose does a Product Goal serve? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- How should Product Backlog refinement help teams working in Nexus? {{M1}}\n- Who has authority to cancel a Sprint when its goal becomes obsolete? {{M2}}\n- What purpose does a Product Goal serve? {{M3}}"
   answer: >-
     - How should Product Backlog refinement help teams working in Nexus? Answer: Expose and minimize dependencies while improving the shared understanding of items.
 
@@ -5958,14 +5256,7 @@ cards:
   - matching
 - uid: 3403A5A0-AA48-4C97-BFF7-930F857E3471
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should Product Backlog refinement help teams working in Nexus?
-
-
-    **Proposed answer:** One Product Backlog.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** How can refinement help Nexus teams understand and coordinate Product Backlog work?\n\n**Proposed answer:** One Product Backlog.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Expose and minimize dependencies while improving the shared understanding of items.
 
@@ -5988,11 +5279,7 @@ cards:
   - solution-evaluation
 - uid: 378383DB-5CD1-4586-8FC8-0C6E15606A36
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should Product Backlog refinement help teams working in Nexus?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: How can refinement help Nexus teams understand and coordinate Product Backlog work?\n\n{{CHOICE}}"
   answer: >-
     Expose and minimize dependencies while improving the shared understanding of items.
 
@@ -6018,7 +5305,7 @@ cards:
   - drop-down
 - uid: 8AE26F20-244D-49BC-847B-AC7522DE5743
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is frequent technical integration essential in Nexus?
+  question: "What makes regular technical integration important for Nexus teams?"
   answer: >-
     It exposes incompatibilities early and supports a Done integrated Increment.
 
@@ -6031,11 +5318,7 @@ cards:
   - open-question
 - uid: 5210B86D-A278-42DD-86F8-6D7FABCFB806
   instructions: Choose the best answer.
-  question: >-
-    Why is frequent technical integration essential in Nexus?
-
-
-    {{CHOICE}}
+  question: "What makes regular technical integration important for Nexus teams?\n\n{{CHOICE}}"
   answer: >-
     It exposes incompatibilities early and supports a Done integrated Increment.
 
@@ -6062,7 +5345,7 @@ cards:
   - single-choice
 - uid: C826C199-8B32-415F-B64E-DA728FE742E6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select the two correct Scrum or Nexus question-and-answer pairs."
   answer: >-
     Correct statements:
 
@@ -6099,15 +5382,7 @@ cards:
   - multiple-choice
 - uid: E8361DC0-DB13-4470-9FA5-58F0D8716371
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why is frequent technical integration essential in Nexus? Answer: One month or less. {{S1}}
-
-    - What is the Product Backlog? Answer: One month or less. {{S2}}
-
-    - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- Why is frequent technical integration essential in Nexus? Answer: One month or less. {{S1}}\n- What is the Product Backlog? Answer: One month or less. {{S2}}\n- What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6156,15 +5431,7 @@ cards:
   - yes-no
 - uid: A21F9E9B-F560-4E66-8E93-C7362DEEE0DA
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What three topics are addressed in Sprint Planning? {{M1}}
-
-    - How should Product Backlog refinement help teams working in Nexus? {{M2}}
-
-    - Why is frequent technical integration essential in Nexus? {{M3}}
+  question: "Associate each Scrum/Nexus question with its corresponding answer.\n\n- What three topics are addressed in Sprint Planning? {{M1}}\n- How should Product Backlog refinement help teams working in Nexus? {{M2}}\n- Why is frequent technical integration essential in Nexus? {{M3}}"
   answer: >-
     - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -6220,14 +5487,7 @@ cards:
   - matching
 - uid: 62E71268-2A40-4198-8B0F-806A0B9BA49D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What can reduce persistent cross-team dependencies in Nexus?
-
-
-    **Proposed answer:** Cross-team integration issues and progress toward the Nexus Sprint Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Which approach can help eliminate recurring dependencies between Nexus teams?\n\n**Proposed answer:** Cross-team integration issues and progress toward the Nexus Sprint Goal.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Restructure work and capabilities to increase cross-functional autonomy.
 
@@ -6250,11 +5510,7 @@ cards:
   - solution-evaluation
 - uid: 8BB02D04-3188-444F-BB5F-6DE5F1462BED
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What can reduce persistent cross-team dependencies in Nexus?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Which approach can help eliminate recurring dependencies between Nexus teams?\n\n{{CHOICE}}"
   answer: >-
     Restructure work and capabilities to increase cross-functional autonomy.
 
@@ -6280,7 +5536,7 @@ cards:
   - drop-down
 - uid: 08A65AEE-728A-40BA-B342-A9061AAE17FB
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What can reduce persistent cross-team dependencies in Nexus?
+  question: "Which approach can help eliminate recurring dependencies between Nexus teams?"
   answer: >-
     Restructure work and capabilities to increase cross-functional autonomy.
 
@@ -6293,11 +5549,7 @@ cards:
   - open-question
 - uid: DD60DB35-D5CF-49B8-8B68-A338BA0637C3
   instructions: Choose the best answer.
-  question: >-
-    What can reduce persistent cross-team dependencies in Nexus?
-
-
-    {{CHOICE}}
+  question: "Which approach can help eliminate recurring dependencies between Nexus teams?\n\n{{CHOICE}}"
   answer: >-
     Restructure work and capabilities to increase cross-functional autonomy.
 
@@ -6324,7 +5576,7 @@ cards:
   - single-choice
 - uid: 6023D8D7-2E61-4C28-985F-0C17B28AE265
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two listed responses accurately answer their associated Scrum or Nexus questions?"
   answer: >-
     Correct statements:
 
@@ -6361,15 +5613,7 @@ cards:
   - multiple-choice
 - uid: 0DB7EDE9-583D-4C70-AC30-B588613163D3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Which five values underpin Scrum? Answer: The Developers. {{S1}}
-
-    - Why is a dedicated final integration/testing phase a weak Nexus pattern? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S2}}
-
-    - What is inspected during the Sprint Review? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}
+  question: "For each Scrum/Nexus pair, decide whether the proposed answer matches the question.\n\n- Which five values underpin Scrum? Answer: The Developers. {{S1}}\n- Why is a dedicated final integration/testing phase a weak Nexus pattern? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S2}}\n- What is inspected during the Sprint Review? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6418,15 +5662,7 @@ cards:
   - yes-no
 - uid: 93413FF7-7AF6-4A34-A1F4-D3D2C332BD38
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How many Product Backlogs exist for one product in Nexus? {{M1}}
-
-    - Why is a dedicated final integration/testing phase a weak Nexus pattern? {{M2}}
-
-    - How many Product Owners are accountable for the single Nexus product? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- How many Product Backlogs exist for one product in Nexus? {{M1}}\n- Why is a dedicated final integration/testing phase a weak Nexus pattern? {{M2}}\n- How many Product Owners are accountable for the single Nexus product? {{M3}}"
   answer: >-
     - How many Product Backlogs exist for one product in Nexus? Answer: One Product Backlog.
 
@@ -6482,14 +5718,7 @@ cards:
   - matching
 - uid: 6A91AC4A-12EA-4604-A8B6-0DB856F7ECC9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why is a dedicated final integration/testing phase a weak Nexus pattern?
-
-
-    **Proposed answer:** It delays discovery of defects and makes Sprint-level Done increments uncertain.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Why should integration and testing not be postponed to a final phase in Nexus?\n\n**Proposed answer:** It delays discovery of defects and makes Sprint-level Done increments uncertain.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. It delays discovery of defects and makes Sprint-level Done increments uncertain.
 
@@ -6512,11 +5741,7 @@ cards:
   - solution-evaluation
 - uid: 9CF334AE-0505-4BC8-801C-BBFE7638BB62
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why is a dedicated final integration/testing phase a weak Nexus pattern?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Why should integration and testing not be postponed to a final phase in Nexus?\n\n{{CHOICE}}"
   answer: >-
     It delays discovery of defects and makes Sprint-level Done increments uncertain.
 
@@ -6542,7 +5767,7 @@ cards:
   - drop-down
 - uid: 04FD59B7-A6CF-4810-8418-6637CDD96852
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is a dedicated final integration/testing phase a weak Nexus pattern?
+  question: "Why should integration and testing not be postponed to a final phase in Nexus?"
   answer: >-
     It delays discovery of defects and makes Sprint-level Done increments uncertain.
 
@@ -6555,11 +5780,7 @@ cards:
   - open-question
 - uid: D9F72348-84D0-4C3D-A3EA-4FB1925861C9
   instructions: Choose the best answer.
-  question: >-
-    How should architecture decisions affecting several Nexus teams be handled?
-
-
-    {{CHOICE}}
+  question: "How should teams coordinate architectural choices that affect multiple Nexus teams?\n\n{{CHOICE}}"
   answer: >-
     Collaborate transparently and validate decisions through integrated working software.
 
@@ -6586,7 +5807,7 @@ cards:
   - single-choice
 - uid: D03DA051-B78F-4CFC-838D-1D0020E2F669
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Review each proposed answer and select the two accurate Q&A pairs."
   answer: >-
     Correct statements:
 
@@ -6623,15 +5844,7 @@ cards:
   - multiple-choice
 - uid: 495D9CE2-3AC5-4319-952F-EA8D7A5808AA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S1}}
-
-    - How should architecture decisions affecting several Nexus teams be handled? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}
+  question: "Evaluate every question-and-answer pairing and mark whether the response is correct.\n\n- What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S1}}\n- How should architecture decisions affecting several Nexus teams be handled? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S2}}\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6680,15 +5893,7 @@ cards:
   - yes-no
 - uid: 72649EB1-0641-47BC-A2C0-954F0B78E5E4
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should architecture decisions affecting several Nexus teams be handled? {{M1}}
-
-    - What is the purpose of a Sprint Goal? {{M2}}
-
-    - What is the Nexus Daily Scrum used to inspect? {{M3}}
+  question: "For each Scrum or Nexus question, select the response that correctly answers it.\n\n- How should architecture decisions affecting several Nexus teams be handled? {{M1}}\n- What is the purpose of a Sprint Goal? {{M2}}\n- What is the Nexus Daily Scrum used to inspect? {{M3}}"
   answer: >-
     - How should architecture decisions affecting several Nexus teams be handled? Answer: Collaborate transparently and validate decisions through integrated working software.
 
@@ -6744,14 +5949,7 @@ cards:
   - matching
 - uid: 75FD53BC-796F-44EE-9A09-07E6B2A92048
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should architecture decisions affecting several Nexus teams be handled?
-
-
-    **Proposed answer:** Expose and minimize dependencies while improving the shared understanding of items.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** How should teams coordinate architectural choices that affect multiple Nexus teams?\n\n**Proposed answer:** Expose and minimize dependencies while improving the shared understanding of items.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Collaborate transparently and validate decisions through integrated working software.
 
@@ -6774,11 +5972,7 @@ cards:
   - solution-evaluation
 - uid: A1674E53-3C8B-4AD0-94A0-B6E0F6CD5DBC
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What does the Nexus Sprint Backlog make transparent?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Which aspects of Nexus work should the Nexus Sprint Backlog make visible?\n\n{{CHOICE}}"
   answer: >-
     The selected work and dependencies needed to achieve the Nexus Sprint Goal.
 
@@ -6804,7 +5998,7 @@ cards:
   - drop-down
 - uid: 0E84FFA7-5069-49AB-AA31-C1B7BBD6A140
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What does the Nexus Sprint Backlog make transparent?
+  question: "Which aspects of Nexus work should the Nexus Sprint Backlog make visible?"
   answer: >-
     The selected work and dependencies needed to achieve the Nexus Sprint Goal.
 
@@ -6817,11 +6011,7 @@ cards:
   - open-question
 - uid: 60E72CCD-3E6F-43BF-A632-A8FE1253440D
   instructions: Choose the best answer.
-  question: >-
-    What does the Nexus Sprint Backlog make transparent?
-
-
-    {{CHOICE}}
+  question: "Which aspects of Nexus work should the Nexus Sprint Backlog make visible?\n\n{{CHOICE}}"
   answer: >-
     The selected work and dependencies needed to achieve the Nexus Sprint Goal.
 
@@ -6848,7 +6038,7 @@ cards:
   - single-choice
 - uid: EF3FBC49-1273-413C-AEEE-36841AEFF96D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two proposed answers are correct for their respective Scrum/Nexus questions?"
   answer: >-
     Correct statements:
 
@@ -6885,15 +6075,7 @@ cards:
   - multiple-choice
 - uid: C834FF68-5EE0-43C8-8533-A95AA4B1D80F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What does the Nexus Sprint Backlog make transparent? Answer: The outcome of the Sprint and progress toward the Product Goal. {{S1}}
-
-    - What problem does the Nexus framework primarily address? Answer: Dependencies and integration challenges when multiple Scrum Teams build one product. {{S2}}
-
-    - What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers. {{S3}}
+  question: "For each Scrum/Nexus pair, decide whether the proposed answer matches the question.\n\n- What does the Nexus Sprint Backlog make transparent? Answer: The outcome of the Sprint and progress toward the Product Goal. {{S1}}\n- What problem does the Nexus framework primarily address? Answer: Dependencies and integration challenges when multiple Scrum Teams build one product. {{S2}}\n- What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6942,15 +6124,7 @@ cards:
   - yes-no
 - uid: 5A6C26F2-1AFF-4C34-A935-83927D7FD05D
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should the Definition of Done work across Nexus teams? {{M1}}
-
-    - Can multiple Increments be created during one Sprint? {{M2}}
-
-    - What is the Nexus Daily Scrum used to inspect? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- How should the Definition of Done work across Nexus teams? {{M1}}\n- Can multiple Increments be created during one Sprint? {{M2}}\n- What is the Nexus Daily Scrum used to inspect? {{M3}}"
   answer: >-
     - How should the Definition of Done work across Nexus teams? Answer: All teams use a Definition of Done that assures the integrated Increment is usable.
 
@@ -7006,14 +6180,7 @@ cards:
   - matching
 - uid: 1AC305BE-2229-4EEE-8F5F-2587197BB9BF
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should the Definition of Done work across Nexus teams?
-
-
-    **Proposed answer:** All teams use a Definition of Done that assures the integrated Increment is usable.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** What standard should teams share in the Definition of Done across a Nexus?\n\n**Proposed answer:** All teams use a Definition of Done that assures the integrated Increment is usable.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. All teams use a Definition of Done that assures the integrated Increment is usable.
 
@@ -7036,11 +6203,7 @@ cards:
   - solution-evaluation
 - uid: ABDB7376-6495-4A7D-9BA7-75D3A8795658
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should the Definition of Done work across Nexus teams?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: What standard should teams share in the Definition of Done across a Nexus?\n\n{{CHOICE}}"
   answer: >-
     All teams use a Definition of Done that assures the integrated Increment is usable.
 
@@ -7066,7 +6229,7 @@ cards:
   - drop-down
 - uid: EF665975-E26F-48D1-A015-C4323B6D923C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should the Definition of Done work across Nexus teams?
+  question: "What standard should teams share in the Definition of Done across a Nexus?"
   answer: >-
     All teams use a Definition of Done that assures the integrated Increment is usable.
 
@@ -7079,11 +6242,7 @@ cards:
   - open-question
 - uid: 1BCBEC3C-24EA-4FD1-A8B2-D5A1423A6036
   instructions: Choose the best answer.
-  question: >-
-    How should the Definition of Done work across Nexus teams?
-
-
-    {{CHOICE}}
+  question: "What standard should teams share in the Definition of Done across a Nexus?\n\n{{CHOICE}}"
   answer: >-
     All teams use a Definition of Done that assures the integrated Increment is usable.
 
@@ -7110,7 +6269,7 @@ cards:
   - single-choice
 - uid: 08D4FAE6-367A-4AC5-99E4-C5E7DE0A7285
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Which two pairings correctly connect a Scrum/Nexus question to its answer?"
   answer: >-
     Correct statements:
 
@@ -7147,15 +6306,7 @@ cards:
   - multiple-choice
 - uid: 84565EBB-6CE1-42E4-BF0D-BB3AD4F9C911
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S1}}
-
-    - Do Nexus events replace all Scrum events within the teams? Answer: No; Nexus adds coordination while Scrum Teams retain their Scrum events. {{S2}}
-
-    - What purpose does a Product Goal serve? Answer: One integrated Increment meeting the Definition of Done. {{S3}}
+  question: "Judge each listed response: does it correctly answer its Scrum or Nexus question?\n\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: It delays discovery of defects and makes Sprint-level Done increments uncertain. {{S1}}\n- Do Nexus events replace all Scrum events within the teams? Answer: No; Nexus adds coordination while Scrum Teams retain their Scrum events. {{S2}}\n- What purpose does a Product Goal serve? Answer: One integrated Increment meeting the Definition of Done. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7204,15 +6355,7 @@ cards:
   - yes-no
 - uid: 2EBACA60-D38A-4A21-A2E0-D44E1330A189
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M1}}
-
-    - Who is accountable for maximizing the value of the product? {{M2}}
-
-    - Do Nexus events replace all Scrum events within the teams? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M1}}\n- Who is accountable for maximizing the value of the product? {{M2}}\n- Do Nexus events replace all Scrum events within the teams? {{M3}}"
   answer: >-
     - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: The Developers.
 
@@ -7268,14 +6411,7 @@ cards:
   - matching
 - uid: 48CB639A-5EFC-4FFD-A6CA-E013B35CC8A5
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Do Nexus events replace all Scrum events within the teams?
-
-
-    **Proposed answer:** No; Nexus adds coordination while Scrum Teams retain their Scrum events.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "**Question:** Does Nexus replace the Scrum events held by its individual teams?\n\n**Proposed answer:** No; Nexus adds coordination while Scrum Teams retain their Scrum events.\n\nDoes this proposed answer correctly answer the question? {{SOLUTION}}"
   answer: >-
     Yes. No; Nexus adds coordination while Scrum Teams retain their Scrum events.
 
@@ -7298,11 +6434,7 @@ cards:
   - solution-evaluation
 - uid: 80D817DC-4D6F-4C26-B7D0-C617C8962161
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Do Nexus events replace all Scrum events within the teams?
-
-
-    {{CHOICE}}
+  question: "Choose the best response to this Scrum or Nexus question: Does Nexus replace the Scrum events held by its individual teams?\n\n{{CHOICE}}"
   answer: >-
     No; Nexus adds coordination while Scrum Teams retain their Scrum events.
 
@@ -7328,7 +6460,7 @@ cards:
   - drop-down
 - uid: 402BF399-0B67-4C3D-BDBA-2AFD09B51E7C
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should recurrent integration impediments be addressed?
+  question: "What should teams do when integration impediments keep recurring?"
   answer: >-
     Inspect root causes and adapt architecture, team design, tooling, or collaboration.
 
@@ -7341,11 +6473,7 @@ cards:
   - open-question
 - uid: 9E80FAC5-9431-4020-B93E-AC35C3C54BF7
   instructions: Choose the best answer.
-  question: >-
-    How should recurrent integration impediments be addressed?
-
-
-    {{CHOICE}}
+  question: "What should teams do when integration impediments keep recurring?\n\n{{CHOICE}}"
   answer: >-
     Inspect root causes and adapt architecture, team design, tooling, or collaboration.
 
@@ -7372,7 +6500,7 @@ cards:
   - single-choice
 - uid: 9D62E18B-7B41-4BB0-B123-F6ED18ABC526
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "Select two of the listed Q&A pairs that are correct."
   answer: >-
     Correct statements:
 
@@ -7409,15 +6537,7 @@ cards:
   - multiple-choice
 - uid: DDD765B4-D2D0-4AC7-8761-3F1B5274823C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S1}}
-
-    - What does the Nexus Sprint Backlog make transparent? Answer: The selected work and dependencies needed to achieve the Nexus Sprint Goal. {{S2}}
-
-    - How should recurrent integration impediments be addressed? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}
+  question: "For each proposed Scrum or Nexus Q&A, determine whether the answer is accurate.\n\n- Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S1}}\n- What does the Nexus Sprint Backlog make transparent? Answer: The selected work and dependencies needed to achieve the Nexus Sprint Goal. {{S2}}\n- How should recurrent integration impediments be addressed? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7466,15 +6586,7 @@ cards:
   - yes-no
 - uid: C736C926-FC7A-4F93-8186-D192F647ACF5
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is the Daily Scrum primarily for? {{M1}}
-
-    - Can multiple Increments be created during one Sprint? {{M2}}
-
-    - How should recurrent integration impediments be addressed? {{M3}}
+  question: "Choose the best matching answer for every question below.\n\n- Who is the Daily Scrum primarily for? {{M1}}\n- Can multiple Increments be created during one Sprint? {{M2}}\n- How should recurrent integration impediments be addressed? {{M3}}"
   answer: >-
     - Who is the Daily Scrum primarily for? Answer: The Developers.
 

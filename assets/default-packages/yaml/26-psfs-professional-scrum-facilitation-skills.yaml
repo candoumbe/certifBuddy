@@ -5,11 +5,7 @@ language: en
 cards:
 - uid: C931CE17-81F0-4BDB-B767-AB35445FD0FF
   instructions: Choose the best answer.
-  question: >-
-    What are Scrum's three empirical pillars?
-
-
-    {{CHOICE}}
+  question: "Which option correctly lists Scrum's three empirical pillars?\n\n{{CHOICE}}"
   answer: >-
     Transparency, inspection, and adaptation.
 
@@ -36,7 +32,8 @@ cards:
   - single-choice
 - uid: FAC04B8E-22D7-45B3-9897-04E51E738D22
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (Scrum's three empirical pillars; whether multiple Increments can be created during one Sprint; the maximum length of a Sprint under the Scrum Guide), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -73,15 +70,7 @@ cards:
   - multiple-choice
 - uid: C4A3E2DC-185A-4D52-9EA8-2061BAD9203A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why visualize ideas and emerging decisions during facilitation? Answer: It creates shared understanding and makes disagreements visible. {{S1}}
-
-    - What is an appropriate use of a parking lot? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S2}}
-
-    - What are Scrum's three empirical pillars? Answer: Plan ways to increase quality and effectiveness. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Why visualize ideas and emerging decisions during facilitation? Answer: It creates shared understanding and makes disagreements visible. {{S1}}\n- What is an appropriate use of a parking lot? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S2}}\n- What are Scrum's three empirical pillars? Answer: Plan ways to increase quality and effectiveness. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -130,15 +119,7 @@ cards:
   - yes-no
 - uid: F1ECFB5C-D66B-4F21-A372-B095CDD68155
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When can structured turn-taking help? {{M1}}
-
-    - Why separate idea generation from idea selection? {{M2}}
-
-    - What are Scrum's three empirical pillars? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- When can structured turn-taking help? {{M1}}\n- Why separate idea generation from idea selection? {{M2}}\n- What are Scrum's three empirical pillars? {{M3}}"
   answer: >-
     - When can structured turn-taking help? Answer: When participation is uneven and all viewpoints need to be heard.
 
@@ -194,14 +175,7 @@ cards:
   - matching
 - uid: 67CBE4FE-497F-4652-A620-33E2CB1F1954
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three empirical pillars?
-
-
-    **Proposed answer:** Transparency, inspection, and adaptation.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What are Scrum's three empirical pillars?\n\n**Suggested answer:** Transparency, inspection, and adaptation.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Transparency, inspection, and adaptation.
 
@@ -224,11 +198,7 @@ cards:
   - solution-evaluation
 - uid: 901038D2-7236-4B4E-B4D4-296B3F623A40
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "The reason an empirical approach is appropriate for complex product work is stated here: \"{{CHOICE}}\"."
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -254,7 +224,8 @@ cards:
   - drop-down
 - uid: 910D2099-70EE-4A94-9496-1B5D954D1F9A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why is an empirical approach appropriate for complex product work?
+  question: "Explain why an empirical approach is appropriate for complex product work."
+
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -267,11 +238,7 @@ cards:
   - open-question
 - uid: 63D6B120-EA82-4409-8078-CC1BC5A4A254
   instructions: Choose the best answer.
-  question: >-
-    Why is an empirical approach appropriate for complex product work?
-
-
-    {{CHOICE}}
+  question: "Which rationale best explains why an empirical approach is appropriate for complex product work?\n\n{{CHOICE}}"
   answer: >-
     Outcomes cannot be fully predicted; short feedback loops enable learning.
 
@@ -298,7 +265,8 @@ cards:
   - single-choice
 - uid: A951B293-F3BB-4166-8C3F-D2E6222EE6D2
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (rationale for an empirical approach appropriate for complex product work; accountability for the Sprint Backlog and updates it during the Sprint; use a timebox in a facilitated discussion), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -335,15 +303,7 @@ cards:
   - multiple-choice
 - uid: 2556D92D-3E51-4F8D-949B-13E1C1FBB428
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why establish working agreements before a difficult workshop? Answer: They clarify participation, respectful conduct, decision rules, and expectations. {{S1}}
-
-    - How should a facilitator manage strong personal opinions about the outcome? Answer: Disclose potential bias and protect balanced participation rather than steering the result. {{S2}}
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Plan ways to increase quality and effectiveness. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Why establish working agreements before a difficult workshop? Answer: They clarify participation, respectful conduct, decision rules, and expectations. {{S1}}\n- How should a facilitator manage strong personal opinions about the outcome? Answer: Disclose potential bias and protect balanced participation rather than steering the result. {{S2}}\n- Why is an empirical approach appropriate for complex product work? Answer: Plan ways to increase quality and effectiveness. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -392,15 +352,7 @@ cards:
   - yes-no
 - uid: F8FA8807-E5B7-440C-8341-E6F02E29D6F1
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - When is silent idea generation useful? {{M1}}
-
-    - What should a facilitator consider in a distributed workshop? {{M2}}
-
-    - Which five values underpin Scrum? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- When is silent idea generation useful? {{M1}}\n- What should a facilitator consider in a distributed workshop? {{M2}}\n- Which five values underpin Scrum? {{M3}}"
   answer: >-
     - When is silent idea generation useful? Answer: When loud voices dominate or the group needs independent ideas before discussion.
 
@@ -456,14 +408,7 @@ cards:
   - matching
 - uid: 6D313560-19D8-4832-B367-644630439C0A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Which five values underpin Scrum?
-
-
-    **Proposed answer:** Commitment, Focus, Openness, Respect, and Courage.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** Which five values underpin Scrum?\n\n**Suggested answer:** Commitment, Focus, Openness, Respect, and Courage.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Commitment, Focus, Openness, Respect, and Courage.
 
@@ -486,11 +431,7 @@ cards:
   - solution-evaluation
 - uid: 70A9A65F-2B9C-4267-A21E-4FEA3E9BDBB3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "The five values underpinning Scrum are: \"{{CHOICE}}\"."
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -516,7 +457,8 @@ cards:
   - drop-down
 - uid: EC18966B-2A15-4CD9-BEB7-FFE1B7BA6D15
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Which five values underpin Scrum?
+  question: "List the five values that underpin Scrum."
+
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -529,11 +471,7 @@ cards:
   - open-question
 - uid: 121CEB9A-861F-4E1B-95DA-E0458400F08D
   instructions: Choose the best answer.
-  question: >-
-    Which five values underpin Scrum?
-
-
-    {{CHOICE}}
+  question: "Which option names Scrum's five underpinning values?\n\n{{CHOICE}}"
   answer: >-
     Commitment, Focus, Openness, Respect, and Courage.
 
@@ -560,7 +498,8 @@ cards:
   - single-choice
 - uid: 1C69A38A-1F54-4918-ADC3-25A3264EEABE
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (five values underpin Scrum; Scrum's three accountabilities; be defined before selecting a facilitation technique), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -597,15 +536,7 @@ cards:
   - multiple-choice
 - uid: 1A47EEEB-312E-436E-A1D2-AE3002220987
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three accountabilities? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S1}}
-
-    - When is silent idea generation useful? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S2}}
-
-    - What is a useful purpose of a meeting check-in? Answer: Surface perspectives and help people become present and ready to participate. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What are Scrum's three accountabilities? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S1}}\n- When is silent idea generation useful? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S2}}\n- What is a useful purpose of a meeting check-in? Answer: Surface perspectives and help people become present and ready to participate. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -654,15 +585,7 @@ cards:
   - yes-no
 - uid: 4D2A5A8D-9592-48CB-8434-5BF2408E78E9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does facilitation differ from coaching? {{M1}}
-
-    - What are Scrum's three accountabilities? {{M2}}
-
-    - What is Product Backlog refinement? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How does facilitation differ from coaching? {{M1}}\n- What are Scrum's three accountabilities? {{M2}}\n- What is Product Backlog refinement? {{M3}}"
   answer: >-
     - How does facilitation differ from coaching? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights.
 
@@ -718,14 +641,7 @@ cards:
   - matching
 - uid: 6195E77F-9963-4F2A-8033-AF2935349F20
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What are Scrum's three accountabilities?
-
-
-    **Proposed answer:** Product Owner, Scrum Master, and Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What are Scrum's three accountabilities?\n\n**Suggested answer:** Product Owner, Scrum Master, and Developers.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Product Owner, Scrum Master, and Developers.
 
@@ -748,11 +664,7 @@ cards:
   - solution-evaluation
 - uid: 1842CE7B-0877-4122-B1B9-ED6FCA5B7A1D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What are Scrum's three accountabilities?
-
-
-    {{CHOICE}}
+  question: "Scrum's three accountabilities are: \"{{CHOICE}}\"."
   answer: >-
     Product Owner, Scrum Master, and Developers.
 
@@ -778,7 +690,8 @@ cards:
   - drop-down
 - uid: B5DB5643-7501-4FA8-9FE6-CBC27B511D22
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who determines how selected Product Backlog items are turned into an Increment?
+  question: "Identify who decides how selected Product Backlog items are turned into an Increment."
+
   answer: >-
     The Developers.
 
@@ -791,11 +704,7 @@ cards:
   - open-question
 - uid: 5BDD8053-5925-4204-9A00-943E7CFA6FBC
   instructions: Choose the best answer.
-  question: >-
-    Who determines how selected Product Backlog items are turned into an Increment?
-
-
-    {{CHOICE}}
+  question: "Who decides how selected Product Backlog items are turned into an Increment?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -822,7 +731,8 @@ cards:
   - single-choice
 - uid: A20B84B7-CE39-4868-B1D8-74DB2FC5799D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (decision on selected Product Backlog items are turned into an Increment; the facilitator's primary responsibility; rationale for an empirical approach appropriate for complex product work), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -859,15 +769,7 @@ cards:
   - multiple-choice
 - uid: AE9A56E6-3835-44F0-8801-787F9C160F55
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Does effective facilitation always require consensus? Answer: No; choose a decision approach appropriate to the stakes, authority, and time. {{S1}}
-
-    - What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? Answer: Help a group achieve its purpose through a fair and effective process. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Does effective facilitation always require consensus? Answer: No; choose a decision approach appropriate to the stakes, authority, and time. {{S1}}\n- What are Scrum's three empirical pillars? Answer: Transparency, inspection, and adaptation. {{S2}}\n- Who determines how selected Product Backlog items are turned into an Increment? Answer: Help a group achieve its purpose through a fair and effective process. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -916,15 +818,7 @@ cards:
   - yes-no
 - uid: 8B04C5DE-A1F6-4946-9EC7-299DF62C8BF7
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - Why visualize ideas and emerging decisions during facilitation? {{M2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What is a Scrum Master's core accountability? {{M1}}\n- Why visualize ideas and emerging decisions during facilitation? {{M2}}\n- Who determines how selected Product Backlog items are turned into an Increment? {{M3}}"
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -980,14 +874,7 @@ cards:
   - matching
 - uid: 0DB657B1-38E3-4023-96F6-34BE107606E2
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who is accountable for maximizing the value of the product?
-
-
-    **Proposed answer:** The Product Owner.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** Who is accountable for maximizing the value of the product?\n\n**Suggested answer:** The Product Owner.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. The Product Owner.
 
@@ -1010,11 +897,7 @@ cards:
   - solution-evaluation
 - uid: F26E6C4D-A00D-420D-9319-6B358668E819
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "The role accountable for maximizing the value of the product is: \"{{CHOICE}}\"."
   answer: >-
     The Product Owner.
 
@@ -1040,7 +923,8 @@ cards:
   - drop-down
 - uid: AC36EFBF-6078-4A84-841C-DA4375EDC6DF
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for maximizing the value of the product?
+  question: "Identify the role accountable for maximizing the value of the product."
+
   answer: >-
     The Product Owner.
 
@@ -1053,11 +937,7 @@ cards:
   - open-question
 - uid: E051AFF9-56A4-46E8-8B85-7DC6E1B73411
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for maximizing the value of the product?
-
-
-    {{CHOICE}}
+  question: "Which Scrum role holds accountability for maximizing the value of the product?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -1084,7 +964,8 @@ cards:
   - single-choice
 - uid: 654DBC3D-A10E-4D2D-86E6-516303FDD586
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (accountability for maximizing the value of the product; separate idea generation from idea selection; timing for is silent idea generation useful), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -1121,15 +1002,7 @@ cards:
   - multiple-choice
 - uid: 7491FEAB-2EAA-4781-9F0B-9119BFB92F77
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How does the Definition of Done affect an Increment? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S1}}
-
-    - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S2}}
-
-    - Why use a timebox in a facilitated discussion? Answer: It supports focus and encourages timely inspection of progress. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- How does the Definition of Done affect an Increment? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S1}}\n- What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S2}}\n- Why use a timebox in a facilitated discussion? Answer: It supports focus and encourages timely inspection of progress. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1178,15 +1051,7 @@ cards:
   - yes-no
 - uid: 8EC8311E-E29F-43E6-B1A9-DF37F88A162F
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should a facilitator respond when disagreement becomes personal? {{M1}}
-
-    - How can a facilitator support honest retrospective feedback? {{M2}}
-
-    - What is a Scrum Master's core accountability? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How should a facilitator respond when disagreement becomes personal? {{M1}}\n- How can a facilitator support honest retrospective feedback? {{M2}}\n- What is a Scrum Master's core accountability? {{M3}}"
   answer: >-
     - How should a facilitator respond when disagreement becomes personal? Answer: Restate shared purpose, reinforce agreements, and refocus on observable interests and facts.
 
@@ -1242,14 +1107,7 @@ cards:
   - matching
 - uid: 5B319B08-A1F9-4F5F-9432-C89FE216AB38
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a Scrum Master's core accountability?
-
-
-    **Proposed answer:** Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What is a Scrum Master's core accountability?\n\n**Suggested answer:** Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1272,11 +1130,7 @@ cards:
   - solution-evaluation
 - uid: 3EBBC42C-BA01-4D36-921B-F766AA31F215
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a Scrum Master's core accountability?
-
-
-    {{CHOICE}}
+  question: "A Scrum Master's core accountability is described as: \"{{CHOICE}}\"."
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1302,7 +1156,8 @@ cards:
   - drop-down
 - uid: 4726CD54-EE5D-4BAD-A87A-3BD7B47D31D8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a Scrum Master's core accountability?
+  question: "Describe a Scrum Master's core accountability."
+
   answer: >-
     Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -1315,11 +1170,7 @@ cards:
   - open-question
 - uid: B0F491A8-074B-4F1F-BE22-7C8E0454D134
   instructions: Choose the best answer.
-  question: >-
-    What purpose does a Product Goal serve?
-
-
-    {{CHOICE}}
+  question: "Which option captures the purpose served by a Product Goal?\n\n{{CHOICE}}"
   answer: >-
     It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1346,7 +1197,8 @@ cards:
   - single-choice
 - uid: C8D77649-9BB8-4E09-A422-F7556A04FA34
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (What purpose does a Product Goal serve; Scrum's three empirical pillars; Daily Scrum audience), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -1383,15 +1235,7 @@ cards:
   - multiple-choice
 - uid: 3A69486A-3F15-4F0E-8812-152F47CCF47F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why agree on how a decision will be made? Answer: They clarify participation, respectful conduct, decision rules, and expectations. {{S1}}
-
-    - What purpose does a Product Goal serve? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S2}}
-
-    - Does effective facilitation always require consensus? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Why agree on how a decision will be made? Answer: They clarify participation, respectful conduct, decision rules, and expectations. {{S1}}\n- What purpose does a Product Goal serve? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S2}}\n- Does effective facilitation always require consensus? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1440,15 +1284,7 @@ cards:
   - yes-no
 - uid: 80FCC6F9-B383-4F4C-A2C7-F13529966D43
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What purpose does a Product Goal serve? {{M1}}
-
-    - How does facilitation differ from coaching? {{M2}}
-
-    - What is a Scrum Master's core accountability? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What purpose does a Product Goal serve? {{M1}}\n- How does facilitation differ from coaching? {{M2}}\n- What is a Scrum Master's core accountability? {{M3}}"
   answer: >-
     - What purpose does a Product Goal serve? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1504,14 +1340,7 @@ cards:
   - matching
 - uid: C7B4D37C-1B7D-4C3B-AF34-DC5E71942E9E
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What purpose does a Product Goal serve?
-
-
-    **Proposed answer:** The outcome of the Sprint and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What purpose does a Product Goal serve?\n\n**Suggested answer:** The outcome of the Sprint and progress toward the Product Goal.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -1534,11 +1363,7 @@ cards:
   - solution-evaluation
 - uid: 34CD236E-FAF9-43A9-A044-901DAEFB6C1A
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "The purpose of a Sprint Goal is expressed in this statement: \"{{CHOICE}}\"."
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1564,7 +1389,8 @@ cards:
   - drop-down
 - uid: 05D1F401-C881-46A3-8609-D1E11C4CFB98
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of a Sprint Goal?
+  question: "Explain the purpose of a Sprint Goal."
+
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1577,11 +1403,7 @@ cards:
   - open-question
 - uid: E9175170-5300-461A-9063-06372C037315
   instructions: Choose the best answer.
-  question: >-
-    What is the purpose of a Sprint Goal?
-
-
-    {{CHOICE}}
+  question: "Which choice best explains the purpose of a Sprint Goal?\n\n{{CHOICE}}"
   answer: >-
     It communicates the single objective for the Sprint and gives flexibility in the exact work performed.
 
@@ -1608,7 +1430,8 @@ cards:
   - single-choice
 - uid: 7B4EE4A3-F42B-4041-B9C2-D55EC28F05B7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (purpose of a Sprint Goal; Does effective facilitation always require consensus; be defined before selecting a facilitation technique), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -1645,15 +1468,7 @@ cards:
   - multiple-choice
 - uid: 1C1CF52C-031B-412D-8FF3-4A9D37B9ABFA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why visualize ideas and emerging decisions during facilitation? Answer: It creates shared understanding and makes disagreements visible. {{S1}}
-
-    - What is the purpose of a Sprint Goal? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S2}}
-
-    - Does effective facilitation always require consensus? Answer: No; choose a decision approach appropriate to the stakes, authority, and time. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Why visualize ideas and emerging decisions during facilitation? Answer: It creates shared understanding and makes disagreements visible. {{S1}}\n- What is the purpose of a Sprint Goal? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S2}}\n- Does effective facilitation always require consensus? Answer: No; choose a decision approach appropriate to the stakes, authority, and time. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1702,15 +1517,7 @@ cards:
   - yes-no
 - uid: D8C69D1E-5F1F-4B25-8369-2AEC880E1F5C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does the Definition of Done affect an Increment? {{M1}}
-
-    - What should a facilitator confirm before closing a workshop? {{M2}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How does the Definition of Done affect an Increment? {{M1}}\n- What should a facilitator confirm before closing a workshop? {{M2}}\n- Who has authority to cancel a Sprint when its goal becomes obsolete? {{M3}}"
   answer: >-
     - How does the Definition of Done affect an Increment? Answer: An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1766,14 +1573,7 @@ cards:
   - matching
 - uid: A496FDD4-993C-4980-9258-0B4ABB297BFB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does the Definition of Done affect an Increment?
-
-
-    **Proposed answer:** An Increment is usable only when it meets the agreed Definition of Done.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** How does the Definition of Done affect an Increment?\n\n**Suggested answer:** An Increment is usable only when it meets the agreed Definition of Done.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1796,11 +1596,7 @@ cards:
   - solution-evaluation
 - uid: 91593017-3EAF-426D-AA7C-22994E595E03
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "The effect of the Definition of Done on an Increment is expressed as: \"{{CHOICE}}\"."
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1826,7 +1622,8 @@ cards:
   - drop-down
 - uid: 154EEB28-46D7-42DD-88C0-245600A5B901
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How does the Definition of Done affect an Increment?
+  question: "Explain the effect of the Definition of Done on an Increment."
+
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1839,11 +1636,7 @@ cards:
   - open-question
 - uid: 213935AB-532D-4892-9C06-66564B6C4DC4
   instructions: Choose the best answer.
-  question: >-
-    How does the Definition of Done affect an Increment?
-
-
-    {{CHOICE}}
+  question: "Which option explains the effect of the Definition of Done on an Increment?\n\n{{CHOICE}}"
   answer: >-
     An Increment is usable only when it meets the agreed Definition of Done.
 
@@ -1870,7 +1663,8 @@ cards:
   - single-choice
 - uid: CA4506B5-E6AC-4CF5-8349-07E2A8CFCBFB
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (What three topics are addressed in Sprint Planning; Daily Scrum audience; a facilitator consider in a distributed workshop), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -1907,15 +1701,7 @@ cards:
   - multiple-choice
 - uid: 5947856E-D0DE-41D5-ADAB-8F56D9BD17E8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why separate idea generation from idea selection? Answer: Early judgment can suppress useful alternatives. {{S1}}
-
-    - What three topics are addressed in Sprint Planning? Answer: Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices. {{S2}}
-
-    - Why establish working agreements before a difficult workshop? Answer: Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Why separate idea generation from idea selection? Answer: Early judgment can suppress useful alternatives. {{S1}}\n- What three topics are addressed in Sprint Planning? Answer: Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices. {{S2}}\n- Why establish working agreements before a difficult workshop? Answer: Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1964,15 +1750,7 @@ cards:
   - yes-no
 - uid: 16BFF868-7854-4595-AA28-CB71CF1CE8E2
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What three topics are addressed in Sprint Planning? {{M1}}
-
-    - Why separate idea generation from idea selection? {{M2}}
-
-    - Why establish working agreements before a difficult workshop? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What three topics are addressed in Sprint Planning? {{M1}}\n- Why separate idea generation from idea selection? {{M2}}\n- Why establish working agreements before a difficult workshop? {{M3}}"
   answer: >-
     - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2028,14 +1806,7 @@ cards:
   - matching
 - uid: 54AAEE7F-E442-4053-9F5F-CE759EBAB97B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What three topics are addressed in Sprint Planning?
-
-
-    **Proposed answer:** One month or less.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What three topics are addressed in Sprint Planning?\n\n**Suggested answer:** One month or less.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2058,11 +1829,7 @@ cards:
   - solution-evaluation
 - uid: C9692CE0-596D-4464-AD0D-52A889B60F4F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What three topics are addressed in Sprint Planning?
-
-
-    {{CHOICE}}
+  question: "Sprint Planning addresses these three topics: \"{{CHOICE}}\"."
   answer: >-
     Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -2088,7 +1855,8 @@ cards:
   - drop-down
 - uid: F5FB7E3D-9FE2-4E0E-83AC-DF7354961116
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is the Daily Scrum primarily for?
+  question: "Identify who the Daily Scrum is primarily intended for."
+
   answer: >-
     The Developers.
 
@@ -2101,11 +1869,7 @@ cards:
   - open-question
 - uid: 796D0925-0222-4306-94D2-E82AE64112D9
   instructions: Choose the best answer.
-  question: >-
-    Who is the Daily Scrum primarily for?
-
-
-    {{CHOICE}}
+  question: "Which group is the Daily Scrum primarily intended to serve?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -2132,7 +1896,8 @@ cards:
   - single-choice
 - uid: 562EC7FE-854F-40B7-87B1-F6BDBB647681
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (Daily Scrum audience; effect of the Definition of Done affect an Increment; be defined before selecting a facilitation technique), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -2169,15 +1934,7 @@ cards:
   - multiple-choice
 - uid: C60B4EE4-4F2B-451D-B647-FBDACEDB6A91
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - When is silent idea generation useful? Answer: An emergent, ordered list of what is needed to improve the product. {{S1}}
-
-    - When can structured turn-taking help? Answer: When participation is uneven and all viewpoints need to be heard. {{S2}}
-
-    - Who is the Daily Scrum primarily for? Answer: The Developers. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- When is silent idea generation useful? Answer: An emergent, ordered list of what is needed to improve the product. {{S1}}\n- When can structured turn-taking help? Answer: When participation is uneven and all viewpoints need to be heard. {{S2}}\n- Who is the Daily Scrum primarily for? Answer: The Developers. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2226,15 +1983,7 @@ cards:
   - yes-no
 - uid: C5AC811D-E837-4C93-B2AC-7EA196691AAC
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does facilitation differ from coaching? {{M1}}
-
-    - Who is the Daily Scrum primarily for? {{M2}}
-
-    - Why separate idea generation from idea selection? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How does facilitation differ from coaching? {{M1}}\n- Who is the Daily Scrum primarily for? {{M2}}\n- Why separate idea generation from idea selection? {{M3}}"
   answer: >-
     - How does facilitation differ from coaching? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights.
 
@@ -2290,14 +2039,7 @@ cards:
   - matching
 - uid: D427583F-B1A6-4B79-AD6D-2A16E9A71406
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is inspected during the Sprint Review?
-
-
-    **Proposed answer:** The outcome of the Sprint and progress toward the Product Goal.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What is inspected during the Sprint Review?\n\n**Suggested answer:** The outcome of the Sprint and progress toward the Product Goal.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2320,11 +2062,7 @@ cards:
   - solution-evaluation
 - uid: 8BEE481B-BBB6-4F9E-9C30-CE2679F1E50F
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "During the Sprint Review, the following is inspected: \"{{CHOICE}}\"."
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2350,7 +2088,8 @@ cards:
   - drop-down
 - uid: 506EB771-27A1-4676-85DB-8F99157D7430
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is inspected during the Sprint Review?
+  question: "Describe inspected during the Sprint Review."
+
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2363,11 +2102,7 @@ cards:
   - open-question
 - uid: AB2D9208-AE1B-48DB-8C29-DFF1A6888A17
   instructions: Choose the best answer.
-  question: >-
-    What is inspected during the Sprint Review?
-
-
-    {{CHOICE}}
+  question: "What does the team inspect during the Sprint Review?\n\n{{CHOICE}}"
   answer: >-
     The outcome of the Sprint and progress toward the Product Goal.
 
@@ -2394,7 +2129,8 @@ cards:
   - single-choice
 - uid: 0DF80FB3-CFAD-4C42-AADB-BF463B1B6BF5
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (decision on selected Product Backlog items are turned into an Increment; inspected during the Sprint Review; rationale for an empirical approach appropriate for complex product work), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -2431,15 +2167,7 @@ cards:
   - multiple-choice
 - uid: 8EFDDA44-6971-4E19-8439-C0E1534C5F24
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the purpose of the Sprint Retrospective? Answer: The Product Owner. {{S1}}
-
-    - How can a facilitator support honest retrospective feedback? Answer: The Product Owner. {{S2}}
-
-    - How does facilitation differ from coaching? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What is the purpose of the Sprint Retrospective? Answer: The Product Owner. {{S1}}\n- How can a facilitator support honest retrospective feedback? Answer: The Product Owner. {{S2}}\n- How does facilitation differ from coaching? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2488,15 +2216,7 @@ cards:
   - yes-no
 - uid: 34DE51CE-B6AD-467B-9393-43B8A32AA6B3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is the Daily Scrum primarily for? {{M1}}
-
-    - Who is accountable for maximizing the value of the product? {{M2}}
-
-    - What is the purpose of the Sprint Retrospective? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- Who is the Daily Scrum primarily for? {{M1}}\n- Who is accountable for maximizing the value of the product? {{M2}}\n- What is the purpose of the Sprint Retrospective? {{M3}}"
   answer: >-
     - Who is the Daily Scrum primarily for? Answer: The Developers.
 
@@ -2552,14 +2272,7 @@ cards:
   - matching
 - uid: 5859482B-0AAF-4FF4-A919-111545E756D9
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the purpose of the Sprint Retrospective?
-
-
-    **Proposed answer:** Plan ways to increase quality and effectiveness.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What is the purpose of the Sprint Retrospective?\n\n**Suggested answer:** Plan ways to increase quality and effectiveness.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Plan ways to increase quality and effectiveness.
 
@@ -2582,11 +2295,7 @@ cards:
   - solution-evaluation
 - uid: 0EC0441E-6932-48B9-A618-F61947576B2D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the purpose of the Sprint Retrospective?
-
-
-    {{CHOICE}}
+  question: "The purpose of the Sprint Retrospective is expressed in this statement: \"{{CHOICE}}\"."
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2612,7 +2321,8 @@ cards:
   - drop-down
 - uid: AA63D200-150E-4E46-81CD-AF4DA710DC55
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the purpose of the Sprint Retrospective?
+  question: "Explain the purpose of the Sprint Retrospective."
+
   answer: >-
     Plan ways to increase quality and effectiveness.
 
@@ -2625,11 +2335,7 @@ cards:
   - open-question
 - uid: 68DD7DEA-DF2F-4B90-BBF5-6E91B332DE81
   instructions: Choose the best answer.
-  question: >-
-    Can multiple Increments be created during one Sprint?
-
-
-    {{CHOICE}}
+  question: "Is it correct that multiple Increments be created during one Sprint?\n\n{{CHOICE}}"
   answer: >-
     Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2656,7 +2362,8 @@ cards:
   - single-choice
 - uid: 1977FC5E-072C-4DFE-9E8C-13A58EB42227
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (whether multiple Increments can be created during one Sprint; a facilitator consider in a distributed workshop; decision on selected Product Backlog items are turned into an Increment), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -2693,15 +2400,7 @@ cards:
   - multiple-choice
 - uid: E9694F7A-13DF-48FC-BCE7-A3E7172E17F1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should a facilitator confirm before closing a workshop? Answer: Restate shared purpose, reinforce agreements, and refocus on observable interests and facts. {{S1}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? Answer: Create respectful conditions, invite evidence, and protect participants from blame. {{S2}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What should a facilitator confirm before closing a workshop? Answer: Restate shared purpose, reinforce agreements, and refocus on observable interests and facts. {{S1}}\n- Who determines how selected Product Backlog items are turned into an Increment? Answer: Create respectful conditions, invite evidence, and protect participants from blame. {{S2}}\n- Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2750,15 +2449,7 @@ cards:
   - yes-no
 - uid: A9AEEAA5-BF97-4583-9252-E6EAD7EB8BA9
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Can multiple Increments be created during one Sprint? {{M1}}
-
-    - Why separate idea generation from idea selection? {{M2}}
-
-    - What should a facilitator confirm before closing a workshop? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- Can multiple Increments be created during one Sprint? {{M1}}\n- Why separate idea generation from idea selection? {{M2}}\n- What should a facilitator confirm before closing a workshop? {{M3}}"
   answer: >-
     - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2814,14 +2505,7 @@ cards:
   - matching
 - uid: FD9233A9-63FB-4295-92D9-D6195D6D426B
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Can multiple Increments be created during one Sprint?
-
-
-    **Proposed answer:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** Can multiple Increments be created during one Sprint?\n\n**Suggested answer:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Yes; multiple usable Increments may be created and even delivered before Sprint Review.
 
@@ -2844,11 +2528,7 @@ cards:
   - solution-evaluation
 - uid: 74E467E8-397F-45EA-897C-047693AC949D
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "Under the Scrum Guide, a Sprint may last no longer than \"{{CHOICE}}\"."
   answer: >-
     One month or less.
 
@@ -2874,7 +2554,8 @@ cards:
   - drop-down
 - uid: 40616ECC-2A5C-4DB1-A208-87EA03CB3EEC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the maximum length of a Sprint under the Scrum Guide?
+  question: "Describe the maximum length of a Sprint under the Scrum Guide."
+
   answer: >-
     One month or less.
 
@@ -2887,11 +2568,7 @@ cards:
   - open-question
 - uid: DE167751-D9F4-4846-85B5-F7532459B625
   instructions: Choose the best answer.
-  question: >-
-    What is the maximum length of a Sprint under the Scrum Guide?
-
-
-    {{CHOICE}}
+  question: "Which option best describes the maximum length of a Sprint under the Scrum Guide?\n\n{{CHOICE}}"
   answer: >-
     One month or less.
 
@@ -2918,7 +2595,8 @@ cards:
   - single-choice
 - uid: 94CABEFE-9908-4400-8B51-DB6346FA3DFB
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (the maximum length of a Sprint under the Scrum Guide; a useful purpose of a meeting check-in; response to a facilitator respond when disagreement becomes personal), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -2955,15 +2633,7 @@ cards:
   - multiple-choice
 - uid: 5A2F4ED6-844E-4744-9086-0A7B62D0F5C4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S1}}
-
-    - Why agree on how a decision will be made? Answer: Participants need clarity on authority and what counts as a decision. {{S2}}
-
-    - Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What is the maximum length of a Sprint under the Scrum Guide? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S1}}\n- Why agree on how a decision will be made? Answer: Participants need clarity on authority and what counts as a decision. {{S2}}\n- Why is an empirical approach appropriate for complex product work? Answer: Outcomes cannot be fully predicted; short feedback loops enable learning. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3012,15 +2682,7 @@ cards:
   - yes-no
 - uid: 045A5669-9605-4EDE-8C2C-07D12F90EE3F
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is the Product Backlog? {{M1}}
-
-    - Why establish working agreements before a difficult workshop? {{M2}}
-
-    - Why separate idea generation from idea selection? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What is the Product Backlog? {{M1}}\n- Why establish working agreements before a difficult workshop? {{M2}}\n- Why separate idea generation from idea selection? {{M3}}"
   answer: >-
     - What is the Product Backlog? Answer: An emergent, ordered list of what is needed to improve the product.
 
@@ -3076,14 +2738,7 @@ cards:
   - matching
 - uid: 6A4860AB-D463-4B22-BC52-43125ED54812
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the Product Backlog?
-
-
-    **Proposed answer:** The ongoing act of breaking down and further defining Product Backlog items.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What is the Product Backlog?\n\n**Suggested answer:** The ongoing act of breaking down and further defining Product Backlog items.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: An emergent, ordered list of what is needed to improve the product.
 
@@ -3106,11 +2761,7 @@ cards:
   - solution-evaluation
 - uid: F6D7E366-F869-45C7-8832-12A4F52931DA
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "The Product Backlog is described as: \"{{CHOICE}}\"."
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3136,7 +2787,8 @@ cards:
   - drop-down
 - uid: 4B14AA1E-07BF-401F-A423-9F2E000A3A7A
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the Product Backlog?
+  question: "Describe the Product Backlog."
+
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3149,11 +2801,7 @@ cards:
   - open-question
 - uid: 24120509-26B7-418C-8458-313182795B78
   instructions: Choose the best answer.
-  question: >-
-    What is the Product Backlog?
-
-
-    {{CHOICE}}
+  question: "Which option best describes the Product Backlog?\n\n{{CHOICE}}"
   answer: >-
     An emergent, ordered list of what is needed to improve the product.
 
@@ -3180,7 +2828,8 @@ cards:
   - single-choice
 - uid: 3B7645F1-B343-44F4-807E-D760396AE024
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (Product Backlog refinement; separate idea generation from idea selection; timing for is silent idea generation useful), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -3217,15 +2866,7 @@ cards:
   - multiple-choice
 - uid: 73FC5180-6E2D-43A8-BAF4-412B6AE7546F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: Pause, inspect the situation with participants, and adapt the approach. {{S1}}
-
-    - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S2}}
-
-    - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What is the maximum length of a Sprint under the Scrum Guide? Answer: Pause, inspect the situation with participants, and adapt the approach. {{S1}}\n- What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S2}}\n- What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3274,15 +2915,7 @@ cards:
   - yes-no
 - uid: FC0E420A-EFA7-4F0C-B842-F879DD1ADAB2
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What three topics are addressed in Sprint Planning? {{M1}}
-
-    - Why separate idea generation from idea selection? {{M2}}
-
-    - What is Product Backlog refinement? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What three topics are addressed in Sprint Planning? {{M1}}\n- Why separate idea generation from idea selection? {{M2}}\n- What is Product Backlog refinement? {{M3}}"
   answer: >-
     - What three topics are addressed in Sprint Planning? Answer: Why the Sprint is valuable, what can be done, and how the selected work will get done.
 
@@ -3338,14 +2971,7 @@ cards:
   - matching
 - uid: 9389DE52-5AD3-4293-A1B9-993D85488DC0
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is Product Backlog refinement?
-
-
-    **Proposed answer:** The Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What is Product Backlog refinement?\n\n**Suggested answer:** The Developers.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3368,11 +2994,7 @@ cards:
   - solution-evaluation
 - uid: 78134BD2-5AAB-4DA2-8E6E-CEE2C068DFD3
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is Product Backlog refinement?
-
-
-    {{CHOICE}}
+  question: "Product Backlog refinement is described as: \"{{CHOICE}}\"."
   answer: >-
     The ongoing act of breaking down and further defining Product Backlog items.
 
@@ -3398,7 +3020,8 @@ cards:
   - drop-down
 - uid: A420A8E7-B325-481B-ABBE-28B9FCB2AA34
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who is accountable for the Sprint Backlog and updates it during the Sprint?
+  question: "Identify the role accountable for the Sprint Backlog and updates it during the Sprint."
+
   answer: >-
     The Developers.
 
@@ -3411,11 +3034,7 @@ cards:
   - open-question
 - uid: 6078C4E5-DCA7-4530-B6FE-2EB3B7B7C316
   instructions: Choose the best answer.
-  question: >-
-    Who is accountable for the Sprint Backlog and updates it during the Sprint?
-
-
-    {{CHOICE}}
+  question: "Which Scrum role holds accountability for the Sprint Backlog and updates it during the Sprint?\n\n{{CHOICE}}"
   answer: >-
     The Developers.
 
@@ -3442,7 +3061,8 @@ cards:
   - single-choice
 - uid: 0958F8C2-24E4-47E2-AA89-D75EB51E9C33
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (effect of facilitation differ from coaching; accountability for the Sprint Backlog and updates it during the Sprint; visualize ideas and emerging decisions during facilitation), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -3479,15 +3099,7 @@ cards:
   - multiple-choice
 - uid: 0AD19786-13D3-4ABA-A385-25EDFFDF4BAA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Early judgment can suppress useful alternatives. {{S1}}
-
-    - What is an appropriate use of a parking lot? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S2}}
-
-    - Why use a timebox in a facilitated discussion? Answer: It supports focus and encourages timely inspection of progress. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: Early judgment can suppress useful alternatives. {{S1}}\n- What is an appropriate use of a parking lot? Answer: Capture important off-topic issues for later handling without losing the present focus. {{S2}}\n- Why use a timebox in a facilitated discussion? Answer: It supports focus and encourages timely inspection of progress. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3536,15 +3148,7 @@ cards:
   - yes-no
 - uid: 59641E82-C580-4DFB-A483-EF6CBBD29175
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What should be defined before selecting a facilitation technique? {{M1}}
-
-    - What is a Scrum Master's core accountability? {{M2}}
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What should be defined before selecting a facilitation technique? {{M1}}\n- What is a Scrum Master's core accountability? {{M2}}\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M3}}"
   answer: >-
     - What should be defined before selecting a facilitation technique? Answer: The desired outcome and the group's current context.
 
@@ -3600,14 +3204,7 @@ cards:
   - matching
 - uid: E4707F3E-187D-4909-B90F-528F6864E734
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    **Proposed answer:** The Developers.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** Who has authority to cancel a Sprint when its goal becomes obsolete?\n\n**Suggested answer:** The Developers.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The Product Owner.
 
@@ -3630,11 +3227,7 @@ cards:
   - solution-evaluation
 - uid: F998441F-80AD-4C0C-967E-FF436D7A7BD6
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Authority to cancel a Sprint when its goal becomes obsolete rests with: \"{{CHOICE}}\"."
   answer: >-
     The Product Owner.
 
@@ -3660,7 +3253,8 @@ cards:
   - drop-down
 - uid: 72A49B21-347E-4266-B9D3-31705841A6DC
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Who has authority to cancel a Sprint when its goal becomes obsolete?
+  question: "Identify who may cancel a Sprint when its goal becomes obsolete."
+
   answer: >-
     The Product Owner.
 
@@ -3673,11 +3267,7 @@ cards:
   - open-question
 - uid: 0E3F4AA7-EE64-4019-936C-78DC54028D4C
   instructions: Choose the best answer.
-  question: >-
-    Who has authority to cancel a Sprint when its goal becomes obsolete?
-
-
-    {{CHOICE}}
+  question: "Who may cancel a Sprint when its goal becomes obsolete?\n\n{{CHOICE}}"
   answer: >-
     The Product Owner.
 
@@ -3704,7 +3294,8 @@ cards:
   - single-choice
 - uid: F8EF7219-30E1-4CF2-A82E-508BF6C03434
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (use a timebox in a facilitated discussion; authority to cancel a Sprint when its goal becomes obsolete; separate idea generation from idea selection), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -3741,15 +3332,7 @@ cards:
   - multiple-choice
 - uid: 17FBC843-5CF4-43C8-9F2F-C141D59E70D8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three empirical pillars? Answer: It creates shared understanding and makes disagreements visible. {{S1}}
-
-    - What is the facilitator's primary responsibility? Answer: Help a group achieve its purpose through a fair and effective process. {{S2}}
-
-    - Why establish working agreements before a difficult workshop? Answer: They clarify participation, respectful conduct, decision rules, and expectations. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What are Scrum's three empirical pillars? Answer: It creates shared understanding and makes disagreements visible. {{S1}}\n- What is the facilitator's primary responsibility? Answer: Help a group achieve its purpose through a fair and effective process. {{S2}}\n- Why establish working agreements before a difficult workshop? Answer: They clarify participation, respectful conduct, decision rules, and expectations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3798,15 +3381,7 @@ cards:
   - yes-no
 - uid: 306BDCC3-CC01-4CB6-8DF7-879C3E27277A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M1}}
-
-    - What is the facilitator's primary responsibility? {{M2}}
-
-    - How should a facilitator address the presence of a powerful executive? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- Who determines how selected Product Backlog items are turned into an Increment? {{M1}}\n- What is the facilitator's primary responsibility? {{M2}}\n- How should a facilitator address the presence of a powerful executive? {{M3}}"
   answer: >-
     - Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers.
 
@@ -3862,14 +3437,7 @@ cards:
   - matching
 - uid: 79BD8AAE-EE44-4E82-9542-6C284E21BE52
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is the facilitator's primary responsibility?
-
-
-    **Proposed answer:** Help a group achieve its purpose through a fair and effective process.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What is the facilitator's primary responsibility?\n\n**Suggested answer:** Help a group achieve its purpose through a fair and effective process.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Help a group achieve its purpose through a fair and effective process.
 
@@ -3892,11 +3460,7 @@ cards:
   - solution-evaluation
 - uid: 6D2F67AC-0073-4A79-B7F3-F6DDF909E612
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is the facilitator's primary responsibility?
-
-
-    {{CHOICE}}
+  question: "The facilitator's primary responsibility is described as: \"{{CHOICE}}\"."
   answer: >-
     Help a group achieve its purpose through a fair and effective process.
 
@@ -3922,7 +3486,8 @@ cards:
   - drop-down
 - uid: 989D3361-876D-4424-A9FE-2F697BD84EFA
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is the facilitator's primary responsibility?
+  question: "Describe the facilitator's primary responsibility."
+
   answer: >-
     Help a group achieve its purpose through a fair and effective process.
 
@@ -3935,11 +3500,7 @@ cards:
   - open-question
 - uid: 986195F4-816C-46CB-8D7B-606A502FB2A6
   instructions: Choose the best answer.
-  question: >-
-    How should a facilitator manage strong personal opinions about the outcome?
-
-
-    {{CHOICE}}
+  question: "Which response best reflects how a facilitator should manage strong personal opinions about the outcome?\n\n{{CHOICE}}"
   answer: >-
     Disclose potential bias and protect balanced participation rather than steering the result.
 
@@ -3966,7 +3527,8 @@ cards:
   - single-choice
 - uid: F83950A6-E583-44DD-86C3-80F800D9C10C
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (response to a facilitator manage strong personal opinions about the outcome; decision on selected Product Backlog items are turned into an Increment; purpose of the Sprint Retrospective), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -4003,15 +3565,7 @@ cards:
   - multiple-choice
 - uid: 4FF6B20E-EAB4-46F4-9BE6-1E9C11143627
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should a facilitator manage strong personal opinions about the outcome? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S1}}
-
-    - Who is accountable for maximizing the value of the product? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- How should a facilitator manage strong personal opinions about the outcome? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S1}}\n- Who is accountable for maximizing the value of the product? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S2}}\n- Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4060,15 +3614,7 @@ cards:
   - yes-no
 - uid: 7E40DDFA-09FD-441B-83F3-47E57AAC44A4
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M1}}
-
-    - How does the Definition of Done affect an Increment? {{M2}}
-
-    - How should a facilitator manage strong personal opinions about the outcome? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- Who is accountable for the Sprint Backlog and updates it during the Sprint? {{M1}}\n- How does the Definition of Done affect an Increment? {{M2}}\n- How should a facilitator manage strong personal opinions about the outcome? {{M3}}"
   answer: >-
     - Who is accountable for the Sprint Backlog and updates it during the Sprint? Answer: The Developers.
 
@@ -4124,14 +3670,7 @@ cards:
   - matching
 - uid: 6E816142-7DA2-4D01-9929-B9B6DFDA97AB
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a facilitator manage strong personal opinions about the outcome?
-
-
-    **Proposed answer:** Design participation so seniority does not automatically determine whose ideas are heard.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** How should a facilitator manage strong personal opinions about the outcome?\n\n**Suggested answer:** Design participation so seniority does not automatically determine whose ideas are heard.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Disclose potential bias and protect balanced participation rather than steering the result.
 
@@ -4154,11 +3693,7 @@ cards:
   - solution-evaluation
 - uid: 20AED5FD-386B-4FBD-9F13-587928BEEA36
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why establish working agreements before a difficult workshop?
-
-
-    {{CHOICE}}
+  question: "The reason to establish working agreements before a difficult workshop is expressed as: \"{{CHOICE}}\"."
   answer: >-
     They clarify participation, respectful conduct, decision rules, and expectations.
 
@@ -4184,7 +3719,8 @@ cards:
   - drop-down
 - uid: F3B905FA-034A-4C43-A45B-0257C8CE86D8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why establish working agreements before a difficult workshop?
+  question: "Explain why it is important to establish working agreements before a difficult workshop."
+
   answer: >-
     They clarify participation, respectful conduct, decision rules, and expectations.
 
@@ -4197,11 +3733,7 @@ cards:
   - open-question
 - uid: FF1CBECB-585B-43F0-A405-75DC5F441E7D
   instructions: Choose the best answer.
-  question: >-
-    Why establish working agreements before a difficult workshop?
-
-
-    {{CHOICE}}
+  question: "Which reason best explains why it is important to establish working agreements before a difficult workshop?\n\n{{CHOICE}}"
   answer: >-
     They clarify participation, respectful conduct, decision rules, and expectations.
 
@@ -4228,7 +3760,8 @@ cards:
   - single-choice
 - uid: 23510F9A-B355-464D-948E-BF9AEE279C84
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (establish working agreements before a difficult workshop; effect of the Definition of Done affect an Increment; Scrum's three empirical pillars), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -4265,15 +3798,7 @@ cards:
   - multiple-choice
 - uid: 0E751C72-C39C-43C0-BAA1-0F879689B8D7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why establish working agreements before a difficult workshop? Answer: Surface perspectives and help people become present and ready to participate. {{S1}}
-
-    - What is an appropriate use of a parking lot? Answer: Surface perspectives and help people become present and ready to participate. {{S2}}
-
-    - What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Why establish working agreements before a difficult workshop? Answer: Surface perspectives and help people become present and ready to participate. {{S1}}\n- What is an appropriate use of a parking lot? Answer: Surface perspectives and help people become present and ready to participate. {{S2}}\n- What is the purpose of a Sprint Goal? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4322,15 +3847,7 @@ cards:
   - yes-no
 - uid: 7C0BA9B7-34B8-4D76-B6E3-4E59DBDD1442
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Which five values underpin Scrum? {{M1}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M2}}
-
-    - What should be defined before selecting a facilitation technique? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- Which five values underpin Scrum? {{M1}}\n- Who determines how selected Product Backlog items are turned into an Increment? {{M2}}\n- What should be defined before selecting a facilitation technique? {{M3}}"
   answer: >-
     - Which five values underpin Scrum? Answer: Commitment, Focus, Openness, Respect, and Courage.
 
@@ -4386,14 +3903,7 @@ cards:
   - matching
 - uid: 112D3824-7948-4154-9DD3-C00FC09E6002
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should be defined before selecting a facilitation technique?
-
-
-    **Proposed answer:** When loud voices dominate or the group needs independent ideas before discussion.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What should be defined before selecting a facilitation technique?\n\n**Suggested answer:** When loud voices dominate or the group needs independent ideas before discussion.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: The desired outcome and the group's current context.
 
@@ -4416,11 +3926,7 @@ cards:
   - solution-evaluation
 - uid: 19E76B10-86A5-49B4-BCBA-57B76E5ADE30
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should be defined before selecting a facilitation technique?
-
-
-    {{CHOICE}}
+  question: "Before selecting a facilitation technique, define: \"{{CHOICE}}\"."
   answer: >-
     The desired outcome and the group's current context.
 
@@ -4446,7 +3952,8 @@ cards:
   - drop-down
 - uid: 5737C55C-1A6E-4423-9584-3065B654D6EE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should be defined before selecting a facilitation technique?
+  question: "State what should be done about be defined before selecting a facilitation technique."
+
   answer: >-
     The desired outcome and the group's current context.
 
@@ -4459,11 +3966,7 @@ cards:
   - open-question
 - uid: BE0379A8-697B-4124-A207-6921DCE59664
   instructions: Choose the best answer.
-  question: >-
-    What should be defined before selecting a facilitation technique?
-
-
-    {{CHOICE}}
+  question: "Which option identifies what be defined before selecting a facilitation technique?\n\n{{CHOICE}}"
   answer: >-
     The desired outcome and the group's current context.
 
@@ -4490,7 +3993,8 @@ cards:
   - single-choice
 - uid: 7EA693F1-96D7-4DDF-B6F6-C5ACFF04DA21
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (timing for is silent idea generation useful; decision on selected Product Backlog items are turned into an Increment; response to a facilitator respond when disagreement becomes personal), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -4527,15 +4031,7 @@ cards:
   - multiple-choice
 - uid: 8FB93DCB-91CB-46CC-A337-759D98B68F15
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What if a facilitation exercise is failing to move the group toward its goal? Answer: Participants need clarity on authority and what counts as a decision. {{S1}}
-
-    - What purpose does a Product Goal serve? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S2}}
-
-    - When is silent idea generation useful? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What if a facilitation exercise is failing to move the group toward its goal? Answer: Participants need clarity on authority and what counts as a decision. {{S1}}\n- What purpose does a Product Goal serve? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team. {{S2}}\n- When is silent idea generation useful? Answer: When loud voices dominate or the group needs independent ideas before discussion. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4584,15 +4080,7 @@ cards:
   - yes-no
 - uid: 8A9EE4E7-FE4C-4CCC-969E-4DD27E05BBEE
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - How should a facilitator respond when disagreement becomes personal? {{M2}}
-
-    - When is silent idea generation useful? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What is a Scrum Master's core accountability? {{M1}}\n- How should a facilitator respond when disagreement becomes personal? {{M2}}\n- When is silent idea generation useful? {{M3}}"
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -4648,14 +4136,7 @@ cards:
   - matching
 - uid: 467D54EF-D9DD-45F0-9171-DF1F1781446A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When is silent idea generation useful?
-
-
-    **Proposed answer:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** When is silent idea generation useful?\n\n**Suggested answer:** Yes; multiple usable Increments may be created and even delivered before Sprint Review.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: When loud voices dominate or the group needs independent ideas before discussion.
 
@@ -4678,11 +4159,7 @@ cards:
   - solution-evaluation
 - uid: BBF3ADF0-0270-49E0-9ACB-2E11C558AAA8
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When is silent idea generation useful?
-
-
-    {{CHOICE}}
+  question: "Silent idea generation is useful under these conditions: \"{{CHOICE}}\"."
   answer: >-
     When loud voices dominate or the group needs independent ideas before discussion.
 
@@ -4708,7 +4185,8 @@ cards:
   - drop-down
 - uid: 82B239B5-681B-42F1-A785-8A794D981669
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why separate idea generation from idea selection?
+  question: "Explain why it is important to separate idea generation from idea selection."
+
   answer: >-
     Early judgment can suppress useful alternatives.
 
@@ -4721,11 +4199,7 @@ cards:
   - open-question
 - uid: 6411C146-7612-4BD0-994D-BD2BFBC6C25C
   instructions: Choose the best answer.
-  question: >-
-    Why separate idea generation from idea selection?
-
-
-    {{CHOICE}}
+  question: "Which reason best explains why it is important to separate idea generation from idea selection?\n\n{{CHOICE}}"
   answer: >-
     Early judgment can suppress useful alternatives.
 
@@ -4752,7 +4226,8 @@ cards:
   - single-choice
 - uid: F48F7AB0-B3B4-43B8-946B-9A29D6F49DAE
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (separate idea generation from idea selection; effect of the Definition of Done affect an Increment; an appropriate use of a parking lot), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -4789,15 +4264,7 @@ cards:
   - multiple-choice
 - uid: 36F9C79C-CEFB-494E-98E5-8F3B519CD110
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What should be defined before selecting a facilitation technique? Answer: Create respectful conditions, invite evidence, and protect participants from blame. {{S1}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S2}}
-
-    - Why separate idea generation from idea selection? Answer: Early judgment can suppress useful alternatives. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What should be defined before selecting a facilitation technique? Answer: Create respectful conditions, invite evidence, and protect participants from blame. {{S1}}\n- What is the maximum length of a Sprint under the Scrum Guide? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S2}}\n- Why separate idea generation from idea selection? Answer: Early judgment can suppress useful alternatives. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4846,15 +4313,7 @@ cards:
   - yes-no
 - uid: 3F623773-BFFD-4F4A-B0E9-0A32C97B7D1E
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should a facilitator manage strong personal opinions about the outcome? {{M1}}
-
-    - Who is the Daily Scrum primarily for? {{M2}}
-
-    - Why separate idea generation from idea selection? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How should a facilitator manage strong personal opinions about the outcome? {{M1}}\n- Who is the Daily Scrum primarily for? {{M2}}\n- Why separate idea generation from idea selection? {{M3}}"
   answer: >-
     - How should a facilitator manage strong personal opinions about the outcome? Answer: Disclose potential bias and protect balanced participation rather than steering the result.
 
@@ -4910,14 +4369,7 @@ cards:
   - matching
 - uid: DF1E1353-EE08-41FE-A1C8-9F27181E388D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How should a facilitator respond when disagreement becomes personal?
-
-
-    **Proposed answer:** Restate shared purpose, reinforce agreements, and refocus on observable interests and facts.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** How should a facilitator respond when disagreement becomes personal?\n\n**Suggested answer:** Restate shared purpose, reinforce agreements, and refocus on observable interests and facts.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Restate shared purpose, reinforce agreements, and refocus on observable interests and facts.
 
@@ -4940,11 +4392,7 @@ cards:
   - solution-evaluation
 - uid: 72611FC4-582A-4E36-A6DA-E90AFB2D5A1C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should a facilitator respond when disagreement becomes personal?
-
-
-    {{CHOICE}}
+  question: "A facilitator should respond when disagreement becomes personal as follows: \"{{CHOICE}}\"."
   answer: >-
     Restate shared purpose, reinforce agreements, and refocus on observable interests and facts.
 
@@ -4970,7 +4418,8 @@ cards:
   - drop-down
 - uid: 2FC6E3AC-7977-4C6B-AF16-AD6DF2851710
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a facilitator respond when disagreement becomes personal?
+  question: "Describe how a facilitator should respond when disagreement becomes personal."
+
   answer: >-
     Restate shared purpose, reinforce agreements, and refocus on observable interests and facts.
 
@@ -4983,11 +4432,7 @@ cards:
   - open-question
 - uid: 6CD3DBE8-DF46-4285-8F10-A8654B1188AB
   instructions: Choose the best answer.
-  question: >-
-    How should a facilitator respond when disagreement becomes personal?
-
-
-    {{CHOICE}}
+  question: "Which response best reflects how a facilitator should respond when disagreement becomes personal?\n\n{{CHOICE}}"
   answer: >-
     Restate shared purpose, reinforce agreements, and refocus on observable interests and facts.
 
@@ -5014,7 +4459,8 @@ cards:
   - single-choice
 - uid: 91BA62A3-0E5C-4BA6-87D5-94A0234198CA
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (response to a facilitator respond when disagreement becomes personal; What three topics are addressed in Sprint Planning; accountability for maximizing the value of the product), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -5051,15 +4497,7 @@ cards:
   - multiple-choice
 - uid: 3464D546-5712-40FA-9F0F-BAA2A6E86407
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the Product Backlog? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S1}}
-
-    - Why agree on how a decision will be made? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S2}}
-
-    - Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What is the Product Backlog? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S1}}\n- Why agree on how a decision will be made? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights. {{S2}}\n- Can multiple Increments be created during one Sprint? Answer: Yes; multiple usable Increments may be created and even delivered before Sprint Review. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5108,15 +4546,7 @@ cards:
   - yes-no
 - uid: F794C61D-026E-4244-8846-9379C0020BE6
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why agree on how a decision will be made? {{M1}}
-
-    - How should a facilitator manage strong personal opinions about the outcome? {{M2}}
-
-    - Can multiple Increments be created during one Sprint? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- Why agree on how a decision will be made? {{M1}}\n- How should a facilitator manage strong personal opinions about the outcome? {{M2}}\n- Can multiple Increments be created during one Sprint? {{M3}}"
   answer: >-
     - Why agree on how a decision will be made? Answer: Participants need clarity on authority and what counts as a decision.
 
@@ -5172,14 +4602,7 @@ cards:
   - matching
 - uid: EE444935-3CF0-4CF5-8AEA-30A1A8AFA88D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why agree on how a decision will be made?
-
-
-    **Proposed answer:** Why the Sprint is valuable, what can be done, and how the selected work will get done.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** Why agree on how a decision will be made?\n\n**Suggested answer:** Why the Sprint is valuable, what can be done, and how the selected work will get done.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Participants need clarity on authority and what counts as a decision.
 
@@ -5202,11 +4625,7 @@ cards:
   - solution-evaluation
 - uid: 360FD83E-3491-4ED9-B161-4170EBE00330
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why agree on how a decision will be made?
-
-
-    {{CHOICE}}
+  question: "The reason to agree on how a decision will be made is expressed as: \"{{CHOICE}}\"."
   answer: >-
     Participants need clarity on authority and what counts as a decision.
 
@@ -5232,7 +4651,8 @@ cards:
   - drop-down
 - uid: EC110D83-5C2F-4405-9467-607896068E14
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why agree on how a decision will be made?
+  question: "Explain why it is important to agree on how a decision will be made."
+
   answer: >-
     Participants need clarity on authority and what counts as a decision.
 
@@ -5245,11 +4665,7 @@ cards:
   - open-question
 - uid: 74685CE5-AB45-423A-B7DB-A1613649CF8F
   instructions: Choose the best answer.
-  question: >-
-    Does effective facilitation always require consensus?
-
-
-    {{CHOICE}}
+  question: "Is consensus required in every effective facilitation session?\n\n{{CHOICE}}"
   answer: >-
     No; choose a decision approach appropriate to the stakes, authority, and time.
 
@@ -5276,7 +4692,8 @@ cards:
   - single-choice
 - uid: 3F84C343-FC33-4DDA-9E7F-3F4648EA2A6D
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (Does effective facilitation always require consensus; effect of the Definition of Done affect an Increment; five values underpin Scrum), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -5313,15 +4730,7 @@ cards:
   - multiple-choice
 - uid: E3220329-7D2A-4F66-A810-2AFB5018487A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is the Product Backlog? Answer: Decisions, unresolved questions, actions, owners, and next inspection points. {{S1}}
-
-    - Does effective facilitation always require consensus? Answer: Decisions, unresolved questions, actions, owners, and next inspection points. {{S2}}
-
-    - Who is accountable for maximizing the value of the product? Answer: The Product Owner. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What is the Product Backlog? Answer: Decisions, unresolved questions, actions, owners, and next inspection points. {{S1}}\n- Does effective facilitation always require consensus? Answer: Decisions, unresolved questions, actions, owners, and next inspection points. {{S2}}\n- Who is accountable for maximizing the value of the product? Answer: The Product Owner. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5370,15 +4779,7 @@ cards:
   - yes-no
 - uid: A6CCB838-B78E-4130-AECF-D6AF94F879F3
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What purpose does a Product Goal serve? {{M1}}
-
-    - Does effective facilitation always require consensus? {{M2}}
-
-    - When is silent idea generation useful? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What purpose does a Product Goal serve? {{M1}}\n- Does effective facilitation always require consensus? {{M2}}\n- When is silent idea generation useful? {{M3}}"
   answer: >-
     - What purpose does a Product Goal serve? Answer: It describes a future state of the product and provides a long-term target for the Scrum Team.
 
@@ -5434,14 +4835,7 @@ cards:
   - matching
 - uid: 44481D92-3766-4A8B-AA09-44A79114B2A1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Does effective facilitation always require consensus?
-
-
-    **Proposed answer:** No; choose a decision approach appropriate to the stakes, authority, and time.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** Does effective facilitation always require consensus?\n\n**Suggested answer:** No; choose a decision approach appropriate to the stakes, authority, and time.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. No; choose a decision approach appropriate to the stakes, authority, and time.
 
@@ -5464,11 +4858,7 @@ cards:
   - solution-evaluation
 - uid: 66D73D83-5F14-4B8B-B55A-003C715BFE08
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    Why use a timebox in a facilitated discussion?
-
-
-    {{CHOICE}}
+  question: "The reason to use a timebox in a facilitated discussion is expressed as: \"{{CHOICE}}\"."
   answer: >-
     It supports focus and encourages timely inspection of progress.
 
@@ -5494,7 +4884,8 @@ cards:
   - drop-down
 - uid: 9F0DBC6B-8FD9-4A56-81F3-B0336B847FCE
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: Why use a timebox in a facilitated discussion?
+  question: "Explain why it is important to use a timebox in a facilitated discussion."
+
   answer: >-
     It supports focus and encourages timely inspection of progress.
 
@@ -5507,11 +4898,7 @@ cards:
   - open-question
 - uid: 3F7A4ED3-3D6B-4AA9-A390-0F718177FCB2
   instructions: Choose the best answer.
-  question: >-
-    Why use a timebox in a facilitated discussion?
-
-
-    {{CHOICE}}
+  question: "Which reason best explains why it is important to use a timebox in a facilitated discussion?\n\n{{CHOICE}}"
   answer: >-
     It supports focus and encourages timely inspection of progress.
 
@@ -5538,7 +4925,8 @@ cards:
   - single-choice
 - uid: EE331C13-0A4B-4DC0-A6D2-E02AC00F2C3B
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (use a timebox in a facilitated discussion; response to a facilitator manage strong personal opinions about the outcome; agree on how a decision will be made), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -5575,15 +4963,7 @@ cards:
   - multiple-choice
 - uid: 7DE54520-93CF-43EE-9F93-6B3EB97060A3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should a facilitator respond when disagreement becomes personal? Answer: Restate shared purpose, reinforce agreements, and refocus on observable interests and facts. {{S1}}
-
-    - Why use a timebox in a facilitated discussion? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S2}}
-
-    - Who is accountable for maximizing the value of the product? Answer: The Product Owner. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- How should a facilitator respond when disagreement becomes personal? Answer: Restate shared purpose, reinforce agreements, and refocus on observable interests and facts. {{S1}}\n- Why use a timebox in a facilitated discussion? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness. {{S2}}\n- Who is accountable for maximizing the value of the product? Answer: The Product Owner. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5632,15 +5012,7 @@ cards:
   - yes-no
 - uid: 78887220-7B81-4D7F-9275-7175E34A8813
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a useful purpose of a meeting check-in? {{M1}}
-
-    - What should a facilitator confirm before closing a workshop? {{M2}}
-
-    - Why establish working agreements before a difficult workshop? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What is a useful purpose of a meeting check-in? {{M1}}\n- What should a facilitator confirm before closing a workshop? {{M2}}\n- Why establish working agreements before a difficult workshop? {{M3}}"
   answer: >-
     - What is a useful purpose of a meeting check-in? Answer: Surface perspectives and help people become present and ready to participate.
 
@@ -5696,14 +5068,7 @@ cards:
   - matching
 - uid: 3C62F90E-C749-4337-9E87-4DA96BE1AA6D
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What is a useful purpose of a meeting check-in?
-
-
-    **Proposed answer:** Surface perspectives and help people become present and ready to participate.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What is a useful purpose of a meeting check-in?\n\n**Suggested answer:** Surface perspectives and help people become present and ready to participate.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Surface perspectives and help people become present and ready to participate.
 
@@ -5726,11 +5091,7 @@ cards:
   - solution-evaluation
 - uid: 52BB3938-FF4A-4F4E-962B-710D88D9DA73
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What is a useful purpose of a meeting check-in?
-
-
-    {{CHOICE}}
+  question: "A useful purpose of a meeting check-in is described as: \"{{CHOICE}}\"."
   answer: >-
     Surface perspectives and help people become present and ready to participate.
 
@@ -5756,7 +5117,8 @@ cards:
   - drop-down
 - uid: 61698B1B-F587-4C4A-A523-30C72FC16706
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is a useful purpose of a meeting check-in?
+  question: "Describe a useful purpose of a meeting check-in."
+
   answer: >-
     Surface perspectives and help people become present and ready to participate.
 
@@ -5769,11 +5131,7 @@ cards:
   - open-question
 - uid: A073CACD-DD1E-442A-A6F0-2B51A7D6692E
   instructions: Choose the best answer.
-  question: >-
-    What is a useful purpose of a meeting check-in?
-
-
-    {{CHOICE}}
+  question: "Which option best describes a useful purpose of a meeting check-in?\n\n{{CHOICE}}"
   answer: >-
     Surface perspectives and help people become present and ready to participate.
 
@@ -5800,7 +5158,8 @@ cards:
   - single-choice
 - uid: 34792812-1CE2-44B2-AB4C-35C4B14E305A
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (timing for can structured turn-taking help; the maximum length of a Sprint under the Scrum Guide; accountability for the Sprint Backlog and updates it during the Sprint), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -5837,15 +5196,7 @@ cards:
   - multiple-choice
 - uid: 8625A850-FEC5-45B2-A600-C511EEE617A1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers. {{S1}}
-
-    - When can structured turn-taking help? Answer: The Product Owner. {{S2}}
-
-    - What is an appropriate use of a parking lot? Answer: The Product Owner. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Who determines how selected Product Backlog items are turned into an Increment? Answer: The Developers. {{S1}}\n- When can structured turn-taking help? Answer: The Product Owner. {{S2}}\n- What is an appropriate use of a parking lot? Answer: The Product Owner. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5894,15 +5245,7 @@ cards:
   - yes-no
 - uid: BC4E1017-BBD7-492F-B4E6-6081E7393979
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can a facilitator support honest retrospective feedback? {{M1}}
-
-    - What are Scrum's three accountabilities? {{M2}}
-
-    - When can structured turn-taking help? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How can a facilitator support honest retrospective feedback? {{M1}}\n- What are Scrum's three accountabilities? {{M2}}\n- When can structured turn-taking help? {{M3}}"
   answer: >-
     - How can a facilitator support honest retrospective feedback? Answer: Create respectful conditions, invite evidence, and protect participants from blame.
 
@@ -5958,14 +5301,7 @@ cards:
   - matching
 - uid: 847E7C86-F1AD-40A8-9936-A8CF3A6CAB08
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** When can structured turn-taking help?
-
-
-    **Proposed answer:** Design participation so seniority does not automatically determine whose ideas are heard.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** When can structured turn-taking help?\n\n**Suggested answer:** Design participation so seniority does not automatically determine whose ideas are heard.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: When participation is uneven and all viewpoints need to be heard.
 
@@ -5988,11 +5324,7 @@ cards:
   - solution-evaluation
 - uid: FCE09E91-752C-4BDE-A022-6EBD21C9B034
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    When can structured turn-taking help?
-
-
-    {{CHOICE}}
+  question: "Structured turn-taking can help under these conditions: \"{{CHOICE}}\"."
   answer: >-
     When participation is uneven and all viewpoints need to be heard.
 
@@ -6018,7 +5350,8 @@ cards:
   - drop-down
 - uid: 96EA85F7-B4AC-414D-9DEB-AA8A71909898
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What is an appropriate use of a parking lot?
+  question: "Describe an appropriate use of a parking lot."
+
   answer: >-
     Capture important off-topic issues for later handling without losing the present focus.
 
@@ -6031,11 +5364,7 @@ cards:
   - open-question
 - uid: 2DF90495-371E-4F2A-8DE3-0E3C74621652
   instructions: Choose the best answer.
-  question: >-
-    What is an appropriate use of a parking lot?
-
-
-    {{CHOICE}}
+  question: "Which option best describes an appropriate use of a parking lot?\n\n{{CHOICE}}"
   answer: >-
     Capture important off-topic issues for later handling without losing the present focus.
 
@@ -6062,7 +5391,8 @@ cards:
   - single-choice
 - uid: 67EF1F7E-06D2-4D4F-89E7-4B9733CA7052
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (an appropriate use of a parking lot; inspected during the Sprint Review; a facilitator consider in a distributed workshop), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -6099,15 +5429,7 @@ cards:
   - multiple-choice
 - uid: EFBA14D8-39D6-450A-A434-CEADA30003BA
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S1}}
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? Answer: The Product Owner. {{S2}}
-
-    - What is an appropriate use of a parking lot? Answer: An emergent, ordered list of what is needed to improve the product. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What is Product Backlog refinement? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S1}}\n- Who has authority to cancel a Sprint when its goal becomes obsolete? Answer: The Product Owner. {{S2}}\n- What is an appropriate use of a parking lot? Answer: An emergent, ordered list of what is needed to improve the product. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6156,15 +5478,7 @@ cards:
   - yes-no
 - uid: 43C80654-C5F3-4AE4-9109-905A551EE872
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is a Scrum Master's core accountability? {{M1}}
-
-    - What is an appropriate use of a parking lot? {{M2}}
-
-    - What three topics are addressed in Sprint Planning? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What is a Scrum Master's core accountability? {{M1}}\n- What is an appropriate use of a parking lot? {{M2}}\n- What three topics are addressed in Sprint Planning? {{M3}}"
   answer: >-
     - What is a Scrum Master's core accountability? Answer: Establishing Scrum as defined in the Scrum Guide and improving Scrum Team effectiveness.
 
@@ -6220,14 +5534,7 @@ cards:
   - matching
 - uid: 3252AD4F-1B57-48ED-BB61-EA243E35F705
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should a facilitator consider in a distributed workshop?
-
-
-    **Proposed answer:** Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What should a facilitator consider in a distributed workshop?\n\n**Suggested answer:** Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices.
 
@@ -6250,11 +5557,7 @@ cards:
   - solution-evaluation
 - uid: 8FCBD517-F010-43A1-A5A4-3E55E561A332
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should a facilitator consider in a distributed workshop?
-
-
-    {{CHOICE}}
+  question: "A facilitator should consider in a distributed workshop: \"{{CHOICE}}\"."
   answer: >-
     Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices.
 
@@ -6280,7 +5583,8 @@ cards:
   - drop-down
 - uid: B605B65A-5D32-451C-A2F6-21273D9434C8
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should a facilitator consider in a distributed workshop?
+  question: "State what a facilitator should consider in a distributed workshop."
+
   answer: >-
     Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices.
 
@@ -6293,11 +5597,7 @@ cards:
   - open-question
 - uid: 268B806C-2D39-454E-B172-EBBCF05BF751
   instructions: Choose the best answer.
-  question: >-
-    What should a facilitator consider in a distributed workshop?
-
-
-    {{CHOICE}}
+  question: "Which option identifies what a facilitator consider in a distributed workshop?\n\n{{CHOICE}}"
   answer: >-
     Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices.
 
@@ -6324,7 +5624,8 @@ cards:
   - single-choice
 - uid: 128E61DE-DE7B-4555-B4B3-950FA69C0E5F
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (an appropriate use of a parking lot; purpose of the Sprint Retrospective; a facilitator consider in a distributed workshop), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -6361,15 +5662,7 @@ cards:
   - multiple-choice
 - uid: 4FB49192-0821-40BD-9D1C-66188BD095E9
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Why separate idea generation from idea selection? Answer: Early judgment can suppress useful alternatives. {{S1}}
-
-    - Who is the Daily Scrum primarily for? Answer: No; choose a decision approach appropriate to the stakes, authority, and time. {{S2}}
-
-    - How can a facilitator support honest retrospective feedback? Answer: Create respectful conditions, invite evidence, and protect participants from blame. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Why separate idea generation from idea selection? Answer: Early judgment can suppress useful alternatives. {{S1}}\n- Who is the Daily Scrum primarily for? Answer: No; choose a decision approach appropriate to the stakes, authority, and time. {{S2}}\n- How can a facilitator support honest retrospective feedback? Answer: Create respectful conditions, invite evidence, and protect participants from blame. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6418,15 +5711,7 @@ cards:
   - yes-no
 - uid: 62AAE6BB-62AE-418F-9D12-25C95729332C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How can a facilitator support honest retrospective feedback? {{M1}}
-
-    - What is a useful purpose of a meeting check-in? {{M2}}
-
-    - What is inspected during the Sprint Review? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How can a facilitator support honest retrospective feedback? {{M1}}\n- What is a useful purpose of a meeting check-in? {{M2}}\n- What is inspected during the Sprint Review? {{M3}}"
   answer: >-
     - How can a facilitator support honest retrospective feedback? Answer: Create respectful conditions, invite evidence, and protect participants from blame.
 
@@ -6482,14 +5767,7 @@ cards:
   - matching
 - uid: AD830A1F-02E0-4E13-A00E-976383CCC598
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How can a facilitator support honest retrospective feedback?
-
-
-    **Proposed answer:** Create respectful conditions, invite evidence, and protect participants from blame.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** How can a facilitator support honest retrospective feedback?\n\n**Suggested answer:** Create respectful conditions, invite evidence, and protect participants from blame.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Create respectful conditions, invite evidence, and protect participants from blame.
 
@@ -6512,11 +5790,7 @@ cards:
   - solution-evaluation
 - uid: 1E1D945F-17CA-4916-A9E1-D8FA2CAEC9F2
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How can a facilitator support honest retrospective feedback?
-
-
-    {{CHOICE}}
+  question: "A facilitator can support honest retrospective feedback as follows: \"{{CHOICE}}\"."
   answer: >-
     Create respectful conditions, invite evidence, and protect participants from blame.
 
@@ -6542,7 +5816,8 @@ cards:
   - drop-down
 - uid: CA4DA141-AD2A-4FA4-934E-287E0EA1D582
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How can a facilitator support honest retrospective feedback?
+  question: "Explain how a facilitator can support honest retrospective feedback."
+
   answer: >-
     Create respectful conditions, invite evidence, and protect participants from blame.
 
@@ -6555,11 +5830,7 @@ cards:
   - open-question
 - uid: DA28AA07-1175-4CB2-921D-244E5ABB473B
   instructions: Choose the best answer.
-  question: >-
-    Why visualize ideas and emerging decisions during facilitation?
-
-
-    {{CHOICE}}
+  question: "Which reason best explains why it is important to visualize ideas and emerging decisions during facilitation?\n\n{{CHOICE}}"
   answer: >-
     It creates shared understanding and makes disagreements visible.
 
@@ -6586,7 +5857,8 @@ cards:
   - single-choice
 - uid: E60A71F8-9147-4CD0-B940-73F0FF0835D6
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (visualize ideas and emerging decisions during facilitation; response to a facilitator respond when disagreement becomes personal; use a timebox in a facilitated discussion), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -6623,15 +5895,7 @@ cards:
   - multiple-choice
 - uid: E9415728-2329-4394-9B8A-503F48697CE6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - Who has authority to cancel a Sprint when its goal becomes obsolete? Answer: Early judgment can suppress useful alternatives. {{S1}}
-
-    - Why visualize ideas and emerging decisions during facilitation? Answer: It creates shared understanding and makes disagreements visible. {{S2}}
-
-    - How can a facilitator support honest retrospective feedback? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- Who has authority to cancel a Sprint when its goal becomes obsolete? Answer: Early judgment can suppress useful alternatives. {{S1}}\n- Why visualize ideas and emerging decisions during facilitation? Answer: It creates shared understanding and makes disagreements visible. {{S2}}\n- How can a facilitator support honest retrospective feedback? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6680,15 +5944,7 @@ cards:
   - yes-no
 - uid: 36FCF7C8-F9C7-4EF9-B9CA-8FC1BFE5571C
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - Why use a timebox in a facilitated discussion? {{M1}}
-
-    - Why visualize ideas and emerging decisions during facilitation? {{M2}}
-
-    - Who is accountable for maximizing the value of the product? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- Why use a timebox in a facilitated discussion? {{M1}}\n- Why visualize ideas and emerging decisions during facilitation? {{M2}}\n- Who is accountable for maximizing the value of the product? {{M3}}"
   answer: >-
     - Why use a timebox in a facilitated discussion? Answer: It supports focus and encourages timely inspection of progress.
 
@@ -6744,14 +6000,7 @@ cards:
   - matching
 - uid: 1B09DD39-2D3F-46F9-8461-D9F160D8C858
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** Why visualize ideas and emerging decisions during facilitation?
-
-
-    **Proposed answer:** It creates shared understanding and makes disagreements visible.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** Why visualize ideas and emerging decisions during facilitation?\n\n**Suggested answer:** It creates shared understanding and makes disagreements visible.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. It creates shared understanding and makes disagreements visible.
 
@@ -6774,11 +6023,7 @@ cards:
   - solution-evaluation
 - uid: 54172667-A991-47E3-A4F3-3C66248B458C
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How should a facilitator address the presence of a powerful executive?
-
-
-    {{CHOICE}}
+  question: "A facilitator should address the presence of a powerful executive as follows: \"{{CHOICE}}\"."
   answer: >-
     Design participation so seniority does not automatically determine whose ideas are heard.
 
@@ -6804,7 +6049,8 @@ cards:
   - drop-down
 - uid: B0751BEA-A59E-461C-B3BB-DA67A56B83E0
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: How should a facilitator address the presence of a powerful executive?
+  question: "Describe how a facilitator should address the presence of a powerful executive."
+
   answer: >-
     Design participation so seniority does not automatically determine whose ideas are heard.
 
@@ -6817,11 +6063,7 @@ cards:
   - open-question
 - uid: A2132C9F-9589-4114-95D6-F97605BE5504
   instructions: Choose the best answer.
-  question: >-
-    How should a facilitator address the presence of a powerful executive?
-
-
-    {{CHOICE}}
+  question: "Which response best reflects how a facilitator should address the presence of a powerful executive?\n\n{{CHOICE}}"
   answer: >-
     Design participation so seniority does not automatically determine whose ideas are heard.
 
@@ -6848,7 +6090,8 @@ cards:
   - single-choice
 - uid: E5B39264-FD09-4FE6-92D3-6DD7DAD751E1
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (response to a facilitator address the presence of a powerful executive; effect of facilitation differ from coaching; accountability for the Sprint Backlog and updates it during the Sprint), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -6885,15 +6128,7 @@ cards:
   - multiple-choice
 - uid: EB6AE626-B514-4C5F-98E3-F8082942CE6C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers. {{S1}}
-
-    - How should a facilitator address the presence of a powerful executive? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S2}}
-
-    - Which five values underpin Scrum? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- What are Scrum's three accountabilities? Answer: Product Owner, Scrum Master, and Developers. {{S1}}\n- How should a facilitator address the presence of a powerful executive? Answer: It communicates the single objective for the Sprint and gives flexibility in the exact work performed. {{S2}}\n- Which five values underpin Scrum? Answer: Commitment, Focus, Openness, Respect, and Courage. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -6942,15 +6177,7 @@ cards:
   - yes-no
 - uid: CB78E66E-3F0E-4469-A130-05AF33C11F3A
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How should a facilitator manage strong personal opinions about the outcome? {{M1}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? {{M2}}
-
-    - What should a facilitator confirm before closing a workshop? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How should a facilitator manage strong personal opinions about the outcome? {{M1}}\n- What is the maximum length of a Sprint under the Scrum Guide? {{M2}}\n- What should a facilitator confirm before closing a workshop? {{M3}}"
   answer: >-
     - How should a facilitator manage strong personal opinions about the outcome? Answer: Disclose potential bias and protect balanced participation rather than steering the result.
 
@@ -7006,14 +6233,7 @@ cards:
   - matching
 - uid: 6FC26F37-9869-4E3C-9E70-3F5D7E81402A
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** What should a facilitator confirm before closing a workshop?
-
-
-    **Proposed answer:** Decisions, unresolved questions, actions, owners, and next inspection points.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** What should a facilitator confirm before closing a workshop?\n\n**Suggested answer:** Decisions, unresolved questions, actions, owners, and next inspection points.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Decisions, unresolved questions, actions, owners, and next inspection points.
 
@@ -7036,11 +6256,7 @@ cards:
   - solution-evaluation
 - uid: 10F24C27-D52F-4F9A-9CC2-42867603E1E0
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    What should a facilitator confirm before closing a workshop?
-
-
-    {{CHOICE}}
+  question: "A facilitator should confirm before closing a workshop: \"{{CHOICE}}\"."
   answer: >-
     Decisions, unresolved questions, actions, owners, and next inspection points.
 
@@ -7066,7 +6282,8 @@ cards:
   - drop-down
 - uid: 8FC2C3C0-38AA-49ED-B729-04C31F227962
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What should a facilitator confirm before closing a workshop?
+  question: "State what a facilitator should confirm before closing a workshop."
+
   answer: >-
     Decisions, unresolved questions, actions, owners, and next inspection points.
 
@@ -7079,11 +6296,7 @@ cards:
   - open-question
 - uid: D4CC9234-5E5F-43A9-A83B-C1A4478F8637
   instructions: Choose the best answer.
-  question: >-
-    What should a facilitator confirm before closing a workshop?
-
-
-    {{CHOICE}}
+  question: "Which option identifies what a facilitator confirm before closing a workshop?\n\n{{CHOICE}}"
   answer: >-
     Decisions, unresolved questions, actions, owners, and next inspection points.
 
@@ -7110,7 +6323,8 @@ cards:
   - single-choice
 - uid: 4661E5BE-BABF-4394-83C3-E987EAB3C8D7
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (effect of the Definition of Done affect an Increment; Daily Scrum audience; effect of facilitation differ from coaching), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -7147,15 +6361,7 @@ cards:
   - multiple-choice
 - uid: 32BE3D91-9818-437D-BD9D-C68333F6FAF8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How does facilitation differ from coaching? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S1}}
-
-    - Why agree on how a decision will be made? Answer: Participants need clarity on authority and what counts as a decision. {{S2}}
-
-    - What is the maximum length of a Sprint under the Scrum Guide? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- How does facilitation differ from coaching? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S1}}\n- Why agree on how a decision will be made? Answer: Participants need clarity on authority and what counts as a decision. {{S2}}\n- What is the maximum length of a Sprint under the Scrum Guide? Answer: The ongoing act of breaking down and further defining Product Backlog items. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7204,15 +6410,7 @@ cards:
   - yes-no
 - uid: 251A2D93-01AC-4CB2-996C-1415E6045C34
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - How does facilitation differ from coaching? {{M1}}
-
-    - When can structured turn-taking help? {{M2}}
-
-    - What should a facilitator consider in a distributed workshop? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- How does facilitation differ from coaching? {{M1}}\n- When can structured turn-taking help? {{M2}}\n- What should a facilitator consider in a distributed workshop? {{M3}}"
   answer: >-
     - How does facilitation differ from coaching? Answer: Facilitation helps a group work through a process; coaching helps people develop their own insights.
 
@@ -7268,14 +6466,7 @@ cards:
   - matching
 - uid: 5D46F1CC-EA65-47EE-917D-59EA1D60ABC6
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: >-
-    **Question:** How does facilitation differ from coaching?
-
-
-    **Proposed answer:** Facilitation helps a group work through a process; coaching helps people develop their own insights.
-
-
-    Is the proposed answer correct? {{SOLUTION}}
+  question: "Evaluate this question-and-answer pair using Scrum or facilitation guidance.\n\n**Prompt:** How does facilitation differ from coaching?\n\n**Suggested answer:** Facilitation helps a group work through a process; coaching helps people develop their own insights.\n\nIs the suggested answer accurate? {{SOLUTION}}"
   answer: >-
     Yes. Facilitation helps a group work through a process; coaching helps people develop their own insights.
 
@@ -7298,11 +6489,7 @@ cards:
   - solution-evaluation
 - uid: B717EEB1-9528-4B8C-A8A7-665ADE979337
   instructions: Select the correct answer from the drop-down list.
-  question: >-
-    How does facilitation differ from coaching?
-
-
-    {{CHOICE}}
+  question: "The distinction between facilitation and coaching is expressed as: \"{{CHOICE}}\"."
   answer: >-
     Facilitation helps a group work through a process; coaching helps people develop their own insights.
 
@@ -7328,7 +6515,8 @@ cards:
   - drop-down
 - uid: FEEE4526-DE43-4155-9348-B83BA3611550
   instructions: Answer from memory, then reveal the answer to check yourself.
-  question: What if a facilitation exercise is failing to move the group toward its goal?
+  question: "Describe how a facilitator should respond when an exercise is not advancing the group's goal."
+
   answer: >-
     Pause, inspect the situation with participants, and adapt the approach.
 
@@ -7341,11 +6529,7 @@ cards:
   - open-question
 - uid: 220A24AD-7736-4904-A779-34E1C7185DFE
   instructions: Choose the best answer.
-  question: >-
-    What if a facilitation exercise is failing to move the group toward its goal?
-
-
-    {{CHOICE}}
+  question: "If an exercise is not advancing the group's goal, what should the facilitator do?\n\n{{CHOICE}}"
   answer: >-
     Pause, inspect the situation with participants, and adapt the approach.
 
@@ -7372,7 +6556,8 @@ cards:
   - single-choice
 - uid: 939BABEE-B17E-4AE8-92ED-CFC5D9DBA439
   instructions: Choose 2 answers.
-  question: Which questions are paired with their correct answer?
+  question: "For these Scrum and facilitation topics (the maximum length of a Sprint under the Scrum Guide; rationale for an empirical approach appropriate for complex product work; What if a facilitation exercise is failing to move the group toward its goal), assess each proposed question-answer pairing and select every accurate match."
+
   answer: >-
     Correct statements:
 
@@ -7409,15 +6594,7 @@ cards:
   - multiple-choice
 - uid: 2810CBF1-57D5-453C-A800-3E203BAD166C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: >-
-    Each statement pairs a question with an answer. Is the answer correct?
-
-
-    - How should a facilitator manage strong personal opinions about the outcome? Answer: Disclose potential bias and protect balanced participation rather than steering the result. {{S1}}
-
-    - What should a facilitator consider in a distributed workshop? Answer: Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices. {{S2}}
-
-    - What if a facilitation exercise is failing to move the group toward its goal? Answer: The Developers. {{S3}}
+  question: "For each listed question-answer pair, judge whether its proposed response is accurate.\n\n- How should a facilitator manage strong personal opinions about the outcome? Answer: Disclose potential bias and protect balanced participation rather than steering the result. {{S1}}\n- What should a facilitator consider in a distributed workshop? Answer: Accessibility, turn-taking, tool readiness, latency, and opportunities for quieter voices. {{S2}}\n- What if a facilitation exercise is failing to move the group toward its goal? Answer: The Developers. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -7466,15 +6643,7 @@ cards:
   - yes-no
 - uid: 67AEE1C8-FC38-4A7B-B8F8-6EFDCDB4E015
   instructions: Select the matching answer for each question. Each answer can be used once or not at all.
-  question: >-
-    Match each question to its correct answer.
-
-
-    - What is an appropriate use of a parking lot? {{M1}}
-
-    - What if a facilitation exercise is failing to move the group toward its goal? {{M2}}
-
-    - Who determines how selected Product Backlog items are turned into an Increment? {{M3}}
+  question: "Assign each Scrum or facilitation prompt below to its matching response.\n\n- What is an appropriate use of a parking lot? {{M1}}\n- What if a facilitation exercise is failing to move the group toward its goal? {{M2}}\n- Who determines how selected Product Backlog items are turned into an Increment? {{M3}}"
   answer: >-
     - What is an appropriate use of a parking lot? Answer: Capture important off-topic issues for later handling without losing the present focus.
 
