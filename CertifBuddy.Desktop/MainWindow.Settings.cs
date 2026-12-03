@@ -13,6 +13,21 @@ public partial class MainWindow
     private readonly ObservableCollection<DailyReviewSlotInput> _dailyReviewSlotInputs = [];
     private string _reviewScheduleSummary = string.Empty;
 
+    private async void CheckForUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        CheckForUpdatesButton.IsEnabled = false;
+        UpdateCheckingText.Visibility = Visibility.Visible;
+        try
+        {
+            await _checkForUpdates();
+        }
+        finally
+        {
+            UpdateCheckingText.Visibility = Visibility.Collapsed;
+            CheckForUpdatesButton.IsEnabled = true;
+        }
+    }
+
     private void ReviewSettings_LostFocus(object sender, RoutedEventArgs e) =>
         SaveReviewSettings();
 

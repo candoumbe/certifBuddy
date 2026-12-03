@@ -14,7 +14,7 @@ internal static class Program
         Usage :
           compile   <kit.json> <recette.recipe> [--check]
           draft     <kit.json> <dossier-sortie>
-          normalize <sheet.json> <dossier-sortie> --preset <id> --recipe <chemin-relatif> [--complete]
+          normalize <sheet.json> <dossier-sortie> --preset <id> --recipe <chemin-relatif> [--kit <kit.json>] [--complete]
           verify    <dossier-preset> [--complete]
           compare   <dossier-attendu> <dossier-obtenu>
           planche   <dossier-preset> <planche.png> [--scale 4]
@@ -82,7 +82,20 @@ internal static class Program
         var sheet = AtelierSheet.Load(sheetPath);
         var image = RgbaImage.Load(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sheetPath))!, sheet.Meta.Image));
         var complete = args.Contains("--complete");
-        var preset = AssetNormalizer.Normalize(sheet, image, Option(args, "--preset") ?? throw new ArgumentException("--preset requis."), Option(args, "--recipe") ?? throw new ArgumentException("--recipe requis."), complete);
+        var presetId = Option(args, "--preset") ?? throw new ArgumentException("--preset requis.");
+        var kitPath = Option(args, "--kit");
+        if (args.Contains("--kit") && (kitPath is null || kitPath.StartsWith("--", StringComparison.Ordinal)))
+        {
+            throw new ArgumentException("--kit exige un chemin.");
+        }
+
+        var kit = kitPath is null ? null : PoseKit.Load(kitPath);
+        if (kit is not null && kit.PresetId != presetId)
+        {
+            throw new InvalidDataException($"Le kit « {kit.PresetId} » ne correspond pas au preset « {presetId} ».");
+        }
+
+        var preset = AssetNormalizer.Normalize(sheet, image, presetId, Option(args, "--recipe") ?? throw new ArgumentException("--recipe requis."), complete, kit?.MirrorMoveWhenGoingLeft ?? false);
         AssetNormalizer.Write(preset, args[2]);
         Console.WriteLine($"{preset.Frames.Count} frame(s) écrite(s) dans {args[2]}");
         return Report(AssetComparer.Verify(args[2], complete), "Export normalisé vérifié.");

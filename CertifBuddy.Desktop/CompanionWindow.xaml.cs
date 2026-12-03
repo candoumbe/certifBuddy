@@ -396,6 +396,7 @@ public partial class CompanionWindow : Window
         _lastMotionTick = now;
         var currentPosition = Bounds.TopLeft;
         var nextPosition = _wanderer.Advance(currentPosition, WorkArea, CompanionSize, elapsed);
+        Character.UpdateMovementDirection(currentPosition.X, nextPosition.X);
         _animationStateMachine.SetMoving(nextPosition != currentPosition);
         MoveTo(nextPosition);
     }

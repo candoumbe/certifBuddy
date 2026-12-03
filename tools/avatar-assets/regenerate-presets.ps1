@@ -85,7 +85,7 @@ try
         {
             $committed
         }
-        Invoke-Tool normalize (Join-Path $sheet 'sheet.json') $target --preset $id --recipe $recipe --complete
+        Invoke-Tool normalize (Join-Path $sheet 'sheet.json') $target --preset $id --recipe $recipe --kit $kit --complete
 
         if ($Verify)
         {

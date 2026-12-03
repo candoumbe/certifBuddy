@@ -22,7 +22,8 @@ internal sealed class PoseKit
         IReadOnlyList<(char Key, string Color)> palette,
         IReadOnlyDictionary<string, string[]> parts,
         IReadOnlyDictionary<string, JsonArray> groups,
-        IReadOnlyDictionary<string, JsonArray> animations)
+        IReadOnlyDictionary<string, JsonArray> animations,
+        bool mirrorMoveWhenGoingLeft)
     {
         PresetId = presetId;
         DocumentId = documentId;
@@ -30,11 +31,14 @@ internal sealed class PoseKit
         Parts = parts;
         Groups = groups;
         Animations = animations;
+        MirrorMoveWhenGoingLeft = mirrorMoveWhenGoingLeft;
     }
 
     public string PresetId { get; }
 
     public string DocumentId { get; }
+
+    public bool MirrorMoveWhenGoingLeft { get; }
 
     public IReadOnlyList<(char Key, string Color)> Palette { get; }
 
@@ -52,6 +56,15 @@ internal sealed class PoseKit
         if (!AvatarStoryboard.PresetIds.Contains(presetId))
         {
             throw new InvalidDataException($"Preset non approuvé : {presetId}.");
+        }
+
+        var mirrorMoveWhenGoingLeft = false;
+        if (root.TryGetPropertyValue("mirrorMoveWhenGoingLeft", out var mirrorValue))
+        {
+            if (mirrorValue is not JsonValue jsonValue || !jsonValue.TryGetValue<bool>(out mirrorMoveWhenGoingLeft))
+            {
+                throw new InvalidDataException("mirrorMoveWhenGoingLeft doit être un booléen.");
+            }
         }
 
         var documentId = root["documentId"]?.GetValue<string>() ?? throw new InvalidDataException("documentId requis.");
@@ -107,7 +120,7 @@ internal sealed class PoseKit
             }
         }
 
-        return new PoseKit(presetId, documentId, palette, parts, groups, animations);
+        return new PoseKit(presetId, documentId, palette, parts, groups, animations, mirrorMoveWhenGoingLeft);
     }
 
     /// <summary>Compose toutes les frames dans l'ordre du storyboard, en grilles de caractères 32 × 32.</summary>

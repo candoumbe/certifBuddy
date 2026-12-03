@@ -74,7 +74,7 @@ Commandes unitaires de l’outil Windows (`dotnet run --project tools/avatar-ass
 |---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `compile <kit.json> <recette.recipe> [--check]`                                 | Compile un kit de poses en recette Atelier (une grille par frame, un tag par animation) ; `--check` vérifie que la recette versionnée est à jour                       |
 | `draft <kit.json> <dossier>`                                                    | Écrit un brouillon du preset directement depuis le kit, sans Atelier, pour itérer sur le dessin                                                                        |
-| `normalize <sheet.json> <dossier> --preset <id> --recipe <chemin> [--complete]` | Découpe la spritesheet en frames PNG RGBA et écrit `manifest.json` ; les boucles et durées viennent du storyboard, `--complete` exige les huit animations dans l’ordre |
+| `normalize <sheet.json> <dossier> --preset <id> --recipe <chemin> [--kit <kit.json>] [--complete]` | Découpe la spritesheet en frames PNG RGBA et écrit `manifest.json` ; le kit facultatif fournit les options du preset et `--complete` exige les huit animations dans l’ordre |
 | `verify <dossier> [--complete]`                                                 | Contrôle dimensions, durées positives et empreintes des pixels décodés ; `--complete` contrôle aussi preset approuvé, animations, boucles et durées du storyboard      |
 | `compare <attendu> <obtenu>`                                                    | Compare manifestes et pixels décodés de deux exports                                                                                                                   |
 | `planche <dossier> <planche.png> [--scale 4]`                                   | Rend toutes les séquences, lues par WPF depuis les PNG, à la taille cible sur damier                                                                                   |
@@ -91,6 +91,8 @@ porteur le 2026-10-21. Les presets finaux ont été produits en BETA-US-021/022/
 - dimensions de production : 32 × 32 pixels logiques ; identifiants ASCII stables en kebab-case ;
 - manifeste : `contractVersion`, `presetId`, `logicalWidth`, `logicalHeight`, `source` (`tool`, `toolVersion`, `recipe`)
   et `animations[]` (`id`, `loop`, `frames[]` ordonnées avec `path`, `durationMs` > 0, `rgbaSha256`) ;
+- `mirrorMoveWhenGoingLeft` est facultatif et vaut `false` par défaut. À `true`, les frames `move` orientées vers la droite
+  sont retournées au rendu lors d'un déplacement vers la gauche. Les anciens lecteurs stricts rejettent cette propriété ;
 - le [JSON Schema v1.0.0](../../specifications/schemas/avatar-asset-manifest.schema.json) fixe la structure et les
   types ; le vérificateur contrôle aussi versions, identifiants, chemins, durées, empreintes et dimensions réelles des
   PNG ;
@@ -105,13 +107,15 @@ porteur le 2026-10-21. Les presets finaux ont été produits en BETA-US-021/022/
 kit de poses (presets/<preset>.kit.json : palette, parties, composition des 33 frames)
   └─ Windows : CertifBuddy.AvatarAssets compile → atelier/<preset>.recipe (JSONL, LF, versionnée)
       └─ WSL hors réseau : export-sheet.sh (Atelier 0.2.0 replay + doc_export)
-          └─ Windows : normalize --complete → assets/avatars/<preset>/ ; planche → specifications/avatars/<preset>-planche.png
+          └─ Windows : normalize --kit <kit.json> --complete → assets/avatars/<preset>/ ; planche → specifications/avatars/<preset>-planche.png
 ```
 
 - Un kit décrit la palette (`#rrggbb` ou `#rrggbbaa`), des parties en grilles de caractères et, pour chacune des huit
   animations, la liste de couches de chaque frame : `[partie|@groupe, x, y, options…]` avec `flip` (miroir), `d50`/`d25`
   (tramage des fondus d’apparition/disparition) et `o:<couleur>` (contour). Le compilateur refuse un preset non
   approuvé, une animation manquante, un nombre de frames différent du storyboard ou une frame entièrement opaque/vide.
+- Le kit peut définir `mirrorMoveWhenGoingLeft` ; `draft` et `normalize --kit` transmettent cette option au manifeste.
+  Sans `--kit`, `normalize` utilise `false`, comme pour les anciens exports.
 - La recette n’utilise que `doc_new`, `doc_palette`, `doc_layer`, `doc_frame`, `doc_paint_grid` (une grille 32 × 32 par
   frame) et `doc_add_tag` (`forward`) : aucun effet dépendant de l’implémentation d’Atelier. Les durées viennent du
   storyboard ; les boucles sont fixées par `normalize` depuis le storyboard, Atelier ne les exportant pas.

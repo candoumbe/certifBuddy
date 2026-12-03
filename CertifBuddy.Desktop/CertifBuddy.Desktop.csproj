@@ -14,11 +14,18 @@
         <!-- WinForms is only used for the notification area icon (NotifyIcon), which WPF does not provide. -->
         <UseWindowsForms>true</UseWindowsForms>
         <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+        <Version>$(CertifBuddyVersion)</Version>
+        <AssemblyVersion>$(CertifBuddyVersion)</AssemblyVersion>
+        <FileVersion>$(CertifBuddyVersion)</FileVersion>
+        <InformationalVersion>$(CertifBuddyVersion)</InformationalVersion>
     </PropertyGroup>
 
     <ItemGroup>
         <Using Remove="System.Windows.Forms" />
         <Using Remove="System.Drawing" />
+        <AssemblyMetadata Include="CertifBuddy.AuthenticodeSignerThumbprint"
+                          Value="$(AuthenticodeSignerThumbprint)"
+                          Condition="'$(AuthenticodeSignerThumbprint)' != ''" />
     </ItemGroup>
 
     <ItemGroup>

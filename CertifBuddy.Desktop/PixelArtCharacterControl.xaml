@@ -11,5 +11,10 @@
            Stretch="Fill"
            SnapsToDevicePixels="True"
            UseLayoutRounding="True"
-           RenderOptions.BitmapScalingMode="NearestNeighbor" />
+           RenderOptions.BitmapScalingMode="NearestNeighbor"
+           RenderTransformOrigin="0.5,0.5">
+        <Image.RenderTransform>
+            <ScaleTransform x:Name="CharacterDirection" ScaleX="1" />
+        </Image.RenderTransform>
+    </Image>
 </UserControl>

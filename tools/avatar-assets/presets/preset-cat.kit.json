@@ -1,87 +1,199 @@
 {
-  // Preset 5 — Chat (ajouté à la demande du porteur le 2026-10-28).
-  // Chaton gris tigré : grands yeux brillants, joues roses, bouche « ω » et moustaches ;
-  // pixels dessinés pour Certif Buddy, aucune image tierce. Compilé par « CertifBuddy.AvatarAssets compile ».
+  // Preset 5 : Chat (ajouté le 2026-10-28, redessiné à la demande du porteur le 2026-12-02).
+  // Chat gris charbon assis de trois-quarts, tête de face : yeux noirs sur blanc, masque et plastron blancs, pieds blancs.
+  // Profondeur : patte éloignée en gris moyen avec un bord clair à gauche, ombre gris foncé sur le côté droit des pattes.
+  // Couleurs 60-30-10 : pelage charbon dominant ; blanc et gris foncé (rayures, pointe des oreilles) secondaires ; nez rose en accent.
+  // Marche (move) : debout sur 4 pattes en séquence latérale, queue dressée, tête de trois-quarts vers la droite.
+  // Bulles, nuage et « Z » sont à droite de la tête ; les pieds touchent la ligne de sol y = 29.
+  // Pixels dessinés pour Certif Buddy, aucune image tierce. Compilé par « CertifBuddy.AvatarAssets compile ».
   // Couches : [partie|@groupe, x, y, options…] ; options : flip, d50, d25, o:<couleur de contour>.
   "presetId": "preset-cat",
+  "mirrorMoveWhenGoingLeft": true,
   "documentId": "5f1e0a19-0b19-4c6e-9a7e-025000000001",
   "palette": {
-    "K": "#2a2433",
-    "G": "#a3a8c0",
-    "g": "#7d829e",
-    "M": "#f8f3fa",
-    "N": "#ef8fb0",
-    "B": "#f6b8cb",
-    "E": "#5cbf6a",
+    "K": "#1d1e24",
+    "G": "#6b6d78",
+    "g": "#575965",
+    "T": "#3f414b",
+    "M": "#f5f2ec",
+    "N": "#f2a0b0",
+    "W": "#ffffff",
     "Y": "#ffd36e",
     "y": "#e0a93c",
-    "W": "#ffffff",
-    "S": "#2a243355"
+    "d": "#33354a",
+    "m": "#a8a6b2",
+    "S": "#1d1e2455"
   },
   "parts": {
-    "head": [
-      ".K................K.",
-      ".KK..............KK.",
-      ".KNK............KNK.",
-      ".KNNK..........KNNK.",
-      ".KGNGKKKKKKKKKKGNGK.",
-      "KGGGGGGGgGGgGGGGGGGK",
-      "KGGGGGGGGGGGGGGGGGGK",
-      "KGGGGGGGGGGGGGGGGGGK",
-      "KGGGGGGGGGGGGGGGGGGK",
-      "KGGGGGGGGGGGGGGGGGGK",
-      "KgGBBGMMMNNMMMGBBGgK",
-      "KGGMMMMMKMMKMMMMMGGK",
-      ".KGMMMMMMKKMMMMMMGK.",
-      "..KKMMMMMMMMMMMMKK..",
-      "....KKKKKKKKKKKK...."
-    ],
-    "whiskers": [
-      "KKK....................KKK",
-      "..........................",
-      ".KK....................KK."
+    "shadow": [
+      "SSSSSSSSSSSSSSSSSSSSSS",
+      ".SSSSSSSSSSSSSSSSSSSS."
     ],
     "body": [
-      ".KGGGGGGGGGGK.",
-      "KGGGMMMMMMGGGK",
-      "KGGMMMMMMMMGGK",
-      "KgGMMMMMMMMGgK",
-      "KgGMMMMMMMMGgK",
-      "KgGGMMMMMMGGgK",
-      ".KgGGGGGGGGgK.",
-      "..KKKKKKKKKK.."
+      "......KKKKKKKKKKKKKKK",
+      "....KKGGTKGGMMMMMMMMK",
+      "...KGTGGTKGGMMMMMMMMK",
+      "..KGGTGGKGGGGGGTMGggK",
+      "..KGGGGGGKGGGGGTMGggK",
+      ".KGKGGGGGKGGGGGTMGggK",
+      ".KGKGGGGGKGKGGGTMGggK",
+      ".KGGKGGKKKKKGGGTMGggK",
+      "KGGGGKKGGGGKMMMKMKMMK",
+      "KKKGGGGGKKKKMMMKKKMMK",
+      "..KKKKKKKK.KKKKK.KKKK"
     ],
-    "foot": [
-      "KMMK",
-      ".KK."
+    "head": [
+      "..K............K..",
+      "..KK..........KK..",
+      "..KTK........KTK..",
+      "..KTGK......KGTK..",
+      "..KGGGKKKKKKGGGK..",
+      ".KGGGGGGTTGGGGGGK.",
+      ".KGGKKKGGGGKKKGGK.",
+      ".KGKWWWKGGKWWWKGK.",
+      ".KGKWKKKGGKKKWKGK.",
+      ".KGKWKKKGGKKKWKGK.",
+      "KMGGKKKGGGGKKKGGMK",
+      ".KMMMMMMNNMMMMMMK.",
+      "KMMMMMMKMMKMMMMMMK",
+      "KKMMMMMMKKMMMMMMKK",
+      ".KKKMMMMMMMMMMKKK."
     ],
-    "tail": [
-      "...KK.",
-      "..KgGK",
-      "..KGK.",
-      ".KGK..",
-      ".KgK..",
-      "KGK...",
-      "KgK...",
-      "KGK..."
+    "eyesClosed": [
+      "GGGGG..GGGGG",
+      "GGGGG..GGGGG",
+      "KGGGK..KGGGK",
+      "GKKKG..GKKKG",
+      "GGGGG..GGGGG"
     ],
-    "tailB": [
-      ".KK...",
-      "KGgK..",
-      ".KGK..",
-      ".KGK..",
-      ".KgK..",
-      "KGK...",
-      "KgK...",
-      "KGK..."
+    "eyesHappy": [
+      "GGGGG..GGGGG",
+      "GKKKG..GKKKG",
+      "KGGGK..KGGGK",
+      "GGGGG..GGGGG",
+      "GGGGG..GGGGG"
     ],
-    "armUp": [
-      ".K.",
-      "KMK",
-      "KGK",
-      "KGK",
-      "KgK",
-      ".K."
+    "eyesUp": [
+      ".KKK....KKK.",
+      "KWKKK..KWKKK",
+      "KWKKK..KWKKK",
+      "KWWWK..KWWWK",
+      ".KKK....KKK."
+    ],
+    "walk0": [
+      "..............K..........K..",
+      "..............KK........KK..",
+      "..............KTK......KTK..",
+      "...K..........KTGK....KGTK..",
+      "..KGK.........KGGGKKKKGGGK..",
+      ".KGGK........KGGGGGGGTGGGGK.",
+      ".KGGK........KGGGGKKKGGGGKK.",
+      "KGGK.........KGGGKWWWKGGKWK.",
+      "KTTK.........KGGGKWKKKGGKKK.",
+      "KGGK.........KGGGKWKKKGGKKK.",
+      ".KGK........KMGGGGKKKGGGGKK.",
+      "KTTTK........KMMMMMMMMMNNMMK",
+      ".KGGGK......KMMMMMMMMMKMMKMK",
+      ".KGGGKKKKKKKKKMMMMMMMMMKKMKK",
+      "..KGKKGGTGGTGKKMMMMMMMMMMKK.",
+      "...KGGGGTGGTGGTKKKKKKKKKK...",
+      "..KGGGGGTGGTGGTGGGGGGK......",
+      "..KGGTGGGGGGGGGGGTGGGK......",
+      "...KGTGGGGGGGGGGGTGGK.......",
+      "..KGGTGGGGGGGGGGGTGK........",
+      "..KGTGKKKKKKKKKKGTGK........",
+      ".KGGTK..KgddK...KGTK........",
+      ".KMMK....KmmK...KMMK........",
+      ".KMMK....KmmK...KMMK........",
+      ".KKK......KKK...KKKK........"
+    ],
+    "shadowWalk": [
+      "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+      ".SSSSSSSSSSSSSSSSSSSSSSSS."
+    ],
+    "walk1": [
+      "..............K..........K..",
+      "..............KK........KK..",
+      "..............KTK......KTK..",
+      "....K.........KTGK....KGTK..",
+      "...KGK........KGGGKKKKGGGK..",
+      "..KGGK.......KGGGGGGGTGGGGK.",
+      "..KGK........KGGGGKKKGGGGKK.",
+      ".KGGK........KGGGKWWWKGGKWK.",
+      ".KTK.........KGGGKWKKKGGKKK.",
+      ".KGK.........KGGGKWKKKGGKKK.",
+      ".KGK........KMGGGGKKKGGGGKK.",
+      "KTTTK........KMMMMMMMMMNNMMK",
+      ".KGGGK......KMMMMMMMMMKMMKMK",
+      ".KGGGKKKKKKKKKMMMMMMMMMKKMKK",
+      "..KGKKGGTGGTGKKMMMMMMMMMMKK.",
+      "...KGGGGTGGTGGTKKKKKKKKKK...",
+      "..KGGGGGTGGTGGTGGGGGGK......",
+      "..KGGTGGGGGGGGGGGTGGGK......",
+      "...KGTGGGGGGGGGGGTGGK.......",
+      "...KGTGGGGGGGGGGGTGKK.......",
+      "...KGTGKKKKKKKGGTGgddK......",
+      "...KGTKKgdK...KGTKKgddK.....",
+      "...KMMKKgdK...KGTK.KgddK....",
+      "....KMKKmmK...KMMK.KmmmK....",
+      "....KKKKmmK...KMMK..KmmK....",
+      ".......KKKK...KKK....KKK...."
+    ],
+    "walk2": [
+      "..............K..........K..",
+      "..............KK........KK..",
+      "..............KTK......KTK..",
+      "..............KTGK....KGTK..",
+      "....K.........KGGGKKKKGGGK..",
+      "...KGK.......KGGGGGGGTGGGGK.",
+      "..KGGK.......KGGGGKKKGGGGKK.",
+      "..KGK........KGGGKWWWKGGKWK.",
+      ".KGGK........KGGGKWKKKGGKKK.",
+      ".KTK.........KGGGKWKKKGGKKK.",
+      ".KGK........KMGGGGKKKGGGGKK.",
+      ".KGK.........KMMMMMMMMMNNMMK",
+      "KTTTK.......KMMMMMMMMMKMMKMK",
+      ".KGGGK......KKMMMMMMMMMKKMKK",
+      ".KGGGKKKKKKKKKKMMMMMMMMMMKK.",
+      "..KGKKGGTGGTGGTKKKKKKKKKK...",
+      "...KGGGGTGGTGGTGGGGGK.......",
+      "..KGGGGGTGGTGGTGGGGGGK......",
+      "..KGGTGGGGGGGGGGGTGGGK......",
+      "...KGGTGGGGGGGGGGGTGK.......",
+      "....KGTGGGGGGGGGGGTGK.......",
+      "....KGGTGKKKKKKKKGGTGK......",
+      "....KKGGTK.......KMMKK......",
+      "....KmKMMK.......KMMKmK.....",
+      "....KmKMMK........KKKmK.....",
+      "....KKKKKK.........KKKK....."
+    ],
+    "walk3": [
+      "..............K..........K..",
+      "..............KK........KK..",
+      "..............KTK......KTK..",
+      "..K...........KTGK....KGTK..",
+      ".KGK..........KGGGKKKKGGGK..",
+      ".KGK.........KGGGGGGGTGGGGK.",
+      "KGGK.........KGGGGKKKGGGGKK.",
+      "KGK..........KGGGKWWWKGGKWK.",
+      "KTTK.........KGGGKWKKKGGKKK.",
+      "KGGK.........KGGGKWKKKGGKKK.",
+      "KGGK........KMGGGGKKKGGGGKK.",
+      "KTTTK........KMMMMMMMMMNNMMK",
+      ".KGGGK......KMMMMMMMMMKMMKMK",
+      ".KGGGKKKKKKKKKMMMMMMMMMKKMKK",
+      "..KGKKGGTGGTGKKMMMMMMMMMMKK.",
+      "...KGGGGTGGTGGTKKKKKKKKKK...",
+      "..KGGGGGTGGTGGTGGGGGGK......",
+      "..KGGTGGGGGGGGGGGTGGGK......",
+      "...KGTGGGGGGGGGGGGTGK.......",
+      "...KGTGGGGGGGGGGGGTK........",
+      "...KGTGKKKKKKKKKGGGTK.......",
+      "....KGTKdK.....KgKGGTK......",
+      "....KGTKmK.....KgdKGGTK.....",
+      "....KMMKmK.....KmmKMMMK.....",
+      "....KMMKKK.....KmmKKMMK.....",
+      "....KKKK.......KKK..KKK....."
     ],
     "starS": [
       ".Y.",
@@ -94,10 +206,6 @@
       "YWWWY",
       ".yWy.",
       "..Y.."
-    ],
-    "shadow": [
-      ".SSSSSSSSSSSS.",
-      "...SSSSSSSS..."
     ],
     "shadowSmall": [
       "SSSSSSSSSS",
@@ -153,406 +261,234 @@
       "..N..",
       ".N...",
       "NNNNN"
-    ],
-    "eyesOpen": [
-      ".KK........KK.",
-      "KWKK......KWKK",
-      "KKKK......KKKK",
-      ".KK........KK."
-    ],
-    "eyesClosed": [
-      "..............",
-      "..............",
-      "K..K......K..K",
-      ".KK........KK."
-    ],
-    "eyesHappy": [
-      "..............",
-      ".KK........KK.",
-      "K..K......K..K",
-      ".............."
-    ],
-    "eyesUp": [
-      "KWKK......KWKK",
-      "KKKK......KKKK",
-      ".KK........KK.",
-      ".............."
     ]
   },
   "groups": {},
   "animations": {
     "idle": [
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesOpen", 9, 10],
-        ["whiskers", 3, 14]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 5],
-        ["eyesOpen", 9, 11],
-        ["whiskers", 3, 15]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 5]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesOpen", 9, 10],
-        ["whiskers", 3, 14]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesClosed", 9, 10],
-        ["whiskers", 3, 14]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesClosed", 11, 10]
       ]
     ],
     "move": [
       [
-        ["shadow", 9, 27],
-        ["tailB", 23, 16],
-        ["foot", 11, 23],
-        ["foot", 17, 25],
-        ["body", 9, 16],
-        ["head", 6, 3],
-        ["eyesOpen", 9, 9],
-        ["whiskers", 3, 13]
+        ["shadowWalk", 1, 30],
+        ["walk0", 0, 5]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesOpen", 9, 10],
-        ["whiskers", 3, 14]
+        ["shadowWalk", 1, 30],
+        ["walk1", 0, 4]
       ],
       [
-        ["shadow", 9, 27],
-        ["tailB", 23, 16],
-        ["foot", 11, 25],
-        ["foot", 17, 23],
-        ["body", 9, 16],
-        ["head", 6, 3],
-        ["eyesOpen", 9, 9],
-        ["whiskers", 3, 13]
+        ["shadowWalk", 1, 30],
+        ["walk2", 0, 4]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesOpen", 9, 10],
-        ["whiskers", 3, 14]
+        ["shadowWalk", 1, 30],
+        ["walk3", 0, 4]
       ]
     ],
     "appear": [
       [
-        ["shadowSmall", 11, 28],
-        ["starL", 13, 14]
+        ["shadowSmall", 9, 30],
+        ["starL", 12, 14]
       ],
       [
-        ["shadow", 9, 27, "d25"],
-        ["tail", 23, 17, "d25"],
-        ["foot", 11, 25, "d25"],
-        ["foot", 17, 25, "d25"],
-        ["body", 9, 17, "d25"],
-        ["head", 6, 4, "d25"],
-        ["eyesOpen", 9, 10, "d25"],
-        ["whiskers", 3, 14, "d25"],
+        ["shadow", 3, 30, "d25"],
+        ["body", 1, 19, "d25"],
+        ["head", 8, 4, "d25"],
         ["starS", 2, 8],
         ["starS", 27, 18]
       ],
       [
-        ["shadow", 9, 27, "d50"],
-        ["tail", 23, 17, "d50"],
-        ["foot", 11, 25, "d50"],
-        ["foot", 17, 25, "d50"],
-        ["body", 9, 17, "d50"],
-        ["head", 6, 4, "d50"],
-        ["eyesOpen", 9, 10, "d50"],
-        ["whiskers", 3, 14, "d50"],
-        ["starS", 0, 14],
-        ["starS", 28, 10]
+        ["shadow", 3, 30, "d50"],
+        ["body", 1, 19, "d50"],
+        ["head", 8, 4, "d50"],
+        ["starS", 1, 13],
+        ["starS", 28, 12]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesOpen", 9, 10],
-        ["whiskers", 3, 14],
-        ["starS", 1, 20],
-        ["starS", 28, 4]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["starS", 3, 16],
+        ["starS", 27, 22]
       ]
     ],
     "disappear": [
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesClosed", 9, 10],
-        ["whiskers", 3, 14]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesClosed", 11, 10]
       ],
       [
-        ["shadow", 9, 27, "d50"],
-        ["tail", 23, 17, "d50"],
-        ["foot", 11, 25, "d50"],
-        ["foot", 17, 25, "d50"],
-        ["body", 9, 17, "d50"],
-        ["head", 6, 4, "d50"],
-        ["eyesClosed", 9, 10, "d50"],
-        ["whiskers", 3, 14, "d50"],
-        ["starS", 0, 14],
-        ["starS", 28, 10]
+        ["shadow", 3, 30, "d50"],
+        ["body", 1, 19, "d50"],
+        ["head", 8, 4, "d50"],
+        ["eyesClosed", 11, 10, "d50"],
+        ["starS", 1, 13],
+        ["starS", 28, 12]
       ],
       [
-        ["shadow", 9, 27, "d25"],
-        ["tail", 23, 17, "d25"],
-        ["foot", 11, 25, "d25"],
-        ["foot", 17, 25, "d25"],
-        ["body", 9, 17, "d25"],
-        ["head", 6, 4, "d25"],
-        ["eyesClosed", 9, 10, "d25"],
-        ["whiskers", 3, 14, "d25"],
+        ["shadow", 3, 30, "d25"],
+        ["body", 1, 19, "d25"],
+        ["head", 8, 4, "d25"],
+        ["eyesClosed", 11, 10, "d25"],
         ["starS", 2, 8],
         ["starS", 27, 18]
       ],
       [
-        ["shadowSmall", 11, 28],
-        ["starL", 13, 14]
+        ["shadowSmall", 9, 30],
+        ["starL", 12, 14]
       ]
     ],
     "request": [
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesUp", 9, 10],
-        ["whiskers", 3, 14]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesUp", 11, 10]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesOpen", 9, 10],
-        ["whiskers", 3, 14],
-        ["armUp", 25, 12],
-        ["starS", 28, 7]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["starS", 28, 12, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesOpen", 9, 10],
-        ["whiskers", 3, 14],
-        ["armUp", 25, 12],
-        ["bubbleDot", 1, 2, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["bubbleDot", 28, 11, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesUp", 9, 10],
-        ["whiskers", 3, 14],
-        ["armUp", 25, 12],
-        ["bubble", 0, 0],
-        ["question", 2, 2]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesUp", 11, 10],
+        ["bubble", 25, 0],
+        ["question", 27, 2]
       ]
     ],
     "think": [
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 7, 4],
-        ["eyesUp", 10, 10],
-        ["whiskers", 4, 14]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesUp", 11, 10]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 7, 4],
-        ["eyesUp", 10, 10],
-        ["whiskers", 4, 14],
-        ["dot1", 1, 12, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesUp", 11, 10],
+        ["dot1", 27, 14, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 7, 4],
-        ["eyesClosed", 10, 10],
-        ["whiskers", 4, 14],
-        ["dot1", 1, 12, "o:K"],
-        ["dot2", 1, 7, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesClosed", 11, 10],
+        ["dot1", 27, 14, "o:K"],
+        ["dot2", 27, 9, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 7, 4],
-        ["eyesUp", 10, 10],
-        ["whiskers", 4, 14],
-        ["dot1", 1, 12, "o:K"],
-        ["dot2", 1, 7, "o:K"],
-        ["cloud", 0, 0, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesUp", 11, 10],
+        ["dot1", 27, 14, "o:K"],
+        ["dot2", 27, 9, "o:K"],
+        ["cloud", 25, 2, "o:K"]
       ]
     ],
     "celebrate": [
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 18],
-        ["foot", 11, 26],
-        ["foot", 17, 26],
-        ["body", 9, 18],
-        ["head", 6, 5],
-        ["eyesHappy", 9, 11],
-        ["whiskers", 3, 15]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 5],
+        ["eyesHappy", 11, 11]
       ],
       [
-        ["shadowSmall", 11, 28],
-        ["tail", 23, 15],
-        ["foot", 11, 23],
-        ["foot", 17, 23],
-        ["body", 9, 15],
-        ["head", 6, 2],
-        ["eyesHappy", 9, 8],
-        ["whiskers", 3, 12],
-        ["armUp", 4, 10, "flip"],
-        ["armUp", 25, 10]
+        ["shadowSmall", 9, 30],
+        ["body", 1, 18],
+        ["head", 8, 3],
+        ["eyesHappy", 11, 9],
+        ["starS", 28, 14, "o:K"]
       ],
       [
-        ["shadowSmall", 11, 28],
-        ["tail", 23, 14],
-        ["foot", 11, 22],
-        ["foot", 17, 22],
-        ["body", 9, 14],
-        ["head", 6, 1],
-        ["eyesHappy", 9, 7],
-        ["whiskers", 3, 11],
-        ["armUp", 4, 9, "flip"],
-        ["armUp", 25, 9],
-        ["starS", 0, 2],
-        ["starS", 28, 1]
+        ["shadowSmall", 9, 30],
+        ["body", 1, 17],
+        ["head", 8, 2],
+        ["eyesHappy", 11, 8],
+        ["starS", 1, 5, "o:K"],
+        ["starS", 28, 10, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 16],
-        ["foot", 11, 24],
-        ["foot", 17, 24],
-        ["body", 9, 16],
-        ["head", 6, 3],
-        ["eyesHappy", 9, 9],
-        ["whiskers", 3, 13],
-        ["armUp", 4, 11, "flip"],
-        ["armUp", 25, 11],
-        ["starL", 0, 0],
-        ["starS", 28, 6]
+        ["shadowSmall", 9, 30],
+        ["body", 1, 18],
+        ["head", 8, 3],
+        ["eyesHappy", 11, 9],
+        ["starL", 26, 11, "o:K"],
+        ["starS", 2, 9, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 4],
-        ["eyesHappy", 9, 10],
-        ["whiskers", 3, 14],
-        ["starS", 1, 6],
-        ["starL", 27, 1]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 4],
+        ["eyesHappy", 11, 10],
+        ["starS", 28, 14, "o:K"],
+        ["starL", 1, 3, "o:K"]
       ]
     ],
     "sleep": [
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 5],
-        ["eyesClosed", 9, 11],
-        ["whiskers", 3, 15],
-        ["zS", 1, 8, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 5],
+        ["eyesClosed", 11, 11],
+        ["zS", 27, 7, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 5],
-        ["eyesClosed", 9, 11],
-        ["whiskers", 3, 15],
-        ["zS", 1, 4, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 5],
+        ["eyesClosed", 11, 11],
+        ["zS", 27, 4, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 6],
-        ["eyesClosed", 9, 12],
-        ["whiskers", 3, 16],
-        ["zL", 0, 0, "o:K"],
-        ["zS", 1, 9, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 6],
+        ["eyesClosed", 11, 12],
+        ["zL", 25, 1, "o:K"],
+        ["zS", 27, 8, "o:K"]
       ],
       [
-        ["shadow", 9, 27],
-        ["tail", 23, 17],
-        ["foot", 11, 25],
-        ["foot", 17, 25],
-        ["body", 9, 17],
-        ["head", 6, 5],
-        ["eyesClosed", 9, 11],
-        ["whiskers", 3, 15],
-        ["zL", 0, 0, "o:K"]
+        ["shadow", 3, 30],
+        ["body", 1, 19],
+        ["head", 8, 5],
+        ["eyesClosed", 11, 11],
+        ["zL", 25, 2, "o:K"]
       ]
     ]
   }

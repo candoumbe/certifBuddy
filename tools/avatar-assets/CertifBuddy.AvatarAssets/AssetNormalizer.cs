@@ -8,7 +8,7 @@ internal static class AssetNormalizer
 {
     public sealed record NormalizedPreset(AvatarAssetManifest Manifest, IReadOnlyDictionary<string, RgbaImage> Frames);
 
-    public static NormalizedPreset Normalize(AtelierSheet sheet, RgbaImage sheetImage, string presetId, string recipe, bool requireComplete = false)
+    public static NormalizedPreset Normalize(AtelierSheet sheet, RgbaImage sheetImage, string presetId, string recipe, bool requireComplete = false, bool mirrorMoveWhenGoingLeft = false)
     {
         if (!AvatarAssetManifest.IsStableIdentifier(presetId))
         {
@@ -107,7 +107,8 @@ internal static class AssetNormalizer
             size.W,
             size.H,
             new AssetProvenance(sheet.Meta.App, sheet.Meta.Version, recipe),
-            animations);
+            animations,
+            mirrorMoveWhenGoingLeft);
 
         return new NormalizedPreset(manifest, frames);
     }

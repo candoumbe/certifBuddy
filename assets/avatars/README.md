@@ -12,7 +12,7 @@ n’est pas livré.
 | `preset-fox`     | Renard explorateur | [preset-fox.kit.json](../../tools/avatar-assets/presets/preset-fox.kit.json)         | [preset-fox.recipe](../../tools/avatar-assets/atelier/preset-fox.recipe)         | [preset-fox/](preset-fox/)         | [planche](../../specifications/avatars/preset-fox-planche.png)     |
 | `preset-axolotl` | Axolotl botaniste  | [preset-axolotl.kit.json](../../tools/avatar-assets/presets/preset-axolotl.kit.json) | [preset-axolotl.recipe](../../tools/avatar-assets/atelier/preset-axolotl.recipe) | [preset-axolotl/](preset-axolotl/) | [planche](../../specifications/avatars/preset-axolotl-planche.png) |
 | `preset-sun`     | Esquie             | [preset-sun.kit.json](../../tools/avatar-assets/presets/preset-sun.kit.json)         | [preset-sun.recipe](../../tools/avatar-assets/atelier/preset-sun.recipe)         | [preset-sun/](preset-sun/)         | [planche](../../specifications/avatars/preset-sun-planche.png)     |
-| `preset-cat`     | Chaton gris        | [preset-cat.kit.json](../../tools/avatar-assets/presets/preset-cat.kit.json)         | [preset-cat.recipe](../../tools/avatar-assets/atelier/preset-cat.recipe)         | [preset-cat/](preset-cat/)         | [planche](../../specifications/avatars/preset-cat-planche.png)     |
+| `preset-cat`     | Chat charbon       | [preset-cat.kit.json](../../tools/avatar-assets/presets/preset-cat.kit.json)         | [preset-cat.recipe](../../tools/avatar-assets/atelier/preset-cat.recipe)         | [preset-cat/](preset-cat/)         | [planche](../../specifications/avatars/preset-cat-planche.png)     |
 | `preset-dog`     | Chiot brun         | [preset-dog.kit.json](../../tools/avatar-assets/presets/preset-dog.kit.json)         | [preset-dog.recipe](../../tools/avatar-assets/atelier/preset-dog.recipe)         | [preset-dog/](preset-dog/)         | [planche](../../specifications/avatars/preset-dog-planche.png)     |
 | `preset-panda`   | Panda              | [preset-panda.kit.json](../../tools/avatar-assets/presets/preset-panda.kit.json)     | [preset-panda.recipe](../../tools/avatar-assets/atelier/preset-panda.recipe)     | [preset-panda/](preset-panda/)     | [planche](../../specifications/avatars/preset-panda-planche.png)   |
 | `preset-gibbon`  | Gibbon             | [preset-gibbon.kit.json](../../tools/avatar-assets/presets/preset-gibbon.kit.json)   | [preset-gibbon.recipe](../../tools/avatar-assets/atelier/preset-gibbon.recipe)   | [preset-gibbon/](preset-gibbon/)   | [planche](../../specifications/avatars/preset-gibbon-planche.png)  |
@@ -36,6 +36,9 @@ n’est pas livré.
 - Le porteur a fait ajouter `preset-chameleon` le 2026-11-30 : un jeune caméléon vert qui grimpe sur une branche à 70°.
   Ses couleurs suivent la règle 60-30-10 : vert `#66ba4f`, écorce `#9c6b45` et accent vert foncé `#2c7a35`.
   Il est le seul preset de profil pour le sommeil ; sa branche reste fixe dans toutes les frames.
+- Le porteur a fait redessiner `preset-cat` le 2026-12-02 : un chat gris charbon assis de trois-quarts, tête de face,
+  yeux noirs sur blanc, sans accessoire. Ses couleurs suivent la règle 60-30-10 : pelage `#6b6d78`, blanc `#f5f2ec`
+  et nez rose `#f2a0b0`. Ses pieds touchent la ligne de sol y = 29, comme les autres presets.
 
 ## Régénération
 

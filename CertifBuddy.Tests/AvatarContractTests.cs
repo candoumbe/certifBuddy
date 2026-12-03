@@ -93,6 +93,30 @@ public sealed class AvatarContractTests
     }
 
     [TestMethod]
+    public void Parse_OptionalMirrorSetting_DefaultsToFalseAndAcceptsBooleans()
+    {
+        var json = CreateManifest();
+        Assert.IsFalse(AvatarManifestReader.Parse(json.ToJsonString(), PresetId).MirrorMoveWhenGoingLeft);
+
+        json["mirrorMoveWhenGoingLeft"] = false;
+        Assert.IsFalse(AvatarManifestReader.Parse(json.ToJsonString(), PresetId).MirrorMoveWhenGoingLeft);
+
+        json["mirrorMoveWhenGoingLeft"] = true;
+        Assert.IsTrue(AvatarManifestReader.Parse(json.ToJsonString(), PresetId).MirrorMoveWhenGoingLeft);
+    }
+
+    [TestMethod]
+    public void Parse_InvalidMirrorSetting_IsRejected()
+    {
+        var json = CreateManifest();
+        json["mirrorMoveWhenGoingLeft"] = "true";
+        Assert.ThrowsExactly<AvatarAssetException>(() => AvatarManifestReader.Parse(json.ToJsonString(), PresetId));
+
+        json["mirrorMoveWhenGoingLeft"] = null;
+        Assert.ThrowsExactly<AvatarAssetException>(() => AvatarManifestReader.Parse(json.ToJsonString(), PresetId));
+    }
+
+    [TestMethod]
     public void Parse_MissingRequiredAnimation_ReportsItExplicitly()
     {
         var json = CreateManifest();

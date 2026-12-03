@@ -13,7 +13,8 @@ internal sealed record AvatarAssetManifest(
     int LogicalWidth,
     int LogicalHeight,
     AssetProvenance Source,
-    IReadOnlyList<AvatarAnimation> Animations)
+    IReadOnlyList<AvatarAnimation> Animations,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool MirrorMoveWhenGoingLeft = false)
 {
     public const string CurrentContractVersion = "1.0.0";
     public const string FileName = "manifest.json";

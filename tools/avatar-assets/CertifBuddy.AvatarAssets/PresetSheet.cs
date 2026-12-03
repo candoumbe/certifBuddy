@@ -81,7 +81,8 @@ internal static class PresetSheet
             AvatarStoryboard.LogicalSize,
             AvatarStoryboard.LogicalSize,
             new AssetProvenance("pose-kit-draft", "1", "draft"),
-            animations);
+            animations,
+            kit.MirrorMoveWhenGoingLeft);
         AssetNormalizer.Write(new AssetNormalizer.NormalizedPreset(manifest, frames), outputDirectory);
     }
 

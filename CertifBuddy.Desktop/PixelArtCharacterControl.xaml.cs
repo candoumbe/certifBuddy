@@ -25,6 +25,7 @@ public partial class PixelArtCharacterControl : UserControl
     private bool _isPaused;
     private bool _isLoaded;
     private bool _isCompleted;
+    private bool _isMovingLeft;
 
     public PixelArtCharacterControl()
     {
@@ -68,6 +69,20 @@ public partial class PixelArtCharacterControl : UserControl
 
     internal void UpdateStateWithoutPlayback(CompanionCharacterState state) => _state = state;
 
+    internal void UpdateMovementDirection(double currentX, double nextX)
+    {
+        if (nextX < currentX)
+        {
+            _isMovingLeft = true;
+        }
+        else if (nextX > currentX)
+        {
+            _isMovingLeft = false;
+        }
+
+        UpdateDirectionTransform();
+    }
+
     public bool IsPaused
     {
         get => _isPaused;
@@ -105,11 +120,16 @@ public partial class PixelArtCharacterControl : UserControl
         var sequence = _preset?.GetSequence(animationId);
         AnimationId = animationId;
         _sequence = sequence;
+        UpdateDirectionTransform();
         _isCompleted = false;
         _elapsedBeforeRun = TimeSpan.Zero;
         _runStartedAt = CanRun ? Clock() : null;
         Refresh();
     }
+
+    private void UpdateDirectionTransform() =>
+        CharacterDirection.ScaleX = _preset?.MirrorMoveWhenGoingLeft == true
+            && AnimationId == AvatarStoryboard.Move && _isMovingLeft ? -1 : 1;
 
     /// <summary>Removes the preset and exposes the load diagnostic instead of a fallback sprite.</summary>
     public void ShowLoadError(string diagnostic)
