@@ -67,7 +67,8 @@ le résultat `what-if` avant la phase de déploiement.
 La connexion de service doit également pouvoir lire le compte `certifbuddy`, lire et modifier les propriétés CORS
 du service Blob et récupérer une clé du compte pour la commande Azure CLI. La pipeline conserve les règles CORS
 existantes, ajoute si nécessaire une règle GET pour l'origine par défaut du site et vérifie une requête CORS avant
-de déployer le site. Azure limite le nombre de règles CORS ; le déploiement échoue si la règle ne peut pas être
+de déployer le site. La vérification réessaie les réponses 403 pendant 45 secondes pour laisser la règle se propager.
+Azure limite le nombre de règles CORS ; le déploiement échoue si la règle ne peut pas être
 ajoutée ou vérifiée. Un domaine personnalisé ou une origine de développement locale doit être autorisé séparément.
 
 La pipeline construit le site depuis le dépôt complet, publie l'artefact, affiche le `what-if`, puis déploie
