@@ -11,7 +11,7 @@ import { Taskbar } from './desktop/Taskbar.jsx';
 import { Wallpaper } from './desktop/Wallpaper.jsx';
 import './styles.css';
 
-const DOWNLOAD_URL = 'https://certifbuddy.blob.core.windows.net/certifbuddy/setup.exe';
+const DOWNLOAD_URL = 'https://certifbuddy.blob.core.windows.net/certifbuddy/releases/1.2.0.6/CertifBuddy-1.2.0.6-Setup.exe';
 
 const APPS = [
   { id: 'accueil', label: 'Certif Buddy', file: 'Certif Buddy', icon: <PixelCompanion presetId="preset-owl" /> },

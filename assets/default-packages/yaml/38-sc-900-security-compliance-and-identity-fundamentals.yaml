@@ -51,12 +51,12 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory.'
+    label: "Defender for Identity: detects suspicious identity activity involving on-premises Active Directory."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Defender for Endpoint: ______ evaluates signals and enforces access decisions according to policy.'
+    label: "Defender for Endpoint: evaluates signals and enforces access decisions according to policy."
     expected: false
   - id: C4
     kind: checkbox
@@ -95,7 +95,7 @@ cards:
   - drop-down
 - uid: 60738D8D-A98D-41A0-92A0-2BFE2C3A59F4
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S1}}\n- Azure Key Vault: Role-based access control assigns permissions through roles rather than one-off grants. {{S2}}\n- Content explorer: ______ represent applications or automated services rather than human users. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S1}}\n- Azure Key Vault: Content explorer helps inspect where classified sensitive content exists. {{S2}}\n- Content explorer: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -234,12 +234,12 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory.'
+    label: "Defender for Identity: detects suspicious identity activity involving on-premises Active Directory."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Zero Trust: ______ correlates signals across endpoints, identity, email, and cloud applications.'
+    label: "Zero Trust: correlates signals across endpoints, identity, email, and cloud applications."
     expected: false
   - id: C3
     kind: checkbox
@@ -249,7 +249,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Zero Trust: ______ means verify explicitly, use least privilege, and assume breach.'
+    label: "Zero Trust: means verify explicitly, use least privilege, and assume breach."
     expected: true
   tags:
   - sc900
@@ -257,7 +257,7 @@ cards:
   - multiple-choice
 - uid: EE37AA9C-5816-4DD7-BD59-18A7E447FC6A
   instructions: Select the correct answer from the drop-down list.
-  question: "Which security, compliance, or identity term is represented by the following description?\n\n\"______ means verify explicitly, use least privilege, and assume breach.\"\n\n{{CHOICE}}"
+  question: "Which security, compliance, or identity term is represented by the following description?\n\n\"{{CHOICE}} means verify explicitly, use least privilege, and assume breach.\""
   answer: >-
     Zero Trust: Zero Trust means verify explicitly, use least privilege, and assume breach.
 
@@ -283,7 +283,7 @@ cards:
   - drop-down
 - uid: F3F4624C-4C13-46C7-B55D-0AE6C70927A3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Zero Trust: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Office 365: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Azure Bastion: Microsoft Purview ______ records searchable activity to support investigations and compliance. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Zero Trust: Zero Trust means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Office 365: Azure Bastion provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports. {{S2}}\n- Azure Bastion: Zero Trust means verify explicitly, use least privilege, and assume breach. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -332,7 +332,7 @@ cards:
   - yes-no
 - uid: F1AA66CB-B119-4A0A-AE85-A9791C0A7425
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ means verify explicitly, use least privilege, and assume breach. {{M1}}\n- ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}\n- ______ provides data security, compliance, governance, and risk capabilities. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- {{M1}} means verify explicitly, use least privilege, and assume breach.\n- {{M2}} uses methods such as passkeys or FIDO2 credentials instead of passwords.\n- {{M3}} provides data security, compliance, governance, and risk capabilities."
   answer: >-
     - Zero Trust: Zero Trust means verify explicitly, use least privilege, and assume breach.
 
@@ -468,7 +468,7 @@ cards:
   - single-choice
 - uid: 9278BDB2-1DBF-49E3-9998-54527666E46F
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"______ protects information while it travels across a network.\"\n\n{{CHOICE}}"
+  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"{{CHOICE}} protects information while it travels across a network.\""
   answer: >-
     Encryption in transit: Encryption in transit protects information while it travels across a network.
 
@@ -494,7 +494,7 @@ cards:
   - drop-down
 - uid: 8CAABF3B-5CB2-4924-A536-4E36F2DC447C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Workload identities: ______ helps protect and investigate devices and endpoints. {{S1}}\n- Compliance Manager: ______ provides cloud identity and access management for users, applications, and devices. {{S2}}\n- Encryption in transit: ______ protects information while it travels across a network. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Workload identities: Compliance Manager helps assess and track compliance-related improvement actions. {{S1}}\n- Compliance Manager: Encryption in transit protects information while it travels across a network. {{S2}}\n- Encryption in transit: Encryption in transit protects information while it travels across a network. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -543,7 +543,7 @@ cards:
   - yes-no
 - uid: 9F3FA212-96A3-4585-97E3-50EBAE77B1A2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{M1}}\n- ______ supports locating, preserving, and reviewing electronic content for investigations. {{M2}}\n- ______ protects information while it travels across a network. {{M3}}"
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{M1}}\n- {{M2}} supports locating, preserving, and reviewing electronic content for investigations.\n- {{M3}} protects information while it travels across a network."
   answer: >-
     - Shared responsibility model: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model.
 
@@ -694,7 +694,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Defender for Cloud Apps: ______ uses several independent layers of security controls.'
+    label: "Defender for Cloud Apps: uses several independent layers of security controls."
     expected: false
   - id: C3
     kind: checkbox
@@ -712,7 +712,7 @@ cards:
   - multiple-choice
 - uid: 15E4DC3F-8098-425A-B636-524851DB72F3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Workload identities: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Governance risk compliance: ______ means verify explicitly, use least privilege, and assume breach. {{S2}}\n- Multifactor authentication: MFA requires evidence from more than one authentication factor. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Workload identities: GRC aligns organizational controls, risk decisions, and regulatory obligations. {{S1}}\n- Governance risk compliance: MFA requires evidence from more than one authentication factor. {{S2}}\n- Multifactor authentication: MFA requires evidence from more than one authentication factor. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -761,7 +761,7 @@ cards:
   - yes-no
 - uid: 6E802CAC-21BB-431D-BFE0-DD8958AC74F5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}\n- ______ classify and can apply protections to content such as documents or email. {{M2}}\n- ______ protects stored data by converting it into ciphertext. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}\n- {{M2}} classify and can apply protections to content such as documents or email.\n- {{M3}} protects stored data by converting it into ciphertext."
   answer: >-
     - Governance risk compliance: GRC aligns organizational controls, risk decisions, and regulatory obligations.
 
@@ -926,7 +926,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Authentication: ______ verifies who or what is requesting access.'
+    label: "Authentication: verifies who or what is requesting access."
     expected: true
   - id: C3
     kind: checkbox
@@ -936,7 +936,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Defender for Office 365: ______ protects email and collaboration against threats such as phishing.'
+    label: "Defender for Office 365: protects email and collaboration against threats such as phishing."
     expected: true
   tags:
   - sc900
@@ -944,7 +944,7 @@ cards:
   - multiple-choice
 - uid: 7FF4BDBD-C274-4E52-AAE0-821780BC77B9
   instructions: Select the correct answer from the drop-down list.
-  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ verifies who or what is requesting access.\"\n\n{{CHOICE}}"
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"{{CHOICE}} verifies who or what is requesting access.\""
   answer: >-
     Authentication: Authentication verifies who or what is requesting access.
 
@@ -970,7 +970,7 @@ cards:
   - drop-down
 - uid: AD2D3F73-9D24-49DE-A93F-989F1BA50B7A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ determines what an authenticated identity is permitted to do. {{M1}}\n- ______ provides visibility and control for cloud application use. {{M2}}\n- ______ helps identify and investigate potentially risky internal activities. {{M3}}"
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- {{M1}} determines what an authenticated identity is permitted to do.\n- {{M2}} provides visibility and control for cloud application use.\n- {{M3}} helps identify and investigate potentially risky internal activities."
   answer: >-
     - Authorization: Authorization determines what an authenticated identity is permitted to do.
 
@@ -1135,7 +1135,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Identity provider: ______ authenticates identities and issues information used by relying applications.'
+    label: "Identity provider: authenticates identities and issues information used by relying applications."
     expected: true
   - id: C3
     kind: checkbox
@@ -1145,7 +1145,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Azure Firewall: ______ protects email and collaboration against threats such as phishing.'
+    label: "Azure Firewall: protects email and collaboration against threats such as phishing."
     expected: false
   tags:
   - sc900
@@ -1153,7 +1153,7 @@ cards:
   - multiple-choice
 - uid: 9BC07A7A-37A7-432D-A187-90FF63E806EE
   instructions: Select the correct answer from the drop-down list.
-  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"______ authenticates identities and issues information used by relying applications.\"\n\n{{CHOICE}}"
+  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"{{CHOICE}} authenticates identities and issues information used by relying applications.\""
   answer: >-
     Identity provider: An identity provider authenticates identities and issues information used by relying applications.
 
@@ -1179,7 +1179,7 @@ cards:
   - drop-down
 - uid: B49A7101-B6EA-4B02-BDB7-75C48B6F7AC6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Records management: ______ indicates progress on measured control activities, not proof of legal compliance. {{S1}}\n- Azure Firewall: ______ is a managed stateful network firewall for Azure traffic. {{S2}}\n- Identity provider: ______ authenticates identities and issues information used by relying applications. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Records management: Azure Firewall is a managed stateful network firewall for Azure traffic. {{S1}}\n- Azure Firewall: Azure Firewall is a managed stateful network firewall for Azure traffic. {{S2}}\n- Identity provider: An identity provider authenticates identities and issues information used by relying applications. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1323,7 +1323,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Microsoft Entra ID: ______ provides cloud identity and access management for users, applications, and devices.'
+    label: "Microsoft Entra ID: provides cloud identity and access management for users, applications, and devices."
     expected: true
   - id: C3
     kind: checkbox
@@ -1333,7 +1333,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Defense in depth: ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats.'
+    label: "Defense in depth: is a cloud-native SIEM and SOAR solution for detecting and responding to threats."
     expected: false
   tags:
   - sc900
@@ -1341,7 +1341,7 @@ cards:
   - multiple-choice
 - uid: 7E2A010F-86FA-408D-A226-39C89E0499A2
   instructions: Select the correct answer from the drop-down list.
-  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ provides cloud identity and access management for users, applications, and devices.\"\n\n{{CHOICE}}"
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"{{CHOICE}} provides cloud identity and access management for users, applications, and devices.\""
   answer: >-
     Microsoft Entra ID: Microsoft Entra ID provides cloud identity and access management for users, applications, and devices.
 
@@ -1367,7 +1367,7 @@ cards:
   - drop-down
 - uid: B9D6B537-55E4-467D-AB95-247B342F1068
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Defender for Office 365: ______ protects email and collaboration against threats such as phishing. {{S1}}\n- Microsoft Entra ID: Security orchestration, automation, and response automates selected security workflows. {{S2}}\n- Records management: Security orchestration, automation, and response automates selected security workflows. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Defender for Office 365: Defender for Office 365 protects email and collaboration against threats such as phishing. {{S1}}\n- Microsoft Entra ID: Records management helps classify, preserve, and dispose of governed records. {{S2}}\n- Records management: Defender for Office 365 protects email and collaboration against threats such as phishing. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1416,7 +1416,7 @@ cards:
   - yes-no
 - uid: 671C6DE7-185D-4692-8F97-CE3E3D74D2A5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ provides cloud identity and access management for users, applications, and devices. {{M1}}\n- ______ detects suspicious identity activity involving on-premises Active Directory. {{M2}}\n- ______ is a managed stateful network firewall for Azure traffic. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- {{M1}} provides cloud identity and access management for users, applications, and devices.\n- {{M2}} detects suspicious identity activity involving on-premises Active Directory.\n- {{M3}} is a managed stateful network firewall for Azure traffic."
   answer: >-
     - Microsoft Entra ID: Microsoft Entra ID provides cloud identity and access management for users, applications, and devices.
 
@@ -1552,7 +1552,7 @@ cards:
   - single-choice
 - uid: CC88D8FA-58AE-47A8-A9B6-A4107336852E
   instructions: Select the correct answer from the drop-down list.
-  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ connects on-premises identity infrastructure with cloud identity services.\"\n\n{{CHOICE}}"
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"{{CHOICE}} connects on-premises identity infrastructure with cloud identity services.\""
   answer: >-
     Hybrid identity: Hybrid identity connects on-premises identity infrastructure with cloud identity services.
 
@@ -1578,7 +1578,7 @@ cards:
   - drop-down
 - uid: 792CBB40-155B-43C0-9564-500471D2D225
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Hybrid identity: ______ securely manages secrets, keys, and certificates. {{S1}}\n- eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Network security groups: ______ securely manages secrets, keys, and certificates. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Hybrid identity: eDiscovery supports locating, preserving, and reviewing electronic content for investigations. {{S1}}\n- eDiscovery: eDiscovery supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Network security groups: Hybrid identity connects on-premises identity infrastructure with cloud identity services. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1627,7 +1627,7 @@ cards:
   - yes-no
 - uid: DF5EB8C1-40D2-46E7-9B93-5F052C59F837
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ evaluates signals and enforces access decisions according to policy. {{M1}}\n- ______ is a managed stateful network firewall for Azure traffic. {{M2}}\n- ______ connects on-premises identity infrastructure with cloud identity services. {{M3}}"
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- {{M1}} evaluates signals and enforces access decisions according to policy.\n- {{M2}} is a managed stateful network firewall for Azure traffic.\n- {{M3}} connects on-premises identity infrastructure with cloud identity services."
   answer: >-
     - Conditional Access: Conditional Access evaluates signals and enforces access decisions according to policy.
 
@@ -1773,7 +1773,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'eDiscovery: ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats.'
+    label: "eDiscovery: is a cloud-native SIEM and SOAR solution for detecting and responding to threats."
     expected: false
   - id: C2
     kind: checkbox
@@ -1783,12 +1783,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Multifactor authentication: ______ offers Microsoft compliance and audit documentation to authorized users.'
+    label: "Multifactor authentication: offers Microsoft compliance and audit documentation to authorized users."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Azure Bastion: ______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.'
+    label: "Azure Bastion: provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports."
     expected: true
   tags:
   - sc900
@@ -1796,7 +1796,7 @@ cards:
   - multiple-choice
 - uid: 6EED0432-3708-472C-B2C0-C04977ADCACC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Governance risk compliance: ______ help confirm that users still require assigned access. {{S1}}\n- Passwordless authentication: ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{S2}}\n- Content explorer: ______ offers Microsoft compliance and audit documentation to authorized users. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Governance risk compliance: Passwordless authentication uses methods such as passkeys or FIDO2 credentials instead of passwords. {{S1}}\n- Passwordless authentication: Passwordless authentication uses methods such as passkeys or FIDO2 credentials instead of passwords. {{S2}}\n- Content explorer: GRC aligns organizational controls, risk decisions, and regulatory obligations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1845,7 +1845,7 @@ cards:
   - yes-no
 - uid: 0C4215B7-7B08-489B-B249-D394801A9BC9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}\n- ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}\n- ______ help confirm that users still require assigned access. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}\n- {{M2}} uses methods such as passkeys or FIDO2 credentials instead of passwords.\n- {{M3}} help confirm that users still require assigned access."
   answer: >-
     - Web Application Firewall: A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks.
 
@@ -2005,22 +2005,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Conditional Access: ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats.'
+    label: "Conditional Access: is a cloud-native SIEM and SOAR solution for detecting and responding to threats."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Compliance score: ______ indicates progress on measured control activities, not proof of legal compliance.'
+    label: "Compliance score: indicates progress on measured control activities, not proof of legal compliance."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Records management: ______ uses methods such as passkeys or FIDO2 credentials instead of passwords.'
+    label: "Records management: uses methods such as passkeys or FIDO2 credentials instead of passwords."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Conditional Access: ______ evaluates signals and enforces access decisions according to policy.'
+    label: "Conditional Access: evaluates signals and enforces access decisions according to policy."
     expected: true
   tags:
   - sc900
@@ -2028,7 +2028,7 @@ cards:
   - multiple-choice
 - uid: 8085C938-35EC-4479-8495-B18E9DF0A5EC
   instructions: Select the correct answer from the drop-down list.
-  question: "Which security, compliance, or identity term is represented by the following description?\n\n\"______ evaluates signals and enforces access decisions according to policy.\"\n\n{{CHOICE}}"
+  question: "Which security, compliance, or identity term is represented by the following description?\n\n\"{{CHOICE}} evaluates signals and enforces access decisions according to policy.\""
   answer: >-
     Conditional Access: Conditional Access evaluates signals and enforces access decisions according to policy.
 
@@ -2054,7 +2054,7 @@ cards:
   - drop-down
 - uid: F1463E44-DA34-4DB2-8515-D2076FDC61FF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ helps inspect where classified sensitive content exists. {{M1}}\n- Role-based access control assigns permissions through roles rather than one-off grants. {{M2}}\n- Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}"
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- {{M1}} helps inspect where classified sensitive content exists.\n- Role-based access control assigns permissions through roles rather than one-off grants. {{M2}}\n- Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}"
   answer: >-
     - Content explorer: Content explorer helps inspect where classified sensitive content exists.
 
@@ -2224,12 +2224,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Zero Trust: ______ means verify explicitly, use least privilege, and assume breach.'
+    label: "Zero Trust: means verify explicitly, use least privilege, and assume breach."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Privileged Identity Management: ______ provides cloud security posture and workload protection capabilities.'
+    label: "Privileged Identity Management: provides cloud security posture and workload protection capabilities."
     expected: false
   tags:
   - sc900
@@ -2263,7 +2263,7 @@ cards:
   - drop-down
 - uid: 140C4146-1E5F-4657-BF8D-A0064E4B58F1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Privileged Identity Management: Security information and event management collects and analyzes signals to detect threats. {{S1}}\n- Authentication: ______ verifies who or what is requesting access. {{S2}}\n- Retention policies: Security information and event management collects and analyzes signals to detect threats. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Privileged Identity Management: Authentication verifies who or what is requesting access. {{S1}}\n- Authentication: Authentication verifies who or what is requesting access. {{S2}}\n- Retention policies: PIM supports time-bound activation and governance of privileged roles. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2451,7 +2451,7 @@ cards:
   - drop-down
 - uid: 7DFA0DA0-DCA1-4351-A80D-1058F23606DC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Workload identities: ______ represent applications or automated services rather than human users. {{S1}}\n- Identity Protection: Microsoft Entra ID Protection detects and responds to identity-related risks. {{S2}}\n- Vulnerability management: ______ offers Microsoft compliance and audit documentation to authorized users. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Workload identities: Workload identities represent applications or automated services rather than human users. {{S1}}\n- Identity Protection: Microsoft Entra ID Protection detects and responds to identity-related risks. {{S2}}\n- Vulnerability management: Workload identities represent applications or automated services rather than human users. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2500,7 +2500,7 @@ cards:
   - yes-no
 - uid: 78A92570-2FCB-4124-A563-FBF1B08B9BFF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ helps protect and investigate devices and endpoints. {{M1}}\n- MFA requires evidence from more than one authentication factor. {{M2}}\n- Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}"
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- {{M1}} helps protect and investigate devices and endpoints.\n- MFA requires evidence from more than one authentication factor. {{M2}}\n- Microsoft Entra ID Protection detects and responds to identity-related risks. {{M3}}"
   answer: >-
     - Defender for Endpoint: Defender for Endpoint helps protect and investigate devices and endpoints.
 
@@ -2636,7 +2636,7 @@ cards:
   - single-choice
 - uid: 1CC92AA6-EA13-409F-B961-1467DF912581
   instructions: Select the correct answer from the drop-down list.
-  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"______ is a managed stateful network firewall for Azure traffic.\"\n\n{{CHOICE}}"
+  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"{{CHOICE}} is a managed stateful network firewall for Azure traffic.\""
   answer: >-
     Azure Firewall: Azure Firewall is a managed stateful network firewall for Azure traffic.
 
@@ -2662,7 +2662,7 @@ cards:
   - drop-down
 - uid: D36E2FC6-F2FD-4FE5-9391-E762EC6B23BF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Compliance score: ______ indicates progress on measured control activities, not proof of legal compliance. {{S1}}\n- Microsoft Defender XDR: ______ provides cloud security posture and workload protection capabilities. {{S2}}\n- Azure Firewall: ______ provides cloud security posture and workload protection capabilities. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Compliance score: Compliance score indicates progress on measured control activities, not proof of legal compliance. {{S1}}\n- Microsoft Defender XDR: Azure Firewall is a managed stateful network firewall for Azure traffic. {{S2}}\n- Azure Firewall: Compliance score indicates progress on measured control activities, not proof of legal compliance. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2711,7 +2711,7 @@ cards:
   - yes-no
 - uid: B7411AFE-ADB4-4108-B436-92B6E38833B2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ is a managed stateful network firewall for Azure traffic. {{M1}}\n- ______ uses methods such as passkeys or FIDO2 credentials instead of passwords. {{M2}}\n- ______ detects suspicious identity activity involving on-premises Active Directory. {{M3}}"
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- {{M1}} is a managed stateful network firewall for Azure traffic.\n- {{M2}} uses methods such as passkeys or FIDO2 credentials instead of passwords.\n- {{M3}} detects suspicious identity activity involving on-premises Active Directory."
   answer: >-
     - Azure Firewall: Azure Firewall is a managed stateful network firewall for Azure traffic.
 
@@ -2857,7 +2857,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Azure Bastion: ______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.'
+    label: "Azure Bastion: provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports."
     expected: true
   - id: C2
     kind: checkbox
@@ -2880,7 +2880,7 @@ cards:
   - multiple-choice
 - uid: 29EE42DC-8CA8-47B1-A7EB-4F7710E988BB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Identity provider: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory. {{S2}}\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Identity provider: Defender for Identity detects suspicious identity activity involving on-premises Active Directory. {{S1}}\n- Defender for Identity: Defender for Identity detects suspicious identity activity involving on-premises Active Directory. {{S2}}\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2929,7 +2929,7 @@ cards:
   - yes-no
 - uid: 2C6B2418-A86B-4D5F-AA30-266B89304142
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ authenticates identities and issues information used by relying applications. {{M1}}\n- ______ determines what an authenticated identity is permitted to do. {{M2}}\n- NSGs apply network traffic filtering rules to subnets and network interfaces. {{M3}}"
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- {{M1}} authenticates identities and issues information used by relying applications.\n- {{M2}} determines what an authenticated identity is permitted to do.\n- NSGs apply network traffic filtering rules to subnets and network interfaces. {{M3}}"
   answer: >-
     - Identity provider: An identity provider authenticates identities and issues information used by relying applications.
 
@@ -3089,7 +3089,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Records management: ______ helps classify, preserve, and dispose of governed records.'
+    label: "Records management: helps classify, preserve, and dispose of governed records."
     expected: true
   - id: C2
     kind: checkbox
@@ -3099,12 +3099,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Azure Bastion: ______ correlates signals across endpoints, identity, email, and cloud applications.'
+    label: "Azure Bastion: correlates signals across endpoints, identity, email, and cloud applications."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Azure Bastion: ______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.'
+    label: "Azure Bastion: provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports."
     expected: true
   tags:
   - sc900
@@ -3112,7 +3112,7 @@ cards:
   - multiple-choice
 - uid: 589035F4-F61B-4507-9AFE-CF21ECBFC4F9
   instructions: Select the correct answer from the drop-down list.
-  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.\"\n\n{{CHOICE}}"
+  question: "Which security, compliance, or identity concept is defined by the statement below?\n\n\"{{CHOICE}} provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.\""
   answer: >-
     Azure Bastion: Azure Bastion provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports.
 
@@ -3138,7 +3138,7 @@ cards:
   - drop-down
 - uid: 75AF7E0A-C3F7-4EF6-9829-B42B80D17955
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}\n- ______ securely manages secrets, keys, and certificates. {{M2}}\n- ______ indicates progress on measured control activities, not proof of legal compliance. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- GRC aligns organizational controls, risk decisions, and regulatory obligations. {{M1}}\n- {{M2}} securely manages secrets, keys, and certificates.\n- {{M3}} indicates progress on measured control activities, not proof of legal compliance."
   answer: >-
     - Governance risk compliance: GRC aligns organizational controls, risk decisions, and regulatory obligations.
 
@@ -3298,22 +3298,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Defender for Cloud: ______ provides cloud security posture and workload protection capabilities.'
+    label: "Defender for Cloud: provides cloud security posture and workload protection capabilities."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Defender for Cloud: ______ offers Microsoft compliance and audit documentation to authorized users.'
+    label: "Defender for Cloud: offers Microsoft compliance and audit documentation to authorized users."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Authentication: ______ verifies who or what is requesting access.'
+    label: "Authentication: verifies who or what is requesting access."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Insider Risk Management: ______ indicates progress on measured control activities, not proof of legal compliance.'
+    label: "Insider Risk Management: indicates progress on measured control activities, not proof of legal compliance."
     expected: false
   tags:
   - sc900
@@ -3321,7 +3321,7 @@ cards:
   - multiple-choice
 - uid: 79015F6F-E3D8-421F-9C21-DC158B9D5761
   instructions: Select the correct answer from the drop-down list.
-  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ provides cloud security posture and workload protection capabilities.\"\n\n{{CHOICE}}"
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"{{CHOICE}} provides cloud security posture and workload protection capabilities.\""
   answer: >-
     Defender for Cloud: Microsoft Defender for Cloud provides cloud security posture and workload protection capabilities.
 
@@ -3347,7 +3347,7 @@ cards:
   - drop-down
 - uid: 49A8A42C-70E0-4747-A77B-CFDEBBD65EBE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Zero Trust: ______ means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Cloud: DLP policies detect and restrict inappropriate sharing of sensitive data. {{S2}}\n- Authentication: ______ verifies who or what is requesting access. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Zero Trust: Zero Trust means verify explicitly, use least privilege, and assume breach. {{S1}}\n- Defender for Cloud: Authentication verifies who or what is requesting access. {{S2}}\n- Authentication: Authentication verifies who or what is requesting access. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3486,22 +3486,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Microsoft Sentinel: ______ identifies and prioritizes weaknesses and remediation.'
+    label: "Microsoft Sentinel: identifies and prioritizes weaknesses and remediation."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Microsoft Sentinel: ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats.'
+    label: "Microsoft Sentinel: is a cloud-native SIEM and SOAR solution for detecting and responding to threats."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Compliance score: ______ means verify explicitly, use least privilege, and assume breach.'
+    label: "Compliance score: means verify explicitly, use least privilege, and assume breach."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Encryption in transit: ______ protects information while it travels across a network.'
+    label: "Encryption in transit: protects information while it travels across a network."
     expected: true
   tags:
   - sc900
@@ -3509,7 +3509,7 @@ cards:
   - multiple-choice
 - uid: 72B92FDF-48E8-49F4-8BF2-7A1EFA45069E
   instructions: Select the correct answer from the drop-down list.
-  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats.\"\n\n{{CHOICE}}"
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"{{CHOICE}} is a cloud-native SIEM and SOAR solution for detecting and responding to threats.\""
   answer: >-
     Microsoft Sentinel: Microsoft Sentinel is a cloud-native SIEM and SOAR solution for detecting and responding to threats.
 
@@ -3535,7 +3535,7 @@ cards:
   - drop-down
 - uid: 46A16B31-A9D4-4E55-A8B2-6802ADDF7C21
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}\n- Microsoft Sentinel: Microsoft Purview ______ records searchable activity to support investigations and compliance. {{S2}}\n- Hashing: A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}\n- Microsoft Sentinel: A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption. {{S2}}\n- Hashing: A cryptographic hash produces a fixed-size digest for integrity or comparison, not reversible encryption. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3584,7 +3584,7 @@ cards:
   - yes-no
 - uid: F966D5ED-81BE-41A0-B9EB-B797306EA04A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ provides data security, compliance, governance, and risk capabilities. {{M1}}\n- ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M2}}\n- ______ help confirm that users still require assigned access. {{M3}}"
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- {{M1}} provides data security, compliance, governance, and risk capabilities.\n- {{M2}} is a cloud-native SIEM and SOAR solution for detecting and responding to threats.\n- {{M3}} help confirm that users still require assigned access."
   answer: >-
     - Microsoft Purview: Microsoft Purview provides data security, compliance, governance, and risk capabilities.
 
@@ -3746,7 +3746,7 @@ cards:
   - drop-down
 - uid: E0C3FC65-74D1-44A8-A3FE-C526BD34255A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Retention policies: Role-based access control assigns permissions through roles rather than one-off grants. {{S1}}\n- SOAR: Security orchestration, automation, and response automates selected security workflows. {{S2}}\n- Hybrid identity: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Retention policies: Security orchestration, automation, and response automates selected security workflows. {{S1}}\n- SOAR: Security orchestration, automation, and response automates selected security workflows. {{S2}}\n- Hybrid identity: Retention policies manage how long content is retained and when it can be deleted. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3795,7 +3795,7 @@ cards:
   - yes-no
 - uid: F17D8316-5A48-4F06-8E68-156B2FBCE6F9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ offers Microsoft compliance and audit documentation to authorized users. {{M1}}\n- Security orchestration, automation, and response automates selected security workflows. {{M2}}\n- ______ provides cloud identity and access management for users, applications, and devices. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- {{M1}} offers Microsoft compliance and audit documentation to authorized users.\n- Security orchestration, automation, and response automates selected security workflows. {{M2}}\n- {{M3}} provides cloud identity and access management for users, applications, and devices."
   answer: >-
     - Service Trust Portal: Service Trust Portal offers Microsoft compliance and audit documentation to authorized users.
 
@@ -3941,22 +3941,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Microsoft Defender XDR: ______ identifies and prioritizes weaknesses and remediation.'
+    label: "Microsoft Defender XDR: identifies and prioritizes weaknesses and remediation."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Defense in depth: ______ uses several independent layers of security controls.'
+    label: "Defense in depth: uses several independent layers of security controls."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'SOAR: ______ helps identify and investigate potentially risky internal activities.'
+    label: "SOAR: helps identify and investigate potentially risky internal activities."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Microsoft Defender XDR: ______ correlates signals across endpoints, identity, email, and cloud applications.'
+    label: "Microsoft Defender XDR: correlates signals across endpoints, identity, email, and cloud applications."
     expected: true
   tags:
   - sc900
@@ -3964,7 +3964,7 @@ cards:
   - multiple-choice
 - uid: 9B356C94-3846-4368-8FE3-2D430190967B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Defender for Endpoint: ______ helps protect and investigate devices and endpoints. {{S1}}\n- Azure Key Vault: GRC aligns organizational controls, risk decisions, and regulatory obligations. {{S2}}\n- Identity provider: ______ represent applications or automated services rather than human users. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Defender for Endpoint: Defender for Endpoint helps protect and investigate devices and endpoints. {{S1}}\n- Azure Key Vault: An identity provider authenticates identities and issues information used by relying applications. {{S2}}\n- Identity provider: Defender for Endpoint helps protect and investigate devices and endpoints. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4013,7 +4013,7 @@ cards:
   - yes-no
 - uid: B431A0DF-1F5A-4AC3-8809-C0BF339F8CB8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For each definition, choose its corresponding security, compliance, or identity concept or service.\n\n- A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}\n- ______ helps protect and investigate devices and endpoints. {{M2}}\n- ______ offers Microsoft compliance and audit documentation to authorized users. {{M3}}"
+  question: "For each definition, choose its corresponding security, compliance, or identity concept or service.\n\n- A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks. {{M1}}\n- {{M2}} helps protect and investigate devices and endpoints.\n- {{M3}} offers Microsoft compliance and audit documentation to authorized users."
   answer: >-
     - Web Application Firewall: A WAF filters and monitors HTTP and HTTPS traffic to help mitigate common web attacks.
 
@@ -4173,7 +4173,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Defender for Office 365: ______ protects email and collaboration against threats such as phishing.'
+    label: "Defender for Office 365: protects email and collaboration against threats such as phishing."
     expected: true
   - id: C2
     kind: checkbox
@@ -4183,12 +4183,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Data loss prevention: ______ offers Microsoft compliance and audit documentation to authorized users.'
+    label: "Data loss prevention: offers Microsoft compliance and audit documentation to authorized users."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Defender for Office 365: ______ helps assess and track compliance-related improvement actions.'
+    label: "Defender for Office 365: helps assess and track compliance-related improvement actions."
     expected: false
   tags:
   - sc900
@@ -4196,7 +4196,7 @@ cards:
   - multiple-choice
 - uid: 73DE3444-A200-4C48-A051-0F8C0C555F71
   instructions: Select the correct answer from the drop-down list.
-  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ protects email and collaboration against threats such as phishing.\"\n\n{{CHOICE}}"
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"{{CHOICE}} protects email and collaboration against threats such as phishing.\""
   answer: >-
     Defender for Office 365: Defender for Office 365 protects email and collaboration against threats such as phishing.
 
@@ -4222,7 +4222,7 @@ cards:
   - drop-down
 - uid: 484E16A8-DBF9-4F8C-90AE-D4D5CD7CA352
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- ______ helps assess and track compliance-related improvement actions. {{M1}}\n- ______ authenticates identities and issues information used by relying applications. {{M2}}\n- ______ provides visibility and control for cloud application use. {{M3}}"
+  question: "Associate each description below with its matching security, compliance, or identity concept or service.\n\n- {{M1}} helps assess and track compliance-related improvement actions.\n- {{M2}} authenticates identities and issues information used by relying applications.\n- {{M3}} provides visibility and control for cloud application use."
   answer: >-
     - Compliance Manager: Compliance Manager helps assess and track compliance-related improvement actions.
 
@@ -4382,22 +4382,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Defender for Identity: ______ helps identify and investigate potentially risky internal activities.'
+    label: "Defender for Identity: helps identify and investigate potentially risky internal activities."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory.'
+    label: "Defender for Identity: detects suspicious identity activity involving on-premises Active Directory."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Microsoft Sentinel: ______ uses several independent layers of security controls.'
+    label: "Microsoft Sentinel: uses several independent layers of security controls."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Encryption in transit: ______ protects information while it travels across a network.'
+    label: "Encryption in transit: protects information while it travels across a network."
     expected: true
   tags:
   - sc900
@@ -4405,7 +4405,7 @@ cards:
   - multiple-choice
 - uid: E92BDF28-51AA-4503-B8A3-273CD838FAD6
   instructions: Select the correct answer from the drop-down list.
-  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ detects suspicious identity activity involving on-premises Active Directory.\"\n\n{{CHOICE}}"
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"{{CHOICE}} detects suspicious identity activity involving on-premises Active Directory.\""
   answer: >-
     Defender for Identity: Defender for Identity detects suspicious identity activity involving on-premises Active Directory.
 
@@ -4431,7 +4431,7 @@ cards:
   - drop-down
 - uid: 69EE2282-79E1-41C0-9947-5DE1EE1357EC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Defender for Identity: ______ detects suspicious identity activity involving on-premises Active Directory. {{S1}}\n- eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Compliance score: ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Defender for Identity: Defender for Identity detects suspicious identity activity involving on-premises Active Directory. {{S1}}\n- eDiscovery: eDiscovery supports locating, preserving, and reviewing electronic content for investigations. {{S2}}\n- Compliance score: Defender for Identity detects suspicious identity activity involving on-premises Active Directory. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4570,22 +4570,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Service Trust Portal: ______ offers Microsoft compliance and audit documentation to authorized users.'
+    label: "Service Trust Portal: offers Microsoft compliance and audit documentation to authorized users."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Defense in depth: ______ uses several independent layers of security controls.'
+    label: "Defense in depth: uses several independent layers of security controls."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Microsoft Defender XDR: ______ connects on-premises identity infrastructure with cloud identity services.'
+    label: "Microsoft Defender XDR: connects on-premises identity infrastructure with cloud identity services."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Service Trust Portal: ______ helps identify and investigate potentially risky internal activities.'
+    label: "Service Trust Portal: helps identify and investigate potentially risky internal activities."
     expected: false
   tags:
   - sc900
@@ -4593,7 +4593,7 @@ cards:
   - multiple-choice
 - uid: 07580A6A-39FE-4A7A-88E3-AB2D9D54CB3E
   instructions: Select the correct answer from the drop-down list.
-  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"______ offers Microsoft compliance and audit documentation to authorized users.\"\n\n{{CHOICE}}"
+  question: "Read the description and select the corresponding security, compliance, or identity capability.\n\n\"{{CHOICE}} offers Microsoft compliance and audit documentation to authorized users.\""
   answer: >-
     Service Trust Portal: Service Trust Portal offers Microsoft compliance and audit documentation to authorized users.
 
@@ -4619,7 +4619,7 @@ cards:
   - drop-down
 - uid: 434D6D45-7EF3-4AA7-A3EC-FF170555C983
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Privileged Identity Management: ______ provides cloud security posture and workload protection capabilities. {{S1}}\n- Service Trust Portal: ______ offers Microsoft compliance and audit documentation to authorized users. {{S2}}\n- Identity Protection: ______ identifies and prioritizes weaknesses and remediation. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Privileged Identity Management: Service Trust Portal offers Microsoft compliance and audit documentation to authorized users. {{S1}}\n- Service Trust Portal: Service Trust Portal offers Microsoft compliance and audit documentation to authorized users. {{S2}}\n- Identity Protection: PIM supports time-bound activation and governance of privileged roles. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4668,7 +4668,7 @@ cards:
   - yes-no
 - uid: C6E1A3A0-A869-46A8-91DC-2209652426FF
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ helps protect and investigate devices and endpoints. {{M1}}\n- ______ provides cloud security posture and workload protection capabilities. {{M2}}\n- ______ offers Microsoft compliance and audit documentation to authorized users. {{M3}}"
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- {{M1}} helps protect and investigate devices and endpoints.\n- {{M2}} provides cloud security posture and workload protection capabilities.\n- {{M3}} offers Microsoft compliance and audit documentation to authorized users."
   answer: >-
     - Defender for Endpoint: Defender for Endpoint helps protect and investigate devices and endpoints.
 
@@ -4804,7 +4804,7 @@ cards:
   - single-choice
 - uid: 9BFB5D61-F03C-43E6-BAB0-A03650DDFC0B
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"______ helps assess and track compliance-related improvement actions.\"\n\n{{CHOICE}}"
+  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"{{CHOICE}} helps assess and track compliance-related improvement actions.\""
   answer: >-
     Compliance Manager: Compliance Manager helps assess and track compliance-related improvement actions.
 
@@ -4830,7 +4830,7 @@ cards:
   - drop-down
 - uid: 904AB68F-3F28-4CEB-A50A-5B8FC0DD6660
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Compliance Manager: ______ helps assess and track compliance-related improvement actions. {{S1}}\n- Authorization: Cloud security tasks are divided between the cloud provider and customer, with the split depending on the service model. {{S2}}\n- Defense in depth: ______ uses several independent layers of security controls. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Compliance Manager: Compliance Manager helps assess and track compliance-related improvement actions. {{S1}}\n- Authorization: Defense in depth uses several independent layers of security controls. {{S2}}\n- Defense in depth: Defense in depth uses several independent layers of security controls. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4879,7 +4879,7 @@ cards:
   - yes-no
 - uid: F495BB51-8846-4461-BD3E-C1D2BD38478F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ provides cloud identity and access management for users, applications, and devices. {{M1}}\n- MFA requires evidence from more than one authentication factor. {{M2}}\n- ______ helps assess and track compliance-related improvement actions. {{M3}}"
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- {{M1}} provides cloud identity and access management for users, applications, and devices.\n- MFA requires evidence from more than one authentication factor. {{M2}}\n- {{M3}} helps assess and track compliance-related improvement actions."
   answer: >-
     - Microsoft Entra ID: Microsoft Entra ID provides cloud identity and access management for users, applications, and devices.
 
@@ -5025,22 +5025,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Compliance score: ______ indicates progress on measured control activities, not proof of legal compliance.'
+    label: "Compliance score: indicates progress on measured control activities, not proof of legal compliance."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Compliance score: ______ identifies and prioritizes weaknesses and remediation.'
+    label: "Compliance score: identifies and prioritizes weaknesses and remediation."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations.'
+    label: "eDiscovery: supports locating, preserving, and reviewing electronic content for investigations."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Federation: ______ connects on-premises identity infrastructure with cloud identity services.'
+    label: "Federation: connects on-premises identity infrastructure with cloud identity services."
     expected: false
   tags:
   - sc900
@@ -5048,7 +5048,7 @@ cards:
   - multiple-choice
 - uid: C4CE6792-F28C-41F0-9D2F-4283D1C97B44
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Azure Bastion: Microsoft Entra ID Protection detects and responds to identity-related risks. {{S1}}\n- Sensitivity labels: ______ classify and can apply protections to content such as documents or email. {{S2}}\n- Azure Key Vault: ______ helps protect and investigate devices and endpoints. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Azure Bastion: Sensitivity labels classify and can apply protections to content such as documents or email. {{S1}}\n- Sensitivity labels: Sensitivity labels classify and can apply protections to content such as documents or email. {{S2}}\n- Azure Key Vault: Azure Bastion provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5097,7 +5097,7 @@ cards:
   - yes-no
 - uid: 74BE1373-1182-48EC-B83C-6A645C3D037D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M1}}\n- CSPM identifies security misconfigurations and helps improve cloud security posture. {{M2}}\n- ______ classify and can apply protections to content such as documents or email. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- {{M1}} is a cloud-native SIEM and SOAR solution for detecting and responding to threats.\n- CSPM identifies security misconfigurations and helps improve cloud security posture. {{M2}}\n- {{M3}} classify and can apply protections to content such as documents or email."
   answer: >-
     - Microsoft Sentinel: Microsoft Sentinel is a cloud-native SIEM and SOAR solution for detecting and responding to threats.
 
@@ -5257,7 +5257,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Passwordless authentication: ______ provides cloud security posture and workload protection capabilities.'
+    label: "Passwordless authentication: provides cloud security posture and workload protection capabilities."
     expected: false
   - id: C2
     kind: checkbox
@@ -5267,7 +5267,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Data loss prevention: ______ indicates progress on measured control activities, not proof of legal compliance.'
+    label: "Data loss prevention: indicates progress on measured control activities, not proof of legal compliance."
     expected: false
   - id: C4
     kind: checkbox
@@ -5306,7 +5306,7 @@ cards:
   - drop-down
 - uid: D687E95D-D49C-4766-A6ED-5FFF7948282F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ uses several independent layers of security controls. {{M1}}\n- ______ is a cloud-native SIEM and SOAR solution for detecting and responding to threats. {{M2}}\n- ______ manage how long content is retained and when it can be deleted. {{M3}}"
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- {{M1}} uses several independent layers of security controls.\n- {{M2}} is a cloud-native SIEM and SOAR solution for detecting and responding to threats.\n- {{M3}} manage how long content is retained and when it can be deleted."
   answer: >-
     - Defense in depth: Defense in depth uses several independent layers of security controls.
 
@@ -5476,12 +5476,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Records management: ______ helps classify, preserve, and dispose of governed records.'
+    label: "Records management: helps classify, preserve, and dispose of governed records."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Records management: ______ uses several independent layers of security controls.'
+    label: "Records management: uses several independent layers of security controls."
     expected: false
   tags:
   - sc900
@@ -5489,7 +5489,7 @@ cards:
   - multiple-choice
 - uid: D229D0C8-7D04-4914-BDA0-AB87F8C8F221
   instructions: Select the correct answer from the drop-down list.
-  question: "What security, compliance, or identity term best captures the capability described below?\n\n\"______ helps classify, preserve, and dispose of governed records.\"\n\n{{CHOICE}}"
+  question: "What security, compliance, or identity term best captures the capability described below?\n\n\"{{CHOICE}} helps classify, preserve, and dispose of governed records.\""
   answer: >-
     Records management: Records management helps classify, preserve, and dispose of governed records.
 
@@ -5515,7 +5515,7 @@ cards:
   - drop-down
 - uid: 5C740FA9-4B82-4A4D-B7C7-324F6D429466
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Data loss prevention: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S1}}\n- Records management: ______ helps classify, preserve, and dispose of governed records. {{S2}}\n- Azure Bastion: ______ provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Data loss prevention: Records management helps classify, preserve, and dispose of governed records. {{S1}}\n- Records management: Records management helps classify, preserve, and dispose of governed records. {{S2}}\n- Azure Bastion: Azure Bastion provides browser-based or client-based secure access to VMs without exposing public RDP or SSH ports. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5654,22 +5654,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'eDiscovery: ______ establishes trust so an identity from one organization can access another system.'
+    label: "eDiscovery: establishes trust so an identity from one organization can access another system."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations.'
+    label: "eDiscovery: supports locating, preserving, and reviewing electronic content for investigations."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Identity provider: ______ provides cloud security posture and workload protection capabilities.'
+    label: "Identity provider: provides cloud security posture and workload protection capabilities."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Insider Risk Management: ______ helps identify and investigate potentially risky internal activities.'
+    label: "Insider Risk Management: helps identify and investigate potentially risky internal activities."
     expected: true
   tags:
   - sc900
@@ -5677,7 +5677,7 @@ cards:
   - multiple-choice
 - uid: AE145E44-67A6-4138-B5EA-B57812F6951D
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"______ supports locating, preserving, and reviewing electronic content for investigations.\"\n\n{{CHOICE}}"
+  question: "Identify the security, compliance, or identity concept or service that best fits this definition.\n\n\"{{CHOICE}} supports locating, preserving, and reviewing electronic content for investigations.\""
   answer: >-
     eDiscovery: eDiscovery supports locating, preserving, and reviewing electronic content for investigations.
 
@@ -5703,7 +5703,7 @@ cards:
   - drop-down
 - uid: 7CA45B26-9C97-4D09-A5A7-801063B3D6D8
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- eDiscovery: ______ supports locating, preserving, and reviewing electronic content for investigations. {{S1}}\n- Insider Risk Management: ______ helps protect and investigate devices and endpoints. {{S2}}\n- Microsoft Defender XDR: ______ help confirm that users still require assigned access. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- eDiscovery: eDiscovery supports locating, preserving, and reviewing electronic content for investigations. {{S1}}\n- Insider Risk Management: Microsoft Defender XDR correlates signals across endpoints, identity, email, and cloud applications. {{S2}}\n- Microsoft Defender XDR: eDiscovery supports locating, preserving, and reviewing electronic content for investigations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5752,7 +5752,7 @@ cards:
   - yes-no
 - uid: 7A2EE3E1-F0D4-4CE8-9AFE-DDDA93F9D2DB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- ______ uses several independent layers of security controls. {{M1}}\n- ______ provides data security, compliance, governance, and risk capabilities. {{M2}}\n- ______ supports locating, preserving, and reviewing electronic content for investigations. {{M3}}"
+  question: "Which security, compliance, or identity term corresponds to each description? Select a match for every item.\n\n- {{M1}} uses several independent layers of security controls.\n- {{M2}} provides data security, compliance, governance, and risk capabilities.\n- {{M3}} supports locating, preserving, and reviewing electronic content for investigations."
   answer: >-
     - Defense in depth: Defense in depth uses several independent layers of security controls.
 
@@ -5888,7 +5888,7 @@ cards:
   - single-choice
 - uid: 54ED91BD-4A3A-46C7-8BF7-2FD69B4908E6
   instructions: Select the correct answer from the drop-down list.
-  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"______ helps inspect where classified sensitive content exists.\"\n\n{{CHOICE}}"
+  question: "Which concept or service in security, compliance, or identity corresponds to the capability described here?\n\n\"{{CHOICE}} helps inspect where classified sensitive content exists.\""
   answer: >-
     Content explorer: Content explorer helps inspect where classified sensitive content exists.
 
@@ -5914,7 +5914,7 @@ cards:
   - drop-down
 - uid: BAB3724A-4504-4D40-AC21-A53D09AFD712
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}\n- Federation: Security information and event management collects and analyzes signals to detect threats. {{S2}}\n- Content explorer: ______ helps inspect where classified sensitive content exists. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Network security groups: NSGs apply network traffic filtering rules to subnets and network interfaces. {{S1}}\n- Federation: Content explorer helps inspect where classified sensitive content exists. {{S2}}\n- Content explorer: Content explorer helps inspect where classified sensitive content exists. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5963,7 +5963,7 @@ cards:
   - yes-no
 - uid: 231282C1-FD51-4182-9BB1-DB87FB9BCF9D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- ______ provides data security, compliance, governance, and risk capabilities. {{M1}}\n- ______ helps inspect where classified sensitive content exists. {{M2}}\n- ______ authenticates identities and issues information used by relying applications. {{M3}}"
+  question: "Use the available choices to pair every description with the correct security, compliance, or identity term.\n\n- {{M1}} provides data security, compliance, governance, and risk capabilities.\n- {{M2}} helps inspect where classified sensitive content exists.\n- {{M3}} authenticates identities and issues information used by relying applications."
   answer: >-
     - Microsoft Purview: Microsoft Purview provides data security, compliance, governance, and risk capabilities.
 

@@ -51,7 +51,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Power Platform overview: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    label: "Power Platform overview: Flow error handling uses conditions and run-after configurations to respond to failures."
     expected: false
   - id: C3
     kind: checkbox
@@ -61,7 +61,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Flow run history: ______ provides execution information for diagnosing cloud-flow behavior.'
+    label: "Flow run history: provides execution information for diagnosing cloud-flow behavior."
     expected: true
   tags:
   - pl900
@@ -95,7 +95,7 @@ cards:
   - drop-down
 - uid: 8EC16D04-ABBA-4353-B4EC-6CBC53CE21A1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Custom connectors: ______ integrate APIs not covered by standard connectors. {{S1}}\n- Dataverse relationships: ______ allows supported query operations to run at the data source instead of downloading all rows. {{S2}}\n- Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Custom connectors: Custom connectors integrate APIs not covered by standard connectors. {{S1}}\n- Dataverse relationships: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents. {{S2}}\n- Power Platform overview: Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -239,12 +239,12 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Canvas apps: ______ provide flexible UI design with screens and controls.'
+    label: "Canvas apps: provide flexible UI design with screens and controls."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Canvas apps: ______ defines ownership, security, environments, and deployment rules.'
+    label: "Canvas apps: defines ownership, security, environments, and deployment rules."
     expected: false
   - id: C4
     kind: checkbox
@@ -257,7 +257,7 @@ cards:
   - multiple-choice
 - uid: 1A521401-CABE-4C00-9773-463DC23FFF62
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the Power Platform concept or service represented by this description.\n\n\"______ provide flexible UI design with screens and controls.\"\n\n{{CHOICE}}"
+  question: "Identify the Power Platform concept or service represented by this description.\n\n\"{{CHOICE}} provide flexible UI design with screens and controls.\""
   answer: >-
     Canvas apps: Canvas apps provide flexible UI design with screens and controls.
 
@@ -283,7 +283,7 @@ cards:
   - drop-down
 - uid: 511BA0A2-CDBA-4EDF-8038-01F23FB0020F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Dataverse tables: ______ represent business entities and their columns and rows. {{S1}}\n- Canvas apps: Role-based access limits application actions to authorized people. {{S2}}\n- Environments: ______ separate Power Platform resources, users, and data into managed boundaries. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Dataverse tables: Tables represent business entities and their columns and rows. {{S1}}\n- Canvas apps: Environments separate Power Platform resources, users, and data into managed boundaries. {{S2}}\n- Environments: Environments separate Power Platform resources, users, and data into managed boundaries. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -332,7 +332,7 @@ cards:
   - yes-no
 - uid: 5D6B0535-F9BE-44C7-B1D9-3E83D3010CEE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- ______ is a managed data platform with tables, relationships, and security for business applications. {{M1}}\n- ______ defines ownership, security, environments, and deployment rules. {{M2}}\n- ______ provide flexible UI design with screens and controls. {{M3}}"
+  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- {{M1}} is a managed data platform with tables, relationships, and security for business applications.\n- {{M2}} defines ownership, security, environments, and deployment rules.\n- {{M3}} provide flexible UI design with screens and controls."
   answer: >-
     - Microsoft Dataverse: Dataverse is a managed data platform with tables, relationships, and security for business applications.
 
@@ -468,7 +468,7 @@ cards:
   - single-choice
 - uid: FF8BC66A-1E08-4835-9CDF-DC8111AD78CC
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform concept or service is described below?\n\n\"______ builds secure external-facing business websites.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform concept or service is described below?\n\n\"{{CHOICE}} builds secure external-facing business websites.\""
   answer: >-
     Power Pages: Power Pages builds secure external-facing business websites.
 
@@ -494,7 +494,7 @@ cards:
   - drop-down
 - uid: CFBBEEDD-EA47-47D0-B03A-4126DAD9139C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}\n- Power Pages: ______ apply declarative validation and behavior to supported table forms. {{S2}}\n- Approval flows: Approval actions route a decision to an authorized person. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}\n- Power Pages: Approval actions route a decision to an authorized person. {{S2}}\n- Approval flows: Approval actions route a decision to an authorized person. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -543,7 +543,7 @@ cards:
   - yes-no
 - uid: 7D3829D5-21AF-4321-8263-D04744C98F24
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- ______ builds secure external-facing business websites. {{M1}}\n- ______ may require additional licensing compared with standard capabilities. {{M2}}\n- ______ automate processes through connectors and triggers in cloud services. {{M3}}"
+  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- {{M1}} builds secure external-facing business websites.\n- {{M2}} may require additional licensing compared with standard capabilities.\n- {{M3}} automate processes through connectors and triggers in cloud services."
   answer: >-
     - Power Pages: Power Pages builds secure external-facing business websites.
 
@@ -689,22 +689,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Managed solutions: ______ are intended for controlled deployment in downstream environments.'
+    label: "Managed solutions: are intended for controlled deployment in downstream environments."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Sharing canvas apps: ______ integrate APIs not covered by standard connectors.'
+    label: "Sharing canvas apps: integrate APIs not covered by standard connectors."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Power Automate: ______ automates workflows across apps and services.'
+    label: "Power Automate: automates workflows across apps and services."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Power Automate: ______ allows supported query operations to run at the data source instead of downloading all rows.'
+    label: "Power Automate: allows supported query operations to run at the data source instead of downloading all rows."
     expected: false
   tags:
   - pl900
@@ -712,7 +712,7 @@ cards:
   - multiple-choice
 - uid: E403D247-A2C0-4975-AED7-1BFED9C1DF90
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- Copilot Studio: ______ builds and manages conversational and generative agents. {{S1}}\n- Cloud flows: ______ automate processes through connectors and triggers in cloud services. {{S2}}\n- Copilot capabilities: ______ apply declarative validation and behavior to supported table forms. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Copilot Studio: Copilot Studio builds and manages conversational and generative agents. {{S1}}\n- Cloud flows: Cloud flows automate processes through connectors and triggers in cloud services. {{S2}}\n- Copilot capabilities: Copilot Studio builds and manages conversational and generative agents. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -761,7 +761,7 @@ cards:
   - yes-no
 - uid: 7D3422B9-4775-4599-B040-4E6B8E57483B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For each description, select its matching Power Platform concept or service.\n\n- ______ derive a data-oriented UI from Dataverse tables, forms, and views. {{M1}}\n- ______ may require additional licensing compared with standard capabilities. {{M2}}\n- ______ automate processes through connectors and triggers in cloud services. {{M3}}"
+  question: "For each description, select its matching Power Platform concept or service.\n\n- {{M1}} derive a data-oriented UI from Dataverse tables, forms, and views.\n- {{M2}} may require additional licensing compared with standard capabilities.\n- {{M3}} automate processes through connectors and triggers in cloud services."
   answer: >-
     - Model-driven apps: Model-driven apps derive a data-oriented UI from Dataverse tables, forms, and views.
 
@@ -921,7 +921,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Business process discovery: ______ identifies repetitive, rules-based tasks suitable for automation.'
+    label: "Business process discovery: identifies repetitive, rules-based tasks suitable for automation."
     expected: true
   - id: C2
     kind: checkbox
@@ -931,12 +931,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Desktop flows: ______ automate user-interface interactions on a computer.'
+    label: "Desktop flows: automate user-interface interactions on a computer."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Desktop flows: ______ defines ownership, security, environments, and deployment rules.'
+    label: "Desktop flows: defines ownership, security, environments, and deployment rules."
     expected: false
   tags:
   - pl900
@@ -944,7 +944,7 @@ cards:
   - multiple-choice
 - uid: E7A7D2B3-3887-4239-A830-31F0CFE05E83
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform term best completes the description that follows?\n\n\"______ automate user-interface interactions on a computer.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform term best completes the description that follows?\n\n\"{{CHOICE}} automate user-interface interactions on a computer.\""
   answer: >-
     Desktop flows: Desktop flows automate user-interface interactions on a computer.
 
@@ -970,7 +970,7 @@ cards:
   - drop-down
 - uid: 37924510-956F-42E8-98D6-559B7925C96B
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Identify the Power Platform concept or service represented by each item.\n\n- An automated cloud flow starts when a specified event occurs. {{M1}}\n- ______ runs supported business apps on phones and tablets. {{M2}}\n- Application ______ covers development, testing, deployment, and maintenance of solutions. {{M3}}"
+  question: "Identify the Power Platform concept or service represented by each item.\n\n- An automated cloud flow starts when a specified event occurs. {{M1}}\n- {{M2}} runs supported business apps on phones and tablets.\n- Application {{M3}} covers development, testing, deployment, and maintenance of solutions."
   answer: >-
     - Automated flow trigger: An automated cloud flow starts when a specified event occurs.
 
@@ -1130,17 +1130,17 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Business value of automation: ______ reduces repetitive work while requiring controls and monitoring.'
+    label: "Business value of automation: reduces repetitive work while requiring controls and monitoring."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Custom connectors: ______ runs supported business apps on phones and tablets.'
+    label: "Custom connectors: runs supported business apps on phones and tablets."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Instant flow: ______ provides administration of environments, governance, and resources.'
+    label: "Instant flow: provides administration of environments, governance, and resources."
     expected: false
   - id: C4
     kind: checkbox
@@ -1179,7 +1179,7 @@ cards:
   - drop-down
 - uid: A7895213-E3DC-4DB5-B84C-C376B2FA9FC1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- Copilot Studio: ______ builds and manages conversational and generative agents. {{S1}}\n- Instant flow: Power Pages can authenticate external users and apply site access controls. {{S2}}\n- Agent actions: ______ let an agent invoke approved workflows, APIs, and tools. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Copilot Studio: Copilot Studio builds and manages conversational and generative agents. {{S1}}\n- Instant flow: Actions let an agent invoke approved workflows, APIs, and tools. {{S2}}\n- Agent actions: Actions let an agent invoke approved workflows, APIs, and tools. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1323,12 +1323,12 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Power Platform overview: ______ offers AI capabilities integrated into Power Platform scenarios.'
+    label: "Power Platform overview: offers AI capabilities integrated into Power Platform scenarios."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Approval flows: ______ runs supported business apps on phones and tablets.'
+    label: "Approval flows: runs supported business apps on phones and tablets."
     expected: false
   - id: C4
     kind: checkbox
@@ -1367,7 +1367,7 @@ cards:
   - drop-down
 - uid: B606D688-522E-4DB6-AB07-8F0CB3D9D42A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Instant flow: ______ separate Power Platform resources, users, and data into managed boundaries. {{S1}}\n- Agent knowledge sources: ______ apply declarative validation and behavior to supported table forms. {{S2}}\n- Approval flows: Approval actions route a decision to an authorized person. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Instant flow: Knowledge sources provide information that Copilot Studio agents can use in their responses. {{S1}}\n- Agent knowledge sources: Approval actions route a decision to an authorized person. {{S2}}\n- Approval flows: Approval actions route a decision to an authorized person. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1416,7 +1416,7 @@ cards:
   - yes-no
 - uid: 837DB647-BDE7-424D-B6B0-DD7AF9B4319A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Identify the Power Platform concept or service represented by each item.\n\n- Approval actions route a decision to an authorized person. {{M1}}\n- Flow ______ uses conditions and run-after configurations to respond to failures. {{M2}}\n- ______ runs supported business apps on phones and tablets. {{M3}}"
+  question: "Identify the Power Platform concept or service represented by each item.\n\n- Approval actions route a decision to an authorized person. {{M1}}\n- Flow {{M2}} uses conditions and run-after configurations to respond to failures.\n- {{M3}} runs supported business apps on phones and tablets."
   answer: >-
     - Approval flows: Approval actions route a decision to an authorized person.
 
@@ -1552,7 +1552,7 @@ cards:
   - single-choice
 - uid: 70523606-9CD6-4324-8B30-58DF18507DD4
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform concept or service is described below?\n\n\"______ integrate APIs not covered by standard connectors.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform concept or service is described below?\n\n\"{{CHOICE}} integrate APIs not covered by standard connectors.\""
   answer: >-
     Custom connectors: Custom connectors integrate APIs not covered by standard connectors.
 
@@ -1578,7 +1578,7 @@ cards:
   - drop-down
 - uid: 00BFF889-E4E1-47B9-8BB0-B62582F22945
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Microsoft Dataverse: ______ is a managed data platform with tables, relationships, and security for business applications. {{S1}}\n- Custom connectors: ______ builds secure external-facing business websites. {{S2}}\n- Copilot Studio: ______ builds secure external-facing business websites. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Microsoft Dataverse: Dataverse is a managed data platform with tables, relationships, and security for business applications. {{S1}}\n- Custom connectors: Copilot Studio builds and manages conversational and generative agents. {{S2}}\n- Copilot Studio: Dataverse is a managed data platform with tables, relationships, and security for business applications. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1627,7 +1627,7 @@ cards:
   - yes-no
 - uid: 6C8BCDCE-74D5-4FD0-8476-FD8FFF05C0FB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Select the best Power Platform match for each description.\n\n- ______ integrate APIs not covered by standard connectors. {{M1}}\n- ______ automate user-interface interactions on a computer. {{M2}}\n- ______ builds and manages conversational and generative agents. {{M3}}"
+  question: "Select the best Power Platform match for each description.\n\n- {{M1}} integrate APIs not covered by standard connectors.\n- {{M2}} automate user-interface interactions on a computer.\n- {{M3}} builds and manages conversational and generative agents."
   answer: >-
     - Custom connectors: Custom connectors integrate APIs not covered by standard connectors.
 
@@ -1773,22 +1773,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Delegation: ______ organize defined conversation paths and triggers.'
+    label: "Delegation: organize defined conversation paths and triggers."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Microsoft Dataverse: ______ is a managed data platform with tables, relationships, and security for business applications.'
+    label: "Microsoft Dataverse: is a managed data platform with tables, relationships, and security for business applications."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Microsoft Dataverse: ______ automate user-interface interactions on a computer.'
+    label: "Microsoft Dataverse: automate user-interface interactions on a computer."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Canvas apps: ______ provide flexible UI design with screens and controls.'
+    label: "Canvas apps: provide flexible UI design with screens and controls."
     expected: true
   tags:
   - pl900
@@ -1796,7 +1796,7 @@ cards:
   - multiple-choice
 - uid: 72CE494B-0233-41A2-B9B8-C4F9D72AF0DF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Power BI: ______ connects to data and creates analytics reports and dashboards. {{S1}}\n- Dataverse tables: ______ provide a single-page overview made from pinned tiles in the service. {{S2}}\n- Premium connectors: ______ may require additional licensing compared with standard capabilities. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Power BI: Power BI connects to data and creates analytics reports and dashboards. {{S1}}\n- Dataverse tables: Premium connectors may require additional licensing compared with standard capabilities. {{S2}}\n- Premium connectors: Premium connectors may require additional licensing compared with standard capabilities. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1845,7 +1845,7 @@ cards:
   - yes-no
 - uid: 6E61F588-1175-4AF5-B76F-2AFE130E5C49
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- ______ separate Power Platform resources, users, and data into managed boundaries. {{M1}}\n- Power Platform DLP policies govern which connectors can be used together. {{M2}}\n- ______ represent business entities and their columns and rows. {{M3}}"
+  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- {{M1}} separate Power Platform resources, users, and data into managed boundaries.\n- Power Platform DLP policies govern which connectors can be used together. {{M2}}\n- {{M3}} represent business entities and their columns and rows."
   answer: >-
     - Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
 
@@ -2010,17 +2010,17 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Dataverse relationships: ______ connect records across tables.'
+    label: "Dataverse relationships: connect records across tables."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Dataverse relationships: ______ organize defined conversation paths and triggers.'
+    label: "Dataverse relationships: organize defined conversation paths and triggers."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Copilot Studio: ______ builds and manages conversational and generative agents.'
+    label: "Copilot Studio: builds and manages conversational and generative agents."
     expected: true
   tags:
   - pl900
@@ -2028,7 +2028,7 @@ cards:
   - multiple-choice
 - uid: 2DF44020-CFA9-4892-8A37-84C2F1C6E29B
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform term best completes the description that follows?\n\n\"______ connect records across tables.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform term best completes the description that follows?\n\n\"{{CHOICE}} connect records across tables.\""
   answer: >-
     Dataverse relationships: Relationships connect records across tables.
 
@@ -2054,7 +2054,7 @@ cards:
   - drop-down
 - uid: 2DB7BD57-EFAB-4882-B1F4-46E32E57A2FD
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- ______ builds custom business applications with low-code experiences. {{M1}}\n- ______ contain one or more interactive pages of visuals built from data models. {{M2}}\n- ______ determine operations users can perform on Dataverse data. {{M3}}"
+  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- {{M1}} builds custom business applications with low-code experiences.\n- {{M2}} contain one or more interactive pages of visuals built from data models.\n- {{M3}} determine operations users can perform on Dataverse data."
   answer: >-
     - Power Apps: Power Apps builds custom business applications with low-code experiences.
 
@@ -2214,22 +2214,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Premium connectors: ______ may require additional licensing compared with standard capabilities.'
+    label: "Premium connectors: may require additional licensing compared with standard capabilities."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'AI Builder: ______ provide a single-page overview made from pinned tiles in the service.'
+    label: "AI Builder: provide a single-page overview made from pinned tiles in the service."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Business rules: ______ apply declarative validation and behavior to supported table forms.'
+    label: "Business rules: apply declarative validation and behavior to supported table forms."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Business rules: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    label: "Business rules: Flow error handling uses conditions and run-after configurations to respond to failures."
     expected: false
   tags:
   - pl900
@@ -2237,7 +2237,7 @@ cards:
   - multiple-choice
 - uid: CF1BD909-8BAE-413C-B4C5-BD3CFB7FD8CB
   instructions: Select the correct answer from the drop-down list.
-  question: "Select the Power Platform capability that matches the statement below.\n\n\"______ apply declarative validation and behavior to supported table forms.\"\n\n{{CHOICE}}"
+  question: "Select the Power Platform capability that matches the statement below.\n\n\"{{CHOICE}} apply declarative validation and behavior to supported table forms.\""
   answer: >-
     Business rules: Business rules apply declarative validation and behavior to supported table forms.
 
@@ -2263,7 +2263,7 @@ cards:
   - drop-down
 - uid: 95671686-3C41-4528-B13C-556ABAD78EB0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- App lifecycle management: Application ______ covers development, testing, deployment, and maintenance of solutions. {{S1}}\n- Agent topics: ______ organize defined conversation paths and triggers. {{S2}}\n- Business rules: ______ provide information that Copilot Studio agents can use in their responses. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- App lifecycle management: Application lifecycle management covers development, testing, deployment, and maintenance of solutions. {{S1}}\n- Agent topics: Topics organize defined conversation paths and triggers. {{S2}}\n- Business rules: Application lifecycle management covers development, testing, deployment, and maintenance of solutions. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2402,12 +2402,12 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Delegation: ______ let an agent invoke approved workflows, APIs, and tools.'
+    label: "Delegation: let an agent invoke approved workflows, APIs, and tools."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Copilot capabilities: ______ separate Power Platform resources, users, and data into managed boundaries.'
+    label: "Copilot capabilities: separate Power Platform resources, users, and data into managed boundaries."
     expected: false
   - id: C3
     kind: checkbox
@@ -2417,7 +2417,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Delegation: ______ allows supported query operations to run at the data source instead of downloading all rows.'
+    label: "Delegation: allows supported query operations to run at the data source instead of downloading all rows."
     expected: true
   tags:
   - pl900
@@ -2425,7 +2425,7 @@ cards:
   - multiple-choice
 - uid: 2AFEAD3C-11DE-4B2C-8BDA-576E572A90D3
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the Power Platform concept or service represented by this description.\n\n\"______ allows supported query operations to run at the data source instead of downloading all rows.\"\n\n{{CHOICE}}"
+  question: "Identify the Power Platform concept or service represented by this description.\n\n\"{{CHOICE}} allows supported query operations to run at the data source instead of downloading all rows.\""
   answer: >-
     Delegation: Delegation allows supported query operations to run at the data source instead of downloading all rows.
 
@@ -2451,7 +2451,7 @@ cards:
   - drop-down
 - uid: DFC0D541-676E-4499-999B-211993E7B229
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Low-code governance: ______ defines ownership, security, environments, and deployment rules. {{S1}}\n- Agent topics: ______ organize defined conversation paths and triggers. {{S2}}\n- Delegation: ______ builds secure external-facing business websites. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Low-code governance: Low-code governance defines ownership, security, environments, and deployment rules. {{S1}}\n- Agent topics: Topics organize defined conversation paths and triggers. {{S2}}\n- Delegation: Low-code governance defines ownership, security, environments, and deployment rules. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2500,7 +2500,7 @@ cards:
   - yes-no
 - uid: 7B3B2ACE-79B4-4497-8F24-E1186D922B4D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- ______ package app and automation components for application lifecycle management. {{M1}}\n- ______ is a managed data platform with tables, relationships, and security for business applications. {{M2}}\n- ______ allows supported query operations to run at the data source instead of downloading all rows. {{M3}}"
+  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- {{M1}} package app and automation components for application lifecycle management.\n- {{M2}} is a managed data platform with tables, relationships, and security for business applications.\n- {{M3}} allows supported query operations to run at the data source instead of downloading all rows."
   answer: >-
     - Solutions: Solutions package app and automation components for application lifecycle management.
 
@@ -2636,7 +2636,7 @@ cards:
   - single-choice
 - uid: E783C56E-CC92-4E5F-BD60-953C665C72BE
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform concept or service is described below?\n\n\"______ package app and automation components for application lifecycle management.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform concept or service is described below?\n\n\"{{CHOICE}} package app and automation components for application lifecycle management.\""
   answer: >-
     Solutions: Solutions package app and automation components for application lifecycle management.
 
@@ -2662,7 +2662,7 @@ cards:
   - drop-down
 - uid: FF0328C3-EA99-4490-AE56-D7346BAD7286
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- Licensing concepts: ______ extracts structured data from forms and files. {{S1}}\n- Business process flows: ______ guide users through standardized stages in supported apps. {{S2}}\n- Solutions: ______ extracts structured data from forms and files. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Licensing concepts: Business process flows guide users through standardized stages in supported apps. {{S1}}\n- Business process flows: Business process flows guide users through standardized stages in supported apps. {{S2}}\n- Solutions: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2711,7 +2711,7 @@ cards:
   - yes-no
 - uid: 895E4770-389D-443C-9B9E-47FF30C89768
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For each description, select its matching Power Platform concept or service.\n\n- ______ offers AI capabilities integrated into Power Platform scenarios. {{M1}}\n- ______ package app and automation components for application lifecycle management. {{M2}}\n- ______ provides execution information for diagnosing cloud-flow behavior. {{M3}}"
+  question: "For each description, select its matching Power Platform concept or service.\n\n- {{M1}} offers AI capabilities integrated into Power Platform scenarios.\n- {{M2}} package app and automation components for application lifecycle management.\n- {{M3}} provides execution information for diagnosing cloud-flow behavior."
   answer: >-
     - AI Builder: AI Builder offers AI capabilities integrated into Power Platform scenarios.
 
@@ -2857,22 +2857,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Power BI reports: ______ provide flexible UI design with screens and controls.'
+    label: "Power BI reports: provide flexible UI design with screens and controls."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Managed solutions: ______ guide users through standardized stages in supported apps.'
+    label: "Managed solutions: guide users through standardized stages in supported apps."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Managed solutions: ______ are intended for controlled deployment in downstream environments.'
+    label: "Managed solutions: are intended for controlled deployment in downstream environments."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Agent actions: ______ let an agent invoke approved workflows, APIs, and tools.'
+    label: "Agent actions: let an agent invoke approved workflows, APIs, and tools."
     expected: true
   tags:
   - pl900
@@ -2880,7 +2880,7 @@ cards:
   - multiple-choice
 - uid: 784EBF23-33C7-462A-BDB3-85CDD8B502F0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Data loss prevention policies: ______ connect records across tables. {{S1}}\n- Low-code governance: ______ defines ownership, security, environments, and deployment rules. {{S2}}\n- Managed solutions: ______ connect records across tables. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Data loss prevention policies: Low-code governance defines ownership, security, environments, and deployment rules. {{S1}}\n- Low-code governance: Low-code governance defines ownership, security, environments, and deployment rules. {{S2}}\n- Managed solutions: Power Platform DLP policies govern which connectors can be used together. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2929,7 +2929,7 @@ cards:
   - yes-no
 - uid: 8131F18C-DAEA-4743-B07A-4FE950543380
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Identify the Power Platform concept or service represented by each item.\n\n- ______ provides execution information for diagnosing cloud-flow behavior. {{M1}}\n- ______ provide flexible UI design with screens and controls. {{M2}}\n- Power Platform DLP policies govern which connectors can be used together. {{M3}}"
+  question: "Identify the Power Platform concept or service represented by each item.\n\n- {{M1}} provides execution information for diagnosing cloud-flow behavior.\n- {{M2}} provide flexible UI design with screens and controls.\n- Power Platform DLP policies govern which connectors can be used together. {{M3}}"
   answer: >-
     - Flow run history: Run history provides execution information for diagnosing cloud-flow behavior.
 
@@ -3089,22 +3089,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Power Platform admin center: ______ provides administration of environments, governance, and resources.'
+    label: "Power Platform admin center: provides administration of environments, governance, and resources."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Model-driven apps: ______ derive a data-oriented UI from Dataverse tables, forms, and views.'
+    label: "Model-driven apps: derive a data-oriented UI from Dataverse tables, forms, and views."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Role-based app access: ______ reduces repetitive work while requiring controls and monitoring.'
+    label: "Role-based app access: reduces repetitive work while requiring controls and monitoring."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Power Platform admin center: ______ extracts structured data from forms and files.'
+    label: "Power Platform admin center: extracts structured data from forms and files."
     expected: false
   tags:
   - pl900
@@ -3112,7 +3112,7 @@ cards:
   - multiple-choice
 - uid: 03597C99-963A-4925-9E53-63037B2A19F7
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform term best completes the description that follows?\n\n\"______ provides administration of environments, governance, and resources.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform term best completes the description that follows?\n\n\"{{CHOICE}} provides administration of environments, governance, and resources.\""
   answer: >-
     Power Platform admin center: The Power Platform admin center provides administration of environments, governance, and resources.
 
@@ -3138,7 +3138,7 @@ cards:
   - drop-down
 - uid: B6547D5C-6E4F-47F1-91C2-5003AE825E99
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Select the best Power Platform match for each description.\n\n- Approval actions route a decision to an authorized person. {{M1}}\n- ______ connects to data and creates analytics reports and dashboards. {{M2}}\n- ______ are intended for controlled deployment in downstream environments. {{M3}}"
+  question: "Select the best Power Platform match for each description.\n\n- Approval actions route a decision to an authorized person. {{M1}}\n- {{M2}} connects to data and creates analytics reports and dashboards.\n- {{M3}} are intended for controlled deployment in downstream environments."
   answer: >-
     - Approval flows: Approval actions route a decision to an authorized person.
 
@@ -3298,12 +3298,12 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Power BI reports: ______ represent business entities and their columns and rows.'
+    label: "Power BI reports: represent business entities and their columns and rows."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Custom connectors: ______ is a managed data platform with tables, relationships, and security for business applications.'
+    label: "Custom connectors: is a managed data platform with tables, relationships, and security for business applications."
     expected: false
   - id: C3
     kind: checkbox
@@ -3313,7 +3313,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Power BI reports: ______ contain one or more interactive pages of visuals built from data models.'
+    label: "Power BI reports: contain one or more interactive pages of visuals built from data models."
     expected: true
   tags:
   - pl900
@@ -3321,7 +3321,7 @@ cards:
   - multiple-choice
 - uid: 018B3310-9987-4BB2-A27B-EF41DFE5608C
   instructions: Select the correct answer from the drop-down list.
-  question: "Select the Power Platform capability that matches the statement below.\n\n\"______ contain one or more interactive pages of visuals built from data models.\"\n\n{{CHOICE}}"
+  question: "Select the Power Platform capability that matches the statement below.\n\n\"{{CHOICE}} contain one or more interactive pages of visuals built from data models.\""
   answer: >-
     Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models.
 
@@ -3347,7 +3347,7 @@ cards:
   - drop-down
 - uid: 78ACFC51-5E6C-4CFF-9DC6-51C88882CE86
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Solutions: ______ may require additional licensing compared with standard capabilities. {{S1}}\n- Power BI reports: ______ contain one or more interactive pages of visuals built from data models. {{S2}}\n- Business process discovery: ______ identifies repetitive, rules-based tasks suitable for automation. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Solutions: Power BI reports contain one or more interactive pages of visuals built from data models. {{S1}}\n- Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models. {{S2}}\n- Business process discovery: Process discovery identifies repetitive, rules-based tasks suitable for automation. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3486,22 +3486,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Copilot Studio: ______ builds and manages conversational and generative agents.'
+    label: "Copilot Studio: builds and manages conversational and generative agents."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Custom connectors: ______ let an agent invoke approved workflows, APIs, and tools.'
+    label: "Custom connectors: let an agent invoke approved workflows, APIs, and tools."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'On-premises data gateway: ______ lets supported cloud services access on-premises data securely.'
+    label: "On-premises data gateway: lets supported cloud services access on-premises data securely."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Copilot Studio: ______ provides administration of environments, governance, and resources.'
+    label: "Copilot Studio: provides administration of environments, governance, and resources."
     expected: false
   tags:
   - pl900
@@ -3509,7 +3509,7 @@ cards:
   - multiple-choice
 - uid: 137469C8-7872-4229-A163-33DF28211C50
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the Power Platform concept or service represented by this description.\n\n\"______ builds and manages conversational and generative agents.\"\n\n{{CHOICE}}"
+  question: "Identify the Power Platform concept or service represented by this description.\n\n\"{{CHOICE}} builds and manages conversational and generative agents.\""
   answer: >-
     Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
 
@@ -3535,7 +3535,7 @@ cards:
   - drop-down
 - uid: 69C55E69-483A-48DB-BBC1-FE2E3C38C44B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Business value of automation: ______ guide users through standardized stages in supported apps. {{S1}}\n- Power BI reports: ______ provide a single-page overview made from pinned tiles in the service. {{S2}}\n- Copilot Studio: ______ builds and manages conversational and generative agents. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Business value of automation: Power BI reports contain one or more interactive pages of visuals built from data models. {{S1}}\n- Power BI reports: Copilot Studio builds and manages conversational and generative agents. {{S2}}\n- Copilot Studio: Copilot Studio builds and manages conversational and generative agents. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3584,7 +3584,7 @@ cards:
   - yes-no
 - uid: 599CAD21-1052-417A-A71A-9F87DA687F35
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Select the best Power Platform match for each description.\n\n- ______ builds and manages conversational and generative agents. {{M1}}\n- An automated cloud flow starts when a specified event occurs. {{M2}}\n- ______ package app and automation components for application lifecycle management. {{M3}}"
+  question: "Select the best Power Platform match for each description.\n\n- {{M1}} builds and manages conversational and generative agents.\n- An automated cloud flow starts when a specified event occurs. {{M2}}\n- {{M3}} package app and automation components for application lifecycle management."
   answer: >-
     - Copilot Studio: Copilot Studio builds and manages conversational and generative agents.
 
@@ -3720,7 +3720,7 @@ cards:
   - single-choice
 - uid: A773CE17-E6AA-4C10-B366-09636F2F3856
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform concept or service is described below?\n\n\"______ organize defined conversation paths and triggers.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform concept or service is described below?\n\n\"{{CHOICE}} organize defined conversation paths and triggers.\""
   answer: >-
     Agent topics: Topics organize defined conversation paths and triggers.
 
@@ -3746,7 +3746,7 @@ cards:
   - drop-down
 - uid: 918B9031-AFB9-40E2-A625-60C3C12AAAC6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Power Automate error handling: Power Pages can authenticate external users and apply site access controls. {{S1}}\n- Agent topics: Power Pages can authenticate external users and apply site access controls. {{S2}}\n- Power BI reports: ______ contain one or more interactive pages of visuals built from data models. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Power Automate error handling: Topics organize defined conversation paths and triggers. {{S1}}\n- Agent topics: Power BI reports contain one or more interactive pages of visuals built from data models. {{S2}}\n- Power BI reports: Power BI reports contain one or more interactive pages of visuals built from data models. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3795,7 +3795,7 @@ cards:
   - yes-no
 - uid: 5444DE17-437A-40F9-A8BD-8356840F7654
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- ______ organize defined conversation paths and triggers. {{M1}}\n- ______ allows supported query operations to run at the data source instead of downloading all rows. {{M2}}\n- ______ provides execution information for diagnosing cloud-flow behavior. {{M3}}"
+  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- {{M1}} organize defined conversation paths and triggers.\n- {{M2}} allows supported query operations to run at the data source instead of downloading all rows.\n- {{M3}} provides execution information for diagnosing cloud-flow behavior."
   answer: >-
     - Agent topics: Topics organize defined conversation paths and triggers.
 
@@ -3941,12 +3941,12 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Cloud flows: ______ provide a single-page overview made from pinned tiles in the service.'
+    label: "Cloud flows: provide a single-page overview made from pinned tiles in the service."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Delegation: ______ allows supported query operations to run at the data source instead of downloading all rows.'
+    label: "Delegation: allows supported query operations to run at the data source instead of downloading all rows."
     expected: true
   - id: C3
     kind: checkbox
@@ -3956,7 +3956,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Agent actions: ______ let an agent invoke approved workflows, APIs, and tools.'
+    label: "Agent actions: let an agent invoke approved workflows, APIs, and tools."
     expected: true
   tags:
   - pl900
@@ -3964,7 +3964,7 @@ cards:
   - multiple-choice
 - uid: 24399D79-5E59-4580-A10C-3DB63B9A3C07
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- AI Builder: ______ provides execution information for diagnosing cloud-flow behavior. {{S1}}\n- Power Apps mobile: ______ provides execution information for diagnosing cloud-flow behavior. {{S2}}\n- Power Automate error handling: Flow ______ uses conditions and run-after configurations to respond to failures. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- AI Builder: Power Apps mobile runs supported business apps on phones and tablets. {{S1}}\n- Power Apps mobile: Flow error handling uses conditions and run-after configurations to respond to failures. {{S2}}\n- Power Automate error handling: Flow error handling uses conditions and run-after configurations to respond to failures. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4013,7 +4013,7 @@ cards:
   - yes-no
 - uid: D716E3C2-D6E6-4D5A-9507-E8C60AADD472
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- ______ represent business entities and their columns and rows. {{M1}}\n- ______ offers AI capabilities integrated into Power Platform scenarios. {{M2}}\n- ______ automate processes through connectors and triggers in cloud services. {{M3}}"
+  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- {{M1}} represent business entities and their columns and rows.\n- {{M2}} offers AI capabilities integrated into Power Platform scenarios.\n- {{M3}} automate processes through connectors and triggers in cloud services."
   answer: >-
     - Dataverse tables: Tables represent business entities and their columns and rows.
 
@@ -4173,22 +4173,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Document processing: ______ extracts structured data from forms and files.'
+    label: "Document processing: extracts structured data from forms and files."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Document processing: ______ lets supported cloud services access on-premises data securely.'
+    label: "Document processing: lets supported cloud services access on-premises data securely."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Environments: ______ separate Power Platform resources, users, and data into managed boundaries.'
+    label: "Environments: separate Power Platform resources, users, and data into managed boundaries."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Automated flow trigger: ______ identifies repetitive, rules-based tasks suitable for automation.'
+    label: "Automated flow trigger: identifies repetitive, rules-based tasks suitable for automation."
     expected: false
   tags:
   - pl900
@@ -4196,7 +4196,7 @@ cards:
   - multiple-choice
 - uid: 9B9E6599-3159-42B6-A82D-4A1B5B36B183
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform term best completes the description that follows?\n\n\"______ extracts structured data from forms and files.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform term best completes the description that follows?\n\n\"{{CHOICE}} extracts structured data from forms and files.\""
   answer: >-
     Document processing: Document processing extracts structured data from forms and files.
 
@@ -4222,7 +4222,7 @@ cards:
   - drop-down
 - uid: EB0A5042-C95F-488B-8DC6-02C62C05154F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For each description, select its matching Power Platform concept or service.\n\n- Copilot features assist makers with building or using Power Platform solutions through natural language. {{M1}}\n- ______ let an agent invoke approved workflows, APIs, and tools. {{M2}}\n- ______ builds and manages conversational and generative agents. {{M3}}"
+  question: "For each description, select its matching Power Platform concept or service.\n\n- Copilot features assist makers with building or using Power Platform solutions through natural language. {{M1}}\n- {{M2}} let an agent invoke approved workflows, APIs, and tools.\n- {{M3}} builds and manages conversational and generative agents."
   answer: >-
     - Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language.
 
@@ -4392,12 +4392,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Licensing concepts: ______ represent business entities and their columns and rows.'
+    label: "Licensing concepts: represent business entities and their columns and rows."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Business process discovery: ______ defines ownership, security, environments, and deployment rules.'
+    label: "Business process discovery: defines ownership, security, environments, and deployment rules."
     expected: false
   tags:
   - pl900
@@ -4431,7 +4431,7 @@ cards:
   - drop-down
 - uid: D6C8347F-B213-4998-88C3-B2EF538C931F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}\n- Copilot Studio: ______ builds and manages conversational and generative agents. {{S2}}\n- Automated flow trigger: ______ lets supported cloud services access on-premises data securely. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Licensing concepts: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}\n- Copilot Studio: Copilot Studio builds and manages conversational and generative agents. {{S2}}\n- Automated flow trigger: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4570,7 +4570,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Agent knowledge sources: Application ______ covers development, testing, deployment, and maintenance of solutions.'
+    label: "Agent knowledge sources: Application lifecycle management covers development, testing, deployment, and maintenance of solutions."
     expected: false
   - id: C2
     kind: checkbox
@@ -4619,7 +4619,7 @@ cards:
   - drop-down
 - uid: C3626F86-B3F5-4C79-90AE-922290B21F2C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Review each pairing and decide whether the answer accurately describes the question or concept.\n\n- Document processing: ______ identifies repetitive, rules-based tasks suitable for automation. {{S1}}\n- Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access. {{S2}}\n- Approval flows: ______ represent business entities and their columns and rows. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Document processing: Sharing an app grants selected users access, subject to permissions and data-source access. {{S1}}\n- Sharing canvas apps: Sharing an app grants selected users access, subject to permissions and data-source access. {{S2}}\n- Approval flows: Document processing extracts structured data from forms and files. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4668,7 +4668,7 @@ cards:
   - yes-no
 - uid: E9F046A3-033F-449A-869D-DED1C0A5DA14
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For each description, select its matching Power Platform concept or service.\n\n- ______ may require additional licensing compared with standard capabilities. {{M1}}\n- Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents. {{M2}}\n- Sharing an app grants selected users access, subject to permissions and data-source access. {{M3}}"
+  question: "For each description, select its matching Power Platform concept or service.\n\n- {{M1}} may require additional licensing compared with standard capabilities.\n- Microsoft Power Platform offers low-code tools for apps, automation, data analysis, websites, and agents. {{M2}}\n- Sharing an app grants selected users access, subject to permissions and data-source access. {{M3}}"
   answer: >-
     - Premium connectors: Premium connectors may require additional licensing compared with standard capabilities.
 
@@ -4804,7 +4804,7 @@ cards:
   - single-choice
 - uid: 2604FA1C-E54D-45A5-9B59-41CCDC331E9A
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform concept or service is described below?\n\n\"______ guide users through standardized stages in supported apps.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform concept or service is described below?\n\n\"{{CHOICE}} guide users through standardized stages in supported apps.\""
   answer: >-
     Business process flows: Business process flows guide users through standardized stages in supported apps.
 
@@ -4830,7 +4830,7 @@ cards:
   - drop-down
 - uid: CE8EA887-CA75-43DD-803C-04E06E36D577
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each question-and-answer pair and determine whether the response is accurate.\n\n- Scheduled flow: ______ provides administration of environments, governance, and resources. {{S1}}\n- Agent actions: ______ provides execution information for diagnosing cloud-flow behavior. {{S2}}\n- Business process flows: ______ guide users through standardized stages in supported apps. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Scheduled flow: Actions let an agent invoke approved workflows, APIs, and tools. {{S1}}\n- Agent actions: Business process flows guide users through standardized stages in supported apps. {{S2}}\n- Business process flows: Business process flows guide users through standardized stages in supported apps. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4879,7 +4879,7 @@ cards:
   - yes-no
 - uid: 913AAC92-B418-44F7-9315-6382D51B1D06
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Identify the Power Platform concept or service represented by each item.\n\n- ______ guide users through standardized stages in supported apps. {{M1}}\n- Application ______ covers development, testing, deployment, and maintenance of solutions. {{M2}}\n- ______ derive a data-oriented UI from Dataverse tables, forms, and views. {{M3}}"
+  question: "Identify the Power Platform concept or service represented by each item.\n\n- {{M1}} guide users through standardized stages in supported apps.\n- Application {{M2}} covers development, testing, deployment, and maintenance of solutions.\n- {{M3}} derive a data-oriented UI from Dataverse tables, forms, and views."
   answer: >-
     - Business process flows: Business process flows guide users through standardized stages in supported apps.
 
@@ -4958,7 +4958,7 @@ cards:
   - solution-evaluation
 - uid: 3E6666B7-22E6-41D6-9741-1A92900B1A89
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: "Supply the Power Platform term that completes this statement:\n\nFlow ______ uses conditions and run-after configurations to respond to failures."
+  question: "Which Power Automate feature uses conditions and run-after configurations to respond to failures? ______"
   answer: >-
     Power Automate error handling
 
@@ -5025,7 +5025,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'On-premises data gateway: ______ lets supported cloud services access on-premises data securely.'
+    label: "On-premises data gateway: lets supported cloud services access on-premises data securely."
     expected: true
   - id: C2
     kind: checkbox
@@ -5040,7 +5040,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Power Automate error handling: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    label: "Power Automate error handling: Flow error handling uses conditions and run-after configurations to respond to failures."
     expected: true
   tags:
   - pl900
@@ -5048,7 +5048,7 @@ cards:
   - multiple-choice
 - uid: EBF4CE2D-FEE8-4DBE-BE7A-90F1474C5CAE
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- App lifecycle management: Power Platform license requirements depend on products, capabilities, users, and connector use. {{S1}}\n- Document processing: ______ provide a single-page overview made from pinned tiles in the service. {{S2}}\n- Flow run history: ______ provides execution information for diagnosing cloud-flow behavior. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- App lifecycle management: Document processing extracts structured data from forms and files. {{S1}}\n- Document processing: Run history provides execution information for diagnosing cloud-flow behavior. {{S2}}\n- Flow run history: Run history provides execution information for diagnosing cloud-flow behavior. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5097,7 +5097,7 @@ cards:
   - yes-no
 - uid: 4D7818D2-7483-4678-A3B3-2B5C94A322E6
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Select the best Power Platform match for each description.\n\n- ______ builds secure external-facing business websites. {{M1}}\n- ______ provide a single-page overview made from pinned tiles in the service. {{M2}}\n- ______ provides execution information for diagnosing cloud-flow behavior. {{M3}}"
+  question: "Select the best Power Platform match for each description.\n\n- {{M1}} builds secure external-facing business websites.\n- {{M2}} provide a single-page overview made from pinned tiles in the service.\n- {{M3}} provides execution information for diagnosing cloud-flow behavior."
   answer: >-
     - Power Pages: Power Pages builds secure external-facing business websites.
 
@@ -5257,22 +5257,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Power Platform admin center: ______ provides administration of environments, governance, and resources.'
+    label: "Power Platform admin center: provides administration of environments, governance, and resources."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Power Pages: Application ______ covers development, testing, deployment, and maintenance of solutions.'
+    label: "Power Pages: Application lifecycle management covers development, testing, deployment, and maintenance of solutions."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'On-premises data gateway: ______ lets supported cloud services access on-premises data securely.'
+    label: "On-premises data gateway: lets supported cloud services access on-premises data securely."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'On-premises data gateway: ______ builds custom business applications with low-code experiences.'
+    label: "On-premises data gateway: builds custom business applications with low-code experiences."
     expected: false
   tags:
   - pl900
@@ -5280,7 +5280,7 @@ cards:
   - multiple-choice
 - uid: BD37FAB2-E934-4F5B-9A0E-EC85F554AFFB
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform term best completes the description that follows?\n\n\"______ lets supported cloud services access on-premises data securely.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform term best completes the description that follows?\n\n\"{{CHOICE}} lets supported cloud services access on-premises data securely.\""
   answer: >-
     On-premises data gateway: An on-premises data gateway lets supported cloud services access on-premises data securely.
 
@@ -5306,7 +5306,7 @@ cards:
   - drop-down
 - uid: 272A16F2-E6C1-46FF-B87C-3A2B357DEB64
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- ______ apply declarative validation and behavior to supported table forms. {{M1}}\n- Power Pages can authenticate external users and apply site access controls. {{M2}}\n- An instant cloud flow starts through a user-triggered action. {{M3}}"
+  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- {{M1}} apply declarative validation and behavior to supported table forms.\n- Power Pages can authenticate external users and apply site access controls. {{M2}}\n- An instant cloud flow starts through a user-triggered action. {{M3}}"
   answer: >-
     - Business rules: Business rules apply declarative validation and behavior to supported table forms.
 
@@ -5471,17 +5471,17 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Role-based app access: ______ runs supported business apps on phones and tablets.'
+    label: "Role-based app access: runs supported business apps on phones and tablets."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Power Platform admin center: ______ provides administration of environments, governance, and resources.'
+    label: "Power Platform admin center: provides administration of environments, governance, and resources."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Power Automate error handling: ______ may require additional licensing compared with standard capabilities.'
+    label: "Power Automate error handling: may require additional licensing compared with standard capabilities."
     expected: false
   tags:
   - pl900
@@ -5515,7 +5515,7 @@ cards:
   - drop-down
 - uid: 9816350F-13BC-4666-9EEF-24098E4D33B0
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Evaluate the proposed responses below: does each one correctly answer its question?\n\n- Power Apps: ______ builds custom business applications with low-code experiences. {{S1}}\n- Custom connectors: ______ integrate APIs not covered by standard connectors. {{S2}}\n- Role-based app access: ______ determine operations users can perform on Dataverse data. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Power Apps: Power Apps builds custom business applications with low-code experiences. {{S1}}\n- Custom connectors: Custom connectors integrate APIs not covered by standard connectors. {{S2}}\n- Role-based app access: Power Apps builds custom business applications with low-code experiences. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5654,22 +5654,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Business value of automation: ______ automates workflows across apps and services.'
+    label: "Business value of automation: automates workflows across apps and services."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Power Platform admin center: Flow ______ uses conditions and run-after configurations to respond to failures.'
+    label: "Power Platform admin center: Flow error handling uses conditions and run-after configurations to respond to failures."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Dataverse relationships: ______ connect records across tables.'
+    label: "Dataverse relationships: connect records across tables."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Business value of automation: ______ reduces repetitive work while requiring controls and monitoring.'
+    label: "Business value of automation: reduces repetitive work while requiring controls and monitoring."
     expected: true
   tags:
   - pl900
@@ -5677,7 +5677,7 @@ cards:
   - multiple-choice
 - uid: 5B3C9D6B-A0E1-4F95-A656-9A3D633F15B3
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the Power Platform concept or service represented by this description.\n\n\"______ reduces repetitive work while requiring controls and monitoring.\"\n\n{{CHOICE}}"
+  question: "Identify the Power Platform concept or service represented by this description.\n\n\"{{CHOICE}} reduces repetitive work while requiring controls and monitoring.\""
   answer: >-
     Business value of automation: Automation reduces repetitive work while requiring controls and monitoring.
 
@@ -5703,7 +5703,7 @@ cards:
   - drop-down
 - uid: ADE25B0B-AAF6-4647-9EE2-97815257B2A6
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each pair below, decide whether the proposed answer correctly addresses its question.\n\n- Automated flow trigger: ______ lets supported cloud services access on-premises data securely. {{S1}}\n- Business value of automation: ______ lets supported cloud services access on-premises data securely. {{S2}}\n- Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Automated flow trigger: Automation reduces repetitive work while requiring controls and monitoring. {{S1}}\n- Business value of automation: Copilot features assist makers with building or using Power Platform solutions through natural language. {{S2}}\n- Copilot capabilities: Copilot features assist makers with building or using Power Platform solutions through natural language. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5752,7 +5752,7 @@ cards:
   - yes-no
 - uid: 6029D28C-1727-4CB1-9F6B-3647F808C55C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- ______ separate Power Platform resources, users, and data into managed boundaries. {{M1}}\n- ______ reduces repetitive work while requiring controls and monitoring. {{M2}}\n- An automated cloud flow starts when a specified event occurs. {{M3}}"
+  question: "Choose the Power Platform concept or service that corresponds to every description.\n\n- {{M1}} separate Power Platform resources, users, and data into managed boundaries.\n- {{M2}} reduces repetitive work while requiring controls and monitoring.\n- An automated cloud flow starts when a specified event occurs. {{M3}}"
   answer: >-
     - Environments: Environments separate Power Platform resources, users, and data into managed boundaries.
 
@@ -5835,7 +5835,7 @@ cards:
   - single-choice
 - uid: 65F7070B-9C2C-4F0B-81C1-CC83ACB83296
   instructions: Fill in the blank from memory, then reveal the answer to check yourself.
-  question: "Which Power Platform term belongs in the blank below?\n\nApplication ______ covers development, testing, deployment, and maintenance of solutions."
+  question: "Which discipline covers the development, testing, deployment, and maintenance of Power Platform solutions? ______"
   answer: >-
     App lifecycle management
 
@@ -5888,7 +5888,7 @@ cards:
   - single-choice
 - uid: D585DC66-AD10-4C75-8CD2-BEF82616DC31
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Power Platform concept or service is described below?\n\n\"______ identifies repetitive, rules-based tasks suitable for automation.\"\n\n{{CHOICE}}"
+  question: "Which Power Platform concept or service is described below?\n\n\"{{CHOICE}} identifies repetitive, rules-based tasks suitable for automation.\""
   answer: >-
     Business process discovery: Process discovery identifies repetitive, rules-based tasks suitable for automation.
 
@@ -5914,7 +5914,7 @@ cards:
   - drop-down
 - uid: FB6201A6-B855-42A6-975C-3C717D5EA43D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For every item, judge whether the answer matches the question it accompanies.\n\n- Data loss prevention policies: Application ______ covers development, testing, deployment, and maintenance of solutions. {{S1}}\n- Business process discovery: Application ______ covers development, testing, deployment, and maintenance of solutions. {{S2}}\n- Power Fx: ______ is a formula language used for app logic and data operations. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Data loss prevention policies: Process discovery identifies repetitive, rules-based tasks suitable for automation. {{S1}}\n- Business process discovery: Power Fx is a formula language used for app logic and data operations. {{S2}}\n- Power Fx: Power Fx is a formula language used for app logic and data operations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5963,7 +5963,7 @@ cards:
   - yes-no
 - uid: BFF8CAB1-4930-442A-90C7-191C083FE2C6
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- ______ provide a single-page overview made from pinned tiles in the service. {{M1}}\n- Power Platform DLP policies govern which connectors can be used together. {{M2}}\n- ______ identifies repetitive, rules-based tasks suitable for automation. {{M3}}"
+  question: "Pair each description with the appropriate Power Platform concept or service.\n\n- {{M1}} provide a single-page overview made from pinned tiles in the service.\n- Power Platform DLP policies govern which connectors can be used together. {{M2}}\n- {{M3}} identifies repetitive, rules-based tasks suitable for automation."
   answer: >-
     - Power BI dashboards: Power BI dashboards provide a single-page overview made from pinned tiles in the service.
 

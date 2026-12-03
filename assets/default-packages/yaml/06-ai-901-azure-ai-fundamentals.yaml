@@ -51,12 +51,12 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Prompt injection: ______ combines instructions, context, and available tools to perform a bounded task.'
+    label: "Prompt injection: combines instructions, context, and available tools to perform a bounded task."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Responsible AI fairness: ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups.'
+    label: "Responsible AI fairness: means evaluating and mitigating systematic differences in AI outcomes across affected groups."
     expected: true
   - id: C4
     kind: checkbox
@@ -69,7 +69,7 @@ cards:
   - multiple-choice
 - uid: 9F66CDF6-2AF3-43AF-AD96-32363D4076FE
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ means evaluating and mitigating systematic differences in AI outcomes across affected groups.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} means evaluating and mitigating systematic differences in AI outcomes across affected groups."
   answer: >-
     Responsible AI fairness: Fairness means evaluating and mitigating systematic differences in AI outcomes across affected groups.
 
@@ -95,7 +95,7 @@ cards:
   - drop-down
 - uid: BB541E15-D22F-44E2-B974-E0E6F888E07E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Responsible AI Fairness pairing: does the named concept or service match its description?\n\n- Structured extraction: An agent client sends user messages and receives agent replies through an SDK or API. {{S1}}\n- Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S2}}\n- Responsible AI fairness: An agent client sends user messages and receives agent replies through an SDK or API. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Structured extraction: Agent tools let an agent call external functions, APIs, or data systems. {{S1}}\n- Agent tools: Agent tools let an agent call external functions, APIs, or data systems. {{S2}}\n- Responsible AI fairness: Structured extraction maps unstructured content into defined fields and types. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -234,17 +234,17 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Confidence and validation: ______ includes examples of desired inputs and outputs.'
+    label: "Confidence and validation: includes examples of desired inputs and outputs."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Responsible AI privacy: ______ means limiting collection, exposure, and retention of personal data in an AI solution.'
+    label: "Responsible AI privacy: means limiting collection, exposure, and retention of personal data in an AI solution."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Responsible AI privacy: ______ identifies or describes visual content without necessarily generating new images.'
+    label: "Responsible AI privacy: identifies or describes visual content without necessarily generating new images."
     expected: false
   - id: C4
     kind: checkbox
@@ -257,7 +257,7 @@ cards:
   - multiple-choice
 - uid: B82F3FF6-F21F-4F42-AD89-55154AD7E9DA
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ means limiting collection, exposure, and retention of personal data in an AI solution.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} means limiting collection, exposure, and retention of personal data in an AI solution."
   answer: >-
     Responsible AI privacy: Privacy means limiting collection, exposure, and retention of personal data in an AI solution.
 
@@ -283,7 +283,7 @@ cards:
   - drop-down
 - uid: 364845BE-87D3-420A-9BA6-808C700F4203
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Responsible AI Privacy pairing: does the named concept or service match its description?\n\n- Speech to text: ______ identifies important subjects or phrases in text. {{S1}}\n- Context window: ______ is the amount of input and output context a model can consider in one interaction. {{S2}}\n- Responsible AI privacy: ______ identifies important subjects or phrases in text. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Speech to text: A context window is the amount of input and output context a model can consider in one interaction. {{S1}}\n- Context window: A context window is the amount of input and output context a model can consider in one interaction. {{S2}}\n- Responsible AI privacy: Speech-to-text technology transcribes spoken audio into written text. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -332,7 +332,7 @@ cards:
   - yes-no
 - uid: 86C6F202-A851-46E9-A350-04C0E4A44115
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Responsible AI Privacy concept or service.\n\n- ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{M1}}\n- ______ extracts structured meaning from documents and multimodal inputs. {{M2}}\n- ______ maps unstructured content into defined fields and types. {{M3}}"
+  question: "Connect each definition below with its corresponding Responsible AI Privacy concept or service.\n\n- {{M1}} means limiting collection, exposure, and retention of personal data in an AI solution.\n- {{M2}} extracts structured meaning from documents and multimodal inputs.\n- {{M3}} maps unstructured content into defined fields and types."
   answer: >-
     - Responsible AI privacy: Privacy means limiting collection, exposure, and retention of personal data in an AI solution.
 
@@ -468,7 +468,7 @@ cards:
   - single-choice
 - uid: D69B6B9F-90F1-4545-A7A8-0D2E44BB3BF8
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ requires people and organizations to remain responsible for AI decisions and oversight.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} requires people and organizations to remain responsible for AI decisions and oversight."
   answer: >-
     Responsible AI accountability: Accountability requires people and organizations to remain responsible for AI decisions and oversight.
 
@@ -494,7 +494,7 @@ cards:
   - drop-down
 - uid: E6667760-3886-4880-98B6-5AEEDE870330
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Responsible AI Accountability pairing: does the named concept or service match its description?\n\n- Key phrase extraction: ______ identifies important subjects or phrases in text. {{S1}}\n- Responsible AI accountability: ______ are text fragments processed by a language model and counted against context and usage limits. {{S2}}\n- REST endpoint: ______ exposes an AI capability over HTTP with defined inputs and outputs. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Key phrase extraction: Key phrase extraction identifies important subjects or phrases in text. {{S1}}\n- Responsible AI accountability: A REST endpoint exposes an AI capability over HTTP with defined inputs and outputs. {{S2}}\n- REST endpoint: A REST endpoint exposes an AI capability over HTTP with defined inputs and outputs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -543,7 +543,7 @@ cards:
   - yes-no
 - uid: 578E3784-2222-4670-B783-FE8289EB8062
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Responsible AI Accountability concept or service.\n\n- ______ evaluates task completion, safety, and tool use under representative prompts. {{M1}}\n- Inference choices balance output quality against response time and token-based costs. {{M2}}\n- ______ requires people and organizations to remain responsible for AI decisions and oversight. {{M3}}"
+  question: "Connect each definition below with its corresponding Responsible AI Accountability concept or service.\n\n- {{M1}} evaluates task completion, safety, and tool use under representative prompts.\n- Inference choices balance output quality against response time and token-based costs. {{M2}}\n- {{M3}} requires people and organizations to remain responsible for AI decisions and oversight."
   answer: >-
     - Agent testing: Agent testing evaluates task completion, safety, and tool use under representative prompts.
 
@@ -689,7 +689,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Information extraction pipeline: ______ ingests files, applies AI analysis, validates results, and stores structured output.'
+    label: "Information extraction pipeline: ingests files, applies AI analysis, validates results, and stores structured output."
     expected: true
   - id: C2
     kind: checkbox
@@ -699,12 +699,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Model deployment: ______ lets a client application interact programmatically with supported AI resources.'
+    label: "Model deployment: lets a client application interact programmatically with supported AI resources."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Responsible AI inclusiveness: ______ requires AI to work for users with diverse abilities and needs.'
+    label: "Responsible AI inclusiveness: requires AI to work for users with diverse abilities and needs."
     expected: true
   tags:
   - ai901
@@ -712,7 +712,7 @@ cards:
   - multiple-choice
 - uid: D755B354-537F-4CF2-B15D-3B6C36A2E19F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Large Language Model pairing: does the named concept or service match its description?\n\n- Large language model: ______ predicts sequences of tokens based on patterns learned during training. {{S1}}\n- Prompt injection: ______ explains AI capabilities, limitations, and the fact that users interact with AI. {{S2}}\n- Image understanding: ______ requires people and organizations to remain responsible for AI decisions and oversight. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Large language model: A large language model predicts sequences of tokens based on patterns learned during training. {{S1}}\n- Prompt injection: Image understanding identifies or describes visual content without necessarily generating new images. {{S2}}\n- Image understanding: A large language model predicts sequences of tokens based on patterns learned during training. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -761,7 +761,7 @@ cards:
   - yes-no
 - uid: A7F96C3D-65F9-42AA-82C4-AADA905E19A6
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Large Language Model concept or service.\n\n- ______ ingests files, applies AI analysis, validates results, and stores structured output. {{M1}}\n- ______ predicts sequences of tokens based on patterns learned during training. {{M2}}\n- ______ condenses source content while preserving important information. {{M3}}"
+  question: "Connect each definition below with its corresponding Large Language Model concept or service.\n\n- {{M1}} ingests files, applies AI analysis, validates results, and stores structured output.\n- {{M2}} predicts sequences of tokens based on patterns learned during training.\n- {{M3}} condenses source content while preserving important information."
   answer: >-
     - Information extraction pipeline: An extraction pipeline ingests files, applies AI analysis, validates results, and stores structured output.
 
@@ -921,17 +921,17 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'REST endpoint: ______ exposes an AI capability over HTTP with defined inputs and outputs.'
+    label: "REST endpoint: exposes an AI capability over HTTP with defined inputs and outputs."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Tokens: ______ are text fragments processed by a language model and counted against context and usage limits.'
+    label: "Tokens: are text fragments processed by a language model and counted against context and usage limits."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Video understanding: ______ can extract content and meaning from recorded speech and sounds.'
+    label: "Video understanding: can extract content and meaning from recorded speech and sounds."
     expected: false
   - id: C4
     kind: checkbox
@@ -944,7 +944,7 @@ cards:
   - multiple-choice
 - uid: 4CD59756-B59E-4EC8-A09D-1BF4FF765A0A
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ are text fragments processed by a language model and counted against context and usage limits.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} are text fragments processed by a language model and counted against context and usage limits."
   answer: >-
     Tokens: Tokens are text fragments processed by a language model and counted against context and usage limits.
 
@@ -970,7 +970,7 @@ cards:
   - drop-down
 - uid: A2C528CB-3C10-40DF-9D90-03B9F431FA0A
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Context Window concept or service.\n\n- ______ is the amount of input and output context a model can consider in one interaction. {{M1}}\n- ______ estimates the emotional polarity expressed in text. {{M2}}\n- Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M3}}"
+  question: "Connect each definition below with its corresponding Context Window concept or service.\n\n- {{M1}} is the amount of input and output context a model can consider in one interaction.\n- {{M2}} estimates the emotional polarity expressed in text.\n- Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M3}}"
   answer: >-
     - Context window: A context window is the amount of input and output context a model can consider in one interaction.
 
@@ -1130,7 +1130,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Temperature: ______ lets a client application interact programmatically with supported AI resources.'
+    label: "Temperature: lets a client application interact programmatically with supported AI resources."
     expected: false
   - id: C2
     kind: checkbox
@@ -1140,12 +1140,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Temperature: ______ controls randomness in generation; lower settings tend to produce more consistent output.'
+    label: "Temperature: controls randomness in generation; lower settings tend to produce more consistent output."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Secrets management: ______ is an attempt to redirect an AI system through untrusted input.'
+    label: "Secrets management: is an attempt to redirect an AI system through untrusted input."
     expected: false
   tags:
   - ai901
@@ -1153,7 +1153,7 @@ cards:
   - multiple-choice
 - uid: D9A7AD55-F268-48CA-AF75-A5202F560268
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ controls randomness in generation; lower settings tend to produce more consistent output.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} controls randomness in generation; lower settings tend to produce more consistent output."
   answer: >-
     Temperature: Temperature controls randomness in generation; lower settings tend to produce more consistent output.
 
@@ -1179,7 +1179,7 @@ cards:
   - drop-down
 - uid: 4313F946-58F8-41A2-9630-28AB48E25A0A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Temperature pairing: does the named concept or service match its description?\n\n- Responsible AI privacy: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S1}}\n- Temperature: ______ is an attempt to redirect an AI system through untrusted input. {{S2}}\n- Responsible AI accountability: ______ is an attempt to redirect an AI system through untrusted input. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Responsible AI privacy: Privacy means limiting collection, exposure, and retention of personal data in an AI solution. {{S1}}\n- Temperature: Accountability requires people and organizations to remain responsible for AI decisions and oversight. {{S2}}\n- Responsible AI accountability: Privacy means limiting collection, exposure, and retention of personal data in an AI solution. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1318,7 +1318,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Text sentiment analysis: ______ estimates the emotional polarity expressed in text.'
+    label: "Text sentiment analysis: estimates the emotional polarity expressed in text."
     expected: true
   - id: C2
     kind: checkbox
@@ -1328,12 +1328,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'RAG: ______ predicts sequences of tokens based on patterns learned during training.'
+    label: "RAG: predicts sequences of tokens based on patterns learned during training."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Key phrase extraction: ______ means limiting collection, exposure, and retention of personal data in an AI solution.'
+    label: "Key phrase extraction: means limiting collection, exposure, and retention of personal data in an AI solution."
     expected: false
   tags:
   - ai901
@@ -1367,7 +1367,7 @@ cards:
   - drop-down
 - uid: 1A2490B6-DC22-4C39-9957-53023EAE3202
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each RAG pairing: does the named concept or service match its description?\n\n- RAG: Optical character recognition turns visible characters in images into machine-readable text. {{S1}}\n- Multimodal models: ______ can process or generate more than one type of content such as text and images. {{S2}}\n- Prompt injection: Optical character recognition turns visible characters in images into machine-readable text. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- RAG: Multimodal models can process or generate more than one type of content such as text and images. {{S1}}\n- Multimodal models: Multimodal models can process or generate more than one type of content such as text and images. {{S2}}\n- Prompt injection: Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1416,7 +1416,7 @@ cards:
   - yes-no
 - uid: FB98351F-6E1B-4040-9430-092333C17641
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding RAG concept or service.\n\n- Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M1}}\n- ______ combines instructions, context, and available tools to perform a bounded task. {{M2}}\n- ______ identifies important subjects or phrases in text. {{M3}}"
+  question: "Connect each definition below with its corresponding RAG concept or service.\n\n- Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{M1}}\n- {{M2}} combines instructions, context, and available tools to perform a bounded task.\n- {{M3}} identifies important subjects or phrases in text."
   answer: >-
     - RAG: Retrieval-augmented generation retrieves relevant content before a model composes an answer.
 
@@ -1552,7 +1552,7 @@ cards:
   - single-choice
 - uid: A0E6270B-2DC2-4F6A-9293-DAF56D9984E6
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ is an attempt to redirect an AI system through untrusted input.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} is an attempt to redirect an AI system through untrusted input."
   answer: >-
     Prompt injection: Prompt injection is an attempt to redirect an AI system through untrusted input.
 
@@ -1578,7 +1578,7 @@ cards:
   - drop-down
 - uid: 484463C9-4EE6-4297-8297-DCBB2FA6BBE7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Prompt Injection pairing: does the named concept or service match its description?\n\n- Information extraction pipeline: ______ can process or generate more than one type of content such as text and images. {{S1}}\n- Responsible tool execution: A Python AI client typically supplies authentication, an endpoint, and request payloads. {{S2}}\n- Prompt injection: ______ is an attempt to redirect an AI system through untrusted input. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Information extraction pipeline: Actions triggered by AI should use least privilege and appropriate approval gates. {{S1}}\n- Responsible tool execution: Prompt injection is an attempt to redirect an AI system through untrusted input. {{S2}}\n- Prompt injection: Prompt injection is an attempt to redirect an AI system through untrusted input. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1627,7 +1627,7 @@ cards:
   - yes-no
 - uid: 63D9A816-D641-4CFA-8FB8-1DFCEC23A2F2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Prompt Injection concept or service.\n\n- ______ estimates the emotional polarity expressed in text. {{M1}}\n- ______ includes examples of desired inputs and outputs. {{M2}}\n- ______ is an attempt to redirect an AI system through untrusted input. {{M3}}"
+  question: "Connect each definition below with its corresponding Prompt Injection concept or service.\n\n- {{M1}} estimates the emotional polarity expressed in text.\n- {{M2}} includes examples of desired inputs and outputs.\n- {{M3}} is an attempt to redirect an AI system through untrusted input."
   answer: >-
     - Text sentiment analysis: Sentiment analysis estimates the emotional polarity expressed in text.
 
@@ -1773,22 +1773,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Large language model: ______ predicts sequences of tokens based on patterns learned during training.'
+    label: "Large language model: predicts sequences of tokens based on patterns learned during training."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: "System instructions: ______ define the assistant's role and persistent behavioral constraints."
+    label: "System instructions: define the assistant's role and persistent behavioral constraints."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'OCR: ______ can extract content and meaning from recorded speech and sounds.'
+    label: "OCR: can extract content and meaning from recorded speech and sounds."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'System instructions: ______ can process or generate more than one type of content such as text and images.'
+    label: "System instructions: can process or generate more than one type of content such as text and images."
     expected: false
   tags:
   - ai901
@@ -1796,7 +1796,7 @@ cards:
   - multiple-choice
 - uid: 16A837FF-2D93-41DE-B8D7-DCEA41AC695F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each User Prompt pairing: does the named concept or service match its description?\n\n- Foundry SDK: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S1}}\n- Single agent: ______ combines instructions, context, and available tools to perform a bounded task. {{S2}}\n- User prompt: ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Foundry SDK: A single agent combines instructions, context, and available tools to perform a bounded task. {{S1}}\n- Single agent: A single agent combines instructions, context, and available tools to perform a bounded task. {{S2}}\n- User prompt: The Foundry SDK lets a client application interact programmatically with supported AI resources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1845,7 +1845,7 @@ cards:
   - yes-no
 - uid: 2B2E1882-BED8-42A1-A297-8179D8114082
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding User Prompt concept or service.\n\n- ______ expresses the immediate request sent to the model. {{M1}}\n- ______ requires AI to work for users with diverse abilities and needs. {{M2}}\n- Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{M3}}"
+  question: "Connect each definition below with its corresponding User Prompt concept or service.\n\n- {{M1}} expresses the immediate request sent to the model.\n- {{M2}} requires AI to work for users with diverse abilities and needs.\n- Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{M3}}"
   answer: >-
     - User prompt: A user prompt expresses the immediate request sent to the model.
 
@@ -2005,17 +2005,17 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Image understanding: ______ finds mentions such as people, places, and organizations in text.'
+    label: "Image understanding: finds mentions such as people, places, and organizations in text."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Few-shot prompting: ______ includes examples of desired inputs and outputs.'
+    label: "Few-shot prompting: includes examples of desired inputs and outputs."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Temperature: ______ controls randomness in generation; lower settings tend to produce more consistent output.'
+    label: "Temperature: controls randomness in generation; lower settings tend to produce more consistent output."
     expected: true
   - id: C4
     kind: checkbox
@@ -2028,7 +2028,7 @@ cards:
   - multiple-choice
 - uid: A0DB57A0-6C4E-43F0-9DD7-FD53C6892A63
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ includes examples of desired inputs and outputs.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} includes examples of desired inputs and outputs."
   answer: >-
     Few-shot prompting: Few-shot prompting includes examples of desired inputs and outputs.
 
@@ -2054,7 +2054,7 @@ cards:
   - drop-down
 - uid: 3A9CFFFC-C53F-444A-9C58-4B1111748432
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Model Deployment concept or service.\n\n- Speech-to-text technology transcribes spoken audio into written text. {{M1}}\n- ______ estimates the emotional polarity expressed in text. {{M2}}\n- ______ makes a selected model available through an endpoint and configuration. {{M3}}"
+  question: "Connect each definition below with its corresponding Model Deployment concept or service.\n\n- Speech-to-text technology transcribes spoken audio into written text. {{M1}}\n- {{M2}} estimates the emotional polarity expressed in text.\n- {{M3}} makes a selected model available through an endpoint and configuration."
   answer: >-
     - Speech to text: Speech-to-text technology transcribes spoken audio into written text.
 
@@ -2263,7 +2263,7 @@ cards:
   - drop-down
 - uid: C683FC27-3785-41EA-9A7D-1B62F1CECE04
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Model Capability Selection pairing: does the named concept or service match its description?\n\n- Information extraction pipeline: ______ includes examples of desired inputs and outputs. {{S1}}\n- Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S2}}\n- Multimodal models: ______ extracts structured meaning from documents and multimodal inputs. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Information extraction pipeline: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S1}}\n- Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S2}}\n- Multimodal models: An extraction pipeline ingests files, applies AI analysis, validates results, and stores structured output. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2402,22 +2402,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Foundry SDK: ______ controls randomness in generation; lower settings tend to produce more consistent output.'
+    label: "Foundry SDK: controls randomness in generation; lower settings tend to produce more consistent output."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Foundry SDK: ______ lets a client application interact programmatically with supported AI resources.'
+    label: "Foundry SDK: lets a client application interact programmatically with supported AI resources."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Responsible AI inclusiveness: ______ requires AI to work for users with diverse abilities and needs.'
+    label: "Responsible AI inclusiveness: requires AI to work for users with diverse abilities and needs."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Image generation: ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups.'
+    label: "Image generation: means evaluating and mitigating systematic differences in AI outcomes across affected groups."
     expected: false
   tags:
   - ai901
@@ -2425,7 +2425,7 @@ cards:
   - multiple-choice
 - uid: 3962F0EE-8A1D-4E1E-A504-2A035D66C2C7
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ lets a client application interact programmatically with supported AI resources.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} lets a client application interact programmatically with supported AI resources."
   answer: >-
     Foundry SDK: The Foundry SDK lets a client application interact programmatically with supported AI resources.
 
@@ -2451,7 +2451,7 @@ cards:
   - drop-down
 - uid: D7D0337B-B46F-48A5-9710-24CD4FE41188
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Foundry SDK pairing: does the named concept or service match its description?\n\n- Foundry SDK: ______ lets a client application interact programmatically with supported AI resources. {{S1}}\n- Structured extraction: ______ models synthesize new visual content from text or other inputs. {{S2}}\n- Secrets management: ______ are text fragments processed by a language model and counted against context and usage limits. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Foundry SDK: The Foundry SDK lets a client application interact programmatically with supported AI resources. {{S1}}\n- Structured extraction: Secrets management protects keys and credentials through restricted storage and rotation. {{S2}}\n- Secrets management: The Foundry SDK lets a client application interact programmatically with supported AI resources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2500,7 +2500,7 @@ cards:
   - yes-no
 - uid: F6A89149-A2E8-4245-80BC-05B5C3EA7C0F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Foundry SDK concept or service.\n\n- ______ lets a client application interact programmatically with supported AI resources. {{M1}}\n- ______ requires AI to work for users with diverse abilities and needs. {{M2}}\n- ______ predicts sequences of tokens based on patterns learned during training. {{M3}}"
+  question: "Connect each definition below with its corresponding Foundry SDK concept or service.\n\n- {{M1}} lets a client application interact programmatically with supported AI resources.\n- {{M2}} requires AI to work for users with diverse abilities and needs.\n- {{M3}} predicts sequences of tokens based on patterns learned during training."
   answer: >-
     - Foundry SDK: The Foundry SDK lets a client application interact programmatically with supported AI resources.
 
@@ -2636,7 +2636,7 @@ cards:
   - single-choice
 - uid: 194130A0-5D38-4647-91C7-8EBD047B71F5
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ authenticate application access and should be secured rather than hardcoded.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} authenticate application access and should be secured rather than hardcoded."
   answer: >-
     API credentials: API credentials authenticate application access and should be secured rather than hardcoded.
 
@@ -2662,7 +2662,7 @@ cards:
   - drop-down
 - uid: FB7450DB-1677-49C0-9530-4381C6EA65B1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each API Credentials pairing: does the named concept or service match its description?\n\n- Confidence and validation: ______ are text fragments processed by a language model and counted against context and usage limits. {{S1}}\n- API credentials: ______ authenticate application access and should be secured rather than hardcoded. {{S2}}\n- Information extraction pipeline: Retrieval-augmented generation retrieves relevant content before a model composes an answer. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Confidence and validation: API credentials authenticate application access and should be secured rather than hardcoded. {{S1}}\n- API credentials: API credentials authenticate application access and should be secured rather than hardcoded. {{S2}}\n- Information extraction pipeline: Extraction results should be checked against schemas, confidence signals, and business rules. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2711,7 +2711,7 @@ cards:
   - yes-no
 - uid: 829C38A9-9DC7-43BC-A2AC-6E86E01201C9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding API Credentials concept or service.\n\n- ______ authenticate application access and should be secured rather than hardcoded. {{M1}}\n- ______ exposes an AI capability over HTTP with defined inputs and outputs. {{M2}}\n- ______ and safety require a system to behave consistently and avoid harmful failures. {{M3}}"
+  question: "Connect each definition below with its corresponding API Credentials concept or service.\n\n- {{M1}} authenticate application access and should be secured rather than hardcoded.\n- {{M2}} exposes an AI capability over HTTP with defined inputs and outputs.\n- {{M3}} and safety require a system to behave consistently and avoid harmful failures."
   answer: >-
     - API credentials: API credentials authenticate application access and should be secured rather than hardcoded.
 
@@ -2857,17 +2857,17 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Confidence and validation: ______ exposes an AI capability over HTTP with defined inputs and outputs.'
+    label: "Confidence and validation: exposes an AI capability over HTTP with defined inputs and outputs."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Single agent: ______ combines instructions, context, and available tools to perform a bounded task.'
+    label: "Single agent: combines instructions, context, and available tools to perform a bounded task."
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Information extraction pipeline: ______ ingests files, applies AI analysis, validates results, and stores structured output.'
+    label: "Information extraction pipeline: ingests files, applies AI analysis, validates results, and stores structured output."
     expected: true
   - id: C4
     kind: checkbox
@@ -2880,7 +2880,7 @@ cards:
   - multiple-choice
 - uid: 83587A7B-1BB1-47D3-85AF-414E37DA6790
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Agent Tools pairing: does the named concept or service match its description?\n\n- Microsoft Foundry portal: ______ models synthesize new visual content from text or other inputs. {{S1}}\n- Responsible tool execution: ______ define the assistant's role and persistent behavioral constraints. {{S2}}\n- Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Microsoft Foundry portal: Actions triggered by AI should use least privilege and appropriate approval gates. {{S1}}\n- Responsible tool execution: Agent tools let an agent call external functions, APIs, or data systems. {{S2}}\n- Agent tools: Agent tools let an agent call external functions, APIs, or data systems. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2929,7 +2929,7 @@ cards:
   - yes-no
 - uid: 0CB58237-5682-48FE-9480-066CBFC118A8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Agent Tools concept or service.\n\n- ______ condenses source content while preserving important information. {{M1}}\n- ______ let an agent call external functions, APIs, or data systems. {{M2}}\n- ______ are text fragments processed by a language model and counted against context and usage limits. {{M3}}"
+  question: "Connect each definition below with its corresponding Agent Tools concept or service.\n\n- {{M1}} condenses source content while preserving important information.\n- {{M2}} let an agent call external functions, APIs, or data systems.\n- {{M3}} are text fragments processed by a language model and counted against context and usage limits."
   answer: >-
     - Text summarization: Summarization condenses source content while preserving important information.
 
@@ -3089,17 +3089,17 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Structured extraction: ______ maps unstructured content into defined fields and types.'
+    label: "Structured extraction: maps unstructured content into defined fields and types."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Agent testing: ______ explains AI capabilities, limitations, and the fact that users interact with AI.'
+    label: "Agent testing: explains AI capabilities, limitations, and the fact that users interact with AI."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Agent testing: ______ evaluates task completion, safety, and tool use under representative prompts.'
+    label: "Agent testing: evaluates task completion, safety, and tool use under representative prompts."
     expected: true
   - id: C4
     kind: checkbox
@@ -3112,7 +3112,7 @@ cards:
   - multiple-choice
 - uid: C3F94E27-C0B5-41A6-ADC8-828013D97E48
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ evaluates task completion, safety, and tool use under representative prompts.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} evaluates task completion, safety, and tool use under representative prompts."
   answer: >-
     Agent testing: Agent testing evaluates task completion, safety, and tool use under representative prompts.
 
@@ -3138,7 +3138,7 @@ cards:
   - drop-down
 - uid: D42701DE-FEBF-4043-B86A-70996B3894EE
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Agent Client Application concept or service.\n\n- ______ maps unstructured content into defined fields and types. {{M1}}\n- ______ are text fragments processed by a language model and counted against context and usage limits. {{M2}}\n- An agent client sends user messages and receives agent replies through an SDK or API. {{M3}}"
+  question: "Connect each definition below with its corresponding Agent Client Application concept or service.\n\n- {{M1}} maps unstructured content into defined fields and types.\n- {{M2}} are text fragments processed by a language model and counted against context and usage limits.\n- An agent client sends user messages and receives agent replies through an SDK or API. {{M3}}"
   answer: >-
     - Structured extraction: Structured extraction maps unstructured content into defined fields and types.
 
@@ -3298,7 +3298,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'API credentials: ______ authenticate application access and should be secured rather than hardcoded.'
+    label: "API credentials: authenticate application access and should be secured rather than hardcoded."
     expected: true
   - id: C2
     kind: checkbox
@@ -3308,12 +3308,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Text sentiment analysis: ______ makes a selected model available through an endpoint and configuration.'
+    label: "Text sentiment analysis: makes a selected model available through an endpoint and configuration."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Text sentiment analysis: ______ estimates the emotional polarity expressed in text.'
+    label: "Text sentiment analysis: estimates the emotional polarity expressed in text."
     expected: true
   tags:
   - ai901
@@ -3321,7 +3321,7 @@ cards:
   - multiple-choice
 - uid: CFEF521E-69E9-4AD5-BF13-B68C881E77BD
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ estimates the emotional polarity expressed in text.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} estimates the emotional polarity expressed in text."
   answer: >-
     Text sentiment analysis: Sentiment analysis estimates the emotional polarity expressed in text.
 
@@ -3347,7 +3347,7 @@ cards:
   - drop-down
 - uid: 1A97BAA4-B8DD-44E9-9FF5-21A992CD0B57
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Text Sentiment Analysis pairing: does the named concept or service match its description?\n\n- Agent testing: An agent client sends user messages and receives agent replies through an SDK or API. {{S1}}\n- Text sentiment analysis: ______ estimates the emotional polarity expressed in text. {{S2}}\n- Responsible AI privacy: ______ requires AI to work for users with diverse abilities and needs. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Agent testing: Sentiment analysis estimates the emotional polarity expressed in text. {{S1}}\n- Text sentiment analysis: Sentiment analysis estimates the emotional polarity expressed in text. {{S2}}\n- Responsible AI privacy: Agent testing evaluates task completion, safety, and tool use under representative prompts. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3486,7 +3486,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Key phrase extraction: ______ identifies important subjects or phrases in text.'
+    label: "Key phrase extraction: identifies important subjects or phrases in text."
     expected: true
   - id: C2
     kind: checkbox
@@ -3496,7 +3496,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: "System instructions: ______ define the assistant's role and persistent behavioral constraints."
+    label: "System instructions: define the assistant's role and persistent behavioral constraints."
     expected: true
   - id: C4
     kind: checkbox
@@ -3509,7 +3509,7 @@ cards:
   - multiple-choice
 - uid: 8163AF32-1881-426A-9B92-CD778486DD91
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ identifies important subjects or phrases in text.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} identifies important subjects or phrases in text."
   answer: >-
     Key phrase extraction: Key phrase extraction identifies important subjects or phrases in text.
 
@@ -3535,7 +3535,7 @@ cards:
   - drop-down
 - uid: 457CFE21-C32D-4026-B44F-3A60F13B6F6A
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Key Phrase Extraction pairing: does the named concept or service match its description?\n\n- Key phrase extraction: ______ protects keys and credentials through restricted storage and rotation. {{S1}}\n- Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S2}}\n- Model evaluations: ______ protects keys and credentials through restricted storage and rotation. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Key phrase extraction: Actions triggered by AI should use least privilege and appropriate approval gates. {{S1}}\n- Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S2}}\n- Model evaluations: Key phrase extraction identifies important subjects or phrases in text. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3584,7 +3584,7 @@ cards:
   - yes-no
 - uid: 3FE0679D-4556-42B5-96FF-1F0B80A5AE1D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Key Phrase Extraction concept or service.\n\n- ______ explains AI capabilities, limitations, and the fact that users interact with AI. {{M1}}\n- ______ can extract content and meaning from recorded speech and sounds. {{M2}}\n- ______ identifies important subjects or phrases in text. {{M3}}"
+  question: "Connect each definition below with its corresponding Key Phrase Extraction concept or service.\n\n- {{M1}} explains AI capabilities, limitations, and the fact that users interact with AI.\n- {{M2}} can extract content and meaning from recorded speech and sounds.\n- {{M3}} identifies important subjects or phrases in text."
   answer: >-
     - Responsible AI transparency: Transparency explains AI capabilities, limitations, and the fact that users interact with AI.
 
@@ -3746,7 +3746,7 @@ cards:
   - drop-down
 - uid: E8D05B00-E946-4B9C-987C-DEDBF9D81029
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Speech To Text pairing: does the named concept or service match its description?\n\n- Model deployment: ______ makes a selected model available through an endpoint and configuration. {{S1}}\n- Speech to text: ______ controls randomness in generation; lower settings tend to produce more consistent output. {{S2}}\n- Context window: ______ is the amount of input and output context a model can consider in one interaction. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Model deployment: A model deployment makes a selected model available through an endpoint and configuration. {{S1}}\n- Speech to text: A context window is the amount of input and output context a model can consider in one interaction. {{S2}}\n- Context window: A context window is the amount of input and output context a model can consider in one interaction. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3795,7 +3795,7 @@ cards:
   - yes-no
 - uid: 0820D06B-65F1-4EA7-A861-5A6E62BF4B2C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Speech To Text concept or service.\n\n- Speech-to-text technology transcribes spoken audio into written text. {{M1}}\n- ______ is an attempt to redirect an AI system through untrusted input. {{M2}}\n- ______ is the amount of input and output context a model can consider in one interaction. {{M3}}"
+  question: "Connect each definition below with its corresponding Speech To Text concept or service.\n\n- Speech-to-text technology transcribes spoken audio into written text. {{M1}}\n- {{M2}} is an attempt to redirect an AI system through untrusted input.\n- {{M3}} is the amount of input and output context a model can consider in one interaction."
   answer: >-
     - Speech to text: Speech-to-text technology transcribes spoken audio into written text.
 
@@ -3941,7 +3941,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Error handling: ______ requires AI to work for users with diverse abilities and needs.'
+    label: "Error handling: requires AI to work for users with diverse abilities and needs."
     expected: false
   - id: C2
     kind: checkbox
@@ -3964,7 +3964,7 @@ cards:
   - multiple-choice
 - uid: 1EF1BCB4-432F-4D95-9972-E775B5939F31
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Speech Translation pairing: does the named concept or service match its description?\n\n- Image understanding: ______ identifies or describes visual content without necessarily generating new images. {{S1}}\n- Speech translation: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S2}}\n- Microsoft Foundry portal: Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Image understanding: Image understanding identifies or describes visual content without necessarily generating new images. {{S1}}\n- Speech translation: Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{S2}}\n- Microsoft Foundry portal: Microsoft Foundry provides experiences for discovering, deploying, testing, and building with AI models and agents. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4013,7 +4013,7 @@ cards:
   - yes-no
 - uid: D66192A9-A1E1-496D-8536-3F78A343006F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Speech Translation concept or service.\n\n- ______ converts speech in one language into another language. {{M1}}\n- ______ evaluates task completion, safety, and tool use under representative prompts. {{M2}}\n- ______ and safety require a system to behave consistently and avoid harmful failures. {{M3}}"
+  question: "Connect each definition below with its corresponding Speech Translation concept or service.\n\n- {{M1}} converts speech in one language into another language.\n- {{M2}} evaluates task completion, safety, and tool use under representative prompts.\n- {{M3}} and safety require a system to behave consistently and avoid harmful failures."
   answer: >-
     - Speech translation: Speech translation converts speech in one language into another language.
 
@@ -4173,22 +4173,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Multimodal models: ______ can process or generate more than one type of content such as text and images.'
+    label: "Multimodal models: can process or generate more than one type of content such as text and images."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Audio understanding: ______ lets a client application interact programmatically with supported AI resources.'
+    label: "Audio understanding: lets a client application interact programmatically with supported AI resources."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Multimodal models: ______ explains AI capabilities, limitations, and the fact that users interact with AI.'
+    label: "Multimodal models: explains AI capabilities, limitations, and the fact that users interact with AI."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Temperature: ______ controls randomness in generation; lower settings tend to produce more consistent output.'
+    label: "Temperature: controls randomness in generation; lower settings tend to produce more consistent output."
     expected: true
   tags:
   - ai901
@@ -4196,7 +4196,7 @@ cards:
   - multiple-choice
 - uid: F3EBD81C-FDB3-4539-906A-6E60C4F11E75
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ can process or generate more than one type of content such as text and images.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} can process or generate more than one type of content such as text and images."
   answer: >-
     Multimodal models: Multimodal models can process or generate more than one type of content such as text and images.
 
@@ -4222,7 +4222,7 @@ cards:
   - drop-down
 - uid: 21B710CB-6867-4822-893C-4F050E344CB8
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Image Understanding concept or service.\n\n- Inference choices balance output quality against response time and token-based costs. {{M1}}\n- ______ expresses the immediate request sent to the model. {{M2}}\n- ______ identifies or describes visual content without necessarily generating new images. {{M3}}"
+  question: "Connect each definition below with its corresponding Image Understanding concept or service.\n\n- Inference choices balance output quality against response time and token-based costs. {{M1}}\n- {{M2}} expresses the immediate request sent to the model.\n- {{M3}} identifies or describes visual content without necessarily generating new images."
   answer: >-
     - Cost and latency tradeoff: Inference choices balance output quality against response time and token-based costs.
 
@@ -4382,22 +4382,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'API credentials: ______ authenticate application access and should be secured rather than hardcoded.'
+    label: "API credentials: authenticate application access and should be secured rather than hardcoded."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Video understanding: ______ combines instructions, context, and available tools to perform a bounded task.'
+    label: "Video understanding: combines instructions, context, and available tools to perform a bounded task."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Image generation: ______ ingests files, applies AI analysis, validates results, and stores structured output.'
+    label: "Image generation: ingests files, applies AI analysis, validates results, and stores structured output."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Image generation: ______ models synthesize new visual content from text or other inputs.'
+    label: "Image generation: models synthesize new visual content from text or other inputs."
     expected: true
   tags:
   - ai901
@@ -4405,7 +4405,7 @@ cards:
   - multiple-choice
 - uid: 740A0173-84EC-45B8-A020-0ED968EF24E1
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ models synthesize new visual content from text or other inputs.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} models synthesize new visual content from text or other inputs."
   answer: >-
     Image generation: Image generation models synthesize new visual content from text or other inputs.
 
@@ -4431,7 +4431,7 @@ cards:
   - drop-down
 - uid: 966B4393-CB0D-4294-B442-A06E9C338E0C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Image Generation pairing: does the named concept or service match its description?\n\n- Temperature: ______ requires people and organizations to remain responsible for AI decisions and oversight. {{S1}}\n- Single agent: ______ finds mentions such as people, places, and organizations in text. {{S2}}\n- Image generation: ______ models synthesize new visual content from text or other inputs. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Temperature: A single agent combines instructions, context, and available tools to perform a bounded task. {{S1}}\n- Single agent: Image generation models synthesize new visual content from text or other inputs. {{S2}}\n- Image generation: Image generation models synthesize new visual content from text or other inputs. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4570,7 +4570,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Large language model: ______ predicts sequences of tokens based on patterns learned during training.'
+    label: "Large language model: predicts sequences of tokens based on patterns learned during training."
     expected: true
   - id: C2
     kind: checkbox
@@ -4580,12 +4580,12 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Content Understanding: ______ extracts structured meaning from documents and multimodal inputs.'
+    label: "Content Understanding: extracts structured meaning from documents and multimodal inputs."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Responsible AI transparency: ______ combines instructions, context, and available tools to perform a bounded task.'
+    label: "Responsible AI transparency: combines instructions, context, and available tools to perform a bounded task."
     expected: false
   tags:
   - ai901
@@ -4593,7 +4593,7 @@ cards:
   - multiple-choice
 - uid: 4A3E414B-EC2A-42CE-A62E-97EB87F7A0C0
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ extracts structured meaning from documents and multimodal inputs.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} extracts structured meaning from documents and multimodal inputs."
   answer: >-
     Content Understanding: Azure Content Understanding extracts structured meaning from documents and multimodal inputs.
 
@@ -4619,7 +4619,7 @@ cards:
   - drop-down
 - uid: 1C5E99AA-4956-4C5C-9A64-1801F3CABD7E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Content Understanding pairing: does the named concept or service match its description?\n\n- Content Understanding: ______ is an attempt to redirect an AI system through untrusted input. {{S1}}\n- Context window: ______ is an attempt to redirect an AI system through untrusted input. {{S2}}\n- Agent tools: ______ let an agent call external functions, APIs, or data systems. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Content Understanding: A context window is the amount of input and output context a model can consider in one interaction. {{S1}}\n- Context window: Agent tools let an agent call external functions, APIs, or data systems. {{S2}}\n- Agent tools: Agent tools let an agent call external functions, APIs, or data systems. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4668,7 +4668,7 @@ cards:
   - yes-no
 - uid: EF721E84-EBC4-448E-8268-B23486303C64
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Content Understanding concept or service.\n\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}\n- ______ extracts structured meaning from documents and multimodal inputs. {{M2}}\n- ______ means limiting collection, exposure, and retention of personal data in an AI solution. {{M3}}"
+  question: "Connect each definition below with its corresponding Content Understanding concept or service.\n\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}\n- {{M2}} extracts structured meaning from documents and multimodal inputs.\n- {{M3}} means limiting collection, exposure, and retention of personal data in an AI solution."
   answer: >-
     - Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules.
 
@@ -4804,7 +4804,7 @@ cards:
   - single-choice
 - uid: BAF1FD51-4FA5-42E7-A842-9EBE3853D989
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ can extract content and meaning from recorded speech and sounds.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} can extract content and meaning from recorded speech and sounds."
   answer: >-
     Audio understanding: Audio understanding can extract content and meaning from recorded speech and sounds.
 
@@ -4830,7 +4830,7 @@ cards:
   - drop-down
 - uid: 4FC01875-0764-4F4D-BF93-CA0D681B1767
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Audio Understanding pairing: does the named concept or service match its description?\n\n- Agent client application: A Python AI client typically supplies authentication, an endpoint, and request payloads. {{S1}}\n- System instructions: ______ define the assistant's role and persistent behavioral constraints. {{S2}}\n- Audio understanding: ______ can extract content and meaning from recorded speech and sounds. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Agent client application: System instructions define the assistant's role and persistent behavioral constraints. {{S1}}\n- System instructions: System instructions define the assistant's role and persistent behavioral constraints. {{S2}}\n- Audio understanding: Audio understanding can extract content and meaning from recorded speech and sounds. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4879,7 +4879,7 @@ cards:
   - yes-no
 - uid: D19EB5CC-48D8-41A4-AA67-6DB00908CC02
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Audio Understanding concept or service.\n\n- ______ is the amount of input and output context a model can consider in one interaction. {{M1}}\n- ______ can extract content and meaning from recorded speech and sounds. {{M2}}\n- ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups. {{M3}}"
+  question: "Connect each definition below with its corresponding Audio Understanding concept or service.\n\n- {{M1}} is the amount of input and output context a model can consider in one interaction.\n- {{M2}} can extract content and meaning from recorded speech and sounds.\n- {{M3}} means evaluating and mitigating systematic differences in AI outcomes across affected groups."
   answer: >-
     - Context window: A context window is the amount of input and output context a model can consider in one interaction.
 
@@ -5025,22 +5025,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Video understanding: ______ uses visual and temporal information to interpret recorded scenes.'
+    label: "Video understanding: uses visual and temporal information to interpret recorded scenes."
     expected: true
   - id: C2
     kind: checkbox
     section: question
-    label: 'Video understanding: ______ is the amount of input and output context a model can consider in one interaction.'
+    label: "Video understanding: is the amount of input and output context a model can consider in one interaction."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Responsible AI reliability: ______ and safety require a system to behave consistently and avoid harmful failures.'
+    label: "Responsible AI reliability: and safety require a system to behave consistently and avoid harmful failures."
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'System instructions: ______ are text fragments processed by a language model and counted against context and usage limits.'
+    label: "System instructions: are text fragments processed by a language model and counted against context and usage limits."
     expected: false
   tags:
   - ai901
@@ -5048,7 +5048,7 @@ cards:
   - multiple-choice
 - uid: 029CFD11-5CA7-48DE-A1C2-AC66092F5F74
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Confidence And Validation pairing: does the named concept or service match its description?\n\n- Text to speech: ______ makes a selected model available through an endpoint and configuration. {{S1}}\n- Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules. {{S2}}\n- Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Text to speech: Extraction results should be checked against schemas, confidence signals, and business rules. {{S1}}\n- Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules. {{S2}}\n- Model capability selection: Model selection should consider modalities, quality, latency, context size, cost, and constraints. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5097,7 +5097,7 @@ cards:
   - yes-no
 - uid: E93F1FC4-C296-4BB1-A0B5-07128CD65AF0
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Confidence And Validation concept or service.\n\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}\n- ______ means evaluating and mitigating systematic differences in AI outcomes across affected groups. {{M2}}\n- ______ combines instructions, context, and available tools to perform a bounded task. {{M3}}"
+  question: "Connect each definition below with its corresponding Confidence And Validation concept or service.\n\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M1}}\n- {{M2}} means evaluating and mitigating systematic differences in AI outcomes across affected groups.\n- {{M3}} combines instructions, context, and available tools to perform a bounded task."
   answer: >-
     - Confidence and validation: Extraction results should be checked against schemas, confidence signals, and business rules.
 
@@ -5267,7 +5267,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Agent tools: ______ let an agent call external functions, APIs, or data systems.'
+    label: "Agent tools: let an agent call external functions, APIs, or data systems."
     expected: true
   - id: C4
     kind: checkbox
@@ -5306,7 +5306,7 @@ cards:
   - drop-down
 - uid: DDD45E16-9346-4309-9C61-2FE6F884339F
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Cost And Latency Tradeoff concept or service.\n\n- ______ condenses source content while preserving important information. {{M1}}\n- Inference choices balance output quality against response time and token-based costs. {{M2}}\n- ______ includes examples of desired inputs and outputs. {{M3}}"
+  question: "Connect each definition below with its corresponding Cost And Latency Tradeoff concept or service.\n\n- {{M1}} condenses source content while preserving important information.\n- Inference choices balance output quality against response time and token-based costs. {{M2}}\n- {{M3}} includes examples of desired inputs and outputs."
   answer: >-
     - Text summarization: Summarization condenses source content while preserving important information.
 
@@ -5471,17 +5471,17 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Responsible tool execution: ______ ingests files, applies AI analysis, validates results, and stores structured output.'
+    label: "Responsible tool execution: ingests files, applies AI analysis, validates results, and stores structured output."
     expected: false
   - id: C3
     kind: checkbox
     section: question
-    label: 'Content Understanding: ______ is an attempt to redirect an AI system through untrusted input.'
+    label: "Content Understanding: is an attempt to redirect an AI system through untrusted input."
     expected: false
   - id: C4
     kind: checkbox
     section: question
-    label: 'Single agent: ______ combines instructions, context, and available tools to perform a bounded task.'
+    label: "Single agent: combines instructions, context, and available tools to perform a bounded task."
     expected: true
   tags:
   - ai901
@@ -5515,7 +5515,7 @@ cards:
   - drop-down
 - uid: 7AD12B52-23CE-4CA4-9FCD-32921E39C0AB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Responsible Tool Execution pairing: does the named concept or service match its description?\n\n- Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S1}}\n- Prompt injection: ______ lets a client application interact programmatically with supported AI resources. {{S2}}\n- Video understanding: ______ uses visual and temporal information to interpret recorded scenes. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Responsible tool execution: Actions triggered by AI should use least privilege and appropriate approval gates. {{S1}}\n- Prompt injection: Video understanding uses visual and temporal information to interpret recorded scenes. {{S2}}\n- Video understanding: Video understanding uses visual and temporal information to interpret recorded scenes. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5644,9 +5644,9 @@ cards:
   answer: >-
     Correct statements:
 
-    - Secrets management: Secrets management protects keys and credentials through restricted storage and rotation.
+    - Secrets management protects keys and credentials through restricted storage and rotation.
 
-    - Temperature: Temperature controls randomness in generation; lower settings tend to produce more consistent output.
+    - Temperature controls randomness in generation; lower settings tend to produce more consistent output.
 
 
     Typical use case: Put API keys in Azure Key Vault instead of a shared notebook.
@@ -5654,22 +5654,22 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Model capability selection: Model evaluation measures response quality and safety on representative test cases.'
+    label: 'Model capability selection evaluates response quality and safety on representative test cases.'
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Secrets management: ______ protects keys and credentials through restricted storage and rotation.'
+    label: 'Secrets management protects keys and credentials through restricted storage and rotation.'
     expected: true
   - id: C3
     kind: checkbox
     section: question
-    label: 'Temperature: ______ controls randomness in generation; lower settings tend to produce more consistent output.'
+    label: 'Temperature controls randomness in generation; lower settings tend to produce more consistent output.'
     expected: true
   - id: C4
     kind: checkbox
     section: question
-    label: 'Secrets management: ______ evaluates task completion, safety, and tool use under representative prompts.'
+    label: 'Secrets management evaluates task completion, safety, and tool use under representative prompts.'
     expected: false
   tags:
   - ai901
@@ -5677,7 +5677,7 @@ cards:
   - multiple-choice
 - uid: 51CA5B69-041D-4E57-874D-95B368F6E177
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ protects keys and credentials through restricted storage and rotation.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} protects keys and credentials through restricted storage and rotation."
   answer: >-
     Secrets management: Secrets management protects keys and credentials through restricted storage and rotation.
 
@@ -5703,7 +5703,7 @@ cards:
   - drop-down
 - uid: AD5BEFA2-62F5-407D-9589-353EFECF5375
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Secrets Management pairing: does the named concept or service match its description?\n\n- Audio understanding: ______ can extract content and meaning from recorded speech and sounds. {{S1}}\n- Secrets management: ______ includes examples of desired inputs and outputs. {{S2}}\n- Confidence and validation: ______ includes examples of desired inputs and outputs. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Audio understanding: Audio understanding can extract content and meaning from recorded speech and sounds. {{S1}}\n- Secrets management: Extraction results should be checked against schemas, confidence signals, and business rules. {{S2}}\n- Confidence and validation: Audio understanding can extract content and meaning from recorded speech and sounds. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5752,7 +5752,7 @@ cards:
   - yes-no
 - uid: C9589C79-9228-4815-AA74-9D6166CFB436
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Secrets Management concept or service.\n\n- ______ models synthesize new visual content from text or other inputs. {{M1}}\n- ______ protects keys and credentials through restricted storage and rotation. {{M2}}\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M3}}"
+  question: "Connect each definition below with its corresponding Secrets Management concept or service.\n\n- {{M1}} models synthesize new visual content from text or other inputs.\n- {{M2}} protects keys and credentials through restricted storage and rotation.\n- Extraction results should be checked against schemas, confidence signals, and business rules. {{M3}}"
   answer: >-
     - Image generation: Image generation models synthesize new visual content from text or other inputs.
 
@@ -5888,7 +5888,7 @@ cards:
   - single-choice
 - uid: F9DA4FDC-DAE6-4877-AF98-FCB549655AC2
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\n______ ingests files, applies AI analysis, validates results, and stores structured output.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\n{{CHOICE}} ingests files, applies AI analysis, validates results, and stores structured output."
   answer: >-
     Information extraction pipeline: An extraction pipeline ingests files, applies AI analysis, validates results, and stores structured output.
 
@@ -5914,7 +5914,7 @@ cards:
   - drop-down
 - uid: CA61264D-B11A-4734-B342-C4562C27B183
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Information Extraction Pipeline pairing: does the named concept or service match its description?\n\n- Information extraction pipeline: ______ ingests files, applies AI analysis, validates results, and stores structured output. {{S1}}\n- Responsible AI inclusiveness: ______ requires AI to work for users with diverse abilities and needs. {{S2}}\n- Responsible AI privacy: ______ makes a selected model available through an endpoint and configuration. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Information extraction pipeline: An extraction pipeline ingests files, applies AI analysis, validates results, and stores structured output. {{S1}}\n- Responsible AI inclusiveness: Inclusiveness requires AI to work for users with diverse abilities and needs. {{S2}}\n- Responsible AI privacy: An extraction pipeline ingests files, applies AI analysis, validates results, and stores structured output. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -5963,7 +5963,7 @@ cards:
   - yes-no
 - uid: AD0F55F6-DDD5-44C0-AC35-E50190587786
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Information Extraction Pipeline concept or service.\n\n- Text-to-speech technology converts written text into synthetic spoken audio. {{M1}}\n- ______ finds mentions such as people, places, and organizations in text. {{M2}}\n- ______ ingests files, applies AI analysis, validates results, and stores structured output. {{M3}}"
+  question: "Connect each definition below with its corresponding Information Extraction Pipeline concept or service.\n\n- Text-to-speech technology converts written text into synthetic spoken audio. {{M1}}\n- {{M2}} finds mentions such as people, places, and organizations in text.\n- {{M3}} ingests files, applies AI analysis, validates results, and stores structured output."
   answer: >-
     - Text to speech: Text-to-speech technology converts written text into synthetic spoken audio.
 

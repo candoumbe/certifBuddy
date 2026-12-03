@@ -56,7 +56,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Microsoft Entra ID: ______ whose membership is based on configured rules.'
+    label: "Microsoft Entra ID: whose membership is based on configured rules."
     expected: false
   - id: C4
     kind: checkbox
@@ -144,7 +144,7 @@ cards:
   - yes-no
 - uid: B395E1E3-AB08-488B-866E-E0D425B09035
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct Microsoft Entra identity administration term.\n\n- Microsoft cloud identity and access management service. {{M1}}\n- ______ capabilities for internet and private resources. {{M2}}\n- Risk detection and investigation for users and sign-ins. {{M3}}"
+  question: "Use the available choices to pair every description with the correct Microsoft Entra identity administration term.\n\n- Microsoft cloud identity and access management service. {{M1}}\n- {{M2}} capabilities for internet and private resources.\n- Risk detection and investigation for users and sign-ins. {{M3}}"
   answer: >-
     - Microsoft Entra ID: Microsoft cloud identity and access management service.
 
@@ -366,7 +366,7 @@ cards:
   - drop-down
 - uid: A3C471CC-5541-45EB-A5E9-F1EF75D378C3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Microsoft Entra ID: Microsoft cloud identity and access management service. {{S1}}\n- User principal name: ______ whose membership is based on configured rules. {{S2}}\n- Access package: A curated collection of resources and access policies. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Microsoft Entra ID: Microsoft cloud identity and access management service. {{S1}}\n- User principal name: A curated collection of resources and access policies. {{S2}}\n- Access package: A curated collection of resources and access policies. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -547,7 +547,7 @@ cards:
   - open-question
 - uid: 6F500A34-CB56-433B-BC18-CD52F662E7E0
   instructions: Choose the best answer.
-  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"______ commonly used to assign access to resources.\"\n\n{{CHOICE}}"
+  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"{{CHOICE}} commonly used to assign access to resources.\""
   answer: >-
     Security group: A group commonly used to assign access to resources.
 
@@ -588,7 +588,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Security group: ______ commonly used to assign access to resources.'
+    label: "Security group: commonly used to assign access to resources."
     expected: true
   - id: C2
     kind: checkbox
@@ -611,7 +611,7 @@ cards:
   - multiple-choice
 - uid: F5B0779D-5AFE-42B8-A237-88A1610C1B7B
   instructions: Select the correct answer from the drop-down list.
-  question: "Read the description and select the corresponding Microsoft Entra identity administration capability.\n\n\"______ that supports collaboration resources.\"\n\n{{CHOICE}}"
+  question: "Read the description and select the corresponding Microsoft Entra identity administration capability.\n\n\"{{CHOICE}} that supports collaboration resources.\""
   answer: >-
     Microsoft 365 group: A group that supports collaboration resources.
 
@@ -637,7 +637,7 @@ cards:
   - drop-down
 - uid: 56C0ED4E-2962-4942-9A38-9D508AF4E504
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each term-and-definition pairing: is the description accurate?\n\n- Managed identity: An agent-based synchronization option for hybrid identities. {{S1}}\n- Privileged Identity Management (PIM): A sign-in identifier commonly formatted like an email address. {{S2}}\n- Microsoft 365 group: ______ that supports collaboration resources. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Managed identity: Just-in-time and governed access to privileged roles. {{S1}}\n- Privileged Identity Management (PIM): A group that supports collaboration resources. {{S2}}\n- Microsoft 365 group: A group that supports collaboration resources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -686,7 +686,7 @@ cards:
   - yes-no
 - uid: B51723FA-E909-4AFF-8F24-26CCEE6A8861
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Use the available choices to pair every description with the correct Microsoft Entra identity administration term.\n\n- ______ that supports collaboration resources. {{M1}}\n- An Azure-managed workload identity for accessing supported services. {{M2}}\n- Governed access packages and request workflows. {{M3}}"
+  question: "Use the available choices to pair every description with the correct Microsoft Entra identity administration term.\n\n- {{M1}} that supports collaboration resources.\n- An Azure-managed workload identity for accessing supported services. {{M2}}\n- Governed access packages and request workflows. {{M3}}"
   answer: >-
     - Microsoft 365 group: A group that supports collaboration resources.
 
@@ -742,7 +742,7 @@ cards:
   - matching
 - uid: C02DF636-DA7C-4A7B-984B-24DDE9B9DEF1
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: "**Goal:** You need the capability described as follows: \"______ that supports collaboration resources.\"\n\n**Proposed solution:** Use Security group.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
+  question: "Requirement: Provide a group that supports collaboration resources.\n\nProposed solution: Use a security group.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Microsoft 365 group.
 
@@ -818,7 +818,7 @@ cards:
   - open-question
 - uid: B26422C6-1A5B-4ACA-8A1E-79F3F1A30533
   instructions: Choose the best answer.
-  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"______ whose membership is based on configured rules.\"\n\n{{CHOICE}}"
+  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"{{CHOICE}} whose membership is based on configured rules.\""
   answer: >-
     Dynamic group: A group whose membership is based on configured rules.
 
@@ -859,7 +859,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Dynamic group: ______ whose membership is based on configured rules.'
+    label: "Dynamic group: whose membership is based on configured rules."
     expected: true
   - id: C2
     kind: checkbox
@@ -882,7 +882,7 @@ cards:
   - multiple-choice
 - uid: 49709B6B-4B28-4047-8ED1-FA45D2E2FEA2
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Microsoft Entra identity administration concept is defined by the statement below?\n\n\"______ whose membership is based on configured rules.\"\n\n{{CHOICE}}"
+  question: "Which Microsoft Entra identity administration concept is defined by the statement below?\n\n\"{{CHOICE}} whose membership is based on configured rules.\""
   answer: >-
     Dynamic group: A group whose membership is based on configured rules.
 
@@ -908,7 +908,7 @@ cards:
   - drop-down
 - uid: B01E34CD-5357-4D28-9D11-39665AC3BE91
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each listed pairing, decide whether the description correctly defines the concept.\n\n- Authentication strength: ______ whose membership is based on configured rules. {{S1}}\n- Access package: A curated collection of resources and access policies. {{S2}}\n- Administrative unit: ______ whose membership is based on configured rules. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Authentication strength: A curated collection of resources and access policies. {{S1}}\n- Access package: A curated collection of resources and access policies. {{S2}}\n- Administrative unit: A Conditional Access requirement defining allowed method combinations. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1089,7 +1089,7 @@ cards:
   - open-question
 - uid: 8D19AB6C-A708-4C6D-8804-D7E76651E5B3
   instructions: Choose the best answer.
-  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"______ granting permissions to manage Entra resources.\"\n\n{{CHOICE}}"
+  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"{{CHOICE}} granting permissions to manage Entra resources.\""
   answer: >-
     Directory role: A role granting permissions to manage Entra resources.
 
@@ -1135,7 +1135,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Directory role: ______ granting permissions to manage Entra resources.'
+    label: "Directory role: granting permissions to manage Entra resources."
     expected: true
   - id: C3
     kind: checkbox
@@ -1153,7 +1153,7 @@ cards:
   - multiple-choice
 - uid: 7C175A91-6974-41CB-9844-9B24FAFD51CF
   instructions: Select the correct answer from the drop-down list.
-  question: "Which Microsoft Entra identity administration concept is defined by the statement below?\n\n\"______ granting permissions to manage Entra resources.\"\n\n{{CHOICE}}"
+  question: "Which Microsoft Entra identity administration concept is defined by the statement below?\n\n\"{{CHOICE}} granting permissions to manage Entra resources.\""
   answer: >-
     Directory role: A role granting permissions to manage Entra resources.
 
@@ -1179,7 +1179,7 @@ cards:
   - drop-down
 - uid: DB7E72DB-0EDF-4319-9240-68867717E282
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Conditional Access: Records of directory configuration and administrative changes. {{S1}}\n- Directory role: ______ granting permissions to manage Entra resources. {{S2}}\n- Self-service password reset: A capability allowing users to reset passwords after verification. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Conditional Access: A role granting permissions to manage Entra resources. {{S1}}\n- Directory role: A role granting permissions to manage Entra resources. {{S2}}\n- Self-service password reset: A capability allowing users to reset passwords after verification. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1228,7 +1228,7 @@ cards:
   - yes-no
 - uid: 30D4B714-1293-4A22-87CC-C9937CEB48F3
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which Microsoft Entra identity administration term corresponds to each description? Select a match for every item.\n\n- ______ whose membership is based on configured rules. {{M1}}\n- Policy evaluation using conditions and access controls. {{M2}}\n- Just-in-time and governed access to privileged roles. {{M3}}"
+  question: "Which Microsoft Entra identity administration term corresponds to each description? Select a match for every item.\n\n- {{M1}} whose membership is based on configured rules.\n- Policy evaluation using conditions and access controls. {{M2}}\n- Just-in-time and governed access to privileged roles. {{M3}}"
   answer: >-
     - Dynamic group: A group whose membership is based on configured rules.
 
@@ -1360,7 +1360,7 @@ cards:
   - open-question
 - uid: 036587C0-B073-4A48-9527-6F86B0A72702
   instructions: Choose the best answer.
-  question: "Which concept or service in Microsoft Entra identity administration corresponds to the capability described here?\n\n\"______ requiring more than one independent factor.\"\n\n{{CHOICE}}"
+  question: "Which concept or service in Microsoft Entra identity administration corresponds to the capability described here?\n\n\"{{CHOICE}} requiring more than one independent factor.\""
   answer: >-
     Multifactor authentication: Authentication requiring more than one independent factor.
 
@@ -1401,7 +1401,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Microsoft 365 group: ______ that supports collaboration resources.'
+    label: "Microsoft 365 group: that supports collaboration resources."
     expected: true
   - id: C2
     kind: checkbox
@@ -1416,7 +1416,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Multifactor authentication: ______ requiring more than one independent factor.'
+    label: "Multifactor authentication: requiring more than one independent factor."
     expected: true
   tags:
   - sc300
@@ -1424,7 +1424,7 @@ cards:
   - multiple-choice
 - uid: 91E6B530-DDD3-4F67-AD50-1E611BFB97E9
   instructions: Select the correct answer from the drop-down list.
-  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"______ requiring more than one independent factor.\"\n\n{{CHOICE}}"
+  question: "Identify the Microsoft Entra identity administration concept or service that best fits this definition.\n\n\"{{CHOICE}} requiring more than one independent factor.\""
   answer: >-
     Multifactor authentication: Authentication requiring more than one independent factor.
 
@@ -1450,7 +1450,7 @@ cards:
   - drop-down
 - uid: DD866848-EE13-4E4D-9367-402A254246BF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Directory role: An app-only permission granted to a workload. {{S1}}\n- Multifactor authentication: ______ requiring more than one independent factor. {{S2}}\n- Tenant: ______ that supports collaboration resources. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Directory role: Authentication requiring more than one independent factor. {{S1}}\n- Multifactor authentication: Authentication requiring more than one independent factor. {{S2}}\n- Tenant: A role granting permissions to manage Entra resources. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -1499,7 +1499,7 @@ cards:
   - yes-no
 - uid: 3B9AC6CF-ABC5-4E87-BE43-3CC0F0E74E46
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- ______ requiring more than one independent factor. {{M1}}\n- Trust-based access that avoids certain long-lived client secrets. {{M2}}\n- ______ whose membership is based on configured rules. {{M3}}"
+  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- {{M1}} requiring more than one independent factor.\n- Trust-based access that avoids certain long-lived client secrets. {{M2}}\n- {{M3}} whose membership is based on configured rules."
   answer: >-
     - Multifactor authentication: Authentication requiring more than one independent factor.
 
@@ -1682,7 +1682,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Security group: ______ commonly used to assign access to resources.'
+    label: "Security group: commonly used to assign access to resources."
     expected: true
   - id: C4
     kind: checkbox
@@ -2041,7 +2041,7 @@ cards:
   - yes-no
 - uid: 8217C051-C4B6-4041-BB3E-2B55963F8BCB
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Which Microsoft Entra identity administration term corresponds to each description? Select a match for every item.\n\n- ______ requiring more than one independent factor. {{M1}}\n- ______ whose membership is based on configured rules. {{M2}}\n- A capability allowing users to reset passwords after verification. {{M3}}"
+  question: "Which Microsoft Entra identity administration term corresponds to each description? Select a match for every item.\n\n- {{M1}} requiring more than one independent factor.\n- {{M2}} whose membership is based on configured rules.\n- A capability allowing users to reset passwords after verification. {{M3}}"
   answer: >-
     - Multifactor authentication: Authentication requiring more than one independent factor.
 
@@ -2224,7 +2224,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Microsoft Entra Connect Sync: ______ delegated to a trusted identity provider.'
+    label: "Microsoft Entra Connect Sync: delegated to a trusted identity provider."
     expected: false
   - id: C4
     kind: checkbox
@@ -2444,7 +2444,7 @@ cards:
   - open-question
 - uid: F8934EA3-D036-46A6-97F7-8093670F39E2
   instructions: Choose the best answer.
-  question: "Select the Microsoft Entra identity administration concept that aligns with this description.\n\n\"______ delegated to a trusted identity provider.\"\n\n{{CHOICE}}"
+  question: "Select the Microsoft Entra identity administration concept that aligns with this description.\n\n\"{{CHOICE}} delegated to a trusted identity provider.\""
   answer: >-
     Federated authentication: Authentication delegated to a trusted identity provider.
 
@@ -2490,7 +2490,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Federated authentication: ______ delegated to a trusted identity provider.'
+    label: "Federated authentication: delegated to a trusted identity provider."
     expected: true
   - id: C3
     kind: checkbox
@@ -2508,7 +2508,7 @@ cards:
   - multiple-choice
 - uid: 4B25ABBC-F7FC-47BC-A25F-715DADE67144
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the Microsoft Entra identity administration term that corresponds to this description.\n\n\"______ delegated to a trusted identity provider.\"\n\n{{CHOICE}}"
+  question: "Choose the Microsoft Entra identity administration term that corresponds to this description.\n\n\"{{CHOICE}} delegated to a trusted identity provider.\""
   answer: >-
     Federated authentication: Authentication delegated to a trusted identity provider.
 
@@ -2534,7 +2534,7 @@ cards:
   - drop-down
 - uid: C1050EAB-E6DB-4968-A6A2-E5F4A167A8C2
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Judge every proposed concept/description match as accurate or inaccurate.\n\n- Self-service password reset: An assessment of the likelihood that a specific sign-in is compromised. {{S1}}\n- Federated authentication: ______ delegated to a trusted identity provider. {{S2}}\n- Global Secure Access: Allowing external users to collaborate using their identities. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Self-service password reset: Authentication delegated to a trusted identity provider. {{S1}}\n- Federated authentication: Authentication delegated to a trusted identity provider. {{S2}}\n- Global Secure Access: A capability allowing users to reset passwords after verification. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3125,7 +3125,7 @@ cards:
   - yes-no
 - uid: 8E5DF66A-FAB7-4F7B-8667-08007FA258E6
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- ______ granting permissions to manage Entra resources. {{M1}}\n- An Azure-managed workload identity for accessing supported services. {{M2}}\n- The narrowest suitable administrative permission set. {{M3}}"
+  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- {{M1}} granting permissions to manage Entra resources.\n- An Azure-managed workload identity for accessing supported services. {{M2}}\n- The narrowest suitable administrative permission set. {{M3}}"
   answer: >-
     - Directory role: A role granting permissions to manage Entra resources.
 
@@ -3347,7 +3347,7 @@ cards:
   - drop-down
 - uid: FB16E5E9-9D57-4833-A3EB-A243EC6B505B
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Delegated permission: ______ whose membership is based on configured rules. {{S1}}\n- Conditional Access: Policy evaluation using conditions and access controls. {{S2}}\n- Admin consent: ______ whose membership is based on configured rules. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Delegated permission: Policy evaluation using conditions and access controls. {{S1}}\n- Conditional Access: Policy evaluation using conditions and access controls. {{S2}}\n- Admin consent: An application permission exercised on behalf of a signed-in user. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -3396,7 +3396,7 @@ cards:
   - yes-no
 - uid: A15A6D46-1D2F-4FF4-9768-790882E751B2
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- An agent-based synchronization option for hybrid identities. {{M1}}\n- An application permission exercised on behalf of a signed-in user. {{M2}}\n- ______ whose membership is based on configured rules. {{M3}}"
+  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- An agent-based synchronization option for hybrid identities. {{M1}}\n- An application permission exercised on behalf of a signed-in user. {{M2}}\n- {{M3}} whose membership is based on configured rules."
   answer: >-
     - Cloud Sync: An agent-based synchronization option for hybrid identities.
 
@@ -3667,7 +3667,7 @@ cards:
   - yes-no
 - uid: CBF29F20-20FF-4A0D-B7AC-2A3C87103602
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- ______ capabilities for internet and private resources. {{M1}}\n- Trust-based access that avoids certain long-lived client secrets. {{M2}}\n- Just-in-time and governed access to privileged roles. {{M3}}"
+  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- {{M1}} capabilities for internet and private resources.\n- Trust-based access that avoids certain long-lived client secrets. {{M2}}\n- Just-in-time and governed access to privileged roles. {{M3}}"
   answer: >-
     - Global Secure Access: Microsoft secure access capabilities for internet and private resources.
 
@@ -4126,7 +4126,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Dynamic group: ______ whose membership is based on configured rules.'
+    label: "Dynamic group: whose membership is based on configured rules."
     expected: true
   tags:
   - sc300
@@ -4392,7 +4392,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Conditional Access: ______ granting permissions to manage Entra resources.'
+    label: "Conditional Access: granting permissions to manage Entra resources."
     expected: false
   - id: C4
     kind: checkbox
@@ -4702,7 +4702,7 @@ cards:
   - drop-down
 - uid: 133E7E21-99D5-41A7-9429-F7A5B00B00CB
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Federated authentication: ______ delegated to a trusted identity provider. {{S1}}\n- Identity Protection: A Conditional Access requirement defining allowed method combinations. {{S2}}\n- Lifecycle workflow: Automation tied to joiner, mover, and leaver lifecycle events. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Federated authentication: Authentication delegated to a trusted identity provider. {{S1}}\n- Identity Protection: Automation tied to joiner, mover, and leaver lifecycle events. {{S2}}\n- Lifecycle workflow: Automation tied to joiner, mover, and leaver lifecycle events. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4924,7 +4924,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Workload identity federation: ______ that supports collaboration resources.'
+    label: "Workload identity federation: that supports collaboration resources."
     expected: false
   - id: C2
     kind: checkbox
@@ -5205,7 +5205,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Authentication strength: ______ that supports collaboration resources.'
+    label: "Authentication strength: that supports collaboration resources."
     expected: false
   - id: C4
     kind: checkbox
@@ -5293,7 +5293,7 @@ cards:
   - yes-no
 - uid: A94FF113-55CD-40EA-8F8A-655BB29D3E62
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- ______ capabilities for internet and private resources. {{M1}}\n- Records of authentication attempts and related signals. {{M2}}\n- A capability allowing users to reset passwords after verification. {{M3}}"
+  question: "Associate each description below with its matching Microsoft Entra identity administration concept or service.\n\n- {{M1}} capabilities for internet and private resources.\n- Records of authentication attempts and related signals. {{M2}}\n- A capability allowing users to reset passwords after verification. {{M3}}"
   answer: >-
     - Global Secure Access: Microsoft secure access capabilities for internet and private resources.
 
@@ -5349,7 +5349,7 @@ cards:
   - matching
 - uid: ABCAE340-5C5A-4E67-8B1F-43502A5AC65F
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: "**Goal:** You need the capability described as follows: \"______ capabilities for internet and private resources.\"\n\n**Proposed solution:** Use Microsoft 365 group.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
+  question: "Requirement: Provide access-control capabilities for internet and private resources.\n\nProposed solution: Use a Microsoft 365 group.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     No. The correct answer is: Global Secure Access.
 
@@ -5471,7 +5471,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Global Secure Access: ______ capabilities for internet and private resources.'
+    label: "Global Secure Access: capabilities for internet and private resources."
     expected: true
   - id: C3
     kind: checkbox
@@ -5564,7 +5564,7 @@ cards:
   - yes-no
 - uid: 4474E726-E504-40CE-8A61-D6B00229D6CC
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For each definition, choose its corresponding Microsoft Entra identity administration concept or service.\n\n- An emergency access identity reserved for exceptional recovery. {{M1}}\n- ______ capabilities for internet and private resources. {{M2}}\n- Administrator authorization of permissions needing elevated approval. {{M3}}"
+  question: "For each definition, choose its corresponding Microsoft Entra identity administration concept or service.\n\n- An emergency access identity reserved for exceptional recovery. {{M1}}\n- {{M2}} capabilities for internet and private resources.\n- Administrator authorization of permissions needing elevated approval. {{M3}}"
   answer: >-
     - Break-glass account: An emergency access identity reserved for exceptional recovery.
 
@@ -6013,7 +6013,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Directory role: ______ granting permissions to manage Entra resources.'
+    label: "Directory role: granting permissions to manage Entra resources."
     expected: true
   - id: C3
     kind: checkbox

@@ -49,7 +49,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Relationship direction: ______ calculating results over related rows.'
+    label: "Relationship direction: calculating results over related rows."
     expected: false
   - id: C2
     kind: checkbox
@@ -99,7 +99,7 @@ cards:
   - drop-down
 - uid: 112AF32A-EE08-4AE8-85E6-0F6823EF74F1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Microsoft Fabric review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"PBIP project\" - \"A Power BI project format suited to source control\" {{S1}}\n- Is this concept-to-description pairing accurate? \"Microsoft Fabric\" - \"A unified analytics platform spanning data engineering and BI\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Semantic model\" - \"______ for managing supported semantic model metadata\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- PBIP project: A Power BI project format suited to source control. {{S1}}\n- Microsoft Fabric: A unified analytics platform spanning data engineering and BI. {{S2}}\n- Semantic model: A Power BI project format suited to source control. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -331,7 +331,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'SQL window function: ______ calculating results over related rows.'
+    label: "SQL window function: calculating results over related rows."
     expected: true
   - id: C2
     kind: checkbox
@@ -381,7 +381,7 @@ cards:
   - drop-down
 - uid: DD58C30A-381D-4AD6-A60F-AFF0B02691B1
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Lakehouse review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Lakehouse\" - \"______ calculating results over related rows\" {{S1}}\n- Is this concept-to-description pairing accurate? \"CALCULATE function\" - \"A DAX function that evaluates an expression in modified filter context\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Git integration\" - \"______ calculating results over related rows\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Lakehouse: A DAX function that evaluates an expression in modified filter context. {{S1}}\n- CALCULATE function: A DAX function that evaluates an expression in modified filter context. {{S2}}\n- Git integration: An analytics architecture combining lake storage with table management. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -713,7 +713,7 @@ cards:
   - yes-no
 - uid: 86918E3D-5824-42AC-BC1F-22C7A3857197
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 Semantic Model review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"A tool for examining Power BI visual performance.\" {{M1}}\n- Select the concept that matches this description: \"A governed analytical model exposing measures, relationships, and data.\" {{M2}}\n- Select the concept that matches this description: \"______ containing events or measurable business activities.\" {{M3}}"
+  question: "For the DP-600 Semantic Model review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"A tool for examining Power BI visual performance.\" {{M1}}\n- Select the concept that matches this description: \"A governed analytical model exposing measures, relationships, and data.\" {{M2}}\n- Select the concept that matches this description: \"{{M3}} containing events or measurable business activities.\""
 
   answer: >-
     - Performance Analyzer: A tool for examining Power BI visual performance.
@@ -945,7 +945,7 @@ cards:
   - drop-down
 - uid: 6EE58CB5-3539-4A88-9918-3A428BC61E78
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Import Mode review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Import mode\" - \"______ that loads data into an in-memory semantic model\" {{S1}}\n- Is this concept-to-description pairing accurate? \"SQL analytics endpoint\" - \"Data access control that filters rows for users or roles\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Deployment pipeline\" - \"A tool for examining Power BI visual performance\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Import mode: A mode that loads data into an in-memory semantic model. {{S1}}\n- SQL analytics endpoint: A controlled path to promote assets through environments. {{S2}}\n- Deployment pipeline: A mode that loads data into an in-memory semantic model. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -995,7 +995,7 @@ cards:
   - yes-no
 - uid: E084A61B-33A8-4D1B-832D-450A52005D61
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 Import Mode review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"Version-control connection for supported Fabric items.\" {{M1}}\n- Select the concept that matches this description: \"______ that loads data into an in-memory semantic model.\" {{M2}}\n- Select the concept that matches this description: \"______ format with transaction log and scalable analytics capabilities.\" {{M3}}"
+  question: "For the DP-600 Import Mode review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"Version-control connection for supported Fabric items.\" {{M1}}\n- Select the concept that matches this description: \"{{M2}} that loads data into an in-memory semantic model.\"\n- Select the concept that matches this description: \"{{M3}} format with transaction log and scalable analytics capabilities.\""
 
   answer: >-
     - Git integration: Version-control connection for supported Fabric items.
@@ -1052,7 +1052,7 @@ cards:
   - matching
 - uid: 8D9B58E3-BF97-4D5F-A881-4AFE06F4ED17
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: "A Fabric implementation must meet this requirement: \"______ that loads data into an in-memory semantic model\". Would the proposed solution, \"Use Import mode\", satisfy it? {{SOLUTION}}"
+  question: "Requirement: Load data into an in-memory semantic model.\n\nProposed solution: Use Import mode.\n\nWould this solution meet the requirement? {{SOLUTION}}"
 
   answer: >-
     Yes. Import mode: A mode that loads data into an in-memory semantic model.
@@ -1177,7 +1177,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'DirectQuery: ______ format with transaction log and scalable analytics capabilities.'
+    label: "DirectQuery: format with transaction log and scalable analytics capabilities."
     expected: false
   - id: C2
     kind: checkbox
@@ -1227,7 +1227,7 @@ cards:
   - drop-down
 - uid: D3350030-6ADA-4E0E-BAB7-25EFA4459F99
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Directquery review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"XMLA endpoint\" - \"______ for managing supported semantic model metadata\" {{S1}}\n- Is this concept-to-description pairing accurate? \"DirectQuery\" - \"A query mode that sends queries to the underlying data source\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Spark\" - \"A modeling approach with fact and dimension tables\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- XMLA endpoint: An endpoint for managing supported semantic model metadata. {{S1}}\n- DirectQuery: A query mode that sends queries to the underlying data source. {{S2}}\n- Spark: An endpoint for managing supported semantic model metadata. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -1415,7 +1415,7 @@ cards:
   - open-question
 - uid: D6CD461F-0AEA-4FB0-A957-48C425AC03F1
   instructions: Choose the best answer.
-  question: "A DP-600 candidate is given this description: \"______ containing events or measurable business activities.\" Which concept or service matches it? {{CHOICE}}"
+  question: "A DP-600 candidate is given this description: \"{{CHOICE}} containing events or measurable business activities.\" Which concept or service matches it?"
 
   answer: >-
     Fact table: A table containing events or measurable business activities.
@@ -1469,7 +1469,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Fact table: ______ containing events or measurable business activities.'
+    label: "Fact table: containing events or measurable business activities."
     expected: true
   - id: C4
     kind: checkbox
@@ -1482,7 +1482,7 @@ cards:
   - multiple-choice
 - uid: DE5D1284-2F79-4B04-B8C8-EB4A6F29EF02
   instructions: Select the correct answer from the drop-down list.
-  question: "The Fabric concept that matches this description, \"______ containing events or measurable business activities.\", is {{CHOICE}}."
+  question: "The Fabric concept that matches this description, \"{{CHOICE}} containing events or measurable business activities.\", is ."
 
   answer: >-
     Fact table: A table containing events or measurable business activities.
@@ -1509,7 +1509,7 @@ cards:
   - drop-down
 - uid: AAA7FA98-9F8B-4327-A799-819C1731FF7D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Fact Table review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Fact table\" - \"______ containing events or measurable business activities\" {{S1}}\n- Is this concept-to-description pairing accurate? \"XMLA endpoint\" - \"______ for managing supported semantic model metadata\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Import mode\" - \"A logical reference to data without necessarily copying it\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Fact table: A table containing events or measurable business activities. {{S1}}\n- XMLA endpoint: An endpoint for managing supported semantic model metadata. {{S2}}\n- Import mode: A table containing events or measurable business activities. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -1559,7 +1559,7 @@ cards:
   - yes-no
 - uid: 235CF466-07F2-47DC-8CAE-2D4874C85631
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 Fact Table review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"Precomputed summary data used to speed analytical queries.\" {{M1}}\n- Select the concept that matches this description: \"Data access control that filters rows for users or roles.\" {{M2}}\n- Select the concept that matches this description: \"______ containing events or measurable business activities.\" {{M3}}"
+  question: "For the DP-600 Fact Table review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"Precomputed summary data used to speed analytical queries.\" {{M1}}\n- Select the concept that matches this description: \"Data access control that filters rows for users or roles.\" {{M2}}\n- Select the concept that matches this description: \"{{M3}} containing events or measurable business activities.\""
 
   answer: >-
     - Aggregation: Precomputed summary data used to speed analytical queries.
@@ -1741,7 +1741,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Fact table: ______ containing events or measurable business activities.'
+    label: "Fact table: containing events or measurable business activities."
     expected: true
   - id: C2
     kind: checkbox
@@ -2073,7 +2073,7 @@ cards:
   - drop-down
 - uid: 1243A52E-F92E-4121-84D9-F313A6CA05D3
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Filter Context review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Notebook\" - \"An interactive environment for code-based analytics and Spark\" {{S1}}\n- Is this concept-to-description pairing accurate? \"Filter context\" - \"______ that loads data into an in-memory semantic model\" {{S2}}\n- Is this concept-to-description pairing accurate? \"DAX time intelligence\" - \"Date-aware calculations such as prior-period comparisons\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Notebook: An interactive environment for code-based analytics and Spark. {{S1}}\n- Filter context: Date-aware calculations such as prior-period comparisons. {{S2}}\n- DAX time intelligence: Date-aware calculations such as prior-period comparisons. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -2355,7 +2355,7 @@ cards:
   - drop-down
 - uid: 3FD2409B-87D6-4BAE-92BA-02C860F92EDC
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Row Level Security Rls review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Deployment pipeline\" - \"______ that loads data into an in-memory semantic model\" {{S1}}\n- Is this concept-to-description pairing accurate? \"Row-level security (RLS)\" - \"Data access control that filters rows for users or roles\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Sensitivity label\" - \"Classification metadata describing data sensitivity\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Deployment pipeline: Data access control that filters rows for users or roles. {{S1}}\n- Row-level security (RLS): Data access control that filters rows for users or roles. {{S2}}\n- Sensitivity label: Classification metadata describing data sensitivity. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -2405,7 +2405,7 @@ cards:
   - yes-no
 - uid: C8D0C31A-4424-49B9-81B3-969221CBCB10
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 Row Level Security Rls review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"Data access control that filters rows for users or roles.\" {{M1}}\n- Select the concept that matches this description: \"Date-aware calculations such as prior-period comparisons.\" {{M2}}\n- Select the concept that matches this description: \"______ format with transaction log and scalable analytics capabilities.\" {{M3}}"
+  question: "For the DP-600 Row Level Security Rls review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"Data access control that filters rows for users or roles.\" {{M1}}\n- Select the concept that matches this description: \"Date-aware calculations such as prior-period comparisons.\" {{M2}}\n- Select the concept that matches this description: \"{{M3}} format with transaction log and scalable analytics capabilities.\""
 
   answer: >-
     - Row-level security (RLS): Data access control that filters rows for users or roles.
@@ -2919,7 +2919,7 @@ cards:
   - drop-down
 - uid: 17AA4621-C82E-4E51-9007-E98F72D68D9D
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Endorsement review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Performance Analyzer\" - \"______ for managing supported semantic model metadata\" {{S1}}\n- Is this concept-to-description pairing accurate? \"Endorsement\" - \"A designation promoting trustworthy Fabric items\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Filter context\" - \"A managed Power Query-based data preparation experience\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Performance Analyzer: A designation promoting trustworthy Fabric items. {{S1}}\n- Endorsement: A designation promoting trustworthy Fabric items. {{S2}}\n- Filter context: A tool for examining Power BI visual performance. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -2969,7 +2969,7 @@ cards:
   - yes-no
 - uid: 6B7C0415-3455-4517-A597-6DB9667F2610
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 Endorsement review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"A DAX expression computed for rows during processing.\" {{M1}}\n- Select the concept that matches this description: \"A designation promoting trustworthy Fabric items.\" {{M2}}\n- Select the concept that matches this description: \"______ for managing supported semantic model metadata.\" {{M3}}"
+  question: "For the DP-600 Endorsement review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"A DAX expression computed for rows during processing.\" {{M1}}\n- Select the concept that matches this description: \"A designation promoting trustworthy Fabric items.\" {{M2}}\n- Select the concept that matches this description: \"{{M3}} for managing supported semantic model metadata.\""
 
   answer: >-
     - Calculated column: A DAX expression computed for rows during processing.
@@ -3671,7 +3671,7 @@ cards:
   - open-question
 - uid: 3CEB546B-F1D6-4984-854D-5D523BB46916
   instructions: Choose the best answer.
-  question: "A DP-600 candidate is given this description: \"______ for managing supported semantic model metadata.\" Which concept or service matches it? {{CHOICE}}"
+  question: "A DP-600 candidate is given this description: \"{{CHOICE}} for managing supported semantic model metadata.\" Which concept or service matches it?"
 
   answer: >-
     XMLA endpoint: An endpoint for managing supported semantic model metadata.
@@ -3715,7 +3715,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'XMLA endpoint: ______ for managing supported semantic model metadata.'
+    label: "XMLA endpoint: for managing supported semantic model metadata."
     expected: true
   - id: C2
     kind: checkbox
@@ -3730,7 +3730,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Fact table: ______ containing events or measurable business activities.'
+    label: "Fact table: containing events or measurable business activities."
     expected: true
   tags:
   - dp600
@@ -3738,7 +3738,7 @@ cards:
   - multiple-choice
 - uid: 5158CD9B-6B0F-4FD4-8785-5E3AAE49D4F5
   instructions: Select the correct answer from the drop-down list.
-  question: "The Fabric concept that matches this description, \"______ for managing supported semantic model metadata.\", is {{CHOICE}}."
+  question: "The Fabric concept that matches this description, \"{{CHOICE}} for managing supported semantic model metadata.\", is ."
 
   answer: >-
     XMLA endpoint: An endpoint for managing supported semantic model metadata.
@@ -4279,12 +4279,12 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Notebook: ______ format with transaction log and scalable analytics capabilities.'
+    label: "Notebook: format with transaction log and scalable analytics capabilities."
     expected: false
   - id: C2
     kind: checkbox
     section: question
-    label: 'Semantic model: ______ calculating results over related rows.'
+    label: "Semantic model: calculating results over related rows."
     expected: false
   - id: C3
     kind: checkbox
@@ -4561,7 +4561,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'SQL analytics endpoint: ______ containing events or measurable business activities.'
+    label: "SQL analytics endpoint: containing events or measurable business activities."
     expected: false
   - id: C2
     kind: checkbox
@@ -4576,7 +4576,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'OneLake: ______ calculating results over related rows.'
+    label: "OneLake: calculating results over related rows."
     expected: false
   tags:
   - dp600
@@ -4799,7 +4799,7 @@ cards:
   - open-question
 - uid: 3117D764-B3E5-4312-81F7-D0EB60E68BA6
   instructions: Choose the best answer.
-  question: "A DP-600 candidate is given this description: \"______ format with transaction log and scalable analytics capabilities.\" Which concept or service matches it? {{CHOICE}}"
+  question: "A DP-600 candidate is given this description: \"{{CHOICE}} format with transaction log and scalable analytics capabilities.\" Which concept or service matches it?"
 
   answer: >-
     Delta table: A table format with transaction log and scalable analytics capabilities.
@@ -4858,7 +4858,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Delta table: ______ format with transaction log and scalable analytics capabilities.'
+    label: "Delta table: format with transaction log and scalable analytics capabilities."
     expected: true
   tags:
   - dp600
@@ -5175,7 +5175,7 @@ cards:
   - drop-down
 - uid: 95DF050D-D0AF-4325-B8BF-728B90381B1F
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Aggregation review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Aggregation\" - \"A descriptive table used to slice and group measures\" {{S1}}\n- Is this concept-to-description pairing accurate? \"SQL window function\" - \"______ calculating results over related rows\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Impact analysis\" - \"Determining what downstream items depend on a changed asset\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Aggregation: A function calculating results over related rows. {{S1}}\n- SQL window function: A function calculating results over related rows. {{S2}}\n- Impact analysis: Determining what downstream items depend on a changed asset. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -5225,7 +5225,7 @@ cards:
   - yes-no
 - uid: 3CE104FC-1693-4FF1-916D-C0546842AFDA
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 Aggregation review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"______ format with transaction log and scalable analytics capabilities.\" {{M1}}\n- Select the concept that matches this description: \"Precomputed summary data used to speed analytical queries.\" {{M2}}\n- Select the concept that matches this description: \"A managed Power Query-based data preparation experience.\" {{M3}}"
+  question: "For the DP-600 Aggregation review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"{{M1}} format with transaction log and scalable analytics capabilities.\"\n- Select the concept that matches this description: \"Precomputed summary data used to speed analytical queries.\" {{M2}}\n- Select the concept that matches this description: \"A managed Power Query-based data preparation experience.\" {{M3}}"
 
   answer: >-
     - Delta table: A table format with transaction log and scalable analytics capabilities.
@@ -5457,7 +5457,7 @@ cards:
   - drop-down
 - uid: 82B3958D-AD36-461C-BAE6-9926A86AF07C
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Cardinality review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"XMLA endpoint\" - \"______ for managing supported semantic model metadata\" {{S1}}\n- Is this concept-to-description pairing accurate? \"Cardinality\" - \"Determining what downstream items depend on a changed asset\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Fact table\" - \"Determining what downstream items depend on a changed asset\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- XMLA endpoint: An endpoint for managing supported semantic model metadata. {{S1}}\n- Cardinality: A table containing events or measurable business activities. {{S2}}\n- Fact table: An endpoint for managing supported semantic model metadata. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -5507,7 +5507,7 @@ cards:
   - yes-no
 - uid: 018BBCBF-ECC4-4C5D-82C8-A4569A7BA11D
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 Relationship Direction review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"______ format with transaction log and scalable analytics capabilities.\" {{M1}}\n- Select the concept that matches this description: \"A Power BI project format suited to source control.\" {{M2}}\n- Select the concept that matches this description: \"The filter propagation setting between model tables.\" {{M3}}"
+  question: "For the DP-600 Relationship Direction review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"{{M1}} format with transaction log and scalable analytics capabilities.\"\n- Select the concept that matches this description: \"A Power BI project format suited to source control.\" {{M2}}\n- Select the concept that matches this description: \"The filter propagation setting between model tables.\" {{M3}}"
 
   answer: >-
     - Delta table: A table format with transaction log and scalable analytics capabilities.
@@ -5689,7 +5689,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Impact analysis: ______ for managing supported semantic model metadata.'
+    label: "Impact analysis: for managing supported semantic model metadata."
     expected: false
   - id: C2
     kind: checkbox
@@ -5739,7 +5739,7 @@ cards:
   - drop-down
 - uid: 64F41268-DBA9-426F-AD2A-73BB467416FF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 Impact Analysis review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"Impact analysis\" - \"A permission grouping for managing Fabric workspace content\" {{S1}}\n- Is this concept-to-description pairing accurate? \"Semantic model\" - \"A governed analytical model exposing measures, relationships, and data\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Fact table\" - \"______ containing events or measurable business activities\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Impact analysis: A governed analytical model exposing measures, relationships, and data. {{S1}}\n- Semantic model: A governed analytical model exposing measures, relationships, and data. {{S2}}\n- Fact table: A table containing events or measurable business activities. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -5981,7 +5981,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'SQL window function: ______ calculating results over related rows.'
+    label: "SQL window function: calculating results over related rows."
     expected: true
   - id: C4
     kind: checkbox
@@ -5994,7 +5994,7 @@ cards:
   - multiple-choice
 - uid: F4F4BF98-F032-4288-AF40-010D51011D34
   instructions: Select the correct answer from the drop-down list.
-  question: "The Fabric concept that matches this description, \"______ calculating results over related rows.\", is {{CHOICE}}."
+  question: "The Fabric concept that matches this description, \"{{CHOICE}} calculating results over related rows.\", is ."
 
   answer: >-
     SQL window function: A function calculating results over related rows.
@@ -6021,7 +6021,7 @@ cards:
   - drop-down
 - uid: 1EA1A1D7-9343-431E-8968-24F3CA5D8D83
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "For each proposed response in this DP-600 SQL Window Function review, decide whether it correctly addresses its paired prompt.\n\n- Is this concept-to-description pairing accurate? \"SQL window function\" - \"______ calculating results over related rows\" {{S1}}\n- Is this concept-to-description pairing accurate? \"Cardinality\" - \"A tool for examining Power BI visual performance\" {{S2}}\n- Is this concept-to-description pairing accurate? \"Filter context\" - \"A semantic model storage mode optimized for data in OneLake\" {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- SQL window function: A function calculating results over related rows. {{S1}}\n- Cardinality: The set of filters affecting expression evaluation. {{S2}}\n- Filter context: A function calculating results over related rows. {{S3}}"
 
   answer: >-
     Correct pairings:
@@ -6071,7 +6071,7 @@ cards:
   - yes-no
 - uid: D572EA8A-5232-4881-B344-2B7154688A95
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For the DP-600 SQL Window Function review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"______ containing events or measurable business activities.\" {{M1}}\n- Select the concept that matches this description: \"Version-control connection for supported Fabric items.\" {{M2}}\n- Select the concept that matches this description: \"______ calculating results over related rows.\" {{M3}}"
+  question: "For the DP-600 SQL Window Function review, match each prompt or description to its best explanation.\n\n- Select the concept that matches this description: \"{{M1}} containing events or measurable business activities.\"\n- Select the concept that matches this description: \"Version-control connection for supported Fabric items.\" {{M2}}\n- Select the concept that matches this description: \"{{M3}} calculating results over related rows.\""
 
   answer: >-
     - Fact table: A table containing events or measurable business activities.
@@ -6128,7 +6128,7 @@ cards:
   - matching
 - uid: 7DADD353-1756-411D-9A80-7244A150291C
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: "A Fabric implementation must meet this requirement: \"______ calculating results over related rows\". Would the proposed solution, \"Use SQL window function\", satisfy it? {{SOLUTION}}"
+  question: "Requirement: Calculate results over related rows.\n\nProposed solution: Use a SQL window function.\n\nWould this solution meet the requirement? {{SOLUTION}}"
 
   answer: >-
     Yes. SQL window function: A function calculating results over related rows.

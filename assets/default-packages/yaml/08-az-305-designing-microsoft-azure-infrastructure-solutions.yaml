@@ -593,7 +593,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Azure Load Balancer: A layer-four TCP/UDP ______.'
+    label: "Azure Load Balancer: A layer-four TCP/UDP load balancer."
     expected: true
   - id: C3
     kind: checkbox
@@ -2263,7 +2263,7 @@ cards:
   - drop-down
 - uid: A46A894B-37E2-4381-98E5-43BD1D0A2A6E
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Network Security Group pairing: does the named concept or service match its description?\n\n- ExpressRoute: A layer-four TCP/UDP ______. {{S1}}\n- Network security group: A set of inbound and outbound traffic rules. {{S2}}\n- Azure Cost Management: A global application delivery and acceleration service. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- ExpressRoute: A set of inbound and outbound traffic rules. {{S1}}\n- Network security group: A set of inbound and outbound traffic rules. {{S2}}\n- Azure Cost Management: Private connectivity between on-premises networks and Microsoft cloud. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2715,7 +2715,7 @@ cards:
   - open-question
 - uid: F1C8DA7E-4A9D-42EC-A353-C0B9CC254E54
   instructions: Choose the best answer.
-  question: "Which concept or service is defined by the statement below?\n\nA layer-four TCP/UDP ______.\n\n{{CHOICE}}"
+  question: "Which concept or service is defined by the statement below?\n\nA layer-four TCP/UDP {{CHOICE}}."
   answer: >-
     Azure Load Balancer: A layer-four TCP/UDP load balancer.
 
@@ -2761,7 +2761,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Azure Load Balancer: A layer-four TCP/UDP ______.'
+    label: "Azure Load Balancer: A layer-four TCP/UDP load balancer."
     expected: true
   - id: C3
     kind: checkbox
@@ -2779,7 +2779,7 @@ cards:
   - multiple-choice
 - uid: 6FF559FC-237C-4202-9775-D59E1872B3ED
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the term that completes this description:\n\nA layer-four TCP/UDP ______.\n\n{{CHOICE}}"
+  question: "Choose the term that completes this description:\n\nA layer-four TCP/UDP {{CHOICE}}."
   answer: >-
     Azure Load Balancer: A layer-four TCP/UDP load balancer.
 
@@ -2805,7 +2805,7 @@ cards:
   - drop-down
 - uid: 98B2EBD1-C19F-4B18-A9A7-98768E5E49B7
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Assess each Azure Load Balancer pairing: does the named concept or service match its description?\n\n- Azure Load Balancer: A layer-four TCP/UDP ______. {{S1}}\n- Network security group: Managed Kubernetes for orchestrating containers. {{S2}}\n- Virtual network peering: Replication choices such as LRS, ZRS, GRS, and GZRS. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Azure Load Balancer: A layer-four TCP/UDP load balancer. {{S1}}\n- Network security group: Private network connectivity between Azure virtual networks. {{S2}}\n- Virtual network peering: A layer-four TCP/UDP load balancer. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -2854,7 +2854,7 @@ cards:
   - yes-no
 - uid: F3EF46D9-E79A-4C21-9CF9-35975D283EE9
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Azure Load Balancer concept or service.\n\n- A logical container for related Azure resources. {{M1}}\n- A disaster-recovery replication and failover solution. {{M2}}\n- A layer-four TCP/UDP ______. {{M3}}"
+  question: "Connect each definition below with its corresponding Azure Load Balancer concept or service.\n\n- A logical container for related Azure resources. {{M1}}\n- A disaster-recovery replication and failover solution. {{M2}}\n- A layer-four TCP/UDP {{M3}}."
   answer: >-
     - Resource group: A logical container for related Azure resources.
 
@@ -3396,7 +3396,7 @@ cards:
   - yes-no
 - uid: 509DC708-D604-4D7D-AF7C-8B0032BC8CD5
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Azure Backup concept or service.\n\n- A managed service for protecting recoverable data. {{M1}}\n- A layer-four TCP/UDP ______. {{M2}}\n- A disaster-recovery replication and failover solution. {{M3}}"
+  question: "Connect each definition below with its corresponding Azure Backup concept or service.\n\n- A managed service for protecting recoverable data. {{M1}}\n- A layer-four TCP/UDP {{M2}}.\n- A disaster-recovery replication and failover solution. {{M3}}"
   answer: >-
     - Azure Backup: A managed service for protecting recoverable data.
 
@@ -3667,7 +3667,7 @@ cards:
   - yes-no
 - uid: 3BD8350D-1B5C-4A28-B4EB-8A10B9B88378
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Recovery Time Objective RTO concept or service.\n\n- A logical container for related Azure resources. {{M1}}\n- Maximum acceptable time to restore service after disruption. {{M2}}\n- A layer-four TCP/UDP ______. {{M3}}"
+  question: "Connect each definition below with its corresponding Recovery Time Objective RTO concept or service.\n\n- A logical container for related Azure resources. {{M1}}\n- Maximum acceptable time to restore service after disruption. {{M2}}\n- A layer-four TCP/UDP {{M3}}."
   answer: >-
     - Resource group: A logical container for related Azure resources.
 
@@ -5835,7 +5835,7 @@ cards:
   - yes-no
 - uid: 8AC83022-22E7-4B9D-9BAD-5355A7AD9A18
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Connect each definition below with its corresponding Azure Cost Management concept or service.\n\n- Tools to analyze and manage Azure expenditure. {{M1}}\n- Managed container hosting with event-driven scaling capabilities. {{M2}}\n- A layer-four TCP/UDP ______. {{M3}}"
+  question: "Connect each definition below with its corresponding Azure Cost Management concept or service.\n\n- Tools to analyze and manage Azure expenditure. {{M1}}\n- Managed container hosting with event-driven scaling capabilities. {{M2}}\n- A layer-four TCP/UDP {{M3}}."
   answer: >-
     - Azure Cost Management: Tools to analyze and manage Azure expenditure.
 

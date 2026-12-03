@@ -327,7 +327,7 @@ cards:
   - id: C3
     kind: checkbox
     section: question
-    label: 'Microsoft Defender for Endpoint: ______ detection, investigation, and response.'
+    label: "Microsoft Defender for Endpoint: detection, investigation, and response."
     expected: true
   - id: C4
     kind: checkbox
@@ -340,7 +340,7 @@ cards:
   - multiple-choice
 - uid: 6A930607-738F-4298-9CD2-504044C3AA36
   instructions: Select the correct answer from the drop-down list.
-  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"______ detection, investigation, and response.\"\n\n{{CHOICE}}"
+  question: "Read the description and select the corresponding Microsoft security operations capability.\n\n\"{{CHOICE}} detection, investigation, and response.\""
   answer: >-
     Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
 
@@ -415,7 +415,7 @@ cards:
   - yes-no
 - uid: ADF9E783-2DDB-4F4C-A3EB-29311F909826
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- An automation workflow commonly implemented with Azure Logic Apps. {{M1}}\n- Evaluating alerts for validity, scope, and urgency. {{M2}}\n- ______ detection, investigation, and response. {{M3}}"
+  question: "Associate each description below with its matching Microsoft security operations concept or service.\n\n- An automation workflow commonly implemented with Azure Logic Apps. {{M1}}\n- Evaluating alerts for validity, scope, and urgency. {{M2}}\n- {{M3}} detection, investigation, and response."
   answer: >-
     - Playbook: An automation workflow commonly implemented with Azure Logic Apps.
 
@@ -471,7 +471,7 @@ cards:
   - matching
 - uid: 9E56BD64-961F-47CD-9DCD-DA04FBEBA1C7
   instructions: Evaluate the proposed solution, then choose Yes or No.
-  question: "**Goal:** You need the capability described as follows: \"______ detection, investigation, and response.\"\n\n**Proposed solution:** Use Microsoft Defender for Endpoint.\n\nWould this proposed solution satisfy the stated goal? {{SOLUTION}}"
+  question: "Requirement: Provide endpoint detection, investigation, and response.\n\nProposed solution: Use Microsoft Defender for Endpoint.\n\nWould this solution meet the requirement? {{SOLUTION}}"
   answer: >-
     Yes. Microsoft Defender for Endpoint: Endpoint detection, investigation, and response.
 
@@ -859,7 +859,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Microsoft Defender for Cloud Apps: ______ built from a defined hunting query or logic.'
+    label: "Microsoft Defender for Cloud Apps: built from a defined hunting query or logic."
     expected: false
   - id: C2
     kind: checkbox
@@ -1228,7 +1228,7 @@ cards:
   - yes-no
 - uid: BCBB01ED-5D02-4282-BD51-82B39351DE6C
   instructions: Select the matching item for each description. Each item can be used once or not at all.
-  question: "For each definition, choose its corresponding Microsoft security operations concept or service.\n\n- A knowledge base of adversary tactics and techniques. {{M1}}\n- Filters rows based on conditions. {{M2}}\n- ______ that runs a query on a schedule. {{M3}}"
+  question: "For each definition, choose its corresponding Microsoft security operations concept or service.\n\n- A knowledge base of adversary tactics and techniques. {{M1}}\n- Filters rows based on conditions. {{M2}}\n- {{M3}} that runs a query on a schedule."
   answer: >-
     - MITRE ATT&CK: A knowledge base of adversary tactics and techniques.
 
@@ -1902,7 +1902,7 @@ cards:
   - open-question
 - uid: F192FFD0-AC18-461E-B058-A561D10F1B8E
   instructions: Choose the best answer.
-  question: "Select the Microsoft security operations concept that aligns with this description.\n\n\"______ that runs a query on a schedule.\"\n\n{{CHOICE}}"
+  question: "Select the Microsoft security operations concept that aligns with this description.\n\n\"{{CHOICE}} that runs a query on a schedule.\""
   answer: >-
     Scheduled analytics rule: A rule that runs a query on a schedule.
 
@@ -1948,7 +1948,7 @@ cards:
   - id: C2
     kind: checkbox
     section: question
-    label: 'Scheduled analytics rule: ______ that runs a query on a schedule.'
+    label: "Scheduled analytics rule: that runs a query on a schedule."
     expected: true
   - id: C3
     kind: checkbox
@@ -3298,7 +3298,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Scheduled analytics rule: ______ that runs a query on a schedule.'
+    label: "Scheduled analytics rule: that runs a query on a schedule."
     expected: true
   - id: C2
     kind: checkbox
@@ -3840,7 +3840,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'False positive: ______ that runs a query on a schedule.'
+    label: "False positive: that runs a query on a schedule."
     expected: false
   - id: C2
     kind: checkbox
@@ -4431,7 +4431,7 @@ cards:
   - drop-down
 - uid: 278EB01F-4604-43B6-8F22-460354FC65DF
   instructions: For each statement, choose Yes if the statement is true. Otherwise, choose No.
-  question: "Does each description correctly characterize the concept named beside it? Evaluate them one by one.\n\n- Live response: ______ that runs a query on a schedule. {{S1}}\n- Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S2}}\n- Least privilege: ______ that runs a query on a schedule. {{S3}}"
+  question: "For each concept-description pairing, decide whether it is accurate.\n\n- Live response: A cloud-native SIEM and SOAR platform. {{S1}}\n- Microsoft Sentinel: A cloud-native SIEM and SOAR platform. {{S2}}\n- Least privilege: Remote investigation and remediation actions on supported endpoints. {{S3}}"
   answer: >-
     Correct pairings:
 
@@ -4883,7 +4883,7 @@ cards:
   - open-question
 - uid: 4AB4274B-956F-42C2-B249-550A7CAD4558
   instructions: Choose the best answer.
-  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"______ built from a defined hunting query or logic.\"\n\n{{CHOICE}}"
+  question: "Identify the Microsoft security operations concept or service that best fits this definition.\n\n\"{{CHOICE}} built from a defined hunting query or logic.\""
   answer: >-
     Custom detection: A detection built from a defined hunting query or logic.
 
@@ -4939,7 +4939,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Custom detection: ______ built from a defined hunting query or logic.'
+    label: "Custom detection: built from a defined hunting query or logic."
     expected: true
   tags:
   - sc200
@@ -4947,7 +4947,7 @@ cards:
   - multiple-choice
 - uid: 01403ABD-648E-4248-9E3F-56FE1828777D
   instructions: Select the correct answer from the drop-down list.
-  question: "Choose the Microsoft security operations term that corresponds to this description.\n\n\"______ built from a defined hunting query or logic.\"\n\n{{CHOICE}}"
+  question: "Choose the Microsoft security operations term that corresponds to this description.\n\n\"{{CHOICE}} built from a defined hunting query or logic.\""
   answer: >-
     Custom detection: A detection built from a defined hunting query or logic.
 
@@ -5210,7 +5210,7 @@ cards:
   - id: C4
     kind: checkbox
     section: question
-    label: 'Retention policy: ______ built from a defined hunting query or logic.'
+    label: "Retention policy: built from a defined hunting query or logic."
     expected: false
   tags:
   - sc200
@@ -5737,7 +5737,7 @@ cards:
   - id: C1
     kind: checkbox
     section: question
-    label: 'Analytics rule: ______ that runs a query on a schedule.'
+    label: "Analytics rule: that runs a query on a schedule."
     expected: false
   - id: C2
     kind: checkbox
