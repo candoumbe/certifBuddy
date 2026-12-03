@@ -13,7 +13,7 @@ function useClock() {
 }
 
 /** Windows-like taskbar: one button per window, reflecting whether it is open, minimized or active. */
-export function Taskbar({ apps, downloadUrl }) {
+export function Taskbar({ apps, onDownload, downloading }) {
   const manager = useWindows();
   const now = useClock();
   const time = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -59,9 +59,9 @@ export function Taskbar({ apps, downloadUrl }) {
         ))}
       </ul>
       <div className="taskbar-tray">
-        <a className="taskbar-download" href={downloadUrl} download>
+        <button type="button" className="taskbar-download" onClick={onDownload} disabled={downloading}>
           <DownloadIcon /> <span>Télécharger</span>
-        </a>
+        </button>
         <span className="taskbar-lang" aria-hidden="true">FRA</span>
         <time className="taskbar-clock" dateTime={now.toISOString()} aria-hidden="true">
           <span>{time}</span>

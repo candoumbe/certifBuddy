@@ -15,6 +15,8 @@ pr: none
 variables:
   azureServiceConnection: certifbuddy-azure
   resourceGroup: rg-certifbuddy-website
+  storageAccount: certifbuddy
+  storageContainer: certifbuddy
 
 pool:
   name: certifbuddy-mdp
@@ -35,6 +37,10 @@ stages:
 
           - script: npm ci
             displayName: Install website dependencies
+            workingDirectory: website
+
+          - script: node --test src/release.test.js
+            displayName: Test release metadata handling
             workingDirectory: website
 
           - script: npm run build
@@ -108,8 +114,78 @@ stages:
                         exit 1
                       fi
                       echo "##vso[task.setvariable variable=staticWebAppToken;issecret=true]$token"
+                      site_url=$(az staticwebapp show --name "$site_name" --resource-group "$RESOURCE_GROUP" \
+                        --query defaultHostname -o tsv --only-show-errors)
+                      if [ -z "$site_url" ]; then
+                        echo "Static Web Apps hostname is missing." >&2
+                        exit 1
+                      fi
+                      echo "##vso[task.setvariable variable=siteOrigin]https://$site_url"
                   env:
                     RESOURCE_GROUP: $(resourceGroup)
+
+                - task: AzureCLI@2
+                  displayName: Allow website to read release metadata
+                  inputs:
+                    azureSubscription: $(azureServiceConnection)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      account_id=$(az storage account show --name "$STORAGE_ACCOUNT" --query id -o tsv --only-show-errors)
+                      if [ -z "$account_id" ]; then
+                        echo "Storage account not found." >&2
+                        exit 1
+                      fi
+                      export CORS_RULES
+                      CORS_RULES=$(az rest --method get \
+                        --url "https://management.azure.com${account_id}/blobServices/default?api-version=2023-05-01" \
+                        --query properties.cors.corsRules -o json)
+                      if python3 -c '
+                      import json, os, sys
+                      rules = json.loads(os.environ["CORS_RULES"] or "[]")
+                      origin = os.environ["SITE_ORIGIN"]
+                      for rule in rules:
+                          origins = rule.get("allowedOrigins", [])
+                          methods = rule.get("allowedMethods", [])
+                          headers = [header.lower() for header in rule.get("allowedHeaders", [])]
+                          if (origin in origins or "*" in origins) and "GET" in methods and ("*" in headers or all(header in headers for header in ("cache-control", "pragma"))):
+                              sys.exit(0)
+                      sys.exit(1)
+                      '; then
+                        echo "A matching CORS rule already exists."
+                      else
+                        az storage cors add --account-name "$STORAGE_ACCOUNT" --services b \
+                          --origins "$SITE_ORIGIN" --methods GET --allowed-headers Cache-Control Pragma \
+                          --max-age 300 --only-show-errors
+                      fi
+                      python3 -c '
+                      import os, urllib.request
+                      url = "https://{}.blob.core.windows.net/{}/latest.json".format(
+                          os.environ["STORAGE_ACCOUNT"], os.environ["STORAGE_CONTAINER"])
+                      origin = os.environ["SITE_ORIGIN"]
+                      request = urllib.request.Request(url, method="OPTIONS", headers={
+                          "Origin": origin,
+                          "Access-Control-Request-Method": "GET",
+                          "Access-Control-Request-Headers": "cache-control,pragma",
+                      })
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          allowed = response.headers.get("Access-Control-Allow-Origin")
+                          if allowed not in (origin, "*"):
+                              raise RuntimeError("Blob storage did not allow the site origin.")
+                          methods = response.headers.get("Access-Control-Allow-Methods", "").upper().split(",")
+                          headers = [header.strip().lower() for header in response.headers.get("Access-Control-Allow-Headers", "").split(",")]
+                          if "GET" not in [method.strip() for method in methods] or not all(header in headers or "*" in headers for header in ("cache-control", "pragma")):
+                              raise RuntimeError("Blob storage did not allow the required CORS request.")
+                      request = urllib.request.Request(url, headers={"Origin": origin, "Cache-Control": "no-cache", "Pragma": "no-cache"})
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          if response.headers.get("Access-Control-Allow-Origin") not in (origin, "*"):
+                              raise RuntimeError("The manifest response did not allow the site origin.")
+                      '
+                  env:
+                    STORAGE_ACCOUNT: $(storageAccount)
+                    STORAGE_CONTAINER: $(storageContainer)
+                    SITE_ORIGIN: $(siteOrigin)
 
                 - task: AzureStaticWebApp@0
                   displayName: Publish website to production

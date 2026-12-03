@@ -432,6 +432,25 @@ p {
   flex: 0 0 auto;
 }
 
+.pushable:disabled,
+.taskbar-download:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.download-error {
+  position: fixed;
+  right: 12px;
+  bottom: 60px;
+  z-index: 10000;
+  max-width: calc(100vw - 24px);
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
 /* ---------- Words and sparkles ---------- */
 
 .word {
@@ -1673,6 +1692,7 @@ p {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .taskbar-download svg {

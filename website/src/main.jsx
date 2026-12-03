@@ -9,9 +9,8 @@ import { WindowFrame, WindowManagerProvider, useWindowManager, useWindows } from
 import { OwlWanderer } from './desktop/OwlWanderer.jsx';
 import { Taskbar } from './desktop/Taskbar.jsx';
 import { Wallpaper } from './desktop/Wallpaper.jsx';
+import { getLatestInstaller } from './release.js';
 import './styles.css';
-
-const DOWNLOAD_URL = 'https://certifbuddy.blob.core.windows.net/certifbuddy/releases/1.2.0.6/CertifBuddy-1.2.0.6-Setup.exe';
 
 const APPS = [
   { id: 'accueil', label: 'Certif Buddy', file: 'Certif Buddy', icon: <PixelCompanion presetId="preset-owl" /> },
@@ -25,15 +24,15 @@ const APPS = [
 
 const APP_IDS = APPS.map((app) => app.id);
 
-function DownloadButton({ variant = '', children = 'Télécharger pour Windows' }) {
+function DownloadButton({ onDownload, downloading, variant = '', children = 'Télécharger pour Windows' }) {
   return (
-    <a className={`pushable ${variant}`.trim()} href={DOWNLOAD_URL} download>
+    <button type="button" className={`pushable ${variant}`.trim()} onClick={onDownload} disabled={downloading}>
       <span className="pushable-shadow" aria-hidden="true" />
       <span className="pushable-edge" aria-hidden="true" />
       <span className="pushable-front">
         <WindowsMark /> {children} <DownloadIcon />
       </span>
-    </a>
+    </button>
   );
 }
 
@@ -102,7 +101,7 @@ function DesktopIcons() {
   );
 }
 
-function HomeWindow({ onAskOwl }) {
+function HomeWindow({ onAskOwl, onDownload, downloading }) {
   return (
     <WindowFrame
       id="accueil"
@@ -122,7 +121,7 @@ function HomeWindow({ onAskOwl }) {
         Vous répondez, vous vous évaluez, et la carte revient au bon moment.
       </p>
       <div className="hero-actions">
-        <DownloadButton />
+        <DownloadButton onDownload={onDownload} downloading={downloading} />
         <button className="win-button" type="button" onClick={onAskOwl}>
           Essayer avec la chouette <ArrowRight />
         </button>
@@ -452,7 +451,7 @@ function HelpWindow() {
 
 /* ---------- Téléchargement : Assistant d’installation ---------- */
 
-function InstallerWindow() {
+function InstallerWindow({ onDownload, downloading }) {
   return (
     <WindowFrame
       id="telecharger"
@@ -477,7 +476,7 @@ function InstallerWindow() {
             <span>Prêt à installer</span>
           </div>
           <div className="installer-actions">
-            <DownloadButton>Installer Certif Buddy</DownloadButton>
+            <DownloadButton onDownload={onDownload} downloading={downloading}>Installer Certif Buddy</DownloadButton>
           </div>
         </div>
       </div>
@@ -489,7 +488,22 @@ function App() {
   const scopeRef = useRef(null);
   const manager = useWindowManager(APP_IDS, ['accueil']);
   const [owlOpen, setOwlOpen] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
   const openOwl = useCallback(() => setOwlOpen(true), []);
+  const download = useCallback(async () => {
+    setDownloading(true);
+    setDownloadError(false);
+    try {
+      const url = await getLatestInstaller();
+      window.location.assign(url);
+    } catch (error) {
+      console.error('Unable to retrieve the latest Certif Buddy release:', error);
+      setDownloadError(true);
+    } finally {
+      setDownloading(false);
+    }
+  }, []);
   useDesktopIntro(scopeRef);
 
   // Deep links such as /#compagnons open the matching window on load.
@@ -506,17 +520,18 @@ function App() {
         <Wallpaper />
         <main className="desktop-area" id="contenu" tabIndex={-1}>
           <DesktopIcons />
-          <HomeWindow onAskOwl={openOwl} />
+          <HomeWindow onAskOwl={openOwl} onDownload={download} downloading={downloading} />
           <MethodWindow />
           <CompanionsWindow />
           <TourWindow />
           <PrivacyWindow />
           <HelpWindow />
-          <InstallerWindow />
+          <InstallerWindow onDownload={download} downloading={downloading} />
           <OwlWanderer open={owlOpen} onOpenChange={setOwlOpen} />
           <Toast onAnswer={openOwl} />
         </main>
-        <Taskbar apps={APPS} downloadUrl={DOWNLOAD_URL} />
+        {downloadError && <p className="download-error" role="alert">Téléchargement indisponible. Veuillez réessayer.</p>}
+        <Taskbar apps={APPS} onDownload={download} downloading={downloading} />
       </div>
     </WindowManagerProvider>
   );

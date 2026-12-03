@@ -44,14 +44,17 @@ le nom attendu :
 Format conseillé : PNG en 16:10 (par exemple 1600 × 1000), fenêtre seule, thème clair. L’image est recadrée
 depuis le coin supérieur gauche si le ratio diffère. Relancer `npm run build` après l’ajout.
 
-Le lien de téléchargement est défini par `DOWNLOAD_URL` dans `src/main.jsx`.
+À chaque clic sur un bouton de téléchargement, le site lit `latest.json` sur le stockage public et vérifie que
+la version, le SHA-256 et l'URL correspondent à un installateur Certif Buddy. Si le manifeste est inaccessible ou
+invalide, un message d'erreur s'affiche et aucun ancien installateur n'est proposé. Le SHA-256 est vérifié lors de
+la publication, pas par le navigateur pendant le téléchargement.
 
 ## Déploiement Azure
 
 `infrastructure/website/main.bicep` déploie une Azure Static Web App publique, sans API, avec le module Azure Verified
 Modules. Les valeurs de production (nom, région `westeurope`, offre Free et étiquettes) sont dans
 `infrastructure/website/main.bicepparam`. Le groupe de ressources `rg-certifbuddy-website` doit déjà exister.
-Le site ClickOnce et son compte de stockage ne sont pas modifiés.
+La pipeline configure aussi CORS sur le service Blob du compte de stockage des versions.
 
 Créer une pipeline Azure DevOps à partir de `azure-pipelines-website.yml` et autoriser la connexion de service
 `certifbuddy-azure` sur ce groupe de ressources. Elle doit pouvoir déployer les ressources et lire le jeton de
@@ -60,6 +63,12 @@ par défaut du pool `certifbuddy-mdp` ; le déploiement utilise son image `ubunt
 Web Apps. Ajouter cette image au pool en appliquant `infrastructure/build-agents/main.bicep` avant de lancer la
 pipeline. Configurer une approbation sur l'environnement Azure DevOps `certifbuddy-website-production` pour examiner
 le résultat `what-if` avant la phase de déploiement.
+
+La connexion de service doit également pouvoir lire le compte `certifbuddy`, lire et modifier les propriétés CORS
+du service Blob et récupérer une clé du compte pour la commande Azure CLI. La pipeline conserve les règles CORS
+existantes, ajoute si nécessaire une règle GET pour l'origine par défaut du site et vérifie une requête CORS avant
+de déployer le site. Azure limite le nombre de règles CORS ; le déploiement échoue si la règle ne peut pas être
+ajoutée ou vérifiée. Un domaine personnalisé ou une origine de développement locale doit être autorisé séparément.
 
 La pipeline construit le site depuis le dépôt complet, publie l'artefact, affiche le `what-if`, puis déploie
 l'infrastructure et l'artefact en production. Elle est déclenchée par les changements pertinents sur `master` ; une
