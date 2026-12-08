@@ -24,6 +24,8 @@ Si le processus de configuration du PATH et du MCP ou celui d’approbation du c
 
 Dans l'application, **Paramètres > Application** affiche la version installée et permet de rechercher une mise à jour manuellement. La recherche automatique au démarrage reste active.
 
+Le client vérifie l’URL, le SHA-256 et la signature Authenticode de l’installateur. Il accepte aussi le certificat autosigné attendu lorsqu’il n’est pas approuvé par Windows, après vérification de son empreinte et de sa validité pour la signature de code, sans modifier le magasin de certificats. Un fichier non signé, altéré ou signé avec un autre certificat reste refusé. Les versions antérieures à ce correctif doivent être mises à jour manuellement depuis la source officielle si elles bloquent sur ce certificat.
+
 ## Azure
 
 Configurer `certifbuddy-azure`, le conteneur `certifbuddy`, le Secure File de signature `certifbuddy-clickonce.pfx`, la variable secrète `ClickOnceCertificatePassword`, `AuthenticodeExpectedPublisher`, ainsi que l’environnement verrouillé `certifbuddy-production`. Autoriser le pipeline à utiliser le Secure File.

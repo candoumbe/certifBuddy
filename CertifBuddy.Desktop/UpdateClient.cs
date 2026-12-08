@@ -191,6 +191,11 @@ internal sealed class UpdateClient : IDisposable
             .GetCustomAttributes<AssemblyMetadataAttribute>()
             .SingleOrDefault(attribute => attribute.Key == "CertifBuddy.AuthenticodeSignerThumbprint")
             ?.Value;
+        return VerifyAuthenticodeSignature(path, expectedThumbprint);
+    }
+
+    internal static bool VerifyAuthenticodeSignature(string path, string? expectedThumbprint)
+    {
         if (string.IsNullOrWhiteSpace(expectedThumbprint))
         {
             return false;
@@ -225,7 +230,8 @@ internal sealed class UpdateClient : IDisposable
                 pSignatureSettings = IntPtr.Zero
             };
             var actionGuid = WinTrustActionGuid;
-            if (WinVerifyTrust(IntPtr.Zero, ref actionGuid, ref trustData) != 0)
+            var trustResult = WinVerifyTrust(IntPtr.Zero, ref actionGuid, ref trustData);
+            if (trustResult != 0 && trustResult != CertEUntrustedRoot)
             {
                 return false;
             }
@@ -233,10 +239,27 @@ internal sealed class UpdateClient : IDisposable
 #pragma warning disable SYSLIB0057 // Extract the signer certificate embedded in this Authenticode-signed file.
             using var certificate = X509Certificate.CreateFromSignedFile(path);
 #pragma warning restore SYSLIB0057
-            return string.Equals(
-                certificate.GetCertHashString(),
-                expectedThumbprint,
-                StringComparison.OrdinalIgnoreCase);
+            if (!string.Equals(certificate.GetCertHashString(), expectedThumbprint, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+            if (trustResult == 0)
+            {
+                return true;
+            }
+
+            // Trust only the pinned self-signed certificate for this check, without modifying Windows stores.
+            using var signer = X509CertificateLoader.LoadCertificate(certificate.Export(X509ContentType.Cert));
+            if (!signer.SubjectName.RawData.AsSpan().SequenceEqual(signer.IssuerName.RawData))
+            {
+                return false;
+            }
+            using var chain = new X509Chain();
+            chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
+            chain.ChainPolicy.CustomTrustStore.Add(signer);
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.ApplicationPolicy.Add(new Oid("1.3.6.1.5.5.7.3.3"));
+            return chain.Build(signer);
         }
         finally
         {
@@ -251,6 +274,7 @@ internal sealed class UpdateClient : IDisposable
     private static readonly Guid WinTrustActionGuid =
         new("00AAC56B-CD44-11d0-8CC2-00C04FC295EE");
     private const uint WinTrustDataNone = 2;
+    private const int CertEUntrustedRoot = unchecked((int)0x800B0109);
     private const uint WinTrustRevocationCheckWholeChain = 1;
     private const uint WinTrustRevocationCheckChainExcludeRoot = 0x80;
 

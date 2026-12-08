@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http;
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using CertifBuddy.Desktop;
@@ -123,6 +124,74 @@ public sealed class UpdateClientTests
             {
                 Directory.Delete(directory, recursive: true);
             }
+        }
+    }
+
+    [TestMethod]
+    public void VerifyAuthenticodeSignature_AcceptsPinnedUntrustedSignerButRejectsTamperingAndOtherSigners()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        try
+        {
+            var path = Path.Combine(directory, "installer.dll");
+            File.Copy(typeof(UpdateClient).Assembly.Location, path);
+            Assert.IsFalse(UpdateClient.VerifyAuthenticodeSignature(path, "0000000000000000000000000000000000000000"));
+
+            var escapedPath = path.Replace("'", "''", StringComparison.Ordinal);
+            var script = $$"""
+                $ErrorActionPreference = 'Stop'
+                $rsa = [Security.Cryptography.RSA]::Create(2048)
+                $request = [Security.Cryptography.X509Certificates.CertificateRequest]::new(
+                    'CN=CertifBuddy Test', $rsa, [Security.Cryptography.HashAlgorithmName]::SHA256,
+                    [Security.Cryptography.RSASignaturePadding]::Pkcs1)
+                $usages = [Security.Cryptography.OidCollection]::new()
+                [void]$usages.Add([Security.Cryptography.Oid]::new('1.3.6.1.5.5.7.3.3'))
+                $request.CertificateExtensions.Add([Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension]::new($usages, $false))
+                $cert = $request.CreateSelfSigned([DateTimeOffset]::UtcNow.AddDays(-1), [DateTimeOffset]::UtcNow.AddDays(1))
+                try {
+                    $signature = Set-AuthenticodeSignature -FilePath '{{escapedPath}}' -Certificate $cert
+                    if ($signature.SignerCertificate.Thumbprint -ne $cert.Thumbprint) { throw 'Signing failed.' }
+                    Write-Output $cert.Thumbprint
+                } finally {
+                    $cert.Dispose()
+                    $rsa.Dispose()
+                }
+                """;
+            var startInfo = new ProcessStartInfo("pwsh")
+            {
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            startInfo.ArgumentList.Add("-NoProfile");
+            startInfo.ArgumentList.Add("-NonInteractive");
+            startInfo.ArgumentList.Add("-EncodedCommand");
+            startInfo.ArgumentList.Add(Convert.ToBase64String(Encoding.Unicode.GetBytes(script)));
+            using var process = Process.Start(startInfo)!;
+            var thumbprint = process.StandardOutput.ReadToEnd().Trim();
+            var error = process.StandardError.ReadToEnd();
+            process.WaitForExit();
+            Assert.AreEqual(0, process.ExitCode, error);
+
+            Assert.IsTrue(UpdateClient.VerifyAuthenticodeSignature(path, thumbprint));
+            Assert.IsFalse(UpdateClient.VerifyAuthenticodeSignature(path, null));
+            Assert.IsFalse(UpdateClient.VerifyAuthenticodeSignature(path, "0000000000000000000000000000000000000000"));
+
+            using (var stream = new FileStream(path, FileMode.Open, FileAccess.ReadWrite))
+            {
+                stream.Position = 8192;
+                var original = stream.ReadByte();
+                Assert.AreNotEqual(-1, original);
+                stream.Position--;
+                stream.WriteByte((byte)(original ^ 1));
+            }
+            Assert.IsFalse(UpdateClient.VerifyAuthenticodeSignature(path, thumbprint));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
         }
     }
 
