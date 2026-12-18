@@ -643,12 +643,19 @@ fn is_reparse_point(path: &Path) -> bool {
     }
 }
 
+/// A link directly under the filesystem root (macOS `/var`, `/tmp`, `/etc` → `/private/…`, Linux
+/// `/bin`, `/lib` → `/usr/…`). Only an administrator can create one, so it cannot come from an
+/// imported deck; v1 only runs on Windows, where this case does not exist.
+fn is_system_root_link(path: &Path) -> bool {
+    !cfg!(windows) && path.parent() == Some(Path::new("/"))
+}
+
 /// Port of `LocalFilePaths.RejectLinks`.
 pub(crate) fn reject_links(path: &Path) -> DeckResult<()> {
     let full = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
     let mut current = Some(full.as_path());
     while let Some(candidate) = current {
-        if is_reparse_point(candidate) {
+        if is_reparse_point(candidate) && !is_system_root_link(candidate) {
             return Err(DeckError::invalid(
                 "IMAGE_LINK_FORBIDDEN",
                 format!("Les liens symboliques et jonctions sont interdits : {}", candidate.display()),
@@ -994,6 +1001,28 @@ pub(crate) mod tests {
     use crate::transfer::bdeck;
     use crate::transfer::tests::{PNG, temporary_directory};
     use crate::transfer::yaml_writer;
+
+    #[test]
+    fn only_system_root_links_are_tolerated() {
+        assert!(!is_system_root_link(Path::new("/")));
+        assert!(!is_system_root_link(Path::new("/home/user/decks")));
+        assert_eq!(is_system_root_link(Path::new("/var")), !cfg!(windows));
+    }
+
+    /// macOS keeps temporary files under `/var` (a link to `/private/var`): they must import,
+    /// while a link created inside the user's folders is still refused.
+    #[cfg(unix)]
+    #[test]
+    fn user_links_are_refused_but_system_temp_folder_is_accepted() {
+        let directory = temporary_directory("links");
+        let file = directory.join("deck.yaml");
+        std::fs::write(&file, "x").unwrap();
+        assert!(reject_links(&file).is_ok());
+        let link = directory.join("link");
+        std::os::unix::fs::symlink(&directory, &link).unwrap();
+        let error = reject_links(&link.join("deck.yaml")).unwrap_err();
+        assert_eq!(error.diagnostic.code, "IMAGE_LINK_FORBIDDEN");
+    }
 
     pub(crate) struct Fixture {
         pub(crate) directory: PathBuf,
