@@ -1,0 +1,967 @@
+/* Transcription of CertifBuddy.Desktop/Styles/MagellanTokens.xaml and SharedStyles.xaml. */
+@import "./colors.css";
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("../assets/fonts/JosefinSans-Variable.ttf") format("truetype");
+  font-weight: 100 700;
+  font-display: block;
+}
+
+:root {
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Josefin Sans", "Inter", system-ui, sans-serif;
+  --font-code: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --radius-xlarge: 20px;
+  --shadow-small: 0 1px 4px rgba(13, 13, 18, 0.1);
+  --shadow-medium: 0 3px 12px rgba(13, 13, 18, 0.12);
+  --shadow-overlay: 0 8px 20px rgba(13, 13, 18, 0.14);
+  --shadow-toast: 0 6px 18px rgba(0, 0, 56, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--PageBackgroundBrush);
+  color: var(--PrimaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.selectable {
+  user-select: text;
+}
+
+::selection {
+  background: var(--MagellanSelectionBrush);
+  color: var(--PrimaryTextBrush);
+}
+
+/* WPF suppresses focus adorners; keep a discreet keyboard-only ring for accessibility. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--MagellanFocusBrush);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ---------- Typography ---------- */
+.page-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--PrimaryTextBrush);
+  overflow-wrap: anywhere;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--PrimaryTextBrush);
+  overflow-wrap: anywhere;
+}
+
+.body-text {
+  font-size: 14px;
+  color: var(--PrimaryTextBrush);
+  overflow-wrap: anywhere;
+}
+
+.secondary-text {
+  font-size: 14px;
+  color: var(--SecondaryTextBrush);
+  overflow-wrap: anywhere;
+}
+
+.page-subtitle {
+  font-size: 15px;
+  color: var(--SecondaryTextBrush);
+  overflow-wrap: anywhere;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--PrimaryTextBrush);
+}
+
+.caption {
+  font-size: 12px;
+  color: var(--SecondaryTextBrush);
+  overflow-wrap: anywhere;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--SecondaryTextBrush);
+}
+
+.validation-text {
+  font-size: 12px;
+  color: var(--ErrorBrush);
+  overflow-wrap: anywhere;
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+}
+
+/* ---------- Surfaces ---------- */
+.card {
+  background: var(--SurfaceBrush);
+  border: 1px solid var(--MagellanBorderSubtleBrush);
+  border-radius: var(--radius-medium);
+  padding: 18px 20px;
+}
+
+.card-divider {
+  height: 1px;
+  background: var(--MagellanBorderMutedBrush);
+}
+
+.error-banner {
+  background: var(--ErrorSurfaceBrush);
+  border: 1px solid var(--MagellanErrorBorderBrush);
+  border-radius: var(--radius-small);
+  padding: 12px 14px;
+  color: var(--ErrorBrush);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--MagellanActionSecondaryBrush);
+  border-radius: var(--radius-small);
+  background: var(--SurfaceBrush);
+  color: var(--MagellanActionSecondaryBrush);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 80ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--AccentBrush);
+  border-color: var(--AccentBrush);
+  color: var(--AccentContrastBrush);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--AccentHoverBrush);
+  border-color: var(--AccentHoverBrush);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  background: var(--MagellanDisabledSurfaceBrush);
+  border-color: var(--MagellanDisabledBorderBrush);
+  color: var(--MagellanDisabledTextBrush);
+}
+
+.btn-secondary:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled) {
+  background: var(--MagellanSelectionSubtleBrush);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn-ghost:disabled {
+  color: var(--MagellanGhostDisabledTextBrush);
+}
+
+.btn-destructive {
+  border-color: var(--ErrorBrush);
+  color: var(--ErrorBrush);
+}
+
+.btn-destructive:hover:not(:disabled) {
+  background: var(--ErrorSurfaceBrush);
+}
+
+.btn-destructive:disabled {
+  background: var(--MagellanErrorDisabledSurfaceBrush);
+  border-color: var(--MagellanErrorDisabledBorderBrush);
+  color: var(--MagellanErrorDisabledTextBrush);
+}
+
+.btn-small {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.btn-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-ghost-icon {
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--SecondaryTextBrush);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.btn-ghost-icon:hover:not(:disabled) {
+  background: var(--NeutralSurfaceBrush);
+  color: var(--PrimaryTextBrush);
+}
+
+.tag-selected {
+  min-height: 32px;
+  padding: 0 10px 0 12px;
+  font-size: 13px;
+  background: var(--MagellanTagSelectedSurfaceBrush);
+  border-color: transparent;
+  color: var(--MagellanTagSelectedTextBrush);
+}
+
+.tag-selected:hover:not(:disabled) {
+  background: var(--MagellanTagSelectedHoverSurfaceBrush);
+}
+
+/* ---------- Side navigation ---------- */
+.nav-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--PrimaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: var(--MagellanNavigationHoverSurfaceBrush);
+}
+
+.nav-item:active {
+  background: var(--MagellanNavigationPressedSurfaceBrush);
+}
+
+.nav-item.active,
+.nav-item.active:hover,
+.nav-item.active:active {
+  background: var(--MagellanSelectionSubtleBrush);
+  color: var(--AccentBrush);
+  font-weight: 600;
+}
+
+.nav-item svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+}
+
+.access-key {
+  text-decoration: underline;
+}
+
+/* ---------- Toggle (PreferenceToggleButtonStyle) ---------- */
+.toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.toggle-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toggle-track {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  margin-left: 16px;
+  border-radius: 12px;
+  background: var(--MagellanBorderSubtleBrush);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--SurfaceBrush);
+}
+
+.toggle[aria-checked="true"] .toggle-track {
+  background: var(--AccentBrush);
+}
+
+.toggle[aria-checked="true"] .toggle-thumb {
+  left: auto;
+  right: 3px;
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--MagellanFieldBorderBrush);
+  border-radius: var(--radius-small);
+  background: var(--SurfaceBrush);
+  color: var(--PrimaryTextBrush);
+  caret-color: var(--PrimaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--MagellanActionSecondaryBrush);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--ErrorBrush);
+}
+
+.input:read-only:not(:disabled) {
+  background: var(--MagellanCanvasBrush);
+  border: 1px dashed var(--MagellanFieldBorderBrush);
+}
+
+.input:disabled {
+  background: var(--NeutralSurfaceBrush);
+  border-color: var(--MagellanBorderSubtleBrush);
+  color: var(--SecondaryTextBrush);
+}
+
+textarea.input {
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.35;
+}
+
+.input::placeholder {
+  color: var(--SecondaryTextBrush);
+}
+
+input[type="date"].input,
+input[type="time"].input {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Select (FormComboBoxStyle) ---------- */
+.select {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--MagellanFieldBorderBrush);
+  border-radius: var(--radius-small);
+  background-color: var(--SurfaceBrush);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='-1 -1 12 8'%3E%3Cpath d='M0 0 L5 5 L10 0' fill='none' stroke='%23657085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  color: var(--PrimaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.select:hover:not(:disabled) {
+  border-color: var(--MagellanActionSecondaryBrush);
+}
+
+.select:disabled {
+  background-color: var(--NeutralSurfaceBrush);
+  border-color: var(--MagellanBorderSubtleBrush);
+  color: var(--SecondaryTextBrush);
+  cursor: default;
+}
+
+.select option {
+  background: var(--SurfaceBrush);
+  color: var(--PrimaryTextBrush);
+}
+
+/* ---------- Checkbox and radio ---------- */
+.checkbox,
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  color: var(--PrimaryTextBrush);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.radio {
+  min-height: 0;
+}
+
+.checkbox input,
+.radio input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--MagellanControlBorderSubtleBrush);
+  background: var(--SurfaceBrush);
+  cursor: pointer;
+}
+
+.checkbox input {
+  border-radius: 3px;
+}
+
+.radio input {
+  border-radius: 9px;
+}
+
+.checkbox input:checked,
+.radio input:checked {
+  background: var(--AccentBrush);
+  border-color: var(--AccentBrush);
+}
+
+.checkbox input:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid var(--AccentContrastBrush);
+  border-bottom: 2px solid var(--AccentContrastBrush);
+  transform: rotate(-45deg);
+}
+
+.radio input:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--AccentContrastBrush);
+}
+
+.checkbox:has(input:disabled),
+.radio:has(input:disabled) {
+  color: var(--MagellanDisabledTextBrush);
+  cursor: default;
+}
+
+.checkbox input:disabled,
+.radio input:disabled {
+  opacity: 0.55;
+  background: var(--MagellanDisabledSurfaceBrush);
+  border-color: var(--MagellanDisabledOptionBorderBrush);
+  cursor: default;
+}
+
+/* ---------- Option card (SelectableCardRadioStyle) ---------- */
+.option-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--ControlBorderBrush);
+  border-radius: var(--radius-small);
+  background: var(--SurfaceBrush);
+  color: var(--PrimaryTextBrush);
+  font: inherit;
+  cursor: pointer;
+}
+
+.option-card::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ControlBorderBrush);
+  border-radius: 8px;
+  background: var(--SurfaceBrush);
+}
+
+.option-card:hover {
+  border-color: var(--MagellanActionSecondaryBrush);
+}
+
+.option-card[aria-checked="true"] {
+  border: 2px solid var(--AccentBrush);
+  padding: 15px;
+  background: var(--MagellanSelectionSubtleBrush);
+}
+
+.option-card[aria-checked="true"]::before {
+  top: 11px;
+  left: 11px;
+  border-color: var(--AccentBrush);
+  background: radial-gradient(circle, var(--AccentBrush) 0 4px, var(--SurfaceBrush) 4.5px);
+}
+
+.option-card:disabled {
+  color: var(--MagellanDisabledTextBrush);
+  cursor: default;
+}
+
+/* ---------- Segmented control ---------- */
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--ControlBorderBrush);
+  border-radius: var(--radius-small);
+  background: var(--SurfaceBrush);
+}
+
+.segmented button {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--SecondaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented button:hover {
+  background: var(--MagellanSelectionSubtleBrush);
+  color: var(--PrimaryTextBrush);
+}
+
+.segmented button[aria-checked="true"] {
+  background: var(--MagellanInverseSurfaceBrush);
+  color: var(--MagellanInverseTextBrush);
+}
+
+.segmented button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- Settings tabs ---------- */
+.settings-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.settings-tab {
+  position: relative;
+  width: 156px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--MagellanBorderSubtleBrush);
+  border-radius: 6px 6px 0 0;
+  background: var(--NeutralSurfaceBrush);
+  color: var(--SecondaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.settings-tab:hover {
+  background: var(--MagellanSelectionSubtleBrush);
+  color: var(--PrimaryTextBrush);
+}
+
+.settings-tab[aria-selected="true"] {
+  border-bottom-width: 0;
+  background: var(--SurfaceBrush);
+  color: var(--AccentBrush);
+  font-weight: 600;
+}
+
+.settings-tab[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--AccentBrush);
+}
+
+/* ---------- Slider ---------- */
+.slider {
+  --value: 0%;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--AccentBrush) var(--value), var(--MagellanTrackBrush) var(--value));
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid var(--SurfaceBrush);
+  border-radius: 9px;
+  background: var(--AccentBrush);
+}
+
+.slider:hover::-webkit-slider-thumb {
+  background: var(--AccentHoverBrush);
+}
+
+.slider:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- Lists ---------- */
+.list-box {
+  padding: 4px;
+  border: 1px solid var(--MagellanBorderSubtleBrush);
+  border-radius: var(--radius-small);
+  background: var(--SurfaceBrush);
+  overflow: auto;
+}
+
+.list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--PrimaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-item:hover,
+.list-item[aria-selected="true"] {
+  background: var(--NeutralSurfaceBrush);
+}
+
+.list-item[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 4px 0 0 4px;
+  background: var(--AccentBrush);
+}
+
+.card-list-item {
+  position: relative;
+  margin-bottom: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--MagellanBorderSubtleBrush);
+  border-radius: var(--radius-medium);
+  background: var(--SurfaceBrush);
+}
+
+.card-list-item:hover {
+  border-color: var(--MagellanBorderBrush);
+}
+
+.card-list-item[aria-selected="true"] {
+  border-color: var(--AccentBrush);
+}
+
+.card-list-item[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 3px;
+  border-radius: 8px 0 0 8px;
+  background: var(--AccentBrush);
+}
+
+/* ---------- Progress ---------- */
+.progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--NeutralSurfaceBrush);
+}
+
+.progress > div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--AccentBrush);
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 32px;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--MagellanControlBorderBrush) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--MagellanControlBorderStrongBrush) padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--SecondaryTextBrush) padding-box;
+}
+
+/* ---------- Tooltip and menu ---------- */
+.tooltip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 248px;
+  padding: 6px 10px;
+  border-radius: var(--radius-small);
+  background: var(--MagellanInverseSurfaceBrush);
+  color: var(--MagellanInverseTextBrush);
+  box-shadow: var(--shadow-medium);
+  font-size: 12px;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+.menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 204px;
+  padding: 6px;
+  border: 1px solid var(--MagellanBorderSubtleBrush);
+  border-radius: var(--radius-medium);
+  background: var(--SurfaceBrush);
+  box-shadow: var(--shadow-overlay);
+  font-size: 14px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--PrimaryTextBrush);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: var(--NeutralSurfaceBrush);
+}
+
+.menu-item:disabled {
+  color: var(--SecondaryTextBrush);
+  cursor: default;
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--MagellanBorderHairlineBrush);
+}
+
+/* ---------- Review answers (bubble) ---------- */
+.review-tone {
+  min-height: 44px;
+  padding: 5px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.review-again {
+  background: var(--ErrorSurfaceBrush);
+  border-color: var(--MagellanErrorBorderBrush);
+  color: var(--ErrorBrush);
+}
+
+.review-again:hover:not(:disabled) {
+  background: var(--MagellanErrorBorderBrush);
+}
+
+.review-hard {
+  background: var(--ReviewHardSurfaceBrush);
+  border-color: var(--MagellanWarningBorderBrush);
+  color: var(--ReviewHardTextBrush);
+}
+
+.review-hard:hover:not(:disabled) {
+  background: var(--MagellanWarningBorderBrush);
+}
+
+.review-good {
+  background: var(--ReviewGoodSurfaceBrush);
+  border-color: var(--MagellanSuccessBorderBrush);
+  color: var(--ReviewGoodTextBrush);
+}
+
+.review-good:hover:not(:disabled) {
+  background: var(--MagellanSuccessBorderBrush);
+}
+
+.review-easy {
+  background: var(--ReviewEasySurfaceBrush);
+  border-color: var(--MagellanInfoBorderBrush);
+  color: var(--ReviewEasyTextBrush);
+}
+
+.review-easy:hover:not(:disabled) {
+  background: var(--MagellanInfoBorderBrush);
+}
+
+.review-another {
+  background: transparent;
+  border-color: var(--MagellanInfoBorderBrush);
+  color: var(--ReviewEasyTextBrush);
+}
+
+.review-another:hover:not(:disabled) {
+  background: var(--ReviewEasySurfaceBrush);
+}
+
+.qcm-choice {
+  margin-bottom: 6px;
+  border-radius: var(--radius-small);
+}
+
+.qcm-choice.correct-selected {
+  padding: 6px 8px;
+  background: var(--ReviewGoodSurfaceBrush);
+}
+
+.qcm-choice.incorrect-selected {
+  padding: 6px 8px;
+  background: var(--ErrorSurfaceBrush);
+}
+
+.qcm-choice.correct-missed {
+  padding: 6px 8px;
+  background: var(--ReviewHardSurfaceBrush);
+}
+
+.review-answer-surface {
+  margin-top: 14px;
+  padding: 10px 12px 12px 14px;
+  border-radius: var(--radius-small);
+  background: var(--NeutralSurfaceBrush);
+}

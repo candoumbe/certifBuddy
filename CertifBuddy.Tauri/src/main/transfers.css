@@ -1,0 +1,88 @@
+/* DeckImportPreviewWindow.xaml, ImportPreviewWindow.xaml, LibraryWindow.xaml, LibraryCardsWindow.xaml */
+.semibold {
+  font-weight: 600;
+}
+
+.transfer-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+}
+
+.transfer-actions {
+  gap: 10px;
+}
+
+.transfer-list {
+  flex: 1;
+  min-height: 0;
+  padding-right: 6px;
+  overflow-y: auto;
+}
+
+.transfer-textarea {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  resize: vertical;
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+.library-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px 32px 32px;
+}
+
+.library-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 16px;
+}
+
+.library-list {
+  flex: 1;
+  min-height: 100px;
+}
+
+.library-list .list-item {
+  padding: 4px 8px;
+}
+
+.library-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 10px;
+}
+
+.library-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.library-row-text .nowrap {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.library-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.library-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+}

@@ -1,0 +1,171 @@
+/* Statistics page (MainWindow.xaml StatisticsPageContent). */
+.statistics-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+
+.statistics-filters > .field {
+  margin: 0 16px 8px 0;
+}
+
+.statistics-apply {
+  align-self: flex-end;
+  margin-bottom: 8px;
+}
+
+/* Activity heatmap: 8 px cells with 1 px margins, centred, legend aligned right. */
+.statistics-heatmap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.statistics-heatmap-weeks {
+  display: flex;
+}
+
+.statistics-heatmap-week {
+  display: flex;
+  flex-direction: column;
+}
+
+.statistics-heatmap-day {
+  width: 8px;
+  height: 8px;
+  margin: 1px;
+  border-radius: 2px;
+}
+
+.statistics-heatmap-legend {
+  display: flex;
+  align-items: center;
+  margin: 8px 1px 0 0;
+}
+
+.statistics-heatmap-legend-swatch {
+  width: 10px;
+  height: 10px;
+  margin: 0 2px;
+  border-radius: 2px;
+}
+
+/* Current indicators. */
+.statistics-summary-row {
+  display: flex;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--MagellanBorderSubtleBrush);
+}
+
+.statistics-summary-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.statistics-summary-value {
+  margin-left: 12px;
+  font-weight: 600;
+  color: var(--SecondaryTextBrush);
+}
+
+/* Card status pie. */
+.statistics-pie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statistics-pie-slice {
+  stroke: var(--SurfaceBrush);
+}
+
+.statistics-pie-legend {
+  margin-left: 24px;
+}
+
+.statistics-pie-legend-item {
+  display: flex;
+  align-items: center;
+  margin: 5px 0;
+}
+
+.statistics-swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* Self-assessment gauges. */
+.statistics-outcome-row {
+  margin-bottom: 14px;
+}
+
+.statistics-outcome-header {
+  display: flex;
+  align-items: baseline;
+}
+
+.statistics-outcome-header > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.statistics-outcome-count {
+  margin-left: 12px;
+  font-weight: 600;
+}
+
+/* StatisticsTimelineLineChart. */
+.statistics-line-chart {
+  width: 100%;
+  height: 232px;
+}
+
+.statistics-line-chart svg {
+  display: block;
+  overflow: hidden;
+}
+
+.statistics-chart-grid {
+  stroke: var(--MagellanChartGridBrush);
+}
+
+.statistics-chart-label {
+  fill: var(--SecondaryTextBrush);
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.statistics-chart-series-line {
+  stroke: var(--MagellanChartSeries1Brush);
+}
+
+.statistics-chart-series-fill,
+.statistics-chart-point {
+  fill: var(--MagellanChartSeries1Brush);
+}
+
+.statistics-chart-point-halo {
+  fill: var(--SurfaceBrush);
+}
+
+.statistics-level-legend {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.statistics-level-legend-item {
+  display: flex;
+  align-items: center;
+  margin: 0 16px 6px 0;
+}
+
+.statistics-tooltip {
+  white-space: pre-line;
+}

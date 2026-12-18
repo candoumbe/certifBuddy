@@ -1,0 +1,49 @@
+name: Certif Buddy v2 (Tauri) - macOS build
+
+# Manual build of the Tauri application for macOS (unsigned, not notarized):
+# a universal .dmg (Apple Silicon + Intel) kept as a workflow artifact.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: CertifBuddy.Tauri
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: CertifBuddy.Tauri/package-lock.json
+
+      - name: Install Rust targets
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: CertifBuddy.Tauri/src-tauri
+
+      - name: Install JavaScript dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run Rust tests
+        working-directory: CertifBuddy.Tauri/src-tauri
+        run: cargo test
+
+      - name: Build universal app and dmg
+        run: npm run tauri build -- --target universal-apple-darwin --bundles app,dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certif-buddy-macos
+          path: |
+            CertifBuddy.Tauri/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+          retention-days: 14

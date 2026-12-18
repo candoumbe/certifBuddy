@@ -1,0 +1,206 @@
+/* CardContentView.xaml */
+.card-content {
+  font-size: 14px;
+}
+
+.card-question {
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-answer {
+  margin-top: 6px;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-explanation {
+  font-size: 13px;
+  color: var(--SecondaryTextBrush);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-content a {
+  color: var(--MagellanActionSecondaryBrush);
+}
+
+.card-image-container {
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.card-image-container img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.card-image-zoom {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  opacity: 0;
+  transition: opacity 80ms;
+  pointer-events: none;
+}
+
+.card-image-container:hover .card-image-zoom,
+.card-image-zoom:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.image-preview {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Choices inside cards: 14px radio, 15px labels. */
+.card-choice {
+  min-height: 0;
+  font-size: 15px;
+}
+
+.card-choice input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+}
+
+.card-choice input[type="radio"]:checked::after {
+  width: 6px;
+  height: 6px;
+}
+
+.qcm-choice.revealed .card-choice,
+.deck-card .qcm-choice .card-choice {
+  pointer-events: auto;
+}
+
+.qcm-choice.revealed input {
+  pointer-events: none;
+}
+
+.qcm-choice.correct-selected,
+.qcm-choice.incorrect-selected,
+.qcm-choice.correct-missed {
+  padding: 6px 8px;
+}
+
+.choice-status {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-good {
+  color: var(--ReviewGoodTextBrush);
+}
+
+.status-hard {
+  color: var(--ReviewHardTextBrush);
+}
+
+.status-error {
+  color: var(--ErrorBrush);
+}
+
+/* Deck v2 */
+.deck-instructions {
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--CardBorderBrush);
+  border-radius: 6px;
+  background: var(--NeutralSurfaceBrush);
+}
+
+.deck-line {
+  margin: 1px 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.deck-instructions-line {
+  font-size: 13px;
+}
+
+.deck-paragraph-spacing {
+  height: 8px;
+}
+
+.deck-line code {
+  font-family: var(--font-code);
+}
+
+.deck-control {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.deck-choice-label {
+  margin: 3px 0 4px;
+  font-weight: 600;
+}
+
+.deck-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.deck-options.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.deck-select-input {
+  width: auto;
+  min-width: 140px;
+  min-height: 0;
+  padding: 4px 30px 4px 8px;
+}
+
+.deck-answer {
+  margin-top: 6px;
+}
+
+/* CardEditorWindow.xaml */
+.card-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+}
+
+.card-editor-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.card-editor .editor-label {
+  margin: 14px 0 6px;
+}
+
+.editor-image-preview {
+  display: block;
+  max-height: 220px;
+  max-width: 100%;
+  margin-bottom: 8px;
+  object-fit: contain;
+}

@@ -1,0 +1,212 @@
+/* Overlay windows (CompanionWindow, ReviewInvitationWindow, ReviewPromptWindow): transparent backgrounds. */
+html[data-window="companion"],
+html[data-window="companion"] body,
+html[data-window="invitation"],
+html[data-window="invitation"] body,
+html[data-window="prompt"],
+html[data-window="prompt"] body {
+  background: transparent;
+  overflow: hidden;
+}
+
+html[data-window="companion"] body,
+html[data-window="invitation"] body,
+html[data-window="prompt"] body {
+  user-select: none;
+}
+
+/* ---------- Companion ---------- */
+.companion-surface {
+  width: 100vw;
+  height: 100vh;
+  cursor: move;
+  touch-action: none;
+}
+
+.companion-character {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* ---------- Bubbles ---------- */
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+}
+
+.bubble-tail {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.bubble-tail path {
+  fill: var(--SurfaceBrush);
+  stroke: var(--CardBorderBrush);
+  stroke-width: 1;
+}
+
+/* The tail overlaps the border by one pixel and hides it (Margin="0,0,-1,0"). */
+.bubble-tail-left {
+  margin-right: -1px;
+}
+
+.bubble-tail-right {
+  margin-left: -1px;
+}
+
+.bubble-surface {
+  flex: 1;
+  min-width: 0;
+  background: var(--SurfaceBrush);
+  border: 1px solid var(--CardBorderBrush);
+  border-radius: var(--radius-medium);
+}
+
+/* ReviewInvitationWindow */
+.invitation-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.invitation-accent {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--MagellanAzureGradientBrush);
+  border-radius: 7px 0 0 7px;
+}
+
+.invitation-content {
+  margin: 12px 14px 12px 18px;
+}
+
+.invitation-text {
+  margin: 0;
+  font-size: 16px;
+}
+
+.invitation-actions {
+  display: grid;
+  grid-template-columns: 2fr 8px 1fr;
+  margin-top: 10px;
+}
+
+.invitation-button {
+  padding: 0 8px;
+  white-space: normal;
+}
+
+.invitation-snooze {
+  grid-column: 3;
+  min-width: 120px;
+}
+
+/* ReviewPromptWindow */
+.prompt-surface {
+  display: flex;
+  flex-direction: column;
+  max-height: 620px;
+  padding: 16px 20px 18px;
+}
+
+.prompt-surface[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.prompt-header {
+  display: flex;
+  align-items: center;
+}
+
+.prompt-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.prompt-counter {
+  margin-right: 8px;
+}
+
+.prompt-close {
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.prompt-content-area {
+  position: relative;
+  margin: 10px 0 12px;
+}
+
+.prompt-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.prompt-scroll-indicator {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 40px;
+  padding-bottom: 3px;
+  background: linear-gradient(to bottom, transparent, var(--SurfaceBrush));
+  color: var(--SecondaryTextBrush);
+  pointer-events: none;
+}
+
+.prompt-actions {
+  margin-top: 10px;
+}
+
+.prompt-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.prompt-another {
+  justify-self: start;
+  align-self: start;
+}
+
+.prompt-right-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.prompt-review-actions {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 4px;
+}
+
+.prompt-review-action {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.prompt-review-action .review-tone {
+  margin-top: 6px;
+}
+
+.prompt-level {
+  margin-top: 4px;
+  text-align: center;
+}
